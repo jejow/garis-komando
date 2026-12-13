@@ -15,7 +15,7 @@ namespace GarisKomando.EditorTools
 {
     /// <summary>
     /// The parity report's "Deviations" block (the project rules "Balance and deviations", MASTER_TODO DC2-DC5): every deliberate GarisKomando
-    /// change from the Zod Engine, read from the LIVE code and measured headless in the same sim the PASS/FAIL rows use, never
+    /// change from the base simulation, read from the LIVE code and measured headless in the same sim the PASS/FAIL rows use, never
     /// typed in by hand, so the list cannot drift from the build. Not counted in the PASS total.
     ///   DV1 bridge auto-repair (ZWorld.BridgeRepairSeconds), DV2 driver snipe chance (the project rules targets, measured as time to
     ///   snipe), DV3 L02 head start (ZGame.HeadStartTypes, pref oz_headstart), DV4 Easy CPU (ZBot EASY_*), DV5 balance tweaks
@@ -311,11 +311,11 @@ namespace GarisKomando.EditorTools
         {
             sb.AppendLine(DeviationsHeading);
             sb.AppendLine();
-            sb.AppendLine($"Deliberate GarisKomando changes from the Zod Engine (the project rules \"Balance and deviations\"), read from the live code and measured " +
+            sb.AppendLine($"Deliberate GarisKomando changes from the base simulation (the project rules \"Balance and deviations\"), read from the live code and measured " +
                           $"headless in the same sim as the rows above ({DateTime.Now.ToString("yyyy-MM-dd HH:mm", CultureInfo.InvariantCulture)}). " +
                           $"Not counted in the PASS total. {DeviationSummary(devs)}.");
             sb.AppendLine();
-            sb.AppendLine("| # | Change | Zod Engine | GarisKomando (live code) | Measured (headless) | Toggle | Status |");
+            sb.AppendLine("| # | Change | Base rules | GarisKomando (live code) | Measured (headless) | Toggle | Status |");
             sb.AppendLine("|---|---|---|---|---|---|---|");
             foreach (var d in devs)
                 sb.AppendLine($"| {d.id} | {Cell(d.change)} | {Cell(d.zod)} | {Cell(d.gariskomando)} | {Cell(d.measured)} | {Cell(d.toggle)} | {(d.status.StartsWith(DevActive, StringComparison.Ordinal) ? d.status : "**" + d.status + "**")} |");
@@ -525,8 +525,8 @@ namespace GarisKomando.EditorTools
             bool on = getInt("oz_run_over", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
             return new Deviation
             {
-                id = "DV65", change = "Run-over: moving enemy vehicles knock down and squash robots (restores Z 1996)",
-                zod = "the Zod port has no crush code (refs/zod_engine/src): vehicles and robots never touch (GarisKomando spacing makes vehicles queue behind robots)",
+                id = "DV65", change = "Run-over: moving enemy vehicles knock down and squash robots",
+                zod = "Vehicles queue behind robots without running them over.",
                 gariskomando = $"a MOVING crewed vehicle whose hull touches an ENEMY robot knocks him down away from the impact (DV51 hold, {ZWorld.RunOverHurtFrac * 100:0} % of his max health, never below 1 HP; a glancing side hit throws him sideways and he gets up hurt, {ZWorld.RunOverGlanceFrac * 100:0} %); " +
                         $"if it drives on over him (centre under the inner hull, >= {ZWorld.RunOverSquashDelay:0.0} s after the hit) he is squashed: instant death, the crew gets the kill, the view flattens his own mesh (pancake, oil splat, springs, crush sound). Never the own team (no friendly fire); the CPU obeys the same rule (ZWorld.RunOverTick, ZPathing.PairExempt)",
                 measured = "Play proof enemy squads driven through by a jeep and a tank are squashed, a friendly squad 0 hurt",
@@ -560,7 +560,7 @@ namespace GarisKomando.EditorTools
             string F(double t) => t < 0 ? $"none by {horizon:0} s" : $"{t:F2} s";
             bool ok = nOrder >= 0 && nOrder < ZBot.EASY_START_DELAY && (eOrder < 0 || eOrder >= ZBot.EASY_START_DELAY - 1e-6) && (eBuild < 0 || eBuild >= ZBot.EASY_START_DELAY - 1e-6);
             int dv = getInt(GarisKomandoDifficulty.Key, 0); bool easy = dv == 1;
-            string dn = dv == 1 ? "1 (Easy)" : dv == 2 ? "2 (Medium)" : "0 (Hard: Zod CPU and build lists + DV73, default)";
+            string dn = dv == 1 ? "1 (Easy)" : dv == 2 ? "2 (Medium)" : "0 (Hard: standard CPU and build lists + DV73, default)";
             // bug #15: unlocks per difficulty, measured on the L02 red fort (blevel 0)
             var uw = ZWorld.Create(SettingsText, MapText("L02"), 1);
             var fort = uw.Objects.First(o => o.Kind == ZKind.Building && o.Owner == Team.Red && ZBuildLists.IsProducer(o.Type) && o.Type.StartsWith("fort"));
@@ -571,7 +571,7 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV4", change = "Difficulty Easy / Medium / Hard (Hard = Zod's CPU, build lists and start units + DV73)",
                 zod = "one CPU: the Zod bot (zbot.cpp); GarisKomando's Normal is that bot 1:1 (same order hash)",
-                gariskomando = $"HARD = the Zod CPU, Zod build lists and the map's start units, plus one missile cannon on each fort (DV73); see DV71 / DV72 for the CPU's Lasers and its Electrobot. MEDIUM = Zod CPU, the human's factories/fort read their build list 2 levels up, L02 head start (toggle). EASY = every unit unlocked for the human (build list level 5), L02 head start always, and the Easy CPU: waits {ZBot.EASY_START_DELAY:0} s before its first order or production change, thinks every {ZBot.AI_INTERVAL * ZBot.EASY_AI_INTERVAL_SCALE:0.#} s, order delays x{ZBot.EASY_ORDER_DELAY_SCALE}, at most {ZBot.EASY_MAX_WAVE} units per wave and {ZBot.EASY_MAX_ATTACKERS} on hostile orders; human vs CPU only (bot vs bot is always Normal)",
+                gariskomando = $"HARD = the standard CPU, base build lists and the map's start units, plus one missile cannon on each fort (DV73); see DV71 / DV72 for the CPU's Lasers and its Electrobot. MEDIUM = standard CPU, the human's factories/fort read their build list 2 levels up, L02 head start (toggle). EASY = every unit unlocked for the human (build list level 5), L02 head start always, and the Easy CPU: waits {ZBot.EASY_START_DELAY:0} s before its first order or production change, thinks every {ZBot.AI_INTERVAL * ZBot.EASY_AI_INTERVAL_SCALE:0.#} s, order delays x{ZBot.EASY_ORDER_DELAY_SCALE}, at most {ZBot.EASY_MAX_WAVE} units per wave and {ZBot.EASY_MAX_ATTACKERS} on hostile orders; human vs CPU only (bot vs bot is always Normal)",
                 measured = $"L02 Blue CPU, first order / first production change: Zod {F(nOrder)} / {F(nBuild)}; Easy {F(eOrder)} / {F(eBuild)}. Red fort build list: {unlocks}; build times unchanged",
                 toggle = $"PlayerPrefs {GarisKomandoDifficulty.Key} = {dn}; menu GarisKomando/Difficulty; main menu DIFFICULTY [EASY | MEDIUM | HARD | MAYHEM] (options + level select, key C); 1.4 MAYHEM = {GarisKomandoDifficulty.Key} 0 (Hard) + {GarisKomandoDifficulty.MayhemKey} 1: the rules and the CPU play Hard, the fog of war is on, and the CPU builds every item in 90 % of the player's time (DV175)",
                 status = !ok ? DevCheck : DevActive + $" ({GarisKomandoDifficulty.Label((GameDifficulty)(dv == 1 ? 1 : dv == 2 ? 2 : getInt(GarisKomandoDifficulty.MayhemKey, 0) == 1 ? 3 : 0))} selected)",

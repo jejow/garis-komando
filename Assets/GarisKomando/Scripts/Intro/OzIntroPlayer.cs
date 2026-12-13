@@ -29,7 +29,7 @@ namespace GarisKomando.Intro
         public Mesh[] canMeshes; public Material canMat; public Material starMat; public Material glowMat; public Material cloudMat; public Material flameMat;
         [Tooltip("Data/intro_look.txt: read at run time for the per-panel look, flame sizes and the lift-off sand burst (no recompile)")] public TextAsset lookTxt;
         [Header("UI")] public TMP_FontAsset font; public Texture2D logoTex; public Material panelMat;
-        [Header("Switches")] public bool buildEnabled = true; public bool endCaptionNoOpenSource; public bool endCaptionAnniversary = true;
+        [Header("Switches")] public bool buildEnabled = true; public bool useAlternateEndCaption; public bool showSecondEndCaption = true;
         [Tooltip("Editor 'Play live': ignore the once-per-launch / Options gates")] public bool forcePlay;
 
         public const int CutLayer = 30, ScreenLayer = 31, UiLayer = 5;
@@ -1880,10 +1880,10 @@ namespace GarisKomando.Intro
         void UpdateC9(float u)
         {
             var e = tl.ending; var T = e.times;
-            float dtA = endCaptionAnniversary ? 0f : -T.dt_anniversary;
-            string cap = endCaptionNoOpenSource ? e.captionAlt : e.caption;
-            c9l1.text = Typed(cap, u, T.type, T.cps) + (u >= T.type && (u < T.type2 || !endCaptionAnniversary) ? Caret(u) : "");
-            c9l2.text = endCaptionAnniversary ? Typed(e.caption2, u, T.type2, T.cps) + (u >= T.type2 ? Caret(u) : "") : "";
+            float dtA = showSecondEndCaption ? 0f : -T.dt_secondCaption;
+            string cap = useAlternateEndCaption ? e.captionAlt : e.caption;
+            c9l1.text = Typed(cap, u, T.type, T.cps) + (u >= T.type && (u < T.type2 || !showSecondEndCaption) ? Caret(u) : "");
+            c9l2.text = showSecondEndCaption ? Typed(e.caption2, u, T.type2, T.cps) + (u >= T.type2 ? Caret(u) : "") : "";
             float bgA = Mathf.Clamp01(u / 0.3f); cardC9.GetComponent<Image>().color = new Color(0, 0, 0, bgA);
             float fly0 = T.fly0 + dtA, slam = T.slam + dtA, tip = T.tip + dtA, land = T.land + dtA;
             if (endRoot)

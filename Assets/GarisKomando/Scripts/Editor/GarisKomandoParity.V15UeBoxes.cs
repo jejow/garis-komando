@@ -22,7 +22,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV194", change = "the Unit editor's BOX: holo boxes that stack, and the boxes above fall when one under them is destroyed",
-                zod = "no such object (the 1996 Z has no Unit editor); the playground's holo obstacle (1.2) is a destroyable map barrier on the harbour-wreck rule (DV39)",
+                zod = "no such object (the classic rules have no Unit editor); the playground's holo obstacle (1.2) is a destroyable map barrier on the harbour-wreck rule (DV39)",
                 gariskomando = $"a {ZWorld.BoxTiles} x {ZWorld.BoxTiles} tile box on the obstacle's rule (neutral, {ZWorld.PlaygroundBoxHp} HP, explosives only, its tiles closed); dropped on boxes it goes on top "
                         + $"(level = the highest box under it + 1, at most {ZWorld.BoxLevels}); a blast hurts the boxes of the aimed box's level only (floor level when aimed at nothing; the NUKE all); "
                         + "a box gone: the boxes above settle the same tick, whole levels, lowest first (the view draws the fall with gravity); integers only, no random draw; "

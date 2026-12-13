@@ -117,11 +117,11 @@ namespace GarisKomando
         public Rect Box => new Rect(x, y, w, h);
         public Rect Rail => new Rect(canvas.x - Gap - RailW, y, RailW, RailH);
 
-        // ---- the inspector grid (E089): name 1fr | GarisKomando 50 | ZodEngine 66 | Z-Wiki 50 | Custom 60 | vs GarisKomando 56 (0 under 419 u), padding 0 10
+        // ---- the inspector grid (E089): name 1fr | GarisKomando 50 | Classic 66 | Retro 50 | Custom 60 | vs GarisKomando 56 (0 under 419 u), padding 0 10
         public const float GridPad = 10f;
         public float VsW => hideVs ? 0f : 56f;
         public float GridW => w - 2f * GridPad;
-        /// <summary>Right edges of the columns, grid-local: [0] name, [1] GarisKomando, [2] ZodEngine, [3] Z-Wiki, [4] Custom, [5] vs GarisKomando.</summary>
+        /// <summary>Right edges of the columns, grid-local: [0] name, [1] GarisKomando, [2] Classic, [3] Retro, [4] Custom, [5] vs GarisKomando.</summary>
         public float ColRight(int i)
         {
             float r = GridW; if (i == 5) return r;

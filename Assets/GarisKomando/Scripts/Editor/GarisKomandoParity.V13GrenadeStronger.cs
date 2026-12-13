@@ -24,7 +24,7 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV160", change = $"Thrown grenades {ZWorld.ShippedGrenadeStrongerPct - 100} % stronger again (1.3): DV104's direct and area hit x {ZWorld.ShippedGrenadeStrongerPct / 100.0:0.00}",
                 zod = $"a thrown grenade takes grenade_damage x MAX_UNIT_HEALTH = {zd} HP at the centre of its blast, falling in a straight line to nothing at {s.grenade_damage_radius} px " +
-                      "(zsettings.cpp:269-272, zobject.cpp:2126-2157, zserver.cpp:1076-1098); Z-Wiki gives no grenade numbers (only: 20 a box, shared by the squad, Toughs cannot use them, " +
+                      "(zsettings.cpp:269-272, zobject.cpp:2126-2157, zserver.cpp:1076-1098); Retro gives no grenade numbers (only: 20 a box, shared by the squad, Toughs cannot use them, " +
                       "'more powerful than their standard weapons' against vehicles and guns)",
                 gariskomando = $"with DV104 on, a direct hit {d104} -> {ZWorld.GrenadeStronger(d104)} HP and an area hit {a104} -> {ZWorld.GrenadeStronger(a104)} HP at the centre of the blast " +
                         $"(x {ZWorld.GrenadeStrongerPct} %, rounded half up; ZWorld.ThrownGrenadeDamage / ThrownGrenadeAreaDamage: a squad's grenade, the fort's roof defender's, and the heroes' x 1.20 / x 1.15 on top of it). " +

@@ -3,7 +3,7 @@ using System;
 namespace GarisKomando
 {
     /// <summary>
-    /// Nothing here touches the sim: damage, range, cooldowns and hit rolls stay the Zod Engine's (zobject.cpp:2102-2213). These
+    /// Nothing here touches the sim: damage, range, cooldowns and hit rolls stay the base simulation's (zobject.cpp:2102-2213). These
     /// classes only decide WHEN a visible round / bolt / crack / pose happens on top of the sim's rolls:
     /// <list type="bullet">
     /// <item>MgBurst: the psycho's machine gun. Every Zod client fire tick (rpsycho.cpp:151-172, one bullet per 0.17 s) arms it; it

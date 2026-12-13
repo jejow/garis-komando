@@ -17,7 +17,7 @@ namespace GarisKomando.Sim
     /// the parsed rows: a build time the player set there wins.
     /// No other unit changes: the howitzer keeps 179 s, every other row and field is the text's.
     /// Switch: <see cref="ZWorld.MissileTurretBuildTimeDeviation"/>, false here (headless worlds, the parity's Zod rows, the Unit editor's
-    /// ZodEngine set and every older counted check keep Zod's 182 s); View/ZGame.cs turns it on at every start unless 'Zod exact'.
+    /// Classic set and every older counted check keep Zod's 182 s); View/ZGame.cs turns it on at every start unless 'Zod exact'.
     /// Off: Apply returns at its first line, not one field changes. Deterministic: integer maths once at parse time; no random draw, no clock.
     /// Checks: Editor/OzV15MissileBuildTimeCount.cs (menu GarisKomando/V1.5/Missile Build Time: Count (headless, DV191)); the Deviations row DV191.
     /// </summary>
@@ -48,7 +48,7 @@ namespace GarisKomando.Sim
         public static int Applied;
 
         /// <summary>A settings text parsed as Zod has it whatever a Play session left: DV147's mech, DV170's gatling and this rule's missile
-        /// cannon held off (the Unit editor's ZodEngine set, View/OzUeSetData.cs).</summary>
+        /// cannon held off (the Unit editor's Classic set, View/OzUeSetData.cs).</summary>
         public static ZSettings ParseZod(string text)
         {
             using (ZWorld.MissileTurretBuildTimeOff()) return ZGatlingBuff.ParseZod(text);

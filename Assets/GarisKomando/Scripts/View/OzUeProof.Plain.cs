@@ -25,8 +25,8 @@ namespace GarisKomando
     ///  14 SAMPLE FIGHT on free ground (never on units, the obstacle or the flag; spread on the grid), refused with its words at the most;
     ///  15 the unit cap: red to the cap, the next drop refused in words with ui_error, the counts plate "300/300", the field's total, LOAD
     ///     WITH UNITS of a file with more units stops at the cap and says how many were not placed;
-    ///  16 the stats a unit runs: its name label "... · CUSTOM" / "... · ZODENGINE" and the hover card "Custom stats: every LASER here runs
-    ///     them.", a unit the set does not list "GARIS KOMANDO (NOT IN Z-WIKI)";
+    ///  16 the stats a unit runs: its name label "... · CUSTOM" / "... · CLASSIC" and the hover card "Custom stats: every LASER here runs
+    ///     them.", a unit the set does not list "GARIS KOMANDO (NOT IN RETRO)";
     ///  17 RESET STATS left of SAVE: asks first (Esc cancels, nothing changes), then every Custom value is GarisKomando's, the field uses GarisKomando and
     ///     the saved profile is gone; with nothing to reset it only says so;
     ///  18 the STATS box's line on which stats are used follows the set; the SHARE window says GarisKomando sends nothing; the help card names the
@@ -299,14 +299,14 @@ namespace GarisKomando
                 Move(UnitScreen(laser)); yield return 0.5f;
                 card1 = PlainCardFoot();
                 yield return Shot("unit_stats");
-                OzUeSets.Use(UeSet.ZodEngine); yield return Park(); yield return 4;
+                OzUeSets.Use(UeSet.Classic); yield return Park(); yield return 4;
                 l2 = OzUeMarks.LastUnitLabel;
             }
-            if (electro != null) { OzUeSets.Use(UeSet.ZWiki); OzUePick.Pick(new List<ZObject> { electro }, false); yield return Park(); yield return 4; l3 = OzUeMarks.LastUnitLabel; }
-            if (electro == null) Info("16 no Electrobot on the field (the game plays the original Z rules?): the not-listed unit's words were not read");
-            bool tags = Has(l1, "·  CUSTOM") && Has(card1, "Custom stats: every LASER here runs them.") && Has(l2, "·  ZODENGINE") && (electro == null || Has(l3, "GARIS KOMANDO (NOT IN Z-WIKI)"));
-            Check(tags, "16 the stats a unit runs: the picked laser's label \"" + StripTags(l1 ?? "") + "\", its hover card \"" + StripTags(card1 ?? "") + "\"; with ZodEngine \"" + StripTags(l2 ?? "")
-                        + "\"; an Electrobot under Z-Wiki \"" + StripTags(l3 ?? "") + "\"");
+            if (electro != null) { OzUeSets.Use(UeSet.Retro); OzUePick.Pick(new List<ZObject> { electro }, false); yield return Park(); yield return 4; l3 = OzUeMarks.LastUnitLabel; }
+            if (electro == null) Info("16 no Electrobot on the field (the game plays the classic rules?): the not-listed unit's words were not read");
+            bool tags = Has(l1, "·  CUSTOM") && Has(card1, "Custom stats: every LASER here runs them.") && Has(l2, "·  CLASSIC") && (electro == null || Has(l3, "GARIS KOMANDO (NOT IN RETRO)"));
+            Check(tags, "16 the stats a unit runs: the picked laser's label \"" + StripTags(l1 ?? "") + "\", its hover card \"" + StripTags(card1 ?? "") + "\"; with Classic \"" + StripTags(l2 ?? "")
+                        + "\"; an Electrobot under Retro \"" + StripTags(l3 ?? "") + "\"");
             OzUePick.Unpick(); OzUePlayground.ClearField(); OzUeSets.Use(UeSet.GarisKomando); yield return 2;
 
             // ---------------------------------------------------------------- 17 RESET STATS
@@ -341,7 +341,7 @@ namespace GarisKomando
             // ---------------------------------------------------------------- 18 which stats the levels use
             var box = OzUeStatsRoot.I != null && OzUeStatsRoot.I.Shell != null ? OzUeStatsRoot.I.Shell.Box : null;
             var scope = box ? box.Find("Scope") : null; var tm = scope ? scope.GetComponent<TextMeshProUGUI>() : null;
-            OzUeSets.Use(UeSet.ZodEngine); yield return 0.4f;
+            OzUeSets.Use(UeSet.Classic); yield return 0.4f;
             string s1 = tm ? StripTags(tm.text) : null;
             OzUeSets.Use(UeSet.GarisKomando); yield return 0.4f;
             string s2 = tm ? StripTags(tm.text) : null;
@@ -353,7 +353,7 @@ namespace GarisKomando
             bool help = PlainHasText(shell.Help.Root, OzUePlan.HelpStats) && PlainHasText(shell.Help.Root, OzUePlan.HelpEsc);
             yield return Shot("help_stats");
             shell.Help.Close(false); yield return 2;
-            Check(Has(s1, "ZodEngine") && Has(s1, "Levels") && Has(s2, "GarisKomando") && !cut && share && help, "18 which stats are used: the STATS box's line \"" + s1 + "\" (ZodEngine in use), \"" + s2
+            Check(Has(s1, "Classic") && Has(s1, "Levels") && Has(s2, "GarisKomando") && !cut && share && help, "18 which stats are used: the STATS box's line \"" + s1 + "\" (Classic in use), \"" + s2
                   + "\" (GarisKomando), not cut (" + !cut + "); the SHARE window says GarisKomando sends nothing and that you send it to friends yourself (" + share + "); the help card's line under the keys and its Esc row (" + help + ")");
 
             // ---------------------------------------------------------------- 19 a Custom change reaches every unit of the type at once

@@ -22,7 +22,7 @@ namespace GarisKomando.Sim
     /// same sim, the same parse), the battlefield screen's check of the saved Custom profile (View/OzLevelStats.cs RulesAsLevelStart sets
     /// the switch as the level start will). A Custom level (DV142) plays the rows of its saved profile, and the Unit editor saves every
     /// value a Custom set can change: a profile saved before 1.4 keeps Zod's gatling (15 m, 39 HP a hit), one saved in 1.4 has 16.5 m / 45.
-    /// Switch: <see cref="ZWorld.GatlingBuffDeviation"/>, false here (headless worlds, the parity's Zod rows, the Unit editor's ZodEngine
+    /// Switch: <see cref="ZWorld.GatlingBuffDeviation"/>, false here (headless worlds, the parity's Zod rows, the Unit editor's Classic
     /// set and every older counted check keep Zod's gatling); View/ZGame.cs turns it on at every start unless 'Zod exact'.
     /// Deterministic: an integer range and one IEEE multiplication of two constants at parse time; no random draw, no clock.
     /// </summary>
@@ -57,7 +57,7 @@ namespace GarisKomando.Sim
         public static int Applied;
 
         /// <summary>A settings text parsed as Zod has it whatever a Play session left: DV147's mech and this rule's gatling held off
-        /// (the Unit editor's ZodEngine set, View/OzUeSetData.cs).</summary>
+        /// (the Unit editor's Classic set, View/OzUeSetData.cs).</summary>
         public static ZSettings ParseZod(string text)
         {
             using (ZWorld.GatlingBuffOff()) return ZMechHp.ParseZod(text);

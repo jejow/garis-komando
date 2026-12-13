@@ -12,7 +12,7 @@ namespace GarisKomando.Sim
     /// Only the mech: the APC and the missile launcher share Zod's 0.675676 and keep it; the medium tank keeps its own 7432 HP
     /// (Sim/ZMTank.cs, an absolute number of its own). A Custom value the player wrote stays exactly his (it is written after the parse).
     /// Switch: <see cref="ZWorld.MechHpDeviation"/> (View/ZGame.cs: on, off in 'Zod exact'; headless default off, so the parity's Zod rows,
-    /// the Unit editor's ZodEngine set and every older counted check read Zod's mech). Deterministic: a fixed factor, no random draw.
+    /// the Unit editor's Classic set and every older counted check read Zod's mech). Deterministic: a fixed factor, no random draw.
     /// </summary>
     public static class ZMechHp
     {
@@ -35,7 +35,7 @@ namespace GarisKomando.Sim
         /// <summary>Statistics (the counted check): parses that gave the mech the DV147 health.</summary>
         public static int Applied;
 
-        /// <summary>A settings text parsed with the switch off whatever a Play session left (Zod's mech: the Unit editor's ZodEngine set).</summary>
+        /// <summary>A settings text parsed with the switch off whatever a Play session left (Zod's mech: the Unit editor's Classic set).</summary>
         public static ZSettings ParseZod(string text)
         {
             using (ZWorld.MechHpOff()) return ZSettings.Parse(text ?? "");

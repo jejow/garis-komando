@@ -85,7 +85,7 @@ namespace GarisKomando
             plusH = OzUeGfx.Rect(left, "PlusH", OzUi.Go, 14f, 0, 12f, 2f);
             plusV = OzUeGfx.Rect(left, "PlusV", OzUi.Go, 19f, 0, 2f, 12f);
             minusBar = OzUeGfx.Rect(left, "Minus", OzUi.Alert, 14f, 0, 12f, 2f);
-            // ---- E165 right column: Stat | GarisKomando | ZodEngine | Z-Wiki | Custom
+            // ---- E165 right column: Stat | GarisKomando | Classic | Retro | Custom
             right = OzUeGfx.Node(card, "Right", leftW + 12f, HeaderH + 8f, tableW, RowH * 15f);
             OzUeGfx.Rect(right, "HeadFill", OzUeGfx.CardHead, 0, 0, tableW, RowH);
             OzUeGfx.HLine(right, "HeadLine", OzUi.GM500, 0, RowH - OzPx.Line(1f), tableW);

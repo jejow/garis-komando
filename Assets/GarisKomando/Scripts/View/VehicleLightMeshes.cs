@@ -7,7 +7,7 @@ namespace GarisKomando
     /// <summary>vehicle_lights package: the glow meshes (GarisKomando/VehicleGlow, one mesh per vehicle type and mount node, shared
     /// by every vehicle of that type) and the headlight haze-cone meshes (the night package's NightBeam look); VehicleLights
     /// draws them with Graphics.DrawMesh at the mount node's matrix.
-    /// No imported art (open-source clean).</summary>
+    /// No imported art.</summary>
     public static class VehicleLightMeshes
     {
         /// <summary>One lamp element: 4 vertices at the same centre, expanded by the shader (see VehicleGlow.shader).</summary>

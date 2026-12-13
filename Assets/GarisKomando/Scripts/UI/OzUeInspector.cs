@@ -2,8 +2,8 @@
 // right click on a unit). Head: back, the picture (drags onto the field), the name (+ GARIS KOMANDO ONLY), "<class>, <n> on field", the live line
 // of the picked unit (team, HP and its bar), REMOVE. Right under the name, what the unit is: the game's own build-menu words
 // (UI/OzUnitFacts.cs, word for word; owner 6d / 6j / 6k: no caption, no button). The grid: the 14 stats with full names and small units
-// (build time first, owner 6e; never cut, owner 6k), GarisKomando / ZodEngine / Z-Wiki / Custom (inputs) / vs Garis Komando, one right edge per column.
-// The foot: Custom from GarisKomando / ZodEngine / Z-Wiki and Reset. The box keeps its size (E099: the band under the foot stays empty).
+// (build time first, owner 6e; never cut, owner 6k), GarisKomando / Classic / Retro / Custom (inputs) / vs Garis Komando, one right edge per column.
+// The foot: Custom from GarisKomando / Classic / Retro and Reset. The box keeps its size (E099: the band under the foot stays empty).
 using System.Collections.Generic;
 using GarisKomando.Sim;
 using UnityEngine;

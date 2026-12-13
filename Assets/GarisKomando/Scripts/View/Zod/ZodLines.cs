@@ -21,7 +21,7 @@ namespace GarisKomando
     [Serializable] public class ZodGesture : ZodBeatAt { public string clip; public bool bed; public float fade = 0.25f; public float hold = -1f; }
     /// <summary>Briefing camera shot (ZodFlyover.Shots) from a moment on; smooth = SmoothDamp time.</summary>
     [Serializable] public class ZodShot : ZodBeatAt { public string shot; public float smooth = 1.2f; }
-    /// <summary>Effect at a moment: "badge" (30th-anniversary stamp), "puff" (cigar glow + smoke), "exhale" (smoke cloud),
+    /// <summary>Effect at a moment: "badge" (command stamp), "puff" (cigar glow + smoke), "exhale" (smoke cloud),
     /// "chatter" (laugh jaw for `value` seconds), "framing:tight|medium|wide". v2 transmission fx: "punch" (zoom punch-in on his
     /// face, value = strength, hold = seconds), "pull" (pull-out for `value` seconds), "thrust" (the fist jabs at the camera, hold
     /// `value` s after the jab), "glitch" (signal burst: static, tearing, colour split + a static crackle; value = strength,

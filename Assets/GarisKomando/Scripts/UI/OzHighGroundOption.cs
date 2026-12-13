@@ -11,7 +11,7 @@ namespace GarisKomando
     {
         public const string Pref = "oz_high_ground";
         public const string Label = "HIGH GROUND SHOOTS FARTHER";
-        public const string Tip = "HIGH GROUND SHOOTS FARTHER|On (default): fort tower guns, and anything standing on top of a platform in the Unit editor, shoot 10 % farther at targets below them. Off: height gives no extra range, as in the original game. From the next match.|";
+        public const string Tip = "HIGH GROUND SHOOTS FARTHER|On (default): fort tower guns, and anything standing on top of a platform in the Unit editor, shoot 10 % farther at targets below them. Off: height gives no extra range. From the next match.|";
 
         public static bool On
         {

@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace GarisKomando.EditorTools
 {
-    /// <summary>Repository-relative paths (the project is published as open source: no machine-specific paths in code).
+    /// <summary>Repository-relative paths (no machine-specific paths in code).
     /// </summary>
     public static class GarisKomandoPaths
     {

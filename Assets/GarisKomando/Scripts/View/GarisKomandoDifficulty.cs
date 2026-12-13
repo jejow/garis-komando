@@ -13,8 +13,8 @@ namespace GarisKomando
     /// a game also re-tunes the running CPU (human vs CPU only; bot vs bot stays Zod).
     ///   EASY   = the Easy CPU handicap (ZBotDifficulty.Easy) + every unit unlocked in the player's factories and fort
     ///            (ZWorld.TechBonus +5, L02 too) + the L02 head start vehicles, always.
-    ///   MEDIUM = the Zod CPU + the player's factories two tech levels up + the L02 head start (menu toggle).
-    ///   HARD   = the Zod CPU, Zod build lists, map start units + one missile cannon on each fort's door tower (ZWorld.FortDoorGunDeviation);
+    ///   MEDIUM = the standard CPU + the player's factories two tech levels up + the L02 head start (menu toggle).
+    ///   HARD   = the standard CPU, base build lists, map start units + one missile cannon on each fort's door tower (ZWorld.FortDoorGunDeviation);
     ///            the deliberate GarisKomando rule changes (DV rows) apply on every difficulty.
     /// All three are GarisKomando deviations (parity report, Deviations: DV4; Hard also DV73).
     ///   MAYHEM = HARD for the rules and the CPU (Level reads HARD) + the fog of war in that match (View/OzFogOfWar.cs WhyOff); 1.4 MAYHEM,
@@ -76,7 +76,7 @@ namespace GarisKomando
         /// <summary>One-line explanation for the level select / options.</summary>
         public static string Hint(GameDifficulty d) => d == GameDifficulty.Easy
             ? "EVERY UNIT UNLOCKED · GENTLE CPU"
-            : d == GameDifficulty.Medium ? "FACTORIES 2 TECH LEVELS UP · ZOD CPU" : d == GameDifficulty.Mayhem ? "HARD + FOG OF WAR · FORT MISSILE CANNONS · ENEMY BUILDS 10 % FASTER" : "Z'S BUILD LISTS · FORT MISSILE CANNONS";
+            : d == GameDifficulty.Medium ? "FACTORIES 2 TECH LEVELS UP · STD CPU" : d == GameDifficulty.Mayhem ? "HARD + FOG OF WAR · FORT MISSILE CANNONS · ENEMY BUILDS 10 % FASTER" : "BASE BUILD LISTS · FORT MISSILE CANNONS";
 
         public static GameDifficulty Next(GameDifficulty d) => d == GameDifficulty.Easy ? GameDifficulty.Medium : d == GameDifficulty.Medium ? GameDifficulty.Hard : d == GameDifficulty.Hard ? GameDifficulty.Mayhem : GameDifficulty.Easy;   // 1.4 MAYHEM: EASY, MEDIUM, HARD, MAYHEM, EASY
 

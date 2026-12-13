@@ -57,7 +57,7 @@ namespace GarisKomando
             var vg = Hud.Kit(loadingRoot, "Vignette", "Backdrops/bd_vignette", new OzRect(0, 0, 10, 10), null, UnityEngine.UI.Image.Type.Simple); vg.rectTransform.Fill();
             vg.enabled = OzKit.GetSprite("Backdrops/bd_vignette") != null;
             float x = OzMenuLayout.LoadX, w = OzMenuLayout.LoadW;
-            OzAnniversaryBadge.Build(loadingRoot, x, OzMenuLayout.LoadTop - 46, 11f);                         // Z turns 30, as on every loading screen
+            OzCommandBadge.Build(loadingRoot, x, OzMenuLayout.LoadTop - 46, 11f);                         // Command badge for the loading screen
             Hud.Label(loadingRoot, "Eyebrow", "PREPARING THE PLAYGROUND", 12, OzUi.Amber, 0.24f).At(x, OzMenuLayout.LoadTop);
             Hud.Label(loadingRoot, "Wordmark", "UNIT EDITOR", 132, OzUi.Ink, -0.02f).At(x, OzMenuLayout.LoadWordY);   // the level name's place and size (cap 96 u)
             Hud.Label(loadingRoot, "Goal", UeHint, 16, OzUi.Ink2, 0.02f).At(x, OzMenuLayout.LoadGoalY, OzH.L, false, 700);

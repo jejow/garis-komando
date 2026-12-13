@@ -798,7 +798,7 @@ namespace GarisKomando
             // (tab above the panel + E key) ejects every selected own gun / APC with a crew, through the same PlayerInput.EjectUnit.
             exitBtn = HudButton.Make(unitPanel, "ExitCrew", "EXIT CREW", new Vector2(132, 32), HudButtonKind.Small, 12, 0.16f);
             exitBtn.Rt.Place(new OzRect(330, -38, 132, 32));
-            exitBtn.Tooltip = OzBindings.Cap(OzAction.ExitCrew) + " · EXIT CREW|The crew of the selected gun or APC gets out (in Z: right-click the unit itself).|" + OzBindings.Cap(OzAction.ExitCrew);   // menu_exe_v1
+            exitBtn.Tooltip = OzBindings.Cap(OzAction.ExitCrew) + " · EXIT CREW|The crew of the selected gun or APC gets out (right-click the unit itself).|" + OzBindings.Cap(OzAction.ExitCrew);   // menu_exe_v1
             exitBtn.OnClick = c => ExitSelected();
             AddBlocker(exitBtn.Rt);
             exitBtn.Rt.gameObject.SetActive(false);
@@ -1976,7 +1976,7 @@ namespace GarisKomando
             string enemy = TeamColors.Name(Player == Team.Red ? Team.Blue : Team.Red);
             Hud.Label(banner, "Eyebrow", "OPERATION " + lvl, 11, OzUi.Amber, 0.3f).At(OzLayout.BannerTextX, OzLayout.BannerEyebrowY);
             Hud.Label(banner, "Line", $"CAPTURE THE FLAGS · DESTROY THE {enemy} FORT", 20, OzUi.Ink, 0.08f).At(OzLayout.BannerTextX, OzLayout.BannerLineY, OzH.L, false, 600);
-            Hud.Label(banner, "Foot", $"YOU COMMAND {TeamColors.Name(Player)} · CPU COMMANDS {enemy} · {OzLevelStats.BannerRules("ZOD ENGINE RULES")}", 9, OzUi.Muted, 0.2f, OzStyle.Plain).At(OzLayout.BannerTextX, OzLayout.BannerFootY, OzH.L, false, 600);   // 1.2 item 60: a Custom match says CUSTOM STATS here (View/OzLevelStats.cs)
+            Hud.Label(banner, "Foot", $"YOU COMMAND {TeamColors.Name(Player)} · CPU COMMANDS {enemy} · {OzLevelStats.BannerRules("STANDARD RULES")}", 9, OzUi.Muted, 0.2f, OzStyle.Plain).At(OzLayout.BannerTextX, OzLayout.BannerFootY, OzH.L, false, 600);   // 1.2 item 60: a Custom match says CUSTOM STATS here (View/OzLevelStats.cs)
             banner.gameObject.SetActive(false);
         }
 

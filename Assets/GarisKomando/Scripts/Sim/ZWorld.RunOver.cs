@@ -3,8 +3,7 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Restores Z 1996
-    /// behaviour missing from the Zod port (refs/zod_engine/src has no crush code), so it is a deliberate GarisKomando deviation:
+    /// RunOverDeviation controls vehicle collisions with enemy robots.
     /// <para>A MOVING crewed vehicle (never a parked / held one, never a cannon) whose hull touches an ENEMY robot knocks him down (DV51's
     /// KnockAt / KnockUntil: he holds his fire, the view plays the fall AWAY from the impact along the vehicle's travel, a glancing side hit
     /// throws him sideways) and hurts him (RunOverHurtFrac = 25 % of his max health head-on, RunOverGlanceFrac = 10 % on a glancing hit, never below 1 HP). Only if the vehicle then drives on over

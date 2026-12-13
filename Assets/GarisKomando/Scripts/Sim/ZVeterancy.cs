@@ -4,10 +4,10 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Zod parity first: the Zod Engine has NO veterancy, experience or rank. zobject.h / zobject.cpp keep no kill count, the
+    /// Zod parity first: the base simulation has NO veterancy, experience or rank. zobject.h / zobject.cpp keep no kill count, the
     /// server's death relay (zserver.cpp:1731-1907) only credits the attacker for the bot's wave logic, ZUnitRating (zbot.cpp)
     /// is a static per-type table the CPU uses to pick targets, and the only "level" is a building's production level
-    /// (zbuilding.cpp). The 1996 Z had none either as far as known. So everything here is a listed deviation,
+    /// (zbuilding.cpp). Everything here is a listed deviation,
     /// OFF in 'Zod exact' (PlayerPrefs oz_zod_exact = 1), by its own pref (oz_veterans = 0) and in every parity row.
     ///
     /// Rule (deterministic, sim-side, no random draw of its own, no frame time; the view only reads Veteran / Kills and the

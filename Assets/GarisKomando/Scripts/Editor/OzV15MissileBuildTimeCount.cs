@@ -15,7 +15,7 @@ namespace GarisKomando.EditorTools
     /// FAIL. The check sets the rule's switch itself (on as View/ZGame.cs does at a level start, off as in 'Zod exact') and puts it back.
     ///  N  the numbers: off = the text's rows (howitzer 179 s, missile cannon 182 s); on = (179 x 14 + 5) / 10 = 251 s (the nearest whole
     ///     second to 250.6), applied once a parse; the formula = x 1.4 rounded half up for every whole second 0..2000; the Zod hold and the
-    ///     ZodEngine parse read 182 s with the switch on; a text without the howitzer's build time leaves the missile cannon's own row
+    ///     Classic parse read 182 s with the switch on; a text without the howitzer's build time leaves the missile cannon's own row
     ///  O  every other unit type's row (the howitzer, the gun, the gatling, the missile launcher by name), every other field of the missile
     ///     cannon, the global settings and the raw keys: the same off and on
     ///  F  real ticks on level 2 (every unit off the map, tech level 5): with the switch on the player's fort builds a missile cannon in the
@@ -29,7 +29,7 @@ namespace GarisKomando.EditorTools
     ///  D  off = before: the switch off leaves every row as the text has it (the rule not applied, its counter still); the factory's missile
     ///     cannon takes Zod's 182 s (F); off Unity the harness compares a P build with a P + kit build field by field
     ///  R  (full) the same real-tick run twice: the same ticks and events
-    ///  U  (full, the editor only) the Unit editor's GarisKomando set shows 251 s on / 182 s off; its ZodEngine set 182 s with the switch on
+    ///  U  (full, the editor only) the Unit editor's GarisKomando set shows 251 s on / 182 s off; its Classic set 182 s with the switch on
     ///  L  (full, the editor only) the battlefield screen's rules (OzLevelStats.RulesAsLevelStart) set the switch as the level start will
     /// </summary>
     public static class OzV15MissileBuildTimeCount
@@ -115,7 +115,7 @@ namespace GarisKomando.EditorTools
                 back = mid && ZWorld.MissileTurretBuildTimeDeviation;
             }
             Check(z1 == ZodMissile && z2 == ZodMissile && back,
-                $"N5 with the switch on, the Zod hold (ZWorld.MissileTurretBuildTimeOff: the parity's Zod rows) and the ZodEngine parse (ZMissileBuildTime.ParseZod: the Unit editor's ZodEngine set) read Zod's {z1} / {z2} s; the switch is on again after each");
+                $"N5 with the switch on, the Zod hold (ZWorld.MissileTurretBuildTimeOff: the parity's Zod rows) and the Classic parse (ZMissileBuildTime.ParseZod: the Unit editor's Classic set) read Zod's {z1} / {z2} s; the switch is on again after each");
             string noH = string.Join("\n", settings.Split('\n').Where(l => !l.Trim().StartsWith("unit." + H + ".build_time", StringComparison.Ordinal)));
             int a3 = ZMissileBuildTime.Applied; var nh = Parse(noH, true); int a4 = ZMissileBuildTime.Applied;
             Check(nh.Unit(M).build_time == ZodMissile && nh.Unit(H).build_time == 0 && a4 == a3,
@@ -325,14 +325,14 @@ namespace GarisKomando.EditorTools
             using (Rule(false)) b0 = OzUeLiveStats.Table(ZSettings.Parse(settings), rules)[M][(int)UeStat.Build].value;
             Check(b1 == NewMissile && b0 == ZodMissile, $"U1 the Unit editor's GarisKomando set (the missile cannon's card, BUILD): on {b1} s, off ('Zod exact') {b0} s");
             var js = UnityEngine.Resources.Load<UnityEngine.TextAsset>(OzUeSetData.ResourcePath);
-            if (js == null) { Info("U2 the stats sets file (" + OzUeSetData.ResourcePath + ") is missing: its ZodEngine set not checked"); return; }
+            if (js == null) { Info("U2 the stats sets file (" + OzUeSetData.ResourcePath + ") is missing: its Classic set not checked"); return; }
             using (Rule(true))
             {
                 var sets = OzUeSetData.Parse(js.text);
                 bool has = sets.zod.TryGetValue(M, out var z) && z[(int)UeStat.Build].HasNumber;
-                if (!has) { Info("U2 the ZodEngine set has no build time for the missile cannon: nothing to compare"); return; }
+                if (!has) { Info("U2 the Classic set has no build time for the missile cannon: nothing to compare"); return; }
                 double zb = z[(int)UeStat.Build].value;
-                Check(sets.error == null && zb == ZodMissile && ZWorld.MissileTurretBuildTimeDeviation, $"U2 its ZodEngine set with the switch on: the missile cannon {zb} s (Zod's){(sets.error != null ? "; " + sets.error : "")}");
+                Check(sets.error == null && zb == ZodMissile && ZWorld.MissileTurretBuildTimeDeviation, $"U2 its Classic set with the switch on: the missile cannon {zb} s (Zod's){(sets.error != null ? "; " + sets.error : "")}");
             }
         }
 

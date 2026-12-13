@@ -47,7 +47,7 @@ namespace GarisKomando
         float cw, ch, colW, tableX, slideAt = -10f, UnitW = UnitMinW;
         bool shownOpen, onlyField, boxesBuilt;
         int sortCol = -1, sortDir = -1;                // -1 high first, +1 low first
-        int deltaSet = -1;                             // -1 none, else 0..2 (GarisKomando, ZodEngine, Z-Wiki)
+        int deltaSet = -1;                             // -1 none, else 0..2 (GarisKomando, Classic, Retro)
         float nextOnly;
         OzPost post;
         public Vector2 BuiltSize { get; private set; }
@@ -141,8 +141,8 @@ namespace GarisKomando
             float x = 16f + title.WidthAt("ALL UNITS") + 13f, sy = (HeaderH - 30f) * 0.5f;
             var probe = Hud.Label(header, "Probe", "", 12, OzUi.Ink, 0.03f, OzStyle.Plain);
             float W(string s) => probe.WidthAt(s) + 20f;
-            sets = UeSeg.Make(header, "Sets", x, sy, 30f, new[] { "Garis Komando", "ZodEngine", "Z-Wiki", "Custom" },
-                              new[] { W("Garis Komando"), W("ZodEngine"), W("Z-Wiki"), W("Custom") }, 12f, 0.03f, PrioFix);
+            sets = UeSeg.Make(header, "Sets", x, sy, 30f, new[] { "Garis Komando", "Classic", "Retro", "Custom" },
+                              new[] { W("Garis Komando"), W("Classic"), W("Retro"), W("Custom") }, 12f, 0.03f, PrioFix);
             for (int i = 0; i < 4; i++)
             {
                 var s = OzUeSets.All[i];
@@ -152,8 +152,8 @@ namespace GarisKomando
             x += sets.Rt.sizeDelta.x + 13f;
             var dl = OzUeGfx.Text(header, "DeltasLabel", "DELTAS VS", 11, OzUi.Muted, 0.14f, x, HeaderH * 0.5f, OzH.L, 90f);
             x += dl.WidthAt("DELTAS VS") + 12f;
-            deltas = UeSeg.Make(header, "Deltas", x, sy, 30f, new[] { "None", "Garis Komando", "ZodEngine", "Z-Wiki" },
-                                new[] { W("None"), W("Garis Komando"), W("ZodEngine"), W("Z-Wiki") }, 12f, 0.03f, PrioFix);
+            deltas = UeSeg.Make(header, "Deltas", x, sy, 30f, new[] { "None", "Garis Komando", "Classic", "Retro" },
+                                new[] { W("None"), W("Garis Komando"), W("Classic"), W("Retro") }, 12f, 0.03f, PrioFix);
             for (int i = 0; i < 4; i++) { int k = i - 1; deltas.Hots[i].OnClick = c => { deltaSet = k; Layout(); Fill(); }; }
             UnityEngine.Object.Destroy(probe.gameObject);
             x += deltas.Rt.sizeDelta.x + 13f;

@@ -9,7 +9,7 @@
 //     Rachel / Alan lines are done) the screen shows, and 1.3 s later, into silence (no Alan / Rachel playing or queued), Zod
 //     delivers one random line of the group (never the same twice in a row) in a compact window beside the stat plates.
 //  3. Idle barb: 60 s of real time without any key, click or wheel (unpaused, HUD shown) -> one line, max once per match.
-//  4. Main menu greeting with the 30th-anniversary stamp, once per session; level-select quips (zod_select_L02 / L17) the first
+//  4. Main menu greeting with the command stamp, once per session; level-select quips (zod_select_L02 / L17) the first
 //     time a card stays focused. Leaving the view fades Zod out (he never talks over another screen).
 // Audio: one 2D AudioSource on the AudioDirector voice bus (Voice/Commander: master + the VOICE slider, voiceDb), ducking music /
 // ambience / Alan's bus and the combat mix like Rachel. Rachel waits and Alan stays quiet while Zod speaks

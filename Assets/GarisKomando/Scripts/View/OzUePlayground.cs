@@ -72,7 +72,7 @@ namespace GarisKomando
         public static bool CanBeNeutral(string id) { var k = KindOf(id); return k == UeKind.Vehicle || k == UeKind.Gun; }
         /// <summary>The flag and the obstacle are always neutral.</summary>
         public static bool AlwaysNeutral(string id) { var k = KindOf(id); return k == UeKind.Flag || k == UeKind.Obstacle || k == UeKind.Grenades || k == UeKind.Nuke || k == UeKind.Platform; }
-        /// <summary>Not in the 1996 Z: the Electrobot, the heroes, the shuttle.</summary>
+        /// <summary>Outside the classic set: the Electrobot, the heroes, the shuttle.</summary>
         public static bool GarisKomandoOnly(string id) => id == ZElectro.Type || id == ZEvilZod.Type || id == Heroes || id == ZWorld.ShuttleType || id == ZMTank.Type || OzBigTanks.Is(id);   // 1.5 DV180 / DV181   // DV145: the medium tank is GarisKomando only too
         /// <summary>
         /// Neutral = a unit of every side.</summary>
@@ -80,13 +80,13 @@ namespace GarisKomando
         /// <summary>Rows 79 / 80: the dock offers this unit under the team button <paramref name="team"/>: a one-side hero only under his own
         /// red's only, so neither is offered under NEUTRAL either.</summary>
         public static bool ForTeam(string id, Team team) { var s = TeamOnly(id); return s == Team.Neutral || team == s; }
-        /// <summary>Offered in the playground now: false while the game's rules switch the unit off (the original Z rules), why = the
+        /// <summary>Offered in the playground now: false while the game's rules switch the unit off (the classic rules), why = the
         /// tooltip line.</summary>
         public static bool Offered(string id, out string why)
         {
             why = null;
             bool on = id == ZEvilZod.Type ? ZWorld.EvilZodDeviation : id == ZElectro.Type ? ZWorld.ElectrobotDeviation : id == Heroes ? ZWorld.HeroSquadDeviation : id == ZWorld.ShuttleType ? ZWorld.ShuttlePlayableDeviation : id == ZMTank.Type ? ZWorld.MTankDeviation : id == OzBigTanks.Mammoth ? ZWorld.MammothDeviation : id == OzBigTanks.Bizon ? ZWorld.BizonDeviation /* 1.5 DV180 / DV181 */ : KindOf(id) != UeKind.None;   // DV145: off in 'Zod exact' like the other GarisKomando-only units
-            if (!on) why = KindOf(id) == UeKind.None ? "Not a unit of the game." : "Off while the game plays the original Z rules.";
+            if (!on) why = KindOf(id) == UeKind.None ? "Not a unit of the game." : "Off while the game plays the classic rules.";
             return on;
         }
         /// <summary>GRUNT .. HOWITZ., MISSILE, HEROES, SHUTTLE, FLAG, OBSTACLE (UnitInfo.Short).</summary>
@@ -212,7 +212,7 @@ namespace GarisKomando
             switch (s)
             {
                 case Spot.Neutral: return "ROBOTS ARE NEVER NEUTRAL: PICK RED OR BLUE";
-                case Spot.Off: return "THIS UNIT IS OFF WHILE THE GAME PLAYS THE ORIGINAL Z RULES";
+                case Spot.Off: return "THIS UNIT IS OFF WHILE THE GAME PLAYS THE CLASSIC RULES";
                 case Spot.OnObstacle: return "NO ROOM: NOT ON AN OBSTACLE";
                 case Spot.ObstacleOverUnits: return "NO ROOM: AN OBSTACLE CANNOT OVERLAP UNITS";
                 case Spot.ObstacleOverFlag: return "NO ROOM: AN OBSTACLE CANNOT OVERLAP THE FLAG";

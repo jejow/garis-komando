@@ -1,5 +1,5 @@
 // GarisKomando = read LIVE from the game when the editor
-// opens (OzUeLiveStats), ZodEngine + Z-Wiki = the shipped data (OzUeSetData), Custom = the player's own copy, autosaved (PlayerPrefs
+// opens (OzUeLiveStats), Classic + Retro = the shipped data (OzUeSetData), Custom = the player's own copy, autosaved (PlayerPrefs
 // oz_ue_custom*), saved to a file by the editor's SAVE (OzUeFiles). The set in use drives the fight at once (OzUeStatsApply).
 using System;
 using System.Collections.Generic;
@@ -19,8 +19,8 @@ namespace GarisKomando
         public const int FileVersion = 1;
         const string Log = "[Garis Komando UnitEditor] ";
 
-        public static readonly UeSet[] All = { UeSet.GarisKomando, UeSet.ZodEngine, UeSet.ZWiki, UeSet.Custom };
-        public static readonly UeSet[] Sources = { UeSet.GarisKomando, UeSet.ZodEngine, UeSet.ZWiki };
+        public static readonly UeSet[] All = { UeSet.GarisKomando, UeSet.Classic, UeSet.Retro, UeSet.Custom };
+        public static readonly UeSet[] Sources = { UeSet.GarisKomando, UeSet.Classic, UeSet.Retro };
 
         // ------------------------------------------------------------------ state of one editor session
         internal sealed class Data
@@ -28,7 +28,7 @@ namespace GarisKomando
             public string settingsText;
             public UeRules rules;                                          // the game's switches and rule values as the level start set them
             public Dictionary<string, UeCell[]> gariskomando;                     // the GarisKomando set, live
-            public OzUeSetData.Sets shipped;                               // ZodEngine + Z-Wiki
+            public OzUeSetData.Sets shipped;                               // Classic + Retro
             public readonly Dictionary<string, double[]> custom = new Dictionary<string, double[]>();
             public UeSet customBase = UeSet.GarisKomando;
             public string customName = DefaultName;
@@ -61,7 +61,7 @@ namespace GarisKomando
             int s = PlayerPrefs.GetInt(KeySet, 0);
             inUse = s >= 0 && s <= 3 ? (UeSet)s : UeSet.GarisKomando;
             Use(inUse, false, false);
-            Debug.Log(Log + "stats sets ready: GarisKomando live (" + data.gariskomando.Count + " units), ZodEngine + Z-Wiki " +
+            Debug.Log(Log + "stats sets ready: GarisKomando live (" + data.gariskomando.Count + " units), Classic + Retro " +
                       (data.shipped.error == null ? data.shipped.values + " values" : "NOT LOADED: " + data.shipped.error) + ", set in use " + Name(inUse));
         }
 
@@ -86,29 +86,29 @@ namespace GarisKomando
             var js = Resources.Load<TextAsset>(OzUeSetData.ResourcePath);
             d.shipped = OzUeSetData.Parse(js != null ? js.text : null);
             if (js == null) d.shipped.error = OzUeSetData.ResourcePath + " is missing";
-            if (d.shipped.error != null) Debug.LogError(Log + "the ZodEngine / Z-Wiki sets: " + d.shipped.error);
+            if (d.shipped.error != null) Debug.LogError(Log + "the Classic / Retro sets: " + d.shipped.error);
             LoadCustom(d);
             d.customPlan = MakePlan(d, UeSet.Custom);
             return d;
         }
 
         // ------------------------------------------------------------------ names and colours (DESIGN_SPEC 3.2)
-        public static string Name(UeSet set) => set == UeSet.GarisKomando ? "GarisKomando" : set == UeSet.ZodEngine ? "ZodEngine" : set == UeSet.ZWiki ? "Z-Wiki" : "Custom";
+        public static string Name(UeSet set) => set == UeSet.GarisKomando ? "GarisKomando" : set == UeSet.Classic ? "Classic" : set == UeSet.Retro ? "Retro" : "Custom";
         public static string LongName(UeSet set) =>
-            set == UeSet.GarisKomando ? "GarisKomando (this game, as played)" : set == UeSet.ZodEngine ? "ZodEngine (open-source Z remake)"
-            : set == UeSet.ZWiki ? "Z-Wiki (the fan wiki of the original 1996 Z)" : "Custom (your own values)";
+            set == UeSet.GarisKomando ? "GarisKomando (this game, as played)" : set == UeSet.Classic ? "Classic (base rules)"
+            : set == UeSet.Retro ? "Retro (alternate unit values)" : "Custom (your own values)";
         /// <summary>The set's key in a saved file ("based_on").</summary>
-        public static string FileKey(UeSet set) => set == UeSet.GarisKomando ? "gariskomando" : set == UeSet.ZodEngine ? "zod" : set == UeSet.ZWiki ? "wiki" : "custom";
+        public static string FileKey(UeSet set) => set == UeSet.GarisKomando ? "gariskomando" : set == UeSet.Classic ? "zod" : set == UeSet.Retro ? "wiki" : "custom";
         static readonly Color ColGarisKomando = new Color32(0xF2, 0xB8, 0x4B, 255), ColZod = new Color32(0x8F, 0xC7, 0xA0, 255), ColWiki = new Color32(0xD6, 0xCF, 0xAE, 255),
                               ColCustom = new Color32(0x6F, 0xD3, 0xE8, 255);
         static readonly Color LightGarisKomando = new Color32(0xFF, 0xD9, 0x83, 255), LightZod = new Color32(0xB6, 0xE3, 0xC3, 255), LightWiki = new Color32(0xEF, 0xE9, 0xCF, 255),
                               LightCustom = new Color32(0xA9, 0xEC, 0xF7, 255);
         static readonly Color DiffZod = new Color32(0xA8, 0xE2, 0xB8, 255), DiffWiki = new Color32(0xEF, 0xDC, 0x8C, 255), DiffCustom = new Color32(0x95, 0xE7, 0xF5, 255);
-        public static Color Colour(UeSet set) => set == UeSet.GarisKomando ? ColGarisKomando : set == UeSet.ZodEngine ? ColZod : set == UeSet.ZWiki ? ColWiki : ColCustom;
+        public static Color Colour(UeSet set) => set == UeSet.GarisKomando ? ColGarisKomando : set == UeSet.Classic ? ColZod : set == UeSet.Retro ? ColWiki : ColCustom;
         /// <summary>The light end of the set colour's gradient (the selected switch cell).</summary>
-        public static Color Light(UeSet set) => set == UeSet.GarisKomando ? LightGarisKomando : set == UeSet.ZodEngine ? LightZod : set == UeSet.ZWiki ? LightWiki : LightCustom;
+        public static Color Light(UeSet set) => set == UeSet.GarisKomando ? LightGarisKomando : set == UeSet.Classic ? LightZod : set == UeSet.Retro ? LightWiki : LightCustom;
         /// <summary>A value that differs from GarisKomando, in that set's column (GarisKomando itself: INK_2).</summary>
-        public static Color DiffColour(UeSet set) => set == UeSet.GarisKomando ? (Color)OzUi.Ink2 : set == UeSet.ZodEngine ? DiffZod : set == UeSet.ZWiki ? DiffWiki : DiffCustom;
+        public static Color DiffColour(UeSet set) => set == UeSet.GarisKomando ? (Color)OzUi.Ink2 : set == UeSet.Classic ? DiffZod : set == UeSet.Retro ? DiffWiki : DiffCustom;
 
         public static string StatName(UeStat s) => OzUeLiveStats.Def(s).full;
         public static string StatShort(UeStat s) => OzUeLiveStats.Def(s).head;
@@ -127,8 +127,8 @@ namespace GarisKomando
             switch (set)
             {
                 case UeSet.GarisKomando: return d.gariskomando[id][i];
-                case UeSet.ZodEngine: return d.shipped.zod.TryGetValue(id, out var z) ? z[i] : UeCell.Of(UeCellKind.NotInSet);
-                case UeSet.ZWiki: return d.shipped.wiki.TryGetValue(id, out var w) ? w[i] : UeCell.Of(UeCellKind.NotInSet);
+                case UeSet.Classic: return d.shipped.zod.TryGetValue(id, out var z) ? z[i] : UeCell.Of(UeCellKind.NotInSet);
+                case UeSet.Retro: return d.shipped.wiki.TryGetValue(id, out var w) ? w[i] : UeCell.Of(UeCellKind.NotInSet);
             }
             if (stat == UeStat.Dps) return OzUeLiveStats.DpsCell(Cell(id, UeStat.Damage, set), Cell(id, UeStat.Reload, set), Cell(id, UeStat.Hit, set));
             var route = Route(id, stat, out _);
@@ -194,7 +194,7 @@ namespace GarisKomando
             else if (set == UeSet.Custom) value = (id, st) => d.custom.TryGetValue(id, out var a) ? a[(int)st] : double.NaN;
             else
             {
-                var src = set == UeSet.ZodEngine ? d.shipped.zod : d.shipped.wiki;
+                var src = set == UeSet.Classic ? d.shipped.zod : d.shipped.wiki;
                 value = (id, st) => src.TryGetValue(id, out var c) && c[(int)st].HasNumber ? c[(int)st].value : double.NaN;
             }
             return OzUeStatsApply.Make(d.settingsText, d.rules, d.gariskomando, value);
@@ -502,7 +502,7 @@ namespace GarisKomando
             var n = Note(id, st);
             if (n != null)
             {
-                if (set == UeSet.ZWiki && n.wiki != null) sb.Append("|Z-Wiki text: ").Append(n.wiki);
+                if (set == UeSet.Retro && n.wiki != null) sb.Append("|Retro text: ").Append(n.wiki);
                 if ((set == UeSet.GarisKomando || set == UeSet.Custom) && n.play != null) sb.Append("|GarisKomando in play: ").Append(n.play);
                 if (n.diff != null) sb.Append("|Difference: ").Append(n.diff);
             }

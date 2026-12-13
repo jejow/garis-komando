@@ -1,7 +1,7 @@
 // Editor only. Level 18's twelve Zod map objects 14 get a sandbag position from the approved SandbagsV2 kit instead of the
 // pale textured cube of kit l18_street_r3 (L18S_ConcreteBlock), which read as a placeholder box with a face.
-//   What they are: map items of the original Z map (p02_bb_orig18.map, Resources/GarisKomando/Maps/L18_grid.json, "map_item:map_object14"), Zod's
-//   destroyable cover block (refs/zod_engine/assets/other/map_items/map_object14.png: a grey cracked block). The Sim keeps them as they are:
+//   The level stores destructible cover as "map_item:map_object14" in Resources/GarisKomando/Maps/L18_grid.json.
+//   The simulation keeps the same rules for each block:
 //   each blocks its tile (ZWorld SetMapImpassables) and direct fire (ZSight, city map objects but 11 / 12 / 13), explosives wear it down
 //   (map_item_health), its death throws Zod's debris missile. They stand beside the flags, the neutral factories, the gun posts and the two
 //   north bridgeheads: a sandbag position is what a city at war puts there. Only the look changes: no Sim file, no map, no place, no rule.

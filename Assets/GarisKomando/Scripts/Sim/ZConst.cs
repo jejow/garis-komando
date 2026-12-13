@@ -1,6 +1,6 @@
 namespace GarisKomando.Sim
 {
-    /// <summary>Zod Engine constants (constants.h). Distances in Zod pixels: 1 tile = 16 px = 2 m in GarisKomando.</summary>
+    /// <summary>Simulation constants (constants.h). Distances in Zod pixels: 1 tile = 16 px = 2 m in GarisKomando.</summary>
     public static class ZConst
     {
         public const int TILE = 16;                   // zmap.cpp:2004-2034, zobject.cpp:2026 (>>4)

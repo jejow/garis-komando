@@ -135,7 +135,7 @@ namespace GarisKomando
             if (OzCity.IsBridgeGame(game.level))                                                              // fixes_r5 (A1): level 18 = level 17's city colours with its own water
                 return new Pal { ground = new Color32(86, 86, 84, 255), road = new Color32(118, 116, 110, 255), water = L18Water, deep = L18Deep,
                                  cliff = new Color32(172, 168, 158, 255), cliffDark = new Color32(138, 134, 126, 255), plates = true };
-            if (OzCity.Is(game.level))                                                                        // Z level 17 (refs/zod_maps/L17_z1996.png)
+            if (OzCity.Is(game.level))                                                                        // Level 17 harbour
                 return new Pal { ground = new Color32(86, 86, 84, 255), road = new Color32(118, 116, 110, 255), water = new Color32(92, 104, 58, 255),
                                  deep = new Color32(70, 82, 44, 255), cliff = new Color32(172, 168, 158, 255), cliffDark = new Color32(138, 134, 126, 255), plates = true };
             if (game.level == "L16")
@@ -144,7 +144,7 @@ namespace GarisKomando
             if (OzVolcanic.Is(game.level))                                                                    // level 7: ash and grey rock; lava tiles in lava orange (BakeTerrain)
                 return new Pal { ground = OzVolcanic.MiniGround, road = OzVolcanic.MiniRoad, water = new Color32(78, 168, 160, 255),
                                  deep = new Color32(56, 128, 128, 255), cliff = OzVolcanic.MiniCliff, cliffDark = OzVolcanic.MiniCliffDark, plates = false };
-            return new Pal { ground = new Color32(158, 120, 80, 255), road = new Color32(126, 124, 118, 255), water = new Color32(78, 168, 160, 255),   // Z level 2; turquoise water like the 3D river
+            return new Pal { ground = new Color32(158, 120, 80, 255), road = new Color32(126, 124, 118, 255), water = new Color32(78, 168, 160, 255),   // Level 2 water matches the turquoise river
                              deep = new Color32(56, 128, 128, 255), cliff = new Color32(190, 136, 86, 255), cliffDark = new Color32(158, 106, 64, 255), plates = false };
         }
 

@@ -151,7 +151,7 @@ namespace GarisKomando
             return (t + (switched ? FieldNowCustom : "")).ToUpperInvariant();
         }
 
-        /// <summary>A whole unit's Custom values changed in the inspector ("Custom from ZodEngine", Reset unit).</summary>
+        /// <summary>A whole unit's Custom values changed in the inspector ("Custom from Classic", Reset unit).</summary>
         public static string UnitToast(string unit, string what, bool switched) => ("EVERY " + unit + ", BOTH TEAMS: " + what + (switched ? FieldNowCustom : "")).ToUpperInvariant();
 
         public struct Dlg

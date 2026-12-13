@@ -12,7 +12,7 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// Zod CPU player checks (zbot.cpp / zbot_events.cpp, research zod_controls_ui_ai.md section 6), headless on the real
+    /// standard CPU player checks (zbot.cpp / zbot_events.cpp, research zod_controls_ui_ai.md section 6), headless on the real
     /// maps, in the style of GarisKomandoParity: aggression tiers, first-round timing, wave size, target spread, mutual-nearest
     /// matching, the eligibility table, the bot client's view (regions, invisible map items, relayed waypoints), factory
     /// exits, production choices, grenade collection and vehicle/cannon capture end to end, bot vs bot on L02 and L17,
@@ -67,7 +67,7 @@ namespace GarisKomando.EditorTools
         public static string Run(string settingsText, Func<string, string> mapText, string reportPath, bool matches = true, double matchSeconds = 600)
         {
             S = settingsText; M = mapText;
-            bool snipeDeviation = ZWorld.SnipeDeviation; ZWorld.SnipeDeviation = false;   // DC2: the Zod CPU checks run Zod exact
+            bool snipeDeviation = ZWorld.SnipeDeviation; ZWorld.SnipeDeviation = false;   // DC2: the standard CPU checks run Zod exact
             bool vetDev = ZWorld.VeteranDeviation; ZWorld.VeteranDeviation = false;         // veterancy_v1 DV12: Zod has no ranks
             using var strikeGroupsHold = ZWorld.StrikeGroupsOff();                          // DV107: the computer's own checks measure the engine's computer, no strike groups (a Play session leaves the switch on); put back when this method ends
             using var cpuShuttleHold = ZWorld.CpuShuttleOff();                              // DV138: nor its shuttle plan (a Play session leaves the switch on); put back when this method ends
@@ -102,7 +102,7 @@ namespace GarisKomando.EditorTools
 
             var sb = new StringBuilder();
             int pass = rows.Count(r => r.pass);
-            sb.AppendLine("# GarisKomando bot checks (Zod CPU player)");
+            sb.AppendLine("# GarisKomando bot checks (standard CPU player)");
             sb.AppendLine();
             sb.AppendLine($"Generated {DateTime.Now:yyyy-MM-dd HH:mm} by `GarisKomando/Run Bot Checks` (headless Zod sim, 100 Hz ticks). **{pass}/{rows.Count} PASS**. " +
                           "Source: zbot.cpp / zbot_events.cpp, research zod_controls_ui_ai.md section 6.");

@@ -5,8 +5,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// DV152, version 1.3, level 7 "Pyro Technics": robots can walk into lava, but only when the player sends them, and it melts them.
-    ///   Zod        a lava tile is an Impassable tile like a cliff (volcanic.tileinfo); nobody ever enters it, it does no harm (the Z wiki: lava
-    ///              is "not actually hazardous to your units, but impassable"). That stays true for vehicles, for the computer player and
+    ///   Base       lava blocks movement like a cliff. The tile stays impassable for vehicles, the computer player and
     ///              for the path finder: the map keeps every lava tile as class Impassable (Resources/GarisKomando/Maps/L07_grid.json, "lava").
     ///   in         a click on a lava tile means walk in. A robot squad of a HUMAN team ordered (MOVE, also a Shift-queued one) onto a lava tile walks to the shore
     ///              spot of its own ground with the least way: its walk on dry ground (a walking map of the robot grid) + the wade to that tile (LavaShore), a

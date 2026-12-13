@@ -207,7 +207,7 @@ namespace GarisKomando
                         }
                     }
                 foreach (var (t, sub) in new (string t, string sub)[] { (OzUePlan.SavedToast, OzUeFiles.FileName), ("PATH COPIED", OzUeFiles.Shown(OzUeFiles.FilePath)), (OzUePlan.ResetDone, null),
-                                                                      (OzUePlan.NothingToReset, null), (OzUeSets.UnitToast("missile_cannon", "CUSTOM = ZODENGINE VALUES"), null) })
+                                                                      (OzUePlan.NothingToReset, null), (OzUeSets.UnitToast("missile_cannon", "CUSTOM = CLASSIC VALUES"), null) })
                 {
                     float w = Mathf.Ceil(m(t, 12f, 0.12f) + 2f * OzUeToast.PadX + 2f);
                     if (sub != null) w = Mathf.Ceil(w + OzUeToast.SubGap + m(sub, OzUeToast.SubSize, 0f));             // 1.2 item 109: the small part beside the caps

@@ -16,7 +16,7 @@ namespace GarisKomando
     ///                         value in the Unit editor's own units: s, HP, m, m/s, %; invariant culture, round trip), the same format
     ///                         as the editor's own working copy oz_ue_custom; a unit or a stat it does not name keeps GarisKomando's value;
     ///  oz_ue_profile_name     the Custom stats' name ("My custom stats", or the name of a loaded file);
-    ///  oz_ue_profile_base     the set the values were based on (0 GarisKomando, 1 ZodEngine, 2 Z-Wiki);
+    ///  oz_ue_profile_base     the set the values were based on (0 GarisKomando, 1 Classic, 2 Retro);
     ///  oz_ue_profile_changed  how many of its values differed from GarisKomando's own numbers when it was saved (0 = it plays as GarisKomando).
     /// A level start reads it with Values() (the editor's units by stat index, NaN where it names nothing) and builds its rule rows the
     /// way the playground does (View/OzUeStatsApply.cs Make, then ApplyToWorld). The working copy oz_ue_custom (written a second after
@@ -97,7 +97,7 @@ namespace GarisKomando
         {
             PlayerPrefs.SetString(KeyValues, text ?? "");
             PlayerPrefs.SetString(KeyName, string.IsNullOrEmpty(name) ? OzUeSets.DefaultName : name);
-            PlayerPrefs.SetInt(KeyBase, basedOn == UeSet.ZodEngine || basedOn == UeSet.ZWiki ? (int)basedOn : 0);
+            PlayerPrefs.SetInt(KeyBase, basedOn == UeSet.Classic || basedOn == UeSet.Retro ? (int)basedOn : 0);
             PlayerPrefs.SetInt(KeyChanged, Math.Max(0, changed));
             PlayerPrefs.Save();
             Writes++;

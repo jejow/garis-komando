@@ -29,7 +29,7 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV152", change = "Level 7 lava: a click on lava sends a robot in, it burns, glows redder and melts if it stays; left alone it walks out after 5 s",
-                zod = "a lava tile is an Impassable tile (volcanic.tileinfo): nobody enters it and it does no harm (the original game: lava is impassable, not hazardous)",
+                zod = "a lava tile is an Impassable tile (volcanic.tileinfo): nobody enters it and it does no harm (standard rules: lava is impassable, not hazardous)",
                 gariskomando = "Sim/ZWorld.Lava.cs: the map keeps every lava tile Impassable (vehicles, the computer and the path finder never go in); a click on a lava tile means walk in: a human team's robot walks to the shore " +
                         "spot with the least way (dry walk + wade), then straight in (Zod's FORCE_MOVE, never through a rock, building or cliff tile), each robot to its own lava tile; in lava it walks at 0.7 and loses MaxHealth / 12 (rounded up) after " +
                         "each whole second, a fire hit: a full-health robot melts 12 s after it stepped in; an order takes it out at the shore with the least way to the goal, forward over the lava when that is shorter, never on a way it would melt on; " +

@@ -1,5 +1,5 @@
 // 1.2 item 6, View/OzUnitEditor.cs: module P3's counted checks (OzUeStatsRoot.SelfCheck): run in edit mode by the editor menu
-// "2 Counted Check" and in Play by the proof. The sets (20 units x 14 stats, the cell kinds, the shipped ZodEngine / Z-Wiki data), how
+// "2 Counted Check" and in Play by the proof. The sets (20 units x 14 stats, the cell kinds, the shipped Classic / Retro data), how
 // every value reaches the Sim, a set's plan (GarisKomando leaves every row exactly as parsed), and the layouts at the canvas sizes of DESIGN_SPEC
 // 2.1: the box's place, no stat name cut (TextMeshPro's preferred width against its cell), no text under 11 u, everything inside the canvas.
 using System;
@@ -70,7 +70,7 @@ namespace GarisKomando
             Check(bad == 0, "every editable value has an GarisKomando number and every value nothing can edit is n/a or no roll (" + bad + " wrong)");
             Check(fixedNoRule == 0, "every value fixed by a rule names the rule (" + fixedN + " fixed, " + editable + " editable)");
             var sh = OzUeSets.Shipped;
-            Check(sh != null && sh.error == null, "the shipped ZodEngine / Z-Wiki sets load (Resources/" + OzUeSetData.ResourcePath + ".json)" + (sh != null && sh.error != null ? ": " + sh.error : ""));
+            Check(sh != null && sh.error == null, "the shipped Classic / Retro sets load (Resources/" + OzUeSetData.ResourcePath + ".json)" + (sh != null && sh.error != null ? ": " + sh.error : ""));
             if (sh != null)
             {
                 int zin = 0, win = 0;
@@ -79,7 +79,7 @@ namespace GarisKomando
                     if (sh.zod[id][0].kind != UeCellKind.NotInSet) zin++;
                     if (sh.wiki[id][0].kind != UeCellKind.NotInSet) win++;
                 }
-                Check(zin == 17 && win == 17, "ZodEngine and Z-Wiki list the 17 units of Z (electrobot, heroes and shuttle are GarisKomando only): " + zin + " / " + win);
+                Check(zin == 17 && win == 17, "Classic and Retro list the 17 base units (electrobot, heroes and shuttle are GarisKomando only): " + zin + " / " + win);
                 Check(sh.values >= 300, "the shipped sets hold their numbers (" + sh.values + " values)");
             }
             // a plan of GarisKomando changes no row of the game's own parse; the plan's table is the GarisKomando table
@@ -93,21 +93,21 @@ namespace GarisKomando
                     if (a.kind != b.kind || (a.HasNumber && !OzUeLiveStats.Same(a.value, b.value))) diff++;
                 }
             Check(diff == 0, "with GarisKomando in use the playground uses exactly the GarisKomando column (" + diff + " cells differ)");
-            // ZodEngine's plan: every editable ZodEngine number is what the playground then uses (the tough's slower-rocket rule inverted)
-            var zplan = OzUeStatsApply.Make(OzUeSets.D.settingsText, r, oz, (id, st) => { var c = OzUeSets.Cell(id, st, UeSet.ZodEngine); return c.HasNumber ? c.value : double.NaN; });
+            // Classic's plan: every editable Classic number is what the playground then uses (the tough's slower-rocket rule inverted)
+            var zplan = OzUeStatsApply.Make(OzUeSets.D.settingsText, r, oz, (id, st) => { var c = OzUeSets.Cell(id, st, UeSet.Classic); return c.HasNumber ? c.value : double.NaN; });
             int zd = 0, zn = 0;
             foreach (var id in OzUeLiveStats.Units)
                 for (int i = 0; i < 13; i++)
                 {
                     var st = (UeStat)i;
                     if (!OzUeLiveStats.Editable(OzUeLiveStats.Route(id, st, r, out _))) continue;
-                    var c = OzUeSets.Cell(id, st, UeSet.ZodEngine);
+                    var c = OzUeSets.Cell(id, st, UeSet.Classic);
                     if (!c.HasNumber) continue;
                     zn++;
                     var p = zplan.table[id][i];
-                    if (!p.HasNumber || !OzUeSets.SameShown(st, OzUeLiveStats.Clamp(id, st, c.value), p.value)) { zd++; if (zd <= 5) log.Append("     ZodEngine ").Append(id).Append(' ').Append(OzUeLiveStats.Def(st).key).Append(": set ").Append(c.value).Append(", in play ").Append(p.value).Append('\n'); }
+                    if (!p.HasNumber || !OzUeSets.SameShown(st, OzUeLiveStats.Clamp(id, st, c.value), p.value)) { zd++; if (zd <= 5) log.Append("     Classic ").Append(id).Append(' ').Append(OzUeLiveStats.Def(st).key).Append(": set ").Append(c.value).Append(", in play ").Append(p.value).Append('\n'); }
                 }
-            Check(zd == 0, "ZodEngine in use: the playground uses its " + zn + " editable values (" + zd + " differ)");
+            Check(zd == 0, "Classic in use: the playground uses its " + zn + " editable values (" + zd + " differ)");
             var tree = OzUeSets.CustomToTree() as Dictionary<string, object>;
             bool tok = tree != null && tree.ContainsKey("name") && tree.ContainsKey("based_on") && tree.ContainsKey("changed") && tree["fields"] is Dictionary<string, object> f && f.Count == 13 && tree["units"] is Dictionary<string, object> u && u.Count >= 19;
             Check(tok, "the Custom values give the saved file's keys (name, based_on, changed, 13 fields, the units)");

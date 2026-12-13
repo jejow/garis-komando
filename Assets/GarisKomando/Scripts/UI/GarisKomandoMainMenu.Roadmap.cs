@@ -16,10 +16,10 @@ namespace GarisKomando
 
         const string RoadmapHead =
             "<align=center><size=60><b><cspace=0.06em><color=#F4F2EA>ROADMAP</color></cspace></b></size>\n" +
-            "<size=4>\n</size><size=13><cspace=0.24em><color=#F2B84B>30TH ANNIVERSARY  ·  1996 – 2026</color></cspace></size></align>";
+            "<size=4>\n</size><size=13><cspace=0.24em><color=#F2B84B>GARIS KOMANDO</color></cspace></size></align>";
         const string RoadmapIntro =
-            "<align=center><size=20><color=#F4F2EA>GarisKomando is a non-commercial, faithful fan remake celebrating the 30th anniversary of Z.</color></size>\n" +
-            "<size=10>\n</size><size=18><color=#C8CABF>It is a self-funded solo fan project made for the love of the original, so progress is slower than we would like.</color></size></align>";
+            "<align=center><size=20><color=#F4F2EA>Planned maps, units and game modes</color></size>\n" +
+            "<size=10>\n</size><size=18><color=#C8CABF>Priorities may change after playtesting.</color></size></align>";
         const string RoadmapListHead = "<align=center><size=13><cspace=0.24em><color=#F2B84B>LONG-TERM ROADMAP (2-3 YEARS)</color></cspace></size></align>";
         static readonly string[] RoadmapItems =
         {
@@ -32,7 +32,7 @@ namespace GarisKomando
             "The remaining classic maps restored",
         };
         const string RoadmapFoot =
-            "<align=center><size=20><color=#F4F2EA>Your support, feedback and bug reports help the community remake grow - thank you!</color></size></align>";
+            "<align=center><size=20><color=#F4F2EA>Thank you for sharing feedback and reporting bugs!</color></size></align>";
 
         static string RoadmapBullets()
         {
@@ -64,7 +64,7 @@ namespace GarisKomando
             roadmapRt.gameObject.SetActive(true);                                                            // built while active: TMP measures wrapped text right
             Hud.Plate(roadmapRt, "lg", head, OzUi.Amber, null, true);
             Hud.Label(roadmapRt, "Title", "ROADMAP", 16, OzUi.Ink, 0.16f).At(pad, 15);
-            Hud.Label(roadmapRt, "Sub", "FREE · NON-COMMERCIAL · FAN REMAKE", 9, OzUi.Muted, 0.2f, OzStyle.Plain).At(W - pad, 18, OzH.R, false, 420);
+            Hud.Label(roadmapRt, "Sub", "DEVELOPMENT PLANS", 9, OzUi.Muted, 0.2f, OzStyle.Plain).At(W - pad, 18, OzH.R, false, 420);
             rmView = Hud.Node("View", roadmapRt).Place(new OzRect(pad, head + 16, W - 2 * pad - 14, H - head - 16 - 40));
             rmView.gameObject.AddComponent<RectMask2D>();
             rmContent = Hud.Node("Content", rmView);

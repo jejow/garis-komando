@@ -207,7 +207,7 @@ namespace GarisKomando
             }
             Verdict("materials", matsOk, mats.ToString());
 
-            // open ground picked offline from the Zod grids (refs/zod_maps/*_grid.json: a 13 x 9 tile window with no building, cannon,
+            // open ground picked from the level grids (a 13 x 9 tile window with no building, cannon,
             // unit, water or rock and at most one map item; L02 has exactly one, 20,37). Run 1 stood in the decorative creek and
             // under the HUD, run 2 (by the forts) inside the fort. Every posed unit has AttackRadius 0 and Damage 0: nobody fights.
             int ax = g.level == "L02" ? 20 : 92, ay = g.level == "L02" ? 37 : 57;

@@ -31,10 +31,10 @@ namespace GarisKomando
             return 1 + (System.Guid.NewGuid().GetHashCode() & int.MaxValue) % 999999;
         }
 
-        [Tooltip("Zod CPU players (zbot.cpp). Z: the player is red, the CPU is blue; both on = bot vs bot")] public bool blueBot = true, redBot = false;
+        [Tooltip("standard CPU players (zbot.cpp). Z: the player is red, the CPU is blue; both on = bot vs bot")] public bool blueBot = true, redBot = false;
         [Tooltip("CPU strength vs the human: Normal = the Zod bot 1:1, Easy = GarisKomando handicap. PlayerPrefs oz_difficulty (0/1) overrides; bot vs bot is always Normal")]
         public ZBotDifficulty difficulty = ZBotDifficulty.Normal;
-        [Tooltip("Easy / Medium / Hard: CPU handicap, the player's unit unlocks and the L02 head start. Hard = the Zod CPU and build lists, plus a missile cannon on each fort")]
+        [Tooltip("Easy / Medium / Hard: CPU handicap, the player's unit unlocks and the L02 head start. Hard = the standard CPU and build lists, plus a missile cannon on each fort")]
         public GameDifficulty gameDifficulty = GameDifficulty.Hard;
         /// <summary>
         /// Mayhem set in the inspector). View only: gameDifficulty stays Hard, so every rule, the computer, the shuttle box, the tech bonus

@@ -10,8 +10,8 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// Z parity against constants copied from the Zod source (refs/zod_engine; judge audit
-    /// measured on a REAL-time clock through ZGame.Advance (the game's own sim clock) at the scenes' serialized gameSpeed,
+    /// Checks the baseline constants against elapsed time
+    /// measured on a real-time clock through ZGame.Advance (the game's own sim clock) at the scenes' serialized gameSpeed,
     /// so a leftover 2x/4x, a per-frame/per-tick unit mix-up or a wrong px-to-metre scale fails here even when the
     /// sim-time rows above pass. Also checks the camera framing, the Zod client shot cadence and the projectile flight.
     /// </summary>

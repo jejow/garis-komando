@@ -7,7 +7,7 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// Level 18's twelve Zod map objects 14 (the original Z map's destroyable cover blocks beside its flags, factories, guns and bridgeheads:
+    /// Level 18's twelve objects of type 14 (destructible cover blocks beside its flags, factories, guns and bridgeheads:
     /// Sim map items that block their tile and direct fire, worn down by explosives, a debris missile when one dies) are drawn as sandbag
     /// positions from the approved SandbagsV2 kit (level 17's bags, atlas and material), built under each map_object14_x_y by
     /// Editor/OzL18SandbagNests.cs: a front wall toward the other side of the river and two side walls, open at the back. Before this kit they

@@ -123,7 +123,7 @@ namespace GarisKomando
         {
             if (!radarDotsSwitch) return "DV33's switch is off (PlayerPrefs oz_radar_dots 0: every unit and every bar shown)";
             if (unitEditor) return "the Unit editor";
-            if (zodExact) return "'Zod exact' (the Zod Engine shows an enemy's health on mouse-over with no radar)";
+            if (zodExact) return "'Zod exact' (standard rules show an enemy's health on mouse-over with no radar)";
             if (!humanSide) return "no human side (a computer match)";
             return null;
         }

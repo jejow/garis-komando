@@ -50,9 +50,8 @@ namespace GarisKomando.Sim
     }
 
     /// <summary>
-    /// DV91 to DV94, level 16 "Jungle": crocodiles in the swamp. The original engine has no crocodile (refs/zod_engine/src: the only
-    /// hits are the missile cannon's "crockets"; the 1996 game's bite sound ships unused), so everything here is a deliberate GarisKomando rule,
-    /// built like the run-over rule (ZWorld.RunOver.cs): its own switches, its own clock, counters, no random call.
+    /// DV91 to DV94, level 16 "Jungle": crocodiles in the swamp. Like the run-over rule (ZWorld.RunOver.cs),
+    /// this rule uses its own switches, clock and counters. It makes no random calls.
     /// <para>DV91 THE BITE. Crocodiles live at fixed places of the level table (ZCrocData) and only ever on water that is theirs:
     /// "free water" of a point = its distance to the nearest tile that is not swamp (anything that closes a tile in the water counts as
     /// shore: bridge, ruin, rock, tree) less 1 m for the rounded pool outlines, and never more than the distance to the nearest place

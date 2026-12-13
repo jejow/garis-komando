@@ -32,7 +32,7 @@ namespace GarisKomando
     }
 
     /// <summary>Inter Tight ExtraBold from the kit, the only UI font; Unity's built-in runtime font before the kit
-    /// is imported. No OS fonts (they break the open-source build and the look).</summary>
+    /// is imported. OS fonts can vary by platform.</summary>
     public static class HudFonts
     {
         public static Font Display => OzKit.Font ? OzKit.Font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");

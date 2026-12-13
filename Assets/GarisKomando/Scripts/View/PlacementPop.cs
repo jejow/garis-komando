@@ -20,7 +20,7 @@ namespace GarisKomando
     /// View only: it reacts to the sim's CannonPlaced / Sniped events (RulesView / CombatView) and never writes sim state, so the
     /// sim stays deterministic. CannonPlaced is only emitted by ZWorld.PlaceCannon (a stored cannon placed from a building), so
     /// map-load cannons and robots leaving a cannon never pop. Both teams get it (the event carries no team rule); note that the
-    /// Zod CPU (and GarisKomando's ZBot, ported from it) never places stored cannons.
+    /// standard CPU never places stored cannons.
     ///
     /// The scale pop is applied only while the cameras render (beginCameraRendering -> endCameraRendering, like GarisKomandoFxShake):
     /// game logic always sees the model's real scale, so UnitView's tower sizing (localScale x .72 on a fort pad), BoardingView's

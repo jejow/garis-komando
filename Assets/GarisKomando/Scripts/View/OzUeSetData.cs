@@ -1,9 +1,6 @@
-// 1.2 item 6, View/OzUnitEditor.cs: the shipped ZodEngine and Z-Wiki stats sets (Resources/GarisKomando/UnitEditor/unit_stat_sets.json, made by
-// the kit tool tools/p3_build_sets.py). ZodEngine ships as the Zod engine's own rule-table rows (its default settings, the 17 units of Z),
-// turned into player units here by the SAME code as the GarisKomando set (OzUeLiveStats.Cells) with every GarisKomando rule off, so the two sets differ
-// only where the rules differ. Z-Wiki ships as the fan wiki's numbers of the original Z in engine units. Plus the short notes per value
-// (the wiki's own words, how GarisKomando plays it, the kind of difference). Read with the engine's JsonUtility, as the Sim reads its maps; no
-// other UnityEngine use (the kit's headless check reads it too).
+// The Classic set uses the base simulation with optional adjustments disabled.
+// Retro supplies alternate stat values and notes. Both use the existing JSON keys
+// so saved profiles and the data imported by Unity remain compatible.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -17,8 +14,8 @@ namespace GarisKomando
     {
         public string format;
         public int version;
-        public string[] stats;          // the keys of the Z-Wiki value arrays, in their order (build, squad, hp, ...)
-        public string[] zod_fields;     // the rule-table fields of the ZodEngine rows, in their order (group_amount, move_speed, ...)
+        public string[] stats;          // the keys of the Retro value arrays, in their order (build, squad, hp, ...)
+        public string[] zod_fields;     // the rule-table fields of the Classic rows, in their order (group_amount, move_speed, ...)
         public UeSetUnit[] units;
     }
 
@@ -26,8 +23,8 @@ namespace GarisKomando
     public sealed class UeSetUnit
     {
         public string id;
-        public double[] zod_row;        // the Zod engine's rule-table row of this unit; empty = not in ZodEngine
-        public string[] wiki;           // one text per stat key: a number, "na", "noroll" or "" (not listed); empty = not in Z-Wiki
+        public double[] zod_row;        // the base simulation's rule-table row of this unit; empty = not in Classic
+        public string[] wiki;           // one text per stat key: a number, "na", "noroll" or "" (not listed); empty = not in Retro
         public UeSetNote[] notes;
     }
 
@@ -37,7 +34,7 @@ namespace GarisKomando
         public string stat, wiki, play, diff;
     }
 
-    /// <summary>One value's notes: the Z-Wiki's own words, how GarisKomando plays it, the kind of difference.</summary>
+    /// <summary>One value's notes: the alternate values, how GarisKomando plays it, the kind of difference.</summary>
     public sealed class UeNote { public string wiki, play, diff; }
 
     public static class OzUeSetData
@@ -49,7 +46,7 @@ namespace GarisKomando
         {
             public readonly Dictionary<string, UeCell[]> zod = new Dictionary<string, UeCell[]>(), wiki = new Dictionary<string, UeCell[]>();
             public readonly Dictionary<string, Dictionary<UeStat, UeNote>> notes = new Dictionary<string, Dictionary<UeStat, UeNote>>();
-            /// <summary>The Zod engine's rows as a settings text (the checks compare them with the game's own rows).</summary>
+            /// <summary>The base simulation's rows as a settings text (the checks compare them with the game's own rows).</summary>
             public string zodSettings = "";
             public string error;
             public int values;
@@ -68,7 +65,7 @@ namespace GarisKomando
                 if (s.error == null) s.error = "not a stats sets file";
                 f = null;
             }
-            // ---- ZodEngine: the rows as a settings text, parsed like the game's own (ZSettings.Parse: C atoi for the int fields, the censor)
+            // ---- Classic: the rows as a settings text, parsed like the game's own (ZSettings.Parse: C atoi for the int fields, the censor)
             var sb = new StringBuilder(4096);
             var inZod = new HashSet<string>();
             if (f != null)
@@ -80,9 +77,9 @@ namespace GarisKomando
                         sb.Append("unit.").Append(u.id).Append('.').Append(f.zod_fields[i]).Append('=').Append(u.zod_row[i].ToString("R", CultureInfo.InvariantCulture)).Append('\n');
                 }
             s.zodSettings = sb.ToString();
-            var zs = ZMissileBuildTime.ParseZod(s.zodSettings);                      // DV147 / DV170 / 1.5 DV191: the ZodEngine set reads Zod's mech, Zod's gatling and Zod's missile cannon build time whatever the switches (Sim/ZMechHp.cs, Sim/ZGatlingBuff.cs, Sim/ZMissileBuildTime.cs)
+            var zs = ZMissileBuildTime.ParseZod(s.zodSettings);                      // DV147 / DV170 / 1.5 DV191: the Classic set reads Zod's mech, Zod's gatling and Zod's missile cannon build time whatever the switches (Sim/ZMechHp.cs, Sim/ZGatlingBuff.cs, Sim/ZMissileBuildTime.cs)
             var zr = UeRules.ZodRules();
-            // ---- Z-Wiki: value texts by the file's stat keys
+            // ---- Retro: value texts by the file's stat keys
             var keys = new UeStat[f != null ? f.stats.Length : 0];
             var known = new bool[keys.Length];
             for (int i = 0; i < keys.Length; i++) known[i] = OzUeLiveStats.TryKey(f.stats[i], out keys[i]);

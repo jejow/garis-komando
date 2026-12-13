@@ -393,10 +393,10 @@ namespace GarisKomando
             ZObject r = Leader(dr), b = Leader(db);
             if (r == null || b == null) { Check(false, "5 a red and a blue grunt drop (" + dr.why + " / " + db.why + ")"); yield break; }
             int hp0 = r.MaxHealth, dm0 = r.Damage;
-            OzUeSets.Use(UeSet.ZWiki); yield return 4;
-            var wh = OzUeSets.Cell("grunt", UeStat.Health, UeSet.ZWiki); var wd = OzUeSets.Cell("grunt", UeStat.Damage, UeSet.ZWiki);
+            OzUeSets.Use(UeSet.Retro); yield return 4;
+            var wh = OzUeSets.Cell("grunt", UeStat.Health, UeSet.Retro); var wd = OzUeSets.Cell("grunt", UeStat.Damage, UeSet.Retro);
             bool changed = wh.HasNumber && wd.HasNumber && Math.Abs(r.MaxHealth - wh.value) <= 1 && Math.Abs(b.MaxHealth - wh.value) <= 1 && Math.Abs(r.Damage - wd.value) <= 1 && Math.Abs(b.Damage - wd.value) <= 1;
-            Check(changed, "5 Z-Wiki in use: a live red and a live blue grunt take max HP " + r.MaxHealth + " / " + b.MaxHealth + " and damage " + r.Damage + " / " + b.Damage + " (the set's " + wh.value + " / " + wd.value + "; GarisKomando " + hp0 + " / " + dm0 + ")");
+            Check(changed, "5 Retro in use: a live red and a live blue grunt take max HP " + r.MaxHealth + " / " + b.MaxHealth + " and damage " + r.Damage + " / " + b.Damage + " (the set's " + wh.value + " / " + wd.value + "; GarisKomando " + hp0 + " / " + dm0 + ")");
             OzUeSets.Use(UeSet.GarisKomando); yield return 4;
             Check(r.MaxHealth == hp0 && r.Damage == dm0 && b.MaxHealth == hp0 && b.Damage == dm0, "5 GarisKomando again: exactly " + hp0 + " HP and " + dm0 + " damage on both");
             // a Custom value typed through the number box

@@ -7,8 +7,8 @@ namespace GarisKomando.Sim
     /// little faster than it drives anyway and runs him over (the run-over rule DV65, Sim/ZWorld.RunOver.cs: the hull's hit knocks him
     /// down and takes a quarter of his health, driving on over him squashes him). Weak robots (Grunts, Psychos, Pyros) are shot as
     /// before, unless one is CLOSE: that one is run over too. When the charge is over (the robot dead, lost or out of reach) the jeep
-    /// drives back to the spot where it began, unless it has an order to go on with or was given a new one. The Zod engine has no
-    /// run-over and no charge (refs/zod_engine/src: no crush code), so this is an GarisKomando deviation; every number below is GarisKomando's.
+    /// drives back to the spot where it began, unless it has an order to go on with or was given a new one. The base simulation has no
+    /// run-over or charge behaviour. The values below control both actions.
     /// <para>WHO: a crewed jeep of any team, player or computer (never the APC, the tanks, the crane or the missile launcher). WHOM: an
     /// enemy robot ON FOOT on the map (never a robot inside a vehicle, gun, fort or building, a fort's roof defender, nor one walking into
     /// a building or through the fort door). STRONG = <see cref="ChargeStrong"/>: Toughs, Lasers, Electrobots, Snipers and every hero

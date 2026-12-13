@@ -14,7 +14,7 @@ namespace GarisKomando.EditorTools
     /// [Garis Komando V1.4 gatling buff] PASS n/n. The check sets the rule's switch itself (on as View/ZGame.cs does at a level start, off as
     /// in 'Zod exact') on top of the counted checks' usual game switches, and puts it back.
     ///  S  the settings: off = Zod's gatling (120 px, 0.003976, 39 HP a hit); on = 132 px (16.5 m) and 0.003976 x 1.15 = 0.0045724 (45 HP a
-    ///     hit); every other field of the gatling unchanged; the Zod hold and the ZodEngine parse read Zod's gatling with the switch on;
+    ///     hit); every other field of the gatling unchanged; the Zod hold and the Classic parse read Zod's gatling with the switch on;
     ///  O  every other unit type: every settings field, and the weapon of a unit made from it, the same off and on (the jeep's gun and the
     ///     Electrobot's tesla gatling included); a gatling made in a world: 120 / 39 off, 132 / 45 on;
     ///  R  the reach: a crewed gatling and one still enemy grunt at 100 to 140 px on flat ground: engaged up to 120 px off, up to 132 px on;
@@ -24,7 +24,7 @@ namespace GarisKomando.EditorTools
     ///     1 / 1.15 of them; shots and seconds shrink alike; with the target's driver snipable as in the game (the jeep, the light tank) the
     ///     snipe part keeps its own DC2 numbers and is shown only;
     ///  D  the same scripted fight twice: the same ticks, hits and events;
-    ///  U  the Unit editor's stats code: its GarisKomando set shows 16.5 m / 45 with the switch on, 15 m / 39 off; its ZodEngine set Zod's gatling with
+    ///  U  the Unit editor's stats code: its GarisKomando set shows 16.5 m / 45 with the switch on, 15 m / 39 off; its Classic set Zod's gatling with
     ///     the switch on; its notes for the gatling's damage and range (unit_stat_sets.json, the tooltip's 'GarisKomando in play' and 'Difference')
     ///     say what GarisKomando plays, as DV147's mech note does;
     ///  L  the battlefield screen's check of the saved Custom profile (View/OzLevelStats.cs RulesAsLevelStart, as UI/GarisKomandoMainMenu.UnitStats.cs
@@ -88,7 +88,7 @@ namespace GarisKomando.EditorTools
                 back = mid && ZWorld.GatlingBuffDeviation;
             }
             Check(r1 == ZodRadius && r2 == ZodRadius && Same(d1, ZodDamage) && Same(d2, ZodDamage) && back,
-                $"with the switch on, the Zod hold (ZWorld.GatlingBuffOff, the parity's Zod rows) and the ZodEngine parse (ZGatlingBuff.ParseZod, the Unit editor's ZodEngine set) read Zod's gatling: {r1} / {r2} px; the switch is on again after each");
+                $"with the switch on, the Zod hold (ZWorld.GatlingBuffOff, the parity's Zod rows) and the Classic parse (ZGatlingBuff.ParseZod, the Unit editor's Classic set) read Zod's gatling: {r1} / {r2} px; the switch is on again after each");
         }
 
         // ------------------------------------------------------------------------------------------------ O
@@ -292,14 +292,14 @@ namespace GarisKomando.EditorTools
             using (Rule(false)) { var oz = OzUeLiveStats.Table(ZSettings.Parse(settings), rules); r0 = oz[ZGatlingBuff.Type][(int)UeStat.Range].value; d0 = oz[ZGatlingBuff.Type][(int)UeStat.Damage].value; }
             Check(r1 == NewRadius / 8.0 && d1 == NewHit && r0 == ZodRadius / 8.0 && d0 == ZodHit,
                 $"the Unit editor's GarisKomando set (its default stats, the gatling's card): on {F(r1, "0.0")} m / {d1} HP a hit, off ('Zod exact') {F(r0, "0.0")} m / {d0}");
-            if (statSets == null) { Info("the stats sets file (unit_stat_sets.json) was not given: its ZodEngine set not checked"); return; }
+            if (statSets == null) { Info("the stats sets file (unit_stat_sets.json) was not given: its Classic set not checked"); return; }
             using (Rule(true))
             {
                 var sets = OzUeSetData.Parse(statSets);
                 bool has = sets.zod.TryGetValue(ZGatlingBuff.Type, out var z) && z[(int)UeStat.Range].HasNumber;
                 double zr = has ? z[(int)UeStat.Range].value : -1, zd = has ? z[(int)UeStat.Damage].value : -1;
                 Check(sets.error == null && zr == ZodRadius / 8.0 && zd == ZodHit && ZWorld.GatlingBuffDeviation,
-                    $"its ZodEngine set with the switch on: the gatling {F(zr, "0.0")} m / {zd} HP a hit (Zod's){(sets.error != null ? "; " + sets.error : "")}");
+                    $"its Classic set with the switch on: the gatling {F(zr, "0.0")} m / {zd} HP a hit (Zod's){(sets.error != null ? "; " + sets.error : "")}");
                 UeNote nd = null, nr = null;
                 if (sets.notes.TryGetValue(ZGatlingBuff.Type, out var gn)) { gn.TryGetValue(UeStat.Damage, out nd); gn.TryGetValue(UeStat.Range, out nr); }
                 const string OnPurpose = "GarisKomando changed it on purpose";

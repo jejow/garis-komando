@@ -9,8 +9,8 @@
 //    working copy, autosaved) until they are saved, or dropped by GO WITHOUT SAVING.
 //  * RESET STATS: every Custom value back to GarisKomando's own numbers, the field on GarisKomando, the saved profile removed (the file is not touched).
 //  * The words: a picked unit's name label "LASER  1868 / 2027 HP  ·  CUSTOM", the hover card's foot, the toast after an edit, the
-//    inspector's line by the Custom column. A unit the set in use does not list (the Electrobot, the heroes, the shuttle in ZodEngine
-//    and Z-Wiki) runs on GarisKomando's values, and its words say so.
+//    inspector's line by the Custom column. A unit the set in use does not list (the Electrobot, the heroes, the shuttle in Classic
+//    and Retro) runs on GarisKomando's values, and its words say so.
 using System.Collections.Generic;
 using GarisKomando.Sim;
 using UnityEngine;
@@ -155,7 +155,7 @@ namespace GarisKomando
         public static UeSet RunningFor(string id, out bool fallback)
         {
             var s = InUse; fallback = false;
-            if ((s == UeSet.ZodEngine || s == UeSet.ZWiki) && id != null && OzUeLiveStats.Known(id) && Cell(id, UeStat.Health, s).kind == UeCellKind.NotInSet) { fallback = true; return UeSet.GarisKomando; }
+            if ((s == UeSet.Classic || s == UeSet.Retro) && id != null && OzUeLiveStats.Known(id) && Cell(id, UeStat.Health, s).kind == UeCellKind.NotInSet) { fallback = true; return UeSet.GarisKomando; }
             return s;
         }
 
@@ -164,10 +164,10 @@ namespace GarisKomando
 
         static int TagKey(string id, out UeSet run, out bool fallback) { run = RunningFor(id, out fallback); return (int)InUse * 2 + (fallback ? 1 : 0); }
 
-        /// <summary>A set's name in the world labels' capitals: GARISKOMANDO, ZODENGINE, Z-WIKI, CUSTOM.</summary>
+        /// <summary>A set's name in the world labels' capitals: GARISKOMANDO, CLASSIC, RETRO, CUSTOM.</summary>
         public static string Caps(UeSet set) => Name(set).ToUpperInvariant();
 
-        /// <summary>The picked unit's name label's tail: "  ·  CUSTOM" in the set's colour ("  ·  GARIS KOMANDO (NOT IN Z-WIKI)" for a unit that set
+        /// <summary>The picked unit's name label's tail: "  ·  CUSTOM" in the set's colour ("  ·  GARIS KOMANDO (NOT IN RETRO)" for a unit that set
         /// does not list); cached, no new string per frame.</summary>
         public static string LabelTag(string id)
         {
@@ -198,7 +198,7 @@ namespace GarisKomando
             return OzUePlan.EditToast(UnitName(id), StatName(st), v + (unit.Length > 0 ? " " + unit : ""), st == UeStat.Squad, st == UeStat.Build, back, Name(CustomBase), EditSwitched);
         }
 
-        /// <summary>The toast of a whole unit's Custom values changed in the inspector ("Custom from ZodEngine", Reset unit).</summary>
+        /// <summary>The toast of a whole unit's Custom values changed in the inspector ("Custom from Classic", Reset unit).</summary>
         public static string UnitToast(string id, string what) => OzUePlan.UnitToast(UnitName(id), what, EditSwitched);
     }
 }

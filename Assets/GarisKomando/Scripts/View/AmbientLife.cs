@@ -21,7 +21,7 @@ namespace GarisKomando
     /// Destructible: an explosion (FxManager.Exploded) or a shot (sim Hitscan segment) that reaches a critter kills it: the bird
     /// tumbles down trailing feathers (thud and feathers on land, a splash on water), the worm bursts in goo, sand clods and
     /// dust. It stays gone for minutes, then a new one comes (birds fly in from the map edge).
-    /// Zod parity for the behaviour (refs/zod_engine/src/abird.cpp, ahutanimal.cpp): birds wander in slow turns with height
+    /// Birds wander in slow turns with height
     /// changes and call every 15 + rand 5 s with a 1-in-3 chance; hut animals come out, walk / look and go home.
     /// Deterministic: every critter has its own seeded System.Random, so the same map looks the same every run.
     /// Perf: 13 critters max, one manual PlayableGraph each (evaluated only when on screen), no per-frame allocations.

@@ -102,7 +102,7 @@ namespace GarisKomando.Sim
         /// (Zod layer: the side is only preferred for 1 s, the other side is still tried and units weave left-right).</summary>
         internal bool SideCommitted(ZObject a, ZPathState s, double deg) => (SettleFor(a) || ZoneVehicleCommit(a)) && W.Time < s.sideUntil && Math.Sign(deg) != s.sideSign;
 
-        /// <summary>Version 1.1 fix (no rule of the original game: Zod has no unit spacing). The live rules (zones: river banks,
+        /// <summary>Version 1.1 fix (no rule of the base game: Zod has no unit spacing). The live rules (zones: river banks,
         /// bridges, bottlenecks, and every group order that ends at one) only PREFER the last side for 1 s and still try the other
         /// one. A vehicle held between another unit's spacing and a shore (water is a wall for vehicles: the box test refuses the
         /// step) then took a sideways step to the right, the next tick one to the left, and so on: it shook in place, up to 100

@@ -379,7 +379,7 @@ namespace GarisKomando
             team.Select(t0 == Team.Red ? 0 : t0 == Team.Blue ? 1 : 2);
             team.SetTip(0, TeamTip(Team.Red));
             team.SetTip(1, TeamTip(Team.Blue));
-            team.SetTip(2, OzUeW.Tip("Neutral", "3", "Vehicles and guns drop EMPTY. A robot of either team that touches one climbs in and it joins that team. Robots are never neutral in Z."));
+            team.SetTip(2, OzUeW.Tip("Neutral", "3", "Vehicles and guns drop EMPTY. A robot of either team that touches one climbs in and it joins that team. Robots are never neutral."));
             int c = OzUeControls.Count;
             count.Select(OzUeControls.CountIndex(c));
             int tabIdx = System.Array.IndexOf(OzUeControls.Tabs, OzUeControls.Tab); if (tabIdx < 0) tabIdx = 0;
@@ -441,17 +441,17 @@ namespace GarisKomando
             else if (!t.offered)
                 t.b.Tooltip = OzUeW.Tip(name, null, string.IsNullOrEmpty(t.why) ? "Not in play now." : t.why);
             else if (t.off && OzUePlayground.GarisKomandoOnly(t.id))
-                t.b.Tooltip = OzUeW.Tip(name, null, "GarisKomando only, not in the 1996 Z", "Robots are never neutral in Z: only vehicles and guns can stand empty.", "Pick Red or Blue to place it.");
+                t.b.Tooltip = OzUeW.Tip(name, null, "Garis Komando units only", "Robots are never neutral: only vehicles and guns can stand empty.", "Pick Red or Blue to place it.");
             else if (t.off)
-                t.b.Tooltip = OzUeW.Tip(name, null, "Robots are never neutral in Z: only vehicles and guns can stand empty.", "Pick Red or Blue to place it.");
+                t.b.Tooltip = OzUeW.Tip(name, null, "Robots are never neutral: only vehicles and guns can stand empty.", "Pick Red or Blue to place it.");
             else if (neutral)
                 t.b.Tooltip = OzUeW.Tip("Empty " + name.ToLowerInvariant() + " (neutral)", null, "Drag onto the field, or click it and then click the field",
                                         "A robot of either team that touches it climbs in: it joins that team", "Units picked + Ctrl + right-click: attack it");
             else if (t.id == ZEvilZod.Type)                                                              // DV161
-                t.b.Tooltip = OzUeW.Tip(name, null, "GarisKomando only, not in the 1996 Z", "Always joins the " + OzUeUi.TeamWordSentence(Team.Blue).ToLowerInvariant() + " side, whatever the team switch says",
+                t.b.Tooltip = OzUeW.Tip(name, null, "Garis Komando units only", "Always joins the " + OzUeUi.TeamWordSentence(Team.Blue).ToLowerInvariant() + " side, whatever the team switch says",
                                         "Drag onto the field, or click it and then click the field", "Shift-click the field: keep placing", "The i corner: unit card");
             else if (OzUePlayground.GarisKomandoOnly(t.id))
-                t.b.Tooltip = OzUeW.Tip(name, null, "GarisKomando only, not in the 1996 Z", "Drag onto the field, or click it and then click the field",
+                t.b.Tooltip = OzUeW.Tip(name, null, "Garis Komando units only", "Drag onto the field, or click it and then click the field",
                                         "Shift-click the field: keep placing", "The i corner: unit card");
             else
                 t.b.Tooltip = OzUeW.Tip(name, null, "Drag onto the field, or click it and then click the field", "Shift-click the field: keep placing", "The i corner: unit card");

@@ -1,6 +1,6 @@
 // 1.2 item 6, View/OzUnitEditor.cs: the BALANCE tab of the STATS box (DESIGN_SPEC E120-E129; owner 6h: "the idea of balance bars ... as
 // optional tools", 6j: - same box, same place, same size). One stat for every
-// unit: four bars (GarisKomando / ZodEngine / Z-Wiki / Custom) on ONE axis shared by all units and sets, the value of the set in use (an input
+// unit: four bars (GarisKomando / Classic / Retro / Custom) on ONE axis shared by all units and sets, the value of the set in use (an input
 // when Custom is in use) and the biggest gap of another set over 5 %. A stat list (the game has no drop-down: a HudButton opens a 14-row
 // list), [ / ] step it, the legend switches the set in use, Game order / High first, Linear / Log.
 using System;

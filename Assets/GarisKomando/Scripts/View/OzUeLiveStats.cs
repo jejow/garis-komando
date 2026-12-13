@@ -12,7 +12,7 @@ using GarisKomando.Sim;
 namespace GarisKomando
 {
     /// <summary></summary>
-    public enum UeSet { GarisKomando = 0, ZodEngine = 1, ZWiki = 2, Custom = 3 }
+    public enum UeSet { GarisKomando = 0, Classic = 1, Retro = 2, Custom = 3 }
 
     /// <summary>The 14 stats, display order (build time first, owner 6e).</summary>
     public enum UeStat { Build = 0, Squad = 1, Health = 2, Damage = 3, VsGrunt = 4, Reload = 5, Hit = 6, Range = 7, Blast = 8, Shell = 9, Snipe = 10, Speed = 11, Run = 12, Dps = 13 }
@@ -66,7 +66,7 @@ namespace GarisKomando
             return r;
         }
 
-        /// <summary>The Zod engine's own rules: every GarisKomando rule of the stats off (no sniper balance, no rifle pairs, no crane gun, the APC's
+        /// <summary>The base simulation's own rules: every GarisKomando rule of the stats off (no sniper balance, no rifle pairs, no crane gun, the APC's
         /// lone driver x1, no slower rockets), the bolt cycle as the game has it (the Electrobot is not in Zod).</summary>
         public static UeRules ZodRules() => new UeRules { sniperHit = 0, sniperReload = 0, electroCycle = ZElectro.CycleTicks };
 
@@ -127,7 +127,7 @@ namespace GarisKomando
 
         public static readonly UeStatDef[] Defs =
         {
-            D(UeStat.Build, "build", "Build time", "Build", "BUILD", "s", "s", "Base build time (all flags halve it, as in ZodEngine)", "Base build time: lower is faster", 1, 1, 1200),
+            D(UeStat.Build, "build", "Build time", "Build", "BUILD", "s", "s", "Base build time (all flags halve it, as in Classic)", "Base build time: lower is faster", 1, 1, 1200),
             D(UeStat.Squad, "squad", "Squad", "Squad", "SQUAD", "", "robots", "Robots per squad", "Robots in one squad", 1, 1, 8),
             D(UeStat.Health, "hp", "Health", "HP", "HEALTH", "HP", "HP", "Health per robot / vehicle", "Health of one robot or vehicle", 1, 1, 200000),
             D(UeStat.Damage, "dmg", "Damage", "Damage", "DAMAGE", "HP", "HP", "Damage per hit (explosives: at the blast centre)", "Damage per hit (explosives: at the centre)", 1, 0, 100000),

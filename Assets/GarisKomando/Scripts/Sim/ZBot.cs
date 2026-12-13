@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// The Zod CPU player (zbot.cpp, zbot_events.cpp), 1:1, as a client of the Zod server (ZWorld).
+    /// The standard CPU player (zbot.cpp, zbot_events.cpp), 1:1, as a client of the Zod server (ZWorld).
     /// Loop: ProcessAI (zbot.cpp:100-125) once per game second = Stage1AI_3 (orders) then ChooseBuildOrders (production);
     /// "ignored" bots do nothing (:111-112). Orders: aggression tier from the flag share with neutral counted as an owner
     /// (GoAllOut_3 :635-691), order delay 4/5/8/12 s from last_order_time = 0 (:10-11, :140), idle units

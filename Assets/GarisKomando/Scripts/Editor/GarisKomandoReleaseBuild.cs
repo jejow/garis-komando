@@ -349,7 +349,7 @@ namespace GarisKomando.EditorTools
             return
 $@"{OzVersion.Display(d)}
 ==============================
-Free and non-commercial. Five maps: Z level 2 (desert), Z level 7 (volcano), Z level 16 (jungle), Z level 17 ""Car Park"" (city) and Z level 18 ""Bridge Game"" (city).
+Choose from five maps including Desert (02), Volcano (07), Jungle (16), Car Park (17) and Bridge Game (18).
 
 START
 - Run GarisKomando.exe. The game opens full screen at your screen's resolution (Alt+Enter or OPTIONS > FULLSCREEN for a window).

@@ -1,7 +1,7 @@
 // Commander Zod cameo: the comms window (UI_STYLE_GUIDE: a gunmetal "md" plate with the olive header band and
 // amber tab, a recessed well with the screen finish: scanlines, glass sheen, corner brackets) showing ZodStage's live feed,
 // the subtitles (Inter Tight via OzText, sentence case on a plate: text never sits on the raw world), a signal meter that
-// follows Zod's jaw, the 30th-anniversary stamp for the menu greeting, and the briefing letterbox (MISSION BRIEFING bar with the
+// follows Zod's jaw, the command stamp for the menu greeting, and the briefing letterbox (MISSION BRIEFING bar with the
 // skip keycap + subtitle bar). Own Screen Space Overlay canvas, no GraphicRaycaster and no HUD blocker: it never takes a click.
 // Motion on unscaled time with the kit tokens; reduced motion = fades only.
 // static, sync tearing (horizontal bands of the picture slid sideways), an RGB colour split, a rolling bar, brighter scanlines
@@ -64,7 +64,7 @@ namespace GarisKomando
             l.x = 20f; l.y = OzLayout.RefH - 20f - l.H * l.scale;
             return l;
         }
-        /// <summary>Main menu greeting: right side above the flyby caption plate (CW - 420, 954), with the anniversary stamp.</summary>
+        /// <summary>Main menu greeting: right side above the flyby caption plate (CW - 420, 954), with the command stamp.</summary>
         public static ZodLayout Menu()
         {
             var l = new ZodLayout { anchor = OzAnchor.BR, scale = 1f, wellW = 336f, wellH = 252f, sub = ZodSubMode.Below, badge = true, sorting = 101, slide = 1, eyebrow = "INCOMING TRANSMISSION", channel = "HQ · CH 01" };
@@ -326,21 +326,21 @@ namespace GarisKomando
             b.rectTransform.anchoredPosition = new Vector2(sx, sy); b.rectTransform.sizeDelta = new Vector2(t, arm);
         }
 
-        // ------------------------------------------------------------------------------------------------ 30th anniversary stamp
+        // ------------------------------------------------------------------------------------------------ command stamp
         static readonly Color Gold = new Color32(224, 180, 92, 255), GoldHi = new Color32(255, 230, 160, 255), GoldLo = new Color32(150, 110, 48, 255);
 
         void BuildBadge(float y)
         {
             float w = lay.wellW, h = ZodLayout.BadgeH;
-            badgeRt = Hud.Node("Anniversary30", win).Place(new OzRect(ZodLayout.Pad, y, w, h));
+            badgeRt = Hud.Node("CommandBadge", win).Place(new OzRect(ZodLayout.Pad, y, w, h));
             badgeRt.pivot = new Vector2(0.5f, 0.5f); badgeRt.anchoredPosition += new Vector2(w * 0.5f, -h * 0.5f);   // the stamp lands around its centre
             badgeCg = badgeRt.gameObject.AddComponent<CanvasGroup>(); badgeCg.alpha = 0f; badgeCg.blocksRaycasts = false;
             var plate = Hud.Img(badgeRt, "Plate", OzUi.A(OzUi.GM950, 0.9f)); plate.rectTransform.Fill();
             Hud.Border(plate.transform, OzUi.A(GoldLo, 0.9f), 1f);
             var tab = Hud.Img(badgeRt, "Tab", Gold); tab.rectTransform.Place(new OzRect(6, 5, 48, h - 10));
-            Hud.Label(tab.transform, "N", "30", 20, new Color32(20, 18, 14, 255), 0.04f, OzStyle.Plain).FillParent(OzH.C);
-            Hud.Label(badgeRt, "Line1", "YEARS OF Z", 12, Gold, 0.26f, OzStyle.Plain).At(66, 11, OzH.L, true, w - 76);
-            Hud.Label(badgeRt, "Line2", "1996 – 2026 · ANNIVERSARY EDITION", 8, OzUi.A(GoldHi, 0.8f), 0.24f, OzStyle.Plain).At(66, 26, OzH.L, true, w - 76);
+            Hud.Label(tab.transform, "N", "GK", 20, new Color32(20, 18, 14, 255), 0.04f, OzStyle.Plain).FillParent(OzH.C);
+            Hud.Label(badgeRt, "Line1", "GARIS KOMANDO", 12, Gold, 0.26f, OzStyle.Plain).At(66, 11, OzH.L, true, w - 76);
+            Hud.Label(badgeRt, "Line2", "COMMAND CHANNEL ONLINE", 8, OzUi.A(GoldHi, 0.8f), 0.24f, OzStyle.Plain).At(66, 26, OzH.L, true, w - 76);
             badgeFlash = Hud.Img(badgeRt, "Flash", new Color(1f, 0.95f, 0.8f, 0f)); badgeFlash.rectTransform.Fill();
             // shine: a soft band that sweeps across every few seconds (kept inside the plate)
             var mask = Hud.Node("ShineMask", badgeRt); mask.Fill(1, 1, 1, 1); mask.gameObject.AddComponent<RectMask2D>();

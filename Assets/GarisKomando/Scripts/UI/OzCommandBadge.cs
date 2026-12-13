@@ -3,39 +3,34 @@ using UnityEngine.UI;
 
 namespace GarisKomando
 {
-    /// <summary>
-    /// Z turns 30 (1996-2026): the "30TH ANNIVERSARY · OPEN-SOURCE 3D REMAKE" badge under the GARIS KOMANDO logo and on the loading
-    /// screen. Kit style: gold stencil capitals (Inter Tight, wide tracking) between two thin gold rules, a small gold "30" tab
-    /// in front, and a soft shine that sweeps across the letters every few seconds (masked to the glyphs, so the dark
-    /// background never flashes). Reduced motion (OzMotion.Reduced) keeps it still.
-    /// </summary>
-    public sealed class OzAnniversaryBadge : MonoBehaviour
+    /// <summary>Menu and loading screen badge. The shine stays still with reduced motion enabled.</summary>
+    public sealed class OzCommandBadge : MonoBehaviour
     {
-        public const string Line = "30TH ANNIVERSARY  ·  3D TRIBUTE REMAKE";
+        public const string Line = "REAL-TIME STRATEGY";
         static readonly Color Gold = new Color32(224, 180, 92, 255), GoldHi = new Color32(255, 230, 160, 255), GoldLo = new Color32(150, 110, 48, 255);
 
         RectTransform shine; float width, period = 6.5f, t0;
         CanvasGroup cg;
 
         /// <summary>Builds the badge at (x, y) in kit units (top-left anchored like Hud.Label). size = cap size of the line.</summary>
-        public static OzAnniversaryBadge Build(Transform parent, float x, float y, float size = 13f)
+        public static OzCommandBadge Build(Transform parent, float x, float y, float size = 13f)
         {
-            var root = Hud.Node("Anniversary30", parent);
+            var root = Hud.Node("CommandBadge", parent);
             float tabW = size * 2.9f, gap = size * 0.9f, h = size * 2.3f;
             var txt = Hud.Label(root, "Line", Line, size, Gold, 0.3f, OzStyle.Plain).At(tabW + gap, h * 0.5f, OzH.L, true, 900);
             float lineW = Mathf.Min(900f, txt.preferredWidth + 4f);
             float w = tabW + gap + lineW;
             root.Place(new OzRect(x, y, w, h));
 
-            // the "30" tab: a gold chamfer-less plate with dark stencil digits
+            // the "GK" tab: a gold chamfer-less plate with dark stencil letters
             var tab = Hud.Img(root, "Tab", Gold); tab.rectTransform.Place(new OzRect(0, h * 0.14f, tabW, h * 0.72f));
-            Hud.Label(tab.transform, "N", "30", size * 1.3f, new Color32(20, 18, 14, 255), 0.06f, OzStyle.Plain).At(tabW * 0.5f, h * 0.36f, OzH.C, true, tabW);
+            Hud.Label(tab.transform, "N", "GK", size * 1.3f, new Color32(20, 18, 14, 255), 0.06f, OzStyle.Plain).At(tabW * 0.5f, h * 0.36f, OzH.C, true, tabW);
             // thin rules above and below the line (the stencil plate look)
             var top = Hud.Img(root, "RuleTop", OzUi.A(GoldLo, 0.85f)); top.rectTransform.Place(new OzRect(tabW + gap, 1, lineW, 1));
             var bot = Hud.Img(root, "RuleBot", OzUi.A(GoldLo, 0.85f)); bot.rectTransform.Place(new OzRect(tabW + gap, h - 2, lineW, 1));
 
             // shine: a soft diagonal band, masked to the glyphs of the line
-            var b = root.gameObject.AddComponent<OzAnniversaryBadge>();
+            var b = root.gameObject.AddComponent<OzCommandBadge>();
             var mask = txt.gameObject.AddComponent<Mask>(); mask.showMaskGraphic = true;
             var s = new GameObject("Shine", typeof(RectTransform)).GetComponent<RectTransform>();
             s.SetParent(txt.rectTransform, false);

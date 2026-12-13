@@ -4,9 +4,8 @@ using UnityEngine;
 
 namespace GarisKomando
 {
-    /// <summary>The volcanic level's id, labels and colours. Colours come from the Z map picture (lava_biome_L07/L07_z1996.png, medians per
-    /// tile class: ground 95 83 71, road 95 75 71, rock 111 99 95) and the owner's lava picture (molten 192 47 17, core 253 160 35),
-    /// lifted a little for the small minimap.</summary>
+    /// <summary>The volcanic level's id, labels and colours. The minimap brightens the median colours slightly.
+    /// RGB values are 95 83 71 for ground, 95 75 71 for roads, 111 99 95 for rock, 192 47 17 for lava and 253 160 35 for its core.</summary>
     public static class OzVolcanic
     {
         public const string Level = "L07", Planet = "volcanic", OperationLabel = "L07 · VOLCANO", EndName = "THE VOLCANO";

@@ -331,8 +331,8 @@ namespace GarisKomando.EditorTools
             finally { UnityEngine.Object.DestroyImmediate(go); }
             string hx = GarisKomandoDifficulty.Hint(GameDifficulty.Mayhem), tip = OzSettingTips.Difficulty;
             Check(hx == "HARD + FOG OF WAR · FORT MISSILE CANNONS · ENEMY BUILDS 10 % FASTER" && tip.Contains("ground you have not explored. On MAYHEM the enemy also builds 10 % faster.|")
-                  && GarisKomandoDifficulty.Hint(GameDifficulty.Hard) == "Z'S BUILD LISTS · FORT MISSILE CANNONS" && GarisKomandoDifficulty.Hint(GameDifficulty.Easy) == "EVERY UNIT UNLOCKED · GENTLE CPU"
-                  && GarisKomandoDifficulty.Hint(GameDifficulty.Medium) == "FACTORIES 2 TECH LEVELS UP · ZOD CPU" && OzDeployBar.CpuMayhem == "HARD + FOG OF WAR",
+                  && GarisKomandoDifficulty.Hint(GameDifficulty.Hard) == "BASE BUILD LISTS · FORT MISSILE CANNONS" && GarisKomandoDifficulty.Hint(GameDifficulty.Easy) == "EVERY UNIT UNLOCKED · GENTLE CPU"
+                  && GarisKomandoDifficulty.Hint(GameDifficulty.Medium) == "FACTORIES 2 TECH LEVELS UP · STD CPU" && OzDeployBar.CpuMayhem == "HARD + FOG OF WAR",
                   $"U2 the words: the OPTIONS hint \"{hx}\"; the DIFFICULTY tooltip ends \"...{tip.Substring(Math.Max(0, tip.Length - 60))}\"; EASY / MEDIUM / HARD hints and the battlefield bar's \"{OzDeployBar.CpuMayhem}\" unchanged");
         }
 #endif

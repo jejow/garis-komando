@@ -8,7 +8,7 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// 1.2 item 61 menus (the original game's lines GarisKomando did not have yet, View/Voice/AudioDirector.ZVoiceLines.cs):
+    /// 1.2 item 61 menus (the base game's lines GarisKomando did not have yet, View/Voice/AudioDirector.ZVoiceLines.cs):
     /// - Check (edit mode or Play): the three pools in the sound table (ann_radar_online, ann_fort_under_attack, vo_vehicle_captured)
     ///   keep their settings and every older clip, and hold the two new clips of their line once each (no stand-in, 0 dB); every new
     ///   clip loads, is mono 44.1 kHz and has the import settings of its pool's clips (Force To Mono, Normalize off, Decompress On Load,

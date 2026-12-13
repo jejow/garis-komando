@@ -12,9 +12,9 @@ namespace GarisKomando.EditorTools
     /// Play mode, nothing saved; public members only, so the off-engine harness compiles it as it is). Every line is a counted PASS / FAIL:
     ///  1 the rules: with DV147 off the mech is Zod's 6756 HP; on, every parse of the game's settings gives it 6418 HP (6756 x 0.95); the
     ///    medium tank keeps 7432 HP both ways (its own number, also when a text has no medium tank row); every other row unchanged (the APC
-    ///    and the missile launcher share Zod's 0.675676); the Zod hold and the ZodEngine parse read Zod's mech while the switch is on;
+    ///    and the missile launcher share Zod's 0.675676); the Zod hold and the Classic parse read Zod's mech while the switch is on;
     ///  2 units: placed and built (level 2's producer) mechs carry 6418 HP with the switch on, 6756 off; the medium tank 7432;
-    ///  3 the Unit editor: its GarisKomando set's mech card 6418 HP (default stats), the ZodEngine set 6756, a Custom plan with no value of its
+    ///  3 the Unit editor: its GarisKomando set's mech card 6418 HP (default stats), the Classic set 6756, a Custom plan with no value of its
     ///    own (a value reset to default) 6418 in its rows, a Custom value of the player's (7000) stays 7000;
     ///  4 the computer: CPU vs CPU on each level (the game's switches, Normal), DV145's old rule and DV148: mechs and medium tanks per team,
     ///    the medium tank share (35-65 % with DV148), the longest run of one type in a team's build order (at most 6 with DV148), every
@@ -124,7 +124,7 @@ namespace GarisKomando.EditorTools
             bool back = ZWorld.MechHpDeviation;
             int z2 = ZMechHp.ParseZod(settings).Unit(ZMechHp.Type).MaxHealth;
             sb.AppendLine(OzV11Kit.Verdict(z1 == ZodMechHp && z2 == ZodMechHp && back && ZWorld.MechHpDeviation,
-                $"with the switch on, the Zod hold (ZWorld.MechHpOff) and the ZodEngine parse (ZMechHp.ParseZod) read Zod's mech: {z1} / {z2} HP; the switch is back on after each"));
+                $"with the switch on, the Zod hold (ZWorld.MechHpOff) and the Classic parse (ZMechHp.ParseZod) read Zod's mech: {z1} / {z2} HP; the switch is back on after each"));
         }
 
         // ------------------------------------------------------------------ 2. units
@@ -184,7 +184,7 @@ namespace GarisKomando.EditorTools
             {
                 var sets = OzUeSetData.Parse(statSets);
                 double zod = sets.zod.TryGetValue(ZMechHp.Type, out var z) && z[(int)UeStat.Health].HasNumber ? z[(int)UeStat.Health].value : -1;
-                sb.AppendLine(OzV11Kit.Verdict(sets.error == null && zod == ZodMechHp && ZWorld.MechHpDeviation, $"its ZodEngine set: mech {zod} HP (Zod's, with the switch on){(sets.error != null ? "; " + sets.error : "")}"));
+                sb.AppendLine(OzV11Kit.Verdict(sets.error == null && zod == ZodMechHp && ZWorld.MechHpDeviation, $"its Classic set: mech {zod} HP (Zod's, with the switch on){(sets.error != null ? "; " + sets.error : "")}"));
             }
             var reset = OzUeStatsApply.Make(settings, rules, oz, (id, st) => double.NaN);
             int rr = reset.rows.Unit(ZMechHp.Type).MaxHealth; double rc = reset.table[ZMechHp.Type][(int)UeStat.Health].value;

@@ -1,4 +1,4 @@
-// version 1.2, item 61: the lines of the original game's voice list that GarisKomando did not have yet at their moment,
+// version 1.2, item 61: the lines of the base game's voice list that GarisKomando did not have yet at their moment,
 // added to their pools in the voice of each pool (nothing replaced, every older take stays):
 //   ann_radar_online       Rachel  "Radar activated."             rachel_radar_activated_1 / _2
 //   ann_fort_under_attack  Rachel  "Your fort is under attack!"   rachel_your_fort_is_under_attack_1 / _2

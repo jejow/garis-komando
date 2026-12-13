@@ -28,7 +28,7 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV121", change = "The jeep runs robots over: it drives at a strong robot (and at a weak one that is close) instead of a gun fight it cannot win, then back to its spot",
-                zod = "a unit on an attack or a chase stops in range and fires (zobject.cpp:2296-2302, :2356-2362); Zod has no run-over at all (refs/zod_engine/src)",
+                zod = "A unit attacking or chasing stops in range and fires. Vehicles do not run over robots.",
                 gariskomando = $"Sim/ZObject.JeepCharge.cs: a crewed jeep whose target is an enemy robot on foot that is strong (Tough, Laser, Electrobot, Sniper, hero squads) or within {ZWorld.ChargeClosePx} px (Grunt, Psycho, Pyro) " +
                         $"drives at him and on over him at x{ZWorld.ChargeSpeedMul:0.00} speed, firing (the run-over rule DV65 knocks him down and squashes him); its own fight (such a robot in range goes first over a weak one farther off), its own chase or a call for help, an attack ordered on him or one on the way of the computer's order, " +
                         "never on the way of the player's own order; never through water, cliffs, rocks, buildings, a bridge or one-lane passage or its own units, never at a robot under an enemy gun or fort, never farther than its range + 40 px (+ a call for help's reach) from where it began; " +

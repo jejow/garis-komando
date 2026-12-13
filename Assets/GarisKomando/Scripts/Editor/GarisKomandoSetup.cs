@@ -88,7 +88,7 @@ namespace GarisKomando.EditorTools
             return m;
         }
 
-        /// <summary>GarisKomando/WaterStylized presets (Z 1996 palette): L02 blue-grey murky river, L17 olive murky harbour/canals.</summary>
+        /// <summary>GarisKomando/WaterStylized presets: L02 blue-grey murky river, L17 olive murky harbour/canals.</summary>
         static Material WaterStylized(bool harbour)
         {
             var m = new Material(Shader.Find("GarisKomando/WaterStylized"));

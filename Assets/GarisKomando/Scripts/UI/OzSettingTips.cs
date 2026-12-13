@@ -24,7 +24,7 @@ namespace GarisKomando
             set { minimal = value ? 1 : 0; UnityEngine.PlayerPrefs.SetInt(PrefMinimal, minimal); UnityEngine.PlayerPrefs.Save(); UnityEngine.Debug.Log($"[Garis Komando Options] minimal UI: {(value ? "ON" : "OFF")} (oz_minimal_ui {minimal}, saved, live)"); }
         }
 
-        public const string Speed = "GAME SPEED|How fast the battle runs. 100 % is the original Z speed; lower gives you more time to think.|";
+        public const string Speed = "GAME SPEED|How fast the battle runs. 100 % is normal speed; lower gives you more time to think.|";
         public const string Music = "MUSIC VOLUME|Loudness of the soundtrack. 0 % mutes it.|";
         public const string Effects = "EFFECTS VOLUME|Weapons, explosions, engines, ambience and interface sounds. 50% is the standard mix, higher is louder.|";
         public const string Voice = "VOICE VOLUME|Rachel the announcer, Commander Zod and the robots' own voices.|";
@@ -32,7 +32,7 @@ namespace GarisKomando
         public const string Robots = "ROBOT VOICES VOLUME|The robots' own voices: acknowledgements, orders, barks and jokes.|";
         public const string RobotChatterLabel = "ROBOT CHATTER";
         public const string RobotChatter = "ROBOT CHATTER|Full: every robot line (default). Less: longer gaps, no idle jokes or repeat-click lines. Minimal: only order acknowledgements and key events (under attack, captures, promotions, the ending).|";
-        public const string Difficulty = "DIFFICULTY|How strong the CPU opponent plays. HARD: Z's build lists, and each fort starts with a missile cannon. MAYHEM: the same as HARD, under the fog of war: the map starts covered and enemies stay hidden in ground you have not explored. On MAYHEM the enemy also builds 10 % faster.|";   // 1.4 MAYHEM (+ DV175's last sentence)
+        public const string Difficulty = "DIFFICULTY|How strong the CPU opponent plays. HARD: base build lists, and each fort starts with a missile cannon. MAYHEM: the same as HARD, under the fog of war: the map starts covered and enemies stay hidden in ground you have not explored. On MAYHEM the enemy also builds 10 % faster.|";   // 1.4 MAYHEM (+ DV175's last sentence)
 
         static readonly Dictionary<string, string> Tips = new Dictionary<string, string>
         {

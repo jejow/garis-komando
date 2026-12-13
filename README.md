@@ -69,7 +69,7 @@ A team with no robots, vehicles or guns left also loses its fort.
 | Enter (level select) | Deploy |
 | T (level select) | HIGH SCORES: your ten best victories per level and difficulty |
 | N (level select) | UNIT STATS: GARIS KOMANDO (the game's own numbers) or CUSTOM (your numbers from the Unit editor); shown once you have saved Custom stats there |
-| C (level select) | Difficulty: **Easy** (every unit unlocked; the CPU waits 45 s, thinks slower and attacks with smaller groups), **Medium** (the default: the Zod CPU, your factories two tech levels up) or **Hard** (the Zod CPU, Z's build lists, and a missile cannon on a front tower of each fort) |
+| C (level select) | Difficulty: **Easy** (every unit unlocked; the CPU waits 45 s, thinks slower and attacks with smaller groups), **Medium** (the default: the standard CPU, your factories two tech levels up) or **Hard** (the standard CPU, base build lists, and a missile cannon on a front tower of each fort) |
 | H (level select) | Head start on/off (off by default): level 2 adds 2 light tanks, 2 jeeps and a medium tank at your fort, level 17 an MLRS and a heavy tank. This is a Garis Komando addition. |
 
 Options (in the main menu and the pause menu, on four tabs: MAIN, GAME, GRAPHICS, ADVANCED): volumes, HUD scale,

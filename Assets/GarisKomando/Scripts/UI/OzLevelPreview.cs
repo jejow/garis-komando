@@ -15,7 +15,7 @@ namespace GarisKomando
         public OzLevelDef(string id, string scene, string number, string name, string mood, string wordmark, string objective, string goal, string[] chips)
         { Id = id; Scene = scene; Number = number; Name = name; Mood = mood; Wordmark = wordmark; Objective = objective; Goal = goal; FallbackChips = chips; }
 
-        /// <summary>The levels in menu order: Z level 2 (desert), Z level 16 (jungle), Z level 17 "Car Park" (city).</summary>
+        /// <summary>Level previews in menu order.</summary>
         public static readonly OzLevelDef[] All =
         {
             new OzLevelDef("L02", "L02_Desert", "02", "DESERT", "DAY · DUST HAZE", "Wordmarks/mask_desert",

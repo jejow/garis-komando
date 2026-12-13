@@ -10,7 +10,7 @@ namespace GarisKomando
     ///  * -ozfast &lt;x&gt;: game speed x until 25 s before -ozend (the unrecorded lead-in), real Zod speed from then on;
     ///    vehicle (the one nearest the view centre), then it dies through the sim's own death path; Ctrl+Alt+K = the same at once for
     ///    the APC / crane nearest the view centre (the true-60 kill -> settled wreck take of the modelled APC / crane kit);
-    ///  * -ozautopilot: a Zod CPU bot also plays OUR side in a normal match (not a bot match: Zod's briefing and the nuke
+    ///  * -ozautopilot: a standard CPU bot also plays OUR side in a normal match (not a bot match: Zod's briefing and the nuke
     ///    transmission with the button smash stay live, which -demo / the capture kit switch off), so a real fight runs unattended.
     /// Session only: nothing is saved.
     /// </summary>

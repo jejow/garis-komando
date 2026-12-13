@@ -235,7 +235,7 @@ namespace GarisKomando.EditorTools
                         && tabs != null && tabs.SequenceEqual(all) && hs.Contains("System.Array.IndexOf(HsTabs, GarisKomandoDifficulty.Choice)"),
                 $"the end screen enters, names and looks up MAYHEM's own table (\"NEW RECORD · L02 · MAYHEM\", \"{OzHighScores.TableTitle("L02", X)}\"); the level card's line follows the choice; HIGH SCORES tabs {(tabs != null ? string.Join(" / ", tabs.Select(GarisKomandoDifficulty.Label)) : "not found")}, opening on the choice");
             Row("C10b", OzDeployBar.CpuHint(X) == OzDeployBar.CpuMayhem && OzDeployBar.CpuMayhem == "HARD + FOG OF WAR" && OzDeployBar.CpuHint(H) == OzDeployBar.CpuHard
-                        && GarisKomandoDifficulty.Hint(X).Contains("FOG OF WAR") && GarisKomandoDifficulty.Hint(H) == "Z'S BUILD LISTS · FORT MISSILE CANNONS"
+                        && GarisKomandoDifficulty.Hint(X).Contains("FOG OF WAR") && GarisKomandoDifficulty.Hint(H) == "BASE BUILD LISTS · FORT MISSILE CANNONS"
                         && OzShuttleStart.LockedRowFor(X) == "NOT ON MAYHEM" && OzShuttleStart.LockedRowFor(H) == OzShuttleStart.LockedRow && OzShuttleStart.TipBody.Contains("HARD, MAYHEM or OFF")
                         && OzSettingTips.Difficulty.Contains("MAYHEM: the same as HARD, under the fog of war") && OzSettingTips.Difficulty.Contains("ground you have not explored"),
                 $"the words: bar hint \"{OzDeployBar.CpuHint(X)}\", OPTIONS hint \"{GarisKomandoDifficulty.Hint(X)}\", the locked SHUTTLE slot \"{OzShuttleStart.LockedRowFor(X)}\" / \"{OzShuttleStart.LockedHint}\", its tooltip and the DIFFICULTY tip name MAYHEM; HARD's words unchanged");

@@ -13,7 +13,7 @@ namespace GarisKomando
     // scrim, 1100 u wide, 864 u tall on the 1080 u canvas: 1100 x 864 px at 1080p, 1630 x 1280 px at 2560x1600) that reads
     // two paragraphs, then per section a bold amber band and per entry a compact card (bold title, then the labelled lines
     // row is ever drawn (no label, no gap), `why` stays in ChangesEntry only so an older JSON still parses; the label column
-    // is narrowed to the short IN Z / NOW labels and the card spacing tightened). Only title / intro / sections are read: the JSON's not_in_yet list
+    // is narrowed to the short BASE / NOW labels and the card spacing tightened). Only title / intro / sections are read: the JSON's not_in_yet list
     // and every entry's `source` have no field here, so they can never show. Every text block is measured (TMP preferred size)
     // and stacked, then checked for overlap / overflow (log line). Scroll: wheel, drag the text, drag or click the slim
     // scrollbar, arrows / W S, PgUp / PgDn / Space, Home / End; soft fade at the top / bottom edge (RectMask2D softness).
@@ -63,7 +63,7 @@ namespace GarisKomando
             if (doc?.sections != null) foreach (var s in doc.sections) cuEntries += s?.entries?.Length ?? 0;
 
             Hud.Label(p, "Title", string.IsNullOrEmpty(doc?.title) ? "CHANGES & UPDATES" : doc.title.ToUpperInvariant(), 20, OzUi.Ink, 0.16f).At(CuPad, CuHeadY);
-            Hud.Label(p, "Sub", $"GARIS KOMANDO VS THE 1996 ORIGINAL · {cuEntries} CHANGES", 10, OzUi.Muted, 0.2f, OzStyle.Plain).At(CuW - CuPad, CuHeadY + 6, OzH.R, false, 520);
+            Hud.Label(p, "Sub", $"GARIS KOMANDO · {cuEntries} CHANGES", 10, OzUi.Muted, 0.2f, OzStyle.Plain).At(CuW - CuPad, CuHeadY + 6, OzH.R, false, 520);
             Hud.Img(p, "HeadRule", OzUi.A(OzUi.Khaki, 0.18f)).rectTransform.TL(CuPad, CuRuleY, CuW - 2 * CuPad, 1);
             Hud.Img(p, "FootRule", OzUi.A(OzUi.Khaki, 0.18f)).rectTransform.TL(CuPad, CuH - CuFoot, CuW - 2 * CuPad, 1);
 
@@ -168,7 +168,7 @@ namespace GarisKomando
             var edge = Hud.Img(cuContent, "CardEdge" + id, OzUi.A(OzUi.Khaki, 0.22f)).rectTransform;
             float y0 = y; y += 16f;
             y += CuBlock("Title" + id, "<b>" + Esc(e.title ?? "") + "</b>", CuTitleSize, OzUi.Ink, CuCardPad, y, cw - 2 * CuCardPad) + 9f;
-            y += CuRow(id + "Z", "IN Z", OzUi.Muted, Esc(e.in_z ?? ""), OzUi.Ink2, false, y, cw) + 6f;
+            y += CuRow(id + "Z", "BASE", OzUi.Muted, Esc(e.in_z ?? ""), OzUi.Ink2, false, y, cw) + 6f;
             y += CuRow(id + "N", "NOW", OzUi.Ink, Esc(e.now ?? ""), OzUi.Ink, false, y, cw);
             y += 17f;
             bg.TL(0, y0, cw, y - y0); edge.TL(0, y0, 3f, y - y0);

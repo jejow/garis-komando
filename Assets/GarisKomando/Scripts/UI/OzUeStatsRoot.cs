@@ -1,6 +1,6 @@
 // 1.2 item 6, View/OzUnitEditor.cs: module P3's root component (added by OzUnitEditor.Awake, built once the HUD has its Root). It opens
 // the stats sets (the GarisKomando set is computed in Awake, before any set is applied), builds the STATS box at the right (DESIGN_SPEC E050-E058:
-// header with the STATS | BALANCE tabs, TABLE and hide, the set switch GarisKomando / ZodEngine / Z-Wiki / Custom, the body that shows the unit
+// header with the STATS | BALANCE tabs, TABLE and hide, the set switch GarisKomando / Classic / Retro / Custom, the body that shows the unit
 // list, the inspector, the flag / obstacle panel or the balance view, the rail while hidden), the TABLE sheet, the unit card, the hover
 // card and the side tooltips, keeps them in step with the field (2-4 refreshes a second, never per-frame searches) and tells the
 // camera how much of the right side the box covers (OzUeInsets).
@@ -252,7 +252,7 @@ namespace GarisKomando
             OzUeSideTip.Add(tableBtn.Rt, "Table: every unit, every stat, over the field (T)", OzUeSideTip.Place.Side, PFix, Box);
             // ---- E055 the set switch: four equal cells, names in mixed case
             float sw = L.w - 22f, cw = sw / 4f;
-            sets = UeSeg.Make(Box, "Sets", 11f, L.setTop, OzUePlan.CellH(L.compact), new[] { "Garis Komando", "ZodEngine", "Z-Wiki", "Custom" }, new[] { cw, cw, cw, cw }, 12f, 0.03f, PFix);   // 24 u (compact 20): the line under it says which stats are used
+            sets = UeSeg.Make(Box, "Sets", 11f, L.setTop, OzUePlan.CellH(L.compact), new[] { "Garis Komando", "Classic", "Retro", "Custom" }, new[] { cw, cw, cw, cw }, 12f, 0.03f, PFix);   // 24 u (compact 20): the line under it says which stats are used
             for (int i = 0; i < 4; i++)
             {
                 var s = OzUeSets.All[i];

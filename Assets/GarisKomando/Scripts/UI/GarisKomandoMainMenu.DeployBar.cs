@@ -50,7 +50,7 @@ namespace GarisKomando
         /// <summary>Every level's objective today is "CAPTURE THE FLAGS TO TAKE TERRITORY. BREAK INTO THE BLUE FORT TO WIN."
         /// (OzLevelDef.Objective): the headline keeps the goal, the small line the flags-for-territory rule with the level's own count.</summary>
         public const string CardHeadline = "BREAK INTO THE BLUE FORT", CardRule = "CAPTURE FOR TERRITORY", CardRulePlain = "CAPTURE FLAGS FOR TERRITORY";
-        public const string CpuEasy = "ALL UNITS · GENTLE CPU", CpuMedium = "+2 TECH LEVELS · ZOD CPU", CpuHard = "Z BUILD LISTS · MISSILES", CpuMayhem = "HARD + FOG OF WAR";
+        public const string CpuEasy = "ALL UNITS · GENTLE CPU", CpuMedium = "+2 TECH LEVELS · STD CPU", CpuHard = "BASE LISTS · MISSILES", CpuMayhem = "HARD + FOG OF WAR";
         /// <summary>1.4 MAYHEM: the DIFFICULTY row EASY | MEDIUM | HARD | MAYHEM in the same block width (the bar keeps its layout). At the
         /// HUD's smallest text (11, OzText.MinSize) MEDIUM and MAYHEM do not fit four equal cells (46 u on the compact bar, MAYHEM is 51.3 u
         /// even at tracking 0.02), so each cell is its word (Inter Tight ExtraBold at CpuText, tracking CpuTrack: CpuWordW, measured, rounded

@@ -63,7 +63,7 @@ namespace GarisKomando
         Image blackFade, backdrop, vignette, selectWash; RawImage gradLeft, gradBottom;
         readonly RawImage[] bgPoster = new RawImage[OzLevelDef.All.Length], bgLive = new RawImage[OzLevelDef.All.Length], bgBlur = new RawImage[OzLevelDef.All.Length];
         RectTransform mainRoot, selectRoot, loadingRoot; CanvasGroup mainCg, selectCg, loadingCg;
-        Image logo; OzText eyebrow, footer; Image underline, rail; OzAnniversaryBadge badge30;
+        Image logo; OzText eyebrow, footer; Image underline, rail; OzCommandBadge commandBadge;
         RectTransform caption; CanvasGroup captionCg; OzText captionTitle, captionSub; (Image bg, Image edge, OzText text) captionChip; OzText testChipText;
         OzText versionLabel;
         RectTransform optionsRt, controlsRt; CanvasGroup optionsCg, controlsCg;
@@ -239,8 +239,8 @@ namespace GarisKomando
                 Hud.Label(logo.transform, "LogoText", "GARIS KOMANDO", 58, OzUi.Amber, -0.02f).At(0, 32, OzH.L, false, 460);
             }
             underline = Hud.Kit(p, "Underline", "Menu/logo_underline", new OzRect(lx, OzMenuLayout.LogoY + lh + OzMenuLayout.UnderlineGap, 80, 3), OzKit.GetSprite("Menu/logo_underline") != null ? (Color?)null : OzUi.Amber, Image.Type.Simple);
-            // Z turns 30 (1996-2026): the anniversary badge under the logo
-            badge30 = OzAnniversaryBadge.Build(p, lx, OzMenuLayout.LogoY + lh + OzMenuLayout.UnderlineGap + 16, 12f);
+            // Command badge under the logo
+            commandBadge = OzCommandBadge.Build(p, lx, OzMenuLayout.LogoY + lh + OzMenuLayout.UnderlineGap + 16, 12f);
 
             AddItem("PLAY", "SELECT FACTION", () => GoFaction());                                              // k75a: the faction screen first (GENERAL ZOD or GENERAL EVILZOD), then the level selection
             AddItem("UNIT EDITOR", "PLAYGROUND · ALL UNITS · STATS", () => GoUnitEditor());              // 1.2 item 6: the unit editor's playground (UI/GarisKomandoMainMenu.UnitEditor.cs, View/OzUnitEditor.cs)
@@ -949,7 +949,7 @@ namespace GarisKomando
             if (logo) { logo.rectTransform.localScale = Vector3.one * Mathf.LerpUnclamped(1.6f, 1f, OzEase.OutBack(ks)); SetAlpha(logo, ks); }
             if (ks > 0.02f && ks < 0.9f && OzSoundV3.Once("menu_logo", introAt)) Sfx("ui_stamp");   // sound_v3
             float ke = OzMotion.T(introAt, OzMotion.Dur(0.28f, true), OzMotion.Reduced ? 0f : 0.45f);
-            eyebrow.Alpha = ke; SetAlpha(underline, ke); if (badge30) badge30.Alpha = ke;
+            eyebrow.Alpha = ke; SetAlpha(underline, ke); if (commandBadge) commandBadge.Alpha = ke;
             float kf = OzMotion.T(introAt, OzMotion.Dur(0.4f, true), OzMotion.Reduced ? 0f : 0.9f);
             footer.Alpha = kf;
             captionCg.alpha = kf;
@@ -1183,7 +1183,7 @@ namespace GarisKomando
             var vg = Hud.Kit(loadingRoot, "Vignette", "Backdrops/bd_vignette", new OzRect(0, 0, 10, 10), null, Image.Type.Simple); vg.rectTransform.Fill();
             vg.enabled = OzKit.GetSprite("Backdrops/bd_vignette") != null;
             float x = OzMenuLayout.LoadX, w = OzMenuLayout.LoadW;
-            OzAnniversaryBadge.Build(loadingRoot, x, OzMenuLayout.LoadTop - 46, 11f);                         // Z turns 30
+            OzCommandBadge.Build(loadingRoot, x, OzMenuLayout.LoadTop - 46, 11f);                         // Command badge
             Hud.Label(loadingRoot, "Eyebrow", "PREPARING OPERATION L" + d.Number, 12, OzUi.Amber, 0.24f).At(x, OzMenuLayout.LoadTop);
             var ms = OzKit.GetSprite(d.Wordmark);
             if (ms != null)

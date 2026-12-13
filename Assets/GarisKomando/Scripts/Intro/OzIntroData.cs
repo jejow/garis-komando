@@ -46,7 +46,7 @@ namespace GarisKomando.Intro
     }
     [Serializable] public sealed class IntroPage { public string id, kind; public float t0, t1; public IntroPanel[] panels; }
     [Serializable] public sealed class IntroHole { public float at, r; public float[] uv; }
-    [Serializable] public sealed class IntroTimes { public float type, cps, type2, fly0, slam, creak, tip, land, fade, end, dt_anniversary; }
+    [Serializable] public sealed class IntroTimes { public float type, cps, type2, fly0, slam, creak, tip, land, fade, end, dt_secondCaption; }
     [Serializable] public sealed class IntroEnding
     {
         public IntroTimes times; public float[] shots, logoSize, logoCentre; public string caption, captionAlt, caption2; public IntroHole[] holes;

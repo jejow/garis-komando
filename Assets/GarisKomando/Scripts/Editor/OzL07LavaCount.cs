@@ -10,8 +10,8 @@ namespace GarisKomando.EditorTools
     /// <summary>
     /// Version 1.3 item 12, level 7 "Pyro Technics": the counted checks of the TODO. Headless simulation (ZWorld.Create + Tick): no scene,
     /// no Play mode, nothing saved; only public members of the simulation and of OzLavaPops.
-    ///   M  the level matches the Zod map p02_bb_orig07.map: size, every tile, zones, every object (the file itself when it is next to the
-    ///      project, refs/zod_engine; else the facts table below), 332 lava tiles all of class Impassable, start units of both sides
+    ///   M  compare size, tiles, zones and objects with p02_bb_orig07.map if present in the project root.
+    ///      The built-in checks always cover the map dimensions, 332 lava tiles all of class Impassable, start units of both sides
     ///   R  a red squad (grunt, psycho, tough) ordered onto the deepest lava tile: every member walks in, loses LavaBiteHp after each
     ///      whole second inside, its heat is HP lost / (lost + left) after every bite, it melts at the 12th bite = 12.0 s after it stepped
     ///      in (the death a fire death, LavaKilled), walks at 0.7 of its speed in lava, never stands in a rock, building or cliff tile
@@ -74,9 +74,9 @@ namespace GarisKomando.EditorTools
                 if (zodMapPath != null && File.Exists(zodMapPath))
                 {
                     string diff = CompareZod(File.ReadAllBytes(zodMapPath), map);
-                    V(diff == "", "M4 every tile, zone (six widened to the side strips) and object equals the Zod file " + MapFile + (diff == "" ? "" : ": " + diff));
+                    V(diff == "", "M4 every tile, zone (six widened to the side strips) and object matches " + MapFile + (diff == "" ? "" : ": " + diff));
                 }
-                else sb.AppendLine("info  M4 skipped: " + MapFile + " not found next to the project (refs/zod_engine)");
+                else sb.AppendLine("info  M4 skipped: " + MapFile + " not found in the project root");
             }
 
             // the deepest lava tile and a dry start spot 3 to 6 tiles from it with a straight line in
@@ -362,11 +362,11 @@ namespace GarisKomando.EditorTools
         }
 
 #if UNITY_EDITOR
-        static string ZodPath => Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "../../../../refs/zod_engine/" + MapFile));
+        static string ReferenceMapPath => Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "..", MapFile));
         [UnityEditor.MenuItem("Garis Komando/L07 Lava/Checks/Count lava rule (all)")]
-        static void Menu() => OzV11Kit.RunMenu("L07 lava rule", () => Run(OzV11Kit.SettingsText, OzV11Kit.MapText, true, ZodPath));
+        static void Menu() => OzV11Kit.RunMenu("L07 lava rule", () => Run(OzV11Kit.SettingsText, OzV11Kit.MapText, true, ReferenceMapPath));
         [UnityEditor.MenuItem("Garis Komando/L07 Lava/Checks/Count lava rule, short (no computer match)")]
-        static void MenuShort() => OzV11Kit.RunMenu("L07 lava rule, short", () => Run(OzV11Kit.SettingsText, OzV11Kit.MapText, false, ZodPath));
+        static void MenuShort() => OzV11Kit.RunMenu("L07 lava rule, short", () => Run(OzV11Kit.SettingsText, OzV11Kit.MapText, false, ReferenceMapPath));
 
         /// <summary>Makes Resources/GarisKomando/Lava/M_L07_Lava.mat on the shader GarisKomando/Lava (so the build keeps the shader; View/OzLava.cs loads it), sets the import of LV1's maps and binds them. Safe to run twice.</summary>
         [UnityEditor.MenuItem("Garis Komando/L07 Lava/Make lava material")]

@@ -497,7 +497,7 @@ namespace GarisKomando.EditorTools
                 Check(owns1 && Math.Abs(up.Commit / 60f - Hold) <= 1f / 60f + 1e-4f && Math.Abs(tIn - Fade) <= 1f / 60f + 1e-4f && r.Alpha(foe.Owner) == 1f,
                       $"a radar given to red: followed after the {Hold:0.0} s hold ({up.Commit / 60f:0.000} s), the enemy bar fades in over {tIn:0.000} s (smootherstep)");
                 var off = Settled(OzRadarBarsRule.WhyOff(true, false, true, true), false);
-                Check(off.Alpha(foe.Owner) == 1f && !off.Hides(foe.Owner), "'Zod exact' (as the Zod Engine): every bar shown without a radar");
+                Check(off.Alpha(foe.Owner) == 1f && !off.Hides(foe.Owner), "'Zod exact' (as the base simulation): every bar shown without a radar");
                 Check(OzRadarBarsRule.PanelLabel(Settled(null, false).BarOff(foe.Owner)) == "HEALTH · NEEDS RADAR" && OzRadarBarsRule.PanelLabel(Settled(null, false).BarOff(own.Owner)) == "HEALTH", "the unit panel's label for an enemy without a radar: HEALTH · NEEDS RADAR");
             }
             catch (Exception ex) { Check(false, "the probe threw " + ex.GetType().Name + ": " + ex.Message); }

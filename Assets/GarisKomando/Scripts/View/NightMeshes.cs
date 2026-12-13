@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace GarisKomando
 {
-    /// <summary>Procedural meshes and shared materials of the night lights (no imported art: open-source clean).
+    /// <summary>Procedural meshes and shared materials of the night lights.
     /// Housings use the project's own GarisKomando/TeamLit (gunmetal, lit like the buildings, night rim via _Accent); the light
     /// effects use the night package shaders through Resources/GarisKomando/Night/M_Night*.mat (kept in player builds), with a
     /// Shader.Find fallback.</summary>
