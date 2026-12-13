@@ -1,0 +1,1047 @@
+{
+ "version": 1,
+ "note": "element p = fractions of the model bounds (x min->max, y bottom->top, z back->front, the FactoryView frame); pm = the same point in Z_* prefab-root metres; yaw 0 = +z (door side), pitch = degrees below horizontal.",
+ "rigs": [
+  {
+   "key": "fort",
+   "boundsMin": [
+    -10.0,
+    -0.0,
+    -9.8962
+   ],
+   "boundsMax": [
+    10.0,
+    12.137,
+    9.8962
+   ],
+   "elements": [
+    {
+     "id": "tower_bl",
+     "kind": "searchlight",
+     "pm": [
+      -9.423,
+      7.9,
+      -8.448
+     ],
+     "yaw": -129.6,
+     "pitch": 24.0,
+     "angle": 15.0,
+     "range": 48.0,
+     "intensity": 260.0,
+     "color": [
+      0.86,
+      0.92,
+      1.0
+     ],
+     "when": "owned",
+     "priority": 5.0,
+     "shadow": true,
+     "beam": 1.0,
+     "pool": 1.0,
+     "sweep": 62.0,
+     "period": 11.0,
+     "pattern": "figure8",
+     "track": true,
+     "housing": "searchlight",
+     "teamTint": 0.12,
+     "onDelay": 0.008,
+     "arm": 0.62,
+     "p": [
+      0.02885,
+      0.6509,
+      0.07317
+     ]
+    },
+    {
+     "id": "tower_br",
+     "kind": "searchlight",
+     "pm": [
+      9.423,
+      7.9,
+      -8.448
+     ],
+     "yaw": 129.6,
+     "pitch": 24.0,
+     "angle": 15.0,
+     "range": 48.0,
+     "intensity": 260.0,
+     "color": [
+      0.86,
+      0.92,
+      1.0
+     ],
+     "when": "owned",
+     "priority": 5.0,
+     "shadow": true,
+     "beam": 1.0,
+     "pool": 1.0,
+     "sweep": 62.0,
+     "period": 11.9,
+     "pattern": "sweep",
+     "track": true,
+     "housing": "searchlight",
+     "teamTint": 0.12,
+     "onDelay": 0.012,
+     "arm": 0.62,
+     "p": [
+      0.97115,
+      0.6509,
+      0.07317
+     ]
+    },
+    {
+     "id": "tower_fl",
+     "kind": "searchlight",
+     "pm": [
+      -9.423,
+      7.9,
+      7.148
+     ],
+     "yaw": -50.4,
+     "pitch": 24.0,
+     "angle": 15.0,
+     "range": 48.0,
+     "intensity": 260.0,
+     "color": [
+      0.86,
+      0.92,
+      1.0
+     ],
+     "when": "owned",
+     "priority": 5.0,
+     "shadow": true,
+     "beam": 1.0,
+     "pool": 1.0,
+     "sweep": 62.0,
+     "period": 12.7,
+     "pattern": "sweep",
+     "track": true,
+     "housing": "searchlight",
+     "teamTint": 0.12,
+     "onDelay": 0.0,
+     "arm": 0.62,
+     "p": [
+      0.02885,
+      0.6509,
+      0.86115
+     ]
+    },
+    {
+     "id": "tower_fr",
+     "kind": "searchlight",
+     "pm": [
+      9.423,
+      7.9,
+      7.148
+     ],
+     "yaw": 50.4,
+     "pitch": 24.0,
+     "angle": 15.0,
+     "range": 48.0,
+     "intensity": 260.0,
+     "color": [
+      0.86,
+      0.92,
+      1.0
+     ],
+     "when": "owned",
+     "priority": 5.0,
+     "shadow": true,
+     "beam": 1.0,
+     "pool": 1.0,
+     "sweep": 62.0,
+     "period": 13.6,
+     "pattern": "figure8",
+     "track": true,
+     "housing": "searchlight",
+     "teamTint": 0.12,
+     "onDelay": 0.004,
+     "arm": 0.62,
+     "p": [
+      0.97115,
+      0.6509,
+      0.86115
+     ]
+    },
+    {
+     "id": "gate_flood_l",
+     "kind": "flood",
+     "pm": [
+      -2.4,
+      5.9,
+      7.34
+     ],
+     "yaw": 0.0,
+     "pitch": 58.0,
+     "angle": 96.0,
+     "range": 17.0,
+     "intensity": 70.0,
+     "color": [
+      1.0,
+      0.86,
+      0.66
+     ],
+     "when": "owned",
+     "priority": 4.0,
+     "shadow": false,
+     "beam": 0.25,
+     "pool": 1.0,
+     "sweep": 0.0,
+     "period": 0.0,
+     "pattern": "",
+     "track": false,
+     "housing": "flood",
+     "teamTint": 0.0,
+     "onDelay": 0.0,
+     "arm": 0.0,
+     "p": [
+      0.38,
+      0.48612,
+      0.87085
+     ]
+    },
+    {
+     "id": "side_flood_l",
+     "kind": "flood",
+     "pm": [
+      -8.02,
+      6.3,
+      -0.6
+     ],
+     "yaw": -90.0,
+     "pitch": 52.0,
+     "angle": 100.0,
+     "range": 16.0,
+     "intensity": 55.0,
+     "color": [
+      1.0,
+      0.86,
+      0.66
+     ],
+     "when": "owned",
+     "priority": 2.0,
+     "shadow": false,
+     "beam": 0.2,
+     "pool": 1.0,
+     "sweep": 0.0,
+     "period": 0.0,
+     "pattern": "",
+     "track": false,
+     "housing": "flood",
+     "teamTint": 0.0,
+     "onDelay": 0.0,
+     "arm": 0.0,
+     "p": [
+      0.099,
+      0.51908,
+      0.46969
+     ]
+    },
+    {
+     "id": "gun_uplight_l",
+     "kind": "uplight",
+     "pm": [
+      -2.6,
+      6.62,
+      4.4
+     ],
+     "yaw": 161.2,
+     "pitch": -34.1,
+     "angle": 48.0,
+     "range": 11.0,
+     "intensity": 26.0,
+     "color": [
+      1.0,
+      0.86,
+      0.66
+     ],
+     "when": "owned",
+     "priority": 1.0,
+     "shadow": false,
+     "beam": 0.15,
+     "pool": 0.0,
+     "sweep": 0.0,
+     "period": 0.0,
+     "pattern": "",
+     "track": false,
+     "housing": "flood",
+     "teamTint": 0.0,
+     "onDelay": 0.0,
+     "arm": 0.0,
+     "p": [
+      0.37,
+      0.54544,
+      0.72231
+     ]
+    },
+    {
+     "id": "gate_flood_r",
+     "kind": "flood",
+     "pm": [
+      2.4,
+      5.9,
+      7.34
+     ],
+     "yaw": 0.0,
+     "pitch": 58.0,
+     "angle": 96.0,
+     "range": 17.0,
+     "intensity": 70.0,
+     "color": [
+      1.0,
+      0.86,
+      0.66
+     ],
+     "when": "owned",
+     "priority": 4.0,
+     "shadow": false,
+     "beam": 0.25,
+     "pool": 1.0,
+     "sweep": 0.0,
+     "period": 0.0,
+     "pattern": "",
+     "track": false,
+     "housing": "flood",
+     "teamTint": 0.0,
+     "onDelay": 0.0,
+     "arm": 0.0,
+     "p": [
+      0.62,
+      0.48612,
+      0.87085
+     ]
+    },
+    {
+     "id": "side_flood_r",
+     "kind": "flood",
+     "pm": [
+      8.02,
+      6.3,
+      -0.6
+     ],
+     "yaw": 90.0,
+     "pitch": 52.0,
+     "angle": 100.0,
+     "range": 16.0,
+     "intensity": 55.0,
+     "color": [
+      1.0,
+      0.86,
+      0.66
+     ],
+     "when": "owned",
+     "priority": 2.0,
+     "shadow": false,
+     "beam": 0.2,
+     "pool": 1.0,
+     "sweep": 0.0,
+     "period": 0.0,
+     "pattern": "",
+     "track": false,
+     "housing": "flood",
+     "teamTint": 0.0,
+     "onDelay": 0.0,
+     "arm": 0.0,
+     "p": [
+      0.901,
+      0.51908,
+      0.46969
+     ]
+    },
+    {
+     "id": "gun_uplight_r",
+     "kind": "uplight",
+     "pm": [
+      2.6,
+      6.62,
+      4.4
+     ],
+     "yaw": -161.2,
+     "pitch": -34.1,
+     "angle": 48.0,
+     "range": 11.0,
+     "intensity": 26.0,
+     "color": [
+      1.0,
+      0.86,
+      0.66
+     ],
+     "when": "owned",
+     "priority": 1.0,
+     "shadow": false,
+     "beam": 0.15,
+     "pool": 0.0,
+     "sweep": 0.0,
+     "period": 0.0,
+     "pattern": "",
+     "track": false,
+     "housing": "flood",
+     "teamTint": 0.0,
+     "onDelay": 0.0,
+     "arm": 0.0,
+     "p": [
+      0.63,
+      0.54544,
+      0.72231
+     ]
+    },
+    {
+     "id": "back_flood",
+     "kind": "flood",
+     "pm": [
+      2.0,
+      6.0,
+      -8.72
+     ],
+     "yaw": 180.0,
+     "pitch": 52.0,
+     "angle": 100.0,
+     "range": 16.0,
+     "intensity": 55.0,
+     "color": [
+      1.0,
+      0.86,
+      0.66
+     ],
+     "when": "owned",
+     "priority": 2.0,
+     "shadow": false,
+     "beam": 0.2,
+     "pool": 1.0,
+     "sweep": 0.0,
+     "period": 0.0,
+     "pattern": "",
+     "track": false,
+     "housing": "flood",
+     "teamTint": 0.0,
+     "onDelay": 0.0,
+     "arm": 0.0,
+     "p": [
+      0.6,
+      0.49436,
+      0.05943
+     ]
+    }
+   ]
+  },
+  {
+   "key": "robot_factory",
+   "boundsMin": [
+    -4.0,
+    0.0,
+    -2.7344
+   ],
+   "boundsMax": [
+    4.0,
+    5.0711,
+    2.7344
+   ],
+   "elements": [
+    {
+     "id": "roof_search",
+     "kind": "searchlight",
+     "pm": [
+      2.9,
+      4.19,
+      -1.9
+     ],
+     "yaw": 145.0,
+     "pitch": 22.0,
+     "angle": 15.0,
+     "range": 42.0,
+     "intensity": 200.0,
+     "color": [
+      0.86,
+      0.92,
+      1.0
+     ],
+     "when": "owned",
+     "priority": 4.0,
+     "shadow": true,
+     "beam": 0.9,
+     "pool": 1.0,
+     "sweep": 70.0,
+     "period": 13.0,
+     "pattern": "scan",
+     "track": true,
+     "housing": "searchlight",
+     "teamTint": 0.12,
+     "onDelay": 0.01,
+     "arm": 0.0,
+     "p": [
+      0.8625,
+      0.82626,
+      0.15258
+     ]
+    },
+    {
+     "id": "door_flood",
+     "kind": "flood",
+     "pm": [
+      0.0,
+      3.2,
+      2.47
+     ],
+     "yaw": 0.0,
+     "pitch": 60.0,
+     "angle": 100.0,
+     "range": 14.0,
+     "intensity": 48.0,
+     "color": [
+      1.0,
+      0.86,
+      0.66
+     ],
+     "when": "owned",
+     "priority": 3.0,
+     "shadow": false,
+     "beam": 0.2,
+     "pool": 1.0,
+     "sweep": 0.0,
+     "period": 0.0,
+     "pattern": "",
+     "track": false,
+     "housing": "flood",
+     "teamTint": 0.0,
+     "onDelay": 0.0,
+     "arm": 0.0,
+     "p": [
+      0.5,
+      0.63103,
+      0.95165
+     ]
+    },
+    {
+     "id": "work_beacon",
+     "kind": "work_beacon",
+     "pm": [
+      -2.9,
+      3.37,
+      0.95
+     ],
+     "yaw": 0.0,
+     "pitch": 18.0,
+     "angle": 50.0,
+     "range": 13.0,
+     "intensity": 24.0,
+     "color": [
+      1.0,
+      0.55,
+      0.12
+     ],
+     "when": "producing",
+     "priority": 2.0,
+     "shadow": false,
+     "beam": 0.0,
+     "pool": 0.0,
+     "sweep": 0.0,
+     "period": 1.1,
+     "pattern": "",
+     "track": false,
+     "housing": "beacon",
+     "teamTint": 0.0,
+     "onDelay": 0.0,
+     "arm": 0.0,
+     "p": [
+      0.1375,
+      0.66455,
+      0.67371
+     ]
+    }
+   ]
+  },
+  {
+   "key": "vehicle_factory",
+   "boundsMin": [
+    -4.0,
+    -0.0,
+    -4.0045
+   ],
+   "boundsMax": [
+    4.0,
+    3.6145,
+    4.0045
+   ],
+   "elements": [
+    {
+     "id": "roof_search",
+     "kind": "searchlight",
+     "pm": [
+      2.9,
+      3.14,
+      -2.8
+     ],
+     "yaw": 135.0,
+     "pitch": 20.0,
+     "angle": 15.0,
+     "range": 42.0,
+     "intensity": 200.0,
+     "color": [
+      0.86,
+      0.92,
+      1.0
+     ],
+     "when": "owned",
+     "priority": 4.0,
+     "shadow": true,
+     "beam": 0.9,
+     "pool": 1.0,
+     "sweep": 70.0,
+     "period": 12.0,
+     "pattern": "sweep",
+     "track": true,
+     "housing": "searchlight",
+     "teamTint": 0.12,
+     "onDelay": 0.012,
+     "arm": 0.0,
+     "p": [
+      0.8625,
+      0.86873,
+      0.15039
+     ]
+    },
+    {
+     "id": "door_flood",
+     "kind": "flood",
+     "pm": [
+      0.0,
+      2.35,
+      3.27
+     ],
+     "yaw": 0.0,
+     "pitch": 58.0,
+     "angle": 100.0,
+     "range": 14.0,
+     "intensity": 48.0,
+     "color": [
+      1.0,
+      0.86,
+      0.66
+     ],
+     "when": "owned",
+     "priority": 3.0,
+     "shadow": false,
+     "beam": 0.2,
+     "pool": 1.0,
+     "sweep": 0.0,
+     "period": 0.0,
+     "pattern": "",
+     "track": false,
+     "housing": "flood",
+     "teamTint": 0.0,
+     "onDelay": 0.0,
+     "arm": 0.0,
+     "p": [
+      0.5,
+      0.65016,
+      0.90829
+     ]
+    },
+    {
+     "id": "work_beacon",
+     "kind": "work_beacon",
+     "pm": [
+      -3.0,
+      2.56,
+      2.3
+     ],
+     "yaw": 0.0,
+     "pitch": 18.0,
+     "angle": 50.0,
+     "range": 13.0,
+     "intensity": 24.0,
+     "color": [
+      1.0,
+      0.55,
+      0.12
+     ],
+     "when": "producing",
+     "priority": 2.0,
+     "shadow": false,
+     "beam": 0.0,
+     "pool": 0.0,
+     "sweep": 0.0,
+     "period": 1.0,
+     "pattern": "",
+     "track": false,
+     "housing": "beacon",
+     "teamTint": 0.0,
+     "onDelay": 0.0,
+     "arm": 0.0,
+     "p": [
+      0.125,
+      0.70826,
+      0.78718
+     ]
+    }
+   ]
+  },
+  {
+   "key": "repair",
+   "boundsMin": [
+    -4.7444,
+    0.0,
+    -4.0
+   ],
+   "boundsMax": [
+    4.7444,
+    6.0612,
+    4.0
+   ],
+   "elements": [
+    {
+     "id": "bay_light_l",
+     "kind": "work_light",
+     "pm": [
+      -1.8,
+      5.42,
+      -1.8
+     ],
+     "yaw": 0.0,
+     "pitch": 72.0,
+     "angle": 90.0,
+     "range": 10.0,
+     "intensity": 30.0,
+     "color": [
+      1.0,
+      0.86,
+      0.66
+     ],
+     "when": "owned",
+     "priority": 2.0,
+     "shadow": false,
+     "beam": 0.3,
+     "pool": 1.0,
+     "sweep": 0.0,
+     "period": 0.0,
+     "pattern": "",
+     "track": false,
+     "housing": "flood",
+     "teamTint": 0.0,
+     "onDelay": 0.0,
+     "arm": 0.0,
+     "p": [
+      0.3103,
+      0.89421,
+      0.275
+     ]
+    },
+    {
+     "id": "bay_light_r",
+     "kind": "work_light",
+     "pm": [
+      2.3,
+      5.42,
+      -1.8
+     ],
+     "yaw": 0.0,
+     "pitch": 72.0,
+     "angle": 90.0,
+     "range": 10.0,
+     "intensity": 30.0,
+     "color": [
+      1.0,
+      0.86,
+      0.66
+     ],
+     "when": "owned",
+     "priority": 2.0,
+     "shadow": false,
+     "beam": 0.3,
+     "pool": 1.0,
+     "sweep": 0.0,
+     "period": 0.0,
+     "pattern": "",
+     "track": false,
+     "housing": "flood",
+     "teamTint": 0.0,
+     "onDelay": 0.0,
+     "arm": 0.0,
+     "p": [
+      0.74239,
+      0.89421,
+      0.275
+     ]
+    },
+    {
+     "id": "weld",
+     "kind": "weld",
+     "pm": [
+      0.17,
+      1.5,
+      -0.6
+     ],
+     "yaw": 0.0,
+     "pitch": 0.0,
+     "angle": 0.0,
+     "range": 7.0,
+     "intensity": 9.0,
+     "color": [
+      0.8,
+      0.9,
+      1.0
+     ],
+     "when": "repairing",
+     "priority": 3.0,
+     "shadow": false,
+     "beam": 0.0,
+     "pool": 0.0,
+     "sweep": 0.0,
+     "period": 0.0,
+     "pattern": "",
+     "track": false,
+     "housing": "none",
+     "teamTint": 0.0,
+     "onDelay": 0.0,
+     "arm": 0.0,
+     "p": [
+      0.51792,
+      0.24747,
+      0.425
+     ]
+    },
+    {
+     "id": "work_beacon",
+     "kind": "work_beacon",
+     "pm": [
+      4.2,
+      5.04,
+      0.5
+     ],
+     "yaw": 90.0,
+     "pitch": 18.0,
+     "angle": 50.0,
+     "range": 12.0,
+     "intensity": 20.0,
+     "color": [
+      1.0,
+      0.55,
+      0.12
+     ],
+     "when": "repairing",
+     "priority": 2.0,
+     "shadow": false,
+     "beam": 0.0,
+     "pool": 0.0,
+     "sweep": 0.0,
+     "period": 0.8,
+     "pattern": "",
+     "track": false,
+     "housing": "beacon",
+     "teamTint": 0.0,
+     "onDelay": 0.0,
+     "arm": 0.0,
+     "p": [
+      0.94263,
+      0.83151,
+      0.5625
+     ]
+    }
+   ]
+  },
+  {
+   "key": "radar",
+   "boundsMin": [
+    -2.9876,
+    0.0,
+    -3.0
+   ],
+   "boundsMax": [
+    2.9876,
+    7.5609,
+    3.0
+   ],
+   "elements": [
+    {
+     "id": "dish_uplight",
+     "kind": "uplight",
+     "pm": [
+      0.0,
+      3.2,
+      2.35
+     ],
+     "yaw": 180.0,
+     "pitch": -54.4,
+     "angle": 44.0,
+     "range": 9.0,
+     "intensity": 22.0,
+     "color": [
+      1.0,
+      0.86,
+      0.66
+     ],
+     "when": "owned",
+     "priority": 2.0,
+     "shadow": false,
+     "beam": 0.2,
+     "pool": 0.0,
+     "sweep": 0.0,
+     "period": 0.0,
+     "pattern": "",
+     "track": false,
+     "housing": "flood",
+     "teamTint": 0.0,
+     "onDelay": 0.0,
+     "arm": 0.0,
+     "p": [
+      0.5,
+      0.42323,
+      0.89167
+     ]
+    },
+    {
+     "id": "front_flood",
+     "kind": "flood",
+     "pm": [
+      -1.8,
+      2.95,
+      2.55
+     ],
+     "yaw": 0.0,
+     "pitch": 60.0,
+     "angle": 96.0,
+     "range": 12.0,
+     "intensity": 34.0,
+     "color": [
+      1.0,
+      0.86,
+      0.66
+     ],
+     "when": "owned",
+     "priority": 2.0,
+     "shadow": false,
+     "beam": 0.15,
+     "pool": 1.0,
+     "sweep": 0.0,
+     "period": 0.0,
+     "pattern": "",
+     "track": false,
+     "housing": "flood",
+     "teamTint": 0.0,
+     "onDelay": 0.0,
+     "arm": 0.0,
+     "p": [
+      0.19876,
+      0.39016,
+      0.925
+     ]
+    }
+   ]
+  }
+ ],
+ "lampTypes": [
+  {
+   "key": "round13_warm_street_lamp",
+   "color": [
+    1.0,
+    0.8,
+    0.52
+   ],
+   "intensity": 15,
+   "range": 12,
+   "angle": 118,
+   "pitch": 90,
+   "cone": 1.0,
+   "coneLen": 2.6,
+   "coneAngle": 52,
+   "pool": 1.0,
+   "priority": 2,
+   "glowNames": [
+    "diffuser",
+    "glass"
+   ],
+   "flickerShare": 0.1
+  },
+  {
+   "key": "Service_lamp",
+   "color": [
+    1.0,
+    0.84,
+    0.63
+   ],
+   "intensity": 18,
+   "range": 15,
+   "angle": 112,
+   "pitch": 90,
+   "cone": 0.8,
+   "coneLen": 3.8,
+   "coneAngle": 46,
+   "pool": 1.0,
+   "priority": 2,
+   "glowNames": [
+    "glow"
+   ],
+   "flickerShare": 0.0,
+   "_note": "26 -> 18 and a paler warm colour: the L02 bridge-end lamps read as blown-out orange blocks"
+  },
+  {
+   "key": "procedural",
+   "color": [
+    1.0,
+    0.8,
+    0.52
+   ],
+   "intensity": 15,
+   "range": 12,
+   "angle": 118,
+   "pitch": 90,
+   "cone": 1.0,
+   "coneLen": 2.6,
+   "coneAngle": 52,
+   "pool": 1.0,
+   "priority": 2,
+   "glowNames": [],
+   "flickerShare": 0.1
+  }
+ ],
+ "levels": [
+  {
+   "level": "L02",
+   "haze": 0.75,
+   "lampTemplate": "Service_lamp",
+   "moonTint": [
+    0.68,
+    0.76,
+    0.94
+   ],
+   "fogLampRange": 11.0,
+   "streets": false
+  },
+  {
+   "level": "L17",
+   "haze": 1.25,
+   "lampTemplate": "round13_warm_street_lamp",
+   "moonTint": [
+    0.66,
+    0.74,
+    0.92
+   ],
+   "fogLampRange": 9.5,
+   "streets": true
+  },
+  {
+   "level": "L18",
+   "haze": 1.25,
+   "lampTemplate": "round13_warm_street_lamp",
+   "moonTint": [
+    0.66,
+    0.74,
+    0.92
+   ],
+   "fogLampRange": 9.5,
+   "streets": true
+  },
+  {
+   "level": "L16",
+   "haze": 1.0,
+   "lampTemplate": "Service_lamp",
+   "moonTint": [
+    0.68,
+    0.76,
+    0.94
+   ],
+   "fogLampRange": 10.0,
+   "streets": false
+  }
+ ]
+}

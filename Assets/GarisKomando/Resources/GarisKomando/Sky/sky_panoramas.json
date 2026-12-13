@@ -1,0 +1,75 @@
+{
+ "version": 1,
+ "projection": "equirect, horizon v=0.5, u=0.5 is the clear sun corridor centre",
+ "levels": {
+  "L02": {
+   "texture": "GarisKomando/Sky/oz_sky_L02_desert_sunrise",
+   "textureHi": "GarisKomando/Sky/oz_sky_L02_desert_sunrise_8k",
+   "horizonSRGB": [
+    0.944,
+    0.688,
+    0.576
+   ],
+   "zenithSRGB": [
+    0.417,
+    0.495,
+    0.739
+   ],
+   "sky15SRGB": [
+    0.825,
+    0.657,
+    0.696
+   ],
+   "corridorWidthDeg": 58.7,
+   "corridorClearFromDeg": 4.9,
+   "horizonBlendDeg": 3.0,
+   "hazeToPanoramaHorizon": 1.0
+  },
+  "L16": {
+   "texture": "GarisKomando/Sky/oz_sky_L02_desert_sunrise",
+   "textureHi": "GarisKomando/Sky/oz_sky_L02_desert_sunrise_8k",
+   "horizonSRGB": [
+    0.944,
+    0.688,
+    0.576
+   ],
+   "zenithSRGB": [
+    0.417,
+    0.495,
+    0.739
+   ],
+   "sky15SRGB": [
+    0.825,
+    0.657,
+    0.696
+   ],
+   "corridorWidthDeg": 58.7,
+   "corridorClearFromDeg": 4.9,
+   "horizonBlendDeg": 3.0,
+   "hazeToPanoramaHorizon": 1.0
+  },
+  "L17": {
+   "texture": "GarisKomando/Sky/oz_sky_L17_harbour_dawn",
+   "textureHi": "GarisKomando/Sky/oz_sky_L17_harbour_dawn_8k",
+   "horizonSRGB": [
+    0.686,
+    0.65,
+    0.707
+   ],
+   "zenithSRGB": [
+    0.481,
+    0.528,
+    0.658
+   ],
+   "sky15SRGB": [
+    0.73,
+    0.651,
+    0.697
+   ],
+   "corridorWidthDeg": 23.8,
+   "corridorClearFromDeg": 7.4,
+   "horizonBlendDeg": 3.0,
+   "hazeToPanoramaHorizon": 1.0
+  }
+ }
+}

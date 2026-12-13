@@ -1,0 +1,1496 @@
+{
+ "version": "details_v2",
+ "level": "L02",
+ "frame": "Unity metres: tile centre x = tx*2+1, z = -(ty*2+1), y up; yaw = heading of FRONT_ in degrees, FRONT_ points to (sin yaw, cos yaw) in world x/z: 180 = south = toward the RTS camera",
+ "items": [
+  {
+   "uid": "D01",
+   "id": "D01",
+   "x": 72.4,
+   "y": 0.0,
+   "z": -11.6,
+   "yaw": 180,
+   "scale": 1.0,
+   "fp_box": [
+    71.1,
+    -11.95,
+    73.8,
+    -7.6
+   ],
+   "note": "ribbons + lip rocks on cliff tiles rows 3-5; foam / mist particles over the pool",
+   "fp_src": "fp_box+fbx_hull",
+   "tiles": [
+    [
+     35,
+     3
+    ],
+    [
+     35,
+     4
+    ],
+    [
+     35,
+     5
+    ],
+    [
+     36,
+     3
+    ],
+    [
+     36,
+     4
+    ],
+    [
+     36,
+     5
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.1,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.2,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [
+    {
+     "part": "BODY_LipRocks_D01",
+     "bottom_m": 9.4,
+     "into_m": 0.1,
+     "tiles": [
+      [
+       36,
+       6
+      ],
+      [
+       37,
+       6
+      ]
+     ]
+    }
+   ],
+   "body_walkable": false,
+   "ruin_world_m": 0.0,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": []
+  },
+  {
+   "uid": "D02",
+   "id": "D02",
+   "x": 18.0,
+   "y": 0.0,
+   "z": -8.65,
+   "yaw": 180,
+   "scale": 1.0,
+   "hideDecor": 3.2,
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     7,
+     3
+    ],
+    [
+     7,
+     4
+    ],
+    [
+     8,
+     3
+    ],
+    [
+     8,
+     4
+    ],
+    [
+     9,
+     3
+    ],
+    [
+     9,
+     4
+    ],
+    [
+     10,
+     3
+    ],
+    [
+     10,
+     4
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.4,
+   "spread_m": 14.41,
+   "col_dy_m": 15.17,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.4,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.0,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": []
+  },
+  {
+   "uid": "D03",
+   "id": "D03",
+   "x": 77.0,
+   "y": 0.011,
+   "z": -113.0,
+   "yaw": 180,
+   "scale": 1.0,
+   "note": "the tile (38,56) is open ground and is a DV67 sim blocker (destroyable map item), so it is not walkable while the pump stands",
+   "fp_src": "dv2_windmill_break_v1 hull 1.74 m",
+   "tiles": [
+    [
+     38,
+     56
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.3,
+   "spread_m": 0.25,
+   "col_dy_m": 0.15,
+   "ground_walkable": true,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.3,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [
+    {
+     "part": "HEAD_Head_D03",
+     "bottom_m": 8.35,
+     "into_m": 0.5,
+     "tiles": [
+      [
+       55,
+       57
+      ]
+     ]
+    },
+    {
+     "part": "SPIN_Wheel_D03",
+     "bottom_m": 7.4,
+     "into_m": 0.7,
+     "tiles": [
+      [
+       56,
+       59
+      ],
+      [
+       56,
+       60
+      ]
+     ]
+    }
+   ],
+   "body_walkable": false,
+   "ruin_world_m": 0.266,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "r3_fix": "stood on the run-time bridge lamp post b000 (110.45, -117.0): 1.6 m south, 0.1 m west (was 111.0, -117.7, yaw 180)",
+   "lamp_min_m": 1.18,
+   "lamp_near": "DEC_night_lamp_b000",
+   "lamp_post_m": 1.63,
+   "lamp_fail": [],
+   "fp_box": [
+    76.13,
+    -113.87,
+    77.87,
+    -112.13
+   ]
+  },
+  {
+   "uid": "D04",
+   "id": "D04",
+   "x": 111.0,
+   "y": -0.078,
+   "z": -127.15,
+   "yaw": 180,
+   "scale": 1.0,
+   "note": "east bridge, south end of the bank: faces the camera",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     55,
+     63
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.2,
+   "spread_m": 0.03,
+   "col_dy_m": 0.06,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.1,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.279,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": 1.81,
+   "lamp_near": "DEC_night_lamp_b001",
+   "lamp_post_m": 2.16,
+   "lamp_fail": []
+  },
+  {
+   "uid": "D05",
+   "id": "D05",
+   "x": 73.05,
+   "y": -0.01,
+   "z": -85.4,
+   "yaw": 180,
+   "scale": 1.0,
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     36,
+     42
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.6,
+   "spread_m": 0.0,
+   "col_dy_m": 0.02,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.4,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [
+    {
+     "part": "LOOSE_Slat1_D05",
+     "bottom_m": 3.5,
+     "into_m": 1.6,
+     "tiles": [
+      [
+       37,
+       42
+      ]
+     ]
+    }
+   ],
+   "body_walkable": false,
+   "ruin_world_m": 0.279,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": []
+  },
+  {
+   "uid": "D06",
+   "id": "D06",
+   "x": 98.7,
+   "y": -0.153,
+   "z": -53.3,
+   "yaw": 180,
+   "scale": 1.0,
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     49,
+     26
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.7,
+   "spread_m": 0.01,
+   "col_dy_m": 0.01,
+   "r2_fix": "moved from x 99.15, z -53.4, yaw 180 (body hull off the walkable tiles)",
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.2,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.278,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": []
+  },
+  {
+   "uid": "D08",
+   "id": "D08",
+   "x": 45.15,
+   "y": -0.044,
+   "z": -131.2,
+   "yaw": 180,
+   "scale": 1.0,
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     22,
+     65
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.8,
+   "spread_m": 0.0,
+   "col_dy_m": 0.01,
+   "r2_fix": "moved from x 44.9, z -131.4, yaw 180 (body hull off the walkable tiles)",
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.2,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.278,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": []
+  },
+  {
+   "uid": "D12_spawner",
+   "id": "D12",
+   "x": 18.0,
+   "y": 0.0,
+   "z": -8.65,
+   "yaw": 180,
+   "scale": 1.0,
+   "r": 0.0,
+   "note": "spawner (hidden template)",
+   "fp_src": "r",
+   "tiles": [
+    [
+     9,
+     4
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 1.4,
+   "spread_m": 0.0,
+   "col_dy_m": 0.0,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": null,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.0,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": []
+  },
+  {
+   "uid": "SD1_Wbridge_1_PalmA",
+   "id": "SD1_PalmA",
+   "group": "Wbridge",
+   "x": 42.75,
+   "y": 0.074,
+   "z": -62.85,
+   "yaw": 24.1,
+   "scale": 0.8,
+   "r": 0.21,
+   "note": "west bridge, east bank",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     21,
+     31
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 1.0,
+   "spread_m": 0.03,
+   "col_dy_m": 0.03,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 1.0,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [
+    {
+     "part": "LOOSE_Crown_SD1_PalmA",
+     "bottom_m": 4.57,
+     "into_m": 1.4,
+     "tiles": [
+      [
+       22,
+       29
+      ],
+      [
+       22,
+       30
+      ],
+      [
+       22,
+       31
+      ]
+     ]
+    }
+   ],
+   "body_walkable": false,
+   "ruin_world_m": 0.285,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": []
+  },
+  {
+   "uid": "SD1_Wbridge_2_Shrub",
+   "id": "SD1_Shrub",
+   "group": "Wbridge",
+   "x": 5.55,
+   "y": 0.0,
+   "z": -78.75,
+   "yaw": 284.6,
+   "scale": 1.0,
+   "r": 0.38,
+   "note": "west bridge, east bank",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     2,
+     39
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.1,
+   "spread_m": 0.1,
+   "col_dy_m": 0.08,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.1,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.0,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": [],
+   "declutter": "one thing per place (floor only, palms by the water, crown / body clear of the walls): was (43.35, 0.113, -63.15): details_v2:SD1_Wbridge_1_PalmA 0.00 m; moved 40.89 m to the nearest legal spot 6.0 m clear of the other decor, floor beside a wall (0.15 m air), same yaw / scale"
+  },
+  {
+   "uid": "SD1_Wbridge_3_PalmB",
+   "id": "SD1_PalmB",
+   "group": "Wbridge",
+   "x": 43.45,
+   "y": 0.046,
+   "z": -63.75,
+   "yaw": 9.0,
+   "scale": 0.8,
+   "r": 0.2,
+   "note": "west bridge, east bank",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     21,
+     31
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.1,
+   "spread_m": 0.02,
+   "col_dy_m": 0.05,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.1,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [
+    {
+     "part": "LOOSE_Crown_SD1_PalmB",
+     "bottom_m": 3.81,
+     "into_m": 1.4,
+     "tiles": [
+      [
+       20,
+       32
+      ],
+      [
+       21,
+       32
+      ],
+      [
+       22,
+       30
+      ],
+      [
+       22,
+       31
+      ],
+      [
+       22,
+       32
+      ]
+     ]
+    }
+   ],
+   "body_walkable": false,
+   "ruin_world_m": 0.268,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": [],
+   "skip": true,
+   "declutter": "one thing per place (floor only, palms by the water, crown / body clear of the walls): removed (skip): details_v2:SD1_Wbridge_1_PalmA 0.01 m, check_grid: on a walk tile (ground FAIL, body into 0.4 m, HIGH FAIL); no legal spot within 50 m"
+  },
+  {
+   "uid": "SD1_Wbridge_4_StoneB",
+   "id": "SD1_StoneB",
+   "group": "Wbridge",
+   "x": 3.45,
+   "y": 0.0,
+   "z": -82.15,
+   "yaw": 113.9,
+   "scale": 1.05,
+   "r": 0.4,
+   "note": "west bridge, east bank",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     1,
+     40
+    ],
+    [
+     1,
+     41
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.2,
+   "spread_m": 0.13,
+   "col_dy_m": 0.04,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.2,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.131,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": [],
+   "declutter": "one thing per place (floor only, palms by the water, crown / body clear of the walls): was (42.65, 0.029, -63.55): details_v2:SD1_Wbridge_1_PalmA 0.00 m; moved 43.39 m to the nearest legal spot 3 m clear of everything (7 m from palms), floor beside a wall (0.15 m air), same yaw / scale"
+  },
+  {
+   "uid": "SD1_Mid_w_1_PalmB",
+   "id": "SD1_PalmB",
+   "group": "Mid_w",
+   "x": 43.75,
+   "y": 0.203,
+   "z": -62.25,
+   "yaw": 221.3,
+   "scale": 0.75,
+   "r": 0.2,
+   "note": "west-middle bridge, south abutment",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     21,
+     31
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.1,
+   "spread_m": 0.01,
+   "col_dy_m": 0.01,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.1,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [
+    {
+     "part": "LOOSE_Crown_SD1_PalmB",
+     "bottom_m": 4.01,
+     "into_m": 1.5,
+     "tiles": [
+      [
+       21,
+       32
+      ],
+      [
+       22,
+       30
+      ],
+      [
+       22,
+       31
+      ],
+      [
+       22,
+       32
+      ]
+     ]
+    }
+   ],
+   "body_walkable": false,
+   "ruin_world_m": 0.268,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "r3_fix": "the crown came 0.36 m from the run-time lamp post b003's head (was 59.45, -96.85, yaw 231.3)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": [],
+   "water_fix": "kept out of the water: was (59.45, -0.015, -96.85), water 0.50 m into / near the real water (rendered river + water_v4 bed map); moved 38.00 m to the nearest legal dry spot, 2.26 m from the waterline (margin 0.3 m), same yaw / scale",
+   "skip": true,
+   "declutter": "one thing per place (floor only, palms by the water, crown / body clear of the walls): removed (skip): details_v2:SD1_Wbridge_1_PalmA 0.01 m, check_grid: on a walk tile (ground FAIL, body into 0.4 m); no legal spot within 50 m"
+  },
+  {
+   "uid": "SD1_Mid_w_2_Shrub",
+   "id": "SD1_Shrub",
+   "group": "Mid_w",
+   "x": 42.85,
+   "y": 0.198,
+   "z": -61.85,
+   "yaw": 231.8,
+   "scale": 1.09,
+   "r": 0.41,
+   "note": "west-middle bridge, south abutment",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     21,
+     30
+    ],
+    [
+     21,
+     31
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.8,
+   "spread_m": 0.03,
+   "col_dy_m": 0.01,
+   "r2_fix": "moved from x 59.55, z -97.55, yaw 231.8 (body hull off the walkable tiles)",
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.7,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.0,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": [],
+   "water_fix": "kept out of the water: was (59.25, 0.051, -97.45), water 0.90 m into / near the real water (rendered river + water_v4 bed map); moved 39.20 m to the nearest legal dry spot, 1.46 m from the waterline (margin 0.3 m), same yaw / scale",
+   "skip": true,
+   "declutter": "one thing per place (floor only, palms by the water, crown / body clear of the walls): removed (skip): details_v2:SD1_Wbridge_1_PalmA 0.01 m; no legal spot within 50 m"
+  },
+  {
+   "uid": "SD1_Mid_w_b_1_CactusB",
+   "id": "SD1_CactusB",
+   "group": "Mid_w_b",
+   "x": 43.35,
+   "y": 0.095,
+   "z": -55.15,
+   "yaw": 257.4,
+   "scale": 0.93,
+   "r": 0.16,
+   "note": "west-middle bridge, south abutment (west)",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     21,
+     27
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.5,
+   "spread_m": 0.03,
+   "col_dy_m": 0.0,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.5,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.221,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": [],
+   "water_fix": "kept out of the water: was (54.55, -0.114, -96.25), water 0.25 m into / near the real water (rendered river + water_v4 bed map); moved 36.34 m to the nearest legal dry spot, 1.52 m from the waterline (margin 0.8 m), same yaw / scale",
+   "declutter": "one thing per place (floor only, palms by the water, crown / body clear of the walls): was (43.75, 0.225, -61.55): details_v2:SD1_Wbridge_1_PalmA 0.75 m; moved 6.41 m to the nearest legal spot 6.0 m clear of the other decor, open floor, same yaw / scale"
+  },
+  {
+   "uid": "SD1_Mid_e_1_PalmA",
+   "id": "SD1_PalmA",
+   "group": "Mid_e",
+   "x": 110.55,
+   "y": -0.083,
+   "z": -118.85,
+   "yaw": 229.8,
+   "scale": 0.7,
+   "r": 0.19,
+   "note": "east-middle bridge, south abutment",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     55,
+     59
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 1.3,
+   "spread_m": 0.03,
+   "col_dy_m": 0.0,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 1.3,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [
+    {
+     "part": "LOOSE_Crown_SD1_PalmA",
+     "bottom_m": 4.09,
+     "into_m": 0.2,
+     "tiles": [
+      [
+       53,
+       59
+      ]
+     ]
+    }
+   ],
+   "body_walkable": false,
+   "ruin_world_m": 0.255,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": 0.48,
+   "lamp_near": "DEC_night_lamp_b000",
+   "lamp_post_m": 1.0,
+   "lamp_fail": [],
+   "water_fix": "kept out of the water: was (89.25, 0.062, -96.95), water 0.35 m into / near the real water (rendered river + water_v4 bed map); moved 30.55 m to the nearest legal dry spot, 1.03 m from the waterline (margin 0.3 m), same yaw / scale",
+   "skip": true,
+   "declutter": "one thing per place (floor only, palms by the water, crown / body clear of the walls): removed (skip): lamp:DEC_night_lamp_b000 0.85 m, check_grid: lamp post DEC_night_lamp_b000 0.00 m; no legal spot within 50 m"
+  },
+  {
+   "uid": "SD1_Mid_e_2_PalmB",
+   "id": "SD1_PalmB",
+   "group": "Mid_e",
+   "x": 111.65,
+   "y": -0.036,
+   "z": -116.25,
+   "yaw": 245.0,
+   "scale": 0.75,
+   "r": 0.21,
+   "note": "east-middle bridge, south abutment",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     55,
+     58
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.1,
+   "spread_m": 0.01,
+   "col_dy_m": 0.04,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.1,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [
+    {
+     "part": "LOOSE_Crown_SD1_PalmB",
+     "bottom_m": 4.08,
+     "into_m": 1.7,
+     "tiles": [
+      [
+       54,
+       57
+      ],
+      [
+       55,
+       57
+      ],
+      [
+       56,
+       57
+      ],
+      [
+       56,
+       58
+      ],
+      [
+       56,
+       59
+      ]
+     ]
+    }
+   ],
+   "body_walkable": false,
+   "ruin_world_m": 0.287,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": 0.45,
+   "lamp_near": "DEC_night_lamp_b000",
+   "lamp_post_m": 0.54,
+   "lamp_fail": [],
+   "water_fix": "kept out of the water: was (89.45, 0.028, -97.35), water 0.50 m into / near the real water (rendered river + water_v4 bed map); moved 29.16 m to the nearest legal dry spot, 3.54 m from the waterline (margin 0.3 m), same yaw / scale",
+   "skip": true,
+   "declutter": "one thing per place (floor only, palms by the water, crown / body clear of the walls): removed (skip): lamp:DEC_night_lamp_b000 0.28 m, check_grid: on a walk tile (ground FAIL, body into 0.5 m); check_grid: lamp post DEC_night_lamp_b000 0.00 m; no legal spot within 50 m"
+  },
+  {
+   "uid": "SD1_Mid_e_b_1_StoneB",
+   "id": "SD1_StoneB",
+   "group": "Mid_e_b",
+   "x": 136.85,
+   "y": -0.137,
+   "z": -125.15,
+   "yaw": 178.8,
+   "scale": 1.0,
+   "r": 0.38,
+   "note": "east-middle bridge, south abutment (west)",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     68,
+     62
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.6,
+   "spread_m": 0.14,
+   "col_dy_m": 0.07,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.6,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.125,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "r3_fix": "the run-time bridge lamp post b002 (85.0, -96.15) pierced it; StoneA (1.33 m) -> the smaller StoneB (was 84.85, -96.55, yaw 133.8)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": [],
+   "water_fix": "kept out of the water: was (84.55, 0.113, -97.65), water 0.71 m into / near the real water (rendered river + water_v4 bed map); moved 33.07 m to the nearest legal dry spot, 1.60 m from the waterline (margin 0.3 m), same yaw / scale",
+   "declutter": "one thing per place (floor only, palms by the water, crown / body clear of the walls): was (110.65, -0.056, -117.95): lamp:DEC_night_lamp_b000 0.34 m; moved 27.17 m to the nearest legal spot 6.0 m clear of the other decor, floor beside a wall (0.15 m air), same yaw / scale"
+  },
+  {
+   "uid": "SD1_Mid_e_b_2_CactusA",
+   "id": "SD1_CactusA",
+   "group": "Mid_e_b",
+   "x": 134.35,
+   "y": 0.103,
+   "z": -98.9,
+   "yaw": 102.2,
+   "scale": 0.95,
+   "r": 0.16,
+   "note": "east-middle bridge, south abutment (west)",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     67,
+     49
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.2,
+   "spread_m": 0.1,
+   "col_dy_m": 0.06,
+   "r2_fix": "moved from x 84.35, z -97.25, yaw 192.2 (body hull off the walkable tiles)",
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.2,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.226,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "r3_fix": "0.35 m from the run-time lamp post b002's base (was 84.35, -97.25, yaw 102.2)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": [],
+   "water_fix": "kept out of the water: was (85.55, -0.031, -97.4), water 1.27 m into / near the real water (rendered river + water_v4 bed map); moved 33.02 m to the nearest legal dry spot, 2.51 m from the waterline (margin 0.8 m), same yaw / scale",
+   "declutter": "one thing per place (floor only, palms by the water, crown / body clear of the walls): was (111.75, -0.036, -117.5): lamp:DEC_night_lamp_b000 0.85 m; moved 29.27 m to the nearest legal spot 6.0 m clear of the other decor, floor beside a wall (0.15 m air), same yaw / scale"
+  },
+  {
+   "uid": "SD1_Ebridge_1_PalmA",
+   "id": "SD1_PalmA",
+   "group": "Ebridge",
+   "x": 111.5,
+   "y": -0.005,
+   "z": -127.8,
+   "yaw": 30.0,
+   "scale": 0.75,
+   "r": 0.19,
+   "note": "east bridge, south bank (between D03 and D04)",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     55,
+     63
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.1,
+   "spread_m": 0.01,
+   "col_dy_m": 0.07,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.1,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [
+    {
+     "part": "BODY_Trunk_SD1_PalmA",
+     "bottom_m": 4.42,
+     "into_m": 0.1,
+     "tiles": [
+      [
+       56,
+       63
+      ]
+     ]
+    },
+    {
+     "part": "LOOSE_Crown_SD1_PalmA",
+     "bottom_m": 4.13,
+     "into_m": 2.0,
+     "tiles": [
+      [
+       55,
+       64
+      ],
+      [
+       56,
+       62
+      ],
+      [
+       56,
+       63
+      ],
+      [
+       56,
+       64
+      ]
+     ]
+    }
+   ],
+   "body_walkable": false,
+   "ruin_world_m": 0.26,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "r3_fix": "trunk and stump stood in the run-time bridge lamp post b001 (110.45, -125.0); re-planned on the bank (was 110.95, -124.75, yaw 54.0)",
+   "lamp_min_m": 0.41,
+   "lamp_near": "DEC_night_lamp_b001",
+   "lamp_post_m": 0.51,
+   "lamp_fail": [],
+   "water_fix": "kept out of the water: was (111.2, -0.45, -123.6), water 0.50 m into / near the real water (rendered river + water_v4 bed map); moved 4.21 m to the nearest legal dry spot, 3.36 m from the waterline (margin 0.3 m), same yaw / scale",
+   "skip": true,
+   "declutter": "one thing per place (floor only, palms by the water, crown / body clear of the walls): removed (skip): details_v2:D04 0.01 m, check_grid: on a walk tile (ground FAIL, body into 0.5 m, HIGH FAIL); no legal spot within 50 m"
+  },
+  {
+   "uid": "SD1_Ebridge_2_Shrub",
+   "id": "SD1_Shrub",
+   "group": "Ebridge",
+   "x": 138.7,
+   "y": 0.0,
+   "z": -147.2,
+   "yaw": 159.0,
+   "scale": 1.03,
+   "r": 0.39,
+   "note": "east bridge, south bank (between D03 and D04)",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     69,
+     73
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.72,
+   "spread_m": 0.0,
+   "col_dy_m": 0.04,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.72,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.0,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "r3_fix": "stood in the run-time bridge lamp post b001 (110.45, -125.0); re-placed next to the palm (was 111.55, -124.85, yaw 279.0)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": [],
+   "water_fix": "kept out of the water: was (111.5, -0.4, -124.0), water 0.25 m into / near the real water (rendered river + water_v4 bed map); moved 2.00 m to the nearest legal dry spot, 1.77 m from the waterline (margin 0.3 m), same yaw / scale",
+   "declutter": "one thing per place (floor only, palms by the water, crown / body clear of the walls): was (111.5, -0.051, -126.0): details_v2:D04 0.72 m; moved 34.49 m to the nearest legal spot 6.0 m clear of the other decor, floor beside a wall (0.15 m air), same yaw / scale"
+  },
+  {
+   "uid": "SD1_Ebridge_3_StoneB",
+   "id": "SD1_StoneB",
+   "group": "Ebridge",
+   "x": 136.5,
+   "y": 0.0,
+   "z": -85.3,
+   "yaw": 123.5,
+   "scale": 0.98,
+   "r": 0.37,
+   "note": "east bridge, south bank (between D03 and D04)",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     68,
+     42
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.3,
+   "spread_m": 0.16,
+   "col_dy_m": 0.05,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.3,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.122,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "r3_fix": "stood in the run-time bridge lamp post b001 (110.45, -125.0); re-placed next to the palm (was 111.05, -125.45, yaw 63.5)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": [],
+   "water_fix": "kept out of the water: was (110.4, -0.45, -124.1), water 0.50 m into / near the real water (rendered river + water_v4 bed map); moved 4.65 m to the nearest legal dry spot, 0.75 m from the waterline (margin 0.3 m), same yaw / scale",
+   "declutter": "one thing per place (floor only, palms by the water, crown / body clear of the walls): was (111.1, -0.146, -119.5): lamp:DEC_night_lamp_b000 1.85 m; moved 42.60 m to the nearest legal spot 6.0 m clear of the other decor, floor beside a wall (0.15 m air), same yaw / scale"
+  },
+  {
+   "uid": "SD1_S_mouth_1_PalmB",
+   "id": "SD1_PalmB",
+   "group": "S_mouth",
+   "x": 54.55,
+   "y": -0.068,
+   "z": -173.15,
+   "yaw": 270.0,
+   "scale": 0.75,
+   "r": 0.22,
+   "note": "south river mouth",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     27,
+     86
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.3,
+   "spread_m": 0.03,
+   "col_dy_m": 0.02,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.2,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [
+    {
+     "part": "BODY_Trunk_SD1_PalmB",
+     "bottom_m": 4.29,
+     "into_m": 0.2,
+     "tiles": [
+      [
+       26,
+       86
+      ]
+     ]
+    },
+    {
+     "part": "LOOSE_Crown_SD1_PalmB",
+     "bottom_m": 4.24,
+     "into_m": 1.8,
+     "tiles": [
+      [
+       25,
+       86
+      ],
+      [
+       26,
+       85
+      ],
+      [
+       26,
+       86
+      ],
+      [
+       27,
+       85
+      ],
+      [
+       27,
+       87
+      ],
+      [
+       28,
+       86
+      ]
+     ]
+    }
+   ],
+   "body_walkable": false,
+   "ruin_world_m": 0.298,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": [],
+   "skip": true,
+   "declutter": "one thing per place (floor only, palms by the water, crown / body clear of the walls): removed (skip): check_grid: on a walk tile (ground FAIL, body into 0.8 m, HIGH FAIL); water margin; body over water; no legal spot within 50 m"
+  },
+  {
+   "uid": "SD1_S_mouth_b_1_PalmA",
+   "id": "SD1_PalmA",
+   "group": "S_mouth_b",
+   "x": 62.95,
+   "y": -0.095,
+   "z": -174.85,
+   "yaw": 50.7,
+   "scale": 0.7,
+   "r": 0.19,
+   "note": "south river mouth (east)",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     31,
+     87
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.7,
+   "spread_m": 0.08,
+   "col_dy_m": 0.09,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.5,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [
+    {
+     "part": "LOOSE_Crown_SD1_PalmA",
+     "bottom_m": 4.04,
+     "into_m": 1.5,
+     "tiles": [
+      [
+       30,
+       87
+      ],
+      [
+       31,
+       86
+      ],
+      [
+       31,
+       88
+      ],
+      [
+       32,
+       86
+      ],
+      [
+       32,
+       88
+      ]
+     ]
+    }
+   ],
+   "body_walkable": false,
+   "ruin_world_m": 0.255,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": [],
+   "skip": true,
+   "declutter": "one thing per place (floor only, palms by the water, crown / body clear of the walls): removed (skip): crown / body in the drawn ground (9.8 % of the band samples, up to 5.53 m); no legal spot within 50 m"
+  },
+  {
+   "uid": "SD1_S_mouth_b_2_StoneB",
+   "id": "SD1_StoneB",
+   "group": "S_mouth_b",
+   "x": 62.65,
+   "y": -0.189,
+   "z": -174.35,
+   "yaw": 13.6,
+   "scale": 0.96,
+   "r": 0.36,
+   "note": "south river mouth (east)",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     31,
+     87
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.1,
+   "spread_m": 0.12,
+   "col_dy_m": 0.11,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.1,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.12,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": []
+  },
+  {
+   "uid": "SD1_S_mouth_b_3_CactusB",
+   "id": "SD1_CactusB",
+   "group": "S_mouth_b",
+   "x": 24.85,
+   "y": 0.0,
+   "z": -176.65,
+   "yaw": 271.5,
+   "scale": 1.1,
+   "r": 0.19,
+   "note": "south river mouth (east)",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     12,
+     88
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 0.5,
+   "spread_m": 0.03,
+   "col_dy_m": 0.01,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.5,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.262,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": [],
+   "water_fix": "kept out of the water: was (63.25, -0.176, -174.35), water -0.79 m into / near the real water (rendered river + water_v4 bed map); moved 1.35 m to the nearest legal dry spot, 2.15 m from the waterline (margin 0.8 m), same yaw / scale",
+   "declutter": "one thing per place (floor only, palms by the water, crown / body clear of the walls): was (62.25, -0.103, -175.25): crown / body in the drawn ground (2.1 % of the band samples, up to 0.05 m); moved 37.43 m to the nearest legal spot 6.0 m clear of the other decor, floor beside a wall (0.15 m air), same yaw / scale"
+  },
+  {
+   "uid": "SD1_N_spring_1_PalmA",
+   "id": "SD1_PalmA",
+   "group": "N_spring",
+   "x": 70.35,
+   "y": 17.522,
+   "z": -5.65,
+   "yaw": 0.0,
+   "scale": 0.8,
+   "r": 0.22,
+   "note": "cliff-top accent at the waterfall spring (17.5 m)",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     35,
+     2
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 1.4,
+   "spread_m": 0.05,
+   "col_dy_m": 0.05,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 1.2,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [
+    {
+     "part": "LOOSE_Crown_SD1_PalmA",
+     "bottom_m": 4.69,
+     "into_m": 1.8,
+     "tiles": [
+      [
+       34,
+       1
+      ],
+      [
+       35,
+       1
+      ],
+      [
+       36,
+       1
+      ]
+     ]
+    }
+   ],
+   "body_walkable": false,
+   "ruin_world_m": 0.295,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": []
+  },
+  {
+   "uid": "SD1_N_spring_2_Shrub",
+   "id": "SD1_Shrub",
+   "group": "N_spring",
+   "x": 69.75,
+   "y": 17.572,
+   "z": -5.95,
+   "yaw": 14.5,
+   "scale": 1.1,
+   "r": 0.41,
+   "note": "cliff-top accent at the waterfall spring (17.5 m)",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     34,
+     2
+    ],
+    [
+     34,
+     3
+    ],
+    [
+     35,
+     2
+    ],
+    [
+     35,
+     3
+    ]
+   ],
+   "walkable": false,
+   "min_walk_m": 1.6,
+   "spread_m": 0.11,
+   "col_dy_m": 0.07,
+   "ground_walkable": false,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 1.5,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.0,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": [],
+   "skip": true,
+   "declutter": "one thing per place (floor only, palms by the water, crown / body clear of the walls): removed (skip): details_v2:SD1_N_spring_1_PalmA 0.01 m, on the canyon rim / plateau (y 17.6); no legal spot within 50 m"
+  },
+  {
+   "uid": "SD1_RedX_1_PalmA",
+   "id": "SD1_PalmA",
+   "group": "RedX",
+   "x": 79.0,
+   "y": 0.096,
+   "z": -99.0,
+   "yaw": 135.0,
+   "scale": 0.75,
+   "r": 0.21,
+   "note": "one palm on the sand tongue SW of the west-middle bridge; a DV67 sim blocker on its one walkable tile (39,49) like the harbour wrecks (units path round it; destroyed it frees the tile); pinned in the declutter pass",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     39,
+     49
+    ]
+   ],
+   "walkable": false,
+   "ground_walkable": true,
+   "body_walkable": true,
+   "pinned": true,
+   "body_tiles": [
+    [
+     39,
+     49
+    ]
+   ],
+   "water_sd_m": -3.25
+  }
+ ],
+ "lanes": [
+  {
+   "id": "D12",
+   "from": [
+    6.0,
+    -66.0
+   ],
+   "to": [
+    60.0,
+    -39.0
+   ]
+  },
+  {
+   "id": "D12",
+   "from": [
+    8.0,
+    -118.0
+   ],
+   "to": [
+    95.0,
+    -74.5
+   ]
+  },
+  {
+   "id": "D12",
+   "from": [
+    18.0,
+    -166.0
+   ],
+   "to": [
+    84.0,
+    -133.0
+   ]
+  },
+  {
+   "id": "D12",
+   "from": [
+    86.0,
+    -66.0
+   ],
+   "to": [
+    130.0,
+    -44.0
+   ]
+  }
+ ],
+ "wind": [
+  3.0,
+  1.5
+ ]
+}

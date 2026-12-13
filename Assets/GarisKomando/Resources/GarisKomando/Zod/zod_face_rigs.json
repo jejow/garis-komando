@@ -1,0 +1,33 @@
+{
+  "light": {
+    "keyPos": { "x": -1.5, "y": 2.6, "z": 3.3 }, "keyAim": { "x": 0.0, "y": 1.97, "z": 0.0 },
+    "keyColor": { "r": 1.0, "g": 0.95, "b": 0.9, "a": 1.0 },
+    "keyIntensity": 7.5, "keyRange": 14.0, "keyAngle": 48.0, "keyInner": 0.2,
+    "fillPos": { "x": 2.4, "y": 2.0, "z": 2.6 },
+    "fillColor": { "r": 0.66, "g": 0.76, "b": 1.0, "a": 1.0 },
+    "fillIntensity": 3.2, "fillRange": 9.0,
+    "rimPos": { "x": 1.35, "y": 2.9, "z": -1.7 }, "rimAim": { "x": 0.0, "y": 1.85, "z": 0.1 },
+    "rimColor": { "r": 0.85, "g": 0.9, "b": 1.0, "a": 1.0 },
+    "rimIntensity": 10.0, "rimRange": 7.0, "rimAngle": 60.0,
+    "bouncePos": { "x": 0.4, "y": 1.1, "z": 1.9 },
+    "bounceColor": { "r": 1.0, "g": 0.9, "b": 0.8, "a": 1.0 },
+    "bounceIntensity": 0.5, "bounceRange": 3.4,
+    "emberIntensity": 0.06, "emberRange": 0.045
+  },
+  "models": [
+    { "key": "ZodCameo", "sideCigar": true, "mouthPlug": true,
+      "plugDown": 1.15, "plugBack": -2.3, "plugW": 2.6, "plugH": 2.3, "plugD": 2.6,
+      "keyMul": 1.2, "fillMul": 1.0, "rimMul": 1.0, "bounceMul": 1.0,
+      "rimColor": { "r": 1.0, "g": 0.8, "b": 0.6, "a": 1.0 },
+      "clipHeads": [ { "clip": "fist_pump", "chinDown": 6.0, "softKeep": 0.04, "easeIn": 0.25, "easeOut": 0.35 } ] },
+    { "key": "ZodCameo_v2", "sideCigar": false, "mouthPlug": false,
+      "plugDown": 1.15, "plugBack": -2.3, "plugW": 2.6, "plugH": 2.3, "plugD": 2.6,
+      "keyMul": 1.0, "fillMul": 1.0, "rimMul": 1.0, "bounceMul": 1.0,
+      "rimColor": { "r": 0.85, "g": 0.9, "b": 1.0, "a": 1.0 } },
+    { "key": "ZodCameo_v3", "sideCigar": true, "mouthPlug": true,
+      "plugDown": 1.15, "plugBack": -2.3, "plugW": 2.6, "plugH": 2.3, "plugD": 2.6,
+      "keyMul": 1.2, "fillMul": 1.0, "rimMul": 1.0, "bounceMul": 1.0,
+      "rimColor": { "r": 1.0, "g": 0.8, "b": 0.6, "a": 1.0 },
+      "clipHeads": [ { "clip": "fist_pump", "chinDown": 6.0, "softKeep": 0.04, "easeIn": 0.25, "easeOut": 0.35 } ] }
+  ]
+}

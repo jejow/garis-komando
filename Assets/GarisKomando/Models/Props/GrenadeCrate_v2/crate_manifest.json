@@ -1,0 +1,197 @@
+{
+ "version": 2,
+ "units": "metres, Blender Z up, pivot = ground centre, front = -Y",
+ "scale_from_model_units": 0.72171,
+ "size_m": {
+  "width_posts": 1.25,
+  "width_with_handles": 1.371,
+  "depth_with_lid_hardware": 1.035,
+  "height_to_rivet_tops": 1.08,
+  "rim_z": 0.8227
+ },
+ "intact": {
+  "fbx": "GrenadeCrate.fbx",
+  "tris_body": 944,
+  "tris_lid": 768,
+  "tris_grenades": 780,
+  "tris_body_plus_lid": 1712,
+  "nodes": [
+   "GrenadeCrate",
+   "CRATE_body",
+   "CRATE_lid",
+   "CRATE_grenades",
+   "HANDLE_R",
+   "HANDLE_L",
+   "LID_top",
+   "FRONT",
+   "LID_hinge",
+   "GRENADE_0",
+   "GRENADE_1",
+   "GRENADE_2",
+   "GRENADE_3",
+   "GRENADE_4",
+   "GRENADE_5"
+  ],
+  "lid_hinge": [
+   0.0,
+   0.498,
+   0.8227
+  ],
+  "lid_open_axis": "CRATE_lid origin = LID_hinge (back top edge, outermost back of the lid hardware, rim height). Rotate about the lid's local X (the hinge line runs along the crate width). In Blender the opening direction is a NEGATIVE rotation about +X; in Unity pick the sign that lifts the front edge (check once: at 30 deg the hasp must rise).",
+  "grenade_sockets": [
+   [
+    -0.33,
+    -0.165,
+    0.756
+   ],
+   [
+    0.0,
+    -0.165,
+    0.756
+   ],
+   [
+    0.33,
+    -0.165,
+    0.756
+   ],
+   [
+    -0.33,
+    0.165,
+    0.756
+   ],
+   [
+    0.0,
+    0.165,
+    0.756
+   ],
+   [
+    0.33,
+    0.165,
+    0.756
+   ]
+  ],
+  "grenade_scale": 1.55,
+  "rim_z": 0.8227,
+  "inner_floor_z": 0.4874,
+  "lid_open_max_deg": 105,
+  "collect_anim": "see README_IMPORT.md, COLLECT ANIMATION SPEC"
+ },
+ "pieces": {
+  "fbx": "GrenadeCrate_Pieces.fbx",
+  "count": 7,
+  "items": {
+   "PIECE_front": {
+    "tris": 312,
+    "centre": [
+     0.0,
+     -0.403,
+     0.457
+    ],
+    "size": [
+     1.347,
+     0.229,
+     0.813
+    ]
+   },
+   "PIECE_back": {
+    "tris": 312,
+    "centre": [
+     0.0,
+     0.403,
+     0.437
+    ],
+    "size": [
+     1.347,
+     0.229,
+     0.772
+    ]
+   },
+   "PIECE_end_L": {
+    "tris": 124,
+    "centre": [
+     -0.621,
+     0.0,
+     0.462
+    ],
+    "size": [
+     0.128,
+     0.808,
+     0.722
+    ]
+   },
+   "PIECE_end_R": {
+    "tris": 124,
+    "centre": [
+     0.621,
+     0.0,
+     0.462
+    ],
+    "size": [
+     0.128,
+     0.808,
+     0.722
+    ]
+   },
+   "PIECE_bottom": {
+    "tris": 60,
+    "centre": [
+     0.0,
+     0.0,
+     0.069
+    ],
+    "size": [
+     1.155,
+     0.866,
+     0.137
+    ]
+   },
+   "PIECE_tray": {
+    "tris": 12,
+    "centre": [
+     0.0,
+     0.0,
+     0.473
+    ],
+    "size": [
+     1.114,
+     0.808,
+     0.029
+    ]
+   },
+   "PIECE_lid": {
+    "tris": 768,
+    "centre": [
+     0.0,
+     0.0,
+     0.915
+    ],
+    "size": [
+     1.347,
+     1.0,
+     0.328
+    ]
+   }
+  }
+ },
+ "stack_lod": {
+  "fbx": "GrenadeCrate_Stack.fbx",
+  "tris": 260,
+  "size_m": [
+   1.371,
+   0.982,
+   1.05
+  ]
+ },
+ "atlas": {
+  "file": "crate_atlas.png",
+  "size": 1024,
+  "colour_space": "sRGB",
+  "layout": "crate_atlas.json"
+ },
+ "model_source": {
+  "task": "",
+  "model": "textured mesh, remeshed to 60k tris",
+  "file": "gen/crate_v2_model.glb"
+ },
+ "latch_clearance_0_105deg": "clear"
+}

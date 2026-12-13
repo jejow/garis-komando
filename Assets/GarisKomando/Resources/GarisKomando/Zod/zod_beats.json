@@ -1,0 +1,1794 @@
+{
+ "version": 2,
+ "lines": [
+  {
+   "id": "zod_menu_greeting",
+   "preroll": "talk_hands_open",
+   "tail": 0.9,
+   "framing": "medium",
+   "gestures": [
+    {
+     "clip": "talk_passionate",
+     "n": 1,
+     "offset": -0.1,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "word": "Thirty"
+    },
+    {
+     "clip": "chest_pound",
+     "n": 1,
+     "offset": 0.2,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "desert"
+    },
+    {
+     "clip": "talk_angry",
+     "n": 1,
+     "offset": -0.1,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "word": "Time"
+    },
+    {
+     "clip": "fist_pump",
+     "n": 1,
+     "offset": -0.25,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.1,
+     "word": "action"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "badge",
+     "n": 1,
+     "offset": 0.05,
+     "value": 1.0,
+     "hold": -1.0,
+     "word": "Thirty"
+    },
+    {
+     "fx": "glitch",
+     "n": 1,
+     "offset": -0.15,
+     "value": 0.5,
+     "hold": 0.12,
+     "word": "Time"
+    },
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.85,
+     "hold": 0.6,
+     "word": "action"
+    },
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.0,
+     "value": 0.6,
+     "hold": -1.0,
+     "word": "action"
+    }
+   ]
+  },
+  {
+   "id": "zod_select_L02",
+   "preroll": "talk_hands_open",
+   "tail": 0.6,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "talk_hands_open",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "t": 0.0
+    },
+    {
+     "clip": "fist_pump",
+     "n": 1,
+     "offset": -0.25,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "cold"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.6,
+     "hold": 0.5,
+     "word": "Hot"
+    }
+   ]
+  },
+  {
+   "id": "zod_select_L07",
+   "preroll": "talk_hands_open",
+   "tail": 0.6,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "talk_hands_open",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "t": 0.0
+    },
+    {
+     "clip": "chest_pound",
+     "n": 1,
+     "offset": 0.15,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 0.9,
+     "word": "world"
+    },
+    {
+     "clip": "fist_pump",
+     "n": 1,
+     "offset": -0.25,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "time"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.6,
+     "hold": 0.5,
+     "word": "lose"
+    }
+   ]
+  },
+  {
+   "id": "zod_select_L16",
+   "preroll": "talk_hands_open",
+   "tail": 0.6,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "talk_hands_open",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "t": 0.0
+    },
+    {
+     "clip": "finger_wag",
+     "n": 1,
+     "offset": -0.15,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "not"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.6,
+     "hold": 0.5,
+     "word": "crocs"
+    }
+   ]
+  },
+  {
+   "id": "zod_select_L17",
+   "preroll": "talk_right_hand",
+   "tail": 0.6,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "talk_right_hand",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "t": 0.0
+    },
+    {
+     "clip": "chest_pound",
+     "n": 1,
+     "offset": 0.15,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 0.9,
+     "word": "Park"
+    },
+    {
+     "clip": "finger_wag",
+     "n": 1,
+     "offset": -0.15,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "paid"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.6,
+     "hold": 0.5,
+     "word": "parking"
+    }
+   ]
+  },
+  {
+   "id": "zod_select_L18",
+   "preroll": "talk_hands_open",
+   "tail": 0.6,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "talk_hands_open",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "t": 0.0
+    },
+    {
+     "clip": "finger_wag",
+     "n": 1,
+     "offset": -0.15,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "bridge"
+    },
+    {
+     "clip": "fist_pump",
+     "n": 1,
+     "offset": -0.25,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "Now"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.6,
+     "hold": 0.5,
+     "word": "swim"
+    }
+   ]
+  },
+  {
+   "id": "zod_brief_L02",
+   "preroll": "talk_angry",
+   "tail": 0.35,
+   "framing": "medium",
+   "gestures": [
+    {
+     "clip": "talk_right_hand",
+     "n": 1,
+     "offset": -0.1,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "word": "You"
+    },
+    {
+     "clip": "fist_pump",
+     "n": 1,
+     "offset": -0.2,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.1,
+     "word": "mobilized"
+    },
+    {
+     "clip": "point_map",
+     "n": 1,
+     "offset": -0.3,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "Grab"
+    },
+    {
+     "clip": "chest_pound",
+     "n": 1,
+     "offset": 0.2,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 0.8,
+     "word": "fort"
+    },
+    {
+     "clip": "talk_angry",
+     "n": 1,
+     "offset": -0.05,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "word": "Let's"
+    },
+    {
+     "clip": "idle_hand_on_hip",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.35,
+     "hold": -1.0,
+     "t": 10.31
+    },
+    {
+     "clip": "fist_pump",
+     "n": 1,
+     "offset": -0.15,
+     "bed": false,
+     "fade": 0.15,
+     "hold": 1.0,
+     "word": "Attack!"
+    }
+   ],
+   "shots": [
+    {
+     "shot": "overview",
+     "n": 1,
+     "offset": 0.0,
+     "smooth": 0.8,
+     "t": -0.55
+    },
+    {
+     "shot": "horizon",
+     "n": 1,
+     "offset": -0.3,
+     "smooth": 0.7,
+     "word": "army"
+    },
+    {
+     "shot": "flag_near",
+     "n": 1,
+     "offset": -0.35,
+     "smooth": 0.7,
+     "word": "flags"
+    },
+    {
+     "shot": "enemy_fort",
+     "n": 1,
+     "offset": -0.45,
+     "smooth": 0.7,
+     "word": "flatten"
+    },
+    {
+     "shot": "home",
+     "n": 1,
+     "offset": 0.1,
+     "smooth": 0.6,
+     "word": "fort"
+    }
+   ],
+   "fx": [
+    {
+     "fx": "glitch",
+     "n": 1,
+     "offset": 0.3,
+     "value": 0.45,
+     "hold": 0.12,
+     "word": "gear"
+    },
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.9,
+     "hold": 0.55,
+     "word": "mobilized"
+    },
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.0,
+     "value": 0.5,
+     "hold": -1.0,
+     "word": "flatten"
+    },
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.0,
+     "value": 0.4,
+     "hold": -1.0,
+     "word": "fort"
+    },
+    {
+     "fx": "glitch",
+     "n": 1,
+     "offset": 0.45,
+     "value": 0.45,
+     "hold": 0.12,
+     "word": "fort"
+    },
+    {
+     "fx": "pull",
+     "n": 1,
+     "offset": -0.12,
+     "value": 2.2,
+     "hold": -1.0,
+     "word": "Let's"
+    },
+    {
+     "fx": "thrust",
+     "n": 1,
+     "offset": -0.08,
+     "value": 0.45,
+     "hold": -1.0,
+     "word": "move"
+    },
+    {
+     "fx": "thrust",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.75,
+     "hold": -1.0,
+     "word": "out"
+    },
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 1.0,
+     "hold": 0.5,
+     "word": "Attack!"
+    },
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.0,
+     "value": 0.6,
+     "hold": -1.0,
+     "word": "Attack!"
+    }
+   ]
+  },
+  {
+   "id": "zod_brief_L17",
+   "preroll": "talk_angry",
+   "tail": 0.35,
+   "framing": "medium",
+   "gestures": [
+    {
+     "clip": "talk_hands_open",
+     "n": 1,
+     "offset": -0.1,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "word": "Good"
+    },
+    {
+     "clip": "chest_pound",
+     "n": 1,
+     "offset": 0.1,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 0.9,
+     "word": "lose"
+    },
+    {
+     "clip": "point_map",
+     "n": 1,
+     "offset": -0.3,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "Free"
+    },
+    {
+     "clip": "fist_pump",
+     "n": 1,
+     "offset": -0.2,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "grab"
+    },
+    {
+     "clip": "point_map",
+     "n": 1,
+     "offset": -0.3,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 0.9,
+     "word": "Take"
+    },
+    {
+     "clip": "talk_angry",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "word": "crush"
+    },
+    {
+     "clip": "idle_hand_on_hip",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.35,
+     "hold": -1.0,
+     "t": 9.56
+    },
+    {
+     "clip": "fist_pump",
+     "n": 1,
+     "offset": -0.15,
+     "bed": false,
+     "fade": 0.15,
+     "hold": 1.0,
+     "word": "Attack!"
+    }
+   ],
+   "shots": [
+    {
+     "shot": "overview",
+     "n": 1,
+     "offset": 0.0,
+     "smooth": 0.8,
+     "t": -0.55
+    },
+    {
+     "shot": "horizon",
+     "n": 1,
+     "offset": -0.3,
+     "smooth": 0.7,
+     "word": "boys"
+    },
+    {
+     "shot": "carpark",
+     "n": 1,
+     "offset": -0.35,
+     "smooth": 0.7,
+     "word": "Free"
+    },
+    {
+     "shot": "flag_near",
+     "n": 1,
+     "offset": -0.35,
+     "smooth": 0.7,
+     "word": "flags"
+    },
+    {
+     "shot": "enemy_fort",
+     "n": 1,
+     "offset": -0.45,
+     "smooth": 0.7,
+     "word": "crush"
+    },
+    {
+     "shot": "home",
+     "n": 1,
+     "offset": 0.05,
+     "smooth": 0.6,
+     "word": "fort"
+    }
+   ],
+   "fx": [
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.8,
+     "hold": 0.5,
+     "word": "lose"
+    },
+    {
+     "fx": "glitch",
+     "n": 1,
+     "offset": 0.5,
+     "value": 0.5,
+     "hold": 0.12,
+     "word": "lose"
+    },
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.0,
+     "value": 0.5,
+     "hold": -1.0,
+     "word": "grab"
+    },
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.0,
+     "value": 0.5,
+     "hold": -1.0,
+     "word": "crush"
+    },
+    {
+     "fx": "pull",
+     "n": 1,
+     "offset": -0.1,
+     "value": 1.8,
+     "hold": -1.0,
+     "word": "Move"
+    },
+    {
+     "fx": "thrust",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.45,
+     "hold": -1.0,
+     "word": "Move"
+    },
+    {
+     "fx": "thrust",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.75,
+     "hold": -1.0,
+     "word": "it"
+    },
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 1.0,
+     "hold": 0.5,
+     "word": "Attack!"
+    },
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.0,
+     "value": 0.6,
+     "hold": -1.0,
+     "word": "Attack!"
+    }
+   ]
+  },
+  {
+   "id": "zod_win_01",
+   "preroll": "talk_hands_open",
+   "tail": 0.9,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "fist_pump",
+     "n": 1,
+     "offset": -0.25,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.1,
+     "word": "secured"
+    },
+    {
+     "clip": "talk_right_hand",
+     "n": 1,
+     "offset": -0.1,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "word": "Somebody"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.0,
+     "value": 0.5,
+     "hold": -1.0,
+     "word": "secured"
+    },
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.8,
+     "hold": -1.0,
+     "word": "cigar"
+    },
+    {
+     "fx": "puff",
+     "n": 1,
+     "offset": 0.1,
+     "value": 1.2,
+     "hold": -1.0,
+     "word": "cigar"
+    }
+   ]
+  },
+  {
+   "id": "zod_win_02",
+   "preroll": "talk_hands_open",
+   "tail": 0.9,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "finger_wag",
+     "n": 1,
+     "offset": -0.2,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.2,
+     "word": "no"
+    },
+    {
+     "clip": "idle_hand_on_hip",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.35,
+     "hold": -1.0,
+     "t": 3.02
+    },
+    {
+     "clip": "talk_hands_open",
+     "n": 1,
+     "offset": -0.1,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "word": "Okay,"
+    },
+    {
+     "clip": "fist_pump",
+     "n": 1,
+     "offset": -0.25,
+     "bed": false,
+     "fade": 0.15,
+     "hold": 1.1,
+     "word": "action!"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.7,
+     "hold": 0.45,
+     "word": "celebrate"
+    },
+    {
+     "fx": "alan",
+     "n": 1,
+     "offset": 0.0,
+     "value": 1.0,
+     "hold": 3.43,
+     "t": 3.1
+    },
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.9,
+     "hold": 0.5,
+     "word": "action!"
+    },
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.0,
+     "value": 0.6,
+     "hold": -1.0,
+     "word": "action!"
+    }
+   ]
+  },
+  {
+   "id": "zod_win_03",
+   "preroll": "talk_passionate",
+   "tail": 0.9,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "talk_passionate",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "t": 0.0
+    },
+    {
+     "clip": "chest_pound",
+     "n": 1,
+     "offset": -0.2,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "hell"
+    },
+    {
+     "clip": "fist_pump",
+     "n": 1,
+     "offset": -0.25,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "war"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.7,
+     "hold": 0.4,
+     "word": "hell"
+    },
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.9,
+     "hold": -1.0,
+     "word": "war"
+    },
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.1,
+     "value": 0.6,
+     "hold": -1.0,
+     "word": "war"
+    }
+   ]
+  },
+  {
+   "id": "zod_win_04",
+   "preroll": "talk_hands_open",
+   "tail": 0.9,
+   "framing": "wide",
+   "gestures": [
+    {
+     "clip": "fist_pump",
+     "n": 1,
+     "offset": -0.25,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.2,
+     "word": "kicked"
+    },
+    {
+     "clip": "talk_passionate",
+     "n": 1,
+     "offset": -0.1,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "word": "but"
+    },
+    {
+     "clip": "point_map",
+     "n": 1,
+     "offset": -0.3,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "planets"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.0,
+     "value": 0.5,
+     "hold": -1.0,
+     "word": "kicked"
+    },
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.8,
+     "hold": -1.0,
+     "word": "capture"
+    },
+    {
+     "fx": "framing:medium",
+     "n": 1,
+     "offset": 0.0,
+     "value": 0.0,
+     "hold": -1.0,
+     "word": "but"
+    }
+   ]
+  },
+  {
+   "id": "zod_win_05",
+   "preroll": "talk_hands_open",
+   "tail": 0.9,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "finger_wag",
+     "n": 1,
+     "offset": -0.2,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.2,
+     "word": "Hold"
+    },
+    {
+     "clip": "talk_passionate",
+     "n": 1,
+     "offset": -0.1,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "word": "Only"
+    },
+    {
+     "clip": "fist_pump",
+     "n": 1,
+     "offset": -0.25,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "party"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.7,
+     "hold": 0.45,
+     "word": "complete"
+    },
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.0,
+     "value": 0.6,
+     "hold": -1.0,
+     "word": "begin"
+    }
+   ]
+  },
+  {
+   "id": "zod_win_06",
+   "preroll": "talk_hands_open",
+   "tail": 0.9,
+   "framing": "wide",
+   "gestures": [
+    {
+     "clip": "fist_pump",
+     "n": 1,
+     "offset": -0.25,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.2,
+     "word": "All"
+    },
+    {
+     "clip": "talk_hands_open",
+     "n": 1,
+     "offset": -0.3,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "word": "Outstanding"
+    },
+    {
+     "clip": "chest_pound",
+     "n": 1,
+     "offset": -0.2,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "Outstanding"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.0,
+     "value": 0.5,
+     "hold": -1.0,
+     "word": "eliminated"
+    },
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.85,
+     "hold": -1.0,
+     "word": "Outstanding"
+    },
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.1,
+     "value": 0.5,
+     "hold": -1.0,
+     "word": "Outstanding"
+    }
+   ]
+  },
+  {
+   "id": "zod_lose_01",
+   "preroll": "talk_angry",
+   "tail": 0.9,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "facepalm",
+     "n": 1,
+     "offset": -0.25,
+     "bed": false,
+     "fade": 0.3,
+     "hold": 1.1,
+     "word": "We"
+    },
+    {
+     "clip": "angry_stomp",
+     "n": 1,
+     "offset": -0.2,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.3,
+     "word": "going"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.2,
+     "value": 0.6,
+     "hold": -1.0,
+     "word": "going"
+    },
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.9,
+     "hold": -1.0,
+     "word": "scrapyard"
+    }
+   ]
+  },
+  {
+   "id": "zod_lose_02",
+   "preroll": "talk_angry",
+   "tail": 0.9,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "facepalm",
+     "n": 1,
+     "offset": -0.25,
+     "bed": false,
+     "fade": 0.3,
+     "hold": 1.2,
+     "word": "What"
+    },
+    {
+     "clip": "talk_angry",
+     "n": 1,
+     "offset": -0.1,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "word": "Back"
+    },
+    {
+     "clip": "finger_wag",
+     "n": 1,
+     "offset": -0.3,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "brains"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "glitch",
+     "n": 1,
+     "offset": 0.4,
+     "value": 0.4,
+     "hold": 0.12,
+     "word": "disaster"
+    },
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.8,
+     "hold": -1.0,
+     "word": "brains"
+    }
+   ]
+  },
+  {
+   "id": "zod_lose_03",
+   "preroll": "talk_angry",
+   "tail": 0.9,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "angry_stomp",
+     "n": 1,
+     "offset": -0.25,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.2,
+     "word": "Pathetic"
+    },
+    {
+     "clip": "talk_angry",
+     "n": 1,
+     "offset": -0.1,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "word": "My"
+    },
+    {
+     "clip": "finger_wag",
+     "n": 1,
+     "offset": -0.15,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "longer"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.2,
+     "value": 0.6,
+     "hold": -1.0,
+     "word": "Pathetic"
+    },
+    {
+     "fx": "puff",
+     "n": 1,
+     "offset": 0.0,
+     "value": 1.0,
+     "hold": -1.0,
+     "word": "cigar"
+    },
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.8,
+     "hold": -1.0,
+     "word": "two"
+    }
+   ]
+  },
+  {
+   "id": "zod_lose_04",
+   "preroll": "talk_angry",
+   "tail": 0.9,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "talk_angry",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "t": 0.0
+    },
+    {
+     "clip": "chest_pound",
+     "n": 1,
+     "offset": -0.25,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "scrap"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.1,
+     "value": 0.5,
+     "hold": -1.0,
+     "word": "scrap"
+    },
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.8,
+     "hold": -1.0,
+     "word": "donation"
+    }
+   ]
+  },
+  {
+   "id": "zod_lose_05",
+   "preroll": "talk_right_hand",
+   "tail": 0.9,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "talk_right_hand",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "t": 0.0
+    },
+    {
+     "clip": "facepalm",
+     "n": 1,
+     "offset": -0.1,
+     "bed": false,
+     "fade": 0.3,
+     "hold": 1.2,
+     "word": "cereal"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.7,
+     "hold": -1.0,
+     "word": "box"
+    }
+   ]
+  },
+  {
+   "id": "zod_lose_06",
+   "preroll": "talk_hands_open",
+   "tail": 0.9,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "talk_hands_open",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "t": 0.0
+    },
+    {
+     "clip": "facepalm",
+     "n": 1,
+     "offset": 0.1,
+     "bed": false,
+     "fade": 0.3,
+     "hold": 1.0,
+     "word": "lose"
+    },
+    {
+     "clip": "fist_pump",
+     "n": 1,
+     "offset": -0.25,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "win"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "glitch",
+     "n": 1,
+     "offset": 0.35,
+     "value": 0.5,
+     "hold": 0.14,
+     "word": "lose"
+    },
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.9,
+     "hold": -1.0,
+     "word": "win"
+    },
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.1,
+     "value": 0.6,
+     "hold": -1.0,
+     "word": "win"
+    }
+   ]
+  },
+  {
+   "id": "zod_idle_01",
+   "preroll": "talk_angry",
+   "tail": 0.8,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "talk_angry",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "t": 0.0
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": 0.0,
+     "value": 0.7,
+     "hold": 0.45,
+     "t": 1.1
+    },
+    {
+     "fx": "pull",
+     "n": 1,
+     "offset": -0.1,
+     "value": 1.2,
+     "hold": -1.0,
+     "word": "Let's"
+    },
+    {
+     "fx": "thrust",
+     "n": 1,
+     "offset": -0.08,
+     "value": 0.7,
+     "hold": -1.0,
+     "word": "out"
+    }
+   ]
+  },
+  {
+   "id": "zod_idle_02",
+   "preroll": "talk_angry",
+   "tail": 0.8,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "talk_angry",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "t": 0.0
+    },
+    {
+     "clip": "point_map",
+     "n": 1,
+     "offset": -0.3,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 0.9,
+     "word": "flags"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.7,
+     "hold": -1.0,
+     "word": "boots"
+    },
+    {
+     "fx": "pull",
+     "n": 1,
+     "offset": -0.1,
+     "value": 1.0,
+     "hold": -1.0,
+     "word": "grab"
+    },
+    {
+     "fx": "thrust",
+     "n": 1,
+     "offset": -0.08,
+     "value": 0.6,
+     "hold": -1.0,
+     "word": "flags"
+    }
+   ]
+  },
+  {
+   "id": "zod_idle_03",
+   "preroll": "talk_angry",
+   "tail": 0.8,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "finger_wag",
+     "n": 1,
+     "offset": -0.2,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.2,
+     "word": "my"
+    },
+    {
+     "clip": "talk_angry",
+     "n": 1,
+     "offset": -0.1,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "word": "Go"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "puff",
+     "n": 1,
+     "offset": 0.0,
+     "value": 1.0,
+     "hold": -1.0,
+     "word": "cigar"
+    },
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.7,
+     "hold": -1.0,
+     "word": "faster"
+    },
+    {
+     "fx": "pull",
+     "n": 1,
+     "offset": -0.12,
+     "value": 1.8,
+     "hold": -1.0,
+     "word": "Go"
+    },
+    {
+     "fx": "thrust",
+     "n": 1,
+     "offset": -0.08,
+     "value": 0.45,
+     "hold": -1.0,
+     "word": "Go"
+    },
+    {
+     "fx": "thrust",
+     "n": 2,
+     "offset": -0.08,
+     "value": 0.45,
+     "hold": -1.0,
+     "word": "Go"
+    },
+    {
+     "fx": "thrust",
+     "n": 3,
+     "offset": -0.08,
+     "value": 0.7,
+     "hold": -1.0,
+     "word": "Go"
+    }
+   ]
+  },
+  {
+   "id": "zod_nuke_01",
+   "preroll": "talk_angry",
+   "tail": 0.8,
+   "framing": "medium",
+   "gestures": [
+    {
+     "clip": "scheming",
+     "n": 1,
+     "offset": -0.2,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.3,
+     "word": "Okay"
+    },
+    {
+     "clip": "talk_angry",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "word": "Let"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": -0.05,
+     "value": 0.9,
+     "hold": 0.45,
+     "word": "surrounded"
+    },
+    {
+     "fx": "glitch",
+     "n": 1,
+     "offset": 0.6,
+     "value": 0.45,
+     "hold": 0.12,
+     "word": "surrounded"
+    },
+    {
+     "fx": "slam",
+     "n": 1,
+     "offset": -0.36,
+     "value": 1.0,
+     "hold": -1.0,
+     "word": "rip"
+    }
+   ]
+  },
+  {
+   "id": "zod_nuke_02",
+   "preroll": "talk_angry",
+   "tail": 0.8,
+   "framing": "medium",
+   "gestures": [
+    {
+     "clip": "point_map",
+     "n": 1,
+     "offset": -0.25,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.0,
+     "word": "Their"
+    },
+    {
+     "clip": "talk_angry",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "word": "Big"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": 0.0,
+     "value": 0.9,
+     "hold": 0.45,
+     "t": 1.1
+    },
+    {
+     "fx": "glitch",
+     "n": 1,
+     "offset": 0.35,
+     "value": 0.45,
+     "hold": 0.12,
+     "word": "boys"
+    },
+    {
+     "fx": "slam",
+     "n": 1,
+     "offset": -0.36,
+     "value": 1.0,
+     "hold": -1.0,
+     "word": "time"
+    }
+   ]
+  },
+  {
+   "id": "zod_nuke_03",
+   "preroll": "talk_angry",
+   "tail": 0.8,
+   "framing": "medium",
+   "gestures": [
+    {
+     "clip": "talk_angry",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "t": 0.0
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "punch",
+     "n": 1,
+     "offset": 0.0,
+     "value": 0.8,
+     "hold": 0.4,
+     "t": 1.1
+    },
+    {
+     "fx": "glitch",
+     "n": 1,
+     "offset": 0.4,
+     "value": 0.45,
+     "hold": 0.12,
+     "word": "two"
+    },
+    {
+     "fx": "slam",
+     "n": 1,
+     "offset": -0.36,
+     "value": 1.1,
+     "hold": -1.0,
+     "word": "rip"
+    }
+   ]
+  },
+  {
+   "id": "zod_lose_push",
+   "preroll": "idle",
+   "tail": 0.9,
+   "framing": "tight",
+   "gestures": [
+    {
+     "clip": "idle_hand_on_hip",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.3,
+     "hold": -1.0,
+     "t": 0.0
+    },
+    {
+     "clip": "talk_angry",
+     "n": 1,
+     "offset": 0.0,
+     "bed": true,
+     "fade": 0.2,
+     "hold": -1.0,
+     "t": 2.19
+    },
+    {
+     "clip": "finger_wag",
+     "n": 1,
+     "offset": -0.2,
+     "bed": false,
+     "fade": 0.2,
+     "hold": 1.2,
+     "word": "drawing"
+    }
+   ],
+   "shots": [],
+   "fx": [
+    {
+     "fx": "kick",
+     "n": 1,
+     "offset": 0.05,
+     "value": 0.35,
+     "hold": -1.0,
+     "word": "better"
+    },
+    {
+     "fx": "alan",
+     "n": 1,
+     "offset": 0.0,
+     "value": -1.0,
+     "hold": 2.04,
+     "t": 0.0
+    }
+   ]
+  },
+  {
+   "id": "zod_ahem",
+   "preroll": "idle",
+   "tail": 0.2,
+   "framing": "medium",
+   "gestures": [
+    {
+     "clip": "cigar_puff",
+     "n": 1,
+     "offset": 0.0,
+     "bed": false,
+     "fade": 0.15,
+     "hold": 0.7,
+     "t": 0.0
+    },
+    {
+     "clip": "idle_hand_on_hip",
+     "n": 1,
+     "offset": -0.05,
+     "bed": true,
+     "fade": 0.25,
+     "hold": -1.0,
+     "word": "Ahem"
+    }
+   ],
+   "shots": [],
+   "fx": []
+  },
+  {
+   "id": "zod_brief_L18",
+   "preroll": "",
+   "tail": 0.35,
+   "framing": "medium",
+   "gestures": [],
+   "shots": [],
+   "fx": []
+  },
+  {
+   "id": "zod_brief_L16",
+   "preroll": "",
+   "tail": 0.35,
+   "framing": "medium",
+   "gestures": [],
+   "shots": [],
+   "fx": []
+  },
+  {
+   "id": "zod_brief_L07",
+   "preroll": "",
+   "tail": 0.35,
+   "framing": "medium",
+   "gestures": [],
+   "shots": [],
+   "fx": []
+  }
+ ]
+}

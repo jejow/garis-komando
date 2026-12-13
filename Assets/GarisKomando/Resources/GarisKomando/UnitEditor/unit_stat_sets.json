@@ -1,0 +1,1729 @@
+{
+ "format": "gariskomando-unit-stat-sets",
+ "version": 1,
+ "stats": [
+  "build",
+  "squad",
+  "hp",
+  "dmg",
+  "dmgGrunt",
+  "reload",
+  "hit",
+  "range",
+  "blast",
+  "shell",
+  "snipe",
+  "speed",
+  "run"
+ ],
+ "zod_fields": [
+  "group_amount",
+  "move_speed",
+  "attack_radius",
+  "attack_damage_radius",
+  "attack_missile_speed",
+  "build_time",
+  "attack_damage",
+  "attack_damage_chance",
+  "attack_speed",
+  "attack_snipe_chance",
+  "health",
+  "max_run_time"
+ ],
+ "units": [
+  {
+   "id": "grunt",
+   "zod_row": [
+    3,
+    14,
+    120,
+    0,
+    0,
+    72,
+    0.001105,
+    0.7,
+    0.5,
+    0.3,
+    0.108108,
+    11.142857
+   ],
+   "wiki": [
+    "69",
+    "3",
+    "1062",
+    "193",
+    "193",
+    "1.1",
+    "",
+    "14",
+    "0",
+    "na",
+    "30",
+    "1.5",
+    ""
+   ],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "0.22 (relative, Mobile Missile = 1.0)",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "squad",
+     "wiki": "3",
+     "play": "",
+     "diff": "same"
+    },
+    {
+     "stat": "hp",
+     "wiki": "22",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "4 (vs. robot)",
+     "play": "11 HP on everything but a grunt; 125 HP on a grunt (9 hits fell a grunt)",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "dmgGrunt",
+     "wiki": "",
+     "play": "125 HP when a grunt rifle hits a grunt (9 hits fell a grunt); ZodEngine 11 HP",
+     "diff": ""
+    },
+    {
+     "stat": "reload",
+     "wiki": "1.1 s",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "hit",
+     "wiki": "",
+     "play": "70 % standing; 42 % while walking (ZodEngine never fires on the move); veteran 77 %",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "range",
+     "wiki": "7 tiles",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "snipe",
+     "wiki": "Low",
+     "play": "30 %; x2 from behind (max 90 %); driver hit at least 57/29/19/15 HP on jeep/light/medium/heavy, 68 HP on a gatling, 145 HP on an open light tank; none on bridges / in doors",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "speed",
+     "wiki": "6",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "run",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    }
+   ]
+  },
+  {
+   "id": "psycho",
+   "zod_row": [
+    3,
+    12,
+    120,
+    0,
+    0,
+    98,
+    0.002617,
+    0.65,
+    0.1,
+    0.3,
+    0.175676,
+    13
+   ],
+   "wiki": [
+    "98",
+    "3",
+    "1689",
+    "97",
+    "97",
+    "0.05",
+    "",
+    "14",
+    "0",
+    "na",
+    "30",
+    "1.5",
+    ""
+   ],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "0.31 (relative, Mobile Missile = 1.0)",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "squad",
+     "wiki": "3",
+     "play": "",
+     "diff": "same"
+    },
+    {
+     "stat": "hp",
+     "wiki": "35",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "2 (vs. robot)",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "reload",
+     "wiki": "1200 rounds a minute",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "hit",
+     "wiki": "",
+     "play": "65 % standing; 39 % while walking; veteran 72 %",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "range",
+     "wiki": "7 tiles",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "snipe",
+     "wiki": "Low",
+     "play": "30 %; 50 % on an open light tank (55 HP per driver hit); 34 HP on a gatling; x2 from behind",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "speed",
+     "wiki": "6",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "run",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    }
+   ]
+  },
+  {
+   "id": "sniper",
+   "zod_row": [
+    3,
+    14,
+    144,
+    0,
+    0,
+    148,
+    0.007008,
+    0.8,
+    0.4,
+    0.8,
+    0.175676,
+    13.371429
+   ],
+   "wiki": [
+    "148",
+    "3",
+    "1689",
+    "362",
+    "362",
+    "1.1",
+    "",
+    "17",
+    "0",
+    "na",
+    "80",
+    "1.75",
+    ""
+   ],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "0.47 (relative, Mobile Missile = 1.0)",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "squad",
+     "wiki": "3",
+     "play": "",
+     "diff": "same"
+    },
+    {
+     "stat": "hp",
+     "wiki": "35",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "7.5 (vs. robot); 4.5 (vs. armor)",
+     "play": "70 HP; 8 % of hits on a robot on foot destroy it at once (headshot)",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "reload",
+     "wiki": "1.1 s",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "hit",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "range",
+     "wiki": "8.5 tiles",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "snipe",
+     "wiki": "Very high",
+     "play": "80 %; driver hits x3 (210 HP, 6 hits empty a seat); picks exposed drivers first, x2 from behind (max 90 %)",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "speed",
+     "wiki": "8",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "run",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    }
+   ]
+  },
+  {
+   "id": "tough",
+   "zod_row": [
+    2,
+    12,
+    120,
+    40,
+    150,
+    116,
+    0.166667,
+    0,
+    1.442,
+    0,
+    0.337838,
+    6.5
+   ],
+   "wiki": [
+    "120",
+    "2",
+    "3378",
+    "1303",
+    "1303",
+    "1.5",
+    "noroll",
+    "14",
+    "",
+    "",
+    "na",
+    "1.125",
+    ""
+   ],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "0.38 (relative, Mobile Missile = 1.0)",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "squad",
+     "wiki": "2 (Z95 3)",
+     "play": "",
+     "diff": "same"
+    },
+    {
+     "stat": "hp",
+     "wiki": "70",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "27 (explosive)",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "reload",
+     "wiki": "1.5 s",
+     "play": "1.442 s; first rocket of a fight waits 0.8 s to aim (ZodEngine 0 s)",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "hit",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "range",
+     "wiki": "7 tiles",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "blast",
+     "wiki": "'explosive' (no number)",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "shell",
+     "wiki": "",
+     "play": "132 px/s (16.5 m/s), x0.88: easier to dodge",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "speed",
+     "wiki": "5 (Z95 6)",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "run",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    }
+   ]
+  },
+  {
+   "id": "pyro",
+   "zod_row": [
+    4,
+    12,
+    120,
+    0,
+    0,
+    161,
+    0.010486,
+    0.7,
+    0.1,
+    0,
+    0.27027,
+    13
+   ],
+   "wiki": [
+    "161",
+    "4",
+    "2702",
+    "627",
+    "627",
+    "0.25",
+    "",
+    "14",
+    "0",
+    "na",
+    "",
+    "1.5",
+    ""
+   ],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "0.51 (relative, Mobile Missile = 1.0)",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "squad",
+     "wiki": "4",
+     "play": "",
+     "diff": "same"
+    },
+    {
+     "stat": "hp",
+     "wiki": "56",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "13",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "reload",
+     "wiki": "240 rounds a minute",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "hit",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "range",
+     "wiki": "7 tiles",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "speed",
+     "wiki": "6",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "run",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    }
+   ]
+  },
+  {
+   "id": "laser",
+   "zod_row": [
+    4,
+    14,
+    136,
+    0,
+    0,
+    179,
+    0.017799,
+    0.7,
+    0.4,
+    0.6,
+    0.202703,
+    12.628571
+   ],
+   "wiki": [
+    "179",
+    "4",
+    "2075",
+    "579",
+    "579",
+    "1.3",
+    "",
+    "16",
+    "0",
+    "na",
+    "60",
+    "1.75",
+    ""
+   ],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "0.57 (relative, Mobile Missile = 1.0)",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "squad",
+     "wiki": "4",
+     "play": "",
+     "diff": "same"
+    },
+    {
+     "stat": "hp",
+     "wiki": "43",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "12 (vs. robot)",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "reload",
+     "wiki": "1.3 s",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "hit",
+     "wiki": "",
+     "play": "70 % standing; 42 % while walking; veteran 77 %",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "range",
+     "wiki": "8 tiles",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "snipe",
+     "wiki": "High",
+     "play": "60 %; x2 from behind (max 90 %)",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "speed",
+     "wiki": "8",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "run",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    }
+   ]
+  },
+  {
+   "id": "electrobot",
+   "zod_row": [],
+   "wiki": [],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "",
+     "play": "179 s, forts only (TECH VII)",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "hp",
+     "wiki": "",
+     "play": "3378 HP (= Tough)",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "",
+     "play": "1666 HP bolt, 100 % with line of sight",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "reload",
+     "wiki": "",
+     "play": "4.00 s (0.35 s charge + 3.65 s)",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "range",
+     "wiki": "",
+     "play": "144 px = 18 m",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "speed",
+     "wiki": "",
+     "play": "12 px/s",
+     "diff": "GarisKomando changed it on purpose"
+    }
+   ]
+  },
+  {
+   "id": "jeep",
+   "zod_row": [
+    0,
+    17,
+    120,
+    0,
+    0,
+    81,
+    0.002707,
+    0.65,
+    0.1,
+    0.4,
+    0.175676,
+    9.176471
+   ],
+   "wiki": [
+    "82",
+    "1",
+    "1689",
+    "135",
+    "135",
+    "0.1",
+    "",
+    "14",
+    "0",
+    "na",
+    "40",
+    "2.125",
+    ""
+   ],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "0.26 (relative, Mobile Missile = 1.0)",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "hp",
+     "wiki": "35",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "2.8 (vs. robot)",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "reload",
+     "wiki": "600 rounds a minute (reload 0.1 s)",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "hit",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "range",
+     "wiki": "7 tiles",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "snipe",
+     "wiki": "Average",
+     "play": "40 %; 55 % on an open light tank (155 HP per driver hit); 46 HP on a gatling; x2 from behind",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "speed",
+     "wiki": "10",
+     "play": "17 px/s; 19.55 px/s (2.44 m/s) while charging a robot to run it over",
+     "diff": "GarisKomando changed it on purpose"
+    }
+   ]
+  },
+  {
+   "id": "light",
+   "zod_row": [
+    0,
+    14,
+    120,
+    40,
+    225,
+    137,
+    0.208333,
+    0,
+    1.128,
+    0,
+    0.337838,
+    11.142857
+   ],
+   "wiki": [
+    "142",
+    "1",
+    "3378",
+    "1448",
+    "1448",
+    "1.1",
+    "noroll",
+    "14",
+    "",
+    "",
+    "na",
+    "1.75",
+    ""
+   ],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "0.45 (relative, Mobile Missile = 1.0)",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "hp",
+     "wiki": "70",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "30 (explosive)",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "reload",
+     "wiki": "1.1 s",
+     "play": "",
+     "diff": "same"
+    },
+    {
+     "stat": "hit",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "range",
+     "wiki": "7 tiles",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "blast",
+     "wiki": "'explosive' (no number)",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "shell",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "speed",
+     "wiki": "8",
+     "play": "",
+     "diff": "same value, other units"
+    }
+   ]
+  },
+  {
+   "id": "medium",
+   "zod_row": [
+    0,
+    12,
+    128,
+    45,
+    160,
+    225,
+    0.333333,
+    0,
+    2.336,
+    0,
+    0.675676,
+    13.866667
+   ],
+   "wiki": [
+    "224",
+    "1",
+    "6756",
+    "2895",
+    "2895",
+    "1.65",
+    "noroll",
+    "14",
+    "",
+    "",
+    "na",
+    "1.5",
+    ""
+   ],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "0.71 (relative, Mobile Missile = 1.0)",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "hp",
+     "wiki": "140",
+     "play": "6418 HP: ZodEngine's 6756 x 0.95 (the mech also fires the hand gun)",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "60 (explosive)",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "reload",
+     "wiki": "1.65 s",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "hit",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "range",
+     "wiki": "7 tiles (Z95 8)",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "blast",
+     "wiki": "'explosive' (no number)",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "shell",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "speed",
+     "wiki": "6",
+     "play": "",
+     "diff": "same value, other units"
+    }
+   ]
+  },
+  {
+   "id": "mtank",
+   "zod_row": [],
+   "wiki": [],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "",
+     "play": "225 s = the Mech's build time, right after the Mech in the build list",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "hp",
+     "wiki": "",
+     "play": "7432 HP, its own value (set as the Mech's ZodEngine 6756 x 1.10; the Mech now has 6418)",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "",
+     "play": "the Light Tank's cannon: 2083 HP shell, one per shot",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "reload",
+     "wiki": "",
+     "play": "1.30 s: the Light Tank's 1.13 s x 1.15 (its cannon reloads 15 % slower)",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "range",
+     "wiki": "",
+     "play": "the Light Tank's cannon: the same range",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "blast",
+     "wiki": "",
+     "play": "the Light Tank's shell: the same blast",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "shell",
+     "wiki": "",
+     "play": "the Light Tank's shell: the same speed",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "speed",
+     "wiki": "",
+     "play": "10 = the Mech's 12 x 0.85, a whole number as in Z",
+     "diff": "new unit, not in Z"
+    }
+   ]
+  },
+  {
+   "id": "heavy",
+   "zod_row": [
+    0,
+    9,
+    144,
+    50,
+    135,
+    309,
+    0.5,
+    0,
+    4.088,
+    0,
+    0.837838,
+    14.56
+   ],
+   "wiki": [
+    "271",
+    "1",
+    "9651",
+    "5308",
+    "5308",
+    "2.3",
+    "noroll",
+    "17",
+    "",
+    "",
+    "na",
+    "1.125",
+    ""
+   ],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "0.86 (relative, Mobile Missile = 1.0)",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "hp",
+     "wiki": "200 (Z95 170)",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "110 (explosive)",
+     "play": "2 shells of 2500 HP, 0.36 s apart (same 5000 HP per cycle)",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "reload",
+     "wiki": "2.3 s",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "hit",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "range",
+     "wiki": "8.5 tiles",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "blast",
+     "wiki": "'explosive' (no number)",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "shell",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "speed",
+     "wiki": "5",
+     "play": "",
+     "diff": "same value, other units"
+    }
+   ]
+  },
+  {
+   "id": "mammoth",
+   "zod_row": [],
+   "wiki": [],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "",
+     "play": "the Heavy Tank's build time (Unit editor only: never built in a factory)",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "hp",
+     "wiki": "",
+     "play": "the Heavy Tank's 8378 HP x 1.30 = 10891 HP",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "",
+     "play": "the Heavy Tank's: 2 shells of 2500 HP, 0.36 s apart",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "reload",
+     "wiki": "",
+     "play": "5.11 s: the Heavy Tank's 4.09 s x 1.25",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "range",
+     "wiki": "",
+     "play": "the Heavy Tank's x 1.05 (144 -> 151 px)",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "blast",
+     "wiki": "",
+     "play": "the Heavy Tank's shell: the same blast",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "shell",
+     "wiki": "",
+     "play": "the Heavy Tank's x 1.10 (135 -> 149 px/s)",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "speed",
+     "wiki": "",
+     "play": "8 = the Heavy Tank's 9 x 0.90, a whole number as in Z",
+     "diff": "new unit, not in Z"
+    }
+   ]
+  },
+  {
+   "id": "bizon",
+   "zod_row": [],
+   "wiki": [],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "",
+     "play": "the Heavy Tank's build time (Unit editor only: never built in a factory)",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "hp",
+     "wiki": "",
+     "play": "the Heavy Tank's 8378 HP x 1.40 = 11729 HP",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "",
+     "play": "the Medium Tank's shell: 2083 HP, one per shot",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "reload",
+     "wiki": "",
+     "play": "2.59 s: the Medium Tank's 1.30 s x 2",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "range",
+     "wiki": "",
+     "play": "the Light Tank's range",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "blast",
+     "wiki": "",
+     "play": "the Medium Tank's shell: the same blast",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "shell",
+     "wiki": "",
+     "play": "the Medium Tank's shell: the same speed",
+     "diff": "new unit, not in Z"
+    },
+    {
+     "stat": "speed",
+     "wiki": "",
+     "play": "7 = the Heavy Tank's 9 x 0.80, a whole number as in Z; it never backs off in a fight",
+     "diff": "new unit, not in Z"
+    }
+   ]
+  },
+  {
+   "id": "apc",
+   "zod_row": [
+    0,
+    14,
+    0,
+    0,
+    0,
+    118,
+    0,
+    0,
+    0,
+    0,
+    0.675676,
+    11.142857
+   ],
+   "wiki": [
+    "120",
+    "1",
+    "6756",
+    "na",
+    "na",
+    "na",
+    "na",
+    "na",
+    "na",
+    "na",
+    "na",
+    "1.75",
+    ""
+   ],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "0.38 (relative, Mobile Missile = 1.0)",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "hp",
+     "wiki": "140",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "",
+     "play": "lone driver pops up and fires 33 HP (rifle x3); ZodEngine: lone grunt driver 11 HP (crew weapon x crew size)",
+     "diff": ""
+    },
+    {
+     "stat": "speed",
+     "wiki": "8",
+     "play": "",
+     "diff": "same value, other units"
+    }
+   ]
+  },
+  {
+   "id": "missile_launcher",
+   "zod_row": [
+    0,
+    6,
+    160,
+    80,
+    70,
+    373,
+    0.837838,
+    0,
+    4.454,
+    0,
+    0.675676,
+    17.333333
+   ],
+   "wiki": [
+    "315",
+    "1",
+    "9651",
+    "3861",
+    "3861",
+    "4.6",
+    "noroll",
+    "19",
+    "",
+    "",
+    "na",
+    "0.75",
+    ""
+   ],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "1.0 (relative, Mobile Missile = 1.0)",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "hp",
+     "wiki": "200 (Z95 140)",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "80 x3 (explosive)",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "reload",
+     "wiki": "4.6 s",
+     "play": "",
+     "diff": "same"
+    },
+    {
+     "stat": "hit",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "range",
+     "wiki": "9.5 tiles",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "blast",
+     "wiki": "'explosive' (no number)",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "shell",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "speed",
+     "wiki": "3",
+     "play": "",
+     "diff": "same value, other units"
+    }
+   ]
+  },
+  {
+   "id": "crane",
+   "zod_row": [
+    0,
+    14,
+    0,
+    0,
+    0,
+    97,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "wiki": [
+    "132",
+    "1",
+    "9651",
+    "na",
+    "na",
+    "na",
+    "na",
+    "na",
+    "na",
+    "na",
+    "na",
+    "1.75",
+    ""
+   ],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "0.42 (relative, Mobile Missile = 1.0)",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "hp",
+     "wiki": "200",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "",
+     "play": "fires back only at units attacking the crane (33 HP, 70 %, 0.5 s, 15 m); ZodEngine: no weapon",
+     "diff": ""
+    },
+    {
+     "stat": "speed",
+     "wiki": "8",
+     "play": "",
+     "diff": "same value, other units"
+    }
+   ]
+  },
+  {
+   "id": "gatling",
+   "zod_row": [
+    0,
+    0,
+    120,
+    0,
+    0,
+    96,
+    0.003976,
+    0.65,
+    0.1,
+    0.4,
+    0.175676,
+    0
+   ],
+   "wiki": [
+    "98",
+    "1",
+    "1689",
+    "265",
+    "265",
+    "0.15",
+    "",
+    "14",
+    "0",
+    "na",
+    "50",
+    "0",
+    "na"
+   ],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "0.31 (relative, Mobile Missile = 1.0)",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "hp",
+     "wiki": "35",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "5.5 (vs. robot)",
+     "play": "45 HP a hit: ZodEngine's 0.003976 x 1.15 (ZodEngine 39 HP a hit); it fires as fast as before",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "reload",
+     "wiki": "400 rounds a minute",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "hit",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "range",
+     "wiki": "7 tiles",
+     "play": "132 px = 16.5 m: ZodEngine's 120 px (15 m) x 1.10",
+     "diff": "GarisKomando changed it on purpose"
+    },
+    {
+     "stat": "snipe",
+     "wiki": "Average/High",
+     "play": "40 %; 62 % on an open light tank (155 HP per driver hit); x2 from behind",
+     "diff": "GarisKomando changed it on purpose"
+    }
+   ]
+  },
+  {
+   "id": "gun",
+   "zod_row": [
+    0,
+    0,
+    128,
+    40,
+    225,
+    125,
+    0.3125,
+    0,
+    2.254,
+    0,
+    0.337838,
+    0
+   ],
+   "wiki": [
+    "117",
+    "1",
+    "3378",
+    "2895",
+    "2895",
+    "2.3",
+    "noroll",
+    "14",
+    "",
+    "",
+    "na",
+    "0",
+    "na"
+   ],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "0.37 (relative, Mobile Missile = 1.0)",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "hp",
+     "wiki": "70",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "60 (explosive)",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "reload",
+     "wiki": "2.3 s",
+     "play": "",
+     "diff": "same"
+    },
+    {
+     "stat": "hit",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "range",
+     "wiki": "7 tiles",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "blast",
+     "wiki": "'explosive' (no number)",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "shell",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    }
+   ]
+  },
+  {
+   "id": "howitzer",
+   "zod_row": [
+    0,
+    0,
+    200,
+    40,
+    95,
+    179,
+    0.416667,
+    0,
+    4.86,
+    0,
+    0.337838,
+    0
+   ],
+   "wiki": [
+    "173",
+    "1",
+    "2509",
+    "3861",
+    "3861",
+    "5.2",
+    "noroll",
+    "24",
+    "",
+    "",
+    "na",
+    "0",
+    "na"
+   ],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "0.55 (relative, Mobile Missile = 1.0)",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "hp",
+     "wiki": "52 (Z95 70)",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "80 (explosive)",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "reload",
+     "wiki": "5.2 s",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "hit",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "range",
+     "wiki": "12 tiles",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "blast",
+     "wiki": "'explosive' (no number)",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "shell",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    }
+   ]
+  },
+  {
+   "id": "missile_cannon",
+   "zod_row": [
+    0,
+    0,
+    144,
+    50,
+    128,
+    182,
+    0.833333,
+    0,
+    1.124,
+    0,
+    0.337838,
+    0
+   ],
+   "wiki": [
+    "227",
+    "1",
+    "3378",
+    "3861",
+    "3861",
+    "4.6",
+    "noroll",
+    "19",
+    "",
+    "",
+    "na",
+    "0",
+    "na"
+   ],
+   "notes": [
+    {
+     "stat": "build",
+     "wiki": "0.72 (relative, Mobile Missile = 1.0)",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "hp",
+     "wiki": "70",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "dmg",
+     "wiki": "80 x2 (explosive)",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "reload",
+     "wiki": "4.6 s (Z95 1.1 s)",
+     "play": "",
+     "diff": "Z-Wiki and ZodEngine differ"
+    },
+    {
+     "stat": "hit",
+     "wiki": "",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "range",
+     "wiki": "9.5 tiles",
+     "play": "",
+     "diff": "same value, other units"
+    },
+    {
+     "stat": "blast",
+     "wiki": "'explosive' (no number)",
+     "play": "",
+     "diff": "one source does not list it"
+    },
+    {
+     "stat": "shell",
+     "wiki": "",
+     "play": "113 px/s (14.1 m/s), x0.88",
+     "diff": "GarisKomando changed it on purpose"
+    }
+   ]
+  },
+  {
+   "id": "heroes",
+   "zod_row": [],
+   "wiki": [],
+   "notes": [
+    {
+     "stat": "hp",
+     "wiki": "",
+     "play": "4476 HP each (1081 x3 x1.20 x1.15)",
+     "diff": ""
+    },
+    {
+     "stat": "dmgGrunt",
+     "wiki": "",
+     "play": "518 on a grunt, 46 on vehicles / other robots",
+     "diff": ""
+    },
+    {
+     "stat": "range",
+     "wiki": "",
+     "play": "Alan 19 m, Brad 17.3 m (grunt 15 m)",
+     "diff": ""
+    }
+   ]
+  },
+  {
+   "id": "shuttle",
+   "zod_row": [],
+   "wiki": [],
+   "notes": [
+    {
+     "stat": "hp",
+     "wiki": "",
+     "play": "new unit, not in Z",
+     "diff": ""
+    },
+    {
+     "stat": "speed",
+     "wiki": "",
+     "play": "flight speed; carries one squad",
+     "diff": ""
+    }
+   ]
+  }
+ ]
+}

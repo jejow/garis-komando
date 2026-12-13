@@ -1,0 +1,755 @@
+{
+ "version": "details_v2",
+ "level": "L17",
+ "frame": "Unity metres: tile centre x = tx*2+1, z = -(ty*2+1), y up; yaw = heading of FRONT_ in degrees, FRONT_ points to (sin yaw, cos yaw) in world x/z: 180 = south = toward the RTS camera",
+ "items": [
+  {
+   "uid": "C01",
+   "id": "C01",
+   "sign": "PIER RD",
+   "mount": "arm",
+   "x": 86.424,
+   "y": 0.202,
+   "z": -197.55,
+   "yaw": 180.0,
+   "scale": 0.48,
+   "fp": [
+    0.336,
+    0.336
+   ],
+   "overhead": {
+    "what": "mast arm + 2 heads over the road",
+    "heads": [
+     [
+      89.424,
+      -197.55
+     ],
+     [
+      90.576,
+      -197.55
+     ]
+    ],
+    "heads_bottom_m": 1.94,
+    "note": "kit traffic_lights_53 (addition 53 'too big'): x0.48, the pole at the kerb (DV209); heads' bottom 1.94 m over the pole foot"
+   },
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     43,
+     98
+    ]
+   ],
+   "ground_walkable": false,
+   "min_walk_m": 1.2,
+   "spread_m": 0.01,
+   "col_dy_m": 0.02,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 1.2,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [
+    {
+     "part": "LOOSE_Arm0_C01",
+     "bottom_m": 2.66,
+     "into_m": 0.77,
+     "tiles": [
+      [
+       43,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "LOOSE_Arm1_C01",
+     "bottom_m": 2.81,
+     "into_m": 2.21,
+     "tiles": [
+      [
+       44,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "LOOSE_Arm2_C01",
+     "bottom_m": 2.78,
+     "into_m": 3.65,
+     "tiles": [
+      [
+       45,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "LOOSE_Blade_C01",
+     "bottom_m": 2.93,
+     "into_m": 0.86,
+     "tiles": [
+      [
+       43,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "LOOSE_Head0_C01",
+     "bottom_m": 1.99,
+     "into_m": 2.54,
+     "tiles": [
+      [
+       44,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "GLOW_Amber_C01_0",
+     "bottom_m": 2.28,
+     "into_m": 2.4,
+     "tiles": [
+      [
+       44,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "GLOW_Green_C01_0",
+     "bottom_m": 2.04,
+     "into_m": 2.4,
+     "tiles": [
+      [
+       44,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "GLOW_Red_C01_0",
+     "bottom_m": 2.52,
+     "into_m": 2.4,
+     "tiles": [
+      [
+       44,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "LOOSE_Head1_C01",
+     "bottom_m": 1.99,
+     "into_m": 3.7,
+     "tiles": [
+      [
+       45,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "GLOW_Amber_C01_1",
+     "bottom_m": 2.28,
+     "into_m": 3.55,
+     "tiles": [
+      [
+       44,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "GLOW_Green_C01_1",
+     "bottom_m": 2.04,
+     "into_m": 3.55,
+     "tiles": [
+      [
+       44,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "GLOW_Red_C01_1",
+     "bottom_m": 2.52,
+     "into_m": 3.55,
+     "tiles": [
+      [
+       44,
+       98
+      ]
+     ]
+    }
+   ],
+   "body_walkable": false,
+   "ruin_world_m": 0.263,
+   "walkable": false,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "free_frac": 1.0,
+   "lamp_min_m": 1.1,
+   "lamp_near": "DEC_night_lamp_n066",
+   "lamp_post_m": 1.37,
+   "lamp_fail": [],
+   "tl53": "kit traffic_lights_53: x 82.550 -> 86.424, scale 1 -> 0.48, sim tile [41, 98] -> [43, 98] (DV209); the check_grid fields lamp_* / min_walk_m were measured at the old place"
+  },
+  {
+   "uid": "C02",
+   "id": "C02",
+   "sign": "RUST ST",
+   "mount": "arm",
+   "x": 133.576,
+   "y": 0.191,
+   "z": -197.55,
+   "yaw": 180.0,
+   "scale": 0.48,
+   "fp": [
+    0.336,
+    0.336
+   ],
+   "overhead": {
+    "what": "mast arm + 2 heads over the road",
+    "heads": [
+     [
+      130.576,
+      -197.55
+     ],
+     [
+      129.424,
+      -197.55
+     ]
+    ],
+    "heads_bottom_m": 1.94,
+    "note": "kit traffic_lights_53 (addition 53 'too big'): x0.48, the pole at the kerb (DV209); heads' bottom 1.94 m over the pole foot"
+   },
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     66,
+     98
+    ]
+   ],
+   "ground_walkable": false,
+   "min_walk_m": 1.1,
+   "spread_m": 0.01,
+   "col_dy_m": 0.02,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 1.1,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [
+    {
+     "part": "LOOSE_Arm0_C02",
+     "bottom_m": 2.66,
+     "into_m": 0.77,
+     "tiles": [
+      [
+       66,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "LOOSE_Arm1_C02",
+     "bottom_m": 2.81,
+     "into_m": 2.21,
+     "tiles": [
+      [
+       65,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "LOOSE_Arm2_C02",
+     "bottom_m": 2.78,
+     "into_m": 3.65,
+     "tiles": [
+      [
+       64,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "LOOSE_Blade_C02",
+     "bottom_m": 2.93,
+     "into_m": 0.86,
+     "tiles": [
+      [
+       66,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "LOOSE_Head0_C02",
+     "bottom_m": 1.99,
+     "into_m": 2.54,
+     "tiles": [
+      [
+       65,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "GLOW_Amber_C02_0",
+     "bottom_m": 2.28,
+     "into_m": 2.4,
+     "tiles": [
+      [
+       65,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "GLOW_Green_C02_0",
+     "bottom_m": 2.04,
+     "into_m": 2.4,
+     "tiles": [
+      [
+       65,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "GLOW_Red_C02_0",
+     "bottom_m": 2.52,
+     "into_m": 2.4,
+     "tiles": [
+      [
+       65,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "LOOSE_Head1_C02",
+     "bottom_m": 1.99,
+     "into_m": 3.7,
+     "tiles": [
+      [
+       64,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "GLOW_Amber_C02_1",
+     "bottom_m": 2.28,
+     "into_m": 3.55,
+     "tiles": [
+      [
+       65,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "GLOW_Green_C02_1",
+     "bottom_m": 2.04,
+     "into_m": 3.55,
+     "tiles": [
+      [
+       65,
+       98
+      ]
+     ]
+    },
+    {
+     "part": "GLOW_Red_C02_1",
+     "bottom_m": 2.52,
+     "into_m": 3.55,
+     "tiles": [
+      [
+       65,
+       98
+      ]
+     ]
+    }
+   ],
+   "body_walkable": false,
+   "ruin_world_m": 0.263,
+   "walkable": false,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "free_frac": 1.0,
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": [],
+   "tl53": "kit traffic_lights_53: x 137.450 -> 133.576, scale 1 -> 0.48, sim tile [68, 98] -> [66, 98] (DV209); the check_grid fields lamp_* / min_walk_m were measured at the old place"
+  },
+  {
+   "uid": "C03",
+   "id": "C03",
+   "x": 196.8,
+   "y": 0.211,
+   "z": -21.2,
+   "yaw": 180.0,
+   "scale": 1.2,
+   "fp": [
+    0.9,
+    0.8
+   ],
+   "near": "vehicle_factory_98_6 SW front corner, north road",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     98,
+     10
+    ]
+   ],
+   "ground_walkable": false,
+   "min_walk_m": 0.2,
+   "spread_m": 0.01,
+   "col_dy_m": 0.01,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.2,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.204,
+   "walkable": false,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "free_frac": 0.879,
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": []
+  },
+  {
+   "uid": "C04",
+   "id": "C04",
+   "x": 210.8,
+   "y": 0.2,
+   "z": -110.2,
+   "yaw": 180.0,
+   "scale": 1.0,
+   "fp": [
+    1.1,
+    3.0
+   ],
+   "near": "foot of the east rock band, past the road end; the shelter opens west to the promenade, its ROUTE 30 plate faces the camera",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     105,
+     54
+    ],
+    [
+     105,
+     55
+    ]
+   ],
+   "ground_walkable": false,
+   "min_walk_m": 0.4,
+   "spread_m": 0.1,
+   "col_dy_m": 0.1,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.1,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [
+    {
+     "part": "LOOSE_Plate_C04",
+     "bottom_m": 3.55,
+     "into_m": 0.3,
+     "tiles": [
+      [
+       104,
+       55
+      ],
+      [
+       104,
+       56
+      ]
+     ]
+    }
+   ],
+   "body_walkable": false,
+   "ruin_world_m": 0.22,
+   "walkable": false,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "free_frac": 0.944,
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": []
+  },
+  {
+   "uid": "C05",
+   "id": "C05",
+   "x": 200.0,
+   "y": 0.19,
+   "z": -85.55,
+   "yaw": 180.0,
+   "scale": 1.0,
+   "fp": [
+    3.4,
+    0.35
+   ],
+   "near": "robot_factory_98_42 back strip (roof 5.1 m)",
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     99,
+     42
+    ],
+    [
+     100,
+     42
+    ]
+   ],
+   "ground_walkable": false,
+   "min_walk_m": 1.4,
+   "spread_m": 0.01,
+   "col_dy_m": 0.02,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 1.4,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.291,
+   "walkable": false,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "free_frac": 1.0,
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": []
+  },
+  {
+   "uid": "C06",
+   "id": "C06",
+   "x": 68.85,
+   "y": 0.188,
+   "z": -53.4,
+   "yaw": 180.0,
+   "scale": 1.3,
+   "fp": [
+    0.5,
+    0.5
+   ],
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     34,
+     26
+    ]
+   ],
+   "ground_walkable": false,
+   "min_walk_m": 0.4,
+   "spread_m": 0.0,
+   "col_dy_m": 0.03,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.3,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.28,
+   "walkable": false,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "free_frac": 1.0,
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": []
+  },
+  {
+   "uid": "C07",
+   "id": "C06",
+   "x": 153.2,
+   "y": 0.204,
+   "z": -53.4,
+   "yaw": 180.0,
+   "scale": 1.3,
+   "fp": [
+    0.5,
+    0.5
+   ],
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     76,
+     26
+    ]
+   ],
+   "ground_walkable": false,
+   "min_walk_m": 0.4,
+   "spread_m": 0.0,
+   "col_dy_m": 0.03,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.3,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.28,
+   "walkable": false,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "free_frac": 1.0,
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": []
+  },
+  {
+   "uid": "C08",
+   "id": "C06",
+   "x": 23.2,
+   "y": 0.193,
+   "z": -21.4,
+   "yaw": 180.0,
+   "scale": 1.3,
+   "fp": [
+    0.5,
+    0.5
+   ],
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     11,
+     10
+    ]
+   ],
+   "ground_walkable": false,
+   "min_walk_m": 0.4,
+   "spread_m": 0.0,
+   "col_dy_m": 0.0,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.3,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.28,
+   "walkable": false,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "free_frac": 1.0,
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": []
+  },
+  {
+   "uid": "C09",
+   "id": "C09",
+   "x": 74.9,
+   "y": 0.183,
+   "z": -53.25,
+   "yaw": 180.0,
+   "scale": 1.0,
+   "fp": [
+    0.2,
+    0.2
+   ],
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     37,
+     26
+    ]
+   ],
+   "ground_walkable": false,
+   "min_walk_m": 0.8,
+   "spread_m": 0.0,
+   "col_dy_m": 0.0,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.2,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.232,
+   "walkable": false,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "free_frac": 1.0,
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": []
+  },
+  {
+   "uid": "C10",
+   "id": "C10",
+   "x": 147.05,
+   "y": 0.203,
+   "z": -52.75,
+   "yaw": 180.0,
+   "scale": 1.0,
+   "fp": [
+    0.2,
+    0.2
+   ],
+   "fp_src": "fbx_hull",
+   "tiles": [
+    [
+     73,
+     26
+    ]
+   ],
+   "ground_walkable": false,
+   "min_walk_m": 1.1,
+   "spread_m": 0.0,
+   "col_dy_m": 0.0,
+   "body_into_m": 0.0,
+   "body_min_walk_m": 0.2,
+   "body_fail": [],
+   "high_fail": [],
+   "overhead_parts": [],
+   "body_walkable": false,
+   "ruin_world_m": 0.232,
+   "walkable": false,
+   "grid_check": "details_v2 check_grid r3 (ground + body hull < 3.0 m + high bands, overhead >= 3.5 m; ruin x scale; 0.4 m clear of the NightLights lamp posts below 4.2 m)",
+   "free_frac": 1.0,
+   "lamp_min_m": null,
+   "lamp_near": null,
+   "lamp_post_m": null,
+   "lamp_fail": []
+  },
+  {
+   "uid": "C11",
+   "id": "C11",
+   "x": 67.0,
+   "y": 0.16,
+   "z": -147.55,
+   "yaw": 180.0,
+   "scale": 1.0,
+   "view_only": true,
+   "pole": {
+    "replaces_lamp": "n032",
+    "side": "east",
+    "print_bottom_m": 4.65,
+    "clear_m": 4.568
+   },
+   "note": "fuel_banner_v1_pole: ROCKET FUEL banner on one pole in place of street lamp n032, view only (no tiles, not a DV67 sim item); root = the pole foot"
+  },
+  {
+   "uid": "C12",
+   "id": "C12",
+   "x": 67.0,
+   "y": 0.152,
+   "z": -97.55,
+   "yaw": 180.0,
+   "scale": 1.0,
+   "view_only": true,
+   "pole": {
+    "replaces_lamp": "n026",
+    "side": "east",
+    "print_bottom_m": 4.663,
+    "clear_m": 4.568
+   },
+   "note": "fuel_banner_v1_pole: ROCKET FUEL banner on one pole in place of street lamp n026, view only (no tiles, not a DV67 sim item); root = the pole foot"
+  }
+ ],
+ "lanes": [],
+ "wind": [
+  3.0,
+  1.5
+ ]
+}

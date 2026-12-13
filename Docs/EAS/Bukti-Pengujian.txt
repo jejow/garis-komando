@@ -1,0 +1,54 @@
+Garis Komando · Misi Adaptif
+13 Desember 2026 · Unity 6000.6.0f1 · macOS · Apple M4
+
+Cuplikan otomatis dari log Unity. Tiga sesi uji memakai faksi merah,
+Desert L02, opsi Medium, dan tanpa Head Start. Waktu t dihitung dalam
+detik simulasi. Masukan pemain terprogram. DDA, keputusan NPC dan PCG
+dihitung oleh game. Perekam hanya dipasang di versi uji.
+
+A   Pemain menyebar empat regu
+
+[Misi Adaptif] Desert | pemain Red | seed 42 | gelombang pertama dalam 60 dtk
+[EAS] Playing Red L02 t=0.01, Medium
+[EAS] Command 52 > 64 OK=True
+[EAS] Command 46 > 39 OK=True
+[EAS] Command 43 > 28 OK=True
+[EAS] Command 44 > 10 OK=True
+[Misi Adaptif/DDA] t=30 | musuh kalah 0, unit hilang 0, bendera 4-1 (delta +4), benteng 100 %, skor +0.38 | SEDANG > BERAT | 5 regu/unit, jeda 45 dtk
+[Misi Adaptif/PCG+AI] t=45 | gelombang 1, BERAT, 5 regu/unit | light#278 (29,19) > TEKAN WILAYAH (40,41) | jeep#279 (29,14) > TEKAN WILAYAH (40,41) | psycho#280 (12,27) > TEKAN WILAYAH (39,40) | tough#283 (24,26) > TEKAN WILAYAH (39,40) | tough#285 (5,12) > TEKAN WILAYAH (39,40)
+[Misi Adaptif/DDA] t=60 | musuh kalah 0, unit hilang 0, bendera 4-3 (delta 0), benteng 100 %, skor +0.04 | BERAT > SEDANG | 3 regu/unit, jeda 60 dtk
+[EAS] Complete leading score-reviews=2 waves=1 end=False
+
+B   Tanpa perintah pemain, seed 42
+
+[Misi Adaptif] Desert | pemain Red | seed 42 | gelombang pertama dalam 60 dtk
+[EAS] Playing Red L02 t=0.01, Medium
+[Misi Adaptif/DDA] t=30 | musuh kalah 0, unit hilang 0, bendera 0-1 (delta 0), benteng 100 %, skor -0.04 | SEDANG > SEDANG | 3 regu/unit, jeda 60 dtk
+[Misi Adaptif/DDA] t=60 | musuh kalah 0, unit hilang 0, bendera 0-3 (delta 0), benteng 100 %, skor -0.13 | SEDANG > SEDANG | 3 regu/unit, jeda 60 dtk
+[Misi Adaptif/PCG+AI] t=60 | gelombang 1, SEDANG, 3 regu/unit | jeep#281 (32,21) > REBUT BENDERA (40,41) | grunt#282 (12,26) > REBUT BENDERA (39,40) | psycho#285 (27,14) > REBUT BENDERA (39,40)
+[Misi Adaptif/DDA] t=90 | musuh kalah 0, unit hilang 0, bendera 0-5 (delta 0), benteng 100 %, skor -0.21 | SEDANG > SEDANG | 3 regu/unit, jeda 60 dtk
+[Misi Adaptif/DDA] t=120 | musuh kalah 2, unit hilang 6, bendera 0-6 (delta 0), benteng 100 %, skor -0.71 | SEDANG > RINGAN | 2 regu/unit, jeda 90 dtk
+[EAS] Complete baseline score-reviews=4 waves=1 end=False
+
+C   Tanpa perintah pemain, seed 914
+
+[Misi Adaptif] Desert | pemain Red | seed 914 | gelombang pertama dalam 60 dtk
+[EAS] Playing Red L02 t=0.01, Medium
+[Misi Adaptif/DDA] t=30 | musuh kalah 0, unit hilang 0, bendera 0-1 (delta 0), benteng 100 %, skor -0.04 | SEDANG > SEDANG | 3 regu/unit, jeda 60 dtk
+[Misi Adaptif/DDA] t=60 | musuh kalah 0, unit hilang 0, bendera 0-3 (delta 0), benteng 100 %, skor -0.13 | SEDANG > SEDANG | 3 regu/unit, jeda 60 dtk
+[Misi Adaptif/PCG+AI] t=60 | gelombang 1, SEDANG, 3 regu/unit | jeep#281 (29,20) > REBUT BENDERA (40,41) | tough#282 (11,11) > REBUT BENDERA (39,40) | psycho#284 (12,27) > REBUT BENDERA (39,40)
+[Misi Adaptif/DDA] t=90 | musuh kalah 0, unit hilang 0, bendera 0-5 (delta 0), benteng 100 %, skor -0.21 | SEDANG > SEDANG | 3 regu/unit, jeda 60 dtk
+[Misi Adaptif/DDA] t=120 | musuh kalah 0, unit hilang 7, bendera 0-5 (delta 0), benteng 100 %, skor -0.66 | SEDANG > RINGAN | 2 regu/unit, jeda 90 dtk
+[Misi Adaptif/DDA] t=150 | musuh kalah 2, unit hilang 3, bendera 0-6 (delta 0), benteng 100 %, skor -0.37 | RINGAN > RINGAN | 2 regu/unit, jeda 90 dtk
+[Misi Adaptif/PCG+AI] t=150 | gelombang 2, RINGAN, 2 regu/unit | psycho#310 (34,7) > BERTAHAN (37,10) | grunt#313 (25,15) > BERTAHAN (28,18)
+[Misi Adaptif/DDA] t=180 | musuh kalah 1, unit hilang 6, bendera 0-6 (delta 0), benteng 100 %, skor -0.71 | RINGAN > RINGAN | 2 regu/unit, jeda 90 dtk
+[Misi Adaptif/DDA] t=210 | musuh kalah 4, unit hilang 0, bendera 0-7 (delta 0), benteng 100 %, skor +0.15 | RINGAN > SEDANG | 3 regu/unit, jeda 60 dtk
+[Misi Adaptif/PCG+AI] t=218 | gelombang 3, SEDANG, 3 regu/unit | jeep#338 (32,24) > BERTAHAN (34,26) | grunt#339 (25,26) > BERTAHAN (28,29) | psycho#342 (34,16) > BERTAHAN (37,19)
+[EAS] Complete passive score-reviews=7 waves=3 end=False
+
+Pengujian terkontrol dari Unity Editor sebelum build final
+
+[Misi Adaptif] PCG lulus: 8 seed per faksi, 5 komposisi unik, hasil seed yang sama dapat diulang.
+[Misi Adaptif] DDA dan AI lulus: kinerja naik menyiapkan 5/45 dan aksi tekan, kinerja turun menyiapkan 2/90 dan aksi bertahan.
+[Misi Adaptif] Evaluasi beruntun lulus: metrik direset, benteng kritis diprioritaskan, pemulihan bertahap.
+[Misi Adaptif] Validasi lulus: spawn tertunda saat area tidak aman, retry berhasil, batas unit berlaku, mode klasik tetap terpisah.

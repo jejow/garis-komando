@@ -1,0 +1,543 @@
+{
+ "level": "L16",
+ "note": "the 20 fires of level 16: out by day, lit from dusk to dawn (clock values of the day and night clock); at most maxReal of them carry a real light at one time",
+ "maxReal": 8,
+ "catchSeconds": 1.2,
+ "dieSeconds": 2.5,
+ "kinds": [
+  {
+   "kind": "campfire",
+   "color": "#FF9E47",
+   "intensity": 14,
+   "range": 13.0,
+   "flicker": 0.18,
+   "speed": 9,
+   "priority": 2.5,
+   "tongues": 5,
+   "flame_h": 1.3,
+   "flame_w": 0.8,
+   "light_up": 1.3
+  },
+  {
+   "kind": "bowl",
+   "color": "#FFA552",
+   "intensity": 11,
+   "range": 10.0,
+   "flicker": 0.14,
+   "speed": 8,
+   "priority": 2.0,
+   "tongues": 4,
+   "flame_h": 1.05,
+   "flame_w": 0.7,
+   "light_up": 0.9
+  },
+  {
+   "kind": "wall",
+   "color": "#FFAE5E",
+   "intensity": 6,
+   "range": 6.5,
+   "flicker": 0.2,
+   "speed": 12,
+   "priority": 1.2,
+   "tongues": 2,
+   "flame_h": 0.55,
+   "flame_w": 0.4,
+   "light_up": 0.35
+  },
+  {
+   "kind": "pole",
+   "color": "#FFAE5E",
+   "intensity": 7,
+   "range": 7.5,
+   "flicker": 0.2,
+   "speed": 12,
+   "priority": 1.2,
+   "tongues": 2,
+   "flame_h": 0.7,
+   "flame_w": 0.45,
+   "light_up": 0.35
+  }
+ ],
+ "fires": [
+  {
+   "id": "B1",
+   "kind": "bowl",
+   "name": "JG_BrazierG_unlit.005",
+   "host": "BIO_Pyramid_big",
+   "onAt": 0.348,
+   "offAt": 0.892,
+   "scale": 0.789,
+   "flame": [
+    190.2,
+    2.452,
+    -47.3
+   ],
+   "light": [
+    190.2,
+    3.352,
+    -47.3
+   ],
+   "smoke": [
+    190.2,
+    3.281,
+    -47.3
+   ]
+  },
+  {
+   "id": "B2",
+   "kind": "bowl",
+   "name": "JG_BrazierG_unlit.001",
+   "host": "",
+   "onAt": 0.35,
+   "offAt": 0.8932,
+   "scale": 1.0,
+   "flame": [
+    191.0,
+    1.512,
+    -83.0
+   ],
+   "light": [
+    191.0,
+    2.412,
+    -83.0
+   ],
+   "smoke": [
+    191.0,
+    2.562,
+    -83.0
+   ]
+  },
+  {
+   "id": "B3",
+   "kind": "bowl",
+   "name": "JG_BrazierG_unlit.003",
+   "host": "BIO_Pyramid_small",
+   "onAt": 0.352,
+   "offAt": 0.8944,
+   "scale": 0.632,
+   "flame": [
+    195.8,
+    2.745,
+    -185.9
+   ],
+   "light": [
+    195.8,
+    3.645,
+    -185.9
+   ],
+   "smoke": [
+    195.8,
+    3.409,
+    -185.9
+   ]
+  },
+  {
+   "id": "B4",
+   "kind": "bowl",
+   "name": "JG_BrazierG_unlit.002",
+   "host": "",
+   "onAt": 0.354,
+   "offAt": 0.8956,
+   "scale": 1.0,
+   "flame": [
+    197.0,
+    1.552,
+    -81.0
+   ],
+   "light": [
+    197.0,
+    2.452,
+    -81.0
+   ],
+   "smoke": [
+    197.0,
+    2.602,
+    -81.0
+   ]
+  },
+  {
+   "id": "B5",
+   "kind": "bowl",
+   "name": "JG_BrazierG_unlit.006",
+   "host": "BIO_Pyramid_big",
+   "onAt": 0.356,
+   "offAt": 0.8968,
+   "scale": 0.789,
+   "flame": [
+    197.8,
+    2.452,
+    -47.3
+   ],
+   "light": [
+    197.8,
+    3.352,
+    -47.3
+   ],
+   "smoke": [
+    197.8,
+    3.281,
+    -47.3
+   ]
+  },
+  {
+   "id": "B6",
+   "kind": "bowl",
+   "name": "JG_BrazierG_unlit.004",
+   "host": "BIO_Pyramid_small",
+   "onAt": 0.358,
+   "offAt": 0.898,
+   "scale": 0.632,
+   "flame": [
+    200.2,
+    2.745,
+    -185.9
+   ],
+   "light": [
+    200.2,
+    3.645,
+    -185.9
+   ],
+   "smoke": [
+    200.2,
+    3.409,
+    -185.9
+   ]
+  },
+  {
+   "id": "C1",
+   "kind": "campfire",
+   "name": "JG_Campfire_unlit.003",
+   "host": "",
+   "onAt": 0.34,
+   "offAt": 0.898,
+   "scale": 1.0,
+   "flame": [
+    14.0,
+    0.529,
+    -206.0
+   ],
+   "light": [
+    14.0,
+    1.829,
+    -206.0
+   ],
+   "smoke": [
+    14.0,
+    1.829,
+    -206.0
+   ]
+  },
+  {
+   "id": "C2",
+   "kind": "campfire",
+   "name": "JG_Campfire_unlit.002",
+   "host": "",
+   "onAt": 0.34267,
+   "offAt": 0.90033,
+   "scale": 1.0,
+   "flame": [
+    16.0,
+    -0.822,
+    -94.0
+   ],
+   "light": [
+    16.0,
+    0.478,
+    -94.0
+   ],
+   "smoke": [
+    16.0,
+    0.478,
+    -94.0
+   ]
+  },
+  {
+   "id": "C3",
+   "kind": "campfire",
+   "name": "JG_Campfire_unlit.004",
+   "host": "",
+   "onAt": 0.34533,
+   "offAt": 0.90267,
+   "scale": 1.0,
+   "flame": [
+    138.0,
+    0.27,
+    -178.0
+   ],
+   "light": [
+    138.0,
+    1.57,
+    -178.0
+   ],
+   "smoke": [
+    138.0,
+    1.57,
+    -178.0
+   ]
+  },
+  {
+   "id": "C4",
+   "kind": "campfire",
+   "name": "JG_Campfire_unlit.001",
+   "host": "",
+   "onAt": 0.348,
+   "offAt": 0.905,
+   "scale": 1.0,
+   "flame": [
+    196.0,
+    -0.32,
+    -174.0
+   ],
+   "light": [
+    196.0,
+    0.98,
+    -174.0
+   ],
+   "smoke": [
+    196.0,
+    0.98,
+    -174.0
+   ]
+  },
+  {
+   "id": "P1",
+   "kind": "pole",
+   "name": "JG_TorchPole_unlit.003",
+   "host": "RUIN_21_ruin_stairs_platform",
+   "onAt": 0.36067,
+   "offAt": 0.88656,
+   "scale": 0.8,
+   "flame": [
+    11.516,
+    2.81,
+    -88.632
+   ],
+   "light": [
+    11.516,
+    3.16,
+    -88.632
+   ],
+   "smoke": [
+    11.516,
+    3.37,
+    -88.632
+   ]
+  },
+  {
+   "id": "P2",
+   "kind": "pole",
+   "name": "JG_TorchPole_unlit.004",
+   "host": "RUIN_21_ruin_stairs_platform",
+   "onAt": 0.36467,
+   "offAt": 0.88889,
+   "scale": 0.8,
+   "flame": [
+    14.516,
+    2.8,
+    -88.632
+   ],
+   "light": [
+    14.516,
+    3.15,
+    -88.632
+   ],
+   "smoke": [
+    14.516,
+    3.36,
+    -88.632
+   ]
+  },
+  {
+   "id": "P3",
+   "kind": "pole",
+   "name": "JG_TorchPole_unlit.002",
+   "host": "",
+   "onAt": 0.366,
+   "offAt": 0.88967,
+   "scale": 1.0,
+   "flame": [
+    137.02,
+    2.57,
+    -173.04
+   ],
+   "light": [
+    137.02,
+    2.92,
+    -173.04
+   ],
+   "smoke": [
+    137.02,
+    3.27,
+    -173.04
+   ]
+  },
+  {
+   "id": "P4",
+   "kind": "pole",
+   "name": "JG_TorchPole_unlit.001",
+   "host": "",
+   "onAt": 0.37,
+   "offAt": 0.892,
+   "scale": 1.0,
+   "flame": [
+    197.02,
+    2.42,
+    -159.04
+   ],
+   "light": [
+    197.02,
+    2.77,
+    -159.04
+   ],
+   "smoke": [
+    197.02,
+    3.12,
+    -159.04
+   ]
+  },
+  {
+   "id": "W1",
+   "kind": "wall",
+   "name": "JG_TorchWall_unlit.003",
+   "host": "RUIN_26_ruin_wall_relief",
+   "onAt": 0.358,
+   "offAt": 0.885,
+   "scale": 1.0,
+   "flame": [
+    9.05,
+    2.704,
+    -75.456
+   ],
+   "light": [
+    9.05,
+    3.054,
+    -75.456
+   ],
+   "smoke": [
+    9.05,
+    3.254,
+    -75.456
+   ]
+  },
+  {
+   "id": "W2",
+   "kind": "wall",
+   "name": "JG_TorchWall_unlit.005",
+   "host": "RUIN_27_ruin_gateway",
+   "onAt": 0.35933,
+   "offAt": 0.88578,
+   "scale": 1.0,
+   "flame": [
+    9.52,
+    3.278,
+    -201.846
+   ],
+   "light": [
+    9.52,
+    3.628,
+    -201.846
+   ],
+   "smoke": [
+    9.52,
+    3.828,
+    -201.846
+   ]
+  },
+  {
+   "id": "W3",
+   "kind": "wall",
+   "name": "JG_TorchWall_unlit.006",
+   "host": "RUIN_27_ruin_gateway",
+   "onAt": 0.362,
+   "offAt": 0.88733,
+   "scale": 1.0,
+   "flame": [
+    12.27,
+    3.278,
+    -201.766
+   ],
+   "light": [
+    12.27,
+    3.628,
+    -201.766
+   ],
+   "smoke": [
+    12.27,
+    3.828,
+    -201.766
+   ]
+  },
+  {
+   "id": "W4",
+   "kind": "wall",
+   "name": "JG_TorchWall_unlit.004",
+   "host": "RUIN_26_ruin_wall_relief",
+   "onAt": 0.36333,
+   "offAt": 0.88811,
+   "scale": 1.0,
+   "flame": [
+    12.95,
+    2.704,
+    -75.536
+   ],
+   "light": [
+    12.95,
+    3.054,
+    -75.536
+   ],
+   "smoke": [
+    12.95,
+    3.254,
+    -75.536
+   ]
+  },
+  {
+   "id": "W5",
+   "kind": "wall",
+   "name": "JG_TorchWall_unlit.001",
+   "host": "RUIN_16_ruin_gateway",
+   "onAt": 0.36733,
+   "offAt": 0.89044,
+   "scale": 1.0,
+   "flame": [
+    193.53,
+    2.955,
+    -191.846
+   ],
+   "light": [
+    193.53,
+    3.305,
+    -191.846
+   ],
+   "smoke": [
+    193.53,
+    3.505,
+    -191.846
+   ]
+  },
+  {
+   "id": "W6",
+   "kind": "wall",
+   "name": "JG_TorchWall_unlit.002",
+   "host": "RUIN_16_ruin_gateway",
+   "onAt": 0.36867,
+   "offAt": 0.89122,
+   "scale": 1.0,
+   "flame": [
+    196.28,
+    2.955,
+    -191.766
+   ],
+   "light": [
+    196.28,
+    3.305,
+    -191.766
+   ],
+   "smoke": [
+    196.28,
+    3.505,
+    -191.766
+   ]
+  }
+ ]
+}

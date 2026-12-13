@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e6bfc9c1bbf0a043a2ec86f3afd6ed0, type: 3}
+  m_Name: ApcCraneKit
+  m_EditorClassIdentifier: Assembly-CSharp::GarisKomando.ApcCraneKitData
+  apcLive: {fileID: -1020813107297214455, guid: 7554db69663b1124c8259dc2760b4590, type: 3}
+  craneLive: {fileID: -221324508507917290, guid: d2d19d39b60f05c4994d28bbea4c42a6, type: 3}
+  apcWreck:
+  - {fileID: 8771091787928289351, guid: 50de366c1debcf841b71e33bffe8a5b2, type: 3}
+  - {fileID: 8771091787928289351, guid: adf82710311e0e446a3b1d0b389e4094, type: 3}
+  - {fileID: 8771091787928289351, guid: 96fbe2453277acd46893c1b2dbf0ff5c, type: 3}
+  craneWreck:
+  - {fileID: 8771091787928289351, guid: e924773fd2c2156458189caf10353eca, type: 3}
+  - {fileID: 8771091787928289351, guid: ac96c62da5560ea4d83087f6944a557f, type: 3}
+  - {fileID: 8771091787928289351, guid: fe2adee60b66ecb4ba2f492691504bec, type: 3}

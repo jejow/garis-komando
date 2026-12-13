@@ -1,0 +1,3272 @@
+{
+ "project": "GarisKomando",
+ "what": "Commander Zod voice lines v3 (he talks to the two red soldiers in his HQ, never to the player, with his iconic Z lines): subtitles (script spelling) and word timings.",
+ "format": "WAV PCM 16-bit, 44.1 kHz, mono; recorded voice isolator + 75 Hz high-pass; -18 LUFS integrated, true peak <= -1.5 dBTP; 30 ms lead, 120 ms tail",
+ "groups": {
+  "menu": [
+   "zod_menu_greeting"
+  ],
+  "map_select": [
+   "zod_select_L02",
+   "zod_select_L07",
+   "zod_select_L16",
+   "zod_select_L17",
+   "zod_select_L18"
+  ],
+  "briefing": [
+   "zod_brief_L02",
+   "zod_brief_L16",
+   "zod_brief_L17",
+   "zod_brief_L07",
+   "zod_brief_L18"
+  ],
+  "victory": [
+   "zod_win_02",
+   "zod_win_03",
+   "zod_win_04",
+   "zod_win_06"
+  ],
+  "defeat": [
+   "zod_lose_01",
+   "zod_lose_02",
+   "zod_lose_03",
+   "zod_lose_04",
+   "zod_lose_05",
+   "zod_lose_06"
+  ],
+  "idle": [
+   "zod_idle_01",
+   "zod_idle_02",
+   "zod_idle_03"
+  ],
+  "nuke": [
+   "zod_nuke_01",
+   "zod_nuke_02",
+   "zod_nuke_03"
+  ]
+ },
+ "playback": "2D voice on the AudioDirector voice bus (Voice/Commander); victory/defeat/idle/nuke: random, never twice in a row",
+ "lines": [
+  {
+   "id": "zod_menu_greeting",
+   "group": "menu",
+   "trigger": "main menu opens (once per session)",
+   "text": "Thirty years rusting in the desert, boys? Time to get back to action!",
+   "duration": 5.22,
+   "cues": [
+    {
+     "text": "Thirty years rusting in the desert, boys?",
+     "start": 0.0,
+     "end": 2.24
+    },
+    {
+     "text": "Time to get back to action!",
+     "start": 3.34,
+     "end": 4.8
+    }
+   ],
+   "words": [
+    {
+     "word": "Thirty",
+     "start": 0.0,
+     "end": 0.38
+    },
+    {
+     "word": "years",
+     "start": 0.38,
+     "end": 0.7
+    },
+    {
+     "word": "rusting",
+     "start": 0.7,
+     "end": 1.16
+    },
+    {
+     "word": "in",
+     "start": 1.16,
+     "end": 1.28
+    },
+    {
+     "word": "the",
+     "start": 1.28,
+     "end": 1.46
+    },
+    {
+     "word": "desert,",
+     "start": 1.46,
+     "end": 1.74
+    },
+    {
+     "word": "boys?",
+     "start": 2.0,
+     "end": 2.24
+    },
+    {
+     "word": "Time",
+     "start": 3.34,
+     "end": 3.48
+    },
+    {
+     "word": "to",
+     "start": 3.48,
+     "end": 3.66
+    },
+    {
+     "word": "get",
+     "start": 3.66,
+     "end": 3.8
+    },
+    {
+     "word": "back",
+     "start": 3.8,
+     "end": 4.1
+    },
+    {
+     "word": "to",
+     "start": 4.1,
+     "end": 4.36
+    },
+    {
+     "word": "action!",
+     "start": 4.36,
+     "end": 4.8
+    }
+   ]
+  },
+  {
+   "id": "zod_select_L02",
+   "group": "map_select",
+   "trigger": "level select: L02 card focused (first time)",
+   "text": "The desert, boys! Hot sand, cold steel!",
+   "duration": 3.552,
+   "cues": [
+    {
+     "text": "The desert, boys!",
+     "start": 0.0,
+     "end": 1.52
+    },
+    {
+     "text": "Hot sand, cold steel!",
+     "start": 1.52,
+     "end": 3.04
+    }
+   ],
+   "words": [
+    {
+     "word": "The",
+     "start": 0.0,
+     "end": 0.24
+    },
+    {
+     "word": "desert,",
+     "start": 0.24,
+     "end": 0.7
+    },
+    {
+     "word": "boys!",
+     "start": 0.9,
+     "end": 1.16
+    },
+    {
+     "word": "Hot",
+     "start": 1.52,
+     "end": 1.64
+    },
+    {
+     "word": "sand,",
+     "start": 1.64,
+     "end": 2.14
+    },
+    {
+     "word": "cold",
+     "start": 2.38,
+     "end": 2.6
+    },
+    {
+     "word": "steel!",
+     "start": 2.6,
+     "end": 3.04
+    }
+   ]
+  },
+  {
+   "id": "zod_select_L07",
+   "group": "map_select",
+   "trigger": "level select: L07 card focused (first time)",
+   "text": "Volcanic world, boys! Ain't no time to lose!",
+   "duration": 3.76,
+   "cues": [
+    {
+     "text": "Volcanic world, boys!",
+     "start": 0.14,
+     "end": 2.12
+    },
+    {
+     "text": "Ain't no time to lose!",
+     "start": 2.12,
+     "end": 3.3
+    }
+   ],
+   "words": [
+    {
+     "word": "Volcanic",
+     "start": 0.14,
+     "end": 0.78
+    },
+    {
+     "word": "world,",
+     "start": 0.78,
+     "end": 1.08
+    },
+    {
+     "word": "boys!",
+     "start": 1.3,
+     "end": 1.64
+    },
+    {
+     "word": "Ain't",
+     "start": 2.12,
+     "end": 2.32
+    },
+    {
+     "word": "no",
+     "start": 2.32,
+     "end": 2.44
+    },
+    {
+     "word": "time",
+     "start": 2.44,
+     "end": 2.76
+    },
+    {
+     "word": "to",
+     "start": 2.76,
+     "end": 2.94
+    },
+    {
+     "word": "lose!",
+     "start": 2.94,
+     "end": 3.3
+    }
+   ]
+  },
+  {
+   "id": "zod_select_L16",
+   "group": "map_select",
+   "trigger": "level select: L16 card focused (first time)",
+   "text": "The jungle, boys! Try not to feed the crocs!",
+   "duration": 3.61,
+   "cues": [
+    {
+     "text": "The jungle, boys!",
+     "start": 0.0,
+     "end": 1.86
+    },
+    {
+     "text": "Try not to feed the crocs!",
+     "start": 1.86,
+     "end": 3.3
+    }
+   ],
+   "words": [
+    {
+     "word": "The",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "word": "jungle,",
+     "start": 0.22,
+     "end": 0.68
+    },
+    {
+     "word": "boys!",
+     "start": 0.68,
+     "end": 1.3
+    },
+    {
+     "word": "Try",
+     "start": 1.86,
+     "end": 2.0
+    },
+    {
+     "word": "not",
+     "start": 2.0,
+     "end": 2.22
+    },
+    {
+     "word": "to",
+     "start": 2.22,
+     "end": 2.4
+    },
+    {
+     "word": "feed",
+     "start": 2.4,
+     "end": 2.6
+    },
+    {
+     "word": "the",
+     "start": 2.6,
+     "end": 2.78
+    },
+    {
+     "word": "crocs!",
+     "start": 2.78,
+     "end": 3.3
+    }
+   ]
+  },
+  {
+   "id": "zod_select_L17",
+   "group": "map_select",
+   "trigger": "level select: L17 card focused (first time)",
+   "text": "The Car Park! Hope you two paid for parking!",
+   "duration": 3.9,
+   "cues": [
+    {
+     "text": "The Car Park!",
+     "start": 0.0,
+     "end": 1.4
+    },
+    {
+     "text": "Hope you two paid for parking!",
+     "start": 1.4,
+     "end": 2.86
+    }
+   ],
+   "words": [
+    {
+     "word": "The",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "word": "Car",
+     "start": 0.22,
+     "end": 0.6
+    },
+    {
+     "word": "Park!",
+     "start": 0.6,
+     "end": 1.08
+    },
+    {
+     "word": "Hope",
+     "start": 1.4,
+     "end": 1.52
+    },
+    {
+     "word": "you",
+     "start": 1.52,
+     "end": 1.72
+    },
+    {
+     "word": "two",
+     "start": 1.72,
+     "end": 1.92
+    },
+    {
+     "word": "paid",
+     "start": 1.92,
+     "end": 2.16
+    },
+    {
+     "word": "for",
+     "start": 2.16,
+     "end": 2.36
+    },
+    {
+     "word": "parking!",
+     "start": 2.36,
+     "end": 2.86
+    }
+   ]
+  },
+  {
+   "id": "zod_select_L18",
+   "group": "map_select",
+   "trigger": "level select: L18 card focused (first time)",
+   "text": "We'll cross that bridge when we get there! Now swim!",
+   "duration": 3.62,
+   "cues": [
+    {
+     "text": "We'll cross that bridge when we get there!",
+     "start": 0.0,
+     "end": 2.48
+    },
+    {
+     "text": "Now swim!",
+     "start": 2.48,
+     "end": 3.02
+    }
+   ],
+   "words": [
+    {
+     "word": "We'll",
+     "start": 0.0,
+     "end": 0.36
+    },
+    {
+     "word": "cross",
+     "start": 0.36,
+     "end": 0.6
+    },
+    {
+     "word": "that",
+     "start": 0.6,
+     "end": 0.86
+    },
+    {
+     "word": "bridge",
+     "start": 0.86,
+     "end": 1.12
+    },
+    {
+     "word": "when",
+     "start": 1.12,
+     "end": 1.32
+    },
+    {
+     "word": "we",
+     "start": 1.32,
+     "end": 1.46
+    },
+    {
+     "word": "get",
+     "start": 1.46,
+     "end": 1.68
+    },
+    {
+     "word": "there!",
+     "start": 1.68,
+     "end": 2.14
+    },
+    {
+     "word": "Now",
+     "start": 2.48,
+     "end": 2.58
+    },
+    {
+     "word": "swim!",
+     "start": 2.58,
+     "end": 3.02
+    }
+   ]
+  },
+  {
+   "id": "zod_brief_L02",
+   "group": "briefing",
+   "trigger": "level start L02 (briefing over the map fly-over)",
+   "text": "You two! Get your lard asses into gear and get this army mobilized! Grab the flags, flatten that enemy fort! Let's move it on out! (Alan: What's our plan of attack?) Attack!",
+   "duration": 13.388,
+   "cues": [
+    {
+     "text": "You two!",
+     "start": 0.0,
+     "end": 1.04
+    },
+    {
+     "text": "Get your lard asses into gear",
+     "start": 1.04,
+     "end": 2.7
+    },
+    {
+     "text": "and get this army mobilized!",
+     "start": 2.7,
+     "end": 4.32
+    },
+    {
+     "text": "Grab the flags, flatten that enemy fort!",
+     "start": 5.7,
+     "end": 8.5
+    },
+    {
+     "text": "Let's move it on out!",
+     "start": 8.5,
+     "end": 9.64
+    },
+    {
+     "text": "Alan: What's our plan of attack?",
+     "start": 10.51,
+     "end": 12.07
+    },
+    {
+     "text": "Attack!",
+     "start": 12.39,
+     "end": 13.27
+    }
+   ],
+   "words": [
+    {
+     "word": "You",
+     "start": 0.0,
+     "end": 0.34
+    },
+    {
+     "word": "two!",
+     "start": 0.34,
+     "end": 0.74
+    },
+    {
+     "word": "Get",
+     "start": 1.04,
+     "end": 1.22
+    },
+    {
+     "word": "your",
+     "start": 1.22,
+     "end": 1.44
+    },
+    {
+     "word": "lard",
+     "start": 1.44,
+     "end": 1.84
+    },
+    {
+     "word": "asses",
+     "start": 1.84,
+     "end": 2.12
+    },
+    {
+     "word": "into",
+     "start": 2.12,
+     "end": 2.36
+    },
+    {
+     "word": "gear",
+     "start": 2.36,
+     "end": 2.7
+    },
+    {
+     "word": "and",
+     "start": 2.7,
+     "end": 2.9
+    },
+    {
+     "word": "get",
+     "start": 2.9,
+     "end": 3.06
+    },
+    {
+     "word": "this",
+     "start": 3.06,
+     "end": 3.3
+    },
+    {
+     "word": "army",
+     "start": 3.3,
+     "end": 3.56
+    },
+    {
+     "word": "mobilized!",
+     "start": 3.56,
+     "end": 4.32
+    },
+    {
+     "word": "Grab",
+     "start": 5.7,
+     "end": 5.8
+    },
+    {
+     "word": "the",
+     "start": 5.8,
+     "end": 6.0
+    },
+    {
+     "word": "flags,",
+     "start": 6.0,
+     "end": 6.42
+    },
+    {
+     "word": "flatten",
+     "start": 6.84,
+     "end": 7.04
+    },
+    {
+     "word": "that",
+     "start": 7.04,
+     "end": 7.32
+    },
+    {
+     "word": "enemy",
+     "start": 7.32,
+     "end": 7.56
+    },
+    {
+     "word": "fort!",
+     "start": 7.56,
+     "end": 7.94
+    },
+    {
+     "word": "Let's",
+     "start": 8.5,
+     "end": 8.84
+    },
+    {
+     "word": "move",
+     "start": 8.84,
+     "end": 9.0
+    },
+    {
+     "word": "it",
+     "start": 9.0,
+     "end": 9.14
+    },
+    {
+     "word": "on",
+     "start": 9.14,
+     "end": 9.32
+    },
+    {
+     "word": "out!",
+     "start": 9.32,
+     "end": 9.64
+    },
+    {
+     "word": "Attack!",
+     "start": 12.42,
+     "end": 13.22
+    }
+   ],
+   "enemy_fort": "'...that enemy fort!' (take t2, isolated) spliced into the approved v3 take",
+   "joke": "Alan asks, Zod answers; Alan = Alan_nuke through the game's Alan chain"
+  },
+  {
+   "id": "zod_brief_L17",
+   "group": "briefing",
+   "trigger": "level start L17 (briefing over the map fly-over; the car park shot on 'Free tanks')",
+   "text": "Good work, boys, but there ain't no time to lose! Free tanks down south, grab 'em! Take the flags, crush that enemy fort! Move it! (Alan: What's our plan of attack?) Attack!",
+   "duration": 12.637,
+   "cues": [
+    {
+     "text": "Good work, boys,",
+     "start": 0.0,
+     "end": 1.3
+    },
+    {
+     "text": "but there ain't no time to lose!",
+     "start": 1.3,
+     "end": 2.96
+    },
+    {
+     "text": "Free tanks down south, grab 'em!",
+     "start": 2.96,
+     "end": 4.72
+    },
+    {
+     "text": "Take the flags, crush that enemy fort!",
+     "start": 5.78,
+     "end": 8.48
+    },
+    {
+     "text": "Move it!",
+     "start": 8.48,
+     "end": 8.92
+    },
+    {
+     "text": "Alan: What's our plan of attack?",
+     "start": 9.76,
+     "end": 11.32
+    },
+    {
+     "text": "Attack!",
+     "start": 11.64,
+     "end": 12.52
+    }
+   ],
+   "words": [
+    {
+     "word": "Good",
+     "start": 0.0,
+     "end": 0.28
+    },
+    {
+     "word": "work,",
+     "start": 0.28,
+     "end": 0.52
+    },
+    {
+     "word": "boys,",
+     "start": 0.52,
+     "end": 0.96
+    },
+    {
+     "word": "but",
+     "start": 1.3,
+     "end": 1.4
+    },
+    {
+     "word": "there",
+     "start": 1.4,
+     "end": 1.54
+    },
+    {
+     "word": "ain't",
+     "start": 1.54,
+     "end": 1.7
+    },
+    {
+     "word": "no",
+     "start": 1.7,
+     "end": 1.84
+    },
+    {
+     "word": "time",
+     "start": 1.84,
+     "end": 2.12
+    },
+    {
+     "word": "to",
+     "start": 2.12,
+     "end": 2.3
+    },
+    {
+     "word": "lose!",
+     "start": 2.3,
+     "end": 2.64
+    },
+    {
+     "word": "Free",
+     "start": 2.96,
+     "end": 3.1
+    },
+    {
+     "word": "tanks",
+     "start": 3.1,
+     "end": 3.42
+    },
+    {
+     "word": "down",
+     "start": 3.42,
+     "end": 3.7
+    },
+    {
+     "word": "south,",
+     "start": 3.7,
+     "end": 4.06
+    },
+    {
+     "word": "grab",
+     "start": 4.32,
+     "end": 4.48
+    },
+    {
+     "word": "'em!",
+     "start": 4.48,
+     "end": 4.72
+    },
+    {
+     "word": "Take",
+     "start": 5.78,
+     "end": 5.92
+    },
+    {
+     "word": "the",
+     "start": 5.92,
+     "end": 6.14
+    },
+    {
+     "word": "flags,",
+     "start": 6.14,
+     "end": 6.5
+    },
+    {
+     "word": "crush",
+     "start": 6.82,
+     "end": 7.0
+    },
+    {
+     "word": "that",
+     "start": 7.0,
+     "end": 7.28
+    },
+    {
+     "word": "enemy",
+     "start": 7.28,
+     "end": 7.54
+    },
+    {
+     "word": "fort!",
+     "start": 7.54,
+     "end": 7.94
+    },
+    {
+     "word": "Move",
+     "start": 8.48,
+     "end": 8.62
+    },
+    {
+     "word": "it!",
+     "start": 8.62,
+     "end": 8.92
+    },
+    {
+     "word": "Attack!",
+     "start": 11.67,
+     "end": 12.47
+    }
+   ],
+   "enemy_fort": "'...that enemy fort!' (take t2, isolated) spliced into the approved v3 take",
+   "joke": "Alan asks, Zod answers; Alan = Alan_nuke through the game's Alan chain"
+  },
+  {
+   "id": "zod_win_01",
+   "group": "victory",
+   "trigger": "RETIRED; not in the victory group",
+   "text": "This sector is secured, boys! Somebody get me a cigar!",
+   "duration": 4.7,
+   "cues": [
+    {
+     "text": "This sector is secured, boys!",
+     "start": 0.0,
+     "end": 1.9
+    },
+    {
+     "text": "Somebody get me a cigar!",
+     "start": 2.94,
+     "end": 4.24
+    }
+   ],
+   "words": [
+    {
+     "word": "This",
+     "start": 0.0,
+     "end": 0.26
+    },
+    {
+     "word": "sector",
+     "start": 0.26,
+     "end": 0.66
+    },
+    {
+     "word": "is",
+     "start": 0.66,
+     "end": 0.9
+    },
+    {
+     "word": "secured,",
+     "start": 0.9,
+     "end": 1.32
+    },
+    {
+     "word": "boys!",
+     "start": 1.62,
+     "end": 1.9
+    },
+    {
+     "word": "Somebody",
+     "start": 2.94,
+     "end": 3.2
+    },
+    {
+     "word": "get",
+     "start": 3.2,
+     "end": 3.52
+    },
+    {
+     "word": "me",
+     "start": 3.52,
+     "end": 3.72
+    },
+    {
+     "word": "a",
+     "start": 3.72,
+     "end": 3.88
+    },
+    {
+     "word": "cigar!",
+     "start": 3.88,
+     "end": 4.24
+    }
+   ]
+  },
+  {
+   "id": "zod_win_02",
+   "group": "victory",
+   "trigger": "player wins",
+   "text": "Now, boys, this is no time to celebrate! (Alan: But sir... what about the celebration rocket fuel?) Okay, one can of rocket fuel can't hurt... and then back to action!",
+   "duration": 11.362,
+   "cues": [
+    {
+     "text": "Now, boys,",
+     "start": 0.0,
+     "end": 1.06
+    },
+    {
+     "text": "this is no time to celebrate!",
+     "start": 1.06,
+     "end": 2.68
+    },
+    {
+     "text": "Alan: But sir... what about the celebration rocket fuel?",
+     "start": 3.22,
+     "end": 6.4
+    },
+    {
+     "text": "Okay, one can of rocket fuel can't hurt...",
+     "start": 6.74,
+     "end": 9.36
+    },
+    {
+     "text": "and then back to action!",
+     "start": 9.36,
+     "end": 11.24
+    }
+   ],
+   "words": [
+    {
+     "word": "Now,",
+     "start": 0.0,
+     "end": 0.28
+    },
+    {
+     "word": "boys,",
+     "start": 0.62,
+     "end": 0.74
+    },
+    {
+     "word": "this",
+     "start": 1.06,
+     "end": 1.16
+    },
+    {
+     "word": "is",
+     "start": 1.16,
+     "end": 1.36
+    },
+    {
+     "word": "no",
+     "start": 1.36,
+     "end": 1.62
+    },
+    {
+     "word": "time",
+     "start": 1.62,
+     "end": 1.96
+    },
+    {
+     "word": "to",
+     "start": 1.96,
+     "end": 2.18
+    },
+    {
+     "word": "celebrate!",
+     "start": 2.18,
+     "end": 2.68
+    },
+    {
+     "word": "Okay,",
+     "start": 6.74,
+     "end": 7.26
+    },
+    {
+     "word": "one",
+     "start": 7.26,
+     "end": 7.86
+    },
+    {
+     "word": "can",
+     "start": 7.86,
+     "end": 8.1
+    },
+    {
+     "word": "of",
+     "start": 8.1,
+     "end": 8.26
+    },
+    {
+     "word": "rocket",
+     "start": 8.26,
+     "end": 8.46
+    },
+    {
+     "word": "fuel",
+     "start": 8.46,
+     "end": 8.74
+    },
+    {
+     "word": "can't",
+     "start": 8.74,
+     "end": 9.14
+    },
+    {
+     "word": "hurt...",
+     "start": 9.14,
+     "end": 9.36
+    },
+    {
+     "word": "and",
+     "start": 9.36,
+     "end": 9.86
+    },
+    {
+     "word": "then",
+     "start": 9.86,
+     "end": 10.02
+    },
+    {
+     "word": "back",
+     "start": 10.02,
+     "end": 10.38
+    },
+    {
+     "word": "to",
+     "start": 10.38,
+     "end": 10.6
+    },
+    {
+     "word": "action!",
+     "start": 10.6,
+     "end": 11.0
+    }
+   ],
+   "beat_w1": "W1: 'one can of oil' replaced; Alan = Alan_nuke t2 through the game's Alan chain (-19 LUFS), Zod = zod2 t1"
+  },
+  {
+   "id": "zod_win_03",
+   "group": "victory",
+   "trigger": "player wins",
+   "text": "We may have won this battle, but we sure as hell ain't won the goddamn war!",
+   "duration": 4.85,
+   "cues": [
+    {
+     "text": "We may have won this battle,",
+     "start": 0.0,
+     "end": 1.7
+    },
+    {
+     "text": "but we sure as hell",
+     "start": 1.7,
+     "end": 2.82
+    },
+    {
+     "text": "ain't won the goddamn war!",
+     "start": 2.82,
+     "end": 4.52
+    }
+   ],
+   "words": [
+    {
+     "word": "We",
+     "start": 0.0,
+     "end": 0.22
+    },
+    {
+     "word": "may",
+     "start": 0.22,
+     "end": 0.4
+    },
+    {
+     "word": "have",
+     "start": 0.4,
+     "end": 0.62
+    },
+    {
+     "word": "won",
+     "start": 0.62,
+     "end": 0.78
+    },
+    {
+     "word": "this",
+     "start": 0.78,
+     "end": 1.06
+    },
+    {
+     "word": "battle,",
+     "start": 1.06,
+     "end": 1.44
+    },
+    {
+     "word": "but",
+     "start": 1.7,
+     "end": 1.94
+    },
+    {
+     "word": "we",
+     "start": 1.94,
+     "end": 2.12
+    },
+    {
+     "word": "sure",
+     "start": 2.12,
+     "end": 2.4
+    },
+    {
+     "word": "as",
+     "start": 2.4,
+     "end": 2.62
+    },
+    {
+     "word": "hell",
+     "start": 2.62,
+     "end": 2.82
+    },
+    {
+     "word": "ain't",
+     "start": 2.82,
+     "end": 3.06
+    },
+    {
+     "word": "won",
+     "start": 3.06,
+     "end": 3.22
+    },
+    {
+     "word": "the",
+     "start": 3.22,
+     "end": 3.44
+    },
+    {
+     "word": "goddamn",
+     "start": 3.44,
+     "end": 4.02
+    },
+    {
+     "word": "war!",
+     "start": 4.02,
+     "end": 4.52
+    }
+   ]
+  },
+  {
+   "id": "zod_win_04",
+   "group": "victory",
+   "trigger": "player wins",
+   "text": "We kicked ass here today, boys, but there's still other planets to capture!",
+   "duration": 5.1,
+   "cues": [
+    {
+     "text": "We kicked ass here today, boys,",
+     "start": 0.36,
+     "end": 2.54
+    },
+    {
+     "text": "but there's still other planets to capture!",
+     "start": 2.54,
+     "end": 4.8
+    }
+   ],
+   "words": [
+    {
+     "word": "We",
+     "start": 0.36,
+     "end": 1.0
+    },
+    {
+     "word": "kicked",
+     "start": 1.0,
+     "end": 1.32
+    },
+    {
+     "word": "ass",
+     "start": 1.32,
+     "end": 1.64
+    },
+    {
+     "word": "here",
+     "start": 1.64,
+     "end": 1.84
+    },
+    {
+     "word": "today,",
+     "start": 1.84,
+     "end": 2.12
+    },
+    {
+     "word": "boys,",
+     "start": 2.12,
+     "end": 2.54
+    },
+    {
+     "word": "but",
+     "start": 2.54,
+     "end": 2.98
+    },
+    {
+     "word": "there's",
+     "start": 2.98,
+     "end": 3.3
+    },
+    {
+     "word": "still",
+     "start": 3.3,
+     "end": 3.52
+    },
+    {
+     "word": "other",
+     "start": 3.52,
+     "end": 3.78
+    },
+    {
+     "word": "planets",
+     "start": 3.78,
+     "end": 4.18
+    },
+    {
+     "word": "to",
+     "start": 4.18,
+     "end": 4.38
+    },
+    {
+     "word": "capture!",
+     "start": 4.38,
+     "end": 4.8
+    }
+   ]
+  },
+  {
+   "id": "zod_win_05",
+   "group": "victory",
+   "trigger": "player wins",
+   "text": "Hold the oil, boys! Only when our victory is complete will the party begin!",
+   "duration": 5.3,
+   "cues": [
+    {
+     "text": "Hold the oil, boys!",
+     "start": 0.0,
+     "end": 1.22
+    },
+    {
+     "text": "Only when our victory is",
+     "start": 2.32,
+     "end": 3.44
+    },
+    {
+     "text": "complete will the party begin!",
+     "start": 3.44,
+     "end": 4.98
+    }
+   ],
+   "words": [
+    {
+     "word": "Hold",
+     "start": 0.0,
+     "end": 0.28
+    },
+    {
+     "word": "the",
+     "start": 0.28,
+     "end": 0.5
+    },
+    {
+     "word": "oil,",
+     "start": 0.5,
+     "end": 0.72
+    },
+    {
+     "word": "boys!",
+     "start": 0.96,
+     "end": 1.22
+    },
+    {
+     "word": "Only",
+     "start": 2.32,
+     "end": 2.54
+    },
+    {
+     "word": "when",
+     "start": 2.54,
+     "end": 2.74
+    },
+    {
+     "word": "our",
+     "start": 2.74,
+     "end": 2.94
+    },
+    {
+     "word": "victory",
+     "start": 2.94,
+     "end": 3.2
+    },
+    {
+     "word": "is",
+     "start": 3.2,
+     "end": 3.44
+    },
+    {
+     "word": "complete",
+     "start": 3.44,
+     "end": 3.88
+    },
+    {
+     "word": "will",
+     "start": 3.88,
+     "end": 4.16
+    },
+    {
+     "word": "the",
+     "start": 4.16,
+     "end": 4.3
+    },
+    {
+     "word": "party",
+     "start": 4.3,
+     "end": 4.58
+    },
+    {
+     "word": "begin!",
+     "start": 4.58,
+     "end": 4.98
+    }
+   ]
+  },
+  {
+   "id": "zod_win_06",
+   "group": "victory",
+   "trigger": "player wins",
+   "text": "All enemy units have been eliminated! Outstanding, you two!",
+   "duration": 4.7,
+   "cues": [
+    {
+     "text": "All enemy units have been eliminated!",
+     "start": 0.0,
+     "end": 2.24
+    },
+    {
+     "text": "Outstanding, you two!",
+     "start": 3.18,
+     "end": 4.48
+    }
+   ],
+   "words": [
+    {
+     "word": "All",
+     "start": 0.0,
+     "end": 0.32
+    },
+    {
+     "word": "enemy",
+     "start": 0.32,
+     "end": 0.7
+    },
+    {
+     "word": "units",
+     "start": 0.7,
+     "end": 1.06
+    },
+    {
+     "word": "have",
+     "start": 1.06,
+     "end": 1.28
+    },
+    {
+     "word": "been",
+     "start": 1.28,
+     "end": 1.5
+    },
+    {
+     "word": "eliminated!",
+     "start": 1.5,
+     "end": 2.24
+    },
+    {
+     "word": "Outstanding,",
+     "start": 3.18,
+     "end": 3.92
+    },
+    {
+     "word": "you",
+     "start": 4.12,
+     "end": 4.16
+    },
+    {
+     "word": "two!",
+     "start": 4.16,
+     "end": 4.48
+    }
+   ]
+  },
+  {
+   "id": "zod_lose_01",
+   "group": "defeat",
+   "trigger": "player loses (random, never twice in a row)",
+   "text": "We lost? To them? You two are going straight to the scrapyard!",
+   "duration": 4.6,
+   "cues": [
+    {
+     "text": "We lost? To them?",
+     "start": 0.0,
+     "end": 2.14
+    },
+    {
+     "text": "You two are going straight to the scrapyard!",
+     "start": 2.14,
+     "end": 4.24
+    }
+   ],
+   "words": [
+    {
+     "word": "We",
+     "start": 0.0,
+     "end": 0.3
+    },
+    {
+     "word": "lost?",
+     "start": 0.3,
+     "end": 0.82
+    },
+    {
+     "word": "To",
+     "start": 1.24,
+     "end": 1.36
+    },
+    {
+     "word": "them?",
+     "start": 1.36,
+     "end": 1.74
+    },
+    {
+     "word": "You",
+     "start": 2.14,
+     "end": 2.3
+    },
+    {
+     "word": "two",
+     "start": 2.3,
+     "end": 2.52
+    },
+    {
+     "word": "are",
+     "start": 2.52,
+     "end": 2.68
+    },
+    {
+     "word": "going",
+     "start": 2.68,
+     "end": 2.9
+    },
+    {
+     "word": "straight",
+     "start": 2.9,
+     "end": 3.26
+    },
+    {
+     "word": "to",
+     "start": 3.26,
+     "end": 3.48
+    },
+    {
+     "word": "the",
+     "start": 3.48,
+     "end": 3.64
+    },
+    {
+     "word": "scrapyard!",
+     "start": 3.64,
+     "end": 4.24
+    }
+   ]
+  },
+  {
+   "id": "zod_lose_02",
+   "group": "defeat",
+   "trigger": "player loses",
+   "text": "What a disaster! Back to the factory, you two, and get new brains!",
+   "duration": 4.7,
+   "cues": [
+    {
+     "text": "What a disaster!",
+     "start": 0.0,
+     "end": 1.76
+    },
+    {
+     "text": "Back to the factory,",
+     "start": 1.76,
+     "end": 2.78
+    },
+    {
+     "text": "you two, and get new brains!",
+     "start": 2.78,
+     "end": 4.28
+    }
+   ],
+   "words": [
+    {
+     "word": "What",
+     "start": 0.0,
+     "end": 0.32
+    },
+    {
+     "word": "a",
+     "start": 0.32,
+     "end": 0.52
+    },
+    {
+     "word": "disaster!",
+     "start": 0.52,
+     "end": 1.2
+    },
+    {
+     "word": "Back",
+     "start": 1.76,
+     "end": 1.88
+    },
+    {
+     "word": "to",
+     "start": 1.88,
+     "end": 2.04
+    },
+    {
+     "word": "the",
+     "start": 2.04,
+     "end": 2.24
+    },
+    {
+     "word": "factory,",
+     "start": 2.24,
+     "end": 2.58
+    },
+    {
+     "word": "you",
+     "start": 2.78,
+     "end": 2.82
+    },
+    {
+     "word": "two,",
+     "start": 2.82,
+     "end": 3.1
+    },
+    {
+     "word": "and",
+     "start": 3.28,
+     "end": 3.44
+    },
+    {
+     "word": "get",
+     "start": 3.44,
+     "end": 3.64
+    },
+    {
+     "word": "new",
+     "start": 3.64,
+     "end": 3.84
+    },
+    {
+     "word": "brains!",
+     "start": 3.84,
+     "end": 4.28
+    }
+   ]
+  },
+  {
+   "id": "zod_lose_03",
+   "group": "defeat",
+   "trigger": "player loses",
+   "text": "Pathetic! My cigar lasted longer than you two!",
+   "duration": 4.3,
+   "cues": [
+    {
+     "text": "Pathetic!",
+     "start": 0.96,
+     "end": 1.96
+    },
+    {
+     "text": "My cigar lasted longer than you two!",
+     "start": 1.96,
+     "end": 4.12
+    }
+   ],
+   "words": [
+    {
+     "word": "Pathetic!",
+     "start": 0.96,
+     "end": 1.64
+    },
+    {
+     "word": "My",
+     "start": 1.96,
+     "end": 2.12
+    },
+    {
+     "word": "cigar",
+     "start": 2.12,
+     "end": 2.48
+    },
+    {
+     "word": "lasted",
+     "start": 2.48,
+     "end": 2.92
+    },
+    {
+     "word": "longer",
+     "start": 2.92,
+     "end": 3.24
+    },
+    {
+     "word": "than",
+     "start": 3.24,
+     "end": 3.5
+    },
+    {
+     "word": "you",
+     "start": 3.5,
+     "end": 3.68
+    },
+    {
+     "word": "two!",
+     "start": 3.68,
+     "end": 4.12
+    }
+   ]
+  },
+  {
+   "id": "zod_lose_04",
+   "group": "defeat",
+   "trigger": "player loses",
+   "text": "You call that a battle, boys? That was a scrap donation!",
+   "duration": 4.25,
+   "cues": [
+    {
+     "text": "You call that a battle, boys?",
+     "start": 0.0,
+     "end": 2.3
+    },
+    {
+     "text": "That was a scrap donation!",
+     "start": 2.3,
+     "end": 3.78
+    }
+   ],
+   "words": [
+    {
+     "word": "You",
+     "start": 0.0,
+     "end": 0.26
+    },
+    {
+     "word": "call",
+     "start": 0.26,
+     "end": 0.58
+    },
+    {
+     "word": "that",
+     "start": 0.58,
+     "end": 0.82
+    },
+    {
+     "word": "a",
+     "start": 0.82,
+     "end": 0.96
+    },
+    {
+     "word": "battle,",
+     "start": 0.96,
+     "end": 1.36
+    },
+    {
+     "word": "boys?",
+     "start": 1.86,
+     "end": 1.86
+    },
+    {
+     "word": "That",
+     "start": 2.3,
+     "end": 2.46
+    },
+    {
+     "word": "was",
+     "start": 2.46,
+     "end": 2.62
+    },
+    {
+     "word": "a",
+     "start": 2.62,
+     "end": 2.86
+    },
+    {
+     "word": "scrap",
+     "start": 2.86,
+     "end": 3.22
+    },
+    {
+     "word": "donation!",
+     "start": 3.22,
+     "end": 3.78
+    }
+   ]
+  },
+  {
+   "id": "zod_lose_05",
+   "group": "defeat",
+   "trigger": "player loses",
+   "text": "Boys, I've seen tougher armies in a cereal box!",
+   "duration": 4.19,
+   "cues": [
+    {
+     "text": "Boys, I've seen tougher",
+     "start": 0.0,
+     "end": 2.2
+    },
+    {
+     "text": "armies in a cereal box!",
+     "start": 2.2,
+     "end": 3.82
+    }
+   ],
+   "words": [
+    {
+     "word": "Boys,",
+     "start": 0.0,
+     "end": 0.64
+    },
+    {
+     "word": "I've",
+     "start": 1.38,
+     "end": 1.66
+    },
+    {
+     "word": "seen",
+     "start": 1.66,
+     "end": 1.8
+    },
+    {
+     "word": "tougher",
+     "start": 1.8,
+     "end": 2.2
+    },
+    {
+     "word": "armies",
+     "start": 2.2,
+     "end": 2.56
+    },
+    {
+     "word": "in",
+     "start": 2.56,
+     "end": 2.76
+    },
+    {
+     "word": "a",
+     "start": 2.76,
+     "end": 3.02
+    },
+    {
+     "word": "cereal",
+     "start": 3.02,
+     "end": 3.34
+    },
+    {
+     "word": "box!",
+     "start": 3.34,
+     "end": 3.82
+    }
+   ]
+  },
+  {
+   "id": "zod_lose_06",
+   "group": "defeat",
+   "trigger": "player loses",
+   "text": "Chin up, boys! There's still a war to lose... I mean, win!",
+   "duration": 4.7,
+   "cues": [
+    {
+     "text": "Chin up, boys!",
+     "start": 0.68,
+     "end": 2.04
+    },
+    {
+     "text": "There's still a war to lose...",
+     "start": 2.04,
+     "end": 3.64
+    },
+    {
+     "text": "I mean, win!",
+     "start": 3.64,
+     "end": 4.26
+    }
+   ],
+   "words": [
+    {
+     "word": "Chin",
+     "start": 0.68,
+     "end": 1.12
+    },
+    {
+     "word": "up,",
+     "start": 1.12,
+     "end": 1.36
+    },
+    {
+     "word": "boys!",
+     "start": 1.36,
+     "end": 1.72
+    },
+    {
+     "word": "There's",
+     "start": 2.04,
+     "end": 2.26
+    },
+    {
+     "word": "still",
+     "start": 2.26,
+     "end": 2.42
+    },
+    {
+     "word": "a",
+     "start": 2.42,
+     "end": 2.62
+    },
+    {
+     "word": "war",
+     "start": 2.62,
+     "end": 2.76
+    },
+    {
+     "word": "to",
+     "start": 2.76,
+     "end": 2.98
+    },
+    {
+     "word": "lose...",
+     "start": 2.98,
+     "end": 3.3
+    },
+    {
+     "word": "I",
+     "start": 3.64,
+     "end": 3.66
+    },
+    {
+     "word": "mean,",
+     "start": 3.66,
+     "end": 3.88
+    },
+    {
+     "word": "win!",
+     "start": 4.08,
+     "end": 4.26
+    }
+   ]
+  },
+  {
+   "id": "zod_idle_01",
+   "group": "idle",
+   "trigger": "60 s without input (max once per match)",
+   "text": "What is this, a picnic? Let's move it on out, soldier!",
+   "duration": 3.78,
+   "cues": [
+    {
+     "text": "What is this, a picnic?",
+     "start": 0.0,
+     "end": 1.4
+    },
+    {
+     "text": "Let's move it on out, soldier!",
+     "start": 2.06,
+     "end": 3.38
+    }
+   ],
+   "words": [
+    {
+     "word": "What",
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "word": "is",
+     "start": 0.4,
+     "end": 0.62
+    },
+    {
+     "word": "this,",
+     "start": 0.62,
+     "end": 0.88
+    },
+    {
+     "word": "a",
+     "start": 1.08,
+     "end": 1.08
+    },
+    {
+     "word": "picnic?",
+     "start": 1.08,
+     "end": 1.4
+    },
+    {
+     "word": "Let's",
+     "start": 2.06,
+     "end": 2.3
+    },
+    {
+     "word": "move",
+     "start": 2.3,
+     "end": 2.46
+    },
+    {
+     "word": "it",
+     "start": 2.46,
+     "end": 2.58
+    },
+    {
+     "word": "on",
+     "start": 2.58,
+     "end": 2.76
+    },
+    {
+     "word": "out,",
+     "start": 2.76,
+     "end": 2.98
+    },
+    {
+     "word": "soldier!",
+     "start": 3.16,
+     "end": 3.38
+    }
+   ]
+  },
+  {
+   "id": "zod_idle_02",
+   "group": "idle",
+   "trigger": "60 s without input",
+   "text": "Hey, you two! Quit polishing your boots and grab them flags!",
+   "duration": 4.05,
+   "cues": [
+    {
+     "text": "Hey, you two!",
+     "start": 0.0,
+     "end": 1.18
+    },
+    {
+     "text": "Quit polishing your boots and grab them flags!",
+     "start": 1.18,
+     "end": 3.58
+    }
+   ],
+   "words": [
+    {
+     "word": "Hey,",
+     "start": 0.0,
+     "end": 0.34
+    },
+    {
+     "word": "you",
+     "start": 0.5,
+     "end": 0.6
+    },
+    {
+     "word": "two!",
+     "start": 0.6,
+     "end": 0.98
+    },
+    {
+     "word": "Quit",
+     "start": 1.18,
+     "end": 1.3
+    },
+    {
+     "word": "polishing",
+     "start": 1.3,
+     "end": 1.86
+    },
+    {
+     "word": "your",
+     "start": 1.86,
+     "end": 2.06
+    },
+    {
+     "word": "boots",
+     "start": 2.06,
+     "end": 2.4
+    },
+    {
+     "word": "and",
+     "start": 2.4,
+     "end": 2.58
+    },
+    {
+     "word": "grab",
+     "start": 2.58,
+     "end": 2.88
+    },
+    {
+     "word": "them",
+     "start": 2.88,
+     "end": 3.1
+    },
+    {
+     "word": "flags!",
+     "start": 3.1,
+     "end": 3.58
+    }
+   ]
+  },
+  {
+   "id": "zod_idle_03",
+   "group": "idle",
+   "trigger": "60 s without input",
+   "text": "Boys, my cigar moves faster than you! Go! Go! Go!",
+   "duration": 4.5,
+   "cues": [
+    {
+     "text": "Boys, my cigar moves",
+     "start": 0.0,
+     "end": 1.78
+    },
+    {
+     "text": "faster than you! Go! Go!",
+     "start": 1.78,
+     "end": 3.88
+    },
+    {
+     "text": "Go!",
+     "start": 3.88,
+     "end": 4.08
+    }
+   ],
+   "words": [
+    {
+     "word": "Boys,",
+     "start": 0.0,
+     "end": 0.5
+    },
+    {
+     "word": "my",
+     "start": 0.96,
+     "end": 1.08
+    },
+    {
+     "word": "cigar",
+     "start": 1.08,
+     "end": 1.44
+    },
+    {
+     "word": "moves",
+     "start": 1.44,
+     "end": 1.78
+    },
+    {
+     "word": "faster",
+     "start": 1.78,
+     "end": 2.24
+    },
+    {
+     "word": "than",
+     "start": 2.24,
+     "end": 2.48
+    },
+    {
+     "word": "you!",
+     "start": 2.48,
+     "end": 2.74
+    },
+    {
+     "word": "Go!",
+     "start": 3.0,
+     "end": 3.18
+    },
+    {
+     "word": "Go!",
+     "start": 3.48,
+     "end": 3.62
+    },
+    {
+     "word": "Go!",
+     "start": 3.88,
+     "end": 4.08
+    }
+   ]
+  },
+  {
+   "id": "zod_nuke_01",
+   "group": "nuke",
+   "trigger": "enemy fort falls: after Rachel's nuke explanation (GarisKomandoVoiceV3 -> ZodBriefing.PlayNuke), random, never twice in a row; the slam launches the bomber",
+   "text": "Okay, boys, we got 'em surrounded! Let it rip!",
+   "duration": 4.5,
+   "cues": [
+    {
+     "text": "Okay, boys, we got 'em surrounded!",
+     "start": 0.26,
+     "end": 3.4
+    },
+    {
+     "text": "Let it rip!",
+     "start": 3.4,
+     "end": 4.14
+    }
+   ],
+   "words": [
+    {
+     "word": "Okay,",
+     "start": 0.26,
+     "end": 1.02
+    },
+    {
+     "word": "boys,",
+     "start": 1.02,
+     "end": 1.48
+    },
+    {
+     "word": "we",
+     "start": 1.86,
+     "end": 1.96
+    },
+    {
+     "word": "got",
+     "start": 1.96,
+     "end": 2.18
+    },
+    {
+     "word": "'em",
+     "start": 2.18,
+     "end": 2.3
+    },
+    {
+     "word": "surrounded!",
+     "start": 2.3,
+     "end": 2.86
+    },
+    {
+     "word": "Let",
+     "start": 3.4,
+     "end": 3.54
+    },
+    {
+     "word": "it",
+     "start": 3.54,
+     "end": 3.76
+    },
+    {
+     "word": "rip!",
+     "start": 3.76,
+     "end": 4.14
+    }
+   ]
+  },
+  {
+   "id": "zod_nuke_02",
+   "group": "nuke",
+   "trigger": "enemy fort falls: after Rachel's nuke explanation, random, never twice in a row; the slam launches the bomber",
+   "text": "Their fort is scrap, boys! Big red button time!",
+   "duration": 4.02,
+   "cues": [
+    {
+     "text": "Their fort is scrap, boys!",
+     "start": 0.0,
+     "end": 2.34
+    },
+    {
+     "text": "Big red button time!",
+     "start": 2.34,
+     "end": 3.68
+    }
+   ],
+   "words": [
+    {
+     "word": "Their",
+     "start": 0.0,
+     "end": 0.26
+    },
+    {
+     "word": "fort",
+     "start": 0.26,
+     "end": 0.62
+    },
+    {
+     "word": "is",
+     "start": 0.62,
+     "end": 0.86
+    },
+    {
+     "word": "scrap,",
+     "start": 0.86,
+     "end": 1.22
+    },
+    {
+     "word": "boys!",
+     "start": 1.52,
+     "end": 1.78
+    },
+    {
+     "word": "Big",
+     "start": 2.34,
+     "end": 2.52
+    },
+    {
+     "word": "red",
+     "start": 2.52,
+     "end": 2.8
+    },
+    {
+     "word": "button",
+     "start": 2.8,
+     "end": 3.16
+    },
+    {
+     "word": "time!",
+     "start": 3.16,
+     "end": 3.68
+    }
+   ]
+  },
+  {
+   "id": "zod_nuke_03",
+   "group": "nuke",
+   "trigger": "enemy fort falls: after Rachel's nuke explanation, random, never twice in a row; the slam launches the bomber",
+   "text": "Cover your ears, you two! Let it rip!",
+   "duration": 4.5,
+   "cues": [
+    {
+     "text": "Cover your ears, you two!",
+     "start": 0.0,
+     "end": 1.56
+    },
+    {
+     "text": "Let it rip!",
+     "start": 2.78,
+     "end": 3.7
+    }
+   ],
+   "words": [
+    {
+     "word": "Cover",
+     "start": 0.0,
+     "end": 0.32
+    },
+    {
+     "word": "your",
+     "start": 0.32,
+     "end": 0.6
+    },
+    {
+     "word": "ears,",
+     "start": 0.6,
+     "end": 0.9
+    },
+    {
+     "word": "you",
+     "start": 1.06,
+     "end": 1.12
+    },
+    {
+     "word": "two!",
+     "start": 1.12,
+     "end": 1.56
+    },
+    {
+     "word": "Let",
+     "start": 2.78,
+     "end": 2.88
+    },
+    {
+     "word": "it",
+     "start": 2.88,
+     "end": 3.12
+    },
+    {
+     "word": "rip!",
+     "start": 3.12,
+     "end": 3.7
+    }
+   ]
+  },
+  {
+   "id": "zod_lose_push",
+   "group": "defeat_push",
+   "trigger": "after Zod's defeat line",
+   "text": "(Alan: What do we do now, sir?) Now get back to the drawing board, soldier, and do better next time!",
+   "duration": 7.282,
+   "cues": [
+    {
+     "text": "Alan: What do we do now, sir?",
+     "start": 0.1,
+     "end": 1.79
+    },
+    {
+     "text": "Now get back to the drawing board, soldier,",
+     "start": 2.29,
+     "end": 5.19
+    },
+    {
+     "text": "and do better next time!",
+     "start": 5.65,
+     "end": 6.97
+    }
+   ],
+   "words": [
+    {
+     "word": "Now",
+     "start": 2.29,
+     "end": 2.93
+    },
+    {
+     "word": "get",
+     "start": 2.93,
+     "end": 3.63
+    },
+    {
+     "word": "back",
+     "start": 3.63,
+     "end": 3.89
+    },
+    {
+     "word": "to",
+     "start": 3.89,
+     "end": 4.07
+    },
+    {
+     "word": "the",
+     "start": 4.07,
+     "end": 4.21
+    },
+    {
+     "word": "drawing",
+     "start": 4.21,
+     "end": 4.53
+    },
+    {
+     "word": "board,",
+     "start": 4.53,
+     "end": 4.85
+    },
+    {
+     "word": "soldier,",
+     "start": 5.07,
+     "end": 5.19
+    },
+    {
+     "word": "and",
+     "start": 5.65,
+     "end": 5.77
+    },
+    {
+     "word": "do",
+     "start": 5.77,
+     "end": 6.01
+    },
+    {
+     "word": "better",
+     "start": 6.01,
+     "end": 6.29
+    },
+    {
+     "word": "next",
+     "start": 6.29,
+     "end": 6.55
+    },
+    {
+     "word": "time!",
+     "start": 6.55,
+     "end": 6.97
+    }
+   ],
+   "beat_l2": "L2: a shy, quiet Alan first (Alan_nuke t3 'softly, sheepish', the game's Alan chain, -23 LUFS)"
+  },
+  {
+   "id": "zod_ahem",
+   "group": "briefing_joke",
+   "trigger": "start-of-mission briefing only: after the glove writes GENERAL, before Zod's first line",
+   "text": "Ahem.",
+   "duration": 1.6,
+   "cues": [
+    {
+     "text": "Ahem.",
+     "start": 0.75,
+     "end": 1.41
+    }
+   ],
+   "words": [
+    {
+     "word": "Ahem.",
+     "start": 0.75,
+     "end": 1.41
+    }
+   ]
+  },
+  {
+   "id": "zod_brief_L18",
+   "group": "briefing",
+   "trigger": "level start L18 (briefing: Zod with Alan and Brad on their fort's north parapet, the cloud over the blown bridges ahead of them)",
+   "host": "trio",
+   "text": "(Alan) Sir! The enemy blew up all three bridges! (Zod) EXCELLENT! THEY'RE TRAPPED! (Alan) Actually, sir, so are we! (Zod) EVEN BETTER! THEY'LL NEVER SEE US COMING! (Brad) But sir! How do we get across?! (Zod) SWIM! NOW GET ON WITH IT",
+   "duration": 18.94,
+   "cues": [
+    {
+     "text": "Alan: Sir! The enemy blew up all three bridges!",
+     "start": 0.3,
+     "end": 3.43
+    },
+    {
+     "text": "EXCELLENT! THEY'RE TRAPPED!",
+     "start": 3.71,
+     "end": 6.27
+    },
+    {
+     "text": "Alan: Actually, sir, so are we!",
+     "start": 6.67,
+     "end": 9.02
+    },
+    {
+     "text": "EVEN BETTER! THEY'LL NEVER SEE US COMING!",
+     "start": 9.3,
+     "end": 12.81
+    },
+    {
+     "text": "Brad: But sir! How do we get across?!",
+     "start": 13.26,
+     "end": 15.86
+    },
+    {
+     "text": "SWIM! NOW GET ON WITH IT",
+     "start": 16.16,
+     "end": 18.94
+    }
+   ],
+   "words": [
+    {
+     "word": "Sir!",
+     "start": 0.32,
+     "end": 0.74
+    },
+    {
+     "word": "The",
+     "start": 1.22,
+     "end": 1.36
+    },
+    {
+     "word": "enemy",
+     "start": 1.36,
+     "end": 1.62
+    },
+    {
+     "word": "blew",
+     "start": 1.62,
+     "end": 1.9
+    },
+    {
+     "word": "up",
+     "start": 1.9,
+     "end": 2.12
+    },
+    {
+     "word": "all",
+     "start": 2.12,
+     "end": 2.36
+    },
+    {
+     "word": "three",
+     "start": 2.36,
+     "end": 2.68
+    },
+    {
+     "word": "bridges!",
+     "start": 2.68,
+     "end": 3.12
+    },
+    {
+     "word": "EXCELLENT!",
+     "start": 3.73,
+     "end": 4.49
+    },
+    {
+     "word": "THEY'RE",
+     "start": 5.07,
+     "end": 5.39
+    },
+    {
+     "word": "TRAPPED!",
+     "start": 5.39,
+     "end": 5.83
+    },
+    {
+     "word": "Actually,",
+     "start": 6.69,
+     "end": 7.15
+    },
+    {
+     "word": "sir,",
+     "start": 7.41,
+     "end": 7.59
+    },
+    {
+     "word": "so",
+     "start": 8.07,
+     "end": 8.25
+    },
+    {
+     "word": "are",
+     "start": 8.25,
+     "end": 8.45
+    },
+    {
+     "word": "we!",
+     "start": 8.45,
+     "end": 8.77
+    },
+    {
+     "word": "EVEN",
+     "start": 9.32,
+     "end": 9.8
+    },
+    {
+     "word": "BETTER!",
+     "start": 9.8,
+     "end": 10.4
+    },
+    {
+     "word": "THEY'LL",
+     "start": 10.84,
+     "end": 11.16
+    },
+    {
+     "word": "NEVER",
+     "start": 11.16,
+     "end": 11.5
+    },
+    {
+     "word": "SEE",
+     "start": 11.5,
+     "end": 11.8
+    },
+    {
+     "word": "US",
+     "start": 11.8,
+     "end": 12.02
+    },
+    {
+     "word": "COMING!",
+     "start": 12.02,
+     "end": 12.36
+    },
+    {
+     "word": "But",
+     "start": 13.28,
+     "end": 13.58
+    },
+    {
+     "word": "sir!",
+     "start": 13.58,
+     "end": 13.98
+    },
+    {
+     "word": "How",
+     "start": 14.44,
+     "end": 14.62
+    },
+    {
+     "word": "do",
+     "start": 14.62,
+     "end": 14.72
+    },
+    {
+     "word": "we",
+     "start": 14.72,
+     "end": 14.84
+    },
+    {
+     "word": "get",
+     "start": 14.84,
+     "end": 15.02
+    },
+    {
+     "word": "across?!",
+     "start": 15.02,
+     "end": 15.46
+    },
+    {
+     "word": "SWIM!",
+     "start": 16.18,
+     "end": 16.78
+    },
+    {
+     "word": "NOW",
+     "start": 17.34,
+     "end": 17.48
+    },
+    {
+     "word": "GET",
+     "start": 17.48,
+     "end": 17.84
+    },
+    {
+     "word": "ON",
+     "start": 17.84,
+     "end": 18.12
+    },
+    {
+     "word": "WITH",
+     "start": 18.12,
+     "end": 18.3
+    },
+    {
+     "word": "IT",
+     "start": 18.3,
+     "end": 18.54
+    }
+   ]
+  },
+  {
+   "id": "zod_brief_L16",
+   "group": "briefing",
+   "trigger": "level start L16 (briefing: the two robots on the sun loungers at the swamp)",
+   "host": "boys",
+   "text": "(Alan) Jungle? Now what? (Brad) See? I told you it's gonna be a nice little holiday for us. (Alan) Great. I'm starting to rust. (Brad) Hey, as long as we're out of danger, enjoy! (Alan) What about THAT?! Is that... CROCS!? Watch out!",
+   "duration": 18.25,
+   "cues": [
+    {
+     "text": "Alan: Jungle? Now what?",
+     "start": 0.3,
+     "end": 2.37
+    },
+    {
+     "text": "Brad: See? I told you it's gonna be a nice little holiday for us.",
+     "start": 2.82,
+     "end": 6.95
+    },
+    {
+     "text": "Alan: Great. I'm starting to rust.",
+     "start": 7.3,
+     "end": 9.87
+    },
+    {
+     "text": "Brad: Hey, as long as we're out of danger, enjoy!",
+     "start": 10.22,
+     "end": 13.42
+    },
+    {
+     "text": "Alan: What about THAT?! Is that... CROCS!? Watch out!",
+     "start": 13.67,
+     "end": 18.25
+    }
+   ],
+   "words": [
+    {
+     "word": "Jungle?",
+     "start": 0.36,
+     "end": 1.14
+    },
+    {
+     "word": "Now",
+     "start": 1.39,
+     "end": 1.72
+    },
+    {
+     "word": "what?",
+     "start": 1.72,
+     "end": 2.28
+    },
+    {
+     "word": "See?",
+     "start": 2.9,
+     "end": 3.24
+    },
+    {
+     "word": "I",
+     "start": 3.68,
+     "end": 3.88
+    },
+    {
+     "word": "told",
+     "start": 3.88,
+     "end": 4.1
+    },
+    {
+     "word": "you",
+     "start": 4.1,
+     "end": 4.28
+    },
+    {
+     "word": "it's",
+     "start": 4.28,
+     "end": 4.48
+    },
+    {
+     "word": "gonna",
+     "start": 4.48,
+     "end": 4.62
+    },
+    {
+     "word": "be",
+     "start": 4.62,
+     "end": 4.82
+    },
+    {
+     "word": "a",
+     "start": 4.82,
+     "end": 5.14
+    },
+    {
+     "word": "nice",
+     "start": 5.14,
+     "end": 5.4
+    },
+    {
+     "word": "little",
+     "start": 5.4,
+     "end": 5.74
+    },
+    {
+     "word": "holiday",
+     "start": 5.74,
+     "end": 6.18
+    },
+    {
+     "word": "for",
+     "start": 6.18,
+     "end": 6.52
+    },
+    {
+     "word": "us.",
+     "start": 6.52,
+     "end": 6.85
+    },
+    {
+     "word": "Great.",
+     "start": 7.4,
+     "end": 8.18
+    },
+    {
+     "word": "I'm",
+     "start": 8.38,
+     "end": 8.6
+    },
+    {
+     "word": "starting",
+     "start": 8.6,
+     "end": 8.9
+    },
+    {
+     "word": "to",
+     "start": 8.9,
+     "end": 9.24
+    },
+    {
+     "word": "rust.",
+     "start": 9.24,
+     "end": 9.72
+    },
+    {
+     "word": "Hey,",
+     "start": 10.3,
+     "end": 10.71
+    },
+    {
+     "word": "as",
+     "start": 10.87,
+     "end": 11.06
+    },
+    {
+     "word": "long",
+     "start": 11.06,
+     "end": 11.3
+    },
+    {
+     "word": "as",
+     "start": 11.3,
+     "end": 11.44
+    },
+    {
+     "word": "we're",
+     "start": 11.44,
+     "end": 11.64
+    },
+    {
+     "word": "out",
+     "start": 11.64,
+     "end": 11.76
+    },
+    {
+     "word": "of",
+     "start": 11.76,
+     "end": 11.96
+    },
+    {
+     "word": "danger,",
+     "start": 11.96,
+     "end": 12.4
+    },
+    {
+     "word": "enjoy!",
+     "start": 12.66,
+     "end": 13.31
+    },
+    {
+     "word": "What",
+     "start": 13.79,
+     "end": 14.08
+    },
+    {
+     "word": "about",
+     "start": 14.08,
+     "end": 14.3
+    },
+    {
+     "word": "THAT?!",
+     "start": 14.3,
+     "end": 15.14
+    },
+    {
+     "word": "Is",
+     "start": 15.37,
+     "end": 15.78
+    },
+    {
+     "word": "that...",
+     "start": 15.88,
+     "end": 16.2
+    },
+    {
+     "word": "CROCS!?",
+     "start": 16.2,
+     "end": 16.9
+    },
+    {
+     "word": "Watch",
+     "start": 17.4,
+     "end": 17.66
+    },
+    {
+     "word": "out!",
+     "start": 17.66,
+     "end": 18.12
+    }
+   ]
+  },
+  {
+   "id": "zod_brief_L07",
+   "group": "briefing",
+   "trigger": "level start L07 (briefing: the two robots in the hot tub on the lava field; the thumbs-up shot in the long pause before the last line)",
+   "host": "boys",
+   "text": "(Brad) Hot and steamy. Just the way I like it! (Alan) But look, that guy is walking on lava. Should we tell him? (Brad) Nah. See? I'm sure he'll be all right. (Brad) Told you he's fine.",
+   "duration": 18.91,
+   "cues": [
+    {
+     "text": "Brad: Hot and steamy. Just the way I like it!",
+     "start": 0.3,
+     "end": 3.5
+    },
+    {
+     "text": "Alan: But look, that guy is walking on lava. Should we tell him?",
+     "start": 3.95,
+     "end": 8.28
+    },
+    {
+     "text": "Brad: Nah. See? I'm sure he'll be all right.",
+     "start": 8.63,
+     "end": 11.73
+    },
+    {
+     "text": "Brad: Told you he's fine.",
+     "start": 17.19,
+     "end": 18.91
+    }
+   ],
+   "words": [
+    {
+     "word": "Hot",
+     "start": 0.33,
+     "end": 0.72
+    },
+    {
+     "word": "and",
+     "start": 0.72,
+     "end": 1.04
+    },
+    {
+     "word": "steamy.",
+     "start": 1.04,
+     "end": 1.8
+    },
+    {
+     "word": "Just",
+     "start": 2.02,
+     "end": 2.32
+    },
+    {
+     "word": "the",
+     "start": 2.32,
+     "end": 2.54
+    },
+    {
+     "word": "way",
+     "start": 2.54,
+     "end": 2.72
+    },
+    {
+     "word": "I",
+     "start": 2.72,
+     "end": 2.92
+    },
+    {
+     "word": "like",
+     "start": 2.92,
+     "end": 3.16
+    },
+    {
+     "word": "it!",
+     "start": 3.16,
+     "end": 3.47
+    },
+    {
+     "word": "But",
+     "start": 3.98,
+     "end": 4.45
+    },
+    {
+     "word": "look,",
+     "start": 4.45,
+     "end": 4.77
+    },
+    {
+     "word": "that",
+     "start": 5.29,
+     "end": 5.41
+    },
+    {
+     "word": "guy",
+     "start": 5.41,
+     "end": 5.63
+    },
+    {
+     "word": "is",
+     "start": 5.63,
+     "end": 5.81
+    },
+    {
+     "word": "walking",
+     "start": 5.81,
+     "end": 6.13
+    },
+    {
+     "word": "on",
+     "start": 6.13,
+     "end": 6.37
+    },
+    {
+     "word": "lava.",
+     "start": 6.37,
+     "end": 6.75
+    },
+    {
+     "word": "Should",
+     "start": 7.39,
+     "end": 7.51
+    },
+    {
+     "word": "we",
+     "start": 7.51,
+     "end": 7.69
+    },
+    {
+     "word": "tell",
+     "start": 7.69,
+     "end": 7.91
+    },
+    {
+     "word": "him?",
+     "start": 7.91,
+     "end": 8.25
+    },
+    {
+     "word": "Nah.",
+     "start": 8.66,
+     "end": 9.13
+    },
+    {
+     "word": "See?",
+     "start": 9.63,
+     "end": 9.85
+    },
+    {
+     "word": "I'm",
+     "start": 10.27,
+     "end": 10.49
+    },
+    {
+     "word": "sure",
+     "start": 10.49,
+     "end": 10.69
+    },
+    {
+     "word": "he'll",
+     "start": 10.69,
+     "end": 10.93
+    },
+    {
+     "word": "be",
+     "start": 10.93,
+     "end": 11.09
+    },
+    {
+     "word": "all",
+     "start": 11.09,
+     "end": 11.26
+    },
+    {
+     "word": "right.",
+     "start": 11.26,
+     "end": 11.7
+    },
+    {
+     "word": "Told",
+     "start": 17.22,
+     "end": 17.59
+    },
+    {
+     "word": "you",
+     "start": 17.59,
+     "end": 17.85
+    },
+    {
+     "word": "he's",
+     "start": 17.85,
+     "end": 18.23
+    },
+    {
+     "word": "fine.",
+     "start": 18.23,
+     "end": 18.88
+    }
+   ]
+  },
+  {
+   "id": "zod_end_L16_win",
+   "group": "ending_L16",
+   "trigger": "level 16 victory: the two robots on the sun loungers, before the end screen",
+   "host": "boys",
+   "text": "(Alan) Look! (Brad) See? I told you it'd be a nice little holiday for us. Cheers!",
+   "duration": 6.21,
+   "cues": [
+    {
+     "text": "Alan: Look!",
+     "start": 0.03,
+     "end": 0.83
+    },
+    {
+     "text": "Brad: See? I told you it'd be a nice little holiday for us. Cheers!",
+     "start": 1.38,
+     "end": 6.09
+    }
+   ],
+   "words": [
+    {
+     "word": "Look!",
+     "start": 0.0,
+     "end": 0.42
+    },
+    {
+     "word": "See?",
+     "start": 1.35,
+     "end": 1.89
+    },
+    {
+     "word": "I",
+     "start": 2.43,
+     "end": 2.43
+    },
+    {
+     "word": "told",
+     "start": 2.43,
+     "end": 2.73
+    },
+    {
+     "word": "you",
+     "start": 2.73,
+     "end": 3.05
+    },
+    {
+     "word": "it'd",
+     "start": 3.05,
+     "end": 3.23
+    },
+    {
+     "word": "be",
+     "start": 3.23,
+     "end": 3.37
+    },
+    {
+     "word": "a",
+     "start": 3.37,
+     "end": 3.53
+    },
+    {
+     "word": "nice",
+     "start": 3.53,
+     "end": 3.69
+    },
+    {
+     "word": "little",
+     "start": 3.69,
+     "end": 3.95
+    },
+    {
+     "word": "holiday",
+     "start": 3.95,
+     "end": 4.39
+    },
+    {
+     "word": "for",
+     "start": 4.39,
+     "end": 4.73
+    },
+    {
+     "word": "us.",
+     "start": 4.73,
+     "end": 5.09
+    },
+    {
+     "word": "Cheers!",
+     "start": 5.51,
+     "end": 5.87
+    }
+   ]
+  },
+  {
+   "id": "zod_end_L16_lose",
+   "group": "ending_L16",
+   "trigger": "level 16 defeat: the two robots on the sun loungers, before the end screen",
+   "host": "boys",
+   "text": "(Alan) Look... isn't that OUR fort? (Brad) Whoa. Zod is gonna be mad. (Alan) Now what?",
+   "duration": 8.11,
+   "cues": [
+    {
+     "text": "Alan: Look... isn't that OUR fort?",
+     "start": 0.03,
+     "end": 2.53
+    },
+    {
+     "text": "Brad: Whoa. Zod is gonna be mad.",
+     "start": 2.93,
+     "end": 6.15
+    },
+    {
+     "text": "Alan: Now what?",
+     "start": 6.6,
+     "end": 7.99
+    }
+   ],
+   "words": [
+    {
+     "word": "Look,",
+     "start": 0.0,
+     "end": 0.4
+    },
+    {
+     "word": "isn't",
+     "start": 1.08,
+     "end": 1.32
+    },
+    {
+     "word": "that",
+     "start": 1.32,
+     "end": 1.58
+    },
+    {
+     "word": "our",
+     "start": 1.58,
+     "end": 1.9
+    },
+    {
+     "word": "fort?",
+     "start": 1.9,
+     "end": 2.28
+    },
+    {
+     "word": "Whoa,",
+     "start": 2.9,
+     "end": 4.06
+    },
+    {
+     "word": "Zod",
+     "start": 4.46,
+     "end": 4.76
+    },
+    {
+     "word": "is",
+     "start": 4.76,
+     "end": 4.94
+    },
+    {
+     "word": "gonna",
+     "start": 4.94,
+     "end": 5.14
+    },
+    {
+     "word": "be",
+     "start": 5.14,
+     "end": 5.36
+    },
+    {
+     "word": "mad.",
+     "start": 5.36,
+     "end": 5.82
+    },
+    {
+     "word": "Now",
+     "start": 6.57,
+     "end": 7.27
+    },
+    {
+     "word": "what?",
+     "start": 7.27,
+     "end": 7.61
+    }
+   ]
+  },
+  {
+   "id": "zod_end_L07_win",
+   "group": "ending_L07",
+   "trigger": "level 7 victory on the red side: the two robots in the hot tub, before the end screen",
+   "host": "boys",
+   "text": "(Brad) Nice one, another hard day at the office. (Alan) Cheers.",
+   "duration": 4.3,
+   "cues": [
+    {
+     "text": "Brad: Nice one, another hard day at the office.",
+     "start": 0.03,
+     "end": 3.16
+    },
+    {
+     "text": "Alan: Cheers.",
+     "start": 3.52,
+     "end": 4.3
+    }
+   ],
+   "words": [
+    {
+     "word": "Nice",
+     "start": 0.03,
+     "end": 0.46
+    },
+    {
+     "word": "one,",
+     "start": 0.46,
+     "end": 0.86
+    },
+    {
+     "word": "another",
+     "start": 1.38,
+     "end": 1.6
+    },
+    {
+     "word": "hard",
+     "start": 1.6,
+     "end": 1.92
+    },
+    {
+     "word": "day",
+     "start": 1.92,
+     "end": 2.18
+    },
+    {
+     "word": "at",
+     "start": 2.18,
+     "end": 2.34
+    },
+    {
+     "word": "the",
+     "start": 2.34,
+     "end": 2.5
+    },
+    {
+     "word": "office.",
+     "start": 2.5,
+     "end": 3.16
+    },
+    {
+     "word": "Cheers.",
+     "start": 3.52,
+     "end": 4.3
+    }
+   ]
+  }
+ ]
+}

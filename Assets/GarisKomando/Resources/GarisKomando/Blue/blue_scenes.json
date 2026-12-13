@@ -1,0 +1,3858 @@
+{
+ "version": 2,
+ "pumpLen": 1.028,
+ "scenes": [
+  {
+   "id": "briefing",
+   "voice": "scene_briefing",
+   "length": 12.19,
+   "preroll": 0.9,
+   "tail": 1.2,
+   "lines": [
+    {
+     "who": "sidekick",
+     "text": "What's the mission today, sir?",
+     "start": 0.0,
+     "end": 1.93
+    },
+    {
+     "who": "evilzod",
+     "text": "Same as always! Take over the world!",
+     "start": 2.56,
+     "end": 5.01
+    },
+    {
+     "who": "sidekick",
+     "text": "The whole world? Where do we start?",
+     "start": 5.46,
+     "end": 8.49
+    },
+    {
+     "who": "evilzod",
+     "text": "That red fort! Paint it blue! Now move!",
+     "start": 8.88,
+     "end": 12.03
+    }
+   ],
+   "words": [
+    {
+     "w": "What's",
+     "s": 0.0,
+     "e": 0.66,
+     "who": "sidekick"
+    },
+    {
+     "w": "the",
+     "s": 0.58,
+     "e": 0.8,
+     "who": "sidekick"
+    },
+    {
+     "w": "mission",
+     "s": 0.72,
+     "e": 1.06,
+     "who": "sidekick"
+    },
+    {
+     "w": "today,",
+     "s": 0.98,
+     "e": 1.46,
+     "who": "sidekick"
+    },
+    {
+     "w": "sir?",
+     "s": 1.64,
+     "e": 1.78,
+     "who": "sidekick"
+    },
+    {
+     "w": "Same",
+     "s": 2.56,
+     "e": 2.7,
+     "who": "evilzod"
+    },
+    {
+     "w": "as",
+     "s": 2.62,
+     "e": 2.86,
+     "who": "evilzod"
+    },
+    {
+     "w": "always!",
+     "s": 2.78,
+     "e": 3.32,
+     "who": "evilzod"
+    },
+    {
+     "w": "Take",
+     "s": 3.8,
+     "e": 4.0,
+     "who": "evilzod"
+    },
+    {
+     "w": "over",
+     "s": 3.92,
+     "e": 4.26,
+     "who": "evilzod"
+    },
+    {
+     "w": "the",
+     "s": 4.18,
+     "e": 4.52,
+     "who": "evilzod"
+    },
+    {
+     "w": "world!",
+     "s": 4.44,
+     "e": 4.86,
+     "who": "evilzod"
+    },
+    {
+     "w": "The",
+     "s": 5.46,
+     "e": 5.86,
+     "who": "sidekick"
+    },
+    {
+     "w": "whole",
+     "s": 5.78,
+     "e": 6.14,
+     "who": "sidekick"
+    },
+    {
+     "w": "world?",
+     "s": 6.06,
+     "e": 6.54,
+     "who": "sidekick"
+    },
+    {
+     "w": "Where",
+     "s": 7.12,
+     "e": 7.66,
+     "who": "sidekick"
+    },
+    {
+     "w": "do",
+     "s": 7.58,
+     "e": 7.82,
+     "who": "sidekick"
+    },
+    {
+     "w": "we",
+     "s": 7.74,
+     "e": 7.96,
+     "who": "sidekick"
+    },
+    {
+     "w": "start?",
+     "s": 7.88,
+     "e": 8.34,
+     "who": "sidekick"
+    },
+    {
+     "w": "That",
+     "s": 8.88,
+     "e": 9.18,
+     "who": "evilzod"
+    },
+    {
+     "w": "red",
+     "s": 9.1,
+     "e": 9.48,
+     "who": "evilzod"
+    },
+    {
+     "w": "fort!",
+     "s": 9.4,
+     "e": 9.9,
+     "who": "evilzod"
+    },
+    {
+     "w": "Paint",
+     "s": 10.32,
+     "e": 10.52,
+     "who": "evilzod"
+    },
+    {
+     "w": "it",
+     "s": 10.44,
+     "e": 10.7,
+     "who": "evilzod"
+    },
+    {
+     "w": "blue!",
+     "s": 10.62,
+     "e": 11.0,
+     "who": "evilzod"
+    },
+    {
+     "w": "Now",
+     "s": 11.38,
+     "e": 11.6,
+     "who": "evilzod"
+    },
+    {
+     "w": "move!",
+     "s": 11.52,
+     "e": 11.88,
+     "who": "evilzod"
+    }
+   ],
+   "beats": [
+    {
+     "t": -0.9,
+     "who": "ez",
+     "beat": "stance_hips",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.9,
+     "who": "ez",
+     "beat": "look_sk",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.9,
+     "who": "sk",
+     "beat": "face_ez",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.9,
+     "who": "sk",
+     "beat": "look_ez",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.9,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "neutral"
+    },
+    {
+     "t": -0.9,
+     "who": "cam",
+     "beat": "two",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.35,
+     "who": "sk",
+     "beat": "blink",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.05,
+     "who": "cam",
+     "beat": "sk_med",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 0.0,
+     "who": "cam",
+     "beat": "push",
+     "a": 0.08,
+     "b": 0.0,
+     "hold": 1.9,
+     "word": ""
+    },
+    {
+     "t": 0.02,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "confused"
+    },
+    {
+     "t": 0.98,
+     "who": "sk",
+     "beat": "lean",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.8,
+     "word": ""
+    },
+    {
+     "t": 2.46,
+     "who": "ez",
+     "beat": "look_sk",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 2.46,
+     "who": "cam",
+     "beat": "ez_med",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 2.78,
+     "who": "ez",
+     "beat": "nod",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 3.62,
+     "who": "cam",
+     "beat": "ez_face",
+     "a": 0.2,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 3.7,
+     "who": "ez",
+     "beat": "look_cam",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 3.84,
+     "who": "cam",
+     "beat": "kick",
+     "a": 0.35,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 4.44,
+     "who": "cam",
+     "beat": "kick",
+     "a": 0.5,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 5.34,
+     "who": "cam",
+     "beat": "sk_close",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 5.41,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "scared"
+    },
+    {
+     "t": 5.46,
+     "who": "sk",
+     "beat": "shrink",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 6.51,
+     "who": "sk",
+     "beat": "blink",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 7.02,
+     "who": "cam",
+     "beat": "sk_med",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 7.07,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "confused"
+    },
+    {
+     "t": 7.12,
+     "who": "sk",
+     "beat": "shrug",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 1.3,
+     "word": ""
+    },
+    {
+     "t": 7.12,
+     "who": "sk",
+     "beat": "look_ez",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 8.76,
+     "who": "cam",
+     "beat": "ez_med",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 8.8,
+     "who": "ez",
+     "beat": "look_board",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 9.3,
+     "who": "cam",
+     "beat": "ez_face",
+     "a": 0.2,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 9.52,
+     "who": "cam",
+     "beat": "kick",
+     "a": 0.35,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 10.18,
+     "who": "cam",
+     "beat": "kick",
+     "a": 0.4,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 10.24,
+     "who": "ez",
+     "beat": "look_cam",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 10.62,
+     "who": "cam",
+     "beat": "kick",
+     "a": 0.45,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 11.0,
+     "who": "ez",
+     "beat": "stance_hips",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 11.28,
+     "who": "ez",
+     "beat": "look_sk",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 11.47,
+     "who": "sk",
+     "beat": "startle",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 11.62,
+     "who": "cam",
+     "beat": "two",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 11.87,
+     "who": "sk",
+     "beat": "turn_go",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 12.27,
+     "who": "sk",
+     "beat": "walk_off",
+     "a": 2.0,
+     "b": 2.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 12.27,
+     "who": "cam",
+     "beat": "lock",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 12.42,
+     "who": "ez",
+     "beat": "stance_hips",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 12.72,
+     "who": "ez",
+     "beat": "look_cam",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 12.77,
+     "who": "cam",
+     "beat": "ez_med",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 12.8,
+     "who": "cam",
+     "beat": "push",
+     "a": 0.07,
+     "b": 0.0,
+     "hold": 1.4,
+     "word": ""
+    }
+   ]
+  },
+  {
+   "id": "win",
+   "voice": "scene_win",
+   "length": 14.14,
+   "preroll": 0.6,
+   "tail": 2.4,
+   "lines": [
+    {
+     "who": "sidekick",
+     "text": "The Red fort is ours, sir! Now what?",
+     "start": 0.0,
+     "end": 3.13
+    },
+    {
+     "who": "evilzod",
+     "text": "One step closer to world domination!",
+     "start": 3.54,
+     "end": 6.23
+    },
+    {
+     "who": "sidekick",
+     "text": "How many steps left, sir?",
+     "start": 6.8,
+     "end": 8.59
+    },
+    {
+     "who": "evilzod",
+     "text": "At your speed? I'll rust before we get there! Now move to the next mission!",
+     "start": 9.06,
+     "end": 13.91
+    }
+   ],
+   "words": [
+    {
+     "w": "The",
+     "s": 0.0,
+     "e": 0.16,
+     "who": "sidekick"
+    },
+    {
+     "w": "Red",
+     "s": 0.08,
+     "e": 0.4,
+     "who": "sidekick"
+    },
+    {
+     "w": "fort",
+     "s": 0.32,
+     "e": 0.66,
+     "who": "sidekick"
+    },
+    {
+     "w": "is",
+     "s": 0.58,
+     "e": 0.88,
+     "who": "sidekick"
+    },
+    {
+     "w": "ours,",
+     "s": 0.8,
+     "e": 1.24,
+     "who": "sidekick"
+    },
+    {
+     "w": "sir!",
+     "s": 1.5,
+     "e": 1.72,
+     "who": "sidekick"
+    },
+    {
+     "w": "Now",
+     "s": 2.26,
+     "e": 2.64,
+     "who": "sidekick"
+    },
+    {
+     "w": "what?",
+     "s": 2.56,
+     "e": 2.98,
+     "who": "sidekick"
+    },
+    {
+     "w": "One",
+     "s": 3.54,
+     "e": 3.82,
+     "who": "evilzod"
+    },
+    {
+     "w": "step",
+     "s": 3.74,
+     "e": 4.18,
+     "who": "evilzod"
+    },
+    {
+     "w": "closer",
+     "s": 4.1,
+     "e": 4.62,
+     "who": "evilzod"
+    },
+    {
+     "w": "to",
+     "s": 4.54,
+     "e": 5.0,
+     "who": "evilzod"
+    },
+    {
+     "w": "world",
+     "s": 4.92,
+     "e": 5.4,
+     "who": "evilzod"
+    },
+    {
+     "w": "domination!",
+     "s": 5.32,
+     "e": 6.08,
+     "who": "evilzod"
+    },
+    {
+     "w": "How",
+     "s": 6.8,
+     "e": 7.14,
+     "who": "sidekick"
+    },
+    {
+     "w": "many",
+     "s": 7.06,
+     "e": 7.34,
+     "who": "sidekick"
+    },
+    {
+     "w": "steps",
+     "s": 7.26,
+     "e": 7.64,
+     "who": "sidekick"
+    },
+    {
+     "w": "left,",
+     "s": 7.56,
+     "e": 8.06,
+     "who": "sidekick"
+    },
+    {
+     "w": "sir?",
+     "s": 8.28,
+     "e": 8.44,
+     "who": "sidekick"
+    },
+    {
+     "w": "At",
+     "s": 9.06,
+     "e": 9.24,
+     "who": "evilzod"
+    },
+    {
+     "w": "your",
+     "s": 9.16,
+     "e": 9.56,
+     "who": "evilzod"
+    },
+    {
+     "w": "speed?",
+     "s": 9.48,
+     "e": 9.96,
+     "who": "evilzod"
+    },
+    {
+     "w": "I'll",
+     "s": 10.36,
+     "e": 10.7,
+     "who": "evilzod"
+    },
+    {
+     "w": "rust",
+     "s": 10.62,
+     "e": 10.96,
+     "who": "evilzod"
+    },
+    {
+     "w": "before",
+     "s": 10.88,
+     "e": 11.3,
+     "who": "evilzod"
+    },
+    {
+     "w": "we",
+     "s": 11.22,
+     "e": 11.48,
+     "who": "evilzod"
+    },
+    {
+     "w": "get",
+     "s": 11.4,
+     "e": 11.68,
+     "who": "evilzod"
+    },
+    {
+     "w": "there!",
+     "s": 11.6,
+     "e": 12.06,
+     "who": "evilzod"
+    },
+    {
+     "w": "Now",
+     "s": 12.54,
+     "e": 12.68,
+     "who": "evilzod"
+    },
+    {
+     "w": "move",
+     "s": 12.6,
+     "e": 12.98,
+     "who": "evilzod"
+    },
+    {
+     "w": "to",
+     "s": 12.9,
+     "e": 13.18,
+     "who": "evilzod"
+    },
+    {
+     "w": "the",
+     "s": 13.1,
+     "e": 13.3,
+     "who": "evilzod"
+    },
+    {
+     "w": "next",
+     "s": 13.22,
+     "e": 13.48,
+     "who": "evilzod"
+    },
+    {
+     "w": "mission!",
+     "s": 13.4,
+     "e": 13.76,
+     "who": "evilzod"
+    }
+   ],
+   "beats": [
+    {
+     "t": -0.6,
+     "who": "ez",
+     "beat": "stance_hips",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.6,
+     "who": "ez",
+     "beat": "look_sk",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.6,
+     "who": "sk",
+     "beat": "face_ez",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.6,
+     "who": "sk",
+     "beat": "look_ez",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.6,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "happy"
+    },
+    {
+     "t": -0.6,
+     "who": "cam",
+     "beat": "two",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.05,
+     "who": "cam",
+     "beat": "sk_full",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 0.05,
+     "who": "sk",
+     "beat": "bounce",
+     "a": 3.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 0.75,
+     "who": "sk",
+     "beat": "arms_up",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 1.2,
+     "word": ""
+    },
+    {
+     "t": 2.18,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "confused"
+    },
+    {
+     "t": 2.21,
+     "who": "sk",
+     "beat": "tilt",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 1.4,
+     "word": ""
+    },
+    {
+     "t": 3.34,
+     "who": "cam",
+     "beat": "ez_med",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 3.39,
+     "who": "ez",
+     "beat": "look_cam",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 3.44,
+     "who": "ez",
+     "beat": "chest_up",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 4.8,
+     "who": "cam",
+     "beat": "ez_face",
+     "a": 0.2,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 5.02,
+     "who": "cam",
+     "beat": "kick",
+     "a": 0.35,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 5.32,
+     "who": "ez",
+     "beat": "nod",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 6.02,
+     "who": "ez",
+     "beat": "stance_hips",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 6.66,
+     "who": "cam",
+     "beat": "sk_close",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 6.7,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "confused"
+    },
+    {
+     "t": 6.75,
+     "who": "sk",
+     "beat": "tilt",
+     "a": -1.0,
+     "b": 0.0,
+     "hold": 1.6,
+     "word": ""
+    },
+    {
+     "t": 8.23,
+     "who": "sk",
+     "beat": "blink",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 8.88,
+     "who": "cam",
+     "beat": "two",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 8.94,
+     "who": "ez",
+     "beat": "look_sk",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 8.96,
+     "who": "ez",
+     "beat": "lean_down",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 9.4,
+     "who": "cam",
+     "beat": "ez_face",
+     "a": 0.25,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 9.67,
+     "who": "cam",
+     "beat": "kick",
+     "a": 0.35,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 10.62,
+     "who": "ez",
+     "beat": "head_shake",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 11.8,
+     "who": "ez",
+     "beat": "stance_hips",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 11.8,
+     "who": "ez",
+     "beat": "lean_down",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 11.95,
+     "who": "cam",
+     "beat": "ez_close",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 12.4,
+     "who": "cam",
+     "beat": "two",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 12.44,
+     "who": "ez",
+     "beat": "look_sk",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 12.65,
+     "who": "sk",
+     "beat": "salute",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 1.1,
+     "word": ""
+    },
+    {
+     "t": 13.22,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "neutral"
+    },
+    {
+     "t": 13.7,
+     "who": "sk",
+     "beat": "turn_go",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 14.1,
+     "who": "sk",
+     "beat": "walk_off",
+     "a": 1.6,
+     "b": 2.2,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 14.1,
+     "who": "cam",
+     "beat": "lock",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 14.2,
+     "who": "ez",
+     "beat": "stance_hips",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 14.8,
+     "who": "ez",
+     "beat": "look_cam",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 14.85,
+     "who": "cam",
+     "beat": "ez_med",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 14.88,
+     "who": "cam",
+     "beat": "push",
+     "a": 0.07,
+     "b": 0.0,
+     "hold": 1.6,
+     "word": ""
+    }
+   ]
+  },
+  {
+   "id": "lose",
+   "voice": "scene_lose",
+   "length": 13.67,
+   "preroll": 0.6,
+   "tail": 0.5,
+   "lines": [
+    {
+     "who": "sidekick",
+     "text": "Mission failed, sir! We're retreating!",
+     "start": 0.0,
+     "end": 2.31
+    },
+    {
+     "who": "evilzod",
+     "text": "Send in everyone! I said everyone!",
+     "start": 2.82,
+     "end": 5.87
+    },
+    {
+     "who": "sidekick",
+     "text": "How do I put this... There's nobody left, sir!",
+     "start": 6.26,
+     "end": 10.71
+    },
+    {
+     "who": "evilzod",
+     "text": "Fine, I'll do it myself!",
+     "start": 11.62,
+     "end": 13.35
+    }
+   ],
+   "words": [
+    {
+     "w": "Mission",
+     "s": 0.0,
+     "e": 0.36,
+     "who": "sidekick"
+    },
+    {
+     "w": "failed,",
+     "s": 0.28,
+     "e": 0.76,
+     "who": "sidekick"
+    },
+    {
+     "w": "sir!",
+     "s": 0.92,
+     "e": 1.1,
+     "who": "sidekick"
+    },
+    {
+     "w": "We're",
+     "s": 1.52,
+     "e": 1.74,
+     "who": "sidekick"
+    },
+    {
+     "w": "retreating!",
+     "s": 1.66,
+     "e": 2.16,
+     "who": "sidekick"
+    },
+    {
+     "w": "Send",
+     "s": 2.82,
+     "e": 3.02,
+     "who": "evilzod"
+    },
+    {
+     "w": "in",
+     "s": 2.94,
+     "e": 3.26,
+     "who": "evilzod"
+    },
+    {
+     "w": "everyone!",
+     "s": 3.18,
+     "e": 3.86,
+     "who": "evilzod"
+    },
+    {
+     "w": "I",
+     "s": 4.48,
+     "e": 4.76,
+     "who": "evilzod"
+    },
+    {
+     "w": "said",
+     "s": 4.68,
+     "e": 5.12,
+     "who": "evilzod"
+    },
+    {
+     "w": "everyone!",
+     "s": 5.04,
+     "e": 5.72,
+     "who": "evilzod"
+    },
+    {
+     "w": "How",
+     "s": 6.26,
+     "e": 6.72,
+     "who": "sidekick"
+    },
+    {
+     "w": "do",
+     "s": 6.64,
+     "e": 6.84,
+     "who": "sidekick"
+    },
+    {
+     "w": "I",
+     "s": 6.76,
+     "e": 6.98,
+     "who": "sidekick"
+    },
+    {
+     "w": "put",
+     "s": 6.9,
+     "e": 7.22,
+     "who": "sidekick"
+    },
+    {
+     "w": "this...",
+     "s": 7.14,
+     "e": 8.9,
+     "who": "sidekick"
+    },
+    {
+     "w": "There's",
+     "s": 8.82,
+     "e": 9.5,
+     "who": "sidekick"
+    },
+    {
+     "w": "nobody",
+     "s": 9.42,
+     "e": 9.7,
+     "who": "sidekick"
+    },
+    {
+     "w": "left,",
+     "s": 9.62,
+     "e": 10.18,
+     "who": "sidekick"
+    },
+    {
+     "w": "sir!",
+     "s": 10.36,
+     "e": 10.56,
+     "who": "sidekick"
+    },
+    {
+     "w": "Fine,",
+     "s": 11.62,
+     "e": 11.86,
+     "who": "evilzod"
+    },
+    {
+     "w": "I'll",
+     "s": 12.16,
+     "e": 12.52,
+     "who": "evilzod"
+    },
+    {
+     "w": "do",
+     "s": 12.44,
+     "e": 12.76,
+     "who": "evilzod"
+    },
+    {
+     "w": "it",
+     "s": 12.68,
+     "e": 12.88,
+     "who": "evilzod"
+    },
+    {
+     "w": "myself!",
+     "s": 12.8,
+     "e": 13.2,
+     "who": "evilzod"
+    }
+   ],
+   "beats": [
+    {
+     "t": -0.6,
+     "who": "set",
+     "beat": "alarm_on",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.6,
+     "who": "ez",
+     "beat": "stance_hips",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.6,
+     "who": "ez",
+     "beat": "look_sk",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.6,
+     "who": "sk",
+     "beat": "face_ez",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.6,
+     "who": "sk",
+     "beat": "look_ez",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.6,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "scared"
+    },
+    {
+     "t": -0.6,
+     "who": "cam",
+     "beat": "two",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.58,
+     "who": "set",
+     "beat": "clones_run",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.4,
+     "who": "sk",
+     "beat": "shake",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 2.6,
+     "word": ""
+    },
+    {
+     "t": -0.05,
+     "who": "cam",
+     "beat": "sk_med",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 0.25,
+     "who": "sk",
+     "beat": "look_back",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.9,
+     "word": ""
+    },
+    {
+     "t": 1.02,
+     "who": "sk",
+     "beat": "look_ez",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 1.47,
+     "who": "sk",
+     "beat": "arms_up",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 1.0,
+     "word": ""
+    },
+    {
+     "t": 2.67,
+     "who": "cam",
+     "beat": "ez_med",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 2.72,
+     "who": "ez",
+     "beat": "look_sk",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 3.1,
+     "who": "cam",
+     "beat": "ez_face",
+     "a": 0.2,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 3.32,
+     "who": "cam",
+     "beat": "kick",
+     "a": 0.3,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 4.38,
+     "who": "ez",
+     "beat": "lean_down",
+     "a": 1.3,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 4.44,
+     "who": "cam",
+     "beat": "kick",
+     "a": 0.35,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 4.68,
+     "who": "ez",
+     "beat": "nod",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 4.99,
+     "who": "ez",
+     "beat": "nod",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 4.99,
+     "who": "sk",
+     "beat": "recoil",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 1.2,
+     "word": ""
+    },
+    {
+     "t": 5.04,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "scared"
+    },
+    {
+     "t": 6.11,
+     "who": "cam",
+     "beat": "sk_close",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 6.16,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "worried"
+    },
+    {
+     "t": 6.21,
+     "who": "sk",
+     "beat": "look_away",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 2.4,
+     "word": ""
+    },
+    {
+     "t": 6.26,
+     "who": "sk",
+     "beat": "fidget",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 2.5,
+     "word": ""
+    },
+    {
+     "t": 7.64,
+     "who": "sk",
+     "beat": "blink",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 8.39,
+     "who": "sk",
+     "beat": "blink",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 8.7,
+     "who": "cam",
+     "beat": "sk_med",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 8.72,
+     "who": "sk",
+     "beat": "wince",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.5,
+     "word": ""
+    },
+    {
+     "t": 9.42,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "scared"
+    },
+    {
+     "t": 10.26,
+     "who": "sk",
+     "beat": "look_ez",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 11.47,
+     "who": "cam",
+     "beat": "ez_gun",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 11.47,
+     "who": "ez",
+     "beat": "gun_ready",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 11.47,
+     "who": "ez",
+     "beat": "look_cam",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 11.62,
+     "who": "cam",
+     "beat": "ez_gunclose",
+     "a": 0.2,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 11.84,
+     "who": "cam",
+     "beat": "kick",
+     "a": 0.3,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 12.16,
+     "who": "ez",
+     "beat": "pump_gun",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 13.4,
+     "who": "ez",
+     "beat": "look_cam",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    }
+   ]
+  },
+  {
+   "id": "win_nuke",
+   "voice": "scene_win_nuke",
+   "length": 10.66,
+   "preroll": 0.45,
+   "tail": 0.6,
+   "lines": [
+    {
+     "who": "evilzod",
+     "text": "BEHOLD! My World-Domination-inator! ...Where's the power switch?!",
+     "start": 0.0,
+     "end": 5.81
+    },
+    {
+     "who": "sidekick",
+     "text": "Right here, sir!",
+     "start": 5.86,
+     "end": 7.15
+    },
+    {
+     "who": "evilzod",
+     "text": "EXCELLENT! Now watch the fireworks!",
+     "start": 7.76,
+     "end": 10.29
+    }
+   ],
+   "words": [
+    {
+     "w": "Behold!",
+     "s": 0.0,
+     "e": 0.66,
+     "who": "evilzod"
+    },
+    {
+     "w": "My",
+     "s": 1.06,
+     "e": 1.36,
+     "who": "evilzod"
+    },
+    {
+     "w": "World",
+     "s": 1.28,
+     "e": 1.84,
+     "who": "evilzod"
+    },
+    {
+     "w": "-Domination",
+     "s": 1.76,
+     "e": 2.6,
+     "who": "evilzod"
+    },
+    {
+     "w": "-inator!",
+     "s": 2.52,
+     "e": 2.92,
+     "who": "evilzod"
+    },
+    {
+     "w": "...Where's",
+     "s": 3.92,
+     "e": 4.26,
+     "who": "evilzod"
+    },
+    {
+     "w": "the",
+     "s": 4.18,
+     "e": 4.44,
+     "who": "evilzod"
+    },
+    {
+     "w": "power",
+     "s": 4.36,
+     "e": 4.74,
+     "who": "evilzod"
+    },
+    {
+     "w": "switch?!",
+     "s": 4.66,
+     "e": 5.94,
+     "who": "evilzod"
+    },
+    {
+     "w": "Right",
+     "s": 5.86,
+     "e": 6.42,
+     "who": "sidekick"
+    },
+    {
+     "w": "here,",
+     "s": 6.34,
+     "e": 6.7,
+     "who": "sidekick"
+    },
+    {
+     "w": "sir!",
+     "s": 6.7,
+     "e": 7.0,
+     "who": "sidekick"
+    },
+    {
+     "w": "Excellent!",
+     "s": 7.76,
+     "e": 8.2,
+     "who": "evilzod"
+    },
+    {
+     "w": "Now",
+     "s": 8.82,
+     "e": 9.1,
+     "who": "evilzod"
+    },
+    {
+     "w": "watch",
+     "s": 9.02,
+     "e": 9.4,
+     "who": "evilzod"
+    },
+    {
+     "w": "the",
+     "s": 9.32,
+     "e": 9.72,
+     "who": "evilzod"
+    },
+    {
+     "w": "fireworks!",
+     "s": 9.64,
+     "e": 10.14,
+     "who": "evilzod"
+    }
+   ],
+   "beats": [
+    {
+     "t": -0.45,
+     "who": "ez",
+     "beat": "stance_hips",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.45,
+     "who": "ez",
+     "beat": "look_cam",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.45,
+     "who": "sk",
+     "beat": "offstage",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.45,
+     "who": "cam",
+     "beat": "ez_doors",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.04,
+     "who": "cam",
+     "beat": "ez_face",
+     "a": 0.2,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 0.0,
+     "who": "ez",
+     "beat": "look_doors",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 0.05,
+     "who": "set",
+     "beat": "doors_open",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 0.18,
+     "who": "cam",
+     "beat": "kick",
+     "a": 0.35,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 1.1,
+     "who": "cam",
+     "beat": "bomb_reveal",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 1.12,
+     "who": "cam",
+     "beat": "push",
+     "a": 0.04,
+     "b": 0.0,
+     "hold": 2.6,
+     "word": ""
+    },
+    {
+     "t": 1.5,
+     "who": "set",
+     "beat": "spots_on",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 2.47,
+     "who": "ez",
+     "beat": "look_cam",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 2.52,
+     "who": "ez",
+     "beat": "chest_up",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 2.96,
+     "who": "sk",
+     "beat": "walk_in_button",
+     "a": 2.5,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 3.8,
+     "who": "cam",
+     "beat": "ez_med",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 3.87,
+     "who": "ez",
+     "beat": "look_around",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 1.5,
+     "word": ""
+    },
+    {
+     "t": 4.3,
+     "who": "cam",
+     "beat": "ez_face",
+     "a": 0.2,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 4.36,
+     "who": "ez",
+     "beat": "chest_up",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 4.52,
+     "who": "cam",
+     "beat": "kick",
+     "a": 0.3,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 5.41,
+     "who": "ez",
+     "beat": "stance_hips",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 5.41,
+     "who": "ez",
+     "beat": "face_stand",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 5.46,
+     "who": "ez",
+     "beat": "look_sk",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 5.72,
+     "who": "cam",
+     "beat": "two_box",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 5.76,
+     "who": "sk",
+     "beat": "look_ez",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 5.76,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "happy"
+    },
+    {
+     "t": 5.8,
+     "who": "sk",
+     "beat": "set_button",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 6.65,
+     "who": "sk",
+     "beat": "present",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 1.3,
+     "word": ""
+    },
+    {
+     "t": 6.8,
+     "who": "ez",
+     "beat": "look_button",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 7.3,
+     "who": "ez",
+     "beat": "look_cam",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 7.62,
+     "who": "cam",
+     "beat": "ez_close",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 7.68,
+     "who": "cam",
+     "beat": "crash",
+     "a": 0.6,
+     "b": 0.0,
+     "hold": 0.75,
+     "word": ""
+    },
+    {
+     "t": 7.71,
+     "who": "ez",
+     "beat": "nod",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 7.76,
+     "who": "ez",
+     "beat": "chest_up",
+     "a": 0.8,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 8.11,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "neutral"
+    },
+    {
+     "t": 8.26,
+     "who": "ez",
+     "beat": "look_cam",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 8.58,
+     "who": "cam",
+     "beat": "ez_face",
+     "a": 0.2,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 8.67,
+     "who": "ez",
+     "beat": "look_button",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 8.8,
+     "who": "cam",
+     "beat": "kick",
+     "a": 0.3,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 9.0,
+     "who": "cam",
+     "beat": "ez_press",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 9.02,
+     "who": "ez",
+     "beat": "nod",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 9.03,
+     "who": "ez",
+     "beat": "crouch",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 9.28,
+     "who": "ez",
+     "beat": "press",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 9.64,
+     "who": "sk",
+     "beat": "cover",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 1.4,
+     "word": ""
+    },
+    {
+     "t": 9.66,
+     "who": "cam",
+     "beat": "kick",
+     "a": 0.7,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 10.14,
+     "who": "ez",
+     "beat": "look_cam",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 10.34,
+     "who": "ez",
+     "beat": "stand",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    }
+   ]
+  },
+  {
+   "id": "L07_start",
+   "voice": "scene_L07_start",
+   "length": 19.27,
+   "preroll": 0.9,
+   "tail": 0.8,
+   "lines": [
+    {
+     "who": "sidekick",
+     "text": "The floor is lava! The floor is lava!",
+     "start": 0.0,
+     "end": 2.59
+    },
+    {
+     "who": "evilzod",
+     "text": "What? Are you thirteen? Now get back to work and keep moving!",
+     "start": 2.83,
+     "end": 7.36
+    },
+    {
+     "who": "sidekick",
+     "text": "Yes, sir... but I am melting, sir.",
+     "start": 7.6,
+     "end": 11.59
+    },
+    {
+     "who": "evilzod",
+     "text": "Now keep moving. Take over the sector!",
+     "start": 11.83,
+     "end": 14.69
+    },
+    {
+     "who": "sidekick",
+     "text": "...the floor is still lava, sir.",
+     "start": 15.43,
+     "end": 17.63
+    },
+    {
+     "who": "evilzod",
+     "text": "Then walk faster.",
+     "start": 17.92,
+     "end": 19.27
+    }
+   ],
+   "words": [
+    {
+     "w": "The",
+     "s": 0.0,
+     "e": 0.35,
+     "who": "sidekick"
+    },
+    {
+     "w": "floor",
+     "s": 0.27,
+     "e": 0.57,
+     "who": "sidekick"
+    },
+    {
+     "w": "is",
+     "s": 0.49,
+     "e": 0.79,
+     "who": "sidekick"
+    },
+    {
+     "w": "lava!",
+     "s": 0.71,
+     "e": 1.03,
+     "who": "sidekick"
+    },
+    {
+     "w": "The",
+     "s": 1.33,
+     "e": 1.51,
+     "who": "sidekick"
+    },
+    {
+     "w": "floor",
+     "s": 1.43,
+     "e": 1.73,
+     "who": "sidekick"
+    },
+    {
+     "w": "is",
+     "s": 1.65,
+     "e": 1.97,
+     "who": "sidekick"
+    },
+    {
+     "w": "lava!",
+     "s": 1.89,
+     "e": 2.23,
+     "who": "sidekick"
+    },
+    {
+     "w": "What?",
+     "s": 2.83,
+     "e": 3.21,
+     "who": "evilzod"
+    },
+    {
+     "w": "Are",
+     "s": 3.69,
+     "e": 3.97,
+     "who": "evilzod"
+    },
+    {
+     "w": "you",
+     "s": 3.89,
+     "e": 4.25,
+     "who": "evilzod"
+    },
+    {
+     "w": "thirteen?",
+     "s": 4.17,
+     "e": 4.69,
+     "who": "evilzod"
+    },
+    {
+     "w": "Now",
+     "s": 5.23,
+     "e": 5.41,
+     "who": "evilzod"
+    },
+    {
+     "w": "get",
+     "s": 5.33,
+     "e": 5.67,
+     "who": "evilzod"
+    },
+    {
+     "w": "back",
+     "s": 5.59,
+     "e": 5.87,
+     "who": "evilzod"
+    },
+    {
+     "w": "to",
+     "s": 5.79,
+     "e": 6.05,
+     "who": "evilzod"
+    },
+    {
+     "w": "work",
+     "s": 5.97,
+     "e": 6.23,
+     "who": "evilzod"
+    },
+    {
+     "w": "and",
+     "s": 6.15,
+     "e": 6.47,
+     "who": "evilzod"
+    },
+    {
+     "w": "keep",
+     "s": 6.39,
+     "e": 6.63,
+     "who": "evilzod"
+    },
+    {
+     "w": "moving!",
+     "s": 6.55,
+     "e": 7.03,
+     "who": "evilzod"
+    },
+    {
+     "w": "Yes,",
+     "s": 7.6,
+     "e": 8.21,
+     "who": "sidekick"
+    },
+    {
+     "w": "sir...",
+     "s": 8.35,
+     "e": 8.57,
+     "who": "sidekick"
+    },
+    {
+     "w": "but",
+     "s": 9.07,
+     "e": 9.61,
+     "who": "sidekick"
+    },
+    {
+     "w": "I",
+     "s": 9.53,
+     "e": 10.07,
+     "who": "sidekick"
+    },
+    {
+     "w": "am",
+     "s": 9.99,
+     "e": 10.27,
+     "who": "sidekick"
+    },
+    {
+     "w": "melting,",
+     "s": 10.19,
+     "e": 10.79,
+     "who": "sidekick"
+    },
+    {
+     "w": "sir.",
+     "s": 11.13,
+     "e": 11.33,
+     "who": "sidekick"
+    },
+    {
+     "w": "Now",
+     "s": 11.83,
+     "e": 11.98,
+     "who": "evilzod"
+    },
+    {
+     "w": "keep",
+     "s": 11.9,
+     "e": 12.32,
+     "who": "evilzod"
+    },
+    {
+     "w": "moving.",
+     "s": 12.24,
+     "e": 12.82,
+     "who": "evilzod"
+    },
+    {
+     "w": "Take",
+     "s": 13.34,
+     "e": 13.56,
+     "who": "evilzod"
+    },
+    {
+     "w": "over",
+     "s": 13.48,
+     "e": 13.78,
+     "who": "evilzod"
+    },
+    {
+     "w": "the",
+     "s": 13.7,
+     "e": 14.04,
+     "who": "evilzod"
+    },
+    {
+     "w": "sector!",
+     "s": 13.96,
+     "e": 14.34,
+     "who": "evilzod"
+    },
+    {
+     "w": "...the",
+     "s": 15.43,
+     "e": 15.69,
+     "who": "sidekick"
+    },
+    {
+     "w": "floor",
+     "s": 15.61,
+     "e": 16.01,
+     "who": "sidekick"
+    },
+    {
+     "w": "is",
+     "s": 15.93,
+     "e": 16.29,
+     "who": "sidekick"
+    },
+    {
+     "w": "still",
+     "s": 16.21,
+     "e": 16.51,
+     "who": "sidekick"
+    },
+    {
+     "w": "lava,",
+     "s": 16.43,
+     "e": 16.89,
+     "who": "sidekick"
+    },
+    {
+     "w": "sir.",
+     "s": 17.05,
+     "e": 17.33,
+     "who": "sidekick"
+    },
+    {
+     "w": "Then",
+     "s": 17.92,
+     "e": 18.12,
+     "who": "evilzod"
+    },
+    {
+     "w": "walk",
+     "s": 18.04,
+     "e": 18.4,
+     "who": "evilzod"
+    },
+    {
+     "w": "faster.",
+     "s": 18.32,
+     "e": 19.02,
+     "who": "evilzod"
+    }
+   ],
+   "beats": [
+    {
+     "t": -0.9,
+     "who": "cam",
+     "beat": "two",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.9,
+     "who": "ez",
+     "beat": "stance_hips",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.9,
+     "who": "ez",
+     "beat": "look_cam",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.9,
+     "who": "sk",
+     "beat": "face_ez",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.9,
+     "who": "sk",
+     "beat": "look_ez",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -0.9,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "happy"
+    },
+    {
+     "t": -0.05,
+     "who": "cam",
+     "beat": "sk_med",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 0.05,
+     "who": "sk",
+     "beat": "bounce",
+     "a": 3.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 0.71,
+     "who": "sk",
+     "beat": "arms_up",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 1.2,
+     "word": ""
+    },
+    {
+     "t": 1.43,
+     "who": "sk",
+     "beat": "bounce",
+     "a": 3.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 2.73,
+     "who": "cam",
+     "beat": "ez_med",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 2.73,
+     "who": "ez",
+     "beat": "look_sk",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 2.83,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "scared"
+    },
+    {
+     "t": 3.69,
+     "who": "cam",
+     "beat": "crash",
+     "a": 1.1,
+     "b": 0.0,
+     "hold": 1.15,
+     "word": ""
+    },
+    {
+     "t": 4.17,
+     "who": "ez",
+     "beat": "head_shake",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 5.13,
+     "who": "ez",
+     "beat": "lean_down",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 6.55,
+     "who": "cam",
+     "beat": "kick",
+     "a": 0.35,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 7.5,
+     "who": "cam",
+     "beat": "sk_close",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 7.6,
+     "who": "sk",
+     "beat": "salute",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 1.1,
+     "word": ""
+    },
+    {
+     "t": 10.19,
+     "who": "sk",
+     "beat": "wince",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.5,
+     "word": ""
+    },
+    {
+     "t": 10.19,
+     "who": "sk",
+     "beat": "shrink",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 11.73,
+     "who": "cam",
+     "beat": "ez_med",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 11.73,
+     "who": "ez",
+     "beat": "stance_hips",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 11.73,
+     "who": "ez",
+     "beat": "look_cam",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 11.73,
+     "who": "ez",
+     "beat": "lean_down",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 13.24,
+     "who": "ez",
+     "beat": "chest_up",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 13.34,
+     "who": "cam",
+     "beat": "crash",
+     "a": 1.1,
+     "b": 0.0,
+     "hold": 1.2,
+     "word": ""
+    },
+    {
+     "t": 13.96,
+     "who": "cam",
+     "beat": "kick",
+     "a": 0.5,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 15.33,
+     "who": "cam",
+     "beat": "sk_med",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 15.33,
+     "who": "ez",
+     "beat": "chest_up",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 15.43,
+     "who": "sk",
+     "beat": "shrink",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 15.43,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "scared"
+    },
+    {
+     "t": 17.82,
+     "who": "cam",
+     "beat": "ez_close",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 17.82,
+     "who": "ez",
+     "beat": "look_cam",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 18.04,
+     "who": "cam",
+     "beat": "crash",
+     "a": 0.7,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 18.32,
+     "who": "ez",
+     "beat": "nod",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    }
+   ]
+  },
+  {
+   "id": "L18_start",
+   "voice": "scene_L18_start",
+   "length": 19.82,
+   "preroll": 1.1,
+   "tail": 0.9,
+   "lines": [
+    {
+     "who": "evilzod",
+     "text": "Three bridges! Three armies! One glorious victory!",
+     "start": 0.0,
+     "end": 4.68
+    },
+    {
+     "who": "evilzod",
+     "text": "Now, where's my coffee?!",
+     "start": 4.73,
+     "end": 6.24
+    },
+    {
+     "who": "sidekick",
+     "text": "No! Not that one!",
+     "start": 6.29,
+     "end": 7.89
+    },
+    {
+     "who": "sidekick",
+     "text": "Sir! You've destroyed all three bridges!",
+     "start": 10.41,
+     "end": 13.53
+    },
+    {
+     "who": "evilzod",
+     "text": "Well, EXACTLY! Now the enemy can NOT cross!",
+     "start": 13.75,
+     "end": 17.74
+    },
+    {
+     "who": "sidekick",
+     "text": "Neither can we, sir.",
+     "start": 18.13,
+     "end": 19.82
+    }
+   ],
+   "words": [
+    {
+     "w": "Three",
+     "s": 0.0,
+     "e": 0.29,
+     "who": "evilzod"
+    },
+    {
+     "w": "bridges!",
+     "s": 0.21,
+     "e": 0.79,
+     "who": "evilzod"
+    },
+    {
+     "w": "Three",
+     "s": 1.31,
+     "e": 1.53,
+     "who": "evilzod"
+    },
+    {
+     "w": "armies!",
+     "s": 1.45,
+     "e": 2.13,
+     "who": "evilzod"
+    },
+    {
+     "w": "One",
+     "s": 2.51,
+     "e": 2.81,
+     "who": "evilzod"
+    },
+    {
+     "w": "glorious",
+     "s": 2.73,
+     "e": 3.55,
+     "who": "evilzod"
+    },
+    {
+     "w": "victory!",
+     "s": 3.47,
+     "e": 4.21,
+     "who": "evilzod"
+    },
+    {
+     "w": "Now,",
+     "s": 4.75,
+     "e": 5.01,
+     "who": "evilzod"
+    },
+    {
+     "w": "where's",
+     "s": 5.23,
+     "e": 5.55,
+     "who": "evilzod"
+    },
+    {
+     "w": "my",
+     "s": 5.47,
+     "e": 5.71,
+     "who": "evilzod"
+    },
+    {
+     "w": "coffee?!",
+     "s": 5.63,
+     "e": 6.15,
+     "who": "evilzod"
+    },
+    {
+     "w": "No!",
+     "s": 6.29,
+     "e": 6.73,
+     "who": "sidekick"
+    },
+    {
+     "w": "Not",
+     "s": 7.03,
+     "e": 7.33,
+     "who": "sidekick"
+    },
+    {
+     "w": "that",
+     "s": 7.25,
+     "e": 7.63,
+     "who": "sidekick"
+    },
+    {
+     "w": "one!",
+     "s": 7.55,
+     "e": 7.83,
+     "who": "sidekick"
+    },
+    {
+     "w": "Sir!",
+     "s": 10.41,
+     "e": 10.83,
+     "who": "sidekick"
+    },
+    {
+     "w": "You've",
+     "s": 11.19,
+     "e": 11.57,
+     "who": "sidekick"
+    },
+    {
+     "w": "destroyed",
+     "s": 11.49,
+     "e": 11.93,
+     "who": "sidekick"
+    },
+    {
+     "w": "all",
+     "s": 11.85,
+     "e": 12.31,
+     "who": "sidekick"
+    },
+    {
+     "w": "three",
+     "s": 12.23,
+     "e": 12.61,
+     "who": "sidekick"
+    },
+    {
+     "w": "bridges!",
+     "s": 12.53,
+     "e": 13.13,
+     "who": "sidekick"
+    },
+    {
+     "w": "Well,",
+     "s": 13.75,
+     "e": 13.99,
+     "who": "evilzod"
+    },
+    {
+     "w": "EXACTLY!",
+     "s": 14.03,
+     "e": 14.55,
+     "who": "evilzod"
+    },
+    {
+     "w": "Now",
+     "s": 15.27,
+     "e": 15.51,
+     "who": "evilzod"
+    },
+    {
+     "w": "the",
+     "s": 15.43,
+     "e": 15.71,
+     "who": "evilzod"
+    },
+    {
+     "w": "enemy",
+     "s": 15.63,
+     "e": 15.93,
+     "who": "evilzod"
+    },
+    {
+     "w": "can",
+     "s": 15.85,
+     "e": 16.27,
+     "who": "evilzod"
+    },
+    {
+     "w": "NOT",
+     "s": 16.19,
+     "e": 16.93,
+     "who": "evilzod"
+    },
+    {
+     "w": "cross!",
+     "s": 16.85,
+     "e": 17.37,
+     "who": "evilzod"
+    },
+    {
+     "w": "Neither",
+     "s": 18.13,
+     "e": 18.59,
+     "who": "sidekick"
+    },
+    {
+     "w": "can",
+     "s": 18.51,
+     "e": 18.85,
+     "who": "sidekick"
+    },
+    {
+     "w": "we,",
+     "s": 18.77,
+     "e": 19.21,
+     "who": "sidekick"
+    },
+    {
+     "w": "sir.",
+     "s": 19.35,
+     "e": 19.59,
+     "who": "sidekick"
+    }
+   ],
+   "beats": [
+    {
+     "t": -1.1,
+     "who": "cam",
+     "beat": "win_two",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -1.1,
+     "who": "cam",
+     "beat": "push",
+     "a": 0.09,
+     "b": 0.0,
+     "hold": 2.35,
+     "word": ""
+    },
+    {
+     "t": -1.1,
+     "who": "ez",
+     "beat": "binoc_up",
+     "a": 2.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -1.1,
+     "who": "ez",
+     "beat": "look_out",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -1.1,
+     "who": "sk",
+     "beat": "look_ez",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": -1.1,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "happy"
+    },
+    {
+     "t": 1.2,
+     "who": "ez",
+     "beat": "binoc_sweep",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 2.0,
+     "word": ""
+    },
+    {
+     "t": 1.27,
+     "who": "cam",
+     "beat": "ez_binoc",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 1.27,
+     "who": "cam",
+     "beat": "push",
+     "a": 0.07,
+     "b": 0.0,
+     "hold": 2.2,
+     "word": ""
+    },
+    {
+     "t": 2.5,
+     "who": "cam",
+     "beat": "l18_two",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 2.5,
+     "who": "cam",
+     "beat": "push",
+     "a": 0.05,
+     "b": 0.0,
+     "hold": 2.2,
+     "word": ""
+    },
+    {
+     "t": 3.31,
+     "who": "ez",
+     "beat": "fist_up_l",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 3.47,
+     "who": "sk",
+     "beat": "bounce",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 3.52,
+     "who": "cam",
+     "beat": "kick",
+     "a": 0.3,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 4.65,
+     "who": "cam",
+     "beat": "l18_coffee",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 5.05,
+     "who": "ez",
+     "beat": "pat_console",
+     "a": 1.46,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 5.3,
+     "who": "cam",
+     "beat": "console",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 6.22,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "scared"
+    },
+    {
+     "t": 6.25,
+     "who": "cam",
+     "beat": "sk_scream",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 6.29,
+     "who": "sk",
+     "beat": "lunge",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 1.62,
+     "word": ""
+    },
+    {
+     "t": 6.61,
+     "who": "set",
+     "beat": "alarm_chirp",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 6.91,
+     "who": "set",
+     "beat": "alarm_chirp",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 7.81,
+     "who": "set",
+     "beat": "flash",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 7.83,
+     "who": "cam",
+     "beat": "kick",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 7.86,
+     "who": "sk",
+     "beat": "startle",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 7.91,
+     "who": "sk",
+     "beat": "lunge_back",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 7.94,
+     "who": "cam",
+     "beat": "ez_binoc",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 7.94,
+     "who": "cam",
+     "beat": "push",
+     "a": 0.05,
+     "b": 0.0,
+     "hold": 1.4,
+     "word": ""
+    },
+    {
+     "t": 7.96,
+     "who": "ez",
+     "beat": "lean_glass",
+     "a": 10.0,
+     "b": 0.0,
+     "hold": 2.4,
+     "word": ""
+    },
+    {
+     "t": 8.02,
+     "who": "sk",
+     "beat": "recoil",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 1.6,
+     "word": ""
+    },
+    {
+     "t": 8.26,
+     "who": "set",
+     "beat": "flash",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 8.28,
+     "who": "cam",
+     "beat": "kick",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 8.71,
+     "who": "set",
+     "beat": "flash",
+     "a": 1.2,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 8.73,
+     "who": "cam",
+     "beat": "kick",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 9.3,
+     "who": "cam",
+     "beat": "low_two",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 9.3,
+     "who": "cam",
+     "beat": "push",
+     "a": 0.04,
+     "b": 0.0,
+     "hold": 1.2,
+     "word": ""
+    },
+    {
+     "t": 9.34,
+     "who": "sk",
+     "beat": "cover",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.95,
+     "word": ""
+    },
+    {
+     "t": 9.34,
+     "who": "sk",
+     "beat": "look_ez",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 10.3,
+     "who": "cam",
+     "beat": "sk_past",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 10.34,
+     "who": "cam",
+     "beat": "push",
+     "a": 0.05,
+     "b": 0.0,
+     "hold": 3.0,
+     "word": ""
+    },
+    {
+     "t": 10.36,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "scared"
+    },
+    {
+     "t": 10.43,
+     "who": "sk",
+     "beat": "arms_up",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 0.72,
+     "word": ""
+    },
+    {
+     "t": 11.47,
+     "who": "sk",
+     "beat": "head_no",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 12.2,
+     "who": "sk",
+     "beat": "cover",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 1.0,
+     "word": ""
+    },
+    {
+     "t": 13.22,
+     "who": "cam",
+     "beat": "l18_two",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 13.42,
+     "who": "ez",
+     "beat": "binoc_windup",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 13.6,
+     "who": "ez",
+     "beat": "binoc_off",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 13.71,
+     "who": "ez",
+     "beat": "face_cam",
+     "a": 34.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 13.71,
+     "who": "ez",
+     "beat": "look_sk",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 13.8,
+     "who": "sk",
+     "beat": "lean",
+     "a": -0.5,
+     "b": 0.0,
+     "hold": 1.4,
+     "word": ""
+    },
+    {
+     "t": 13.997,
+     "who": "cam",
+     "beat": "ez_med",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 14.03,
+     "who": "ez",
+     "beat": "lean_down",
+     "a": 0.8,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 14.04,
+     "who": "cam",
+     "beat": "crash",
+     "a": 1.0,
+     "b": 0.0,
+     "hold": 1.1,
+     "word": ""
+    },
+    {
+     "t": 14.05,
+     "who": "ez",
+     "beat": "nod",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 14.41,
+     "who": "ez",
+     "beat": "nod",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 15.17,
+     "who": "cam",
+     "beat": "ez_low",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 15.17,
+     "who": "cam",
+     "beat": "push",
+     "a": 0.05,
+     "b": 0.0,
+     "hold": 2.6,
+     "word": ""
+    },
+    {
+     "t": 15.17,
+     "who": "ez",
+     "beat": "lean_down",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 15.17,
+     "who": "ez",
+     "beat": "face_cam",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 15.17,
+     "who": "ez",
+     "beat": "look_cam",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 15.5,
+     "who": "ez",
+     "beat": "fist_l",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 16.14,
+     "who": "ez",
+     "beat": "lean_down",
+     "a": 0.55,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 16.17,
+     "who": "cam",
+     "beat": "crash",
+     "a": 0.55,
+     "b": 0.0,
+     "hold": 0.85,
+     "word": ""
+    },
+    {
+     "t": 16.19,
+     "who": "ez",
+     "beat": "nod",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 16.95,
+     "who": "ez",
+     "beat": "lean_down",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 17.83,
+     "who": "cam",
+     "beat": "low_two",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 17.83,
+     "who": "cam",
+     "beat": "push",
+     "a": 0.03,
+     "b": 0.0,
+     "hold": 3.2,
+     "word": ""
+    },
+    {
+     "t": 17.83,
+     "who": "ez",
+     "beat": "hand_l_hip",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 18.07,
+     "who": "sk",
+     "beat": "look_ez",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 18.07,
+     "who": "sk",
+     "beat": "mood",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": "neutral"
+    },
+    {
+     "t": 18.15,
+     "who": "sk",
+     "beat": "shrug",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 1.3,
+     "word": ""
+    },
+    {
+     "t": 18.15,
+     "who": "sk",
+     "beat": "tilt",
+     "a": 0.6,
+     "b": 0.0,
+     "hold": 1.3,
+     "word": ""
+    },
+    {
+     "t": 18.7,
+     "who": "ez",
+     "beat": "look_out",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    },
+    {
+     "t": 19.05,
+     "who": "ez",
+     "beat": "binoc_back",
+     "a": 0.0,
+     "b": 0.0,
+     "hold": 0.0,
+     "word": ""
+    }
+   ]
+  }
+ ]
+}

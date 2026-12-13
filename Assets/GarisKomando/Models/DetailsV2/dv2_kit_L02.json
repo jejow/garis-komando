@@ -1,0 +1,403 @@
+{
+ "level": "L02",
+ "fbx": "DV2_L02_Kit.fbx",
+ "atlas": "dv2_atlas_L02.png",
+ "water": "dv2_water_L02.png",
+ "props": [
+  {
+   "kind": "waterfall",
+   "intact": true,
+   "loopEvent": "dtl_waterfall_loop",
+   "loopRes": "GarisKomando/Audio/Sfx/SoundV3/s3_dtl_waterfall_loop",
+   "loopMin": 6,
+   "loopMax": 55,
+   "loopVol": 0.6,
+   "id": "D01",
+   "node": "DV2_D01_Waterfall",
+   "notes": "1420 tris"
+  },
+  {
+   "kind": "cave",
+   "intact": true,
+   "id": "D02",
+   "node": "DV2_D02_Cave",
+   "notes": "458 tris"
+  },
+  {
+   "kind": "windmill",
+   "health": 6,
+   "hitRadius": 0.95,
+   "hitHeight": 9.8,
+   "mat": "metal",
+   "debris": [
+    "#ad4a30",
+    "#7c3322",
+    "#d6bd8c",
+    "#6b7443",
+    "#9aa3a3"
+   ],
+   "breakEvent": "dtl_windmill_break",
+   "breakClips": [
+    "s3_metal_heavy_a",
+    "s3_metal_heavy_b",
+    "s3_metal_heavy_c"
+   ],
+   "loopEvent": "dtl_windmill_creak_loop",
+   "loopRes": "GarisKomando/Audio/Sfx/SoundV3/s3_dtl_windmill_loop",
+   "loopMin": 5,
+   "loopMax": 40,
+   "loopVol": 0.5,
+   "oneShotEvent": "dtl_windmill_creak",
+   "oneShotClips": [
+    "sd_metal_creak_a",
+    "sd_metal_creak_b",
+    "s3_creak_c",
+    "s3_creak_d"
+   ],
+   "oneShotEvery": [
+    4,
+    9
+   ],
+   "oneShotVol": 0.3,
+   "scorch": 1.1,
+   "debrisCount": 30,
+   "id": "D03",
+   "node": "DV2_D03_Windmill",
+   "notes": "5778 tris"
+  },
+  {
+   "kind": "sign",
+   "health": 3,
+   "hitRadius": 0.95,
+   "hitHeight": 3.8,
+   "mat": "wood",
+   "debris": [
+    "#9c6b3b",
+    "#6e4826",
+    "#efe3c4",
+    "#e6dcc3"
+   ],
+   "breakEvent": "dtl_sign_break",
+   "breakClips": [
+    "sd_debris_wood_a",
+    "sd_debris_wood_b",
+    "sd_debris_wood_c"
+   ],
+   "oneShotEvent": "dtl_sign_creak",
+   "oneShotClips": [
+    "sd_suspension_creak_a",
+    "sd_suspension_creak_b",
+    "sd_suspension_creak_c"
+   ],
+   "oneShotEvery": [
+    6,
+    14
+   ],
+   "oneShotVol": 0.22,
+   "oneShotPitch": 1.3,
+   "loopMax": 25,
+   "sway": 1.5,
+   "lightColor": "#ffb866",
+   "glowColor": "#ffc873",
+   "lightRange": 3.2,
+   "lightIntensity": 0.9,
+   "scorch": 0.6,
+   "debrisCount": 20,
+   "id": "D04",
+   "node": "DV2_D04_TownSign",
+   "notes": "2360 tris"
+  },
+  {
+   "kind": "sign",
+   "health": 3,
+   "hitRadius": 0.8,
+   "hitHeight": 4.3,
+   "mat": "wood",
+   "debris": [
+    "#9c6b3b",
+    "#6e4826",
+    "#3f6aa8",
+    "#b83a2c"
+   ],
+   "breakEvent": "dtl_sign_break",
+   "breakClips": [
+    "sd_debris_wood_a",
+    "sd_debris_wood_b",
+    "sd_debris_wood_c"
+   ],
+   "oneShotEvent": "dtl_sign_rattle",
+   "oneShotClips": [
+    "sd_step_robot_wood_05",
+    "sd_step_robot_wood_09"
+   ],
+   "oneShotEvery": [
+    9,
+    20
+   ],
+   "oneShotVol": 0.14,
+   "oneShotPitch": 1.4,
+   "loopMax": 18,
+   "sway": 0.8,
+   "scorch": 0.45,
+   "debrisCount": 16,
+   "id": "D05",
+   "node": "DV2_D05_Crossroads",
+   "notes": "480 tris"
+  },
+  {
+   "kind": "sign",
+   "health": 3,
+   "hitRadius": 0.9,
+   "hitHeight": 2.85,
+   "mat": "wood",
+   "debris": [
+    "#e2b43a",
+    "#2a211a",
+    "#6e4826",
+    "#d9608a"
+   ],
+   "breakEvent": "dtl_sign_break",
+   "breakClips": [
+    "sd_debris_wood_a",
+    "sd_debris_wood_b",
+    "sd_debris_wood_c"
+   ],
+   "scorch": 0.45,
+   "debrisCount": 16,
+   "id": "D06",
+   "node": "DV2_D06_Worms",
+   "notes": "584 tris"
+  },
+  {
+   "kind": "sign",
+   "health": 3,
+   "hitRadius": 0.9,
+   "hitHeight": 2.95,
+   "mat": "wood",
+   "debris": [
+    "#ad4a30",
+    "#efe3c4",
+    "#6e4826"
+   ],
+   "breakEvent": "dtl_sign_break",
+   "breakClips": [
+    "sd_debris_wood_a",
+    "sd_debris_wood_b",
+    "sd_debris_wood_c"
+   ],
+   "scorch": 0.45,
+   "debrisCount": 16,
+   "id": "D08",
+   "node": "DV2_D08_LastFuel",
+   "notes": "584 tris"
+  },
+  {
+   "kind": "tumbleweed",
+   "debris": [
+    "#b5935d",
+    "#8a6d42",
+    "#d2b680"
+   ],
+   "id": "D12",
+   "node": "DV2_D12_Tumbleweed",
+   "notes": "504 tris"
+  },
+  {
+   "kind": "palm",
+   "health": 3,
+   "hitRadius": 0.4,
+   "hitHeight": 5.1,
+   "mat": "wood",
+   "debris": [
+    "#8c6a45",
+    "#6a4e32",
+    "#5f8a3a",
+    "#86ad4e"
+   ],
+   "breakEvent": "dtl_palm_break",
+   "breakClips": [
+    "sd_debris_wood_a",
+    "sd_debris_wood_b",
+    "sd_debris_wood_c"
+   ],
+   "hitClips": [
+    "sd_debris_wood_c",
+    "sd_step_robot_wood_03"
+   ],
+   "scorch": 0.55,
+   "debrisCount": 22,
+   "id": "SD1_PalmA",
+   "node": "DV2_SD1_PalmA_PalmA",
+   "notes": "1140 tris"
+  },
+  {
+   "kind": "palm",
+   "health": 3,
+   "hitRadius": 0.4,
+   "hitHeight": 4.6,
+   "mat": "wood",
+   "debris": [
+    "#8c6a45",
+    "#6a4e32",
+    "#5f8a3a",
+    "#86ad4e"
+   ],
+   "breakEvent": "dtl_palm_break",
+   "breakClips": [
+    "sd_debris_wood_a",
+    "sd_debris_wood_b",
+    "sd_debris_wood_c"
+   ],
+   "hitClips": [
+    "sd_debris_wood_c",
+    "sd_step_robot_wood_03"
+   ],
+   "scorch": 0.55,
+   "debrisCount": 22,
+   "id": "SD1_PalmB",
+   "node": "DV2_SD1_PalmB_PalmB",
+   "notes": "1092 tris"
+  },
+  {
+   "kind": "cactus",
+   "health": 2,
+   "hitRadius": 0.3,
+   "hitHeight": 2.3,
+   "mat": "plant",
+   "debris": [
+    "#5d8745",
+    "#446632",
+    "#7fa75a"
+   ],
+   "breakEvent": "dtl_cactus_break",
+   "breakClips": [
+    "s3_cactus_a",
+    "s3_cactus_b"
+   ],
+   "hitClips": [
+    "s3_cactus_a"
+   ],
+   "scorch": 0.4,
+   "debrisCount": 16,
+   "id": "SD1_CactusA",
+   "node": "DV2_SD1_CactusA_CactusA",
+   "notes": "388 tris"
+  },
+  {
+   "kind": "cactus",
+   "health": 2,
+   "hitRadius": 0.3,
+   "hitHeight": 1.5,
+   "mat": "plant",
+   "debris": [
+    "#5d8745",
+    "#446632",
+    "#7fa75a"
+   ],
+   "breakEvent": "dtl_cactus_break",
+   "breakClips": [
+    "s3_cactus_a",
+    "s3_cactus_b"
+   ],
+   "hitClips": [
+    "s3_cactus_a"
+   ],
+   "scorch": 0.4,
+   "debrisCount": 16,
+   "id": "SD1_CactusB",
+   "node": "DV2_SD1_CactusB_CactusB",
+   "notes": "282 tris"
+  },
+  {
+   "kind": "stone",
+   "health": 5,
+   "hitRadius": 0.55,
+   "hitHeight": 0.7,
+   "mat": "stone",
+   "blastOnly": true,
+   "debris": [
+    "#9a8f80",
+    "#756b5f",
+    "#b0875a"
+   ],
+   "breakEvent": "dtl_stone_break",
+   "breakClips": [
+    "v3-rock-break-a",
+    "v3-rock-break-b"
+   ],
+   "scorch": 0.5,
+   "debrisCount": 18,
+   "id": "SD1_StoneA",
+   "node": "DV2_SD1_StoneA_StoneA",
+   "notes": "120 tris"
+  },
+  {
+   "kind": "stone",
+   "health": 5,
+   "hitRadius": 0.35,
+   "hitHeight": 0.5,
+   "mat": "stone",
+   "blastOnly": true,
+   "debris": [
+    "#9a8f80",
+    "#756b5f",
+    "#b0875a"
+   ],
+   "breakEvent": "dtl_stone_break",
+   "breakClips": [
+    "v3-rock-break-a",
+    "v3-rock-break-b"
+   ],
+   "scorch": 0.5,
+   "debrisCount": 18,
+   "id": "SD1_StoneB",
+   "node": "DV2_SD1_StoneB_StoneB",
+   "notes": "120 tris"
+  },
+  {
+   "kind": "stone",
+   "health": 5,
+   "hitRadius": 0.5,
+   "hitHeight": 0.36,
+   "mat": "stone",
+   "blastOnly": true,
+   "debris": [
+    "#9a8f80",
+    "#756b5f",
+    "#b0875a"
+   ],
+   "breakEvent": "dtl_stone_break",
+   "breakClips": [
+    "v3-rock-break-a",
+    "v3-rock-break-b"
+   ],
+   "scorch": 0.5,
+   "debrisCount": 18,
+   "id": "SD1_StoneC",
+   "node": "DV2_SD1_StoneC_StoneC",
+   "notes": "120 tris"
+  },
+  {
+   "kind": "shrub",
+   "health": 1,
+   "hitRadius": 0.4,
+   "hitHeight": 0.6,
+   "mat": "plant",
+   "debris": [
+    "#7b8a44",
+    "#5d6a33",
+    "#8e9a4a"
+   ],
+   "breakEvent": "dtl_shrub_break",
+   "breakClips": [
+    "s3_cactus_b",
+    "sd_debris_wood_c"
+   ],
+   "scorch": 0.35,
+   "debrisCount": 12,
+   "id": "SD1_Shrub",
+   "node": "DV2_SD1_Shrub_Shrub",
+   "notes": "184 tris"
+  }
+ ]
+}

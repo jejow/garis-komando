@@ -1,0 +1,6272 @@
+{
+"total": 74.97,
+"pages": [
+{
+"id": "c0",
+"kind": "title_card",
+"t0": 0.0,
+"t1": 6.2,
+"panels": [
+{
+"id": "C0A",
+"render": "card",
+"t0": 0.0,
+"dur": 6.2,
+"trans": "fade",
+"transDur": 0.3,
+"poly": [],
+"rect": [
+0.0,
+0.0,
+1920.0,
+1080.0
+],
+"hasCam": false,
+"c0": {
+"pos": [
+0,
+0,
+0
+],
+"fwd": [
+0,
+0,
+1
+],
+"up": [
+0,
+1,
+0
+],
+"fov": 40.0
+},
+"c1": {
+"pos": [
+0,
+0,
+0
+],
+"fwd": [
+0,
+0,
+1
+],
+"up": [
+0,
+1,
+0
+],
+"fov": 40.0
+},
+"ease": "",
+"actors": [],
+"stickers": [],
+"captions": [
+"SECTOR: TOTALLY NOT ZED (BUT CLOSE ENOUGH)",
+"COORDINATES: ???",
+"30 YEARS LATER..."
+],
+"screen": "",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 0,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"typewriter",
+"typewriter_return_bell",
+"typewriter",
+"typewriter_return_bell",
+"panel_slide_whoosh",
+"typewriter",
+"robot_snore"
+],
+"sfxT": [
+0.0,
+2.52,
+0.0,
+3.8,
+4.05,
+0.0,
+5.15
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+}
+]
+},
+{
+"id": "p01",
+"kind": "comic_page",
+"t0": 6.2,
+"t1": 11.0,
+"panels": [
+{
+"id": "P01A",
+"render": "3d",
+"t0": 6.2,
+"dur": 1.4,
+"trans": "page_turn",
+"transDur": 0.45,
+"poly": [
+48.0,
+42.0,
+1872.0,
+42.0,
+1872.0,
+435.2,
+48.0,
+570.7
+],
+"rect": [
+48.0,
+42.0,
+1824.0,
+529.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+21.981,
+8.0,
+26.49293
+],
+"fwd": [
+-0.52702,
+-0.10453,
+-0.8434
+],
+"up": [
+-0.05539,
+0.99452,
+-0.08865
+],
+"fov": 24.543
+},
+"c1": {
+"pos": [
+19.86132,
+8.0,
+23.10074
+],
+"fwd": [
+-0.52702,
+-0.10453,
+-0.8434
+],
+"up": [
+-0.05539,
+0.99452,
+-0.08865
+],
+"fov": 24.543
+},
+"ease": "ease-out",
+"actors": [
+{
+"robot": "alan",
+"pos": [
+-2.6,
+0.0,
+2.5
+],
+"yaw": -160.0,
+"clip": "ic_lie_hungover",
+"clipTime": 0.0,
+"clipStart": -999.0,
+"bsN": [],
+"bsV": [],
+"emis": 1.0,
+"prop": "",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+},
+{
+"robot": "brad",
+"pos": [
+1.5,
+0.0,
+0.5
+],
+"yaw": -100.0,
+"clip": "ic_lie_hungover",
+"clipTime": 0.0,
+"clipStart": -999.0,
+"bsN": [],
+"bsV": [],
+"emis": 1.0,
+"prop": "",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 1,
+"pileBrad": 1,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": true,
+"sfxN": [
+"comic_page_turn",
+"sand_gust_a",
+"cans_tumble_small"
+],
+"sfxT": [
+-0.25,
+0.05,
+0.9
+],
+"sunDiscs": [
+14.0,
+3.6,
+2.6,
+23.0,
+5.4,
+1.5
+],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P01B",
+"render": "3d",
+"t0": 7.6,
+"dur": 0.45,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+597.3,
+1038.0,
+48.0,
+1038.0,
+48.0,
+594.8,
+646.9,
+550.3
+],
+"rect": [
+48.0,
+550.0,
+599.0,
+488.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+-1.38272,
+0.72,
+5.90369
+],
+"fwd": [
+-0.47299,
+-0.03506,
+-0.88037
+],
+"up": [
+-0.0166,
+0.99939,
+-0.03089
+],
+"fov": 55.285
+},
+"c1": {
+"pos": [
+-1.42468,
+0.75,
+5.9309
+],
+"fwd": [
+-0.46635,
+-0.03951,
+-0.88372
+],
+"up": [
+-0.01844,
+0.99922,
+-0.03494
+],
+"fov": 55.285
+},
+"ease": "ease-out",
+"actors": [
+{
+"robot": "alan",
+"pos": [
+-2.6,
+0.0,
+2.5
+],
+"yaw": -160.0,
+"clip": "ic_lie_hungover",
+"clipTime": 1.5,
+"clipStart": -1.5,
+"bsN": [],
+"bsV": [],
+"emis": 1.0,
+"prop": "",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+},
+{
+"robot": "brad",
+"pos": [
+1.5,
+0.0,
+0.5
+],
+"yaw": -100.0,
+"clip": "ic_lie_hungover",
+"clipTime": 0.0,
+"clipStart": -999.0,
+"bsN": [],
+"bsV": [],
+"emis": 1.0,
+"prop": "",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": true,
+"pileAlan": 1,
+"pileBrad": 1,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_b",
+"shuttle_alarm_beep_loop",
+"cans_tumble_small"
+],
+"sfxT": [
+0.0,
+0.05,
+0.25
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P01S",
+"render": "flat",
+"t0": 8.05,
+"dur": 0.35,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+898.8,
+1038.0,
+621.4,
+1038.0,
+671.2,
+548.5,
+959.4,
+527.1
+],
+"rect": [
+621.0,
+527.0,
+339.0,
+511.0
+],
+"hasCam": false,
+"c0": {
+"pos": [
+0,
+0,
+0
+],
+"fwd": [
+0,
+0,
+1
+],
+"up": [
+0,
+1,
+0
+],
+"fov": 40.0
+},
+"c1": {
+"pos": [
+0,
+0,
+0
+],
+"fwd": [
+0,
+0,
+1
+],
+"up": [
+0,
+1,
+0
+],
+"fov": 40.0
+},
+"ease": "",
+"actors": [],
+"stickers": [
+{
+"kind": "sfx",
+"text": "BEEP!",
+"at": 0.0,
+"uv": [
+0.5,
+0.3
+],
+"rot": -10.0,
+"size": 84.0,
+"fill": "red",
+"tail": [
+-1.0,
+-1.0
+]
+},
+{
+"kind": "sfx",
+"text": "BEEP!",
+"at": 0.18,
+"uv": [
+0.52,
+0.66
+],
+"rot": 8.0,
+"size": 84.0,
+"fill": "red",
+"tail": [
+-1.0,
+-1.0
+]
+}
+],
+"captions": [],
+"screen": "",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 0,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "halftone",
+"c1": [
+250.0,
+202.0,
+46.0
+],
+"c2": [
+248.0,
+142.0,
+42.0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 20.0,
+"dot": 14.0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": "bottom-right"
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_c",
+"alarm_beep_one",
+"alarm_beep_one"
+],
+"sfxT": [
+0.0,
+0.0,
+0.18
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P01C",
+"render": "3d",
+"t0": 8.4,
+"dur": 2.6,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+1872.0,
+459.3,
+1872.0,
+1038.0,
+923.0,
+1038.0,
+983.8,
+525.3
+],
+"rect": [
+923.0,
+459.0,
+949.0,
+579.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+0.50265,
+1.68718,
+6.35554
+],
+"fwd": [
+-0.72174,
+-0.17323,
+-0.67014
+],
+"up": [
+-0.12694,
+0.98488,
+-0.11787
+],
+"fov": 42.832
+},
+"c1": {
+"pos": [
+0.50265,
+1.68718,
+6.35554
+],
+"fwd": [
+-0.72174,
+-0.17323,
+-0.67014
+],
+"up": [
+-0.12694,
+0.98488,
+-0.11787
+],
+"fov": 42.832
+},
+"ease": "",
+"actors": [
+{
+"robot": "alan",
+"pos": [
+-2.6,
+0.0,
+2.5
+],
+"yaw": -160.0,
+"clip": "ic_wake_burst",
+"clipTime": 1.25,
+"clipStart": 0.0,
+"bsN": [
+"Squint"
+],
+"bsV": [
+0.5
+],
+"emis": 1.0,
+"prop": "",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [
+{
+"kind": "sfx",
+"text": "CRASH!",
+"at": 0.0,
+"uv": [
+0.8,
+0.22
+],
+"rot": -12.0,
+"size": 104.0,
+"fill": "yellow",
+"tail": [
+-1.0,
+-1.0
+]
+}
+],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": true,
+"pileAlan": 2,
+"pileBrad": 1,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_a",
+"can_avalanche",
+"robot_servo_a"
+],
+"sfxT": [
+0.0,
+0.0,
+0.25
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+}
+]
+},
+{
+"id": "p02",
+"kind": "comic_page",
+"t0": 11.0,
+"t1": 17.45,
+"panels": [
+{
+"id": "P02A",
+"render": "3d",
+"t0": 11.0,
+"dur": 1.35,
+"trans": "page_turn",
+"transDur": 0.45,
+"poly": [
+48.0,
+42.0,
+1297.0,
+42.0,
+1237.4,
+544.3,
+48.0,
+603.1
+],
+"rect": [
+48.0,
+42.0,
+1249.0,
+562.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+-0.09025,
+8.10059,
+-6.22896
+],
+"fwd": [
+-0.55074,
+-0.77189,
+0.31759
+],
+"up": [
+-0.66868,
+0.63575,
+0.3856
+],
+"fov": 28.407
+},
+"c1": {
+"pos": [
+-0.09025,
+8.10059,
+-6.22896
+],
+"fwd": [
+-0.57262,
+-0.75459,
+0.32048
+],
+"up": [
+-0.65848,
+0.6562,
+0.36853
+],
+"fov": 28.407
+},
+"ease": "ease-out",
+"actors": [
+{
+"robot": "alan",
+"pos": [
+-4.93022,
+0.98,
+-5.67286
+],
+"yaw": 135.0,
+"clip": "ic_slap_console",
+"clipTime": 0.542,
+"clipStart": -0.325,
+"bsN": [
+"Worried"
+],
+"bsV": [
+0.6
+],
+"emis": 1.0,
+"prop": "",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+},
+{
+"robot": "brad",
+"pos": [
+1.5,
+0.0,
+0.5
+],
+"yaw": -100.0,
+"clip": "ic_lie_hungover",
+"clipTime": 0.0,
+"clipStart": -999.0,
+"bsN": [],
+"bsV": [],
+"emis": 1.0,
+"prop": "",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [
+{
+"kind": "sfx",
+"text": "CLANK!",
+"at": 0.05,
+"uv": [
+0.382,
+0.214
+],
+"rot": -8.0,
+"size": 88.0,
+"fill": "yellow",
+"tail": [
+-1.0,
+-1.0
+]
+}
+],
+"captions": [],
+"screen": "time_asleep",
+"screenText": "",
+"alarm": true,
+"pileAlan": 0,
+"pileBrad": 1,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 70.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"comic_page_turn",
+"step_robot_sand_01",
+"metal_clank_a",
+"metal_clank_b",
+"cans_tumble_small"
+],
+"sfxT": [
+-0.25,
+-0.45,
+-0.24,
+0.03,
+0.95
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P02B",
+"render": "3d",
+"t0": 12.35,
+"dur": 2.45,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+1321.2,
+42.0,
+1872.0,
+42.0,
+1872.0,
+512.8,
+1261.7,
+543.0
+],
+"rect": [
+1261.0,
+42.0,
+611.0,
+501.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+-6.01366,
+2.95303,
+-3.48634
+],
+"fwd": [
+0.65599,
+-0.37331,
+-0.65599
+],
+"up": [
+0.26397,
+0.92771,
+-0.26397
+],
+"fov": 45.73
+},
+"c1": {
+"pos": [
+-5.94806,
+2.9157,
+-3.55194
+],
+"fwd": [
+0.65599,
+-0.37331,
+-0.65599
+],
+"up": [
+0.26397,
+0.92771,
+-0.26397
+],
+"fov": 45.73
+},
+"ease": "ease-out",
+"actors": [],
+"stickers": [],
+"captions": [],
+"screen": "time_asleep",
+"screenText": "TIME ASLEEP / 30 / YEARS",
+"alarm": true,
+"pileAlan": 0,
+"pileBrad": 1,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 70.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_b",
+"alert_blip"
+],
+"sfxT": [
+0.0,
+0.05
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P02C",
+"render": "3d",
+"t0": 14.8,
+"dur": 0.5,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+520.4,
+1038.0,
+48.0,
+1038.0,
+48.0,
+627.2,
+579.6,
+600.8
+],
+"rect": [
+48.0,
+600.0,
+532.0,
+438.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+-5.5724,
+4.04133,
+-3.70101
+],
+"fwd": [
+0.13298,
+-0.77951,
+-0.61211
+],
+"up": [
+0.16549,
+0.62639,
+-0.76174
+],
+"fov": 36.456
+},
+"c1": {
+"pos": [
+-5.5724,
+4.04133,
+-3.70101
+],
+"fwd": [
+0.13298,
+-0.77951,
+-0.61211
+],
+"up": [
+0.16549,
+0.62639,
+-0.76174
+],
+"fov": 36.456
+},
+"ease": "",
+"actors": [
+{
+"robot": "alan",
+"pos": [
+-4.93022,
+0.98,
+-5.67286
+],
+"yaw": 135.0,
+"clip": "ic_press_button",
+"clipTime": 0.208,
+"clipStart": -0.3983333333333333,
+"bsN": [
+"Wide"
+],
+"bsV": [
+0.5
+],
+"emis": 1.0,
+"prop": "",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [
+{
+"kind": "sfx",
+"text": "CLICK!",
+"at": 0.06,
+"uv": [
+0.753,
+0.773
+],
+"rot": 10.0,
+"size": 78.0,
+"fill": "white",
+"tail": [
+-1.0,
+-1.0
+]
+}
+],
+"captions": [],
+"screen": "time_asleep",
+"screenText": "",
+"alarm": true,
+"pileAlan": 0,
+"pileBrad": 1,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 70.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_c",
+"console_button"
+],
+"sfxT": [
+0.0,
+0.06
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P02D",
+"render": "3d",
+"t0": 15.3,
+"dur": 2.15,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+1872.0,
+536.9,
+1872.0,
+1038.0,
+544.6,
+1038.0,
+604.0,
+599.6
+],
+"rect": [
+544.0,
+536.0,
+1328.0,
+502.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+-6.01366,
+2.95303,
+-3.48634
+],
+"fwd": [
+0.66802,
+-0.32787,
+-0.66802
+],
+"up": [
+0.18195,
+0.94242,
+-0.2806
+],
+"fov": 19.308
+},
+"c1": {
+"pos": [
+-5.94685,
+2.92024,
+-3.55315
+],
+"fwd": [
+0.66802,
+-0.32787,
+-0.66802
+],
+"up": [
+0.18195,
+0.94242,
+-0.2806
+],
+"fov": 19.308
+},
+"ease": "ease-out",
+"actors": [],
+"stickers": [
+{
+"kind": "sfx",
+"text": "PING!",
+"at": 0.297,
+"uv": [
+0.09,
+0.5
+],
+"rot": -14.0,
+"size": 58.0,
+"fill": "white",
+"tail": [
+-1.0,
+-1.0
+]
+},
+{
+"kind": "sfx",
+"text": "PING!",
+"at": 0.519,
+"uv": [
+0.9,
+0.24
+],
+"rot": 12.0,
+"size": 58.0,
+"fill": "white",
+"tail": [
+-1.0,
+-1.0
+]
+},
+{
+"kind": "sfx",
+"text": "PING!",
+"at": 0.743,
+"uv": [
+0.88,
+0.8
+],
+"rot": -6.0,
+"size": 58.0,
+"fill": "white",
+"tail": [
+-1.0,
+-1.0
+]
+}
+],
+"captions": [],
+"screen": "messages",
+"screenText": "10,000 MISSED MESSAGES / FROM: ZOD - WHERE ARE YOU, YOU RUSTY BUCKETS?! / FROM: ZOD - ANSWER ME!!!",
+"alarm": true,
+"pileAlan": 0,
+"pileBrad": 1,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 70.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_a",
+"message_flood"
+],
+"sfxT": [
+0.0,
+0.05
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+}
+]
+},
+{
+"id": "p03",
+"kind": "comic_page",
+"t0": 17.45,
+"t1": 27.1,
+"panels": [
+{
+"id": "P03A",
+"render": "cutout",
+"t0": 17.45,
+"dur": 1.7,
+"trans": "page_turn",
+"transDur": 0.45,
+"poly": [
+48.0,
+42.0,
+692.2,
+42.0,
+523.4,
+1038.0,
+48.0,
+1038.0
+],
+"rect": [
+48.0,
+42.0,
+645.0,
+996.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+2.46583,
+1.85746,
+12.3524
+],
+"fwd": [
+-0.64982,
+-0.09219,
+-0.75447
+],
+"up": [
+-0.06016,
+0.99574,
+-0.06985
+],
+"fov": 58.14
+},
+"c1": {
+"pos": [
+2.38764,
+1.84637,
+12.26161
+],
+"fwd": [
+-0.64982,
+-0.09219,
+-0.75447
+],
+"up": [
+-0.06016,
+0.99574,
+-0.06985
+],
+"fov": 58.14
+},
+"ease": "ease-out",
+"actors": [
+{
+"robot": "alan",
+"pos": [
+-0.0,
+0.0,
+9.0
+],
+"yaw": -155.0,
+"clip": "ic_unconvinced",
+"clipTime": 0.25,
+"clipStart": -999.0,
+"bsN": [
+"Wide"
+],
+"bsV": [
+1.0
+],
+"emis": 1.4,
+"prop": "",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [
+{
+"kind": "burst",
+"text": "!!",
+"at": 0.3,
+"uv": [
+0.78,
+0.17
+],
+"rot": 8.0,
+"size": 130.0,
+"fill": "white",
+"tail": [
+-1.0,
+-1.0
+]
+}
+],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 0,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "sunburst",
+"c1": [
+42.0,
+98.0,
+200.0
+],
+"c2": [
+96.0,
+160.0,
+236.0
+],
+"centre": [
+0.5,
+0.42
+],
+"rays": 22.0,
+"dot": 14.0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"comic_page_turn",
+"robot_servo_b",
+"eye_power_on"
+],
+"sfxT": [
+-0.25,
+0.05,
+0.28
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P03B",
+"render": "3d",
+"t0": 19.15,
+"dur": 3.0,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+716.6,
+42.0,
+1872.0,
+42.0,
+1872.0,
+432.8,
+640.0,
+493.8
+],
+"rect": [
+640.0,
+42.0,
+1232.0,
+452.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+3.53999,
+1.62933,
+11.07628
+],
+"fwd": [
+-0.47347,
+-0.03392,
+-0.88016
+],
+"up": [
+-0.01607,
+0.99942,
+-0.02987
+],
+"fov": 21.37
+},
+"c1": {
+"pos": [
+3.91459,
+1.64933,
+12.00346
+],
+"fwd": [
+-0.46502,
+-0.03272,
+-0.88469
+],
+"up": [
+-0.01522,
+0.99946,
+-0.02896
+],
+"fov": 21.37
+},
+"ease": "ease-out",
+"actors": [
+{
+"robot": "brad",
+"pos": [
+-0.4,
+0.0,
+1.4
+],
+"yaw": -150.0,
+"clip": "ic_stand_can_mug",
+"clipTime": 0.417,
+"clipStart": 0.0,
+"bsN": [
+"Half"
+],
+"bsV": [
+1.0
+],
+"emis": 1.0,
+"prop": "IC_FuelCan on CanGrip_R (zero local position / rotation)",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 1,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_b",
+"cans_tumble_small",
+"step_robot_sand_01",
+"step_robot_sand_02",
+"step_robot_sand_03",
+"step_robot_sand_04"
+],
+"sfxT": [
+0.0,
+0.0,
+0.7,
+1.1,
+1.5,
+1.9
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P03C",
+"render": "3d",
+"t0": 22.15,
+"dur": 2.5,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+1238.8,
+1038.0,
+547.8,
+1038.0,
+635.9,
+518.1,
+1304.4,
+485.0
+],
+"rect": [
+547.0,
+485.0,
+758.0,
+553.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+4.69971,
+1.1756,
+5.13043
+],
+"fwd": [
+-0.84962,
+0.02209,
+-0.52694
+],
+"up": [
+0.01878,
+0.99976,
+0.01164
+],
+"fov": 36.35
+},
+"c1": {
+"pos": [
+4.52979,
+1.18002,
+5.02504
+],
+"fwd": [
+-0.84962,
+0.02209,
+-0.52694
+],
+"up": [
+0.01878,
+0.99976,
+0.01164
+],
+"fov": 36.35
+},
+"ease": "ease-out",
+"actors": [
+{
+"robot": "brad",
+"pos": [
+-0.4,
+0.0,
+1.4
+],
+"yaw": -150.0,
+"clip": "ic_can_gesture",
+"clipTime": 0.292,
+"clipStart": -1.3083333333333333,
+"bsN": [
+"Half"
+],
+"bsV": [
+1.0
+],
+"emis": 1.0,
+"prop": "IC_FuelCan on CanGrip_R (zero local position / rotation)",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 1,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_c",
+"robot_servo_a",
+"visor_blink"
+],
+"sfxT": [
+0.0,
+0.3,
+1.6
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P03D",
+"render": "cutout",
+"t0": 24.65,
+"dur": 2.45,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+1872.0,
+456.9,
+1872.0,
+1038.0,
+1263.0,
+1038.0,
+1328.8,
+483.8
+],
+"rect": [
+1263.0,
+456.0,
+609.0,
+582.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+1.19969,
+2.13817,
+15.73451
+],
+"fwd": [
+-0.22355,
+-0.09398,
+-0.97015
+],
+"up": [
+-0.0211,
+0.99557,
+-0.09158
+],
+"fov": 37.97
+},
+"c1": {
+"pos": [
+1.19969,
+2.13817,
+15.73451
+],
+"fwd": [
+-0.22355,
+-0.09398,
+-0.97015
+],
+"up": [
+-0.0211,
+0.99557,
+-0.09158
+],
+"fov": 37.97
+},
+"ease": "",
+"actors": [
+{
+"robot": "alan",
+"pos": [
+-0.0,
+0.0,
+9.0
+],
+"yaw": -155.0,
+"clip": "ic_head_scratch",
+"clipTime": 0.75,
+"clipStart": -999.0,
+"bsN": [
+"Worried"
+],
+"bsV": [
+0.5
+],
+"emis": 1.0,
+"prop": "",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [
+{
+"kind": "burst",
+"text": "?",
+"at": 0.1,
+"uv": [
+0.8,
+0.2
+],
+"rot": -6.0,
+"size": 130.0,
+"fill": "white",
+"tail": [
+-1.0,
+-1.0
+]
+}
+],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 0,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "halftone",
+"c1": [
+250.0,
+202.0,
+46.0
+],
+"c2": [
+248.0,
+142.0,
+42.0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 20.0,
+"dot": 16.0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": "top-left"
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_a",
+"robot_servo_b"
+],
+"sfxT": [
+0.0,
+0.02
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+}
+]
+},
+{
+"id": "p04",
+"kind": "comic_page",
+"t0": 27.1,
+"t1": 42.85,
+"panels": [
+{
+"id": "P04A",
+"render": "3d",
+"t0": 27.1,
+"dur": 3.9,
+"trans": "page_turn",
+"transDur": 0.45,
+"poly": [
+48.0,
+42.0,
+1145.8,
+42.0,
+1187.2,
+531.5,
+48.0,
+463.8
+],
+"rect": [
+48.0,
+42.0,
+1140.0,
+490.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+2.41374,
+1.92731,
+11.57619
+],
+"fwd": [
+-0.33846,
+-0.05063,
+-0.93962
+],
+"up": [
+-0.01716,
+0.99872,
+-0.04763
+],
+"fov": 24.93
+},
+"c1": {
+"pos": [
+2.41374,
+1.92731,
+11.57619
+],
+"fwd": [
+-0.33846,
+-0.05063,
+-0.93962
+],
+"up": [
+-0.01716,
+0.99872,
+-0.04763
+],
+"fov": 24.93
+},
+"ease": "",
+"actors": [
+{
+"robot": "brad",
+"pos": [
+-0.4,
+0.0,
+1.4
+],
+"yaw": -150.0,
+"clip": "ic_stand_can_mug",
+"clipTime": 0.833,
+"clipStart": 0.0,
+"bsN": [
+"Half"
+],
+"bsV": [
+1.0
+],
+"emis": 1.0,
+"prop": "IC_FuelCan on CanGrip_R (zero local position / rotation)",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+},
+{
+"robot": "alan",
+"pos": [
+-1.07763,
+0.0,
+2.42631
+],
+"yaw": -165.0,
+"clip": "ic_unconvinced",
+"clipTime": 1.25,
+"clipStart": 0.0,
+"bsN": [
+"Wide"
+],
+"bsV": [
+0.4
+],
+"emis": 1.0,
+"prop": "",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 1,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"comic_page_turn",
+"visor_blink"
+],
+"sfxT": [
+-0.07,
+3.55
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P04B",
+"render": "cutout",
+"t0": 31.0,
+"dur": 2.5,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+1169.8,
+42.0,
+1872.0,
+42.0,
+1872.0,
+572.2,
+1211.4,
+532.9
+],
+"rect": [
+1169.0,
+42.0,
+703.0,
+531.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+2.58282,
+1.99754,
+11.88979
+],
+"fwd": [
+-0.71496,
+0.06242,
+-0.69638
+],
+"up": [
+0.04472,
+0.99805,
+0.04355
+],
+"fov": 30.424
+},
+"c1": {
+"pos": [
+2.47677,
+2.0068,
+11.78649
+],
+"fwd": [
+-0.71496,
+0.06242,
+-0.69638
+],
+"up": [
+0.04472,
+0.99805,
+0.04355
+],
+"fov": 30.424
+},
+"ease": "ease-out",
+"actors": [
+{
+"robot": "alan",
+"pos": [
+-0.0,
+0.0,
+9.0
+],
+"yaw": -155.0,
+"clip": "ic_unconvinced",
+"clipTime": 0.417,
+"clipStart": -999.0,
+"bsN": [
+"Worried"
+],
+"bsV": [
+1.0
+],
+"emis": 1.15,
+"prop": "",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 0,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "speedlines",
+"c1": [
+42.0,
+98.0,
+200.0
+],
+"c2": [
+255.0,
+255.0,
+255.0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 20.0,
+"dot": 14.0,
+"vanish": [
+0.5,
+0.45
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_b",
+"eye_power_on"
+],
+"sfxT": [
+0.0,
+0.02
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P04C",
+"render": "3d",
+"t0": 33.5,
+"dur": 4.25,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+640.2,
+1038.0,
+48.0,
+1038.0,
+48.0,
+487.8,
+596.3,
+520.4
+],
+"rect": [
+48.0,
+487.0,
+593.0,
+551.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+0.34733,
+1.76595,
+6.9955
+],
+"fwd": [
+-0.24243,
+-0.07066,
+-0.96759
+],
+"up": [
+-0.01717,
+0.9975,
+-0.06854
+],
+"fov": 51.083
+},
+"c1": {
+"pos": [
+0.34733,
+1.76595,
+6.9955
+],
+"fwd": [
+-0.24243,
+-0.07066,
+-0.96759
+],
+"up": [
+-0.01717,
+0.9975,
+-0.06854
+],
+"fov": 51.083
+},
+"ease": "",
+"actors": [
+{
+"robot": "brad",
+"pos": [
+-0.4,
+0.0,
+1.4
+],
+"yaw": -150.0,
+"clip": "ic_pat_shoulder",
+"clipTime": 0.458,
+"clipStart": 0.0,
+"bsN": [
+"Half"
+],
+"bsV": [
+1.0
+],
+"emis": 1.0,
+"prop": "IC_FuelCan on CanGrip_R (zero local position / rotation)",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+},
+{
+"robot": "alan",
+"pos": [
+-1.07763,
+0.0,
+2.42631
+],
+"yaw": -165.0,
+"clip": "ic_unconvinced",
+"clipTime": 0.25,
+"clipStart": 0.0,
+"bsN": [
+"Worried"
+],
+"bsV": [
+1.0
+],
+"emis": 1.0,
+"prop": "",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [
+{
+"kind": "sfx",
+"text": "CLANK!",
+"at": 0.455,
+"uv": [
+0.507,
+0.245
+],
+"rot": -10.0,
+"size": 78.0,
+"fill": "yellow",
+"tail": [
+-1.0,
+-1.0
+]
+}
+],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 1,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_c",
+"metal_clank_a",
+"metal_clank_a"
+],
+"sfxT": [
+0.0,
+0.45,
+0.7
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P04D",
+"render": "cutout",
+"t0": 37.75,
+"dur": 3.85,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+1077.3,
+1038.0,
+664.2,
+1038.0,
+620.5,
+521.9,
+1126.7,
+551.9
+],
+"rect": [
+620.0,
+521.0,
+507.0,
+517.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+1.40051,
+1.88756,
+14.83406
+],
+"fwd": [
+-0.24087,
+-0.08042,
+-0.96722
+],
+"up": [
+-0.01943,
+0.99676,
+-0.07804
+],
+"fov": 40.316
+},
+"c1": {
+"pos": [
+1.34327,
+1.86844,
+14.60419
+],
+"fwd": [
+-0.24087,
+-0.08042,
+-0.96722
+],
+"up": [
+-0.01943,
+0.99676,
+-0.07804
+],
+"fov": 40.316
+},
+"ease": "ease-out",
+"actors": [
+{
+"robot": "brad",
+"pos": [
+-0.0,
+0.0,
+9.0
+],
+"yaw": -155.0,
+"clip": "ic_can_toast",
+"clipTime": 0.583,
+"clipStart": -999.0,
+"bsN": [
+"Half"
+],
+"bsV": [
+1.0
+],
+"emis": 1.0,
+"prop": "IC_FuelCan on CanGrip_R (zero local position / rotation)",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 0,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "sunburst",
+"c1": [
+250.0,
+202.0,
+46.0
+],
+"c2": [
+248.0,
+142.0,
+42.0
+],
+"centre": [
+0.5,
+0.35
+],
+"rays": 20.0,
+"dot": 14.0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_a",
+"robot_servo_a"
+],
+"sfxT": [
+0.0,
+0.1
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P04E",
+"render": "3d",
+"t0": 41.6,
+"dur": 1.25,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+1872.0,
+596.2,
+1872.0,
+1038.0,
+1101.4,
+1038.0,
+1150.7,
+553.4
+],
+"rect": [
+1101.0,
+553.0,
+771.0,
+485.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+2.77015,
+1.75,
+6.56526
+],
+"fwd": [
+-0.71557,
+-0.04415,
+-0.69715
+],
+"up": [
+-0.03162,
+0.99903,
+-0.03081
+],
+"fov": 35.854
+},
+"c1": {
+"pos": [
+2.77015,
+1.75,
+6.56526
+],
+"fwd": [
+-0.71557,
+-0.04415,
+-0.69715
+],
+"up": [
+-0.03162,
+0.99903,
+-0.03081
+],
+"fov": 35.854
+},
+"ease": "",
+"actors": [
+{
+"robot": "alan",
+"pos": [
+-1.34641,
+0.0,
+0.56077
+],
+"yaw": 55.36,
+"clip": "ic_unconvinced",
+"clipTime": 0.25,
+"clipStart": 0.0,
+"bsN": [
+"Worried"
+],
+"bsV": [
+1.0
+],
+"emis": 1.0,
+"prop": "",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+},
+{
+"robot": "brad",
+"pos": [
+-4.89462,
+0.0,
+0.41861
+],
+"yaw": 25.15,
+"clip": "walking",
+"clipTime": 0.333,
+"clipStart": 0.0,
+"bsN": [
+"Half"
+],
+"bsV": [
+1.0
+],
+"emis": 1.0,
+"prop": "IC_FuelCan on CanGrip_R (zero local position / rotation)",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 1,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_b",
+"step_robot_sand_01",
+"step_robot_sand_02",
+"step_robot_sand_03"
+],
+"sfxT": [
+0.0,
+0.0,
+0.38,
+0.76
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+}
+]
+},
+{
+"id": "p05",
+"kind": "comic_page",
+"t0": 42.85,
+"t1": 52.62,
+"panels": [
+{
+"id": "P05A",
+"render": "3d",
+"t0": 42.85,
+"dur": 3.8,
+"trans": "page_turn",
+"transDur": 0.45,
+"poly": [
+48.0,
+42.0,
+1206.2,
+42.0,
+1079.6,
+1038.0,
+48.0,
+1038.0
+],
+"rect": [
+48.0,
+42.0,
+1159.0,
+996.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+-2.67075,
+3.97414,
+-6.7562
+],
+"fwd": [
+-0.67932,
+-0.26935,
+0.68262
+],
+"up": [
+-0.19,
+0.96304,
+0.19092
+],
+"fov": 47.687
+},
+"c1": {
+"pos": [
+-2.67075,
+3.97414,
+-6.7562
+],
+"fwd": [
+-0.67932,
+-0.26935,
+0.68262
+],
+"up": [
+-0.19,
+0.96304,
+0.19092
+],
+"fov": 47.687
+},
+"ease": "",
+"actors": [
+{
+"robot": "alan",
+"pos": [
+-7.11518,
+1.299,
+-3.54447
+],
+"yaw": -45.0,
+"clip": "ic_seat_bounce_eager",
+"clipTime": 0.167,
+"clipStart": 0.5,
+"bsN": [
+"Wide"
+],
+"bsV": [
+0.7
+],
+"emis": 1.0,
+"prop": "",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+},
+{
+"robot": "brad",
+"pos": [
+-5.95553,
+1.299,
+-2.38482
+],
+"yaw": -45.0,
+"clip": "ic_seat_lean_back",
+"clipTime": 1.25,
+"clipStart": 0.3,
+"bsN": [
+"Half"
+],
+"bsV": [
+1.0
+],
+"emis": 1.0,
+"prop": "IC_FuelCan on CanGrip_R (zero local position / rotation)",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [
+{
+"kind": "sfx",
+"text": "THUD!",
+"at": 0.0,
+"uv": [
+0.14,
+0.2
+],
+"rot": -12.0,
+"size": 66.0,
+"fill": "white",
+"tail": [
+-1.0,
+-1.0
+]
+},
+{
+"kind": "sfx",
+"text": "THUD!",
+"at": 0.1,
+"uv": [
+0.84,
+0.16
+],
+"rot": 10.0,
+"size": 66.0,
+"fill": "white",
+"tail": [
+-1.0,
+-1.0
+]
+}
+],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 0,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 70.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"comic_page_turn",
+"seat_thud_a",
+"seat_thud_b",
+"seat_creak_a",
+"seat_creak_a"
+],
+"sfxT": [
+-0.25,
+0.0,
+0.1,
+1.44,
+2.14
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P05B",
+"render": "cutout",
+"t0": 46.65,
+"dur": 0.75,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+1230.4,
+42.0,
+1872.0,
+42.0,
+1872.0,
+371.9,
+1185.0,
+399.1
+],
+"rect": [
+1185.0,
+42.0,
+687.0,
+358.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+-3.08755,
+3.18553,
+-4.61888
+],
+"fwd": [
+-0.75267,
+-0.00047,
+0.6584
+],
+"up": [
+-0.00035,
+1.0,
+0.00031
+],
+"fov": 21.25
+},
+"c1": {
+"pos": [
+-3.08755,
+3.18553,
+-4.61888
+],
+"fwd": [
+-0.75267,
+-0.00047,
+0.6584
+],
+"up": [
+-0.00035,
+1.0,
+0.00031
+],
+"fov": 21.25
+},
+"ease": "",
+"actors": [
+{
+"robot": "brad",
+"pos": [
+-5.95553,
+1.299,
+-2.38482
+],
+"yaw": -45.0,
+"clip": "ic_seat_arms_crossed",
+"clipTime": 1.0,
+"clipStart": -999.0,
+"bsN": [
+"Line"
+],
+"bsV": [
+1.0
+],
+"emis": 1.1,
+"prop": "IC_FuelCan on CanGrip_R (zero local position / rotation)",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [
+{
+"kind": "bubble",
+"text": "NOPE.",
+"at": 0.185,
+"uv": [
+0.78,
+0.28
+],
+"rot": 0.0,
+"size": 60.0,
+"fill": "yellow",
+"tail": [
+0.417,
+0.614
+]
+}
+],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 0,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 70.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "halftone",
+"c1": [
+70.0,
+172.0,
+96.0
+],
+"c2": [
+40.0,
+120.0,
+64.0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 20.0,
+"dot": 14.0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": "bottom-left"
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_b",
+"visor_blink"
+],
+"sfxT": [
+0.0,
+0.0
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P05C",
+"render": "3d",
+"t0": 47.4,
+"dur": 5.22,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+1872.0,
+395.9,
+1872.0,
+1038.0,
+1103.8,
+1038.0,
+1181.9,
+423.2
+],
+"rect": [
+1103.0,
+395.0,
+769.0,
+643.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+-3.97675,
+3.71141,
+-4.89052
+],
+"fwd": [
+-0.75142,
+-0.37515,
+0.5428
+],
+"up": [
+-0.30411,
+0.92696,
+0.21968
+],
+"fov": 53.285
+},
+"c1": {
+"pos": [
+-3.97675,
+3.71141,
+-4.89052
+],
+"fwd": [
+-0.75142,
+-0.37515,
+0.5428
+],
+"up": [
+-0.30411,
+0.92696,
+0.21968
+],
+"fov": 53.285
+},
+"ease": "",
+"actors": [
+{
+"robot": "alan",
+"pos": [
+-7.11518,
+1.299,
+-3.54447
+],
+"yaw": -45.0,
+"clip": "ic_seat_arms_crossed",
+"clipTime": 1.0,
+"clipStart": -999.0,
+"bsN": [
+"Squint"
+],
+"bsV": [
+0.4
+],
+"emis": 1.0,
+"prop": "",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+},
+{
+"robot": "brad",
+"pos": [
+-5.95553,
+1.299,
+-2.38482
+],
+"yaw": -45.0,
+"clip": "ic_seat_tap_dash",
+"clipTime": 0.417,
+"clipStart": -0.4166666666666667,
+"bsN": [
+"Half"
+],
+"bsV": [
+0.8
+],
+"emis": 1.0,
+"prop": "IC_FuelCan on CanGrip_R (zero local position / rotation)",
+"thenClip": "ic_seat_lean_talk",
+"thenStart": 0.55,
+"thenBlend": 0.2
+}
+],
+"stickers": [
+{
+"kind": "sfx",
+"text": "TAP! TAP!",
+"at": 0.0,
+"uv": [
+0.548,
+0.551
+],
+"rot": -8.0,
+"size": 54.0,
+"fill": "white",
+"tail": [
+-1.0,
+-1.0
+]
+}
+],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 0,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 70.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_c",
+"console_button",
+"console_button"
+],
+"sfxT": [
+0.0,
+0.0,
+0.17
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+}
+]
+},
+{
+"id": "p06",
+"kind": "comic_page",
+"t0": 52.62,
+"t1": 62.97,
+"panels": [
+{
+"id": "P06A",
+"render": "3d",
+"t0": 52.62,
+"dur": 4.33,
+"trans": "page_turn",
+"transDur": 0.45,
+"poly": [
+48.0,
+42.0,
+1060.2,
+42.0,
+1019.7,
+519.7,
+48.0,
+572.6
+],
+"rect": [
+48.0,
+42.0,
+1013.0,
+531.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+-6.24903,
+3.10118,
+-3.25097
+],
+"fwd": [
+0.65336,
+-0.38243,
+-0.65336
+],
+"up": [
+0.27042,
+0.92399,
+-0.27042
+],
+"fov": 30.174
+},
+"c1": {
+"pos": [
+-6.15103,
+3.04382,
+-3.34897
+],
+"fwd": [
+0.65336,
+-0.38243,
+-0.65336
+],
+"up": [
+0.27042,
+0.92399,
+-0.27042
+],
+"fov": 30.174
+},
+"ease": "ease-out",
+"actors": [],
+"stickers": [],
+"captions": [],
+"screen": "smiley",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 1,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 70.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"comic_page_turn",
+"cockpit_hum_loop",
+"assistant_chime",
+"assistant_thinking"
+],
+"sfxT": [
+-0.25,
+0.0,
+0.0,
+0.18
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P06B",
+"render": "3d",
+"t0": 56.95,
+"dur": 1.8,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+1084.2,
+42.0,
+1872.0,
+42.0,
+1872.0,
+473.3,
+1043.9,
+518.4
+],
+"rect": [
+1043.0,
+42.0,
+829.0,
+477.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+-5.89933,
+2.86049,
+-3.60067
+],
+"fwd": [
+0.66417,
+-0.34317,
+-0.66417
+],
+"up": [
+0.24266,
+0.93927,
+-0.24266
+],
+"fov": 19.587
+},
+"c1": {
+"pos": [
+-5.87941,
+2.8502,
+-3.62059
+],
+"fwd": [
+0.66417,
+-0.34317,
+-0.66417
+],
+"up": [
+0.24266,
+0.93927,
+-0.24266
+],
+"fov": 19.587
+},
+"ease": "ease-out",
+"actors": [],
+"stickers": [
+{
+"kind": "burst",
+"text": "!",
+"at": 0.05,
+"uv": [
+0.88,
+0.22
+],
+"rot": 10.0,
+"size": 110.0,
+"fill": "yellow",
+"tail": [
+-1.0,
+-1.0
+]
+}
+],
+"captions": [],
+"screen": "smiley_hazard",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 1,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 70.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_b",
+"alert_blip"
+],
+"sfxT": [
+0.0,
+0.0
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P06C",
+"render": "cutout",
+"t0": 58.75,
+"dur": 0.62,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+518.8,
+1038.0,
+48.0,
+1038.0,
+48.0,
+596.7,
+574.6,
+568.0
+],
+"rect": [
+48.0,
+568.0,
+527.0,
+470.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+-4.0397,
+3.29607,
+-8.61551
+],
+"fwd": [
+-0.46869,
+-0.10002,
+0.87768
+],
+"up": [
+-0.04711,
+0.99499,
+0.08823
+],
+"fov": 35.6
+},
+"c1": {
+"pos": [
+-4.0397,
+3.29607,
+-8.61551
+],
+"fwd": [
+-0.46869,
+-0.10002,
+0.87768
+],
+"up": [
+-0.04711,
+0.99499,
+0.08823
+],
+"fov": 35.6
+},
+"ease": "",
+"actors": [
+{
+"robot": "alan",
+"pos": [
+-7.11518,
+1.299,
+-3.54447
+],
+"yaw": -45.0,
+"clip": "ic_seat_recoil",
+"clipTime": 0.458,
+"clipStart": -999.0,
+"bsN": [
+"Wide"
+],
+"bsV": [
+1.0
+],
+"emis": 1.3,
+"prop": "",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [
+{
+"kind": "bubble",
+"text": "NO!",
+"at": 0.15,
+"uv": [
+0.76,
+0.22
+],
+"rot": 0.0,
+"size": 68.0,
+"fill": "yellow",
+"tail": [
+0.421,
+0.391
+]
+}
+],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 0,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "sunburst",
+"c1": [
+250.0,
+202.0,
+46.0
+],
+"c2": [
+255.0,
+240.0,
+170.0
+],
+"centre": [
+0.45,
+0.45
+],
+"rays": 18.0,
+"dot": 14.0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_c",
+"robot_servo_a",
+"metal_clank_a"
+],
+"sfxT": [
+0.0,
+0.0,
+0.1
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P06D",
+"render": "cutout",
+"t0": 59.37,
+"dur": 1.7,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+1110.2,
+1038.0,
+543.0,
+1038.0,
+598.9,
+566.7,
+1068.1,
+541.1
+],
+"rect": [
+543.0,
+541.0,
+568.0,
+497.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+-1.86281,
+3.9202,
+-6.86678
+],
+"fwd": [
+-0.62099,
+-0.21008,
+0.75514
+],
+"up": [
+-0.13344,
+0.97768,
+0.16226
+],
+"fov": 34.969
+},
+"c1": {
+"pos": [
+-1.86281,
+3.9202,
+-6.86678
+],
+"fwd": [
+-0.62099,
+-0.21008,
+0.75514
+],
+"up": [
+-0.13344,
+0.97768,
+0.16226
+],
+"fov": 34.969
+},
+"ease": "",
+"actors": [
+{
+"robot": "brad",
+"pos": [
+-5.95553,
+1.299,
+-2.38482
+],
+"yaw": -45.0,
+"clip": "ic_seat_lean_back",
+"clipTime": 1.25,
+"clipStart": -999.0,
+"bsN": [
+"Half"
+],
+"bsV": [
+1.0
+],
+"emis": 1.0,
+"prop": "IC_FuelCan on CanGrip_R (zero local position / rotation)",
+"thenClip": "",
+"thenStart": -1.0,
+"thenBlend": 0.2
+}
+],
+"stickers": [
+{
+"kind": "bubble",
+"text": "JUST GO.",
+"at": 0.552,
+"uv": [
+0.58,
+0.175
+],
+"rot": 0.0,
+"size": 54.0,
+"fill": "yellow",
+"tail": [
+0.419,
+0.368
+]
+}
+],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 0,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "halftone",
+"c1": [
+42.0,
+98.0,
+200.0
+],
+"c2": [
+24.0,
+60.0,
+140.0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 20.0,
+"dot": 14.0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": "top-right"
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_a",
+"robot_servo_b"
+],
+"sfxT": [
+0.0,
+0.0
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P06E",
+"render": "cutout",
+"t0": 61.07,
+"dur": 1.9,
+"trans": "pop",
+"transDur": 0.22,
+"poly": [
+1872.0,
+497.4,
+1872.0,
+1038.0,
+1134.2,
+1038.0,
+1092.0,
+539.8
+],
+"rect": [
+1092.0,
+497.0,
+780.0,
+541.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+-6.94201,
+3.10489,
+-5.79694
+],
+"fwd": [
+0.30426,
+-0.36513,
+0.87983
+],
+"up": [
+0.11933,
+0.93096,
+0.34508
+],
+"fov": 34.668
+},
+"c1": {
+"pos": [
+-6.94201,
+3.10489,
+-5.79694
+],
+"fwd": [
+0.30426,
+-0.36513,
+0.87983
+],
+"up": [
+0.11933,
+0.93096,
+0.34508
+],
+"fov": 34.668
+},
+"ease": "",
+"actors": [],
+"stickers": [
+{
+"kind": "sfx",
+"text": "KA-CHUNK!",
+"at": 1.475,
+"uv": [
+0.5,
+0.18
+],
+"rot": -8.0,
+"size": 84.0,
+"fill": "yellow",
+"tail": [
+-1.0,
+-1.0
+]
+}
+],
+"captions": [],
+"screen": "smiley_go",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 0,
+"flames": false,
+"gearUp": false,
+"cabinGreen": true,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 45.0,
+"shPitch": 0.0,
+"bg": {
+"style": "sunburst",
+"c1": [
+70.0,
+172.0,
+96.0
+],
+"c2": [
+160.0,
+236.0,
+120.0
+],
+"centre": [
+0.5,
+0.58
+],
+"rays": 18.0,
+"dot": 14.0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_pop_b",
+"throttle_lever",
+"lever_ka_chunk",
+"cockpit_relay_green",
+"hatch_close_a"
+],
+"sfxT": [
+0.0,
+1.4,
+1.42,
+1.52,
+1.73
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+}
+]
+},
+{
+"id": "p07",
+"kind": "comic_page",
+"t0": 62.97,
+"t1": 68.62,
+"panels": [
+{
+"id": "P07A",
+"render": "3d",
+"t0": 62.97,
+"dur": 2.1,
+"trans": "page_turn",
+"transDur": 0.45,
+"poly": [
+48.0,
+42.0,
+1872.0,
+42.0,
+1872.0,
+399.6,
+48.0,
+616.3
+],
+"rect": [
+48.0,
+42.0,
+1824.0,
+575.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+5.52081,
+0.5,
+9.02082
+],
+"fwd": [
+-0.69958,
+0.14549,
+-0.69958
+],
+"up": [
+0.10288,
+0.98936,
+0.10288
+],
+"fov": 26.604
+},
+"c1": {
+"pos": [
+5.52081,
+0.5,
+9.02082
+],
+"fwd": [
+-0.69958,
+0.14549,
+-0.69958
+],
+"up": [
+0.10288,
+0.98936,
+0.10288
+],
+"fov": 26.604
+},
+"ease": "",
+"actors": [],
+"stickers": [
+{
+"kind": "sfx",
+"text": "WHOOOSH!",
+"at": 0.6,
+"uv": [
+0.74,
+0.2
+],
+"rot": -8.0,
+"size": 104.0,
+"fill": "orange",
+"tail": [
+-1.0,
+-1.0
+]
+}
+],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 0,
+"flames": true,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+1.4,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": -9.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"comic_page_turn",
+"shuttle_engine_start",
+"shuttle_engine_start",
+"shuttle_takeoff_roar",
+"rocket_blast",
+"cans_blast_away"
+],
+"sfxT": [
+-0.25,
+0.0,
+0.48,
+0.55,
+0.6,
+0.7
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P07B",
+"render": "cutout",
+"t0": 65.07,
+"dur": 0.75,
+"trans": "slide",
+"transDur": 0.3,
+"poly": [
+824.9,
+1038.0,
+48.0,
+1038.0,
+48.0,
+640.4,
+918.3,
+537.0
+],
+"rect": [
+48.0,
+537.0,
+871.0,
+501.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+10.1052,
+0.56754,
+10.15656
+],
+"fwd": [
+-0.68288,
+0.37085,
+-0.62939
+],
+"up": [
+0.2727,
+0.92869,
+0.25133
+],
+"fov": 32.958
+},
+"c1": {
+"pos": [
+10.1052,
+0.56754,
+10.15656
+],
+"fwd": [
+-0.68288,
+0.37085,
+-0.62939
+],
+"up": [
+0.2727,
+0.92869,
+0.25133
+],
+"fov": 32.958
+},
+"ease": "",
+"actors": [],
+"stickers": [],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 0,
+"flames": true,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+9.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": -55.0,
+"bg": {
+"style": "speedlines",
+"c1": [
+120.0,
+178.0,
+236.0
+],
+"c2": [
+255.0,
+255.0,
+255.0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 20.0,
+"dot": 14.0,
+"vanish": [
+0.5,
+1.15
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"panel_slide_whoosh",
+"flyby_whoosh"
+],
+"sfxT": [
+0.0,
+0.0
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+},
+{
+"id": "P07C",
+"render": "3d",
+"t0": 65.82,
+"dur": 2.8,
+"trans": "slide",
+"transDur": 0.3,
+"poly": [
+1872.0,
+423.7,
+1872.0,
+1038.0,
+849.4,
+1038.0,
+943.3,
+534.1
+],
+"rect": [
+849.0,
+423.0,
+1023.0,
+615.0
+],
+"hasCam": true,
+"c0": {
+"pos": [
+249.86586,
+-4790.51562,
+686.50079
+],
+"fwd": [
+-0.36153,
+-0.24821,
+-0.89872
+],
+"up": [
+-0.22085,
+0.95928,
+-0.1761
+],
+"fov": 34.361
+},
+"c1": {
+"pos": [
+249.86586,
+-4790.51562,
+686.50079
+],
+"fwd": [
+-0.38791,
+-0.22879,
+-0.89285
+],
+"up": [
+-0.21793,
+0.964,
+-0.15234
+],
+"fov": 34.361
+},
+"ease": "ease-in-out",
+"actors": [],
+"stickers": [
+{
+"kind": "sfx",
+"text": "pomf.",
+"at": 0.695,
+"uv": [
+0.168,
+0.251
+],
+"rot": -4.0,
+"size": 64.0,
+"fill": "white",
+"tail": [
+-1.0,
+-1.0
+]
+}
+],
+"captions": [],
+"screen": "off",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 0,
+"flames": false,
+"gearUp": true,
+"cabinGreen": false,
+"shPos": [
+33.55022,
+-4817.44385,
+390.40649
+],
+"shCanopy": 0.0,
+"shLever": 45.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": true,
+"mound3": false,
+"sfxN": [
+"panel_slide_whoosh",
+"space_flyby",
+"nuke_far_pomf"
+],
+"sfxT": [
+0.0,
+0.0,
+0.66
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+-0.0,
+-5000.0,
+-0.0
+],
+"planetR": 120.0,
+"planetEuler": [
+12.0,
+0.0,
+30.0
+],
+"ringTilt": -6.0,
+"heroCans": [
+154.56323,
+-4983.16602,
+153.70793,
+67.8952,
+-4980.16504,
+174.7197,
+-14.0029,
+-4978.3501,
+205.73946,
+111.4792,
+-4986.54736,
+134.15904,
+40.41344,
+-4980.29541,
+173.42496,
+121.51929,
+-4987.06982,
+144.91486,
+-69.58866,
+-4976.12793,
+209.19012,
+32.89837,
+-4982.68066,
+172.96465,
+61.42149,
+-4979.83154,
+170.26782,
+90.96253,
+-4981.63135,
+159.58151,
+173.82698,
+-4983.89209,
+155.4962,
+52.76841,
+-4980.28418,
+188.31807,
+121.50826,
+-4984.71191,
+127.95621,
+143.25504,
+-4983.39648,
+171.91229
+],
+"heroScale": 58.0,
+"shStart": [
+48.34189,
+-4870.58887,
+308.24652
+],
+"shEnd": [
+23.6891,
+-4782.01416,
+445.17984
+],
+"shNose": [
+-0.14947,
+0.53702,
+0.83022
+],
+"shUp": [
+0.09515,
+0.84357,
+-0.52853
+],
+"shScale": 5.0,
+"cloudBase": [
+45.50553,
+-4891.37451,
+-23.01689
+],
+"cloudUp": [
+0.37921,
+0.90521,
+-0.19181
+],
+"cloudAt": 0.7
+}
+}
+]
+},
+{
+"id": "c9",
+"kind": "title_card",
+"t0": 68.62,
+"t1": 74.97,
+"panels": [
+{
+"id": "C9A",
+"render": "card",
+"t0": 68.62,
+"dur": 6.35,
+"trans": "fade",
+"transDur": 0.3,
+"poly": [],
+"rect": [
+0.0,
+0.0,
+1920.0,
+1080.0
+],
+"hasCam": false,
+"c0": {
+"pos": [
+0,
+0,
+0
+],
+"fwd": [
+0,
+0,
+1
+],
+"up": [
+0,
+1,
+0
+],
+"fov": 40.0
+},
+"c1": {
+"pos": [
+0,
+0,
+0
+],
+"fwd": [
+0,
+0,
+1
+],
+"up": [
+0,
+1,
+0
+],
+"fov": 40.0
+},
+"ease": "",
+"actors": [],
+"stickers": [
+{
+"kind": "sfx",
+"text": "BANG!",
+"at": 4.2,
+"uv": [
+0.22,
+0.34
+],
+"rot": -12.0,
+"size": 80.0,
+"fill": "yellow",
+"tail": [
+-1.0,
+-1.0
+]
+},
+{
+"kind": "sfx",
+"text": "BANG!",
+"at": 4.5,
+"uv": [
+0.8,
+0.34
+],
+"rot": 10.0,
+"size": 80.0,
+"fill": "yellow",
+"tail": [
+-1.0,
+-1.0
+]
+},
+{
+"kind": "sfx",
+"text": "BANG!",
+"at": 4.77,
+"uv": [
+0.5,
+0.86
+],
+"rot": -6.0,
+"size": 80.0,
+"fill": "yellow",
+"tail": [
+-1.0,
+-1.0
+]
+}
+],
+"captions": [
+"AN OPEN-SOURCE FAITHFUL REMAKE",
+"30 YEAR ANNIVERSARY",
+"[GARISKOMANDO logo]"
+],
+"screen": "",
+"screenText": "",
+"alarm": false,
+"pileAlan": 0,
+"pileBrad": 0,
+"flames": false,
+"gearUp": false,
+"cabinGreen": false,
+"shPos": [
+-6.5,
+0.0,
+-3.0
+],
+"shCanopy": 0.0,
+"shLever": 0.0,
+"shPitch": 0.0,
+"bg": {
+"style": "",
+"c1": [
+0,
+0,
+0
+],
+"c2": [
+0,
+0,
+0
+],
+"centre": [
+0.5,
+0.5
+],
+"rays": 0,
+"dot": 0,
+"vanish": [
+0.5,
+0.5
+],
+"corner": ""
+},
+"space": false,
+"mound3": false,
+"sfxN": [
+"typewriter",
+"typewriter_return_bell",
+"typewriter",
+"typewriter_return_bell",
+"logo_whoosh_rise",
+"logo_slam_impact",
+"title_stamp",
+"dust_puff_sand",
+"victory_sting",
+"rifle_crack_a",
+"bullet_hit_steel_sign",
+"spark_crackle_a",
+"rifle_crack_b",
+"bullet_hole_punch_b",
+"ricochet_a",
+"rifle_crack_c",
+"bullet_hit_steel_sign",
+"spark_crackle_b",
+"sign_creak",
+"sign_fall_clang",
+"dust_puff_sand"
+],
+"sfxT": [
+0.0,
+1.947,
+0.0,
+3.146,
+2.68,
+3.75,
+3.75,
+3.56,
+3.71,
+4.2,
+4.22,
+4.24,
+4.5,
+4.52,
+4.55,
+4.7700000000000005,
+4.79,
+4.81,
+4.97,
+5.27,
+5.34
+],
+"sunDiscs": [],
+"spaceData": {
+"planetC": [
+0,
+0,
+0
+],
+"planetR": 0,
+"planetEuler": [
+0,
+0,
+0
+],
+"ringTilt": 0,
+"heroCans": [],
+"heroScale": 0,
+"shStart": [
+0,
+0,
+0
+],
+"shEnd": [
+0,
+0,
+0
+],
+"shNose": [
+0,
+0,
+1
+],
+"shUp": [
+0,
+1,
+0
+],
+"shScale": 1,
+"cloudBase": [
+0,
+0,
+0
+],
+"cloudUp": [
+0,
+1,
+0
+],
+"cloudAt": 0
+}
+}
+]
+}
+],
+"ending": {
+"times": {
+"type": 0.25,
+"cps": 18.0,
+"type2": 2.05,
+"fly0": 3.3499999999999996,
+"slam": 3.75,
+"shots": 0.0,
+"creak": 4.97,
+"tip": 5.1,
+"land": 5.55,
+"fade": 6.05,
+"end": 6.35,
+"dt_anniversary": 1.05
+},
+"shots": [
+4.2,
+4.5,
+4.7700000000000005
+],
+"caption": "AN OPEN-SOURCE FAITHFUL REMAKE",
+"captionAlt": "A FAITHFUL FAN REMAKE",
+"caption2": "30 YEAR ANNIVERSARY",
+"holes": [
+{
+"at": 4.2,
+"uv": [
+0.15,
+0.4
+],
+"r": 22.0
+},
+{
+"at": 4.5,
+"uv": [
+0.64,
+0.64
+],
+"r": 20.0
+},
+{
+"at": 4.7700000000000005,
+"uv": [
+0.462,
+0.3
+],
+"r": 21.0
+}
+],
+"logoSize": [
+1100.0,
+398.0
+],
+"logoCentre": [
+960.0,
+590.0
+]
+},
+"palNames": [
+"yellow",
+"red",
+"blue",
+"green",
+"orange",
+"cream",
+"ink",
+"white",
+"navy",
+"sky"
+],
+"palCols": [
+250.0,
+202.0,
+46.0,
+228.0,
+58.0,
+46.0,
+42.0,
+98.0,
+200.0,
+70.0,
+172.0,
+96.0,
+248.0,
+142.0,
+42.0,
+255.0,
+246.0,
+220.0,
+14.0,
+14.0,
+16.0,
+255.0,
+255.0,
+255.0,
+26.0,
+34.0,
+70.0,
+120.0,
+178.0,
+236.0
+],
+"skipAt": 3.0
+}

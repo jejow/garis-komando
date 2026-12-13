@@ -1,0 +1,67 @@
+{
+ "version": 1,
+ "level": "L18",
+ "note": "kit level18_map tools/terrain/l18_markings.py (level 17's tool). World frame. Bridge decks: axis = world axis the road runs along; centre = the road centre line (world z for axis x, world x for axis z); dash k centred at phase + k * period along the axis (the same pattern the ground paint uses on that segment); edge lines at +-edgeOffset from the centre line.",
+ "period": 3.0,
+ "dash": 1.5,
+ "dashWidth": 0.2,
+ "edgeOffset": 1.63,
+ "edgeWidth": 0.18,
+ "colour": [
+  0.8863,
+  0.8706,
+  0.8157
+ ],
+ "lift": 0.03,
+ "decks": [
+  {
+   "name": "bridge_vert_113_26",
+   "axis": "z",
+   "centre": 230.0,
+   "phase": -66.0,
+   "deckFrom": -64.0,
+   "deckTo": -52.0
+  },
+  {
+   "name": "bridge_horz_23_109",
+   "axis": "x",
+   "centre": -222.0,
+   "phase": 56.0,
+   "deckFrom": 46.0,
+   "deckTo": 58.0
+  },
+  {
+   "name": "bridge_vert_40_54",
+   "axis": "z",
+   "centre": 84.0,
+   "phase": -120.0,
+   "deckFrom": -132.0,
+   "deckTo": -108.0
+  },
+  {
+   "name": "bridge_vert_61_54",
+   "axis": "z",
+   "centre": 126.0,
+   "phase": -120.0,
+   "deckFrom": -132.0,
+   "deckTo": -108.0
+  },
+  {
+   "name": "bridge_vert_82_54",
+   "axis": "z",
+   "centre": 168.0,
+   "phase": -120.0,
+   "deckFrom": -132.0,
+   "deckTo": -108.0
+  }
+ ],
+ "stats": {
+  "segments": 34,
+  "junctions": 16,
+  "bends": 5,
+  "dashes": 401,
+  "zebraBars": 192,
+  "stopLines": 48,
+  "specksDropped": 0
+ }
+}

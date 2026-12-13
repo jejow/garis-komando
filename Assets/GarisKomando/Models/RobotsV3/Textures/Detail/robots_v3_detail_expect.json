@@ -1,0 +1,77 @@
+{
+ "types": [
+  {
+   "type": "tough",
+   "team_share": 0.473,
+   "team_tol": 0.015,
+   "glow_body": [],
+   "glow_weapon": [],
+   "muzzle_dist": 0.8028,
+   "backblast_dist": 1.1368,
+   "hold": {
+    "bazookaRestUp": 0.2996442,
+    "bazookaRestOut": -0.1184161,
+    "bazookaHeadClear": 0.4633674,
+    "bazookaRestAlong": 0.576635,
+    "bazookaTubeAxisY": 0.1245943,
+    "carryLift": 0.0,
+    "bazookaElbowOut": 0.8
+   }
+  },
+  {
+   "type": "psycho",
+   "team_share": 0.4603,
+   "team_tol": 0.015,
+   "glow_body": [],
+   "glow_weapon": [],
+   "muzzle_dist": 0.0,
+   "backblast_dist": 0.0
+  },
+  {
+   "type": "sniper",
+   "team_share": 0.3868,
+   "team_tol": 0.015,
+   "glow_body": [],
+   "glow_weapon": [],
+   "muzzle_dist": 0.0,
+   "backblast_dist": 0.0
+  },
+  {
+   "type": "pyro",
+   "team_share": 0.5443,
+   "team_tol": 0.015,
+   "glow_body": [],
+   "glow_weapon": [],
+   "muzzle_dist": 0.0,
+   "backblast_dist": 0.0
+  },
+  {
+   "type": "laser",
+   "team_share": 0.5219,
+   "team_tol": 0.015,
+   "glow_body": [
+    "M_BS01_V3_Glow"
+   ],
+   "glow_weapon": [
+    "M_BS01_V3_Glow"
+   ],
+   "muzzle_dist": 0.0,
+   "backblast_dist": 0.0
+  },
+  {
+   "type": "electrobot",
+   "team_share": 0.36,
+   "team_tol": 0.015,
+   "glow_body": [
+    "M_Electro_Glow_Coils",
+    "M_Electro_Glow_Pack"
+   ],
+   "glow_weapon": [
+    "M_Electro_Glow_Emitter",
+    "M_Electro_Glow_Cells"
+   ],
+   "muzzle_dist": 0.0,
+   "backblast_dist": 0.0
+  }
+ ]
+}

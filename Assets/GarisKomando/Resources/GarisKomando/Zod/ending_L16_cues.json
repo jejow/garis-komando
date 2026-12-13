@@ -1,0 +1,319 @@
+{
+ "version": 1,
+ "level": "L16",
+ "clock": "seconds from the cut to the sun loungers; the voice clip starts at voice_at; pause excluded",
+ "win": {
+  "id": "win",
+  "voice": "zod_end_L16_win",
+  "voice_at": 1.3,
+  "length": 9.41,
+  "end_screen_at": 9.41,
+  "lines": [
+   {
+    "who": "alan",
+    "text": "Look!",
+    "start": 1.33,
+    "end": 2.13
+   },
+   {
+    "who": "brad",
+    "text": "See? I told you it'd be a nice little holiday for us. Cheers!",
+    "start": 2.68,
+    "end": 7.39
+   }
+  ],
+  "beats": [
+   {
+    "t": 0.0,
+    "who": "camera",
+    "beat": "cut_two_shot",
+    "note": "hard cut out of the blast: both lying, a can in the hand nearest the other robot, the glow of the fireball on the horizon over Alan's shoulder"
+   },
+   {
+    "t": 0.0,
+    "who": "brad",
+    "beat": "lie_can_loop",
+    "note": "lying back, can on his chest; never looks at the mushroom in this ending"
+   },
+   {
+    "t": 0.0,
+    "who": "alan",
+    "beat": "lie_can_loop"
+   },
+   {
+    "t": 0.0,
+    "who": "light",
+    "beat": "blast_glow_on",
+    "note": "warm flicker on their backs and the parasol from the fort's side, strength follows the mushroom's heat"
+   },
+   {
+    "t": 0.58,
+    "who": "alan",
+    "beat": "head_turn_back",
+    "note": "his head turns over his left shoulder toward the glow"
+   },
+   {
+    "t": 0.7,
+    "who": "set",
+    "beat": "boom_shiver",
+    "note": "the far boom rolls over them: parasol and cans shiver, the glow jumps, the second rumble"
+   },
+   {
+    "t": 1.03,
+    "who": "alan",
+    "beat": "sit_up_point_back",
+    "note": "sits up twisting, left arm with the can down, right arm straight at the mushroom; arm is out on his word"
+   },
+   {
+    "t": 2.58,
+    "who": "brad",
+    "beat": "head_to_alan",
+    "note": "head rolls 20 degrees toward Alan, body does not move"
+   },
+   {
+    "t": 5.1,
+    "who": "brad",
+    "beat": "can_raise",
+    "note": "lifts his can toward Alan on 'holiday'"
+   },
+   {
+    "t": 6.56,
+    "who": "alan",
+    "beat": "turn_front_can_out",
+    "note": "turns back to Brad, holds his can out"
+   },
+   {
+    "t": 7.51,
+    "who": "both",
+    "beat": "clink",
+    "note": "the two cans meet between the loungers"
+   },
+   {
+    "t": 7.96,
+    "who": "both",
+    "beat": "drink",
+    "note": "both drink; Brad leans back again"
+   },
+   {
+    "t": 9.41,
+    "who": "camera",
+    "beat": "end_screen",
+    "note": "the end screen comes in over this shot; the slow push-in goes on under it"
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.58,
+    "ev": "zod_boys_servo",
+    "at": "alan",
+    "note": "head servo (the two robots' own servo set)"
+   },
+   {
+    "t": 0.7,
+    "ev": "end_scene_far_boom",
+    "at": "2d",
+    "note": "the far boom (as in the lose scene)"
+   },
+   {
+    "t": 1.03,
+    "ev": "rob_antic_sunbed_creak",
+    "at": "alan",
+    "note": "he sits up"
+   },
+   {
+    "t": 5.1,
+    "ev": "zod_boys_servo",
+    "at": "brad",
+    "note": "arm servo, can lift"
+   },
+   {
+    "t": 7.51,
+    "ev": "end_scene_can_clink",
+    "at": "between",
+    "note": "NEW event, the can against the can"
+   },
+   {
+    "t": 8.11,
+    "ev": "rob_antic_can_glug",
+    "at": "brad",
+    "vol": 4.0,
+    "note": "they drink (vol 4.0: heard over the scene, near the clink)"
+   },
+   {
+    "t": 8.36,
+    "ev": "rob_antic_can_glug",
+    "at": "alan",
+    "vol": 4.0
+   }
+  ],
+  "camera": [
+   {
+    "t": 0.0,
+    "shot": "two_shot",
+    "note": "one slow push-in over the whole scene, 0.6 m; the mushroom stays over Alan's shoulder"
+   }
+  ]
+ },
+ "lose": {
+  "id": "lose",
+  "voice": "zod_end_L16_lose",
+  "voice_at": 2.05,
+  "length": 11.96,
+  "end_screen_at": 11.96,
+  "lines": [
+   {
+    "who": "alan",
+    "text": "Look... isn't that OUR fort?",
+    "start": 2.08,
+    "end": 4.58
+   },
+   {
+    "who": "brad",
+    "text": "Whoa. Zod is gonna be mad.",
+    "start": 4.98,
+    "end": 8.2
+   },
+   {
+    "who": "alan",
+    "text": "Now what?",
+    "start": 8.65,
+    "end": 10.04
+   }
+  ],
+  "beats": [
+   {
+    "t": 0.0,
+    "who": "camera",
+    "beat": "cut_two_shot",
+    "note": "the same two-shot as the win, the fireball over Alan's shoulder is their OWN fort"
+   },
+   {
+    "t": 0.0,
+    "who": "brad",
+    "beat": "lie_can_loop"
+   },
+   {
+    "t": 0.0,
+    "who": "alan",
+    "beat": "lie_can_loop"
+   },
+   {
+    "t": 0.0,
+    "who": "light",
+    "beat": "blast_glow_on"
+   },
+   {
+    "t": 0.25,
+    "who": "brad",
+    "beat": "sip",
+    "note": "Brad drinks, both have noticed nothing"
+   },
+   {
+    "t": 0.7,
+    "who": "set",
+    "beat": "boom_shiver",
+    "note": "the far boom rolls over them: parasol and cans shiver, the glow jumps"
+   },
+   {
+    "t": 1.15,
+    "who": "alan",
+    "beat": "head_turn_back"
+   },
+   {
+    "t": 1.68,
+    "who": "alan",
+    "beat": "sit_up_point_back_limp",
+    "note": "sits up, a limp arm half raised at the mushroom"
+   },
+   {
+    "t": 4.43,
+    "who": "brad",
+    "beat": "sit_up_look_back",
+    "note": "Brad sits up at last and looks over his shoulder, can lowered"
+   },
+   {
+    "t": 4.93,
+    "who": "brad",
+    "beat": "face_front_worried",
+    "note": "he turns back to the lens, shoulders down"
+   },
+   {
+    "t": 8.45,
+    "who": "alan",
+    "beat": "turn_to_brad_worried",
+    "note": "turns to Brad, both hands round his can"
+   },
+   {
+    "t": 10.29,
+    "who": "both",
+    "beat": "freeze_look",
+    "note": "they look at each other and do not move"
+   },
+   {
+    "t": 10.56,
+    "who": "brad",
+    "beat": "can_toss",
+    "note": "Brad has had enough: he flicks his can away, it lands on the grass in front of them, bounces once and rolls a little"
+   },
+   {
+    "t": 11.96,
+    "who": "camera",
+    "beat": "end_screen",
+    "note": "the end screen comes in over this shot"
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.25,
+    "ev": "rob_antic_can_glug",
+    "at": "brad",
+    "vol": 4.0
+   },
+   {
+    "t": 0.7,
+    "ev": "end_scene_far_boom",
+    "at": "2d",
+    "note": "NEW event, the far boom"
+   },
+   {
+    "t": 0.8,
+    "ev": "rob_antic_can_clatter",
+    "at": "between",
+    "vol": 0.5,
+    "note": "cans and table rattle, quiet"
+   },
+   {
+    "t": 1.15,
+    "ev": "zod_boys_servo",
+    "at": "alan"
+   },
+   {
+    "t": 1.68,
+    "ev": "rob_antic_sunbed_creak",
+    "at": "alan"
+   },
+   {
+    "t": 4.43,
+    "ev": "rob_antic_sunbed_creak",
+    "at": "brad"
+   },
+   {
+    "t": 8.45,
+    "ev": "zod_boys_servo",
+    "at": "alan"
+   },
+   {
+    "t": 10.56,
+    "ev": "zod_boys_servo",
+    "at": "brad"
+   }
+  ],
+  "camera": [
+   {
+    "t": 0.0,
+    "shot": "two_shot",
+    "note": "the win's shot; after the boom a slow push-in on the two faces, 0.7 m over the rest of the scene"
+   }
+  ]
+ }
+}

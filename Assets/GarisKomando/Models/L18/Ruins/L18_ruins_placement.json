@@ -1,0 +1,4058 @@
+{
+ "what": "Level 18 ruins: footprints and suggested positions for the map builder. Written by tools/plan_placement.py; edit the lists there and run it again.",
+ "coordinates": {
+  "tiles": "tile (tx, ty), ty grows south; 2 m a tile",
+  "unity": "x = tx*2+1, z = -(ty*2+1), y up; play area x 0..256, z 0..-240",
+  "heading_deg": "direction of the model's +X axis, counter-clockwise from east (+x) towards north (+z)",
+  "unity_yaw_deg": "the same as a Unity Y rotation on a parent object (= -heading): at heading 0 the model's +X is world +x and its +Y (Blender) is world +z, as in L17_environment.fbx",
+  "tilt": "lean of tilt_deg towards tilt_heading_deg (same angle convention), applied on the parent before the yaw; the 1.5 m skirt under the line covers the lifted side up to about 12 degrees",
+  "base": "water: pivot y = the level's water level; ground: pivot y = the local ground height; sink_extra_m lowers the piece further (on dry ground it hides the green tide band of the water pieces)"
+ },
+ "pieces": {
+  "L18R_StumpA": {
+   "fbx": "models/L18R_StumpA.fbx",
+   "meshes": [
+    "L18R_StumpA",
+    "L18R_StumpA_LOD1",
+    "L18R_StumpA_LOD2"
+   ],
+   "tris": [
+    7000,
+    3499,
+    1000
+   ],
+   "lod_materials": [
+    "M_L18R_StumpA",
+    "M_L18R_StumpA",
+    "M_L18R_StumpA_LOD2"
+   ],
+   "lod_textures": [
+    "models/L18R_StumpA_BaseColor.png",
+    "models/L18R_StumpA_BaseColor.png",
+    "models/L18R_StumpA_LOD2_BaseColor.png"
+   ],
+   "stands_in": "water or shore",
+   "pivot": "footprint centre on the water line (z = 0 in Blender, y = 0 in Unity)",
+   "plus_x_is": "the collapsed corner (the side with the hanging slab); the two bent steel beams stand near the top centre",
+   "size_m": [
+    8.25,
+    6.09,
+    12.01
+   ],
+   "bounds_m": {
+    "x": [
+     -3.75,
+     4.5
+    ],
+    "y": [
+     -3.01,
+     3.08
+    ],
+    "z": [
+     -1.5,
+     12.01
+    ]
+   },
+   "height_over_line_m": 12.01,
+   "below_line_m": 1.5,
+   "footprint_tiles_yaw0": {
+    "pivot": "tile_centre",
+    "tiles": [
+     [
+      -2,
+      -1
+     ],
+     [
+      -2,
+      0
+     ],
+     [
+      -2,
+      1
+     ],
+     [
+      -1,
+      -1
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      -1,
+      1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      -1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      -1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "count": 15,
+    "span_tiles": [
+     5,
+     3
+    ],
+    "note": "dx grows east (+X), dy grows north (+Y in Blender = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
+   },
+   "footprint_0p5m": {
+    "cell": 0.5,
+    "x0": -4.0,
+    "y0": -3.0,
+    "cols": 16,
+    "rows_n": 12,
+    "rows": [
+     "################",
+     "################",
+     "################",
+     "################",
+     "################",
+     "################",
+     "################",
+     "################",
+     "################",
+     "################",
+     "################",
+     "################"
+    ]
+   },
+   "lod_switch_hint": "screen height: LOD0 over 12 %, LOD1 over 3.5 %, LOD2 below, culled under 0.4 % (the values of the level 16 structures); far-ring copies may be LOD2 only"
+  },
+  "L18R_StumpB": {
+   "fbx": "models/L18R_StumpB.fbx",
+   "meshes": [
+    "L18R_StumpB",
+    "L18R_StumpB_LOD1",
+    "L18R_StumpB_LOD2"
+   ],
+   "tris": [
+    6998,
+    3499,
+    1000
+   ],
+   "lod_materials": [
+    "M_L18R_StumpB",
+    "M_L18R_StumpB",
+    "M_L18R_StumpB_LOD2"
+   ],
+   "lod_textures": [
+    "models/L18R_StumpB_BaseColor.png",
+    "models/L18R_StumpB_BaseColor.png",
+    "models/L18R_StumpB_LOD2_BaseColor.png"
+   ],
+   "stands_in": "water or shore",
+   "pivot": "footprint centre on the water line (z = 0 in Blender, y = 0 in Unity)",
+   "plus_x_is": "the right end of the long side; the tall stair core stands a little to +X of the centre, the sheared front with the leaning slab faces -Y (south at heading 0)",
+   "size_m": [
+    9.17,
+    5.51,
+    11.0
+   ],
+   "bounds_m": {
+    "x": [
+     -4.59,
+     4.59
+    ],
+    "y": [
+     -2.8,
+     2.71
+    ],
+    "z": [
+     -1.5,
+     11.0
+    ]
+   },
+   "height_over_line_m": 11.0,
+   "below_line_m": 1.5,
+   "footprint_tiles_yaw0": {
+    "pivot": "tile_centre",
+    "tiles": [
+     [
+      -2,
+      -1
+     ],
+     [
+      -2,
+      0
+     ],
+     [
+      -2,
+      1
+     ],
+     [
+      -1,
+      -1
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      -1,
+      1
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      1,
+      -1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      -1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ]
+    ],
+    "count": 15,
+    "span_tiles": [
+     5,
+     3
+    ],
+    "note": "dx grows east (+X), dy grows north (+Y in Blender = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
+   },
+   "footprint_0p5m": {
+    "cell": 0.5,
+    "x0": -5.0,
+    "y0": -3.0,
+    "cols": 20,
+    "rows_n": 12,
+    "rows": [
+     "..######..#####.....",
+     "..##################",
+     "..##################",
+     ".###################",
+     ".##################.",
+     ".##################.",
+     ".##################.",
+     ".##################.",
+     "####################",
+     "####################",
+     "##############...###",
+     ".....#######........"
+    ]
+   },
+   "lod_switch_hint": "screen height: LOD0 over 12 %, LOD1 over 3.5 %, LOD2 below, culled under 0.4 % (the values of the level 16 structures); far-ring copies may be LOD2 only"
+  },
+  "L18R_SlabTower": {
+   "fbx": "models/L18R_SlabTower.fbx",
+   "meshes": [
+    "L18R_SlabTower",
+    "L18R_SlabTower_LOD1",
+    "L18R_SlabTower_LOD2"
+   ],
+   "tris": [
+    7500,
+    3800,
+    1100
+   ],
+   "lod_materials": [
+    "M_L18R_SlabTower",
+    "M_L18R_SlabTower",
+    "M_L18R_SlabTower_LOD2"
+   ],
+   "lod_textures": [
+    "models/L18R_SlabTower_BaseColor.png",
+    "models/L18R_SlabTower_BaseColor.png",
+    "models/L18R_SlabTower_LOD2_BaseColor.png"
+   ],
+   "stands_in": "water or shore",
+   "pivot": "footprint centre on the water line (z = 0 in Blender, y = 0 in Unity)",
+   "plus_x_is": "the LOW end (it sinks away); the high end with the roof box is at -X",
+   "size_m": [
+    19.98,
+    10.34,
+    11.22
+   ],
+   "bounds_m": {
+    "x": [
+     -10.68,
+     9.3
+    ],
+    "y": [
+     -5.26,
+     5.08
+    ],
+    "z": [
+     -1.5,
+     11.22
+    ]
+   },
+   "height_over_line_m": 11.22,
+   "below_line_m": 1.5,
+   "footprint_tiles_yaw0": {
+    "pivot": "tile_centre",
+    "tiles": [
+     [
+      -5,
+      -2
+     ],
+     [
+      -5,
+      -1
+     ],
+     [
+      -5,
+      0
+     ],
+     [
+      -5,
+      1
+     ],
+     [
+      -4,
+      -2
+     ],
+     [
+      -4,
+      -1
+     ],
+     [
+      -4,
+      0
+     ],
+     [
+      -4,
+      1
+     ],
+     [
+      -4,
+      2
+     ],
+     [
+      -3,
+      -3
+     ],
+     [
+      -3,
+      -2
+     ],
+     [
+      -3,
+      -1
+     ],
+     [
+      -3,
+      0
+     ],
+     [
+      -3,
+      1
+     ],
+     [
+      -3,
+      2
+     ],
+     [
+      -2,
+      -2
+     ],
+     [
+      -2,
+      -1
+     ],
+     [
+      -2,
+      0
+     ],
+     [
+      -2,
+      1
+     ],
+     [
+      -2,
+      2
+     ],
+     [
+      -1,
+      -3
+     ],
+     [
+      -1,
+      -2
+     ],
+     [
+      -1,
+      -1
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      -1,
+      1
+     ],
+     [
+      -1,
+      2
+     ],
+     [
+      0,
+      -3
+     ],
+     [
+      0,
+      -2
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      -3
+     ],
+     [
+      1,
+      -2
+     ],
+     [
+      1,
+      -1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      -2
+     ],
+     [
+      2,
+      -1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      -2
+     ],
+     [
+      3,
+      -1
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      4,
+      -2
+     ],
+     [
+      4,
+      -1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      5,
+      2
+     ]
+    ],
+    "count": 54,
+    "span_tiles": [
+     11,
+     6
+    ],
+    "note": "dx grows east (+X), dy grows north (+Y in Blender = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
+   },
+   "footprint_0p5m": {
+    "cell": 0.5,
+    "x0": -9.5,
+    "y0": -5.5,
+    "cols": 38,
+    "rows_n": 21,
+    "rows": [
+     ".........................###..#######.",
+     "......###..###########################",
+     "######################################",
+     "######################################",
+     "#####################################.",
+     "#####################################.",
+     "#####################################.",
+     "#####################################.",
+     "#####################################.",
+     "#####################################.",
+     "#####################################.",
+     "#####################################.",
+     "#####################################.",
+     "#####################################.",
+     "#####################################.",
+     "######################################",
+     "#####################################.",
+     "######################################",
+     "#####################################.",
+     "#####################################.",
+     "......###...##############............"
+    ]
+   },
+   "lod_switch_hint": "screen height: LOD0 over 12 %, LOD1 over 3.5 %, LOD2 below, culled under 0.4 % (the values of the level 16 structures); far-ring copies may be LOD2 only"
+  },
+  "L18R_FactoryHall": {
+   "fbx": "models/L18R_FactoryHall.fbx",
+   "meshes": [
+    "L18R_FactoryHall",
+    "L18R_FactoryHall_LOD1",
+    "L18R_FactoryHall_LOD2"
+   ],
+   "tris": [
+    20000,
+    6000,
+    1500
+   ],
+   "lod_materials": [
+    "M_L18R_FactoryHall",
+    "M_L18R_FactoryHall_LOD1",
+    "M_L18R_FactoryHall_LOD2"
+   ],
+   "lod_textures": [
+    "models/L18R_FactoryHall_BaseColor.png",
+    "models/L18R_FactoryHall_LOD1_BaseColor.png",
+    "models/L18R_FactoryHall_LOD2_BaseColor.png"
+   ],
+   "stands_in": "dry ground (quay, yard)",
+   "pivot": "footprint centre on the ground line (z = 0 in Blender, y = 0 in Unity)",
+   "plus_x_is": "the end with the standing saw-teeth and the storage tank (the tank is on the -Y long side); chimney and collapsed roof are at -X (chimney at the -X +Y corner); the door is in the -Y long side",
+   "size_m": [
+    30.0,
+    19.36,
+    15.24
+   ],
+   "bounds_m": {
+    "x": [
+     -15.0,
+     15.0
+    ],
+    "y": [
+     -9.68,
+     9.68
+    ],
+    "z": [
+     -1.0,
+     15.24
+    ]
+   },
+   "height_over_line_m": 15.24,
+   "below_line_m": 1.0,
+   "footprint_tiles_yaw0": {
+    "pivot": "tile_centre",
+    "tiles": [
+     [
+      -7,
+      -3
+     ],
+     [
+      -7,
+      0
+     ],
+     [
+      -7,
+      3
+     ],
+     [
+      -7,
+      4
+     ],
+     [
+      -7,
+      5
+     ],
+     [
+      -6,
+      -4
+     ],
+     [
+      -6,
+      -3
+     ],
+     [
+      -6,
+      -2
+     ],
+     [
+      -6,
+      -1
+     ],
+     [
+      -6,
+      0
+     ],
+     [
+      -6,
+      1
+     ],
+     [
+      -6,
+      2
+     ],
+     [
+      -6,
+      3
+     ],
+     [
+      -6,
+      4
+     ],
+     [
+      -6,
+      5
+     ],
+     [
+      -5,
+      -3
+     ],
+     [
+      -5,
+      -2
+     ],
+     [
+      -5,
+      -1
+     ],
+     [
+      -5,
+      0
+     ],
+     [
+      -5,
+      1
+     ],
+     [
+      -5,
+      2
+     ],
+     [
+      -5,
+      3
+     ],
+     [
+      -5,
+      4
+     ],
+     [
+      -4,
+      -4
+     ],
+     [
+      -4,
+      -3
+     ],
+     [
+      -4,
+      -2
+     ],
+     [
+      -4,
+      -1
+     ],
+     [
+      -4,
+      0
+     ],
+     [
+      -4,
+      1
+     ],
+     [
+      -4,
+      2
+     ],
+     [
+      -4,
+      3
+     ],
+     [
+      -4,
+      4
+     ],
+     [
+      -3,
+      -3
+     ],
+     [
+      -3,
+      -2
+     ],
+     [
+      -3,
+      -1
+     ],
+     [
+      -3,
+      0
+     ],
+     [
+      -3,
+      1
+     ],
+     [
+      -3,
+      2
+     ],
+     [
+      -3,
+      3
+     ],
+     [
+      -3,
+      4
+     ],
+     [
+      -2,
+      -3
+     ],
+     [
+      -2,
+      -2
+     ],
+     [
+      -2,
+      -1
+     ],
+     [
+      -2,
+      0
+     ],
+     [
+      -2,
+      1
+     ],
+     [
+      -2,
+      2
+     ],
+     [
+      -2,
+      3
+     ],
+     [
+      -2,
+      4
+     ],
+     [
+      -1,
+      -4
+     ],
+     [
+      -1,
+      -3
+     ],
+     [
+      -1,
+      -2
+     ],
+     [
+      -1,
+      -1
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      -1,
+      1
+     ],
+     [
+      -1,
+      2
+     ],
+     [
+      -1,
+      3
+     ],
+     [
+      -1,
+      4
+     ],
+     [
+      0,
+      -3
+     ],
+     [
+      0,
+      -2
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      0,
+      4
+     ],
+     [
+      1,
+      -4
+     ],
+     [
+      1,
+      -3
+     ],
+     [
+      1,
+      -2
+     ],
+     [
+      1,
+      -1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      1,
+      4
+     ],
+     [
+      1,
+      5
+     ],
+     [
+      2,
+      -4
+     ],
+     [
+      2,
+      -3
+     ],
+     [
+      2,
+      -2
+     ],
+     [
+      2,
+      -1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      2,
+      4
+     ],
+     [
+      3,
+      -4
+     ],
+     [
+      3,
+      -3
+     ],
+     [
+      3,
+      -2
+     ],
+     [
+      3,
+      -1
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      3,
+      4
+     ],
+     [
+      3,
+      5
+     ],
+     [
+      4,
+      -3
+     ],
+     [
+      4,
+      -2
+     ],
+     [
+      4,
+      -1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      4,
+      4
+     ],
+     [
+      5,
+      -4
+     ],
+     [
+      5,
+      -3
+     ],
+     [
+      5,
+      -2
+     ],
+     [
+      5,
+      -1
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      5,
+      4
+     ],
+     [
+      6,
+      -5
+     ],
+     [
+      6,
+      -4
+     ],
+     [
+      6,
+      -3
+     ],
+     [
+      6,
+      -2
+     ],
+     [
+      6,
+      -1
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      6,
+      4
+     ],
+     [
+      7,
+      -4
+     ],
+     [
+      7,
+      -3
+     ],
+     [
+      7,
+      -2
+     ],
+     [
+      7,
+      -1
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      7,
+      4
+     ]
+    ],
+    "count": 130,
+    "span_tiles": [
+     15,
+     11
+    ],
+    "note": "dx grows east (+X), dy grows north (+Y in Blender = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
+   },
+   "footprint_0p5m": {
+    "cell": 0.5,
+    "x0": -15.0,
+    "y0": -10.0,
+    "cols": 60,
+    "rows_n": 40,
+    "rows": [
+     "..####......................................................",
+     "#########......##......###......###.....###....###..##....##",
+     "############################################################",
+     "############################################################",
+     "############################################################",
+     "############################################################",
+     "############################################################",
+     "############################################################",
+     "############################################################",
+     "..##########################################################",
+     "...#########################################################",
+     "....########################################################",
+     "....########################################################",
+     "....########################################################",
+     "....########################################################",
+     "....########################################################",
+     "....########################################################",
+     "....########################################################",
+     "...#########################################################",
+     "...#########################################################",
+     "...#########################################################",
+     "....#######################################################.",
+     "....########################################################",
+     "....########################################################",
+     "....########################################################",
+     "....########################################################",
+     "....########################################################",
+     "....########################################################",
+     "....########################################################",
+     "....########################################################",
+     "....########################################################",
+     "...#########################################################",
+     "...#########################################################",
+     "...#########################################################",
+     "...####...########.....####.....###########..##....######.##",
+     "................................######............#######...",
+     "..................................................#######...",
+     "..................................................#######...",
+     "...................................................#####....",
+     ".....................................................###...."
+    ]
+   },
+   "lod_switch_hint": "screen height: LOD0 over 12 %, LOD1 over 3.5 %, LOD2 below, culled under 0.4 % (the values of the level 16 structures); far-ring copies may be LOD2 only"
+  },
+  "L18R_PipeRun": {
+   "fbx": "models/L18R_PipeRun.fbx",
+   "meshes": [
+    "L18R_PipeRun",
+    "L18R_PipeRun_LOD1",
+    "L18R_PipeRun_LOD2"
+   ],
+   "tris": [
+    6000,
+    3000,
+    900
+   ],
+   "lod_materials": [
+    "M_L18R_PipeRun",
+    "M_L18R_PipeRun",
+    "M_L18R_PipeRun_LOD2"
+   ],
+   "lod_textures": [
+    "models/L18R_PipeRun_BaseColor.png",
+    "models/L18R_PipeRun_BaseColor.png",
+    "models/L18R_PipeRun_LOD2_BaseColor.png"
+   ],
+   "stands_in": "water or shore",
+   "pivot": "footprint centre on the water line (z = 0 in Blender, y = 0 in Unity)",
+   "plus_x_is": "the broken OUTFALL end (open mouth, snapped pipe, valve); the plain pipe ends are at -X; the catwalk runs along the +Y side",
+   "size_m": [
+    27.98,
+    4.19,
+    6.29
+   ],
+   "bounds_m": {
+    "x": [
+     -16.48,
+     11.5
+    ],
+    "y": [
+     -1.87,
+     2.33
+    ],
+    "z": [
+     -1.49,
+     6.29
+    ]
+   },
+   "height_over_line_m": 6.29,
+   "below_line_m": 1.49,
+   "footprint_tiles_yaw0": {
+    "pivot": "tile_corner",
+    "tiles": [
+     [
+      -6,
+      -1
+     ],
+     [
+      -6,
+      0
+     ],
+     [
+      -4,
+      -1
+     ],
+     [
+      -4,
+      0
+     ],
+     [
+      -3,
+      -1
+     ],
+     [
+      -3,
+      0
+     ],
+     [
+      -1,
+      -1
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      2,
+      -1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      4,
+      -1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      5,
+      0
+     ]
+    ],
+    "count": 16,
+    "span_tiles": [
+     12,
+     2
+    ],
+    "note": "dx grows east (+X), dy grows north (+Y in Blender = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
+   },
+   "footprint_0p5m": {
+    "cell": 0.5,
+    "x0": -11.5,
+    "y0": -2.0,
+    "cols": 46,
+    "rows_n": 8,
+    "rows": [
+     "##............................................",
+     "###.......###........###.......###############",
+     "###.......###........###.......###############",
+     "###.......###........###........##############",
+     "###.......###........###........##.....###...#",
+     "###.......###........###.......###.....####...",
+     "###.......###........###.......###............",
+     ".................................#............"
+    ]
+   },
+   "lod_switch_hint": "screen height: LOD0 over 12 %, LOD1 over 3.5 %, LOD2 below, culled under 0.4 % (the values of the level 16 structures); far-ring copies may be LOD2 only"
+  },
+  "L18R_CraneStanding": {
+   "fbx": "models/L18R_CraneStanding.fbx",
+   "meshes": [
+    "L18R_CraneStanding",
+    "L18R_CraneStanding_LOD1",
+    "L18R_CraneStanding_LOD2"
+   ],
+   "tris": [
+    8000,
+    4000,
+    1300
+   ],
+   "lod_materials": [
+    "M_L18R_CraneStanding",
+    "M_L18R_CraneStanding",
+    "M_L18R_CraneStanding_LOD2"
+   ],
+   "lod_textures": [
+    "models/L18R_CraneStanding_BaseColor.png",
+    "models/L18R_CraneStanding_BaseColor.png",
+    "models/L18R_CraneStanding_LOD2_BaseColor.png"
+   ],
+   "stands_in": "dry ground (quay, yard)",
+   "pivot": "footprint centre on the ground line (z = 0 in Blender, y = 0 in Unity)",
+   "plus_x_is": "the counterweight; the jib points to -X (it reaches 16 m out from the pivot); the two rail beams run along X",
+   "size_m": [
+    23.85,
+    8.22,
+    19.99
+   ],
+   "bounds_m": {
+    "x": [
+     -16.45,
+     7.39
+    ],
+    "y": [
+     -4.11,
+     4.11
+    ],
+    "z": [
+     -1.5,
+     19.99
+    ]
+   },
+   "height_over_line_m": 19.99,
+   "below_line_m": 1.5,
+   "footprint_tiles_yaw0": {
+    "pivot": "tile_corner",
+    "tiles": [
+     [
+      -4,
+      -2
+     ],
+     [
+      -4,
+      1
+     ],
+     [
+      -3,
+      -3
+     ],
+     [
+      -3,
+      -2
+     ],
+     [
+      -3,
+      1
+     ],
+     [
+      -3,
+      2
+     ],
+     [
+      -2,
+      -3
+     ],
+     [
+      -2,
+      -2
+     ],
+     [
+      -2,
+      1
+     ],
+     [
+      -2,
+      2
+     ],
+     [
+      -1,
+      -3
+     ],
+     [
+      -1,
+      -2
+     ],
+     [
+      -1,
+      1
+     ],
+     [
+      -1,
+      2
+     ],
+     [
+      0,
+      -3
+     ],
+     [
+      0,
+      -2
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      1,
+      -3
+     ],
+     [
+      1,
+      -2
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      2,
+      -3
+     ],
+     [
+      2,
+      -2
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      -2
+     ],
+     [
+      3,
+      1
+     ]
+    ],
+    "count": 28,
+    "span_tiles": [
+     8,
+     6
+    ],
+    "note": "dx grows east (+X), dy grows north (+Y in Blender = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
+   },
+   "footprint_0p5m": {
+    "cell": 0.5,
+    "x0": -6.5,
+    "y0": -4.5,
+    "cols": 26,
+    "rows_n": 18,
+    "rows": [
+     "##########################",
+     "##########################",
+     "##########################",
+     "##########################",
+     "##########################",
+     "..........................",
+     "..........................",
+     "..........................",
+     "..........................",
+     "..........................",
+     "..........................",
+     "..........................",
+     "..........................",
+     "##########################",
+     "##########################",
+     "##########################",
+     "##########################",
+     "##########################"
+    ]
+   },
+   "lod_switch_hint": "screen height: LOD0 over 12 %, LOD1 over 3.5 %, LOD2 below, culled under 0.4 % (the values of the level 16 structures); far-ring copies may be LOD2 only"
+  },
+  "L18R_CraneToppled": {
+   "fbx": "models/L18R_CraneToppled.fbx",
+   "meshes": [
+    "L18R_CraneToppled",
+    "L18R_CraneToppled_LOD1",
+    "L18R_CraneToppled_LOD2"
+   ],
+   "tris": [
+    6999,
+    3499,
+    1200
+   ],
+   "lod_materials": [
+    "M_L18R_CraneToppled",
+    "M_L18R_CraneToppled",
+    "M_L18R_CraneToppled_LOD2"
+   ],
+   "lod_textures": [
+    "models/L18R_CraneToppled_BaseColor.png",
+    "models/L18R_CraneToppled_BaseColor.png",
+    "models/L18R_CraneToppled_LOD2_BaseColor.png"
+   ],
+   "stands_in": "water or shore",
+   "pivot": "footprint centre on the water line (z = 0 in Blender, y = 0 in Unity)",
+   "plus_x_is": "the portal legs; the broken jib lies out to -X",
+   "size_m": [
+    25.98,
+    8.39,
+    6.01
+   ],
+   "bounds_m": {
+    "x": [
+     -13.0,
+     12.99
+    ],
+    "y": [
+     -4.19,
+     4.19
+    ],
+    "z": [
+     -1.51,
+     6.01
+    ]
+   },
+   "height_over_line_m": 6.01,
+   "below_line_m": 1.51,
+   "footprint_tiles_yaw0": {
+    "pivot": "tile_corner",
+    "tiles": [
+     [
+      -7,
+      -2
+     ],
+     [
+      -6,
+      -2
+     ],
+     [
+      -5,
+      -2
+     ],
+     [
+      -4,
+      -2
+     ],
+     [
+      -4,
+      -1
+     ],
+     [
+      -3,
+      -2
+     ],
+     [
+      -3,
+      -1
+     ],
+     [
+      -2,
+      -2
+     ],
+     [
+      -2,
+      -1
+     ],
+     [
+      -1,
+      -2
+     ],
+     [
+      -1,
+      -1
+     ],
+     [
+      0,
+      -2
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      1,
+      -2
+     ],
+     [
+      1,
+      -1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      2,
+      -2
+     ],
+     [
+      2,
+      -1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      3,
+      -2
+     ],
+     [
+      3,
+      -1
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      4,
+      -2
+     ],
+     [
+      4,
+      -1
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      5,
+      -2
+     ],
+     [
+      5,
+      -1
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      6,
+      -2
+     ],
+     [
+      6,
+      -1
+     ],
+     [
+      6,
+      1
+     ]
+    ],
+    "count": 35,
+    "span_tiles": [
+     14,
+     5
+    ],
+    "note": "dx grows east (+X), dy grows north (+Y in Blender = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
+   },
+   "footprint_0p5m": {
+    "cell": 0.5,
+    "x0": -13.0,
+    "y0": -4.5,
+    "cols": 52,
+    "rows_n": 18,
+    "rows": [
+     "..................................####..............",
+     "..................................############..##..",
+     ".................................##################.",
+     ".................................#####.############.",
+     "................................####............###.",
+     "................................###.................",
+     "................................######..............",
+     "................................######..............",
+     ".........................#############..............",
+     ".........................#############..............",
+     ".........................#############.####.........",
+     "............#####......#.############..#############",
+     "............##########################.#############",
+     "##.....#############################################",
+     "###########################################......###",
+     "#################...##################..............",
+     "###########...............###########...............",
+     "####........................###...##................"
+    ]
+   },
+   "lod_switch_hint": "screen height: LOD0 over 12 %, LOD1 over 3.5 %, LOD2 below, culled under 0.4 % (the values of the level 16 structures); far-ring copies may be LOD2 only"
+  },
+  "L18R_ShipWreck": {
+   "fbx": "models/L18R_ShipWreck.fbx",
+   "meshes": [
+    "L18R_ShipWreck",
+    "L18R_ShipWreck_LOD1",
+    "L18R_ShipWreck_LOD2"
+   ],
+   "tris": [
+    8499,
+    4300,
+    1400
+   ],
+   "lod_materials": [
+    "M_L18R_ShipWreck",
+    "M_L18R_ShipWreck",
+    "M_L18R_ShipWreck_LOD2"
+   ],
+   "lod_textures": [
+    "models/L18R_ShipWreck_BaseColor.png",
+    "models/L18R_ShipWreck_BaseColor.png",
+    "models/L18R_ShipWreck_LOD2_BaseColor.png"
+   ],
+   "stands_in": "water or shore",
+   "pivot": "footprint centre on the water line (z = 0 in Blender, y = 0 in Unity)",
+   "plus_x_is": "the STERN with the bridge superstructure; the raised bow is at -X",
+   "size_m": [
+    41.99,
+    16.69,
+    18.84
+   ],
+   "bounds_m": {
+    "x": [
+     -23.98,
+     18.01
+    ],
+    "y": [
+     -6.71,
+     9.98
+    ],
+    "z": [
+     -1.5,
+     18.84
+    ]
+   },
+   "height_over_line_m": 18.84,
+   "below_line_m": 1.5,
+   "footprint_tiles_yaw0": {
+    "pivot": "tile_centre",
+    "tiles": [
+     [
+      -10,
+      0
+     ],
+     [
+      -9,
+      -2
+     ],
+     [
+      -9,
+      -1
+     ],
+     [
+      -9,
+      0
+     ],
+     [
+      -9,
+      1
+     ],
+     [
+      -8,
+      -3
+     ],
+     [
+      -8,
+      -2
+     ],
+     [
+      -8,
+      -1
+     ],
+     [
+      -8,
+      0
+     ],
+     [
+      -8,
+      1
+     ],
+     [
+      -8,
+      2
+     ],
+     [
+      -7,
+      -3
+     ],
+     [
+      -7,
+      -2
+     ],
+     [
+      -7,
+      -1
+     ],
+     [
+      -7,
+      0
+     ],
+     [
+      -7,
+      1
+     ],
+     [
+      -7,
+      2
+     ],
+     [
+      -6,
+      -3
+     ],
+     [
+      -6,
+      -2
+     ],
+     [
+      -6,
+      -1
+     ],
+     [
+      -6,
+      0
+     ],
+     [
+      -6,
+      1
+     ],
+     [
+      -6,
+      2
+     ],
+     [
+      -6,
+      3
+     ],
+     [
+      -5,
+      -3
+     ],
+     [
+      -5,
+      -2
+     ],
+     [
+      -5,
+      -1
+     ],
+     [
+      -5,
+      0
+     ],
+     [
+      -5,
+      1
+     ],
+     [
+      -5,
+      2
+     ],
+     [
+      -5,
+      3
+     ],
+     [
+      -4,
+      -3
+     ],
+     [
+      -4,
+      -2
+     ],
+     [
+      -4,
+      -1
+     ],
+     [
+      -4,
+      0
+     ],
+     [
+      -4,
+      1
+     ],
+     [
+      -4,
+      2
+     ],
+     [
+      -4,
+      3
+     ],
+     [
+      -3,
+      -3
+     ],
+     [
+      -3,
+      -2
+     ],
+     [
+      -3,
+      -1
+     ],
+     [
+      -3,
+      0
+     ],
+     [
+      -3,
+      1
+     ],
+     [
+      -3,
+      2
+     ],
+     [
+      -3,
+      3
+     ],
+     [
+      -2,
+      -3
+     ],
+     [
+      -2,
+      -2
+     ],
+     [
+      -2,
+      -1
+     ],
+     [
+      -2,
+      0
+     ],
+     [
+      -2,
+      1
+     ],
+     [
+      -2,
+      2
+     ],
+     [
+      -2,
+      3
+     ],
+     [
+      -1,
+      -3
+     ],
+     [
+      -1,
+      -2
+     ],
+     [
+      -1,
+      -1
+     ],
+     [
+      -1,
+      0
+     ],
+     [
+      -1,
+      1
+     ],
+     [
+      -1,
+      2
+     ],
+     [
+      -1,
+      3
+     ],
+     [
+      0,
+      -3
+     ],
+     [
+      0,
+      -2
+     ],
+     [
+      0,
+      -1
+     ],
+     [
+      0,
+      0
+     ],
+     [
+      0,
+      1
+     ],
+     [
+      0,
+      2
+     ],
+     [
+      0,
+      3
+     ],
+     [
+      1,
+      -3
+     ],
+     [
+      1,
+      -2
+     ],
+     [
+      1,
+      -1
+     ],
+     [
+      1,
+      0
+     ],
+     [
+      1,
+      1
+     ],
+     [
+      1,
+      2
+     ],
+     [
+      1,
+      3
+     ],
+     [
+      2,
+      -3
+     ],
+     [
+      2,
+      -2
+     ],
+     [
+      2,
+      -1
+     ],
+     [
+      2,
+      0
+     ],
+     [
+      2,
+      1
+     ],
+     [
+      2,
+      2
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      3,
+      -3
+     ],
+     [
+      3,
+      -2
+     ],
+     [
+      3,
+      -1
+     ],
+     [
+      3,
+      0
+     ],
+     [
+      3,
+      1
+     ],
+     [
+      3,
+      2
+     ],
+     [
+      3,
+      3
+     ],
+     [
+      4,
+      -3
+     ],
+     [
+      4,
+      -2
+     ],
+     [
+      4,
+      -1
+     ],
+     [
+      4,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      4,
+      2
+     ],
+     [
+      4,
+      3
+     ],
+     [
+      5,
+      -3
+     ],
+     [
+      5,
+      -2
+     ],
+     [
+      5,
+      -1
+     ],
+     [
+      5,
+      0
+     ],
+     [
+      5,
+      1
+     ],
+     [
+      5,
+      2
+     ],
+     [
+      5,
+      3
+     ],
+     [
+      6,
+      -3
+     ],
+     [
+      6,
+      -2
+     ],
+     [
+      6,
+      -1
+     ],
+     [
+      6,
+      0
+     ],
+     [
+      6,
+      1
+     ],
+     [
+      6,
+      2
+     ],
+     [
+      6,
+      3
+     ],
+     [
+      7,
+      -3
+     ],
+     [
+      7,
+      -2
+     ],
+     [
+      7,
+      -1
+     ],
+     [
+      7,
+      0
+     ],
+     [
+      7,
+      1
+     ],
+     [
+      7,
+      2
+     ],
+     [
+      7,
+      3
+     ],
+     [
+      8,
+      -3
+     ],
+     [
+      8,
+      -2
+     ],
+     [
+      8,
+      -1
+     ],
+     [
+      8,
+      0
+     ],
+     [
+      8,
+      1
+     ],
+     [
+      8,
+      2
+     ],
+     [
+      8,
+      3
+     ],
+     [
+      9,
+      -2
+     ],
+     [
+      9,
+      -1
+     ],
+     [
+      9,
+      0
+     ],
+     [
+      9,
+      1
+     ],
+     [
+      9,
+      2
+     ],
+     [
+      9,
+      3
+     ]
+    ],
+    "count": 128,
+    "span_tiles": [
+     20,
+     7
+    ],
+    "note": "dx grows east (+X), dy grows north (+Y in Blender = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
+   },
+   "footprint_0p5m": {
+    "cell": 0.5,
+    "x0": -19.5,
+    "y0": -7.0,
+    "cols": 75,
+    "rows_n": 28,
+    "rows": [
+     ".................................################..........................",
+     ".....................##################################################....",
+     "................###########################################################",
+     ".............##############################################################",
+     ".........##################################################################",
+     ".......####################################################################",
+     ".....######################################################################",
+     "....#######################################################################",
+     "..#########################################################################",
+     ".##########################################################################",
+     "###########################################################################",
+     "###########################################################################",
+     "###########################################################################",
+     "###########################################################################",
+     "###########################################################################",
+     "###########################################################################",
+     "###########################################################################",
+     ".##########################################################################",
+     ".##########################################################################",
+     ".##########################################################################",
+     "..#########################################################################",
+     "..#########################################################################",
+     "..#########################################################################",
+     "...########################################################################",
+     ".....######################################################################",
+     "........#############################################################......",
+     "..............#############################################................",
+     "........................################..................................."
+    ]
+   },
+   "lod_switch_hint": "screen height: LOD0 over 12 %, LOD1 over 3.5 %, LOD2 below, culled under 0.4 % (the values of the level 16 structures); far-ring copies may be LOD2 only"
+  }
+ },
+ "river_ruins": {
+  "note": "fixes_r5 (owner addition 51, 12 Nov): the two stumps are VIEW ONLY scenery at the EDGE of the map, about 25 % smaller (scale 0.75); the DV197 row is kept with an EMPTY tile set (ZWorld.L18StumpTiles = {}): they close no tile, the wade paths are as before the stumps. Menu GarisKomando/L18 Bridge Game/10 places them at px / pz (Unity metres) with the scale.",
+  "items": [
+   {
+    "id": "R1",
+    "piece": "L18R_StumpA",
+    "tile": [
+     6,
+     90
+    ],
+    "quarter_turns": 0,
+    "tilt_deg": 7,
+    "tilt_heading_deg": 200,
+    "note": "south-west EDGE of the map: the outer water by the west border (tiles 4-7 x 89-91), outside every lane; view only",
+    "tiles_blocked": [],
+    "tile_rect": [
+     4,
+     89,
+     4,
+     3
+    ],
+    "unity_pos": [
+     105,
+     "water level of the level (level 17: -0.8)",
+     -119
+    ],
+    "heading_deg": 0,
+    "unity_yaw_deg": 2.5,
+    "check": {
+     "all_tiles_shallow_water": true,
+     "container_footprints_within_2_tiles": 0,
+     "tiles_to_map_edge": 4,
+     "view_only": true
+    },
+    "scale": 0.75,
+    "px": 12.0,
+    "pz": -181.0,
+    "note_r3_10": "round 3 R3.10 (owner 13 Nov): turned 2.5 deg off the map grid (its 7 deg lean kept)"
+   },
+   {
+    "id": "R2",
+    "piece": "L18R_StumpB",
+    "tile": [
+     122,
+     92
+    ],
+    "quarter_turns": 1,
+    "tilt_deg": 1.5,
+    "tilt_heading_deg": 30,
+    "note": "south-east EDGE of the map: the outer water by the east border (tiles 121-123 x 90-93), outside every lane; view only",
+    "tiles_blocked": [],
+    "tile_rect": [
+     121,
+     90,
+     3,
+     4
+    ],
+    "unity_pos": [
+     147,
+     "water level of the level (level 17: -0.8)",
+     -119
+    ],
+    "heading_deg": 90,
+    "unity_yaw_deg": 272.5,
+    "check": {
+     "all_tiles_shallow_water": true,
+     "container_footprints_within_2_tiles": 0,
+     "tiles_to_map_edge": 4,
+     "view_only": true
+    },
+    "scale": 0.75,
+    "px": 245.0,
+    "pz": -184.0,
+    "note_r3_10": "round 3 R3.10 (owner 13 Nov): turned 2.5 deg off the map grid + a 1.5 deg lean"
+   }
+  ],
+  "robot_wade_route_tiles": {
+   "before": 28,
+   "after": 28
+  },
+  "robot_regions": {
+   "before": 74,
+   "after": 74
+  }
+ },
+ "surroundings": {
+  "note": "View only, static, no colliders, outside the play area. Suggested: the map builder moves pieces to fit the real quay, sea wall and ground once they exist, keeps the variety rule (no two copies of a piece with the same turn, scale and tilt in one frame) and checks frames along all four borders. Positions assume a quay / sea wall about 2-8 m beyond the border on the east and dry ground on the other three sides.",
+  "rings": {
+   "near": "0-40 m beyond the border",
+   "mid": "40-150 m",
+   "far": "to the haze; LOD2 is enough"
+  },
+  "items": [
+   {
+    "id": "E1",
+    "piece": "L18R_CraneStanding",
+    "x": 276,
+    "z": -92,
+    "heading_deg": 90,
+    "scale": 1.0,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "on the east quay, rails along the quay edge (north-south), jib to the north; the silhouette left of the sun in the dawn shot",
+    "unity_yaw_deg": 270,
+    "corners_xz": [
+     [
+      280.1,
+      -108.5
+     ],
+     [
+      280.1,
+      -84.6
+     ],
+     [
+      271.9,
+      -84.6
+     ],
+     [
+      271.9,
+      -108.5
+     ]
+    ],
+    "height_over_line_m": 20.0
+   },
+   {
+    "id": "E2",
+    "piece": "L18R_CraneToppled",
+    "x": 300,
+    "z": -146,
+    "heading_deg": 205,
+    "scale": 1.0,
+    "base": "water",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "fallen off the quay into the basin, legs towards the quay, jib out to the south-east",
+    "unity_yaw_deg": 155,
+    "corners_xz": [
+     [
+      310.0,
+      -136.7
+     ],
+     [
+      286.5,
+      -147.7
+     ],
+     [
+      290.0,
+      -155.3
+     ],
+     [
+      313.6,
+      -144.3
+     ]
+    ],
+    "height_over_line_m": 6.0
+   },
+   {
+    "id": "E3",
+    "piece": "L18R_ShipWreck",
+    "x": 352,
+    "z": -98,
+    "heading_deg": 20,
+    "scale": 1.0,
+    "base": "water",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.0,
+    "ring": "mid",
+    "note": "off the mouths of the east arms, bow (model -X) towards the south-west, the far subject of the dawn shot; ONE ship only",
+    "unity_yaw_deg": 340,
+    "corners_xz": [
+     [
+      331.8,
+      -112.5
+     ],
+     [
+      371.2,
+      -98.1
+     ],
+     [
+      365.5,
+      -82.5
+     ],
+     [
+      326.1,
+      -96.8
+     ]
+    ],
+    "height_over_line_m": 18.8
+   },
+   {
+    "id": "E4",
+    "piece": "L18R_StumpB",
+    "x": 304,
+    "z": -50,
+    "heading_deg": 160,
+    "scale": 1.15,
+    "base": "water",
+    "tilt_deg": 5,
+    "tilt_heading_deg": 30,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "half-sunk stump in the harbour basin, north",
+    "unity_yaw_deg": 200,
+    "corners_xz": [
+     [
+      310.1,
+      -48.8
+     ],
+     [
+      300.1,
+      -45.2
+     ],
+     [
+      298.0,
+      -51.1
+     ],
+     [
+      307.9,
+      -54.7
+     ]
+    ],
+    "height_over_line_m": 12.6
+   },
+   {
+    "id": "E5",
+    "piece": "L18R_StumpA",
+    "x": 322,
+    "z": -190,
+    "heading_deg": 140,
+    "scale": 1.2,
+    "base": "water",
+    "tilt_deg": 9,
+    "tilt_heading_deg": 250,
+    "sink_extra_m": 0.0,
+    "ring": "mid",
+    "note": "half-sunk stump in the harbour basin, south",
+    "unity_yaw_deg": 220,
+    "corners_xz": [
+     [
+      327.8,
+      -190.1
+     ],
+     [
+      320.2,
+      -183.8
+     ],
+     [
+      315.5,
+      -189.4
+     ],
+     [
+      323.1,
+      -195.7
+     ]
+    ],
+    "height_over_line_m": 14.4
+   },
+   {
+    "id": "E6",
+    "piece": "L18R_SlabTower",
+    "x": 290,
+    "z": -16,
+    "heading_deg": 250,
+    "scale": 1.0,
+    "base": "water",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "north-east corner, where the canal arm meets the sea; low end in the water",
+    "unity_yaw_deg": 110,
+    "corners_xz": [
+     [
+      288.7,
+      -4.2
+     ],
+     [
+      281.9,
+      -22.9
+     ],
+     [
+      291.6,
+      -26.5
+     ],
+     [
+      298.4,
+      -7.7
+     ]
+    ],
+    "height_over_line_m": 11.2
+   },
+   {
+    "id": "E7",
+    "piece": "L18R_SlabTower",
+    "x": 300,
+    "z": -230,
+    "heading_deg": 70,
+    "scale": 0.9,
+    "base": "water",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "south-east corner, where the channel meets the sea",
+    "unity_yaw_deg": 290,
+    "corners_xz": [
+     [
+      301.2,
+      -240.7
+     ],
+     [
+      307.3,
+      -223.8
+     ],
+     [
+      298.6,
+      -220.6
+     ],
+     [
+      292.4,
+      -237.5
+     ]
+    ],
+    "height_over_line_m": 10.1
+   },
+   {
+    "id": "E8",
+    "piece": "L18R_StumpA",
+    "x": 398,
+    "z": -150,
+    "heading_deg": 300,
+    "scale": 1.6,
+    "base": "water",
+    "tilt_deg": 12,
+    "tilt_heading_deg": 90,
+    "sink_extra_m": 0.0,
+    "ring": "far",
+    "note": "far stump out in the sea, right of the sun, half in the haze",
+    "unity_yaw_deg": 60,
+    "corners_xz": [
+     [
+      390.8,
+      -147.2
+     ],
+     [
+      397.4,
+      -158.6
+     ],
+     [
+      405.9,
+      -153.8
+     ],
+     [
+      399.3,
+      -142.3
+     ]
+    ],
+    "height_over_line_m": 19.2
+   },
+   {
+    "id": "N1",
+    "piece": "L18R_PipeRun",
+    "x": 64,
+    "z": 22,
+    "heading_deg": 0,
+    "scale": 1.0,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "pipe run along the north border wall, outfall end to the east",
+    "unity_yaw_deg": 0,
+    "corners_xz": [
+     [
+      47.5,
+      20.1
+     ],
+     [
+      75.5,
+      20.1
+     ],
+     [
+      75.5,
+      24.3
+     ],
+     [
+      47.5,
+      24.3
+     ]
+    ],
+    "height_over_line_m": 6.3
+   },
+   {
+    "id": "N2",
+    "piece": "L18R_StumpA",
+    "x": 34,
+    "z": 56,
+    "heading_deg": 30,
+    "scale": 1.5,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.6,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 330,
+    "corners_xz": [
+     [
+      31.4,
+      49.3
+     ],
+     [
+      42.1,
+      55.5
+     ],
+     [
+      37.5,
+      63.4
+     ],
+     [
+      26.8,
+      57.2
+     ]
+    ],
+    "height_over_line_m": 17.4
+   },
+   {
+    "id": "N3",
+    "piece": "L18R_StumpB",
+    "x": 82,
+    "z": 74,
+    "heading_deg": 200,
+    "scale": 1.7,
+    "base": "ground",
+    "tilt_deg": 3,
+    "tilt_heading_deg": 120,
+    "sink_extra_m": 0.7,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 160,
+    "corners_xz": [
+     [
+      87.7,
+      81.1
+     ],
+     [
+      73.0,
+      75.8
+     ],
+     [
+      76.2,
+      67.0
+     ],
+     [
+      90.9,
+      72.3
+     ]
+    ],
+    "height_over_line_m": 18.0
+   },
+   {
+    "id": "N4",
+    "piece": "L18R_SlabTower",
+    "x": 128,
+    "z": 50,
+    "heading_deg": 20,
+    "scale": 1.2,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.5,
+    "ring": "mid",
+    "note": "a block that fell along the street",
+    "unity_yaw_deg": 340,
+    "corners_xz": [
+     [
+      118.1,
+      39.7
+     ],
+     [
+      140.6,
+      47.9
+     ],
+     [
+      136.4,
+      59.5
+     ],
+     [
+      113.9,
+      51.3
+     ]
+    ],
+    "height_over_line_m": 13.0
+   },
+   {
+    "id": "N5",
+    "piece": "L18R_StumpA",
+    "x": 168,
+    "z": 88,
+    "heading_deg": 250,
+    "scale": 2.0,
+    "base": "ground",
+    "tilt_deg": 6,
+    "tilt_heading_deg": 300,
+    "sink_extra_m": 0.8,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 110,
+    "corners_xz": [
+     [
+      164.9,
+      97.1
+     ],
+     [
+      159.3,
+      81.6
+     ],
+     [
+      170.7,
+      77.4
+     ],
+     [
+      176.4,
+      92.9
+     ]
+    ],
+    "height_over_line_m": 23.2
+   },
+   {
+    "id": "N6",
+    "piece": "L18R_StumpB",
+    "x": 200,
+    "z": 54,
+    "heading_deg": 95,
+    "scale": 1.5,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.6,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 265,
+    "corners_xz": [
+     [
+      204.8,
+      47.5
+     ],
+     [
+      203.6,
+      61.2
+     ],
+     [
+      195.4,
+      60.5
+     ],
+     [
+      196.6,
+      46.8
+     ]
+    ],
+    "height_over_line_m": 15.9
+   },
+   {
+    "id": "N7",
+    "piece": "L18R_StumpA",
+    "x": 236,
+    "z": 80,
+    "heading_deg": 170,
+    "scale": 1.8,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.7,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 190,
+    "corners_xz": [
+     [
+      243.6,
+      84.2
+     ],
+     [
+      229.0,
+      86.7
+     ],
+     [
+      227.1,
+      75.9
+     ],
+     [
+      241.7,
+      73.4
+     ]
+    ],
+    "height_over_line_m": 20.9
+   },
+   {
+    "id": "N8",
+    "piece": "L18R_FactoryHall",
+    "x": 100,
+    "z": 122,
+    "heading_deg": 12,
+    "scale": 1.0,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.0,
+    "ring": "mid",
+    "note": "a works hall among the blocks",
+    "unity_yaw_deg": 348,
+    "corners_xz": [
+     [
+      87.3,
+      109.4
+     ],
+     [
+      116.7,
+      115.7
+     ],
+     [
+      112.7,
+      134.6
+     ],
+     [
+      83.3,
+      128.3
+     ]
+    ],
+    "height_over_line_m": 15.2
+   },
+   {
+    "id": "N9",
+    "piece": "L18R_StumpB",
+    "x": 20,
+    "z": 150,
+    "heading_deg": 310,
+    "scale": 2.6,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 1.0,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 50,
+    "corners_xz": [
+     [
+      6.8,
+      154.5
+     ],
+     [
+      22.1,
+      136.2
+     ],
+     [
+      33.1,
+      145.4
+     ],
+     [
+      17.7,
+      163.7
+     ]
+    ],
+    "height_over_line_m": 27.6
+   },
+   {
+    "id": "N10",
+    "piece": "L18R_StumpA",
+    "x": 66,
+    "z": 178,
+    "heading_deg": 77,
+    "scale": 3.0,
+    "base": "ground",
+    "tilt_deg": 4,
+    "tilt_heading_deg": 10,
+    "sink_extra_m": 1.2,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 283,
+    "corners_xz": [
+     [
+      72.3,
+      165.0
+     ],
+     [
+      77.8,
+      189.1
+     ],
+     [
+      60.0,
+      193.2
+     ],
+     [
+      54.5,
+      169.1
+     ]
+    ],
+    "height_over_line_m": 34.8
+   },
+   {
+    "id": "N11",
+    "piece": "L18R_StumpB",
+    "x": 140,
+    "z": 172,
+    "heading_deg": 140,
+    "scale": 2.8,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 1.1,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 220,
+    "corners_xz": [
+     [
+      154.9,
+      169.7
+     ],
+     [
+      135.2,
+      186.3
+     ],
+     [
+      125.3,
+      174.4
+     ],
+     [
+      145.0,
+      157.9
+     ]
+    ],
+    "height_over_line_m": 29.7
+   },
+   {
+    "id": "N12",
+    "piece": "L18R_SlabTower",
+    "x": 196,
+    "z": 150,
+    "heading_deg": 200,
+    "scale": 1.8,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.8,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 160,
+    "corners_xz": [
+     [
+      210.8,
+      165.5
+     ],
+     [
+      177.0,
+      153.2
+     ],
+     [
+      183.4,
+      135.7
+     ],
+     [
+      217.2,
+      148.0
+     ]
+    ],
+    "height_over_line_m": 19.4
+   },
+   {
+    "id": "N13",
+    "piece": "L18R_StumpA",
+    "x": 232,
+    "z": 196,
+    "heading_deg": 15,
+    "scale": 3.2,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 1.3,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 345,
+    "corners_xz": [
+     [
+      222.9,
+      183.6
+     ],
+     [
+      248.4,
+      190.4
+     ],
+     [
+      243.4,
+      209.2
+     ],
+     [
+      217.9,
+      202.4
+     ]
+    ],
+    "height_over_line_m": 37.1
+   },
+   {
+    "id": "N14",
+    "piece": "L18R_StumpB",
+    "x": 286,
+    "z": 142,
+    "heading_deg": 240,
+    "scale": 2.5,
+    "base": "ground",
+    "tilt_deg": 5,
+    "tilt_heading_deg": 200,
+    "sink_extra_m": 1.0,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 120,
+    "corners_xz": [
+     [
+      285.7,
+      155.4
+     ],
+     [
+      274.2,
+      135.6
+     ],
+     [
+      286.1,
+      128.7
+     ],
+     [
+      297.6,
+      148.6
+     ]
+    ],
+    "height_over_line_m": 26.5
+   },
+   {
+    "id": "W1",
+    "piece": "L18R_PipeRun",
+    "x": -12,
+    "z": -40,
+    "heading_deg": 270,
+    "scale": 1.0,
+    "base": "water",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "pours into the north-west canal arm where it leaves the map: outfall end (+X) to the south, over the arm's north bank; add the outfall pour of HarbourDetails at the open mouth",
+    "unity_yaw_deg": 90,
+    "corners_xz": [
+     [
+      -13.9,
+      -23.5
+     ],
+     [
+      -13.9,
+      -51.5
+     ],
+     [
+      -9.7,
+      -51.5
+     ],
+     [
+      -9.7,
+      -23.5
+     ]
+    ],
+    "height_over_line_m": 6.3
+   },
+   {
+    "id": "W2",
+    "piece": "L18R_PipeRun",
+    "x": -16,
+    "z": -202,
+    "heading_deg": 90,
+    "scale": 1.1,
+    "base": "water",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "pours into the south-west canal arm from the south: outfall end (+X) to the north",
+    "unity_yaw_deg": 270,
+    "corners_xz": [
+     [
+      -13.9,
+      -220.1
+     ],
+     [
+      -13.9,
+      -189.3
+     ],
+     [
+      -18.6,
+      -189.3
+     ],
+     [
+      -18.6,
+      -220.1
+     ]
+    ],
+    "height_over_line_m": 6.9
+   },
+   {
+    "id": "W3",
+    "piece": "L18R_FactoryHall",
+    "x": -40,
+    "z": -96,
+    "heading_deg": 90,
+    "scale": 1.0,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "long side along the border, door side (model -Y) towards the map",
+    "unity_yaw_deg": 270,
+    "corners_xz": [
+     [
+      -30.3,
+      -111.0
+     ],
+     [
+      -30.3,
+      -81.0
+     ],
+     [
+      -49.7,
+      -81.0
+     ],
+     [
+      -49.7,
+      -111.0
+     ]
+    ],
+    "height_over_line_m": 15.2
+   },
+   {
+    "id": "W4",
+    "piece": "L18R_FactoryHall",
+    "x": -58,
+    "z": -158,
+    "heading_deg": 258,
+    "scale": 1.15,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.0,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 102,
+    "corners_xz": [
+     [
+      -65.3,
+      -138.8
+     ],
+     [
+      -72.5,
+      -172.6
+     ],
+     [
+      -50.7,
+      -177.2
+     ],
+     [
+      -43.5,
+      -143.4
+     ]
+    ],
+    "height_over_line_m": 17.5
+   },
+   {
+    "id": "W5",
+    "piece": "L18R_FactoryHall",
+    "x": -50,
+    "z": -16,
+    "heading_deg": 5,
+    "scale": 0.85,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.0,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 355,
+    "corners_xz": [
+     [
+      -62.0,
+      -25.3
+     ],
+     [
+      -36.6,
+      -23.1
+     ],
+     [
+      -38.0,
+      -6.7
+     ],
+     [
+      -63.4,
+      -8.9
+     ]
+    ],
+    "height_over_line_m": 13.0
+   },
+   {
+    "id": "W6",
+    "piece": "L18R_PipeRun",
+    "x": -92,
+    "z": -124,
+    "heading_deg": 20,
+    "scale": 1.25,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.0,
+    "ring": "mid",
+    "note": "a pipe bridge between the halls",
+    "unity_yaw_deg": 340,
+    "corners_xz": [
+     [
+      -110.6,
+      -133.2
+     ],
+     [
+      -77.7,
+      -121.3
+     ],
+     [
+      -79.5,
+      -116.3
+     ],
+     [
+      -112.4,
+      -128.3
+     ]
+    ],
+    "height_over_line_m": 7.9
+   },
+   {
+    "id": "W7",
+    "piece": "L18R_StumpB",
+    "x": -104,
+    "z": -58,
+    "heading_deg": 60,
+    "scale": 1.6,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.6,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 300,
+    "corners_xz": [
+     [
+      -103.8,
+      -66.6
+     ],
+     [
+      -96.4,
+      -53.9
+     ],
+     [
+      -104.1,
+      -49.5
+     ],
+     [
+      -111.4,
+      -62.2
+     ]
+    ],
+    "height_over_line_m": 17.0
+   },
+   {
+    "id": "W8",
+    "piece": "L18R_SlabTower",
+    "x": -118,
+    "z": -196,
+    "heading_deg": 300,
+    "scale": 1.3,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.5,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 60,
+    "corners_xz": [
+     [
+      -130.9,
+      -187.4
+     ],
+     [
+      -117.9,
+      -209.9
+     ],
+     [
+      -106.2,
+      -203.2
+     ],
+     [
+      -119.2,
+      -180.7
+     ]
+    ],
+    "height_over_line_m": 14.1
+   },
+   {
+    "id": "W9",
+    "piece": "L18R_StumpA",
+    "x": -150,
+    "z": -112,
+    "heading_deg": 205,
+    "scale": 2.4,
+    "base": "ground",
+    "tilt_deg": 5,
+    "tilt_heading_deg": 140,
+    "sink_extra_m": 1.0,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 155,
+    "corners_xz": [
+     [
+      -144.9,
+      -101.6
+     ],
+     [
+      -162.8,
+      -110.0
+     ],
+     [
+      -156.7,
+      -123.3
+     ],
+     [
+      -138.7,
+      -114.9
+     ]
+    ],
+    "height_over_line_m": 27.8
+   },
+   {
+    "id": "W10",
+    "piece": "L18R_CraneStanding",
+    "x": -30,
+    "z": -214,
+    "heading_deg": 0,
+    "scale": 0.9,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "a loading crane at the south-west arm, jib (model -X) to the west",
+    "unity_yaw_deg": 0,
+    "corners_xz": [
+     [
+      -44.8,
+      -217.7
+     ],
+     [
+      -23.3,
+      -217.7
+     ],
+     [
+      -23.3,
+      -210.3
+     ],
+     [
+      -44.8,
+      -210.3
+     ]
+    ],
+    "height_over_line_m": 18.0
+   },
+   {
+    "id": "S1",
+    "piece": "L18R_CraneStanding",
+    "x": 124,
+    "z": -268,
+    "heading_deg": 180,
+    "scale": 1.0,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "the yard's gantry ruin, rails along the border (east-west)",
+    "unity_yaw_deg": 180,
+    "corners_xz": [
+     [
+      140.4,
+      -263.9
+     ],
+     [
+      116.6,
+      -263.9
+     ],
+     [
+      116.6,
+      -272.1
+     ],
+     [
+      140.4,
+      -272.1
+     ]
+    ],
+    "height_over_line_m": 20.0
+   },
+   {
+    "id": "S2",
+    "piece": "L18R_CraneToppled",
+    "x": 214,
+    "z": -274,
+    "heading_deg": 100,
+    "scale": 0.95,
+    "base": "water",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "fallen into the south-east channel basin",
+    "unity_yaw_deg": 260,
+    "corners_xz": [
+     [
+      220.1,
+      -285.5
+     ],
+     [
+      215.8,
+      -261.2
+     ],
+     [
+      207.9,
+      -262.5
+     ],
+     [
+      212.2,
+      -286.9
+     ]
+    ],
+    "height_over_line_m": 5.7
+   },
+   {
+    "id": "S3",
+    "piece": "L18R_StumpA",
+    "x": 40,
+    "z": -276,
+    "heading_deg": 110,
+    "scale": 1.1,
+    "base": "water",
+    "tilt_deg": 10,
+    "tilt_heading_deg": 20,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "in the south-west channel basin",
+    "unity_yaw_deg": 250,
+    "corners_xz": [
+     [
+      44.5,
+      -278.7
+     ],
+     [
+      41.4,
+      -270.2
+     ],
+     [
+      35.1,
+      -272.5
+     ],
+     [
+      38.2,
+      -281.0
+     ]
+    ],
+    "height_over_line_m": 13.2
+   },
+   {
+    "id": "S4",
+    "piece": "L18R_SlabTower",
+    "x": 84,
+    "z": -300,
+    "heading_deg": 185,
+    "scale": 1.1,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.5,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 175,
+    "corners_xz": [
+     [
+      95.2,
+      -293.2
+     ],
+     [
+      73.3,
+      -295.1
+     ],
+     [
+      74.3,
+      -306.5
+     ],
+     [
+      96.2,
+      -304.5
+     ]
+    ],
+    "height_over_line_m": 11.8
+   },
+   {
+    "id": "S5",
+    "piece": "L18R_StumpB",
+    "x": 162,
+    "z": -316,
+    "heading_deg": 20,
+    "scale": 1.9,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.8,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 340,
+    "corners_xz": [
+     [
+      155.6,
+      -324.0
+     ],
+     [
+      172.0,
+      -318.0
+     ],
+     [
+      168.4,
+      -308.2
+     ],
+     [
+      152.0,
+      -314.1
+     ]
+    ],
+    "height_over_line_m": 20.1
+   },
+   {
+    "id": "S6",
+    "piece": "L18R_FactoryHall",
+    "x": 246,
+    "z": -312,
+    "heading_deg": 170,
+    "scale": 0.9,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 0.0,
+    "ring": "mid",
+    "note": "the yard's engine shed",
+    "unity_yaw_deg": 190,
+    "corners_xz": [
+     [
+      260.8,
+      -305.8
+     ],
+     [
+      234.2,
+      -301.1
+     ],
+     [
+      231.2,
+      -318.2
+     ],
+     [
+      257.8,
+      -322.9
+     ]
+    ],
+    "height_over_line_m": 13.7
+   },
+   {
+    "id": "S7",
+    "piece": "L18R_StumpA",
+    "x": 8,
+    "z": -338,
+    "heading_deg": 330,
+    "scale": 2.3,
+    "base": "ground",
+    "tilt_deg": 0,
+    "tilt_heading_deg": 0,
+    "sink_extra_m": 1.0,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 30,
+    "corners_xz": [
+     [
+      -2.9,
+      -339.7
+     ],
+     [
+      13.5,
+      -349.2
+     ],
+     [
+      20.5,
+      -337.0
+     ],
+     [
+      4.1,
+      -327.6
+     ]
+    ],
+    "height_over_line_m": 26.6
+   },
+   {
+    "id": "S8",
+    "piece": "L18R_StumpB",
+    "x": 292,
+    "z": -356,
+    "heading_deg": 265,
+    "scale": 2.6,
+    "base": "ground",
+    "tilt_deg": 4,
+    "tilt_heading_deg": 60,
+    "sink_extra_m": 1.0,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 95,
+    "corners_xz": [
+     [
+      285.8,
+      -343.5
+     ],
+     [
+      283.7,
+      -367.3
+     ],
+     [
+      298.0,
+      -368.5
+     ],
+     [
+      300.1,
+      -344.7
+     ]
+    ],
+    "height_over_line_m": 27.6
+   }
+  ]
+ },
+ "counts": {
+  "L18R_CraneStanding": 3,
+  "L18R_CraneToppled": 2,
+  "L18R_ShipWreck": 1,
+  "L18R_StumpB": 10,
+  "L18R_StumpA": 11,
+  "L18R_SlabTower": 6,
+  "L18R_PipeRun": 4,
+  "L18R_FactoryHall": 5
+ },
+ "checks": [
+  {
+   "check": "river R1 on water",
+   "ok": true
+  },
+  {
+   "check": "river R1 2 open water tiles round",
+   "ok": true
+  },
+  {
+   "check": "river R1 >= 5 tiles to a bridge (6)",
+   "ok": true
+  },
+  {
+   "check": "river R2 on water",
+   "ok": true
+  },
+  {
+   "check": "river R2 2 open water tiles round",
+   "ok": true
+  },
+  {
+   "check": "river R2 >= 5 tiles to a bridge (7)",
+   "ok": true
+  },
+  {
+   "check": "robot wade route gate to gate 28 -> 28 tiles",
+   "ok": true
+  },
+  {
+   "check": "robot regions 74 -> 74",
+   "ok": true
+  },
+  {
+   "check": "surroundings E1 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings E2 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings E3 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings E4 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings E5 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings E6 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings E7 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings E8 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings N1 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings N2 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings N3 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings N4 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings N5 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings N6 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings N7 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings N8 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings N9 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings N10 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings N11 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings N12 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings N13 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings N14 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings W1 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings W2 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings W3 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings W4 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings W5 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings W6 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings W7 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings W8 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings W9 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings W10 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings S1 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings S2 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings S3 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings S4 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings S5 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings S6 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings S7 outside the play area",
+   "ok": true
+  },
+  {
+   "check": "surroundings S8 outside the play area",
+   "ok": true
+  }
+ ],
+ "checks_failed": 0
+}

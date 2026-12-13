@@ -1,0 +1,6322 @@
+{
+"about": "level 16 structures for the editor import (written by tools/j7_places.py; places in the blockout's axes: x east, y north, z up)",
+"ruins": [
+{
+"name": "BIO_Pyramid_big",
+"kind": "pyramid",
+"shape": "ST_pyramid_intact",
+"uid": "L16_PyramidBig",
+"loc": [
+194.0,
+-42.0,
+-1.681
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+186.163,
+-50.307,
+-1.678
+],
+"bmax": [
+202.249,
+-34.132,
+7.733
+],
+"tiles": [
+93,
+17,
+93,
+18,
+93,
+19,
+93,
+20,
+93,
+21,
+93,
+22,
+93,
+23,
+93,
+24,
+94,
+17,
+94,
+18,
+94,
+19,
+94,
+20,
+94,
+21,
+94,
+22,
+94,
+23,
+94,
+24,
+95,
+17,
+95,
+18,
+95,
+19,
+95,
+20,
+95,
+21,
+95,
+22,
+95,
+23,
+95,
+24,
+96,
+17,
+96,
+18,
+96,
+19,
+96,
+20,
+96,
+21,
+96,
+22,
+96,
+23,
+96,
+24,
+97,
+17,
+97,
+18,
+97,
+19,
+97,
+20,
+97,
+21,
+97,
+22,
+97,
+23,
+97,
+24,
+98,
+17,
+98,
+18,
+98,
+19,
+98,
+20,
+98,
+21,
+98,
+22,
+98,
+23,
+98,
+24,
+99,
+17,
+99,
+18,
+99,
+19,
+99,
+20,
+99,
+21,
+99,
+22,
+99,
+23,
+100,
+17,
+100,
+18,
+100,
+19,
+100,
+20,
+100,
+21,
+100,
+22,
+100,
+23
+],
+"foot": [
+93,
+17,
+93,
+18,
+93,
+19,
+93,
+20,
+93,
+21,
+93,
+22,
+93,
+23,
+93,
+24,
+94,
+17,
+94,
+18,
+94,
+19,
+94,
+20,
+94,
+21,
+94,
+22,
+94,
+23,
+94,
+24,
+95,
+17,
+95,
+18,
+95,
+19,
+95,
+20,
+95,
+21,
+95,
+22,
+95,
+23,
+95,
+24,
+96,
+17,
+96,
+18,
+96,
+19,
+96,
+20,
+96,
+21,
+96,
+22,
+96,
+23,
+96,
+24,
+97,
+17,
+97,
+18,
+97,
+19,
+97,
+20,
+97,
+21,
+97,
+22,
+97,
+23,
+97,
+24,
+98,
+17,
+98,
+18,
+98,
+19,
+98,
+20,
+98,
+21,
+98,
+22,
+98,
+23,
+98,
+24,
+99,
+17,
+99,
+18,
+99,
+19,
+99,
+20,
+99,
+21,
+99,
+22,
+99,
+23,
+99,
+24,
+100,
+17,
+100,
+18,
+100,
+19,
+100,
+20,
+100,
+21,
+100,
+22,
+100,
+23,
+100,
+24
+]
+},
+{
+"name": "BIO_Pyramid_big_plinth",
+"kind": "footing",
+"shape": "ST_pyramid_plinth",
+"uid": "",
+"loc": [
+194.0,
+-42.0,
+-1.581
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.03,
+"bmin": [
+185.4,
+-50.6,
+-3.781
+],
+"bmax": [
+202.6,
+-33.4,
+-1.681
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "BIO_Pyramid_small",
+"kind": "pyramid",
+"shape": "ST_pyramid_intact",
+"uid": "L16_PyramidSmall",
+"loc": [
+198.0,
+-182.0,
+-0.4119
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+0.75,
+0.75,
+0.75
+],
+"sunk": false,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+192.122,
+-188.23,
+-0.409
+],
+"bmax": [
+204.187,
+-176.099,
+6.648
+],
+"tiles": [
+96,
+88,
+96,
+89,
+96,
+90,
+96,
+91,
+96,
+92,
+96,
+93,
+97,
+88,
+97,
+89,
+97,
+90,
+97,
+91,
+97,
+92,
+97,
+93,
+98,
+88,
+98,
+89,
+98,
+90,
+98,
+91,
+98,
+92,
+98,
+93,
+100,
+88,
+100,
+89,
+100,
+90,
+100,
+91,
+100,
+92,
+100,
+93,
+101,
+88,
+101,
+89,
+101,
+90,
+101,
+91,
+101,
+92,
+101,
+93
+],
+"foot": [
+96,
+88,
+96,
+89,
+96,
+90,
+96,
+91,
+96,
+92,
+96,
+93,
+97,
+88,
+97,
+89,
+97,
+90,
+97,
+91,
+97,
+92,
+97,
+93,
+98,
+88,
+98,
+89,
+98,
+90,
+98,
+91,
+98,
+92,
+98,
+93,
+99,
+88,
+99,
+89,
+99,
+90,
+99,
+91,
+99,
+92,
+99,
+93,
+100,
+88,
+100,
+89,
+100,
+90,
+100,
+91,
+100,
+92,
+100,
+93,
+101,
+88,
+101,
+89,
+101,
+90,
+101,
+91,
+101,
+92,
+101,
+93
+]
+},
+{
+"name": "BIO_PyramidBase",
+"kind": "footing",
+"shape": "ST_pyramid_pad",
+"uid": "",
+"loc": [
+198.0,
+-182.0,
+0.0
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.03,
+"bmin": [
+191.7,
+-188.3,
+-1.012
+],
+"bmax": [
+204.3,
+-175.7,
+-0.412
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "RUIN_03_ruin_swamp_column",
+"kind": "ruin",
+"shape": "ST_ruin_swamp_column",
+"uid": "",
+"loc": [
+183.0,
+-43.0,
+-1.581
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": true,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+181.825,
+-44.19,
+-3.854
+],
+"bmax": [
+184.32,
+-41.853,
+1.177
+],
+"tiles": [
+91,
+21
+],
+"foot": [
+91,
+21
+]
+},
+{
+"name": "RUIN_04_ruin_swamp_column",
+"kind": "ruin",
+"shape": "ST_ruin_swamp_column",
+"uid": "",
+"loc": [
+183.0,
+-51.0,
+-1.581
+],
+"quat_wxyz": [
+0.707107,
+0.0,
+0.0,
+0.707107
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": true,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+181.853,
+-52.175,
+-3.854
+],
+"bmax": [
+184.19,
+-49.68,
+1.177
+],
+"tiles": [
+91,
+25
+],
+"foot": [
+91,
+25
+]
+},
+{
+"name": "RUIN_05_ruin_swamp_wall",
+"kind": "ruin",
+"shape": "ST_ruin_swamp_wall",
+"uid": "",
+"loc": [
+181.0,
+-47.0,
+-1.581
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": true,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+178.0,
+-48.249,
+-3.461
+],
+"bmax": [
+184.226,
+-45.672,
+0.643
+],
+"tiles": [
+89,
+23,
+90,
+23,
+91,
+23
+],
+"foot": [
+89,
+23,
+90,
+23,
+91,
+23
+]
+},
+{
+"name": "RUIN_06_ruin_swamp_column",
+"kind": "ruin",
+"shape": "ST_ruin_swamp_column",
+"uid": "",
+"loc": [
+185.0,
+-31.0,
+-1.581
+],
+"quat_wxyz": [
+0.0,
+-0.0,
+-0.0,
+-1.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": true,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+183.68,
+-32.147,
+-3.854
+],
+"bmax": [
+186.175,
+-29.81,
+1.177
+],
+"tiles": [
+92,
+15
+],
+"foot": [
+92,
+15
+]
+},
+{
+"name": "RUIN_07_ruin_swamp_column",
+"kind": "ruin",
+"shape": "ST_ruin_swamp_column",
+"uid": "",
+"loc": [
+55.0,
+-17.0,
+-1.25
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": true,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+53.825,
+-18.19,
+-3.523
+],
+"bmax": [
+56.32,
+-15.853,
+1.508
+],
+"tiles": [
+27,
+8
+],
+"foot": [
+27,
+8
+]
+},
+{
+"name": "RUIN_08_ruin_swamp_column",
+"kind": "ruin",
+"shape": "ST_ruin_swamp_column",
+"uid": "",
+"loc": [
+59.0,
+-23.0,
+-1.25
+],
+"quat_wxyz": [
+0.707107,
+0.0,
+0.0,
+0.707107
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": true,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+57.853,
+-24.175,
+-3.523
+],
+"bmax": [
+60.19,
+-21.68,
+1.508
+],
+"tiles": [
+29,
+11
+],
+"foot": [
+29,
+11
+]
+},
+{
+"name": "RUIN_09_ruin_swamp_wall",
+"kind": "ruin",
+"shape": "ST_ruin_swamp_wall",
+"uid": "",
+"loc": [
+57.0,
+-27.0,
+-1.25
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": true,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+54.0,
+-28.249,
+-3.13
+],
+"bmax": [
+60.226,
+-25.672,
+0.974
+],
+"tiles": [
+27,
+13,
+28,
+13,
+29,
+13
+],
+"foot": [
+27,
+13,
+28,
+13,
+29,
+13
+]
+},
+{
+"name": "RUIN_10_ruin_swamp_column",
+"kind": "ruin",
+"shape": "ST_ruin_swamp_column",
+"uid": "",
+"loc": [
+61.0,
+-31.0,
+-1.25
+],
+"quat_wxyz": [
+0.0,
+-0.0,
+-0.0,
+-1.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": true,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+59.68,
+-32.147,
+-3.523
+],
+"bmax": [
+62.175,
+-29.81,
+1.508
+],
+"tiles": [
+30,
+15
+],
+"foot": [
+30,
+15
+]
+},
+{
+"name": "RUIN_11_ruin_swamp_column",
+"kind": "ruin",
+"shape": "ST_ruin_swamp_column",
+"uid": "",
+"loc": [
+9.0,
+-123.0,
+-1.8651
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": true,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+7.825,
+-124.19,
+-4.138
+],
+"bmax": [
+10.32,
+-121.853,
+0.893
+],
+"tiles": [
+4,
+61
+],
+"foot": [
+4,
+61
+]
+},
+{
+"name": "RUIN_12_ruin_swamp_wall",
+"kind": "ruin",
+"shape": "ST_ruin_swamp_wall",
+"uid": "",
+"loc": [
+9.0,
+-131.0,
+-1.8651
+],
+"quat_wxyz": [
+0.707107,
+0.0,
+0.0,
+0.707107
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": true,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+7.672,
+-134.0,
+-3.745
+],
+"bmax": [
+10.249,
+-127.774,
+0.358
+],
+"tiles": [
+4,
+64,
+4,
+65,
+4,
+66
+],
+"foot": [
+4,
+64,
+4,
+65,
+4,
+66
+]
+},
+{
+"name": "RUIN_13_ruin_swamp_column",
+"kind": "ruin",
+"shape": "ST_ruin_swamp_column",
+"uid": "",
+"loc": [
+9.0,
+-139.0,
+-1.8651
+],
+"quat_wxyz": [
+0.707107,
+0.0,
+0.0,
+0.707107
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": true,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+7.853,
+-140.175,
+-4.138
+],
+"bmax": [
+10.19,
+-137.68,
+0.893
+],
+"tiles": [
+4,
+69
+],
+"foot": [
+4,
+69
+]
+},
+{
+"name": "RUIN_14_ruin_swamp_column",
+"kind": "ruin",
+"shape": "ST_ruin_swamp_column",
+"uid": "",
+"loc": [
+193.0,
+-107.0,
+-1.1844
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": true,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+191.825,
+-108.19,
+-3.458
+],
+"bmax": [
+194.32,
+-105.853,
+1.574
+],
+"tiles": [
+96,
+53
+],
+"foot": [
+96,
+53
+]
+},
+{
+"name": "RUIN_15_ruin_swamp_column",
+"kind": "ruin",
+"shape": "ST_ruin_swamp_column",
+"uid": "",
+"loc": [
+203.0,
+-119.0,
+-1.1844
+],
+"quat_wxyz": [
+0.0,
+-0.0,
+-0.0,
+-1.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": true,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+201.68,
+-120.147,
+-3.458
+],
+"bmax": [
+204.175,
+-117.81,
+1.574
+],
+"tiles": [
+101,
+59
+],
+"foot": [
+101,
+59
+]
+},
+{
+"name": "RUIN_16_ruin_gateway",
+"kind": "ruin",
+"shape": "ST_ruin_gateway",
+"uid": "",
+"loc": [
+195.0,
+-191.0,
+-0.459
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+192.436,
+-191.866,
+-0.484
+],
+"bmax": [
+197.507,
+-190.149,
+5.022
+],
+"tiles": [
+96,
+95,
+97,
+95,
+98,
+95
+],
+"foot": [
+96,
+95,
+97,
+95,
+98,
+95
+]
+},
+{
+"name": "RUIN_17_ruin_column_standing",
+"kind": "ruin",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+193.0,
+-171.0,
+-0.5492
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.017,
+"bmin": [
+191.847,
+-172.158,
+-0.571
+],
+"bmax": [
+194.153,
+-169.845,
+3.459
+],
+"tiles": [
+96,
+85
+],
+"foot": [
+96,
+85
+]
+},
+{
+"name": "RUIN_18_ruin_column_broken",
+"kind": "ruin",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+197.0,
+-171.0,
+-0.5767
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.017,
+"bmin": [
+195.846,
+-172.158,
+-0.598
+],
+"bmax": [
+198.153,
+-169.844,
+1.883
+],
+"tiles": [
+98,
+85
+],
+"foot": [
+98,
+85
+]
+},
+{
+"name": "RUIN_19_ruin_column_standing",
+"kind": "ruin",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+197.0,
+-167.0,
+-0.4512
+],
+"quat_wxyz": [
+0.0,
+-0.0,
+-0.0,
+-1.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.033,
+"bmin": [
+195.847,
+-168.155,
+-0.473
+],
+"bmax": [
+198.153,
+-165.842,
+3.557
+],
+"tiles": [
+98,
+83
+],
+"foot": [
+98,
+83
+]
+},
+{
+"name": "RUIN_20_ruin_column_fallen",
+"kind": "ruin",
+"shape": "ST_ruin_column_fallen",
+"uid": "",
+"loc": [
+197.0,
+-163.0,
+-0.4896
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+193.846,
+-164.158,
+-0.59
+],
+"bmax": [
+199.828,
+-161.844,
+1.165
+],
+"tiles": [
+97,
+81,
+98,
+81,
+99,
+81
+],
+"foot": [
+97,
+81,
+98,
+81,
+99,
+81
+]
+},
+{
+"name": "RUIN_21_ruin_stairs_platform",
+"kind": "ruin",
+"shape": "ST_ruin_stairs_platform",
+"uid": "",
+"loc": [
+13.0,
+-87.0,
+-0.5138
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.002,
+"bmin": [
+10.363,
+-89.95,
+-0.538
+],
+"bmax": [
+15.668,
+-84.114,
+0.641
+],
+"tiles": [
+5,
+42,
+5,
+43,
+5,
+44,
+6,
+42,
+6,
+43,
+6,
+44,
+7,
+42,
+7,
+43,
+7,
+44
+],
+"foot": [
+5,
+42,
+5,
+43,
+5,
+44,
+6,
+42,
+6,
+43,
+6,
+44,
+7,
+42,
+7,
+43,
+7,
+44
+]
+},
+{
+"name": "RUIN_22_ruin_idol_head",
+"kind": "ruin",
+"shape": "ST_ruin_idol_head",
+"uid": "",
+"loc": [
+16.0,
+-80.0,
+-0.0728
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+14.42,
+-82.025,
+-0.117
+],
+"bmax": [
+17.589,
+-78.056,
+2.839
+],
+"tiles": [
+7,
+39,
+7,
+40,
+8,
+39,
+8,
+40
+],
+"foot": [
+7,
+39,
+7,
+40,
+8,
+39,
+8,
+40
+]
+},
+{
+"name": "RUIN_23_ruin_column_standing",
+"kind": "ruin",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+11.0,
+-81.0,
+-0.2783
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.052,
+"bmin": [
+9.847,
+-82.158,
+-0.3
+],
+"bmax": [
+12.153,
+-79.845,
+3.73
+],
+"tiles": [
+5,
+40
+],
+"foot": [
+5,
+40
+]
+},
+{
+"name": "RUIN_24_ruin_column_broken",
+"kind": "ruin",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+11.0,
+-93.0,
+-0.7469
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.095,
+"bmin": [
+9.846,
+-94.158,
+-0.768
+],
+"bmax": [
+12.153,
+-91.843,
+1.713
+],
+"tiles": [
+5,
+46
+],
+"foot": [
+5,
+46
+]
+},
+{
+"name": "RUIN_25_ruin_column_fallen",
+"kind": "ruin",
+"shape": "ST_ruin_column_fallen",
+"uid": "",
+"loc": [
+15.0,
+-97.0,
+-1.4948
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+11.846,
+-98.158,
+-1.595
+],
+"bmax": [
+17.828,
+-95.843,
+0.16
+],
+"tiles": [
+6,
+48,
+7,
+48,
+8,
+48
+],
+"foot": [
+6,
+48,
+7,
+48,
+8,
+48
+]
+},
+{
+"name": "RUIN_26_ruin_wall_relief",
+"kind": "ruin",
+"shape": "ST_ruin_wall_relief",
+"uid": "",
+"loc": [
+11.0,
+-75.0,
+0.0953
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.011,
+"bmin": [
+8.109,
+-75.852,
+0.065
+],
+"bmax": [
+13.918,
+-74.244,
+3.19
+],
+"tiles": [
+4,
+37,
+5,
+37,
+6,
+37
+],
+"foot": [
+4,
+37,
+5,
+37,
+6,
+37
+]
+},
+{
+"name": "RUIN_27_ruin_gateway",
+"kind": "ruin",
+"shape": "ST_ruin_gateway",
+"uid": "",
+"loc": [
+11.0,
+-201.0,
+-0.1244
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.017,
+"bmin": [
+8.436,
+-201.866,
+-0.149
+],
+"bmax": [
+13.507,
+-200.149,
+5.356
+],
+"tiles": [
+4,
+100,
+5,
+100,
+6,
+100
+],
+"foot": [
+4,
+100,
+5,
+100,
+6,
+100
+]
+},
+{
+"name": "RUIN_28_ruin_column_standing",
+"kind": "ruin",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+11.0,
+-205.0,
+0.1052
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.032,
+"bmin": [
+9.847,
+-206.158,
+0.084
+],
+"bmax": [
+12.153,
+-203.845,
+4.113
+],
+"tiles": [
+5,
+102
+],
+"foot": [
+5,
+102
+]
+},
+{
+"name": "RUIN_29_ruin_column_broken",
+"kind": "ruin",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+17.0,
+-201.0,
+0.2851
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.044,
+"bmin": [
+15.846,
+-202.158,
+0.264
+],
+"bmax": [
+18.153,
+-199.844,
+2.745
+],
+"tiles": [
+8,
+100
+],
+"foot": [
+8,
+100
+]
+},
+{
+"name": "RUIN_30_ruin_column_standing",
+"kind": "ruin",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+9.0,
+-211.0,
+0.1236
+],
+"quat_wxyz": [
+0.0,
+-0.0,
+-0.0,
+-1.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.017,
+"bmin": [
+7.847,
+-212.155,
+0.102
+],
+"bmax": [
+10.153,
+-209.842,
+4.132
+],
+"tiles": [
+4,
+105
+],
+"foot": [
+4,
+105
+]
+},
+{
+"name": "RUIN_31_ruin_column_fallen",
+"kind": "ruin",
+"shape": "ST_ruin_column_fallen",
+"uid": "",
+"loc": [
+15.0,
+-209.0,
+0.3306
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+11.846,
+-210.158,
+0.231
+],
+"bmax": [
+17.828,
+-207.844,
+1.985
+],
+"tiles": [
+6,
+104,
+7,
+104,
+8,
+104
+],
+"foot": [
+6,
+104,
+7,
+104,
+8,
+104
+]
+},
+{
+"name": "RUIN_32_ruin_idol_head",
+"kind": "ruin",
+"shape": "ST_ruin_idol_head",
+"uid": "",
+"loc": [
+194.0,
+-80.0,
+0.1336
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+192.42,
+-82.025,
+0.089
+],
+"bmax": [
+195.589,
+-78.056,
+3.046
+],
+"tiles": [
+96,
+39,
+96,
+40,
+97,
+39,
+97,
+40
+],
+"foot": [
+96,
+39,
+96,
+40,
+97,
+39,
+97,
+40
+]
+},
+{
+"name": "RUIN_33_ruin_column_broken",
+"kind": "ruin",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+195.0,
+-75.0,
+0.1114
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.063,
+"bmin": [
+193.846,
+-76.158,
+0.09
+],
+"bmax": [
+196.153,
+-73.843,
+2.571
+],
+"tiles": [
+97,
+37
+],
+"foot": [
+97,
+37
+]
+},
+{
+"name": "RUIN_34_ruin_column_standing",
+"kind": "ruin",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+189.0,
+-83.0,
+0.1018
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.048,
+"bmin": [
+187.847,
+-84.158,
+0.08
+],
+"bmax": [
+190.153,
+-81.845,
+4.11
+],
+"tiles": [
+94,
+41
+],
+"foot": [
+94,
+41
+]
+},
+{
+"name": "RUIN_35_ruin_column_fallen",
+"kind": "ruin",
+"shape": "ST_ruin_column_fallen",
+"uid": "",
+"loc": [
+193.0,
+-87.0,
+-0.1662
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+189.846,
+-88.158,
+-0.266
+],
+"bmax": [
+195.828,
+-85.843,
+1.488
+],
+"tiles": [
+95,
+43,
+96,
+43,
+97,
+43
+],
+"foot": [
+95,
+43,
+96,
+43,
+97,
+43
+]
+},
+{
+"name": "RUIN_36_ruin_wall_relief",
+"kind": "ruin",
+"shape": "ST_ruin_wall_relief",
+"uid": "",
+"loc": [
+157.0,
+-201.0,
+-0.3576
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.011,
+"bmin": [
+154.109,
+-201.852,
+-0.387
+],
+"bmax": [
+159.918,
+-200.244,
+2.737
+],
+"tiles": [
+77,
+100,
+78,
+100,
+79,
+100
+],
+"foot": [
+77,
+100,
+78,
+100,
+79,
+100
+]
+},
+{
+"name": "RUIN_37_ruin_column_pair_lintel",
+"kind": "ruin",
+"shape": "ST_ruin_column_pair_lintel",
+"uid": "",
+"loc": [
+157.0,
+-205.0,
+-0.3703
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.017,
+"bmin": [
+153.946,
+-206.158,
+-0.392
+],
+"bmax": [
+160.054,
+-203.842,
+4.43
+],
+"tiles": [
+77,
+102,
+78,
+102,
+79,
+102
+],
+"foot": [
+77,
+102,
+78,
+102,
+79,
+102
+]
+},
+{
+"name": "RUIN_38_ruin_column_broken",
+"kind": "ruin",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+163.0,
+-201.0,
+-0.5167
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.022,
+"bmin": [
+161.846,
+-202.158,
+-0.538
+],
+"bmax": [
+164.153,
+-199.844,
+1.943
+],
+"tiles": [
+81,
+100
+],
+"foot": [
+81,
+100
+]
+},
+{
+"name": "RUIN_39_ruin_column_pair_lintel",
+"kind": "ruin",
+"shape": "ST_ruin_column_pair_lintel",
+"uid": "",
+"loc": [
+133.0,
+-173.0,
+-0.5918
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.056,
+"bmin": [
+129.946,
+-174.158,
+-0.613
+],
+"bmax": [
+136.054,
+-171.842,
+4.208
+],
+"tiles": [
+65,
+86,
+66,
+86,
+67,
+86
+],
+"foot": [
+65,
+86,
+66,
+86,
+67,
+86
+]
+},
+{
+"name": "RUIN_40_ruin_column_broken",
+"kind": "ruin",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+137.0,
+-169.0,
+-0.8346
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.108,
+"bmin": [
+135.846,
+-170.158,
+-0.856
+],
+"bmax": [
+138.153,
+-167.844,
+1.625
+],
+"tiles": [
+68,
+84
+],
+"foot": [
+68,
+84
+]
+},
+{
+"name": "RUIN_41_ruin_column_fallen",
+"kind": "ruin",
+"shape": "ST_ruin_column_fallen",
+"uid": "",
+"loc": [
+129.0,
+-181.0,
+-2.0973
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.068,
+"bmin": [
+125.846,
+-182.158,
+-2.197
+],
+"bmax": [
+131.828,
+-179.844,
+-0.443
+],
+"tiles": [
+63,
+90,
+64,
+90,
+65,
+90
+],
+"foot": [
+63,
+90,
+64,
+90,
+65,
+90
+]
+},
+{
+"name": "RUIN_42_ruin_gateway",
+"kind": "ruin",
+"shape": "ST_ruin_gateway",
+"uid": "",
+"loc": [
+59.0,
+-159.0,
+0.051
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.373,
+"bmin": [
+56.436,
+-159.866,
+0.026
+],
+"bmax": [
+61.507,
+-158.149,
+5.532
+],
+"tiles": [],
+"foot": [
+28,
+79,
+29,
+79,
+30,
+79
+]
+},
+{
+"name": "RUIN_43_ruin_column_standing",
+"kind": "ruin",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+53.0,
+-157.0,
+3.2981
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -1.101,
+"bmin": [
+51.847,
+-158.158,
+3.277
+],
+"bmax": [
+54.153,
+-155.845,
+7.306
+],
+"tiles": [],
+"foot": [
+26,
+78
+]
+},
+{
+"name": "RUIN_44_ruin_column_broken",
+"kind": "ruin",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+61.0,
+-155.0,
+0.0872
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.479,
+"bmin": [
+59.846,
+-156.158,
+0.066
+],
+"bmax": [
+62.153,
+-153.844,
+2.547
+],
+"tiles": [],
+"foot": [
+30,
+77
+]
+},
+{
+"name": "RUIN_45_ruin_column_standing",
+"kind": "ruin",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+49.0,
+-157.0,
+3.4404
+],
+"quat_wxyz": [
+0.0,
+-0.0,
+-0.0,
+-1.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -1.032,
+"bmin": [
+47.847,
+-158.155,
+3.419
+],
+"bmax": [
+50.153,
+-155.842,
+7.449
+],
+"tiles": [],
+"foot": [
+24,
+78
+]
+},
+{
+"name": "RUIN_46_ruin_column_broken",
+"kind": "ruin",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+43.0,
+-159.0,
+0.7468
+],
+"quat_wxyz": [
+0.707107,
+0.0,
+0.0,
+0.707107
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -1.255,
+"bmin": [
+41.844,
+-160.154,
+0.725
+],
+"bmax": [
+44.158,
+-157.847,
+3.207
+],
+"tiles": [],
+"foot": [
+21,
+79
+]
+},
+{
+"name": "RUIN_47_ruin_stairs_platform",
+"kind": "ruin",
+"shape": "ST_ruin_stairs_platform",
+"uid": "",
+"loc": [
+11.0,
+-7.0,
+6.0751
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.187,
+"bmin": [
+8.363,
+-9.95,
+6.05
+],
+"bmax": [
+13.668,
+-4.114,
+7.23
+],
+"tiles": [
+4,
+4
+],
+"foot": [
+4,
+2,
+4,
+3,
+4,
+4,
+5,
+2,
+5,
+3,
+5,
+4,
+6,
+2,
+6,
+3,
+6,
+4
+]
+},
+{
+"name": "RUIN_48_ruin_column_standing",
+"kind": "ruin",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+5.0,
+-5.0,
+6.2218
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.025,
+"bmin": [
+3.847,
+-6.158,
+6.2
+],
+"bmax": [
+6.153,
+-3.845,
+10.23
+],
+"tiles": [],
+"foot": [
+2,
+2
+]
+},
+{
+"name": "RUIN_49_ruin_column_broken",
+"kind": "ruin",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+17.0,
+-5.0,
+5.9258
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.194,
+"bmin": [
+15.846,
+-6.158,
+5.904
+],
+"bmax": [
+18.153,
+-3.844,
+8.386
+],
+"tiles": [],
+"foot": [
+8,
+2
+]
+},
+{
+"name": "RUIN_50_ruin_wall_relief",
+"kind": "ruin",
+"shape": "ST_ruin_wall_relief",
+"uid": "",
+"loc": [
+11.0,
+-1.0,
+6.0825
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.061,
+"bmin": [
+8.109,
+-1.852,
+6.053
+],
+"bmax": [
+13.918,
+-0.244,
+9.177
+],
+"tiles": [
+4,
+0,
+5,
+0,
+6,
+0
+],
+"foot": [
+4,
+0,
+5,
+0,
+6,
+0
+]
+},
+{
+"name": "RUIN_51_ruin_idol_head",
+"kind": "ruin",
+"shape": "ST_ruin_idol_head",
+"uid": "",
+"loc": [
+21.9407,
+-8.1009,
+5.8676
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.042,
+"bmin": [
+20.361,
+-10.126,
+5.823
+],
+"bmax": [
+23.53,
+-6.157,
+8.78
+],
+"tiles": [
+11,
+3
+],
+"foot": [
+10,
+3,
+10,
+4,
+11,
+3,
+11,
+4
+]
+},
+{
+"name": "RUIN_52_ruin_column_standing",
+"kind": "ruin",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+63.0,
+-3.0,
+5.8737
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+61.847,
+-4.158,
+5.852
+],
+"bmax": [
+64.153,
+-1.845,
+9.882
+],
+"tiles": [
+31,
+1
+],
+"foot": [
+31,
+1
+]
+},
+{
+"name": "RUIN_53_ruin_column_broken",
+"kind": "ruin",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+68.5072,
+-0.4061,
+5.9621
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.461,
+"bmin": [
+67.353,
+-1.564,
+5.941
+],
+"bmax": [
+69.66,
+0.75,
+8.422
+],
+"tiles": [
+34,
+0
+],
+"foot": [
+34,
+0
+]
+},
+{
+"name": "RUIN_54_ruin_column_pair_lintel",
+"kind": "ruin",
+"shape": "ST_ruin_column_pair_lintel",
+"uid": "",
+"loc": [
+73.0,
+1.0,
+5.9185
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.053,
+"bmin": [
+69.946,
+-0.158,
+5.897
+],
+"bmax": [
+76.054,
+2.158,
+10.719
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "RUIN_55_ruin_column_fallen",
+"kind": "ruin",
+"shape": "ST_ruin_column_fallen",
+"uid": "",
+"loc": [
+81.0,
+-1.0,
+5.3419
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.19,
+"bmin": [
+77.846,
+-2.158,
+5.242
+],
+"bmax": [
+83.828,
+0.156,
+6.996
+],
+"tiles": [
+39,
+0,
+41,
+0
+],
+"foot": [
+39,
+0,
+40,
+0,
+41,
+0
+]
+},
+{
+"name": "RUIN_56_ruin_column_standing",
+"kind": "ruin",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+87.0,
+-3.0,
+4.9953
+],
+"quat_wxyz": [
+0.0,
+-0.0,
+-0.0,
+-1.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.096,
+"bmin": [
+85.847,
+-4.155,
+4.974
+],
+"bmax": [
+88.153,
+-1.842,
+9.004
+],
+"tiles": [
+43,
+1
+],
+"foot": [
+43,
+1
+]
+},
+{
+"name": "RUIN_57_ruin_column_broken",
+"kind": "ruin",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+91.0,
+-3.0,
+4.7447
+],
+"quat_wxyz": [
+0.707107,
+0.0,
+0.0,
+0.707107
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+89.843,
+-4.154,
+4.723
+],
+"bmax": [
+92.158,
+-1.847,
+7.205
+],
+"tiles": [
+45,
+1
+],
+"foot": [
+45,
+1
+]
+},
+{
+"name": "RUIN_58_ruin_column_standing",
+"kind": "ruin",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+2.7012,
+-50.3556,
+3.6347
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+1.548,
+-51.514,
+3.613
+],
+"bmax": [
+3.854,
+-49.201,
+7.643
+],
+"tiles": [],
+"foot": [
+1,
+25
+]
+},
+{
+"name": "RUIN_59_ruin_column_broken",
+"kind": "ruin",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+3.0,
+-53.0,
+4.2911
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.074,
+"bmin": [
+1.846,
+-54.158,
+4.27
+],
+"bmax": [
+4.153,
+-51.844,
+6.751
+],
+"tiles": [
+1,
+26
+],
+"foot": [
+1,
+26
+]
+},
+{
+"name": "RUIN_60_ruin_wall_relief",
+"kind": "ruin",
+"shape": "ST_ruin_wall_relief",
+"uid": "",
+"loc": [
+3.1966,
+-59.0,
+4.6423
+],
+"quat_wxyz": [
+0.707107,
+0.0,
+0.0,
+0.707107
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.208,
+"bmin": [
+2.441,
+-61.891,
+4.612
+],
+"bmax": [
+4.048,
+-56.082,
+7.737
+],
+"tiles": [
+1,
+28,
+1,
+29
+],
+"foot": [
+1,
+28,
+1,
+29,
+1,
+30
+]
+},
+{
+"name": "RUIN_61_ruin_column_standing",
+"kind": "ruin",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+3.0,
+-65.0,
+5.7608
+],
+"quat_wxyz": [
+0.0,
+-0.0,
+-0.0,
+-1.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.26,
+"bmin": [
+1.847,
+-66.155,
+5.739
+],
+"bmax": [
+4.153,
+-63.842,
+9.769
+],
+"tiles": [
+1,
+32
+],
+"foot": [
+1,
+32
+]
+},
+{
+"name": "RUIN_62_ruin_column_pair_lintel",
+"kind": "ruin",
+"shape": "ST_ruin_column_pair_lintel",
+"uid": "",
+"loc": [
+2.681,
+-70.8124,
+5.5224
+],
+"quat_wxyz": [
+0.707107,
+0.0,
+0.0,
+0.707107
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+1.523,
+-73.867,
+5.501
+],
+"bmax": [
+3.839,
+-67.758,
+10.322
+],
+"tiles": [
+1,
+34,
+1,
+35,
+1,
+36
+],
+"foot": [
+1,
+34,
+1,
+35,
+1,
+36
+]
+},
+{
+"name": "RUIN_63_ruin_column_standing",
+"kind": "ruin",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+205.0,
+-61.0,
+0.1957
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.405,
+"bmin": [
+203.847,
+-62.158,
+0.174
+],
+"bmax": [
+206.153,
+-59.845,
+4.204
+],
+"tiles": [],
+"foot": [
+102,
+30
+]
+},
+{
+"name": "RUIN_64_ruin_column_broken",
+"kind": "ruin",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+204.852,
+-66.5732,
+2.5409
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.157,
+"bmin": [
+203.698,
+-67.731,
+2.519
+],
+"bmax": [
+206.005,
+-65.417,
+5.001
+],
+"tiles": [],
+"foot": [
+102,
+33
+]
+},
+{
+"name": "RUIN_65_ruin_wall_relief",
+"kind": "ruin",
+"shape": "ST_ruin_wall_relief",
+"uid": "",
+"loc": [
+206.3431,
+-70.7929,
+2.1704
+],
+"quat_wxyz": [
+0.707107,
+0.0,
+0.0,
+0.707107
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.077,
+"bmin": [
+205.587,
+-73.684,
+2.14
+],
+"bmax": [
+207.195,
+-67.875,
+5.265
+],
+"tiles": [
+103,
+34,
+103,
+36
+],
+"foot": [
+103,
+34,
+103,
+35,
+103,
+36
+]
+},
+{
+"name": "RUIN_66_ruin_column_standing",
+"kind": "ruin",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+205.0,
+-77.0,
+2.2112
+],
+"quat_wxyz": [
+0.0,
+-0.0,
+-0.0,
+-1.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.196,
+"bmin": [
+203.847,
+-78.155,
+2.19
+],
+"bmax": [
+206.153,
+-75.842,
+6.219
+],
+"tiles": [],
+"foot": [
+102,
+38
+]
+},
+{
+"name": "RUIN_67_ruin_column_fallen",
+"kind": "ruin",
+"shape": "ST_ruin_column_fallen",
+"uid": "",
+"loc": [
+205.0,
+-83.0,
+3.0159
+],
+"quat_wxyz": [
+0.707107,
+0.0,
+0.0,
+0.707107
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": 0.0,
+"bmin": [
+203.844,
+-86.154,
+2.916
+],
+"bmax": [
+206.158,
+-80.172,
+4.67
+],
+"tiles": [
+102,
+40,
+102,
+41,
+102,
+42
+],
+"foot": [
+102,
+40,
+102,
+41,
+102,
+42
+]
+},
+{
+"name": "RUIN_68_ruin_column_broken",
+"kind": "ruin",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+187.0,
+-251.0,
+2.3621
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.083,
+"bmin": [
+185.846,
+-252.158,
+2.341
+],
+"bmax": [
+188.153,
+-249.844,
+4.822
+],
+"tiles": [
+93,
+125
+],
+"foot": [
+93,
+125
+]
+},
+{
+"name": "RUIN_69_ruin_column_fallen",
+"kind": "ruin",
+"shape": "ST_ruin_column_fallen",
+"uid": "",
+"loc": [
+192.7919,
+-252.4385,
+2.5848
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.187,
+"bmin": [
+189.638,
+-253.597,
+2.485
+],
+"bmax": [
+195.62,
+-251.282,
+4.239
+],
+"tiles": [
+95,
+125,
+95,
+126,
+96,
+125,
+96,
+126,
+97,
+126
+],
+"foot": [
+95,
+125,
+95,
+126,
+96,
+125,
+96,
+126,
+97,
+126
+]
+},
+{
+"name": "RUIN_70_ruin_column_standing",
+"kind": "ruin",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+199.0,
+-251.0,
+2.5462
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.027,
+"bmin": [
+197.847,
+-252.158,
+2.525
+],
+"bmax": [
+200.153,
+-249.845,
+6.554
+],
+"tiles": [],
+"foot": [
+99,
+125
+]
+},
+{
+"name": "RUIN_71_ruin_column_pair_lintel",
+"kind": "ruin",
+"shape": "ST_ruin_column_pair_lintel",
+"uid": "",
+"loc": [
+204.2665,
+-248.0064,
+2.3711
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": false,
+"dz": -0.085,
+"bmin": [
+201.212,
+-249.164,
+2.35
+],
+"bmax": [
+207.321,
+-246.848,
+7.171
+],
+"tiles": [
+101,
+123,
+102,
+123,
+102,
+124,
+103,
+123
+],
+"foot": [
+101,
+123,
+101,
+124,
+102,
+123,
+102,
+124,
+103,
+123,
+103,
+124
+]
+},
+{
+"name": "SUR_Causeway_col_00_1",
+"kind": "surround",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+252.8785,
+-52.7404,
+-0.2
+],
+"quat_wxyz": [
+0.951478,
+0.0,
+0.0,
+-0.307717
+],
+"scale": [
+1.5,
+1.5,
+1.5
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+250.459,
+-55.161,
+-0.232
+],
+"bmax": [
+255.295,
+-50.323,
+3.003
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_Causeway_col_01_1",
+"kind": "surround",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+258.4429,
+-55.9415,
+-0.2
+],
+"quat_wxyz": [
+0.977148,
+0.0,
+0.0,
+-0.212562
+],
+"scale": [
+1.5,
+1.5,
+1.5
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+256.148,
+-58.24,
+-0.232
+],
+"bmax": [
+260.736,
+-53.647,
+5.812
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_Causeway_col_02_0",
+"kind": "surround",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+261.2971,
+-65.4428,
+-0.2
+],
+"quat_wxyz": [
+0.9806,
+0.0,
+0.0,
+-0.196022
+],
+"scale": [
+1.5,
+1.5,
+1.5
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+259.033,
+-67.711,
+-0.232
+],
+"bmax": [
+263.56,
+-63.179,
+5.812
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_Causeway_col_02_1",
+"kind": "surround",
+"shape": "ST_ruin_swamp_column",
+"uid": "",
+"loc": [
+264.7029,
+-59.5572,
+-0.45
+],
+"quat_wxyz": [
+0.978231,
+0.0,
+0.0,
+-0.20752
+],
+"scale": [
+1.5,
+1.5,
+1.5
+],
+"sunk": true,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+262.368,
+-61.992,
+-3.86
+],
+"bmax": [
+267.211,
+-57.269,
+3.688
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_Causeway_col_03_0",
+"kind": "surround",
+"shape": "ST_ruin_swamp_column",
+"uid": "",
+"loc": [
+265.3942,
+-67.8069,
+-0.45
+],
+"quat_wxyz": [
+0.985095,
+0.0,
+0.0,
+-0.172011
+],
+"scale": [
+1.5,
+1.5,
+1.5
+],
+"sunk": true,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+263.131,
+-70.157,
+-3.86
+],
+"bmax": [
+267.84,
+-65.59,
+3.688
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_Causeway_col_03_1",
+"kind": "surround",
+"shape": "ST_ruin_swamp_column",
+"uid": "",
+"loc": [
+268.7859,
+-61.9131,
+-0.45
+],
+"quat_wxyz": [
+0.95605,
+0.0,
+0.0,
+-0.293204
+],
+"scale": [
+1.5,
+1.5,
+1.5
+],
+"sunk": true,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+266.326,
+-64.501,
+-3.86
+],
+"bmax": [
+271.39,
+-59.5,
+3.688
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_Causeway_col_04_1",
+"kind": "surround",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+274.9286,
+-65.4547,
+-0.2
+],
+"quat_wxyz": [
+0.974327,
+0.0,
+0.0,
+-0.225138
+],
+"scale": [
+1.5,
+1.5,
+1.5
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+272.612,
+-67.775,
+-0.232
+],
+"bmax": [
+277.243,
+-63.139,
+3.003
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_Causeway_gate_isle",
+"kind": "surround",
+"shape": "ST_ruin_gateway",
+"uid": "",
+"loc": [
+276.0,
+-70.0,
+0.2
+],
+"quat_wxyz": [
+0.866007,
+0.0,
+0.0,
+0.500032
+],
+"scale": [
+1.4,
+1.4,
+1.4
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+273.173,
+-73.715,
+0.166
+],
+"bmax": [
+278.805,
+-66.365,
+7.873
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_Causeway_gate_rim",
+"kind": "surround",
+"shape": "ST_ruin_gateway",
+"uid": "",
+"loc": [
+250.0,
+-55.0,
+-0.2
+],
+"quat_wxyz": [
+0.866007,
+0.0,
+0.0,
+0.500032
+],
+"scale": [
+1.4,
+1.4,
+1.4
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+247.173,
+-58.715,
+-0.234
+],
+"bmax": [
+252.805,
+-51.365,
+7.473
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_Causeway_stairs_high",
+"kind": "surround",
+"shape": "ST_ruin_stairs_platform",
+"uid": "",
+"loc": [
+236.5,
+-47.2,
+4.0
+],
+"quat_wxyz": [
+0.866007,
+0.0,
+0.0,
+0.500032
+],
+"scale": [
+1.7,
+1.7,
+1.7
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+230.01,
+-53.589,
+3.958
+],
+"bmax": [
+243.111,
+-40.819,
+5.964
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_Causeway_stairs_low",
+"kind": "surround",
+"shape": "ST_ruin_stairs_platform",
+"uid": "",
+"loc": [
+243.0,
+-51.0,
+1.0
+],
+"quat_wxyz": [
+0.866007,
+0.0,
+0.0,
+0.500032
+],
+"scale": [
+1.7,
+1.7,
+1.7
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+236.51,
+-57.389,
+0.958
+],
+"bmax": [
+249.611,
+-44.619,
+2.964
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_CausewaySlabs",
+"kind": "surround",
+"shape": "ST_causeway_slabs",
+"uid": "",
+"loc": [
+0.0,
+0.0,
+0.0
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+247.781,
+-71.927,
+-0.084
+],
+"bmax": [
+276.893,
+-52.39,
+-0.038
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_Idol_a",
+"kind": "surround",
+"shape": "ST_ruin_idol_head",
+"uid": "",
+"loc": [
+273.0,
+-67.0,
+0.8
+],
+"quat_wxyz": [
+0.0,
+-0.0,
+-0.0,
+-1.0
+],
+"scale": [
+1.5,
+1.5,
+1.5
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+270.616,
+-69.916,
+0.733
+],
+"bmax": [
+275.37,
+-63.962,
+5.168
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_Idol_b",
+"kind": "surround",
+"shape": "ST_ruin_idol_head",
+"uid": "",
+"loc": [
+273.0,
+-93.0,
+0.8
+],
+"quat_wxyz": [
+0.0,
+-0.0,
+-0.0,
+-1.0
+],
+"scale": [
+1.5,
+1.5,
+1.5
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+270.616,
+-95.916,
+0.733
+],
+"bmax": [
+275.37,
+-89.962,
+5.168
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_Pyramid2",
+"kind": "surround",
+"shape": "ST_pyramid_intact",
+"uid": "",
+"loc": [
+300.0,
+-80.0,
+0.6
+],
+"quat_wxyz": [
+0.707107,
+0.0,
+0.0,
+0.707107
+],
+"scale": [
+3.0,
+3.0,
+3.0
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+276.396,
+-103.512,
+0.609
+],
+"bmax": [
+324.922,
+-55.252,
+28.841
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_RiverGate_col_0",
+"kind": "surround",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+191.112,
+-313.673,
+1.0
+],
+"quat_wxyz": [
+0.352547,
+0.0,
+0.0,
+0.935794
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+189.484,
+-315.302,
+0.979
+],
+"bmax": [
+192.743,
+-312.042,
+5.008
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_RiverGate_col_1",
+"kind": "surround",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+187.4412,
+-318.9156,
+1.0
+],
+"quat_wxyz": [
+0.633425,
+0.0,
+0.0,
+0.773804
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+186.081,
+-320.274,
+0.979
+],
+"bmax": [
+188.804,
+-317.556,
+3.135
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_RiverGate_col_2",
+"kind": "surround",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+194.5525,
+-316.082,
+1.0
+],
+"quat_wxyz": [
+0.103792,
+0.0,
+0.0,
+0.994599
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+193.186,
+-317.45,
+0.979
+],
+"bmax": [
+195.92,
+-314.711,
+5.008
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_RiverGate_col_3",
+"kind": "surround",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+190.8816,
+-321.3246,
+1.0
+],
+"quat_wxyz": [
+0.510497,
+0.0,
+0.0,
+0.85988
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+189.316,
+-322.89,
+0.979
+],
+"bmax": [
+192.45,
+-319.758,
+5.008
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_RiverGate_col_4",
+"kind": "surround",
+"shape": "ST_ruin_column_broken",
+"uid": "",
+"loc": [
+197.9929,
+-318.4911,
+1.0
+],
+"quat_wxyz": [
+0.806762,
+0.0,
+0.0,
+0.590877
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+196.544,
+-319.94,
+0.979
+],
+"bmax": [
+199.445,
+-317.043,
+3.135
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_RiverGate_col_5",
+"kind": "surround",
+"shape": "ST_ruin_column_standing",
+"uid": "",
+"loc": [
+194.322,
+-323.7336,
+1.0
+],
+"quat_wxyz": [
+0.964781,
+0.0,
+0.0,
+0.263054
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+192.742,
+-325.317,
+0.979
+],
+"bmax": [
+195.903,
+-322.153,
+5.008
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_RiverGate_gate",
+"kind": "surround",
+"shape": "ST_ruin_gateway",
+"uid": "",
+"loc": [
+186.0,
+-314.0,
+1.0
+],
+"quat_wxyz": [
+0.887011,
+0.0,
+0.0,
+0.461749
+],
+"scale": [
+1.3,
+1.3,
+1.3
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+183.181,
+-317.377,
+0.968
+],
+"bmax": [
+188.791,
+-310.696,
+8.125
+],
+"tiles": [],
+"foot": []
+},
+{
+"name": "SUR_RiverGate_stairs",
+"kind": "surround",
+"shape": "ST_ruin_stairs_platform",
+"uid": "",
+"loc": [
+190.0,
+-319.0,
+1.0
+],
+"quat_wxyz": [
+0.953717,
+0.0,
+0.0,
+-0.300706
+],
+"scale": [
+1.3,
+1.3,
+1.3
+],
+"sunk": false,
+"far_only": true,
+"dz": 0.0,
+"bmin": [
+184.992,
+-324.131,
+0.968
+],
+"bmax": [
+194.993,
+-313.961,
+2.502
+],
+"tiles": [],
+"foot": []
+}
+],
+"fires": [
+{
+"id": "B1",
+"kind": "bowl",
+"name": "JG_BrazierG_unlit.005",
+"host": "BIO_Pyramid_big",
+"shape_out": "ST_brazier",
+"shape_lit": "ST_brazier_coals",
+"loc": [
+190.2,
+-47.3,
+1.31
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+0.789,
+0.789,
+0.789
+],
+"dz": 0.0,
+"tiles": [],
+"foot": []
+},
+{
+"id": "B2",
+"kind": "bowl",
+"name": "JG_BrazierG_unlit.001",
+"host": "",
+"shape_out": "ST_brazier",
+"shape_lit": "ST_brazier_coals",
+"loc": [
+191.0,
+-83.0,
+0.14
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"dz": -0.076,
+"tiles": [
+95,
+41
+],
+"foot": [
+95,
+41
+]
+},
+{
+"id": "B3",
+"kind": "bowl",
+"name": "JG_BrazierG_unlit.003",
+"host": "BIO_Pyramid_small",
+"shape_out": "ST_brazier",
+"shape_lit": "ST_brazier_coals",
+"loc": [
+195.8,
+-185.9,
+1.83
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+0.632,
+0.632,
+0.632
+],
+"dz": 0.0,
+"tiles": [],
+"foot": []
+},
+{
+"id": "B4",
+"kind": "bowl",
+"name": "JG_BrazierG_unlit.002",
+"host": "",
+"shape_out": "ST_brazier",
+"shape_lit": "ST_brazier_coals",
+"loc": [
+197.0,
+-81.0,
+0.14
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"dz": -0.036,
+"tiles": [
+98,
+40
+],
+"foot": [
+98,
+40
+]
+},
+{
+"id": "B5",
+"kind": "bowl",
+"name": "JG_BrazierG_unlit.006",
+"host": "BIO_Pyramid_big",
+"shape_out": "ST_brazier",
+"shape_lit": "ST_brazier_coals",
+"loc": [
+197.8,
+-47.3,
+1.31
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+0.789,
+0.789,
+0.789
+],
+"dz": 0.0,
+"tiles": [],
+"foot": []
+},
+{
+"id": "B6",
+"kind": "bowl",
+"name": "JG_BrazierG_unlit.004",
+"host": "BIO_Pyramid_small",
+"shape_out": "ST_brazier",
+"shape_lit": "ST_brazier_coals",
+"loc": [
+200.2,
+-185.9,
+1.83
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+0.632,
+0.632,
+0.632
+],
+"dz": 0.0,
+"tiles": [],
+"foot": []
+},
+{
+"id": "C1",
+"kind": "campfire",
+"name": "JG_Campfire_unlit.003",
+"host": "",
+"shape_out": "ST_campfire_unlit",
+"shape_lit": "ST_campfire_lit",
+"loc": [
+14.0,
+-206.0,
+0.45
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"dz": -0.101,
+"tiles": [
+6,
+102,
+6,
+103,
+7,
+102,
+7,
+103
+],
+"foot": [
+6,
+102,
+6,
+103,
+7,
+102,
+7,
+103
+]
+},
+{
+"id": "C2",
+"kind": "campfire",
+"name": "JG_Campfire_unlit.002",
+"host": "",
+"shape_out": "ST_campfire_unlit",
+"shape_lit": "ST_campfire_lit",
+"loc": [
+16.0,
+-94.0,
+-0.93
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"dz": -0.072,
+"tiles": [
+7,
+46,
+7,
+47,
+8,
+46,
+8,
+47
+],
+"foot": [
+7,
+46,
+7,
+47,
+8,
+46,
+8,
+47
+]
+},
+{
+"id": "C3",
+"kind": "campfire",
+"name": "JG_Campfire_unlit.004",
+"host": "",
+"shape_out": "ST_campfire_unlit",
+"shape_lit": "ST_campfire_lit",
+"loc": [
+138.0,
+-178.0,
+0.15
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"dz": -0.06,
+"tiles": [
+68,
+88,
+68,
+89,
+69,
+88,
+69,
+89
+],
+"foot": [
+68,
+88,
+68,
+89,
+69,
+88,
+69,
+89
+]
+},
+{
+"id": "C4",
+"kind": "campfire",
+"name": "JG_Campfire_unlit.001",
+"host": "",
+"shape_out": "ST_campfire_unlit",
+"shape_lit": "ST_campfire_lit",
+"loc": [
+196.0,
+-174.0,
+-0.5
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"dz": 0.0,
+"tiles": [
+97,
+86,
+97,
+87,
+98,
+86,
+98,
+87
+],
+"foot": [
+97,
+86,
+97,
+87,
+98,
+86,
+98,
+87
+]
+},
+{
+"id": "P1",
+"kind": "pole",
+"name": "JG_TorchPole_unlit.003",
+"host": "RUIN_21_ruin_stairs_platform",
+"shape_out": "ST_torchpole_unlit",
+"shape_lit": "ST_torchpole_lit",
+"loc": [
+11.5,
+-88.6,
+0.46
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+0.8,
+0.8,
+0.8
+],
+"dz": -0.002,
+"tiles": [],
+"foot": []
+},
+{
+"id": "P2",
+"kind": "pole",
+"name": "JG_TorchPole_unlit.004",
+"host": "RUIN_21_ruin_stairs_platform",
+"shape_out": "ST_torchpole_unlit",
+"shape_lit": "ST_torchpole_lit",
+"loc": [
+14.5,
+-88.6,
+0.45
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+0.8,
+0.8,
+0.8
+],
+"dz": -0.002,
+"tiles": [],
+"foot": []
+},
+{
+"id": "P3",
+"kind": "pole",
+"name": "JG_TorchPole_unlit.002",
+"host": "",
+"shape_out": "ST_torchpole_unlit",
+"shape_lit": "ST_torchpole_lit",
+"loc": [
+137.0,
+-173.0,
+-0.37
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"dz": 0.0,
+"tiles": [
+68,
+86
+],
+"foot": [
+68,
+86
+]
+},
+{
+"id": "P4",
+"kind": "pole",
+"name": "JG_TorchPole_unlit.001",
+"host": "",
+"shape_out": "ST_torchpole_unlit",
+"shape_lit": "ST_torchpole_lit",
+"loc": [
+197.0,
+-159.0,
+-0.52
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"dz": 0.0,
+"tiles": [
+98,
+79
+],
+"foot": [
+98,
+79
+]
+},
+{
+"id": "W1",
+"kind": "wall",
+"name": "JG_TorchWall_unlit.003",
+"host": "RUIN_26_ruin_wall_relief",
+"shape_out": "ST_torchwall_unlit",
+"shape_lit": "ST_torchwall_lit",
+"loc": [
+9.05,
+-74.84,
+2.0
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"dz": -0.011,
+"tiles": [],
+"foot": []
+},
+{
+"id": "W2",
+"kind": "wall",
+"name": "JG_TorchWall_unlit.005",
+"host": "RUIN_27_ruin_gateway",
+"shape_out": "ST_torchwall_unlit",
+"shape_lit": "ST_torchwall_lit",
+"loc": [
+9.52,
+-201.23,
+2.58
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"dz": -0.017,
+"tiles": [],
+"foot": []
+},
+{
+"id": "W3",
+"kind": "wall",
+"name": "JG_TorchWall_unlit.006",
+"host": "RUIN_27_ruin_gateway",
+"shape_out": "ST_torchwall_unlit",
+"shape_lit": "ST_torchwall_lit",
+"loc": [
+12.27,
+-201.15,
+2.58
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"dz": -0.017,
+"tiles": [],
+"foot": []
+},
+{
+"id": "W4",
+"kind": "wall",
+"name": "JG_TorchWall_unlit.004",
+"host": "RUIN_26_ruin_wall_relief",
+"shape_out": "ST_torchwall_unlit",
+"shape_lit": "ST_torchwall_lit",
+"loc": [
+12.95,
+-74.92,
+2.0
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"dz": -0.011,
+"tiles": [],
+"foot": []
+},
+{
+"id": "W5",
+"kind": "wall",
+"name": "JG_TorchWall_unlit.001",
+"host": "RUIN_16_ruin_gateway",
+"shape_out": "ST_torchwall_unlit",
+"shape_lit": "ST_torchwall_lit",
+"loc": [
+193.53,
+-191.23,
+2.24
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"dz": 0.0,
+"tiles": [],
+"foot": []
+},
+{
+"id": "W6",
+"kind": "wall",
+"name": "JG_TorchWall_unlit.002",
+"host": "RUIN_16_ruin_gateway",
+"shape_out": "ST_torchwall_unlit",
+"shape_lit": "ST_torchwall_lit",
+"loc": [
+196.28,
+-191.15,
+2.24
+],
+"quat_wxyz": [
+1.0,
+0.0,
+0.0,
+0.0
+],
+"scale": [
+1.0,
+1.0,
+1.0
+],
+"dz": 0.0,
+"tiles": [],
+"foot": []
+}
+],
+"huts": [
+{
+"name": "hut_80_119",
+"tx": 80,
+"ty": 119
+},
+{
+"name": "hut_97_97",
+"tx": 97,
+"ty": 97
+},
+{
+"name": "hut_97_111",
+"tx": 97,
+"ty": 111
+},
+{
+"name": "hut_67_119",
+"tx": 67,
+"ty": 119
+},
+{
+"name": "hut_61_117",
+"tx": 61,
+"ty": 117
+},
+{
+"name": "hut_64_99",
+"tx": 64,
+"ty": 99
+},
+{
+"name": "hut_58_97",
+"tx": 58,
+"ty": 97
+},
+{
+"name": "hut_40_118",
+"tx": 40,
+"ty": 118
+},
+{
+"name": "hut_33_120",
+"tx": 33,
+"ty": 120
+},
+{
+"name": "hut_12_120",
+"tx": 12,
+"ty": 120
+},
+{
+"name": "hut_7_97",
+"tx": 7,
+"ty": 97
+},
+{
+"name": "hut_27_56",
+"tx": 27,
+"ty": 56
+},
+{
+"name": "hut_7_13",
+"tx": 7,
+"ty": 13
+},
+{
+"name": "hut_11_11",
+"tx": 11,
+"ty": 11
+},
+{
+"name": "hut_38_11",
+"tx": 38,
+"ty": 11
+},
+{
+"name": "hut_43_8",
+"tx": 43,
+"ty": 8
+},
+{
+"name": "hut_51_4",
+"tx": 51,
+"ty": 4
+},
+{
+"name": "hut_98_69",
+"tx": 98,
+"ty": 69
+}
+],
+"lamps": [
+{
+"id": "b000",
+"kind": "base",
+"name": "DEC_Service_lamp_L16_b000",
+"x": 97.0,
+"z": -43.5,
+"yaw": 180.0,
+"near": "fort",
+"distance_m": 1.5
+},
+{
+"id": "b001",
+"kind": "base",
+"name": "DEC_Service_lamp_L16_b001",
+"x": 111.0,
+"z": -43.5,
+"yaw": 180.0,
+"near": "fort",
+"distance_m": 1.5
+},
+{
+"id": "b002",
+"kind": "base",
+"name": "DEC_Service_lamp_L16_b002",
+"x": 97.0,
+"z": -212.5,
+"yaw": 0.0,
+"near": "junction",
+"distance_m": 5.02
+},
+{
+"id": "b003",
+"kind": "base",
+"name": "DEC_Service_lamp_L16_b003",
+"x": 111.0,
+"z": -212.5,
+"yaw": 0.0,
+"near": "junction",
+"distance_m": 5.02
+},
+{
+"id": "c004",
+"kind": "crossroads",
+"name": "DEC_Service_lamp_L16_c004",
+"x": 183.5,
+"z": -207.5,
+"yaw": 90.0,
+"near": "junction",
+"distance_m": 0.71
+},
+{
+"id": "c005",
+"kind": "crossroads",
+"name": "DEC_Service_lamp_L16_c005",
+"x": 141.5,
+"z": -207.5,
+"yaw": 90.0,
+"near": "junction",
+"distance_m": 0.71
+},
+{
+"id": "c006",
+"kind": "crossroads",
+"name": "DEC_Service_lamp_L16_c006",
+"x": 19.5,
+"z": -73.5,
+"yaw": 90.0,
+"near": "junction",
+"distance_m": 0.71
+},
+{
+"id": "c007",
+"kind": "crossroads",
+"name": "DEC_Service_lamp_L16_c007",
+"x": 53.5,
+"z": -207.5,
+"yaw": 180.0,
+"near": "junction",
+"distance_m": 0.71
+},
+{
+"id": "c008",
+"kind": "crossroads",
+"name": "DEC_Service_lamp_L16_c008",
+"x": 141.5,
+"z": -43.5,
+"yaw": 180.0,
+"near": "junction",
+"distance_m": 0.71
+},
+{
+"id": "f009",
+"kind": "factory",
+"name": "DEC_Service_lamp_L16_f009",
+"x": 183.5,
+"z": -225.0,
+"yaw": 90.0,
+"near": "factory",
+"distance_m": 3.5
+},
+{
+"id": "f010",
+"kind": "factory",
+"name": "DEC_Service_lamp_L16_f010",
+"x": 141.5,
+"z": -73.0,
+"yaw": 90.0,
+"near": "factory",
+"distance_m": 5.5
+},
+{
+"id": "f011",
+"kind": "factory",
+"name": "DEC_Service_lamp_L16_f011",
+"x": 32.5,
+"z": -35.5,
+"yaw": 180.0,
+"near": "factory",
+"distance_m": 3.81
+},
+{
+"id": "f012",
+"kind": "factory",
+"name": "DEC_Service_lamp_L16_f012",
+"x": 162.5,
+"z": -187.5,
+"yaw": 90.0,
+"near": "factory",
+"distance_m": 2.12
+},
+{
+"id": "f013",
+"kind": "factory",
+"name": "DEC_Service_lamp_L16_f013",
+"x": 191.5,
+"z": -125.5,
+"yaw": -90.0,
+"near": "factory",
+"distance_m": 2.12
+},
+{
+"id": "f014",
+"kind": "factory",
+"name": "DEC_Service_lamp_L16_f014",
+"x": 162.5,
+"z": -33.5,
+"yaw": 90.0,
+"near": "factory",
+"distance_m": 2.12
+}
+],
+"pyramids": [
+{
+"uid": "L16_PyramidBig",
+"name": "BIO_Pyramid_big",
+"scale": 1.0,
+"fires": [
+"B1",
+"B5"
+]
+},
+{
+"uid": "L16_PyramidSmall",
+"name": "BIO_Pyramid_small",
+"scale": 0.75,
+"fires": [
+"B3",
+"B6"
+]
+}
+],
+"tiles": [
+1,
+26,
+0,
+1,
+28,
+2,
+1,
+29,
+2,
+1,
+32,
+0,
+1,
+34,
+0,
+1,
+35,
+0,
+1,
+36,
+0,
+4,
+0,
+0,
+4,
+4,
+0,
+4,
+37,
+0,
+4,
+61,
+2,
+4,
+64,
+2,
+4,
+65,
+2,
+4,
+66,
+2,
+4,
+69,
+2,
+4,
+100,
+0,
+4,
+105,
+0,
+5,
+0,
+0,
+5,
+37,
+0,
+5,
+40,
+0,
+5,
+42,
+0,
+5,
+43,
+0,
+5,
+44,
+0,
+5,
+46,
+0,
+5,
+100,
+0,
+5,
+102,
+0,
+6,
+0,
+0,
+6,
+37,
+0,
+6,
+42,
+0,
+6,
+43,
+0,
+6,
+44,
+0,
+6,
+48,
+0,
+6,
+100,
+0,
+6,
+102,
+0,
+6,
+103,
+0,
+6,
+104,
+0,
+7,
+39,
+0,
+7,
+40,
+0,
+7,
+42,
+0,
+7,
+43,
+0,
+7,
+44,
+0,
+7,
+46,
+0,
+7,
+47,
+0,
+7,
+48,
+0,
+7,
+102,
+0,
+7,
+103,
+0,
+7,
+104,
+0,
+8,
+39,
+0,
+8,
+40,
+0,
+8,
+46,
+0,
+8,
+47,
+0,
+8,
+48,
+0,
+8,
+100,
+0,
+8,
+104,
+0,
+11,
+3,
+0,
+27,
+8,
+2,
+27,
+13,
+2,
+28,
+13,
+2,
+29,
+11,
+2,
+29,
+13,
+2,
+30,
+15,
+2,
+31,
+1,
+0,
+34,
+0,
+2,
+39,
+0,
+0,
+41,
+0,
+0,
+43,
+1,
+0,
+45,
+1,
+0,
+63,
+90,
+0,
+64,
+90,
+0,
+65,
+86,
+0,
+65,
+90,
+0,
+66,
+86,
+0,
+67,
+86,
+0,
+68,
+84,
+0,
+68,
+86,
+0,
+68,
+88,
+0,
+68,
+89,
+0,
+69,
+88,
+0,
+69,
+89,
+0,
+77,
+100,
+0,
+77,
+102,
+0,
+78,
+100,
+0,
+78,
+102,
+0,
+79,
+100,
+0,
+79,
+102,
+0,
+81,
+100,
+0,
+89,
+23,
+2,
+90,
+23,
+2,
+91,
+21,
+2,
+91,
+23,
+2,
+91,
+25,
+2,
+92,
+15,
+2,
+93,
+17,
+2,
+93,
+18,
+2,
+93,
+19,
+2,
+93,
+20,
+2,
+93,
+21,
+2,
+93,
+22,
+2,
+93,
+23,
+2,
+93,
+24,
+2,
+93,
+125,
+0,
+94,
+17,
+2,
+94,
+18,
+2,
+94,
+19,
+2,
+94,
+20,
+2,
+94,
+21,
+2,
+94,
+22,
+2,
+94,
+23,
+2,
+94,
+24,
+2,
+94,
+41,
+0,
+95,
+17,
+2,
+95,
+18,
+2,
+95,
+19,
+2,
+95,
+20,
+2,
+95,
+21,
+2,
+95,
+22,
+2,
+95,
+23,
+2,
+95,
+24,
+2,
+95,
+41,
+0,
+95,
+43,
+0,
+95,
+125,
+0,
+95,
+126,
+0,
+96,
+17,
+2,
+96,
+18,
+2,
+96,
+19,
+2,
+96,
+20,
+2,
+96,
+21,
+2,
+96,
+22,
+2,
+96,
+23,
+2,
+96,
+24,
+2,
+96,
+39,
+0,
+96,
+40,
+0,
+96,
+43,
+0,
+96,
+53,
+2,
+96,
+85,
+0,
+96,
+88,
+0,
+96,
+89,
+0,
+96,
+90,
+0,
+96,
+91,
+0,
+96,
+92,
+0,
+96,
+93,
+0,
+96,
+95,
+0,
+96,
+125,
+0,
+96,
+126,
+0,
+97,
+17,
+2,
+97,
+18,
+2,
+97,
+19,
+2,
+97,
+20,
+2,
+97,
+21,
+2,
+97,
+22,
+2,
+97,
+23,
+2,
+97,
+24,
+2,
+97,
+37,
+0,
+97,
+39,
+0,
+97,
+40,
+0,
+97,
+43,
+0,
+97,
+81,
+0,
+97,
+86,
+0,
+97,
+87,
+0,
+97,
+88,
+0,
+97,
+89,
+0,
+97,
+90,
+0,
+97,
+91,
+0,
+97,
+92,
+0,
+97,
+93,
+0,
+97,
+95,
+0,
+97,
+126,
+0,
+98,
+17,
+2,
+98,
+18,
+2,
+98,
+19,
+2,
+98,
+20,
+2,
+98,
+21,
+2,
+98,
+22,
+2,
+98,
+23,
+2,
+98,
+24,
+2,
+98,
+40,
+0,
+98,
+79,
+0,
+98,
+81,
+0,
+98,
+83,
+0,
+98,
+85,
+0,
+98,
+86,
+0,
+98,
+87,
+0,
+98,
+88,
+0,
+98,
+89,
+0,
+98,
+90,
+0,
+98,
+91,
+0,
+98,
+92,
+0,
+98,
+93,
+0,
+98,
+95,
+0,
+99,
+17,
+2,
+99,
+18,
+2,
+99,
+19,
+2,
+99,
+20,
+2,
+99,
+21,
+2,
+99,
+22,
+2,
+99,
+23,
+2,
+99,
+81,
+0,
+100,
+17,
+2,
+100,
+18,
+2,
+100,
+19,
+2,
+100,
+20,
+2,
+100,
+21,
+2,
+100,
+22,
+2,
+100,
+23,
+2,
+100,
+88,
+0,
+100,
+89,
+0,
+100,
+90,
+0,
+100,
+91,
+0,
+100,
+92,
+0,
+100,
+93,
+0,
+101,
+59,
+2,
+101,
+88,
+0,
+101,
+89,
+0,
+101,
+90,
+0,
+101,
+91,
+0,
+101,
+92,
+0,
+101,
+93,
+0,
+101,
+123,
+0,
+102,
+40,
+0,
+102,
+41,
+0,
+102,
+42,
+0,
+102,
+123,
+0,
+102,
+124,
+0,
+103,
+34,
+0,
+103,
+36,
+0,
+103,
+123,
+0
+],
+"sight_low": [
+4,
+4,
+5,
+42,
+5,
+43,
+5,
+44,
+6,
+42,
+6,
+43,
+6,
+44,
+6,
+48,
+6,
+102,
+6,
+103,
+6,
+104,
+7,
+42,
+7,
+43,
+7,
+44,
+7,
+46,
+7,
+47,
+7,
+48,
+7,
+102,
+7,
+103,
+7,
+104,
+8,
+46,
+8,
+47,
+8,
+48,
+8,
+104,
+39,
+0,
+41,
+0,
+63,
+90,
+64,
+90,
+65,
+90,
+68,
+86,
+68,
+88,
+68,
+89,
+69,
+88,
+69,
+89,
+95,
+41,
+95,
+43,
+95,
+125,
+95,
+126,
+96,
+43,
+96,
+125,
+96,
+126,
+97,
+43,
+97,
+81,
+97,
+86,
+97,
+87,
+97,
+126,
+98,
+40,
+98,
+79,
+98,
+81,
+98,
+86,
+98,
+87,
+99,
+81,
+102,
+40,
+102,
+41,
+102,
+42
+],
+"junctions": [
+102.0,
+-48.0,
+106.0,
+-44.0,
+142.0,
+-48.0,
+146.0,
+-44.0,
+20.0,
+-78.0,
+24.0,
+-74.0,
+54.0,
+-212.0,
+58.0,
+-208.0,
+102.0,
+-212.0,
+106.0,
+-208.0,
+142.0,
+-212.0,
+146.0,
+-208.0,
+184.0,
+-212.0,
+188.0,
+-208.0
+],
+"sunk_depth": 4.6,
+"counts": {
+"ruins": 69,
+"surround": 23,
+"footings": 2,
+"pyramids": 2,
+"fires": 20,
+"huts": 18,
+"lamps": 15,
+"tiles": 226,
+"sight_low": 55,
+"foot_tiles": 264
+}
+}

@@ -1,0 +1,43 @@
+{
+ "version": 1,
+ "level": "L17",
+ "note": "World frame. Bridge decks: axis = world axis the road runs along; centre = the road centre line (world z for axis x, world x for axis z); dash k centred at phase + k * period along the axis (the same pattern the ground paint uses on that segment); edge lines at +-edgeOffset from the centre line.",
+ "period": 3.0,
+ "dash": 1.5,
+ "dashWidth": 0.2,
+ "edgeOffset": 1.63,
+ "edgeWidth": 0.18,
+ "colour": [
+  0.8863,
+  0.8706,
+  0.8157
+ ],
+ "lift": 0.03,
+ "decks": [
+  {
+   "name": "bridge_horz_52_94",
+   "axis": "x",
+   "centre": -192.0,
+   "phase": 110.0,
+   "deckFrom": 104.0,
+   "deckTo": 116.0
+  },
+  {
+   "name": "bridge_horz_52_114",
+   "axis": "x",
+   "centre": -232.0,
+   "phase": 110.0,
+   "deckFrom": 104.0,
+   "deckTo": 116.0
+  }
+ ],
+ "stats": {
+  "segments": 31,
+  "junctions": 15,
+  "bends": 0,
+  "dashes": 328,
+  "zebraBars": 200,
+  "stopLines": 50,
+  "specksDropped": 46
+ }
+}

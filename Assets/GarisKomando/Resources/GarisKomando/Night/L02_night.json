@@ -1,0 +1,82 @@
+{
+  "level": "L02",
+  "note": "existing = DEC_*lamp* props of the environment export (NightLights finds them by name); lamps = new posts (x, z world m, yaw deg: the arm points that way), cloned from the level lampTemplate prop. s001-s004: street posts at the red base street corner, the blue base right side and the radar station.",
+  "existing": [
+    {
+      "name": "DEC_Service_lamp_04_158",
+      "type": "Service_lamp",
+      "x": 135.76,
+      "z": -134.51
+    },
+    {
+      "name": "DEC_Service_lamp_11_156",
+      "type": "Service_lamp",
+      "x": 10.0,
+      "z": -39.63
+    },
+    {
+      "name": "DEC_Service_lamp_12_157",
+      "type": "Service_lamp",
+      "x": 10.07,
+      "z": -121.56
+    }
+  ],
+  "lamps": [
+    {
+      "id": "b000",
+      "x": 110.45,
+      "z": -117.0,
+      "yaw": -90.0,
+      "kind": "bridge"
+    },
+    {
+      "id": "b001",
+      "x": 101.25,
+      "z": -125.2,
+      "yaw": 90.0,
+      "kind": "bridge"
+    },
+    {
+      "id": "b002",
+      "x": 84.0,
+      "z": -95.95,
+      "yaw": 0.0,
+      "kind": "bridge"
+    },
+    {
+      "id": "b003",
+      "x": 54.2,
+      "z": -96.55,
+      "yaw": 0.0,
+      "kind": "bridge"
+    },
+    {
+      "id": "s001",
+      "x": 90.5,
+      "z": -158.5,
+      "yaw": -45.0,
+      "kind": "street"
+    },
+    {
+      "id": "s002",
+      "x": 53.5,
+      "z": -21.5,
+      "yaw": 135.0,
+      "kind": "street"
+    },
+    {
+      "id": "s003",
+      "x": 54.3,
+      "z": -146.0,
+      "yaw": 90.0,
+      "kind": "street"
+    },
+    {
+      "id": "s004",
+      "x": 61.5,
+      "z": -153.5,
+      "yaw": 180.0,
+      "kind": "street"
+    }
+  ]
+}

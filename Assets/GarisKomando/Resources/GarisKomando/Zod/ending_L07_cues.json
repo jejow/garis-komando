@@ -1,0 +1,133 @@
+{
+ "version": 1,
+ "level": "L07",
+ "clock": "seconds from the cut to the hot tub; the voice clip starts at voice_at; pause excluded",
+ "win": {
+  "id": "win",
+  "voice": "zod_end_L07_win",
+  "voice_at": 1.2,
+  "length": 7.15,
+  "end_screen_at": 7.15,
+  "lines": [
+   {
+    "who": "brad",
+    "text": "Nice one, another hard day at the office.",
+    "start": 1.23,
+    "end": 4.36
+   },
+   {
+    "who": "alan",
+    "text": "Cheers.",
+    "start": 4.72,
+    "end": 5.5
+   }
+  ],
+  "beats": [
+   {
+    "t": 0.0,
+    "who": "camera",
+    "beat": "cut_two_shot",
+    "note": "hard cut out of the blast: both in the tub, cans low, the mushroom straight behind them"
+   },
+   {
+    "t": 0.0,
+    "who": "light",
+    "beat": "blast_glow_on",
+    "note": "warm light on their backs from the fort's side, the routine's first rumble"
+   },
+   {
+    "t": 0.7,
+    "who": "set",
+    "beat": "boom_shiver",
+    "note": "the far boom: the glow jumps, the second rumble"
+   },
+   {
+    "t": 0.95,
+    "who": "brad",
+    "beat": "end_turn",
+    "note": "trunk and head to Alan, before his line"
+   },
+   {
+    "t": 2.48,
+    "who": "alan",
+    "beat": "end_turn",
+    "note": "trunk and head to Brad on 'another'"
+   },
+   {
+    "t": 3.68,
+    "who": "brad",
+    "beat": "end_clink",
+    "note": "his can comes out on 'office' and waits"
+   },
+   {
+    "t": 4.78,
+    "who": "alan",
+    "beat": "end_clink",
+    "note": "his can comes up on his word"
+   },
+   {
+    "t": 5.65,
+    "who": "both",
+    "beat": "clink",
+    "note": "the toast's top: Alan's can lifted, Brad's held out; the cans do not meet, no clink sound (row 50 fix 4); this beat is the check's mark"
+   },
+   {
+    "t": 7.15,
+    "who": "camera",
+    "beat": "end_screen",
+    "note": "the end screen comes in over this shot"
+   }
+  ],
+  "sounds": [
+   {
+    "t": 0.7,
+    "ev": "end_scene_far_boom",
+    "at": "2d",
+    "note": "the far boom"
+   },
+   {
+    "t": 0.95,
+    "ev": "zod_boys_servo",
+    "at": "brad",
+    "note": "his turn"
+   },
+   {
+    "t": 2.48,
+    "ev": "zod_boys_servo",
+    "at": "alan",
+    "note": "his turn"
+   },
+   {
+    "t": 3.68,
+    "ev": "zod_boys_servo",
+    "at": "brad",
+    "note": "can out"
+   },
+   {
+    "t": 4.78,
+    "ev": "zod_boys_servo",
+    "at": "alan",
+    "note": "can out"
+   },
+   {
+    "t": 5.85,
+    "ev": "zod_boys_servo",
+    "at": "brad",
+    "note": "can back"
+   },
+   {
+    "t": 5.95,
+    "ev": "zod_boys_servo",
+    "at": "alan",
+    "note": "can back"
+   }
+  ],
+  "camera": [
+   {
+    "t": 0.0,
+    "shot": "two_shot",
+    "note": "one slow push-in over the whole scene, 1.1 m"
+   }
+  ]
+ }
+}

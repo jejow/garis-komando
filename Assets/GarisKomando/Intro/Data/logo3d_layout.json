@@ -1,0 +1,167 @@
+{
+ "what": "GARISKOMANDO_Logo3D.fbx layout in Unity units (metres), local to the FBX root GARISKOMANDO_Logo3D_Root (identity rotation). +X = right as seen from the front camera, +Y = up, the front face is the plane z = 0 and faces -Z, the back is +Z.",
+ "letters_height_m": 2.0,
+ "letters_width_m": 8.1639,
+ "letter_depth_m": 0.24,
+ "back_plate_m": 0.05,
+ "total_depth_m": 0.29,
+ "front_bevel_m": 0.03,
+ "plate_lip_m": 0.035,
+ "base_rail_height_m": 0.14,
+ "root_pivot": "bottom-front edge, centre: (0, 0, 0) = the floor line under the front face (place the root on the floor, y = 0)",
+ "hinge": {
+  "node": "GARISKOMANDO_Logo3D_Hinge",
+  "local_in_root": [
+   0.0,
+   0.0,
+   0.29
+  ],
+  "fall": "localEulerAngles.x from 0 to +90 = falls BACKWARDS, away from a camera at -Z; at 90 the back plate lies flat on the floor, front face up, no part below y = 0 (rotating about the bottom-FRONT edge instead would sink the 0.29 m thickness into the floor)",
+  "lands_top_edge_at_z": 2.29
+ },
+ "holes": [
+  {
+   "id": 1,
+   "letter": "O",
+   "shot_at_s": 4.2,
+   "plug": "GARISKOMANDO_Logo3D_HolePlug_1",
+   "insert": "GARISKOMANDO_Logo3D_BulletHole_1",
+   "unity_local_in_root": [
+    -3.8715,
+    0.999,
+    0.0
+   ],
+   "unity_local_in_hinge": [
+    -3.8715,
+    0.999,
+    -0.29
+   ],
+   "outward_normal_in_root": [
+    0,
+    0,
+    -1
+   ],
+   "socket_radius_m": 0.1828,
+   "dark_opening_radius_m": 0.1133,
+   "bright_lip_radius_m": 0.1462,
+   "petals": 8,
+   "uv_in_2d_logo_rect_top_left": [
+    0.0989,
+    0.498
+   ],
+   "timeline_uv_was": [
+    0.15,
+    0.4
+   ]
+  },
+  {
+   "id": 2,
+   "letter": "N",
+   "shot_at_s": 4.5,
+   "plug": "GARISKOMANDO_Logo3D_HolePlug_2",
+   "insert": "GARISKOMANDO_Logo3D_BulletHole_2",
+   "unity_local_in_root": [
+    1.1443,
+    0.7329,
+    0.0
+   ],
+   "unity_local_in_hinge": [
+    1.1443,
+    0.7329,
+    -0.29
+   ],
+   "outward_normal_in_root": [
+    0,
+    0,
+    -1
+   ],
+   "socket_radius_m": 0.1739,
+   "dark_opening_radius_m": 0.1078,
+   "bright_lip_radius_m": 0.1391,
+   "petals": 7,
+   "uv_in_2d_logo_rect_top_left": [
+    0.6179,
+    0.5738
+   ],
+   "timeline_uv_was": [
+    0.64,
+    0.64
+   ]
+  },
+  {
+   "id": 3,
+   "letter": "E",
+   "shot_at_s": 4.7700000000000005,
+   "plug": "GARISKOMANDO_Logo3D_HolePlug_3",
+   "insert": "GARISKOMANDO_Logo3D_BulletHole_3",
+   "unity_local_in_root": [
+    -0.3562,
+    1.4238,
+    0.0
+   ],
+   "unity_local_in_hinge": [
+    -0.3562,
+    1.4238,
+    -0.29
+   ],
+   "outward_normal_in_root": [
+    0,
+    0,
+    -1
+   ],
+   "socket_radius_m": 0.176,
+   "dark_opening_radius_m": 0.1091,
+   "bright_lip_radius_m": 0.1408,
+   "petals": 9,
+   "uv_in_2d_logo_rect_top_left": [
+    0.4626,
+    0.377
+   ],
+   "timeline_uv_was": [
+    0.462,
+    0.3
+   ]
+  }
+ ],
+ "timing_from_intro_timeline": {
+  "fly0": 3.3499999999999996,
+  "slam": 3.75,
+  "creak": 4.97,
+  "tip": 5.1,
+  "land": 5.55,
+  "fade": 6.05,
+  "end": 6.35,
+  "shots": [
+   4.2,
+   4.5,
+   4.7700000000000005
+  ]
+ },
+ "sound_cues_on_the_cue_sheet": {
+  "slam": "logo_slam_impact + title_stamp",
+  "each shot": "rifle_crack_a/b/c, then bullet_hit_steel_sign / bullet_hole_punch_b (+0.02 s, the plug -> insert swap frame), spark_crackle_a/b, ricochet_a",
+  "creak": "sign_creak",
+  "land": "sign_fall_clang + dust_puff_sand",
+  "files": "intro sfx (already mixed into intro_mix.wav)"
+ },
+ "dust_on_land": {
+  "line": "y = 0, x -4.2 .. 4.2, z 0.0 .. 2.4 (the footprint of the fallen sign), heaviest along z = 2.3 where the top edge hits",
+  "slam_puff": "y = 0, x -4.2 .. 4.2 along z = 0 (front edge)"
+ },
+ "chips": {
+  "fbx": "GARISKOMANDO_MetalChips.fbx",
+  "meshes": [
+   "GARISKOMANDO_MetalChip_A",
+   "GARISKOMANDO_MetalChip_B",
+   "GARISKOMANDO_MetalChip_C",
+   "GARISKOMANDO_MetalChip_D"
+  ],
+  "size_m": [
+   0.03,
+   0.042,
+   0.024,
+   0.05
+  ],
+  "material": "GARISKOMANDO_BulletHole (same atlas)"
+ }
+}

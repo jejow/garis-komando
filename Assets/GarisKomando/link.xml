@@ -1,0 +1,7 @@
+<!-- GarisKomando 1.3 item 25 step b (IL2CPP for the Windows release exe): code stripping never removes any of the game's own code.
+     The game looks some of its own fields, properties and methods up by name at run time (the HUD kit, the menus, the end screen,
+     the scene flow, the nuke prewarm). With Minimal stripping Unity does not strip user code anyway; this file keeps it so if the
+     level is ever raised. The Mono builds read it too and change nothing (they do not strip user code). -->
+<linker>
+  <assembly fullname="Assembly-CSharp" preserve="all"/>
+</linker>

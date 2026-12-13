@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74c151e9f80281f408144419aa42ffbe, type: 3}
+  m_Name: AnticKit
+  m_EditorClassIdentifier: Assembly-CSharp::GarisKomando.AnticKit
+  phone: {fileID: 5754565654879222813, guid: 6ba4950b2afb105409bbbc199626343c, type: 3}
+  rod: {fileID: 919132149155446097, guid: 7c303f9908e69944ab2b5e7b440ca27e, type: 3}
+  bobber: {fileID: 919132149155446097, guid: 9c525bb190edd474291ecd510de025ad, type: 3}
+  fish: {fileID: 919132149155446097, guid: 509667539bdefeb4b9fbf01e02e5f427, type: 3}
+  can: {fileID: 919132149155446097, guid: 1f16c3c087d1f7f46bd5c6ffccd613cb, type: 3}
+  canCrushed: {fileID: 919132149155446097, guid: 211c9c8a7edd1f7449d63b26e72c5dd5, type: 3}
+  sunbedsRed:
+  - {fileID: 919132149155446097, guid: ecd2cfd358184c44dba33682b3769fd5, type: 3}
+  - {fileID: 919132149155446097, guid: 82ddf31389252dd49aa2beff8d0624cb, type: 3}
+  sunbedsBlue:
+  - {fileID: 919132149155446097, guid: bf7fdfdda29bc504385bca80b0249415, type: 3}
+  - {fileID: 919132149155446097, guid: 8cd88726dbb31154b90f80206e3eeb97, type: 3}
+  parasolRed: {fileID: 919132149155446097, guid: 45e9fa72a1640ac48836643dce9df3f1, type: 3}
+  parasolBlue: {fileID: 919132149155446097, guid: 5b36e6651f831e446861645f40669643, type: 3}
+  propMat: {fileID: 2100000, guid: 8167919a83b75014cb6680946ce18eb5, type: 2}
+  canMat: {fileID: 2100000, guid: 52a29be15ea16e3428ee2bc1a84a0c7d, type: 2}
+  phoneOwnMats: 1
+  phoneScreenHome: {fileID: 2100000, guid: 59106a2a388b23f42a07c6c13ee3efd6, type: 2}
+  phoneScreenCall: {fileID: 2100000, guid: 09a8d346984eb9a45b55c528b6141dd0, type: 2}
+  phoneSize: {x: 0.215, y: 0.44, z: 0.024}
+  socketPos: {x: -0, y: 0.00000011920929, z: 0}
+  socketRot: {x: -0.00000004470348, y: 1, z: -0.0000000857981, w: 0.0000000754979}
+  socketScale: {x: 1.0000004, y: 0.9999998, z: 1.0000001}
+  socketOk: 1

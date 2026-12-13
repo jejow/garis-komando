@@ -1,0 +1,173 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f4f90a9a6aa4b28989ee3c158b8eb45, type: 3}
+  m_Name: EvilZodDashKnobs
+  m_EditorClassIdentifier: Assembly-CSharp::GarisKomando.OzEvilZodDashKnobs
+  on: 1
+  eyeLines: 1
+  eyeLineLife: 0.25
+  hdrMul: 1
+  nightGain: 0.45
+  bloomBoostDay: 0.85
+  bloomBoostNight: 0.25
+  occludeDay: 0.6
+  occludeNight: 0.1
+  occludeRibbon: 2
+  occludeHalo: 1.4
+  occludeCore: 0.6
+  occludeLines: 1
+  occludeShield: 1
+  occludeAfterimage: 2.6
+  occludeGround: 1.5
+  occludeFadePow: 0.4
+  coreHeight: 2.3
+  coreWidth: 0.38
+  coreTailWidth: 0.18
+  coreLife: 0.5
+  coreIntensity: 6
+  coreColor: {r: 0.5, g: 0.72, b: 1, a: 1}
+  glowWidth: 1.4
+  glowIntensity: 1
+  glowLife: 0.45
+  glowColor: {r: 0.08, g: 0.3, b: 1, a: 1}
+  glowColorOld: {r: 0.04, g: 0.2, b: 1, a: 1}
+  headGap: 0.45
+  ribbonCount: 3
+  ribbonWidth: 0.38
+  ribbonRadius: 0.62
+  ribbonRadiusHead: 0.3
+  ribbonSpread: 3
+  ribbonAgeGrow: 0.3
+  ribbonTwist: 0.12
+  ribbonSpin: 7
+  ribbonUpScale: 0.75
+  ribbonLife: 0.55
+  ribbonIntensity: 3.8
+  ribbonEdge: 0.65
+  ribbonFlat: 0.55
+  ribbonColor: {r: 0.08, g: 0.25, b: 1, a: 1}
+  ribbonColorOld: {r: 0.04, g: 0.2, b: 1, a: 1}
+  lineCount: 5
+  lineWidth: 0.11
+  lineRadius: 0.6
+  lineLife: 0.35
+  lineIntensity: 2
+  lineColor: {r: 0.35, g: 0.6, b: 1, a: 1}
+  streakAmt: 0.55
+  streakFreq: 1.4
+  streakSpeed: 7
+  flicker: 0.3
+  minStripPx: 1.5
+  screenMargin: 0.1
+  sparksPerMetre: 2.4
+  sparkSpeed: 1.2
+  sparkDrift: 2.2
+  sparkLift: 1.2
+  sparkLife: 0.35
+  sparkSize: 0.05
+  motesPerMetre: 1
+  moteSize: 0.3
+  moteLife: 0.45
+  sparkColor: {r: 0.3, g: 0.55, b: 1, a: 1}
+  afterimageCount: 5
+  afterimageSpacing: 1.1
+  afterimageMaxPerFrame: 3
+  afterimageLife: 0.3
+  afterimageAlpha: 0.28
+  afterimageFadePow: 2.2
+  afterimagePower: 1.6
+  afterimageBody: 0.04
+  afterimageNew: {r: 0.12, g: 0.45, b: 2.6, a: 1}
+  afterimageOld: {r: 0.06, g: 0.18, b: 1.2, a: 1}
+  groundOn: 1
+  groundWidth: 1.2
+  groundStep: 0.45
+  groundGlow: 1
+  groundGlowTime: 0.4
+  groundGlowSharp: 35
+  groundGlowBreak: 0.7
+  groundScorch: 0.4
+  groundFadeTime: 4.5
+  groundStartFlare: 1.6
+  groundLift: 0.03
+  groundColor: {r: 0.15, g: 0.45, b: 1, a: 1}
+  groundScorchColor: {r: 0.06, g: 0.05, b: 0.045, a: 1}
+  dustAmount: 1
+  dustStart: 16
+  dustStartSpeed: 6
+  footDustEvery: 0.6
+  footDustSize: 1
+  dustAlpha: 0.5
+  dustColor: {r: 0.8, g: 0.7, b: 0.56, a: 1}
+  wispEvery: 1.6
+  wispAlpha: 0.35
+  shieldOn: 1
+  shieldRadius: 2.5
+  shieldAngle: 140
+  shieldElevMin: -40
+  shieldElevMax: 40
+  shieldHeight: 2.1
+  shieldForward: 0.15
+  shieldSquash: 1
+  shieldRim: 3.2
+  shieldRimPow: 4.5
+  shieldRimMinPx: 1.5
+  shieldBracket: 1.2
+  shieldBracketWidth: 0.14
+  shieldFill: 0.04
+  shieldFillToRim: 0.8
+  shieldNightFill: 0.5
+  shieldHex: 0.1
+  shieldHexSize: 0.34
+  shieldHexMinPx: 8
+  shieldEdgeSoft: 0.18
+  shieldIntensity: 1
+  shieldColor: {r: 0.05, g: 0.25, b: 1, a: 1}
+  shieldWindup: 0.3
+  shieldIn: 0.06
+  shieldOut: 0.2
+  shieldBrakeFloor: 0.4
+  shieldBreakTime: 0.32
+  shieldBreakGrow: 0.22
+  shieldRingGain: 5
+  shieldBreakMin: 0.9
+  shieldBreakSparks: 8
+  shieldBreakSparkSpeed: 2.5
+  shieldBreakSparkSize: 0.8
+  bendOn: 1
+  bendSmooth: 1
+  bendStrength: 0.028
+  bendRefDistance: 42.7
+  bendCells: 10
+  bendBright: 0.05
+  bendRadiusMul: 1.03
+  bendStreaks: 2
+  bendStreakIntensity: 1.6
+  bendStreakWidth: 0.06
+  bendStreakGap: 0.06
+  bendStreakStart: 0.3
+  bendStreakTail: 1.8
+  bendStreakColor: {r: 0.2, g: 0.5, b: 1, a: 1}
+  breakSound: electro_fizzle
+  breakVolume: 0.6
+  breakPitch: 1.15
+  liteRibbons: 2
+  liteLines: 2
+  liteAfterimages: 4
+  liteParticles: 0.5
+  liteBend: 0
+  liteBendStreaks: 1
+  liteOnMedium: 0
+  calmFlicker: 0
+  calmBend: 0.5
+  calmBloom: 0.5
+  calmRing: 0.3

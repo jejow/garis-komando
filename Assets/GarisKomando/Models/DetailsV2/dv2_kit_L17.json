@@ -1,0 +1,266 @@
+{
+ "level": "L17",
+ "fbx": "DV2_L17_Kit.fbx",
+ "atlas": "dv2_atlas_L17.png",
+ "water": "",
+ "props": [
+  {
+   "kind": "traffic_light",
+   "health": 4,
+   "hitRadius": 0.45,
+   "hitHeight": 6.3,
+   "mat": "metal",
+   "debris": [
+    "#9aa3a3",
+    "#262729",
+    "#e8b52e",
+    "#4b5256"
+   ],
+   "breakEvent": "dtl_traffic_break",
+   "breakClips": [
+    "s3_metal_heavy_a",
+    "s3_metal_heavy_b",
+    "s3_metal_heavy_c"
+   ],
+   "hitClips": [
+    "s3_ricochet_a",
+    "s3_ricochet_b",
+    "s3_ricochet_c"
+   ],
+   "phase": 0.0,
+   "lightColor": "#ff5a46",
+   "lightRange": 7.0,
+   "lightIntensity": 1.0,
+   "scorch": 0.6,
+   "debrisCount": 22,
+   "id": "C01",
+   "node": "DV2_C01_TrafficLightE",
+   "notes": "3864 tris"
+  },
+  {
+   "kind": "traffic_light",
+   "health": 4,
+   "hitRadius": 0.45,
+   "hitHeight": 6.3,
+   "mat": "metal",
+   "debris": [
+    "#9aa3a3",
+    "#262729",
+    "#e8b52e",
+    "#4b5256"
+   ],
+   "breakEvent": "dtl_traffic_break",
+   "breakClips": [
+    "s3_metal_heavy_a",
+    "s3_metal_heavy_b",
+    "s3_metal_heavy_c"
+   ],
+   "hitClips": [
+    "s3_ricochet_a",
+    "s3_ricochet_b",
+    "s3_ricochet_c"
+   ],
+   "phase": 9.2,
+   "lightColor": "#ff5a46",
+   "lightRange": 7.0,
+   "lightIntensity": 1.0,
+   "scorch": 0.6,
+   "debrisCount": 22,
+   "id": "C02",
+   "node": "DV2_C02_TrafficLightW",
+   "notes": "3864 tris"
+  },
+  {
+   "kind": "roadworks_signal",
+   "health": 3,
+   "hitRadius": 0.8,
+   "hitHeight": 3.2,
+   "mat": "metal",
+   "debris": [
+    "#b1aca1",
+    "#e8b52e",
+    "#262729",
+    "#e0762c"
+   ],
+   "breakEvent": "dtl_roadworks_break",
+   "breakClips": [
+    "s3_metal_heavy_a",
+    "s3_metal_heavy_b",
+    "s3_metal_heavy_c"
+   ],
+   "hitClips": [
+    "s3_ricochet_a",
+    "s3_ricochet_b",
+    "s3_ricochet_c"
+   ],
+   "phase": 3.7,
+   "lightColor": "#ff5a46",
+   "lightRange": 3.2,
+   "lightIntensity": 0.55,
+   "scorch": 0.5,
+   "debrisCount": 18,
+   "id": "C03",
+   "node": "DV2_C03_RoadWorks",
+   "notes": "1956 tris",
+   "breakLayers": [
+    "sd_glass_shatter_b",
+    "sd_light_fizzle_a"
+   ]
+  },
+  {
+   "kind": "bus_stop",
+   "health": 4,
+   "hitRadius": 1.2,
+   "hitHeight": 4.2,
+   "mat": "glass",
+   "debris": [
+    "#9cc3cf",
+    "#4b5256",
+    "#22457a",
+    "#b07c45",
+    "#e8b52e"
+   ],
+   "breakEvent": "dtl_busstop_break",
+   "breakClips": [
+    "sd_glass_shatter_a",
+    "sd_glass_shatter_b"
+   ],
+   "hitClips": [
+    "s3_ricochet_a",
+    "s3_ricochet_b",
+    "s3_ricochet_c"
+   ],
+   "glowColor": "#eef3f0",
+   "lightColor": "#d6ecff",
+   "lightRange": 3.6,
+   "lightIntensity": 0.7,
+   "scorch": 0.8,
+   "debrisCount": 26,
+   "id": "C04",
+   "node": "DV2_C04_BusStop",
+   "notes": "2368 tris"
+  },
+  {
+   "kind": "neon",
+   "health": 4,
+   "hitRadius": 1.7,
+   "hitHeight": 5.6,
+   "mat": "metal",
+   "debris": [
+    "#2a2c33",
+    "#4b5256",
+    "#ff5fb0",
+    "#62f0ff"
+   ],
+   "breakEvent": "dtl_neon_break",
+   "breakClips": [
+    "s3_metal_heavy_a",
+    "s3_metal_heavy_b",
+    "s3_metal_heavy_c"
+   ],
+   "hitClips": [
+    "s3_ricochet_a",
+    "s3_ricochet_b",
+    "s3_ricochet_c"
+   ],
+   "loopEvent": "dtl_neon_buzz_loop",
+   "loopRes": "GarisKomando/Audio/Sfx/SoundV3/s3_dtl_neon_loop",
+   "loopMin": 4,
+   "loopMax": 30,
+   "loopVol": 0.35,
+   "glowColor": "#ff5fb0",
+   "lightColor": "#ff5fb0",
+   "lightRange": 7.0,
+   "lightIntensity": 1.0,
+   "scorch": 0.9,
+   "debrisCount": 26,
+   "id": "C05",
+   "node": "DV2_C05_Neon",
+   "notes": "5236 tris",
+   "breakLayers": [
+    "sd_light_fizzle_b",
+    "s3_dtl_neon_spark"
+   ]
+  },
+  {
+   "kind": "hydrant",
+   "health": 2,
+   "hitRadius": 0.3,
+   "hitHeight": 0.9,
+   "mat": "metal",
+   "debris": [
+    "#c23b2a",
+    "#8f2a1e",
+    "#e8b52e"
+   ],
+   "breakEvent": "dtl_hydrant_break",
+   "breakClips": [
+    "s3_metal_heavy_b",
+    "s3_metal_heavy_c"
+   ],
+   "hitClips": [
+    "s3_ricochet_a",
+    "s3_ricochet_b",
+    "s3_ricochet_c"
+   ],
+   "scorch": 0.35,
+   "debrisCount": 12,
+   "id": "C06",
+   "node": "DV2_C06_Hydrant",
+   "notes": "1576 tris"
+  },
+  {
+   "kind": "sign",
+   "mat": "metal",
+   "health": 2,
+   "hitClips": [
+    "DetailsV2/dv2_sign_bong_a",
+    "DetailsV2/dv2_sign_bong_b"
+   ],
+   "breakEvent": "dtl_street_sign_break",
+   "breakClips": [
+    "DetailsV2/dv2_sign_fall_a",
+    "DetailsV2/dv2_sign_fall_b"
+   ],
+   "scorch": 0.35,
+   "debrisCount": 12,
+   "hitRadius": 0.9,
+   "hitHeight": 3.85,
+   "debris": [
+    "#e6e2d8",
+    "#c0392b",
+    "#2f5f9e",
+    "#9aa3a3"
+   ],
+   "id": "C09",
+   "node": "DV2_C09_NoParking",
+   "notes": "832 tris"
+  },
+  {
+   "kind": "sign",
+   "mat": "metal",
+   "health": 2,
+   "hitClips": [
+    "DetailsV2/dv2_sign_bong_a",
+    "DetailsV2/dv2_sign_bong_b"
+   ],
+   "breakEvent": "dtl_street_sign_break",
+   "breakClips": [
+    "DetailsV2/dv2_sign_fall_a",
+    "DetailsV2/dv2_sign_fall_b"
+   ],
+   "scorch": 0.35,
+   "debrisCount": 12,
+   "hitRadius": 0.9,
+   "hitHeight": 4.0,
+   "debris": [
+    "#e6e2d8",
+    "#262729",
+    "#9aa3a3"
+   ],
+   "id": "C10",
+   "node": "DV2_C10_SpeedLimit",
+   "notes": "648 tris"
+  }
+ ]
+}

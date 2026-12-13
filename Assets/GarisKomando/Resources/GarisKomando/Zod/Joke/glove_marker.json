@@ -1,0 +1,40 @@
+{
+ "size": [
+  768,
+  768
+ ],
+ "poses": {
+  "enter": {
+   "file": "glove_marker_enter.png",
+   "tip_px": [
+    267.7,
+    613.0
+   ],
+   "wrist_bend_deg": 0.0,
+   "view_yaw_deg": 14.0,
+   "roll_deg": -6.0
+  },
+  "strike": {
+   "file": "glove_marker_strike.png",
+   "tip_px": [
+    175.4,
+    556.4
+   ],
+   "wrist_bend_deg": 14.0,
+   "view_yaw_deg": 26.0,
+   "roll_deg": 8.0
+  },
+  "write": {
+   "file": "glove_marker_write.png",
+   "tip_px": [
+    339.7,
+    623.7
+   ],
+   "wrist_bend_deg": -10.0,
+   "view_yaw_deg": 4.0,
+   "roll_deg": -16.0
+  }
+ },
+ "ink_hex": "#f2b632",
+ "note": "Fist grip: the arm runs off the right edge, the felt tip points down. tip_px = the felt tip in sprite pixels (origin top-left): move the sprite so tip_px sits on the pen point of glove_path in lettering.json."
+}

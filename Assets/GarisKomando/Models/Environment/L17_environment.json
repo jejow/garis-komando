@@ -1,0 +1,31 @@
+{
+ "level": "L17",
+ "fbx": "L17_environment.fbx",
+ "textures": [
+  "L17_ground_paint.png",
+  "cliff_strata_city.png",
+  "lake_ripple_normal.png"
+ ],
+ "mapping": "Blender x = tx*2+1, y = -(ty*2+1), z up; Unity x = tx*2+1, z = -(ty*2+1), y up (verify with MRK_tile_* empties)",
+ "tiles": [
+  110,
+  128
+ ],
+ "camera_bounds_m": [
+  0,
+  0,
+  220,
+  256
+ ],
+ "water_level": -0.8,
+ "materials_note": "DEC_* props use DV3_BatchedPalette = sRGB vertex colours, no UVs: Unity needs a vertex-colour lit shader (Shader Graph: Vertex Color -> Base Color). TER_Ground/TER_RiverBed: planar UV ground paint; TER_Cliffs/TER_Apron: cliff_strata_city.png (u along wall, v = height/18 m), flat shaded; WAT_Water: water shader + lake_ripple_normal.png; COL_Terrain: collider only (renderer off)",
+ "bridge_asset": "BRG_desert.fbx: Oasis bridge, 7.8 x 20.6 m, deck along +Y; scale to footprint (vert 4 x (5+links) tiles, horz rotated 90)",
+ "objects": {
+  "TER_": 5,
+  "WAT_": 1,
+  "DEC_": 684,
+  "COL_": 1,
+  "MRK_": 5
+ },
+ "tris": 273893
+}

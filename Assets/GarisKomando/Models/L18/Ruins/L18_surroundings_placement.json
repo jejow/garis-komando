@@ -1,0 +1,2133 @@
+{
+ "what": "Level 18 surroundings: the ruin pieces of kit level18_assets on the finished outer world (kit level18_surroundings). Written by tools/l18_placement.py.",
+ "coordinates": "x, z = Unity metres (play area x 0..256, z 0..-240); y = the height the pivot stands on; heading_deg counter-clockwise from east, unity_yaw_deg = -heading",
+ "surroundings": {
+  "items": [
+   {
+    "id": "E1",
+    "piece": "L18R_CraneStanding",
+    "x": 276.0,
+    "z": -92.0,
+    "y": 1.4,
+    "heading_deg": 90.0,
+    "scale": 1.0,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "on the east quay, rails along the quay edge, jib to the north; the silhouette left of the sun in the dawn shot",
+    "unity_yaw_deg": 270.0,
+    "corners_xz": [
+     [
+      280.1,
+      -108.5
+     ],
+     [
+      280.1,
+      -84.6
+     ],
+     [
+      271.9,
+      -84.6
+     ],
+     [
+      271.9,
+      -108.5
+     ]
+    ],
+    "height_over_line_m": 20.0
+   },
+   {
+    "id": "E2",
+    "piece": "L18R_CraneToppled",
+    "x": 308.0,
+    "z": -146.0,
+    "y": -0.8,
+    "heading_deg": 205.0,
+    "scale": 1.0,
+    "base": "water",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "fallen off the quay into the harbour, legs towards the quay, jib out to the south-east",
+    "unity_yaw_deg": 155.0,
+    "corners_xz": [
+     [
+      318.0,
+      -136.7
+     ],
+     [
+      294.5,
+      -147.7
+     ],
+     [
+      298.0,
+      -155.3
+     ],
+     [
+      321.6,
+      -144.3
+     ]
+    ],
+    "height_over_line_m": 6.0
+   },
+   {
+    "id": "E3",
+    "piece": "L18R_ShipWreck",
+    "x": 352.0,
+    "z": -98.0,
+    "y": -0.8,
+    "heading_deg": 20.0,
+    "scale": 1.0,
+    "base": "water",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.0,
+    "ring": "mid",
+    "note": "inside the moles, bow to the south-west: the far subject of the dawn shot; ONE ship only",
+    "unity_yaw_deg": 340.0,
+    "corners_xz": [
+     [
+      331.8,
+      -112.5
+     ],
+     [
+      371.2,
+      -98.2
+     ],
+     [
+      365.5,
+      -82.5
+     ],
+     [
+      326.1,
+      -96.8
+     ]
+    ],
+    "height_over_line_m": 18.8
+   },
+   {
+    "id": "E4",
+    "piece": "L18R_StumpB",
+    "x": 314.0,
+    "z": -34.0,
+    "y": -0.8,
+    "heading_deg": 160.0,
+    "scale": 1.15,
+    "base": "water",
+    "tilt_deg": 5.0,
+    "tilt_heading_deg": 30.0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "half-sunk stump in the harbour, north of the north-east canal mouth",
+    "unity_yaw_deg": 200.0,
+    "corners_xz": [
+     [
+      320.1,
+      -32.8
+     ],
+     [
+      310.1,
+      -29.2
+     ],
+     [
+      308.0,
+      -35.1
+     ],
+     [
+      317.9,
+      -38.7
+     ]
+    ],
+    "height_over_line_m": 12.6
+   },
+   {
+    "id": "E5",
+    "piece": "L18R_StumpA",
+    "x": 322.0,
+    "z": -190.0,
+    "y": -0.8,
+    "heading_deg": 140.0,
+    "scale": 1.2,
+    "base": "water",
+    "tilt_deg": 9.0,
+    "tilt_heading_deg": 250.0,
+    "sink_extra_m": 0.0,
+    "ring": "mid",
+    "note": "half-sunk stump in the harbour, south",
+    "unity_yaw_deg": 220.0,
+    "corners_xz": [
+     [
+      327.8,
+      -190.1
+     ],
+     [
+      320.2,
+      -183.8
+     ],
+     [
+      315.5,
+      -189.4
+     ],
+     [
+      323.1,
+      -195.7
+     ]
+    ],
+    "height_over_line_m": 14.4
+   },
+   {
+    "id": "E6",
+    "piece": "L18R_SlabTower",
+    "x": 308.0,
+    "z": -8.0,
+    "y": -0.8,
+    "heading_deg": 250.0,
+    "scale": 1.0,
+    "base": "water",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "north end of the harbour under the sea wall; low end in the water",
+    "unity_yaw_deg": 110.0,
+    "corners_xz": [
+     [
+      306.7,
+      3.8
+     ],
+     [
+      299.9,
+      -14.9
+     ],
+     [
+      309.6,
+      -18.5
+     ],
+     [
+      316.4,
+      0.3
+     ]
+    ],
+    "height_over_line_m": 11.2
+   },
+   {
+    "id": "E7",
+    "piece": "L18R_SlabTower",
+    "x": 308.0,
+    "z": -244.0,
+    "y": -0.8,
+    "heading_deg": 70.0,
+    "scale": 0.9,
+    "base": "water",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "south end of the harbour",
+    "unity_yaw_deg": 290.0,
+    "corners_xz": [
+     [
+      309.2,
+      -254.7
+     ],
+     [
+      315.3,
+      -237.8
+     ],
+     [
+      306.6,
+      -234.6
+     ],
+     [
+      300.4,
+      -251.5
+     ]
+    ],
+    "height_over_line_m": 10.1
+   },
+   {
+    "id": "E8",
+    "piece": "L18R_StumpA",
+    "x": 398.0,
+    "z": -150.0,
+    "y": -0.8,
+    "heading_deg": 300.0,
+    "scale": 1.6,
+    "base": "water",
+    "tilt_deg": 12.0,
+    "tilt_heading_deg": 90.0,
+    "sink_extra_m": 0.0,
+    "ring": "far",
+    "note": "far stump out in the harbour, right of the sun",
+    "unity_yaw_deg": 60.0,
+    "corners_xz": [
+     [
+      390.8,
+      -147.2
+     ],
+     [
+      397.4,
+      -158.6
+     ],
+     [
+      405.9,
+      -153.8
+     ],
+     [
+      399.3,
+      -142.3
+     ]
+    ],
+    "height_over_line_m": 19.2
+   },
+   {
+    "id": "N2",
+    "piece": "L18R_StumpA",
+    "x": 36.0,
+    "z": 61.5,
+    "y": 6.0,
+    "heading_deg": 30.0,
+    "scale": 1.5,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.6,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 330.0,
+    "corners_xz": [
+     [
+      33.4,
+      54.8
+     ],
+     [
+      44.1,
+      61.0
+     ],
+     [
+      39.5,
+      68.9
+     ],
+     [
+      28.8,
+      62.7
+     ]
+    ],
+    "height_over_line_m": 18.0
+   },
+   {
+    "id": "N3",
+    "piece": "L18R_StumpB",
+    "x": 82.0,
+    "z": 76.0,
+    "y": 6.0,
+    "heading_deg": 200.0,
+    "scale": 1.7,
+    "base": "ground",
+    "tilt_deg": 3.0,
+    "tilt_heading_deg": 120.0,
+    "sink_extra_m": 0.7,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 160.0,
+    "corners_xz": [
+     [
+      87.7,
+      83.1
+     ],
+     [
+      73.0,
+      77.8
+     ],
+     [
+      76.2,
+      69.0
+     ],
+     [
+      90.9,
+      74.3
+     ]
+    ],
+    "height_over_line_m": 18.7
+   },
+   {
+    "id": "N4",
+    "piece": "L18R_SlabTower",
+    "x": 127.5,
+    "z": 65.0,
+    "y": 6.0,
+    "heading_deg": 20.0,
+    "scale": 1.2,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.5,
+    "ring": "mid",
+    "note": "a block that fell along the street",
+    "unity_yaw_deg": 340.0,
+    "corners_xz": [
+     [
+      117.6,
+      54.7
+     ],
+     [
+      140.2,
+      62.9
+     ],
+     [
+      135.9,
+      74.6
+     ],
+     [
+      113.4,
+      66.4
+     ]
+    ],
+    "height_over_line_m": 13.5
+   },
+   {
+    "id": "N5",
+    "piece": "L18R_StumpA",
+    "x": 165.9,
+    "z": 76.2,
+    "y": 6.0,
+    "heading_deg": 250.0,
+    "scale": 2.0,
+    "base": "ground",
+    "tilt_deg": 6.0,
+    "tilt_heading_deg": 300.0,
+    "sink_extra_m": 0.8,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 110.0,
+    "corners_xz": [
+     [
+      162.8,
+      85.3
+     ],
+     [
+      157.2,
+      69.8
+     ],
+     [
+      168.6,
+      65.6
+     ],
+     [
+      174.2,
+      81.1
+     ]
+    ],
+    "height_over_line_m": 24.0
+   },
+   {
+    "id": "N6",
+    "piece": "L18R_StumpB",
+    "x": 208.1,
+    "z": 61.9,
+    "y": 6.0,
+    "heading_deg": 95.0,
+    "scale": 1.5,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.6,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 265.0,
+    "corners_xz": [
+     [
+      212.9,
+      55.4
+     ],
+     [
+      211.7,
+      69.1
+     ],
+     [
+      203.4,
+      68.4
+     ],
+     [
+      204.6,
+      54.7
+     ]
+    ],
+    "height_over_line_m": 16.5
+   },
+   {
+    "id": "N7",
+    "piece": "L18R_StumpA",
+    "x": 225.4,
+    "z": 76.9,
+    "y": 6.0,
+    "heading_deg": 170.0,
+    "scale": 1.8,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.7,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 190.0,
+    "corners_xz": [
+     [
+      233.0,
+      81.1
+     ],
+     [
+      218.4,
+      83.6
+     ],
+     [
+      216.5,
+      72.8
+     ],
+     [
+      231.1,
+      70.3
+     ]
+    ],
+    "height_over_line_m": 21.6
+   },
+   {
+    "id": "N8",
+    "piece": "L18R_FactoryHall",
+    "x": 81.0,
+    "z": 121.0,
+    "y": 6.0,
+    "heading_deg": 12.0,
+    "scale": 0.82,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.2,
+    "ring": "mid",
+    "note": "a works hall among the blocks",
+    "unity_yaw_deg": 348.0,
+    "corners_xz": [
+     [
+      70.6,
+      110.7
+     ],
+     [
+      94.7,
+      115.8
+     ],
+     [
+      91.4,
+      131.3
+     ],
+     [
+      67.3,
+      126.2
+     ]
+    ],
+    "height_over_line_m": 12.5
+   },
+   {
+    "id": "N9",
+    "piece": "L18R_StumpB",
+    "x": 32.6,
+    "z": 161.5,
+    "y": 6.0,
+    "heading_deg": 310.0,
+    "scale": 2.6,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 1.0,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 50.0,
+    "corners_xz": [
+     [
+      19.4,
+      166.0
+     ],
+     [
+      34.7,
+      147.7
+     ],
+     [
+      45.7,
+      156.9
+     ],
+     [
+      30.3,
+      175.2
+     ]
+    ],
+    "height_over_line_m": 28.6
+   },
+   {
+    "id": "N10",
+    "piece": "L18R_StumpA",
+    "x": 76.4,
+    "z": 162.1,
+    "y": 6.0,
+    "heading_deg": 77.0,
+    "scale": 3.0,
+    "base": "ground",
+    "tilt_deg": 4.0,
+    "tilt_heading_deg": 10.0,
+    "sink_extra_m": 1.2,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 283.0,
+    "corners_xz": [
+     [
+      82.7,
+      149.1
+     ],
+     [
+      88.2,
+      173.2
+     ],
+     [
+      70.4,
+      177.3
+     ],
+     [
+      64.9,
+      153.2
+     ]
+    ],
+    "height_over_line_m": 36.0
+   },
+   {
+    "id": "N11",
+    "piece": "L18R_StumpB",
+    "x": 125.5,
+    "z": 163.1,
+    "y": 6.0,
+    "heading_deg": 140.0,
+    "scale": 2.8,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 1.1,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 220.0,
+    "corners_xz": [
+     [
+      140.4,
+      160.8
+     ],
+     [
+      120.7,
+      177.4
+     ],
+     [
+      110.8,
+      165.6
+     ],
+     [
+      130.5,
+      149.0
+     ]
+    ],
+    "height_over_line_m": 30.8
+   },
+   {
+    "id": "N12",
+    "piece": "L18R_SlabTower",
+    "x": 216.1,
+    "z": 156.2,
+    "y": 6.0,
+    "heading_deg": 182.5,
+    "scale": 1.404,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.8,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 177.5,
+    "corners_xz": [
+     [
+      230.8,
+      164.2
+     ],
+     [
+      202.7,
+      163.0
+     ],
+     [
+      203.4,
+      148.5
+     ],
+     [
+      231.4,
+      149.7
+     ]
+    ],
+    "height_over_line_m": 15.8
+   },
+   {
+    "id": "N13",
+    "piece": "L18R_StumpA",
+    "x": 217.0,
+    "z": 205.9,
+    "y": 6.0,
+    "heading_deg": 15.0,
+    "scale": 3.2,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 1.3,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 345.0,
+    "corners_xz": [
+     [
+      207.9,
+      193.5
+     ],
+     [
+      233.4,
+      200.3
+     ],
+     [
+      228.4,
+      219.2
+     ],
+     [
+      202.9,
+      212.3
+     ]
+    ],
+    "height_over_line_m": 38.4
+   },
+   {
+    "id": "N14",
+    "piece": "L18R_StumpB",
+    "x": 267.5,
+    "z": 161.6,
+    "y": 6.0,
+    "heading_deg": 240.0,
+    "scale": 2.5,
+    "base": "ground",
+    "tilt_deg": 5.0,
+    "tilt_heading_deg": 200.0,
+    "sink_extra_m": 1.0,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 120.0,
+    "corners_xz": [
+     [
+      267.2,
+      175.0
+     ],
+     [
+      255.7,
+      155.2
+     ],
+     [
+      267.6,
+      148.3
+     ],
+     [
+      279.1,
+      168.2
+     ]
+    ],
+    "height_over_line_m": 27.5
+   },
+   {
+    "id": "W1",
+    "piece": "L18R_PipeRun",
+    "x": -11.9,
+    "z": -58.0,
+    "y": -0.8,
+    "heading_deg": 0.0,
+    "scale": 0.98,
+    "base": "water",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "stands in the north-west canal cut and pours east into the arm at the border (the outfall works behind it) | r3c (FAILS A3): scale 0.98, its dry west end 1.2 m short of the outfall works' pipe mouths (it ran into them)",
+    "unity_yaw_deg": 0.0,
+    "corners_xz": [
+     [
+      -28.1,
+      -59.8
+     ],
+     [
+      -0.6,
+      -59.8
+     ],
+     [
+      -0.6,
+      -55.7
+     ],
+     [
+      -28.1,
+      -55.7
+     ]
+    ],
+    "height_over_line_m": 6.2
+   },
+   {
+    "id": "W2",
+    "piece": "L18R_PipeRun",
+    "x": -11.9,
+    "z": -182.0,
+    "y": -0.8,
+    "heading_deg": 0.0,
+    "scale": 0.98,
+    "base": "water",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "stands in the south-west canal cut and pours east into the arm at the border | r3c (FAILS A3): scale 0.98, its dry west end 1.2 m short of the outfall works' pipe mouths (it ran into them)",
+    "unity_yaw_deg": 0.0,
+    "corners_xz": [
+     [
+      -28.1,
+      -183.8
+     ],
+     [
+      -0.6,
+      -183.8
+     ],
+     [
+      -0.6,
+      -179.7
+     ],
+     [
+      -28.1,
+      -179.7
+     ]
+    ],
+    "height_over_line_m": 6.2
+   },
+   {
+    "id": "W3",
+    "piece": "L18R_FactoryHall",
+    "x": -53.6,
+    "z": -110.8,
+    "y": 6.0,
+    "heading_deg": 90.0,
+    "scale": 0.82,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.2,
+    "ring": "near",
+    "note": "long side along the border, door side towards the map",
+    "unity_yaw_deg": 270.0,
+    "corners_xz": [
+     [
+      -45.7,
+      -123.1
+     ],
+     [
+      -45.7,
+      -98.5
+     ],
+     [
+      -61.5,
+      -98.5
+     ],
+     [
+      -61.5,
+      -123.1
+     ]
+    ],
+    "height_over_line_m": 12.5
+   },
+   {
+    "id": "W4",
+    "piece": "L18R_FactoryHall",
+    "x": -63.9,
+    "z": -157.8,
+    "y": 6.0,
+    "heading_deg": 272.5,
+    "scale": 0.802,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.2,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 87.5,
+    "corners_xz": [
+     [
+      -72.2,
+      -146.1
+     ],
+     [
+      -71.1,
+      -170.2
+     ],
+     [
+      -55.6,
+      -169.5
+     ],
+     [
+      -56.7,
+      -145.4
+     ]
+    ],
+    "height_over_line_m": 12.2
+   },
+   {
+    "id": "W5",
+    "piece": "L18R_FactoryHall",
+    "x": -54.8,
+    "z": -15.0,
+    "y": 6.0,
+    "heading_deg": 5.0,
+    "scale": 0.697,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.2,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 355.0,
+    "corners_xz": [
+     [
+      -64.6,
+      -22.6
+     ],
+     [
+      -43.8,
+      -20.8
+     ],
+     [
+      -45.0,
+      -7.4
+     ],
+     [
+      -65.8,
+      -9.2
+     ]
+    ],
+    "height_over_line_m": 10.6
+   },
+   {
+    "id": "W6",
+    "piece": "L18R_PipeRun",
+    "x": -100.6,
+    "z": -120.1,
+    "y": 6.0,
+    "heading_deg": 20.0,
+    "scale": 1.025,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.2,
+    "ring": "mid",
+    "note": "a pipe bridge between the halls",
+    "unity_yaw_deg": 340.0,
+    "corners_xz": [
+     [
+      -115.8,
+      -127.7
+     ],
+     [
+      -88.9,
+      -117.9
+     ],
+     [
+      -90.3,
+      -113.8
+     ],
+     [
+      -117.3,
+      -123.6
+     ]
+    ],
+    "height_over_line_m": 6.4
+   },
+   {
+    "id": "W7",
+    "piece": "L18R_StumpB",
+    "x": -102.0,
+    "z": -61.5,
+    "y": 6.0,
+    "heading_deg": 60.0,
+    "scale": 1.6,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.6,
+    "ring": "mid",
+    "note": "r3c (FAILS A3): 4.0 m east: it cut 1.5 m into a works shed's brick wall",
+    "unity_yaw_deg": 300.0,
+    "corners_xz": [
+     [
+      -101.8,
+      -70.1
+     ],
+     [
+      -94.5,
+      -57.4
+     ],
+     [
+      -102.1,
+      -53.0
+     ],
+     [
+      -109.4,
+      -65.7
+     ]
+    ],
+    "height_over_line_m": 17.6
+   },
+   {
+    "id": "W8",
+    "piece": "L18R_SlabTower",
+    "x": -105.4,
+    "z": -207.5,
+    "y": 6.0,
+    "heading_deg": 300.0,
+    "scale": 1.3,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.5,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 60.0,
+    "corners_xz": [
+     [
+      -118.3,
+      -198.9
+     ],
+     [
+      -105.3,
+      -221.4
+     ],
+     [
+      -93.6,
+      -214.7
+     ],
+     [
+      -106.6,
+      -192.2
+     ]
+    ],
+    "height_over_line_m": 14.6
+   },
+   {
+    "id": "W9",
+    "piece": "L18R_StumpA",
+    "x": -150.0,
+    "z": -112.0,
+    "y": 6.0,
+    "heading_deg": 205.0,
+    "scale": 2.4,
+    "base": "ground",
+    "tilt_deg": 5.0,
+    "tilt_heading_deg": 140.0,
+    "sink_extra_m": 1.0,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 155.0,
+    "corners_xz": [
+     [
+      -144.9,
+      -101.7
+     ],
+     [
+      -162.8,
+      -110.0
+     ],
+     [
+      -156.7,
+      -123.3
+     ],
+     [
+      -138.7,
+      -114.9
+     ]
+    ],
+    "height_over_line_m": 28.8
+   },
+   {
+    "id": "W11",
+    "piece": "L18R_FactoryHall",
+    "x": -58.0,
+    "z": -206.0,
+    "y": 6.0,
+    "heading_deg": 180.0,
+    "scale": 0.82,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.2,
+    "ring": "near",
+    "note": "the works block south of the south-west outfall works (where the crane stood)",
+    "unity_yaw_deg": 180.0,
+    "corners_xz": [
+     [
+      -45.7,
+      -198.1
+     ],
+     [
+      -70.3,
+      -198.1
+     ],
+     [
+      -70.3,
+      -213.9
+     ],
+     [
+      -45.7,
+      -213.9
+     ]
+    ],
+    "height_over_line_m": 12.5
+   },
+   {
+    "id": "W12",
+    "piece": "L18R_FactoryHall",
+    "x": -104.0,
+    "z": -160.0,
+    "y": 6.0,
+    "heading_deg": 5.0,
+    "scale": 0.738,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.2,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 355.0,
+    "corners_xz": [
+     [
+      -114.4,
+      -168.1
+     ],
+     [
+      -92.3,
+      -166.2
+     ],
+     [
+      -93.6,
+      -151.9
+     ],
+     [
+      -115.7,
+      -153.8
+     ]
+    ],
+    "height_over_line_m": 11.2
+   },
+   {
+    "id": "W13",
+    "piece": "L18R_FactoryHall",
+    "x": -104.0,
+    "z": -22.0,
+    "y": 6.0,
+    "heading_deg": 184.0,
+    "scale": 0.902,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.2,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 176.0,
+    "corners_xz": [
+     [
+      -91.1,
+      -12.3
+     ],
+     [
+      -118.1,
+      -14.2
+     ],
+     [
+      -116.9,
+      -31.6
+     ],
+     [
+      -89.9,
+      -29.8
+     ]
+    ],
+    "height_over_line_m": 13.7
+   },
+   {
+    "id": "W14",
+    "piece": "L18R_FactoryHall",
+    "x": -58.0,
+    "z": -252.0,
+    "y": 6.0,
+    "heading_deg": 272.0,
+    "scale": 0.697,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.2,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 88.0,
+    "corners_xz": [
+     [
+      -65.1,
+      -241.8
+     ],
+     [
+      -64.4,
+      -262.7
+     ],
+     [
+      -50.9,
+      -262.2
+     ],
+     [
+      -51.6,
+      -241.3
+     ]
+    ],
+    "height_over_line_m": 10.6
+   },
+   {
+    "id": "W15",
+    "piece": "L18R_PipeRun",
+    "x": -55.6,
+    "z": -58.0,
+    "y": 6.0,
+    "heading_deg": 0.0,
+    "scale": 0.82,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.2,
+    "ring": "near",
+    "note": "the feed line of the north-west outfall works, its broken end at the works block",
+    "unity_yaw_deg": 0.0,
+    "corners_xz": [
+     [
+      -69.1,
+      -59.5
+     ],
+     [
+      -46.2,
+      -59.5
+     ],
+     [
+      -46.2,
+      -56.1
+     ],
+     [
+      -69.1,
+      -56.1
+     ]
+    ],
+    "height_over_line_m": 5.2
+   },
+   {
+    "id": "W16",
+    "piece": "L18R_PipeRun",
+    "x": -55.6,
+    "z": -173.6,
+    "y": 6.0,
+    "heading_deg": 0.0,
+    "scale": 0.82,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.2,
+    "ring": "near",
+    "note": "the feed line of the south-west outfall works, beside the street, its broken end at the works block",
+    "unity_yaw_deg": 0.0,
+    "corners_xz": [
+     [
+      -69.1,
+      -175.1
+     ],
+     [
+      -46.2,
+      -175.1
+     ],
+     [
+      -46.2,
+      -171.7
+     ],
+     [
+      -69.1,
+      -171.7
+     ]
+    ],
+    "height_over_line_m": 5.2
+   },
+   {
+    "id": "S1",
+    "piece": "L18R_CraneStanding",
+    "x": 124.0,
+    "z": -268.0,
+    "y": 1.4,
+    "heading_deg": 180.0,
+    "scale": 1.0,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "the yard's gantry on its rails between the two basins",
+    "unity_yaw_deg": 180.0,
+    "corners_xz": [
+     [
+      140.4,
+      -263.9
+     ],
+     [
+      116.6,
+      -263.9
+     ],
+     [
+      116.6,
+      -272.1
+     ],
+     [
+      140.4,
+      -272.1
+     ]
+    ],
+    "height_over_line_m": 20.0
+   },
+   {
+    "id": "S2",
+    "piece": "L18R_CraneToppled",
+    "x": 212.0,
+    "z": -282.0,
+    "y": -0.8,
+    "heading_deg": 100.0,
+    "scale": 0.95,
+    "base": "water",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "fallen into the south-east basin",
+    "unity_yaw_deg": 260.0,
+    "corners_xz": [
+     [
+      218.1,
+      -293.5
+     ],
+     [
+      213.8,
+      -269.2
+     ],
+     [
+      205.9,
+      -270.5
+     ],
+     [
+      210.2,
+      -294.9
+     ]
+    ],
+    "height_over_line_m": 5.7
+   },
+   {
+    "id": "S3",
+    "piece": "L18R_StumpA",
+    "x": 46.0,
+    "z": -284.0,
+    "y": -0.8,
+    "heading_deg": 110.0,
+    "scale": 1.1,
+    "base": "water",
+    "tilt_deg": 10.0,
+    "tilt_heading_deg": 20.0,
+    "sink_extra_m": 0.0,
+    "ring": "near",
+    "note": "in the south-west basin",
+    "unity_yaw_deg": 250.0,
+    "corners_xz": [
+     [
+      50.5,
+      -286.7
+     ],
+     [
+      47.4,
+      -278.2
+     ],
+     [
+      41.1,
+      -280.5
+     ],
+     [
+      44.2,
+      -289.0
+     ]
+    ],
+    "height_over_line_m": 13.2
+   },
+   {
+    "id": "S4",
+    "piece": "L18R_SlabTower",
+    "x": 94.0,
+    "z": -298.0,
+    "y": 1.4,
+    "heading_deg": 185.0,
+    "scale": 1.1,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.5,
+    "ring": "mid",
+    "note": "fell across the yard",
+    "unity_yaw_deg": 175.0,
+    "corners_xz": [
+     [
+      105.2,
+      -291.2
+     ],
+     [
+      83.3,
+      -293.1
+     ],
+     [
+      84.3,
+      -304.5
+     ],
+     [
+      106.2,
+      -302.5
+     ]
+    ],
+    "height_over_line_m": 12.3
+   },
+   {
+    "id": "S5",
+    "piece": "L18R_StumpB",
+    "x": 150.0,
+    "z": -296.0,
+    "y": 1.4,
+    "heading_deg": 20.0,
+    "scale": 1.9,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.8,
+    "ring": "mid",
+    "note": "",
+    "unity_yaw_deg": 340.0,
+    "corners_xz": [
+     [
+      143.6,
+      -304.0
+     ],
+     [
+      160.0,
+      -298.0
+     ],
+     [
+      156.4,
+      -288.2
+     ],
+     [
+      140.0,
+      -294.1
+     ]
+    ],
+    "height_over_line_m": 20.9
+   },
+   {
+    "id": "S6",
+    "piece": "L18R_FactoryHall",
+    "x": 256.0,
+    "z": -302.0,
+    "y": 1.4,
+    "heading_deg": 170.0,
+    "scale": 0.738,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.2,
+    "ring": "mid",
+    "note": "the yard's engine shed",
+    "unity_yaw_deg": 190.0,
+    "corners_xz": [
+     [
+      268.1,
+      -296.9
+     ],
+     [
+      246.3,
+      -293.0
+     ],
+     [
+      243.9,
+      -307.1
+     ],
+     [
+      265.7,
+      -311.0
+     ]
+    ],
+    "height_over_line_m": 11.2
+   },
+   {
+    "id": "S7",
+    "piece": "L18R_StumpA",
+    "x": -14.8,
+    "z": -347.6,
+    "y": 6.0,
+    "heading_deg": 330.0,
+    "scale": 2.3,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 1.0,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 30.0,
+    "corners_xz": [
+     [
+      -25.7,
+      -349.3
+     ],
+     [
+      -9.3,
+      -358.8
+     ],
+     [
+      -2.3,
+      -346.6
+     ],
+     [
+      -18.7,
+      -337.2
+     ]
+    ],
+    "height_over_line_m": 27.6
+   },
+   {
+    "id": "S8",
+    "piece": "L18R_StumpB",
+    "x": 303.8,
+    "z": -388.2,
+    "y": 6.0,
+    "heading_deg": 265.0,
+    "scale": 2.6,
+    "base": "ground",
+    "tilt_deg": 4.0,
+    "tilt_heading_deg": 60.0,
+    "sink_extra_m": 1.0,
+    "ring": "far",
+    "note": "",
+    "unity_yaw_deg": 95.0,
+    "corners_xz": [
+     [
+      297.6,
+      -375.7
+     ],
+     [
+      295.5,
+      -399.4
+     ],
+     [
+      309.8,
+      -400.7
+     ],
+     [
+      311.9,
+      -376.9
+     ]
+    ],
+    "height_over_line_m": 28.6
+   },
+   {
+    "id": "E9",
+    "piece": "L18R_FactoryHall",
+    "x": 285.3,
+    "z": 9.0,
+    "y": 1.4,
+    "heading_deg": 270.0,
+    "scale": 0.64,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.2,
+    "ring": "near",
+    "note": "the quay shed at the apron's north end, door and tank towards the quay",
+    "unity_yaw_deg": 90.0,
+    "corners_xz": [
+     [
+      279.1,
+      18.6
+     ],
+     [
+      279.1,
+      -0.6
+     ],
+     [
+      291.5,
+      -0.6
+     ],
+     [
+      291.5,
+      18.6
+     ]
+    ],
+    "height_over_line_m": 9.8
+   },
+   {
+    "id": "S9",
+    "piece": "L18R_FactoryHall",
+    "x": 150.0,
+    "z": -312.4,
+    "y": 1.4,
+    "heading_deg": 0.0,
+    "scale": 0.697,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.2,
+    "ring": "mid",
+    "note": "the yard's goods shed, door towards the tracks",
+    "unity_yaw_deg": 0.0,
+    "corners_xz": [
+     [
+      139.5,
+      -319.1
+     ],
+     [
+      160.5,
+      -319.1
+     ],
+     [
+      160.5,
+      -305.6
+     ],
+     [
+      139.5,
+      -305.6
+     ]
+    ],
+    "height_over_line_m": 10.6
+   },
+   {
+    "id": "X8",
+    "piece": "L18R_FactoryHall",
+    "x": 306.1,
+    "z": 67.7,
+    "y": 6.0,
+    "heading_deg": 90.0,
+    "scale": 0.861,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.2,
+    "ring": "mid",
+    "note": "the works hall on the plateau above the north sea wall",
+    "unity_yaw_deg": 270.0,
+    "corners_xz": [
+     [
+      314.4,
+      54.8
+     ],
+     [
+      314.4,
+      80.6
+     ],
+     [
+      297.8,
+      80.6
+     ],
+     [
+      297.8,
+      54.8
+     ]
+    ],
+    "height_over_line_m": 13.1
+   },
+   {
+    "id": "X1",
+    "piece": "L18R_StumpA",
+    "x": -62.0,
+    "z": 30.0,
+    "y": 6.0,
+    "heading_deg": 100.0,
+    "scale": 1.9,
+    "base": "ground",
+    "tilt_deg": 4.0,
+    "tilt_heading_deg": 200.0,
+    "sink_extra_m": 0.8,
+    "ring": "mid",
+    "note": "north-west corner, behind the works",
+    "unity_yaw_deg": 260.0,
+    "corners_xz": [
+     [
+      -55.1,
+      24.0
+     ],
+     [
+      -57.9,
+      39.4
+     ],
+     [
+      -69.2,
+      37.4
+     ],
+     [
+      -66.5,
+      22.0
+     ]
+    ],
+    "height_over_line_m": 22.8
+   },
+   {
+    "id": "X2",
+    "piece": "L18R_StumpB",
+    "x": -107.4,
+    "z": -248.0,
+    "y": 6.0,
+    "heading_deg": 150.0,
+    "scale": 2.2,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.9,
+    "ring": "mid",
+    "note": "south-west corner",
+    "unity_yaw_deg": 210.0,
+    "corners_xz": [
+     [
+      -95.6,
+      -247.7
+     ],
+     [
+      -113.1,
+      -237.6
+     ],
+     [
+      -119.1,
+      -248.1
+     ],
+     [
+      -101.6,
+      -258.2
+     ]
+    ],
+    "height_over_line_m": 24.2
+   },
+   {
+    "id": "X3",
+    "piece": "L18R_SlabTower",
+    "x": 262.0,
+    "z": 70.0,
+    "y": 6.0,
+    "heading_deg": 92.5,
+    "scale": 1.4,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.6,
+    "ring": "mid",
+    "note": "north-east corner, above the harbour's north wall",
+    "unity_yaw_deg": 267.5,
+    "corners_xz": [
+     [
+      270.0,
+      55.4
+     ],
+     [
+      268.8,
+      83.3
+     ],
+     [
+      254.3,
+      82.7
+     ],
+     [
+      255.6,
+      54.8
+     ]
+    ],
+    "height_over_line_m": 15.7
+   },
+   {
+    "id": "X4",
+    "piece": "L18R_StumpB",
+    "x": 356.0,
+    "z": 44.0,
+    "y": -0.8,
+    "heading_deg": 40.0,
+    "scale": 1.5,
+    "base": "water",
+    "tilt_deg": 8.0,
+    "tilt_heading_deg": 310.0,
+    "sink_extra_m": 0.0,
+    "ring": "mid",
+    "note": "in the sea under the north sea wall",
+    "unity_yaw_deg": 320.0,
+    "corners_xz": [
+     [
+      353.4,
+      36.4
+     ],
+     [
+      364.0,
+      45.2
+     ],
+     [
+      358.7,
+      51.5
+     ],
+     [
+      348.1,
+      42.7
+     ]
+    ],
+    "height_over_line_m": 16.5
+   },
+   {
+    "id": "X5",
+    "piece": "L18R_StumpA",
+    "x": 372.0,
+    "z": -262.0,
+    "y": -0.8,
+    "heading_deg": 200.0,
+    "scale": 1.4,
+    "base": "water",
+    "tilt_deg": 7.0,
+    "tilt_heading_deg": 120.0,
+    "sink_extra_m": 0.0,
+    "ring": "mid",
+    "note": "in the harbour's south corner",
+    "unity_yaw_deg": 160.0,
+    "corners_xz": [
+     [
+      375.5,
+      -256.2
+     ],
+     [
+      364.6,
+      -260.2
+     ],
+     [
+      367.6,
+      -268.2
+     ],
+     [
+      378.4,
+      -264.3
+     ]
+    ],
+    "height_over_line_m": 16.8
+   },
+   {
+    "id": "X6",
+    "piece": "L18R_StumpA",
+    "x": 77.0,
+    "z": -390.0,
+    "y": 6.0,
+    "heading_deg": 250.0,
+    "scale": 2.7,
+    "base": "ground",
+    "tilt_deg": 3.0,
+    "tilt_heading_deg": 40.0,
+    "sink_extra_m": 1.1,
+    "ring": "far",
+    "note": "south skyline",
+    "unity_yaw_deg": 110.0,
+    "corners_xz": [
+     [
+      72.8,
+      -377.7
+     ],
+     [
+      65.2,
+      -398.6
+     ],
+     [
+      80.7,
+      -404.3
+     ],
+     [
+      88.3,
+      -383.3
+     ]
+    ],
+    "height_over_line_m": 32.4
+   },
+   {
+    "id": "X7",
+    "piece": "L18R_SlabTower",
+    "x": 173.2,
+    "z": -395.0,
+    "y": 6.0,
+    "heading_deg": 2.5,
+    "scale": 1.44,
+    "base": "ground",
+    "tilt_deg": 0.0,
+    "tilt_heading_deg": 0.0,
+    "sink_extra_m": 0.9,
+    "ring": "far",
+    "note": "south skyline",
+    "unity_yaw_deg": 357.5,
+    "corners_xz": [
+     [
+      158.2,
+      -403.2
+     ],
+     [
+      186.9,
+      -402.0
+     ],
+     [
+      186.3,
+      -387.1
+     ],
+     [
+      157.5,
+      -388.4
+     ]
+    ],
+    "height_over_line_m": 16.2
+   }
+  ]
+ },
+ "counts": {
+  "L18R_CraneStanding": 2,
+  "L18R_CraneToppled": 2,
+  "L18R_ShipWreck": 1,
+  "L18R_StumpB": 11,
+  "L18R_StumpA": 13,
+  "L18R_SlabTower": 8,
+  "L18R_FactoryHall": 12,
+  "L18R_PipeRun": 5
+ },
+ "checks_failed": 0,
+ "checks": [],
+ "round3": [
+  "N8 L18R_FactoryHall scale x0.82 -> 0.820, base sunk 0.2 m",
+  "W1 moved +3.6 m east: its dry end stood on the street at the cut's end",
+  "W2 moved +4.9 m east: its dry end stood on the street at the cut's end",
+  "W3 L18R_FactoryHall scale x0.82 -> 0.820, base sunk 0.2 m",
+  "W4 L18R_FactoryHall scale x0.82 -> 0.943, base sunk 0.2 m",
+  "W5 L18R_FactoryHall scale x0.82 -> 0.697, base sunk 0.2 m",
+  "W6 L18R_PipeRun scale x0.82 -> 1.025, base sunk 0.2 m",
+  "W11 L18R_FactoryHall scale x0.82 -> 0.820, base sunk 0.2 m",
+  "W12 L18R_FactoryHall scale x0.82 -> 0.738, base sunk 0.2 m",
+  "W13 L18R_FactoryHall scale x0.82 -> 0.902, base sunk 0.2 m",
+  "W14 L18R_FactoryHall scale x0.82 -> 0.697, base sunk 0.2 m",
+  "W15 L18R_PipeRun scale x0.82 -> 0.820, base sunk 0.2 m",
+  "W16 L18R_PipeRun scale x0.82 -> 0.820, base sunk 0.2 m",
+  "S6 L18R_FactoryHall scale x0.82 -> 0.738, base sunk 0.2 m",
+  "E9 L18R_FactoryHall scale x0.82 -> 0.640, base sunk 0.2 m",
+  "S9 L18R_FactoryHall scale x0.82 -> 0.697, base sunk 0.2 m",
+  "X8 L18R_FactoryHall scale x0.82 -> 0.861, base sunk 0.2 m",
+  "N2 L18R_StumpA stood on a street (5 road / 56 pavement points): moved 4 m to (36.0, 61.5)",
+  "N4 L18R_SlabTower stood on a street (675 road / 258 pavement points): moved 13 m to (127.5, 65.0)",
+  "N5 L18R_StumpA stood on a street (413 road / 143 pavement points): moved 12 m to (165.9, 76.2)",
+  "N6 L18R_StumpB stood on a street (318 road / 141 pavement points): moved 10 m to (208.1, 61.9)",
+  "N7 L18R_StumpA stood on a street (325 road / 140 pavement points): moved 11 m to (225.4, 76.9)",
+  "N8 L18R_FactoryHall stood on a street (686 road / 342 pavement points): moved 19 m to (81.0, 121.0)",
+  "N9 L18R_StumpB stood on a street (656 road / 340 pavement points): moved 17 m to (32.6, 161.5)",
+  "N10 L18R_StumpA stood on a street (1144 road / 330 pavement points): moved 19 m to (76.4, 162.1)",
+  "N11 L18R_StumpB stood on a street (691 road / 348 pavement points): moved 17 m to (125.5, 163.1)",
+  "N12 L18R_SlabTower stood on a street (1127 road / 487 pavement points): moved 21 m to (216.1, 156.2), turned 200 -> 182.5 deg, scale 1.8 -> 1.404 (the block is 31 m)",
+  "N13 L18R_StumpA stood on a street (1073 road / 358 pavement points): moved 18 m to (217.0, 205.9)",
+  "N14 L18R_StumpB stood on a street (1162 road / 163 pavement points): moved 27 m to (267.5, 161.6)",
+  "W3 L18R_FactoryHall stood on a street (297 road / 165 pavement points): moved 7 m to (-53.6, -110.8)",
+  "W4 L18R_FactoryHall stood on a street (794 road / 378 pavement points): moved 12 m to (-63.9, -157.8), turned 258 -> 272.5 deg, scale 0.943 -> 0.802 (the block is 31 m)",
+  "W5 L18R_FactoryHall stood on a street (0 road / 67 pavement points): moved 3 m to (-54.8, -15.0)",
+  "W6 L18R_PipeRun stood on a street (26 road / 91 pavement points): moved 6 m to (-100.6, -120.1)",
+  "W7 L18R_StumpB stood on a street (4 road / 50 pavement points): moved 4 m to (-106.0, -61.5)",
+  "W8 L18R_SlabTower stood on a street (541 road / 229 pavement points): moved 17 m to (-105.4, -207.5)",
+  "S7 L18R_StumpA stood on a street (307 road / 254 pavement points): moved 15 m to (-14.8, -347.6)",
+  "S8 L18R_StumpB stood on a street (1061 road / 237 pavement points): moved 20 m to (303.8, -388.2)",
+  "X8 L18R_FactoryHall stood on a street (735 road / 350 pavement points): moved 18 m to (306.1, 67.7)",
+  "X2 L18R_StumpB stood on a street (21 road / 86 pavement points): moved 5 m to (-107.4, -248.0)",
+  "X3 L18R_SlabTower stood on a street (270 road / 161 pavement points): moved 8 m to (262.0, 70.0), turned 110 -> 92.5 deg",
+  "X6 L18R_StumpA stood on a street (897 road / 333 pavement points): moved 17 m to (77.0, -390.0)",
+  "X7 L18R_SlabTower stood on a street (529 road / 549 pavement points): moved 3 m to (173.2, -395.0), turned 15 -> 2.5 deg, scale 2 -> 1.44 (the block is 31 m)",
+  "W3 twin of W12: no turn fits",
+  "W12 was a twin of W3 (within 75 m, turned within 30 deg): turned 95 -> 5 deg",
+  "E9 was a twin of X8 (within 75 m, turned within 30 deg): turned 90 -> 270 deg"
+ ],
+ "round3c": {
+  "what": "kit l18_outer_clip_r3 (FAILS A3, 13 Nov): W1 / W2 pipe runs 0.98 and 1.2 m short of the outfall works' pipe mouths, W7 4 m east",
+  "rows": [
+   {
+    "id": "W1",
+    "piece": "L18R_PipeRun",
+    "before": {
+     "x": -13.4,
+     "z": -58.0,
+     "scale": 1.0,
+     "corners_xz": [
+      [
+       -29.9,
+       -59.9
+      ],
+      [
+       -1.9,
+       -59.9
+      ],
+      [
+       -1.9,
+       -55.7
+      ],
+      [
+       -29.9,
+       -55.7
+      ]
+     ]
+    },
+    "after": {
+     "x": -11.9,
+     "z": -58.0,
+     "scale": 0.98,
+     "corners_xz": [
+      [
+       -28.1,
+       -59.8
+      ],
+      [
+       -0.6,
+       -59.8
+      ],
+      [
+       -0.6,
+       -55.7
+      ],
+      [
+       -28.1,
+       -55.7
+      ]
+     ]
+    },
+    "on_road": [
+     false,
+     false
+    ],
+    "generator_footprints_hit": [],
+    "pieces_hit": [],
+    "in_map": false
+   },
+   {
+    "id": "W2",
+    "piece": "L18R_PipeRun",
+    "before": {
+     "x": -12.6,
+     "z": -182.0,
+     "scale": 1.05,
+     "corners_xz": [
+      [
+       -29.9,
+       -184.0
+      ],
+      [
+       -0.5,
+       -184.0
+      ],
+      [
+       -0.5,
+       -179.6
+      ],
+      [
+       -29.9,
+       -179.6
+      ]
+     ]
+    },
+    "after": {
+     "x": -11.9,
+     "z": -182.0,
+     "scale": 0.98,
+     "corners_xz": [
+      [
+       -28.1,
+       -183.8
+      ],
+      [
+       -0.6,
+       -183.8
+      ],
+      [
+       -0.6,
+       -179.7
+      ],
+      [
+       -28.1,
+       -179.7
+      ]
+     ]
+    },
+    "on_road": [
+     false,
+     false
+    ],
+    "generator_footprints_hit": [],
+    "pieces_hit": [],
+    "in_map": false
+   },
+   {
+    "id": "W7",
+    "piece": "L18R_StumpB",
+    "before": {
+     "x": -106.0,
+     "z": -61.5,
+     "scale": 1.6,
+     "corners_xz": [
+      [
+       -105.8,
+       -70.1
+      ],
+      [
+       -98.4,
+       -57.4
+      ],
+      [
+       -106.1,
+       -53.0
+      ],
+      [
+       -113.4,
+       -65.7
+      ]
+     ]
+    },
+    "after": {
+     "x": -102.0,
+     "z": -61.5,
+     "scale": 1.6,
+     "corners_xz": [
+      [
+       -101.8,
+       -70.1
+      ],
+      [
+       -94.5,
+       -57.4
+      ],
+      [
+       -102.1,
+       -53.0
+      ],
+      [
+       -109.4,
+       -65.7
+      ]
+     ]
+    },
+    "on_road": [
+     false,
+     false
+    ],
+    "generator_footprints_hit": [],
+    "pieces_hit": [],
+    "in_map": false
+   }
+  ]
+ }
+}

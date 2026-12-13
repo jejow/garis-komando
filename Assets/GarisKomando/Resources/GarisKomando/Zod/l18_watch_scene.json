@@ -1,0 +1,702 @@
+{
+ "version": 3,
+ "level": "L18",
+ "placeX": 154.0,
+ "placeZ": -141.0,
+ "yaw": 0.0,
+ "postUp": 4.6,
+ "postScale": 1.35,
+ "zodHeight": 3.42,
+ "glowPower": 110.0,
+ "glowRange": 22.0,
+ "parapetRes": "GarisKomando/L18Cut/L18_WatchPost_r4",
+ "alanBody": "GarisKomando/L18Cut/L18_AlanBody",
+ "alanBodyNode": "Alan_Body",
+ "takeStop": 17.2,
+ "takeStopEase": 0.5,
+ "toeOut": 13.0,
+ "actors": [
+  {
+   "who": "zod",
+   "x": 0.0,
+   "z": 0.7,
+   "yaw": 0.0
+  },
+  {
+   "who": "alan",
+   "x": 2.2,
+   "z": -0.6,
+   "yaw": -12.0
+  },
+  {
+   "who": "brad",
+   "x": -2.4,
+   "z": -0.7,
+   "yaw": 12.0
+  }
+ ],
+ "takes": [
+  {
+   "who": "alan",
+   "res": "GarisKomando/L18Cut/Anim/Alan_watch_take",
+   "t0": -1.2,
+   "seconds": 21.0333
+  },
+  {
+   "who": "brad",
+   "res": "GarisKomando/L18Cut/Anim/Brad_watch_take",
+   "t0": -1.2,
+   "seconds": 21.0333
+  }
+ ],
+ "shapes": [
+  {
+   "who": "alan",
+   "shape": "PointR",
+   "t0": 2.0,
+   "t1": 2.25,
+   "t2": 3.4,
+   "t3": 3.7
+  },
+  {
+   "who": "alan",
+   "shape": "PointR",
+   "t0": 6.59,
+   "t1": 6.84,
+   "t2": 8.5,
+   "t3": 8.8
+  }
+ ],
+ "beats": [],
+ "shots": [
+  {
+   "name": "behind",
+   "kind": "push",
+   "who": "",
+   "focus": "",
+   "t0": -1.2,
+   "px": 1.3,
+   "py": 3.35,
+   "pz": -2.6,
+   "tx": -8.4,
+   "ty": 2.3,
+   "tz": 7.5,
+   "fov": 47,
+   "zoomFov": 44,
+   "landSeconds": 0.0,
+   "lfov": 0.0,
+   "mx": -0.15,
+   "my": 0.0,
+   "mz": 0.35,
+   "ax": 0,
+   "ay": 0,
+   "az": 0,
+   "aperture": 5.6,
+   "focal": 0.0,
+   "shake": 0.0
+  },
+  {
+   "name": "alan_report",
+   "kind": "hand",
+   "who": "",
+   "focus": "alan",
+   "t0": 1.12,
+   "px": -1.9,
+   "py": 3.0,
+   "pz": 3.2,
+   "tx": 2.0,
+   "ty": 1.95,
+   "tz": -0.5,
+   "fov": 25,
+   "zoomFov": 0.0,
+   "landSeconds": 0.0,
+   "lfov": 0.0,
+   "mx": -0.25,
+   "my": 0.0,
+   "mz": 0.1,
+   "ax": 0,
+   "ay": 0,
+   "az": 0,
+   "aperture": 2.8,
+   "focal": 0.0,
+   "shake": 0.0
+  },
+  {
+   "name": "zod_excellent",
+   "kind": "face",
+   "who": "zod",
+   "focus": "zod",
+   "t0": 3.63,
+   "px": 0.5,
+   "py": 2.75,
+   "pz": 5.6,
+   "tx": 0.0,
+   "ty": 2.6,
+   "tz": 0.5,
+   "fov": 46,
+   "zoomFov": 0.0,
+   "landSeconds": 0.3,
+   "lfov": 14.5,
+   "mx": 0,
+   "my": 0,
+   "mz": 0,
+   "ax": 0,
+   "ay": -0.2,
+   "az": 0,
+   "aperture": 7.0,
+   "focal": 0.0,
+   "shake": 0.0
+  },
+  {
+   "name": "alan_actually",
+   "kind": "face",
+   "who": "alan",
+   "focus": "alan",
+   "t0": 6.57,
+   "px": 0.9,
+   "py": 2.5,
+   "pz": 3.5,
+   "tx": 2.2,
+   "ty": 2.4,
+   "tz": -0.6,
+   "fov": 34,
+   "zoomFov": 0.0,
+   "landSeconds": 0.3,
+   "lfov": 17.5,
+   "mx": 0,
+   "my": 0,
+   "mz": 0,
+   "ax": 0,
+   "ay": 0,
+   "az": 0,
+   "aperture": 4.0,
+   "focal": 0.0,
+   "shake": 0.0
+  },
+  {
+   "name": "zod_better",
+   "kind": "push",
+   "who": "",
+   "focus": "zod",
+   "t0": 9.22,
+   "px": -1.9,
+   "py": 1.75,
+   "pz": 3.9,
+   "tx": 0.35,
+   "ty": 2.5,
+   "tz": 0.6,
+   "fov": 31,
+   "zoomFov": 28,
+   "landSeconds": 0.0,
+   "lfov": 0.0,
+   "mx": 0.1,
+   "my": 0.0,
+   "mz": -0.25,
+   "ax": 0,
+   "ay": 0,
+   "az": 0,
+   "aperture": 3.2,
+   "focal": 0.0,
+   "shake": 0.0
+  },
+  {
+   "name": "brad_how",
+   "kind": "hand",
+   "who": "",
+   "focus": "brad",
+   "t0": 13.16,
+   "px": 2.0,
+   "py": 2.9,
+   "pz": 3.9,
+   "tx": -1.28,
+   "ty": 2.5,
+   "tz": 0.13,
+   "fov": 46,
+   "zoomFov": 0.0,
+   "landSeconds": 0.0,
+   "lfov": 0.0,
+   "mx": 0.2,
+   "my": 0.0,
+   "mz": 0.08,
+   "ax": 0,
+   "ay": 0,
+   "az": 0,
+   "aperture": 4.5,
+   "focal": 0.0,
+   "shake": 0.0
+  },
+  {
+   "name": "three_swim",
+   "kind": "push",
+   "who": "",
+   "focus": "zod",
+   "t0": 16.08,
+   "px": -1.9,
+   "py": 3.5,
+   "pz": 5.4,
+   "tx": -0.65,
+   "ty": 2.0,
+   "tz": 0.6,
+   "fov": 42,
+   "zoomFov": 40,
+   "landSeconds": 0.0,
+   "lfov": 0.0,
+   "mx": 0.06,
+   "my": 0.0,
+   "mz": -0.22,
+   "ax": 0,
+   "ay": 0,
+   "az": 0,
+   "aperture": 6.3,
+   "focal": 0.0,
+   "shake": 0.0
+  }
+ ],
+ "stanceM": [
+  "Left Upper Leg Front-Back",
+  "Right Upper Leg Front-Back",
+  "Left Upper Leg In-Out",
+  "Right Upper Leg In-Out",
+  "Left Lower Leg Stretch",
+  "Right Lower Leg Stretch",
+  "Left Upper Leg Twist In-Out",
+  "Right Upper Leg Twist In-Out",
+  "Neck Nod Down-Up",
+  "Head Nod Down-Up",
+  "Head Tilt Left-Right",
+  "Neck Tilt Left-Right"
+ ],
+ "stanceV": [
+  0.6,
+  0.6,
+  0.16,
+  0.16,
+  0.98,
+  0.98,
+  0.0,
+  0.0,
+  -0.25,
+  0.12,
+  0.0,
+  0.0
+ ],
+ "zposes": [
+  {
+   "name": "stand",
+   "state": "idle_hand_on_hip",
+   "nt": 0.1,
+   "m": [],
+   "v": []
+  },
+  {
+   "name": "akimbo",
+   "state": "idle_hand_on_hip",
+   "nt": 0.1,
+   "m": [
+    "Left Arm Down-Up",
+    "Left Arm Front-Back",
+    "Left Arm Twist In-Out",
+    "Left Forearm Stretch",
+    "Right Arm Down-Up",
+    "Right Arm Front-Back",
+    "Right Arm Twist In-Out",
+    "Right Forearm Stretch",
+    "+UpperChest Front-Back"
+   ],
+   "v": [
+    -0.18,
+    0.48,
+    -0.83,
+    -0.39,
+    -0.35,
+    0.43,
+    -0.75,
+    -0.38,
+    -0.05
+   ]
+  },
+  {
+   "name": "raise",
+   "state": "idle_hand_on_hip",
+   "nt": 0.1,
+   "m": [
+    "Left Arm Down-Up",
+    "Left Arm Front-Back",
+    "Left Arm Twist In-Out",
+    "Left Forearm Stretch",
+    "Right Arm Down-Up",
+    "Right Arm Front-Back",
+    "Right Arm Twist In-Out",
+    "Right Forearm Stretch",
+    "Right Forearm Twist In-Out",
+    "Right Hand Down-Up",
+    "Right Hand In-Out"
+   ],
+   "v": [
+    -0.18,
+    0.48,
+    -0.83,
+    -0.39,
+    -0.56,
+    0.09,
+    0.42,
+    -0.48,
+    0.15,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "name": "fist",
+   "state": "idle_hand_on_hip",
+   "nt": 0.1,
+   "m": [
+    "Left Arm Down-Up",
+    "Left Arm Front-Back",
+    "Left Arm Twist In-Out",
+    "Left Forearm Stretch",
+    "Right Arm Down-Up",
+    "Right Arm Front-Back",
+    "Right Arm Twist In-Out",
+    "Right Forearm Stretch",
+    "Right Forearm Twist In-Out",
+    "Right Hand Down-Up",
+    "Right Hand In-Out",
+    "+Spine Front-Back"
+   ],
+   "v": [
+    -0.18,
+    0.48,
+    -0.83,
+    -0.39,
+    -0.81,
+    0.0,
+    0.04,
+    -0.32,
+    0.15,
+    0.0,
+    0.0,
+    0.07
+   ]
+  },
+  {
+   "name": "point",
+   "state": "idle_hand_on_hip",
+   "nt": 0.1,
+   "m": [
+    "Left Arm Down-Up",
+    "Left Arm Front-Back",
+    "Left Arm Twist In-Out",
+    "Left Forearm Stretch",
+    "Right Arm Down-Up",
+    "Right Arm Front-Back",
+    "Right Arm Twist In-Out",
+    "Right Forearm Stretch",
+    "Right Forearm Twist In-Out",
+    "Right Hand Down-Up",
+    "Right Hand In-Out",
+    "Right Shoulder Down-Up",
+    "Right Shoulder Front-Back"
+   ],
+   "v": [
+    -0.18,
+    0.48,
+    -0.83,
+    -0.39,
+    0.4,
+    -0.32,
+    -0.3,
+    1.0,
+    0.15,
+    0.0,
+    0.0,
+    0.1,
+    -0.1
+   ]
+  }
+ ],
+ "zkeys": [
+  {
+   "t": -5.0,
+   "pose": "stand",
+   "ease": 0.1
+  },
+  {
+   "t": 3.55,
+   "pose": "raise",
+   "ease": 0.45
+  },
+  {
+   "t": 4.95,
+   "pose": "fist",
+   "ease": 0.7
+  },
+  {
+   "t": 6.4,
+   "pose": "stand",
+   "ease": 0.8
+  },
+  {
+   "t": 9.12,
+   "pose": "akimbo",
+   "ease": 0.5
+  },
+  {
+   "t": 10.75,
+   "pose": "fist",
+   "ease": 0.9
+  },
+  {
+   "t": 12.95,
+   "pose": "akimbo",
+   "ease": 0.8
+  },
+  {
+   "t": 15.98,
+   "pose": "point",
+   "ease": 0.42
+  }
+ ],
+ "looks": [
+  {
+   "t": -5.0,
+   "who": "zod",
+   "yaw": -24,
+   "pitch": 0,
+   "seconds": 0.3
+  },
+  {
+   "t": 1.0,
+   "who": "zod",
+   "yaw": 26,
+   "pitch": 3,
+   "seconds": 0.6
+  },
+  {
+   "t": 4.95,
+   "who": "zod",
+   "yaw": -18,
+   "pitch": 0,
+   "seconds": 0.55
+  },
+  {
+   "t": 6.7,
+   "who": "zod",
+   "yaw": 24,
+   "pitch": 3,
+   "seconds": 0.6
+  },
+  {
+   "t": 9.0,
+   "who": "zod",
+   "yaw": -16,
+   "pitch": -3,
+   "seconds": 0.5
+  },
+  {
+   "t": 10.8,
+   "who": "zod",
+   "yaw": -24,
+   "pitch": 0,
+   "seconds": 0.8
+  },
+  {
+   "t": 13.45,
+   "who": "zod",
+   "yaw": -28,
+   "pitch": 3,
+   "seconds": 0.55
+  },
+  {
+   "t": 15.95,
+   "who": "zod",
+   "yaw": 0,
+   "pitch": 0,
+   "seconds": 0.4
+  },
+  {
+   "t": 17.25,
+   "who": "zod",
+   "yaw": 27,
+   "pitch": 4,
+   "seconds": 0.5
+  },
+  {
+   "t": 18.15,
+   "who": "zod",
+   "yaw": -27,
+   "pitch": 4,
+   "seconds": 0.55
+  },
+  {
+   "t": 17.45,
+   "who": "alan",
+   "yaw": -36,
+   "pitch": 0,
+   "seconds": 0.5
+  },
+  {
+   "t": 17.55,
+   "who": "brad",
+   "yaw": 36,
+   "pitch": 0,
+   "seconds": 0.5
+  },
+  {
+   "t": 18.5,
+   "who": "alan",
+   "yaw": -6,
+   "pitch": 14,
+   "seconds": 0.6
+  },
+  {
+   "t": 18.62,
+   "who": "brad",
+   "yaw": 6,
+   "pitch": 14,
+   "seconds": 0.6
+  }
+ ],
+ "sounds": [
+  {
+   "t": 0.22,
+   "clip": "GarisKomando/Audio/Sfx/sd_robot_servo_a",
+   "db": -24.0,
+   "pitch": 1.1,
+   "key": "alan_start"
+  },
+  {
+   "t": 1.02,
+   "clip": "GarisKomando/Audio/Sfx/sd_robot_servo_c",
+   "db": -26.0,
+   "pitch": 0.8,
+   "key": "zod_head_to_alan"
+  },
+  {
+   "t": 1.88,
+   "clip": "GarisKomando/Audio/Sfx/sd_body_whoosh_b",
+   "db": -20.0,
+   "pitch": 1.15,
+   "key": "alan_point_out"
+  },
+  {
+   "t": 2.07,
+   "clip": "GarisKomando/Audio/Sfx/sd_robot_servo_b",
+   "db": -23.0,
+   "pitch": 1.0,
+   "key": "alan_point_servo"
+  },
+  {
+   "t": 3.48,
+   "clip": "GarisKomando/Audio/Sfx/sd_robot_servo_c",
+   "db": -25.0,
+   "pitch": 0.95,
+   "key": "alan_arm_down"
+  },
+  {
+   "t": 3.58,
+   "clip": "GarisKomando/Audio/Sfx/sd_body_whoosh_a",
+   "db": -20.0,
+   "pitch": 0.9,
+   "key": "zod_fist_up"
+  },
+  {
+   "t": 3.95,
+   "clip": "GarisKomando/Audio/Sfx/sd_robot_servo_b",
+   "db": -23.0,
+   "pitch": 0.7,
+   "key": "zod_fist_close"
+  },
+  {
+   "t": 6.57,
+   "clip": "GarisKomando/Audio/Sfx/sd_robot_servo_a",
+   "db": -23.0,
+   "pitch": 1.2,
+   "key": "alan_finger_up"
+  },
+  {
+   "t": 8.5,
+   "clip": "GarisKomando/Audio/Sfx/sd_robot_servo_b",
+   "db": -25.0,
+   "pitch": 0.95,
+   "key": "alan_finger_down"
+  },
+  {
+   "t": 9.15,
+   "clip": "GarisKomando/Audio/Sfx/sd_robot_servo_a",
+   "db": -23.0,
+   "pitch": 0.75,
+   "key": "zod_finger_up"
+  },
+  {
+   "t": 10.85,
+   "clip": "GarisKomando/Audio/Sfx/sd_robot_servo_b",
+   "db": -24.0,
+   "pitch": 0.65,
+   "key": "zod_fist_close_slow"
+  },
+  {
+   "t": 13.22,
+   "clip": "GarisKomando/Audio/Sfx/sd_robot_servo_c",
+   "db": -22.0,
+   "pitch": 0.85,
+   "key": "brad_hands_up"
+  },
+  {
+   "t": 14.36,
+   "clip": "GarisKomando/Audio/Sfx/sd_body_whoosh_c",
+   "db": -20.0,
+   "pitch": 0.95,
+   "key": "brad_arms_open"
+  },
+  {
+   "t": 14.46,
+   "clip": "GarisKomando/Audio/Sfx/sd_robot_servo_a",
+   "db": -22.0,
+   "pitch": 0.8,
+   "key": "brad_arms_servo"
+  },
+  {
+   "t": 15.92,
+   "clip": "GarisKomando/Audio/Sfx/sd_robot_servo_b",
+   "db": -24.0,
+   "pitch": 0.85,
+   "key": "brad_arms_down"
+  },
+  {
+   "t": 16.0,
+   "clip": "GarisKomando/Audio/Sfx/sd_body_whoosh_b",
+   "db": -18.0,
+   "pitch": 0.9,
+   "key": "zod_point"
+  },
+  {
+   "t": 16.12,
+   "clip": "GarisKomando/Audio/Sfx/sd_robot_servo_c",
+   "db": -22.0,
+   "pitch": 0.7,
+   "key": "zod_point_servo"
+  },
+  {
+   "t": 16.3,
+   "clip": "GarisKomando/Audio/Sfx/sd_robot_servo_c",
+   "db": -23.0,
+   "pitch": 1.15,
+   "key": "both_start"
+  },
+  {
+   "t": 17.5,
+   "clip": "GarisKomando/Audio/Sfx/sd_robot_servo_a",
+   "db": -24.0,
+   "pitch": 1.0,
+   "key": "men_look_at_each_other"
+  },
+  {
+   "t": 18.55,
+   "clip": "GarisKomando/Audio/Sfx/sd_robot_servo_c",
+   "db": -26.0,
+   "pitch": 1.0,
+   "key": "heads_to_the_water"
+  }
+ ]
+}

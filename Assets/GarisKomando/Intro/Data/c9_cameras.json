@@ -1,0 +1,66 @@
+{
+ "what": "end-title camera suggestions (perspective, 50 mm on a 36 mm horizontal gate = 39.6 deg horizontal / 22.9 deg vertical FOV at 16:9). Unity: put the logo root at the origin with identity rotation; the sign faces Unity -Z. transform.rotation = Quaternion.LookRotation(forward, Vector3.up); Unity Camera.fieldOfView is VERTICAL: 22.9.",
+ "fov_vertical_deg": 22.9,
+ "cams": {
+  "C9_hold": {
+   "unity_position": [
+    -4.776,
+    5.905,
+    -22.468
+   ],
+   "unity_target": [
+    0.0,
+    1.44,
+    -0.0
+   ],
+   "unity_forward": [
+    0.2041,
+    -0.1908,
+    0.9602
+   ],
+   "yaw_deg": 12,
+   "elevation_deg": 11,
+   "distance_m": 23.4
+  },
+  "C9_front": {
+   "unity_position": [
+    0.0,
+    5.905,
+    -22.97
+   ],
+   "unity_target": [
+    0.0,
+    1.44,
+    -0.0
+   ],
+   "unity_forward": [
+    0.0,
+    -0.1908,
+    0.9816
+   ],
+   "yaw_deg": 0,
+   "elevation_deg": 11,
+   "distance_m": 23.4
+  },
+  "C9_land": {
+   "unity_position": [
+    -3.924,
+    10.106,
+    -17.362
+   ],
+   "unity_target": [
+    0.0,
+    0.9,
+    1.1
+   ],
+   "unity_forward": [
+    0.1869,
+    -0.4384,
+    0.8792
+   ],
+   "yaw_deg": 12,
+   "elevation_deg": 26,
+   "distance_m": 21.0
+  }
+ }
+}

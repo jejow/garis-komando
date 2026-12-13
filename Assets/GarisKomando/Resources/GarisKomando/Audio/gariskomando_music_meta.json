@@ -1,0 +1,878 @@
+{
+ "version": 4,
+ "target_lufs": -15.0,
+ "tracks": [
+  {
+   "n": "M1_menu_Brass_Tactics",
+   "len": 84.872,
+   "tail": 2.5,
+   "bpm": 107.5,
+   "lufs": -14.6,
+   "energy": 2,
+   "entries": [
+    0.0,
+    11.18
+   ],
+   "mood": "menu",
+   "flavour": "any",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": 0.206
+  },
+  {
+   "n": "M1_menu_Servo_Sergeant",
+   "len": 86.073,
+   "tail": 2.5,
+   "bpm": 109.8,
+   "lufs": -14.6,
+   "energy": 3,
+   "entries": [
+    0.0,
+    8.817,
+    32.871
+   ],
+   "mood": "menu",
+   "flavour": "any",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": 0.341
+  },
+  {
+   "n": "M2_desert_Tumblewire",
+   "len": 154.436,
+   "tail": 2.5,
+   "bpm": 126.2,
+   "lufs": -16.0,
+   "energy": 1,
+   "entries": [
+    0.0,
+    9.946,
+    23.253,
+    63.174,
+    78.382,
+    108.798
+   ],
+   "mood": "calm",
+   "flavour": "desert",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": -0.131
+  },
+  {
+   "n": "M2_desert_Coyote_Circuit",
+   "len": 174.446,
+   "tail": 2.5,
+   "bpm": 126.0,
+   "lufs": -15.2,
+   "energy": 3,
+   "entries": [
+    0.0,
+    17.416,
+    63.13,
+    78.368,
+    124.082
+   ],
+   "mood": "battle",
+   "flavour": "desert",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": 0.309
+  },
+  {
+   "n": "M3_city_Piston_Parade",
+   "len": 157.153,
+   "tail": 2.5,
+   "bpm": 129.0,
+   "lufs": -14.4,
+   "energy": 4,
+   "entries": [
+    0.0,
+    6.005,
+    22.749,
+    76.703,
+    99.028
+   ],
+   "mood": "calm",
+   "flavour": "city",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": 0.38
+  },
+  {
+   "n": "M3_city_Chrome_Uppercut",
+   "len": 165.512,
+   "tail": 2.5,
+   "bpm": 129.2,
+   "lufs": -14.4,
+   "energy": 5,
+   "entries": [
+    0.0,
+    5.884,
+    52.306,
+    111.725
+   ],
+   "mood": "battle",
+   "flavour": "city",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": 0.741
+  },
+  {
+   "n": "M4_assault_Breach_Vector",
+   "len": 94.589,
+   "tail": 2.5,
+   "bpm": 141.5,
+   "lufs": -15.1,
+   "energy": 2,
+   "entries": [
+    0.0,
+    10.554,
+    34.3
+   ],
+   "mood": "danger",
+   "flavour": "any",
+   "src": "gariskomando",
+   "dramaIn": 10.554,
+   "intensity": 0.458
+  },
+  {
+   "n": "M4_assault_Stone_Teeth",
+   "len": 113.189,
+   "tail": 2.5,
+   "bpm": 143.5,
+   "lufs": -15.4,
+   "energy": 1,
+   "entries": [
+    0.0,
+    16.783,
+    43.542
+   ],
+   "mood": "danger",
+   "flavour": "any",
+   "src": "gariskomando",
+   "dramaIn": 16.783,
+   "intensity": 0.2
+  },
+  {
+   "n": "M6_calm_desert_Tin_Maneuver",
+   "len": 125.82,
+   "tail": 2.5,
+   "bpm": 105.2,
+   "lufs": -15.0,
+   "energy": 4,
+   "entries": [
+    0.0,
+    6.916,
+    47.961,
+    63.923
+   ],
+   "mood": "calm",
+   "flavour": "desert",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": 0.201
+  },
+  {
+   "n": "M6_calm_desert_Cactus_Briefing",
+   "len": 126.37,
+   "tail": 2.5,
+   "bpm": 105.2,
+   "lufs": -15.0,
+   "energy": 3,
+   "entries": [
+    0.0,
+    11.744,
+    29.986,
+    48.228
+   ],
+   "mood": "calm",
+   "flavour": "desert",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": 0.114
+  },
+  {
+   "n": "M6_calm_city_Copper_Quay",
+   "len": 97.104,
+   "tail": 2.5,
+   "bpm": 107.5,
+   "lufs": -15.0,
+   "energy": 2,
+   "entries": [
+    0.0,
+    18.191
+   ],
+   "mood": "calm",
+   "flavour": "city",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": 0.233
+  },
+  {
+   "n": "M6_calm_city_Dockside_Shuffle",
+   "len": 118.05,
+   "tail": 2.5,
+   "bpm": 108.8,
+   "lufs": -15.0,
+   "energy": 2,
+   "entries": [
+    0.0,
+    17.887,
+    55.405
+   ],
+   "mood": "calm",
+   "flavour": "city",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": 0.291
+  },
+  {
+   "n": "M7_battle_desert_Outpost_Jukebox",
+   "len": 164.77,
+   "tail": 2.5,
+   "bpm": 130.8,
+   "lufs": -15.1,
+   "energy": 4,
+   "entries": [
+    0.0,
+    16.729,
+    53.44,
+    75.467,
+    117.685
+   ],
+   "mood": "battle",
+   "flavour": "desert",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": 0.208
+  },
+  {
+   "n": "M7_battle_desert_Dust_Marshal",
+   "len": 157.194,
+   "tail": 2.5,
+   "bpm": 132.5,
+   "lufs": -15.1,
+   "energy": 3,
+   "entries": [
+    0.0,
+    7.559,
+    61.898
+   ],
+   "mood": "battle",
+   "flavour": "desert",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": -0.012
+  },
+  {
+   "n": "M7_battle_city_Jackknife_Protocol",
+   "len": 194.92,
+   "tail": 2.5,
+   "bpm": 132.8,
+   "lufs": -15.1,
+   "energy": 5,
+   "entries": [
+    0.0,
+    7.336,
+    29.031,
+    70.613,
+    101.347,
+    128.466,
+    144.737
+   ],
+   "mood": "battle",
+   "flavour": "city",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": 0.567
+  },
+  {
+   "n": "M7_battle_city_Static_Knuckle",
+   "len": 172.17,
+   "tail": 2.5,
+   "bpm": 135.8,
+   "lufs": -15.1,
+   "energy": 5,
+   "entries": [
+    0.0,
+    17.761,
+    53.12,
+    92.015,
+    120.302
+   ],
+   "mood": "battle",
+   "flavour": "city",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": 0.809
+  },
+  {
+   "n": "M8_fort_Hardpoint",
+   "len": 153.624,
+   "tail": 2.5,
+   "bpm": 147.5,
+   "lufs": -15.1,
+   "energy": 4,
+   "entries": [
+    0.0,
+    13.238,
+    62.051,
+    97.848
+   ],
+   "mood": "danger",
+   "flavour": "any",
+   "src": "gariskomando",
+   "dramaIn": 14.865,
+   "intensity": 0.269
+  },
+  {
+   "n": "M8_fort_Siren_Battery",
+   "len": 152.32,
+   "tail": 3.0,
+   "bpm": 97.5,
+   "lufs": -15.1,
+   "energy": 4,
+   "entries": [
+    0.0,
+    17.277,
+    103.431
+   ],
+   "mood": "danger",
+   "flavour": "any",
+   "src": "gariskomando",
+   "dramaIn": 24.661,
+   "intensity": -0.187
+  },
+  {
+   "n": "M9_victory_Bunker_Boogie",
+   "len": 137.994,
+   "tail": 2.5,
+   "bpm": 120.2,
+   "lufs": -15.1,
+   "energy": 2,
+   "entries": [
+    0.0,
+    8.401,
+    58.297,
+    78.256,
+    92.227
+   ],
+   "mood": "victory",
+   "flavour": "any",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": 0.018
+  },
+  {
+   "n": "M9_victory_Fortissimo",
+   "len": 138.402,
+   "tail": 2.5,
+   "bpm": 120.0,
+   "lufs": -15.1,
+   "energy": 1,
+   "entries": [
+    0.0,
+    6.296,
+    52.296,
+    74.296,
+    92.296
+   ],
+   "mood": "victory",
+   "flavour": "any",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": -0.149
+  },
+  {
+   "n": "zopenmusic1",
+   "len": 344.35,
+   "tail": 8.0,
+   "bpm": 127.5,
+   "lufs": -15.0,
+   "energy": 0,
+   "entries": [
+    0.0,
+    15.343,
+    52.99,
+    90.637,
+    139.579
+   ],
+   "mood": "calm",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": -0.159
+  },
+  {
+   "n": "zopenmusic2",
+   "len": 295.77,
+   "tail": 3.72,
+   "bpm": 79.8,
+   "lufs": -15.0,
+   "energy": 0,
+   "entries": [
+    0.0,
+    21.571,
+    51.665,
+    69.721,
+    93.797,
+    108.844,
+    147.966,
+    172.041,
+    217.182
+   ],
+   "mood": "calm",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": -0.96
+  },
+  {
+   "n": "zopenmusic3",
+   "len": 263.32,
+   "tail": 6.92,
+   "bpm": 112.2,
+   "lufs": -15.0,
+   "energy": 0,
+   "entries": [
+    51.407,
+    121.964
+   ],
+   "mood": "calm",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": -0.051
+  },
+  {
+   "n": "zopenmusic4",
+   "len": 236.7,
+   "tail": 2.55,
+   "bpm": 120.0,
+   "lufs": -14.3,
+   "energy": 0,
+   "entries": [
+    0.0,
+    10.023,
+    32.023,
+    64.023,
+    130.023,
+    142.023,
+    176.023
+   ],
+   "mood": "calm",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": -0.009
+  },
+  {
+   "n": "zopenmusic5",
+   "len": 217.65,
+   "tail": 6.1,
+   "bpm": 99.5,
+   "lufs": -15.0,
+   "energy": 0,
+   "entries": [
+    0.0,
+    77.412
+   ],
+   "mood": "battle",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": 0.012
+  },
+  {
+   "n": "zopenmusic6",
+   "len": 202.992,
+   "tail": 5.99,
+   "bpm": 135.8,
+   "lufs": -14.0,
+   "energy": 0,
+   "entries": [
+    21.343,
+    49.63,
+    113.277
+   ],
+   "mood": "calm",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": -0.102
+  },
+  {
+   "n": "zopenmusic7",
+   "len": 192.0,
+   "tail": 4.3,
+   "bpm": 99.5,
+   "lufs": -15.8,
+   "energy": 0,
+   "entries": [
+    0.0,
+    89.676,
+    135.505
+   ],
+   "mood": "calm",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": -0.515
+  },
+  {
+   "n": "zopenmusic8",
+   "len": 195.523,
+   "tail": 5.07,
+   "bpm": 129.2,
+   "lufs": -15.0,
+   "energy": 0,
+   "entries": [
+    11.513,
+    89.501
+   ],
+   "mood": "calm",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": -0.007
+  },
+  {
+   "n": "zopenmusic9",
+   "len": 192.0,
+   "tail": 4.4,
+   "bpm": 89.8,
+   "lufs": -15.1,
+   "energy": 0,
+   "entries": [
+    0.0,
+    26.938,
+    91.117
+   ],
+   "mood": "calm",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": -1.092
+  },
+  {
+   "n": "zopenmusic10",
+   "len": 182.05,
+   "tail": 4.6,
+   "bpm": 143.8,
+   "lufs": -15.1,
+   "energy": 0,
+   "entries": [
+    0.0,
+    10.389,
+    47.119,
+    100.545,
+    133.937
+   ],
+   "mood": "calm",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": -0.597
+  },
+  {
+   "n": "zopenmusic11",
+   "len": 180.85,
+   "tail": 4.6,
+   "bpm": 137.8,
+   "lufs": -15.7,
+   "energy": 0,
+   "entries": [
+    0.0,
+    5.424,
+    22.847
+   ],
+   "mood": "calm",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": -0.434
+  },
+  {
+   "n": "zopenmusic12",
+   "len": 182.85,
+   "tail": 4.2,
+   "bpm": 143.8,
+   "lufs": -16.4,
+   "energy": 0,
+   "entries": [
+    0.0,
+    35.403
+   ],
+   "mood": "calm",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": -1.049
+  },
+  {
+   "n": "zopenmusic13",
+   "len": 180.0,
+   "tail": 4.6,
+   "bpm": 79.8,
+   "lufs": -17.5,
+   "energy": 0,
+   "entries": [
+    0.0,
+    27.555,
+    120.846,
+    132.884
+   ],
+   "mood": "calm",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": -2.126
+  },
+  {
+   "n": "zopenmusic14",
+   "len": 119.32,
+   "tail": 2.72,
+   "bpm": 139.5,
+   "lufs": -14.6,
+   "energy": 0,
+   "entries": [
+    34.414
+   ],
+   "mood": "battle",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": 0.877
+  },
+  {
+   "n": "zopenmusic15",
+   "len": 136.319,
+   "tail": 2.5,
+   "bpm": 99.5,
+   "lufs": -16.9,
+   "energy": 0,
+   "entries": [
+    24.551
+   ],
+   "mood": "battle",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": -0.197
+  },
+  {
+   "n": "zopenmusic16",
+   "len": 85.3,
+   "tail": 4.7,
+   "bpm": 114.8,
+   "lufs": -15.0,
+   "energy": 0,
+   "entries": [
+    0.0
+   ],
+   "mood": "battle",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": 1.029
+  },
+  {
+   "n": "zopenmusic17",
+   "len": 116.1,
+   "tail": 3.6,
+   "bpm": 94.8,
+   "lufs": -15.1,
+   "energy": 0,
+   "entries": [
+    0.0,
+    20.844,
+    38.575
+   ],
+   "mood": "calm",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": -0.665
+  },
+  {
+   "n": "zopenmusic18",
+   "len": 124.85,
+   "tail": 3.95,
+   "bpm": 114.8,
+   "lufs": -15.0,
+   "energy": 0,
+   "entries": [
+    0.0
+   ],
+   "mood": "battle",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": 0.341
+  },
+  {
+   "n": "zopenmusic19",
+   "len": 194.15,
+   "tail": 4.1,
+   "bpm": 87.5,
+   "lufs": -15.0,
+   "energy": 0,
+   "entries": [
+    44.217,
+    88.102,
+    129.245,
+    142.959
+   ],
+   "mood": "calm",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": 0.27
+  },
+  {
+   "n": "zopenmusic20",
+   "len": 199.05,
+   "tail": 4.35,
+   "bpm": 115.0,
+   "lufs": -15.0,
+   "energy": 0,
+   "entries": [
+    0.0,
+    44.099,
+    131.751,
+    144.273
+   ],
+   "mood": "battle",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 0.0,
+   "intensity": 0.536
+  },
+  {
+   "n": "zopendramatic1",
+   "len": 274.62,
+   "tail": 3.77,
+   "bpm": 124.5,
+   "lufs": -16.4,
+   "energy": 0,
+   "entries": [
+    0.0,
+    35.105,
+    62.093,
+    106.43,
+    175.828
+   ],
+   "mood": "danger",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 35.105,
+   "intensity": -0.069
+  },
+  {
+   "n": "zopendramatic2",
+   "len": 131.188,
+   "tail": 4.39,
+   "bpm": 99.5,
+   "lufs": -15.0,
+   "energy": 0,
+   "entries": [
+    0.0,
+    9.799,
+    48.392,
+    62.864
+   ],
+   "mood": "danger",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 9.799,
+   "intensity": 0.035
+  },
+  {
+   "n": "zopendramatic3",
+   "len": 89.649,
+   "tail": 3.1,
+   "bpm": 99.5,
+   "lufs": -15.0,
+   "energy": 0,
+   "entries": [
+    0.0,
+    9.921
+   ],
+   "mood": "danger",
+   "flavour": "any",
+   "src": "zopen",
+   "dramaIn": 9.921,
+   "intensity": 0.507
+  },
+  {
+   "n": "M6_calm_volcano_Ember_Patrol",
+   "len": 117.95,
+   "tail": 2.5,
+   "bpm": 99.5,
+   "lufs": -15.3,
+   "energy": 1,
+   "entries": [
+    0.0,
+    19.807,
+    36.692,
+    58.4
+   ],
+   "mood": "calm",
+   "flavour": "volcano",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": -0.948
+  },
+  {
+   "n": "M6_calm_volcano_Smoke_Signal",
+   "len": 119.8,
+   "tail": 3.75,
+   "bpm": 97.8,
+   "lufs": -15.0,
+   "energy": 2,
+   "entries": [
+    0.0,
+    20.031,
+    44.583
+   ],
+   "mood": "calm",
+   "flavour": "volcano",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": -0.297
+  },
+  {
+   "n": "M7_battle_volcano_Caldera_Charge",
+   "len": 159.3,
+   "tail": 2.5,
+   "bpm": 132.5,
+   "lufs": -15.1,
+   "energy": 5,
+   "entries": [
+    0.0,
+    114.189
+   ],
+   "mood": "battle",
+   "flavour": "volcano",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": 0.805
+  },
+  {
+   "n": "M7_battle_volcano_Obsidian_Stampede",
+   "len": 154.5,
+   "tail": 4.05,
+   "bpm": 127.5,
+   "lufs": -15.1,
+   "energy": 5,
+   "entries": [
+    0.0
+   ],
+   "mood": "battle",
+   "flavour": "volcano",
+   "src": "gariskomando",
+   "dramaIn": 0.0,
+   "intensity": 0.961
+  }
+ ]
+}

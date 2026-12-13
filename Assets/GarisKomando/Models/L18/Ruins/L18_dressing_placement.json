@@ -1,0 +1,723 @@
+{
+ "what": "kit level18_dressing: level 18 play-area dressing (owner additions 22 + 12). View only: static scene objects, no collider, no map / rule change. Menu GarisKomando/L18 Bridge Game/14 Dressing places it; 15 checks it.",
+ "coordinates": "Unity metres: x = tile x * 2 + 1, z = -(tile y * 2 + 1); y = data height (the menu snaps land pieces to the ground collider)",
+ "traffic_lights": [
+  {
+   "uid": "L18_TL1",
+   "prefab": "DV2_C01",
+   "x": 91.0,
+   "y": 0.0,
+   "z": -101.576,
+   "yaw": 270.0,
+   "scale": 0.48,
+   "pole_tile": [
+    45,
+    50
+   ],
+   "head_tiles": [
+    [
+     45,
+     49
+    ],
+    [
+     45,
+     48
+    ]
+   ],
+   "sign": "NUTS BLVD",
+   "mount": "pole_top",
+   "face": [
+    1.0,
+    0.0
+   ],
+   "crossing": "T NUTS BLVD x PISTON PL",
+   "why": "kit l18_street_r3: on the pavement corner right before the T NUTS BLVD x PISTON PL crossing, the arm over NUTS BLVD's lane driving into it, the lights facing that traffic; kit traffic_lights_53 (owner addition 53 'too big'): x0.48, the pole moved 3.87 m to the kerb so the shorter arm still reaches over that lane"
+  },
+  {
+   "uid": "L18_TL2",
+   "prefab": "DV2_C02",
+   "x": 161.0,
+   "y": 0.0,
+   "z": -101.576,
+   "yaw": 90.0,
+   "scale": 0.48,
+   "pole_tile": [
+    80,
+    50
+   ],
+   "head_tiles": [
+    [
+     80,
+     49
+    ],
+    [
+     80,
+     48
+    ]
+   ],
+   "sign": "NUTS BLVD",
+   "mount": "pole_top",
+   "face": [
+    -1.0,
+    -0.0
+   ],
+   "crossing": "T NUTS BLVD x RIVET ROW",
+   "why": "kit l18_street_r3: on the pavement corner right before the T NUTS BLVD x RIVET ROW crossing, the arm over NUTS BLVD's lane driving into it, the lights facing that traffic; kit traffic_lights_53 (owner addition 53 'too big'): x0.48, the pole moved 3.87 m to the kerb so the shorter arm still reaches over that lane"
+  },
+  {
+   "uid": "L18_TL3",
+   "prefab": "DV2_C02",
+   "x": 91.0,
+   "y": 0.0,
+   "z": -138.424,
+   "yaw": 270.0,
+   "scale": 0.48,
+   "pole_tile": [
+    45,
+    69
+   ],
+   "head_tiles": [
+    [
+     45,
+     70
+    ],
+    [
+     45,
+     71
+    ]
+   ],
+   "sign": "BOLT AVE",
+   "mount": "pole_top",
+   "face": [
+    1.0,
+    0.0
+   ],
+   "crossing": "T BOLT AVE x PISTON PL",
+   "why": "kit l18_street_r3: on the pavement corner right before the T BOLT AVE x PISTON PL crossing, the arm over BOLT AVE's lane driving into it, the lights facing that traffic; kit traffic_lights_53 (owner addition 53 'too big'): x0.48, the pole moved 3.87 m to the kerb so the shorter arm still reaches over that lane"
+  },
+  {
+   "uid": "L18_TL4",
+   "prefab": "DV2_C01",
+   "x": 161.0,
+   "y": 0.0,
+   "z": -138.424,
+   "yaw": 90.0,
+   "scale": 0.48,
+   "pole_tile": [
+    80,
+    69
+   ],
+   "head_tiles": [
+    [
+     80,
+     70
+    ],
+    [
+     80,
+     71
+    ]
+   ],
+   "sign": "BOLT AVE",
+   "mount": "pole_top",
+   "face": [
+    -1.0,
+    -0.0
+   ],
+   "crossing": "T BOLT AVE x RIVET ROW",
+   "why": "kit l18_street_r3: on the pavement corner right before the T BOLT AVE x RIVET ROW crossing, the arm over BOLT AVE's lane driving into it, the lights facing that traffic; kit traffic_lights_53 (owner addition 53 'too big'): x0.48, the pole moved 3.87 m to the kerb so the shorter arm still reaches over that lane"
+  }
+ ],
+ "pieces": [
+  {
+   "id": "D1",
+   "piece": "L18D_BargeSunk",
+   "x": 68.0,
+   "y": -0.8,
+   "z": -81.0,
+   "unity_yaw_deg": 90.0,
+   "scale": 0.5,
+   "tilt_deg": 33.0,
+   "tilt_heading_deg": 157.0,
+   "sink_extra_m": 0.2,
+   "base": "water",
+   "ring": "near",
+   "what": "b: the half-sunk barge (fixes_r5, owner addition 51 point 2): half its length (7.9 x 2.5 m), in the west side canal north of the river (tiles 32-35), along the canal, rolled ~30 deg with the bow ~6 deg lower than the stern (its own 6 deg stern-down build counted), 0.2 m lower; view only | REMOVED 13 Nov (kit l18_pieces_r6, owner addition 55: a part-maker piece, not a proper model)",
+   "tiles": [
+    [
+     32,
+     38
+    ],
+    [
+     32,
+     39
+    ],
+    [
+     32,
+     40
+    ],
+    [
+     32,
+     41
+    ],
+    [
+     32,
+     42
+    ],
+    [
+     33,
+     38
+    ],
+    [
+     33,
+     39
+    ],
+    [
+     33,
+     40
+    ],
+    [
+     33,
+     41
+    ],
+    [
+     33,
+     42
+    ],
+    [
+     34,
+     38
+    ],
+    [
+     34,
+     39
+    ],
+    [
+     34,
+     40
+    ],
+    [
+     34,
+     41
+    ],
+    [
+     34,
+     42
+    ],
+    [
+     35,
+     38
+    ],
+    [
+     35,
+     39
+    ],
+    [
+     35,
+     40
+    ],
+    [
+     35,
+     41
+    ],
+    [
+     35,
+     42
+    ]
+   ],
+   "corners_xz": [
+    [
+     66.8,
+     -77.1
+    ],
+    [
+     69.2,
+     -77.1
+    ],
+    [
+     69.2,
+     -84.9
+    ],
+    [
+     66.8,
+     -84.9
+    ]
+   ],
+   "removed": true
+  },
+  {
+   "id": "D1S",
+   "piece": "L18R_ShipWreck",
+   "x": 68.206,
+   "y": -1.280,
+   "z": -79.614,
+   "unity_yaw_deg": 276.000,
+   "scale": 0.19,
+   "tilt_deg": 37.0,
+   "tilt_heading_deg": 275.000,
+   "sink_extra_m": 0.0,
+   "base": "water",
+   "ring": "near",
+   "removed": false,
+   "centre_on_bounds": false,
+   "destructible": false,
+   "what": "the half-sunk ship BACK (kit l18_sunk_boat_r6, FAILS A19, owner 14 Nov 18:55 'bring it back proerply'; tracker 51.2 + R3.9): the finished Gen wreck L18R_ShipWreck (hull closed + two-sided by l18_map_fixes_r3) in place of the removed part-maker barge D1, upright, 0.19 = 8.5 m long (D1's half size), along the west side canal, deck line 20 deg bow-down, list 7 deg, bow top 0.5 m under the water, stern + bridge out of it; view only (no collider, no map change). Menu GarisKomando/V1.5/L18 sunk boat r6/1 places it, measures it in Unity and writes the measured x / y / z / yaw / heading back here"
+  },
+  {
+   "id": "D2",
+   "piece": "L18R_CraneStanding",
+   "x": 248.0,
+   "y": 0.0,
+   "z": -138.0,
+   "unity_yaw_deg": 180.0,
+   "scale": 0.326,
+   "tilt_deg": 0.0,
+   "tilt_heading_deg": 0.0,
+   "sink_extra_m": 0.0,
+   "base": "ground",
+   "ring": "near",
+   "what": "c: harbour crane on the east edge, game scale (7.0 m tall = 2.5 heavy tanks), on the blocked border tiles 122-125 x 68-69, jib along the edge, clear of the rock pile at (118-120, 83-84); view-only destructible (kit l18_pieces_r6) | REMOVED 13 Nov (kit l18_pieces_r6, owner addition 55): the only blocked tiles inside the play area are the border cliff tops and the bridge rails; at game scale (7 m) on a cliff top the crane / pipe run stands on or in the rock face (frames kits/l18_pieces_r6/proof/edit_D2.jpg, edit_D9.jpg, edit_D7.jpg); on passable tiles units drive through it. The level keeps its harbour cranes, toppled cranes and pipe runs as scenery outside the play area (L18_Surroundings).",
+   "tiles": [
+    [
+     122,
+     68
+    ],
+    [
+     122,
+     69
+    ],
+    [
+     123,
+     68
+    ],
+    [
+     123,
+     69
+    ],
+    [
+     124,
+     68
+    ],
+    [
+     124,
+     69
+    ],
+    [
+     125,
+     68
+    ],
+    [
+     125,
+     69
+    ]
+   ],
+   "centre_on_bounds": true,
+   "destructible": true,
+   "ruin": "L18R_CraneToppled",
+   "ruin_yaw_deg": 0.0,
+   "ruin_roll_deg": 0.0,
+   "ruin_sink_m": 0.3,
+   "hp": 8.0,
+   "hit_r": 2.6,
+   "hit_h": 7.0,
+   "removed": true
+  },
+  {
+   "id": "D7",
+   "piece": "L18R_PipeRun",
+   "x": 82.0,
+   "y": 0.0,
+   "z": -8.0,
+   "unity_yaw_deg": 0.0,
+   "scale": 0.95,
+   "tilt_deg": 0.0,
+   "tilt_heading_deg": 0.0,
+   "sink_extra_m": 0.0,
+   "base": "ground",
+   "ring": "near",
+   "what": "e: rusty pipe run on the blocked north border tiles 34-47 x 3-4 (off the canal bank units drove through); view-only destructible, collapses sagging (kit l18_pieces_r6) | REMOVED 13 Nov (kit l18_pieces_r6, owner addition 55): the only blocked tiles inside the play area are the border cliff tops and the bridge rails; at game scale (7 m) on a cliff top the crane / pipe run stands on or in the rock face (frames kits/l18_pieces_r6/proof/edit_D2.jpg, edit_D9.jpg, edit_D7.jpg); on passable tiles units drive through it. The level keeps its harbour cranes, toppled cranes and pipe runs as scenery outside the play area (L18_Surroundings).",
+   "tiles": [
+    [
+     34,
+     3
+    ],
+    [
+     34,
+     4
+    ],
+    [
+     35,
+     3
+    ],
+    [
+     35,
+     4
+    ],
+    [
+     36,
+     3
+    ],
+    [
+     36,
+     4
+    ],
+    [
+     37,
+     3
+    ],
+    [
+     37,
+     4
+    ],
+    [
+     38,
+     3
+    ],
+    [
+     38,
+     4
+    ],
+    [
+     39,
+     3
+    ],
+    [
+     39,
+     4
+    ],
+    [
+     40,
+     3
+    ],
+    [
+     40,
+     4
+    ],
+    [
+     41,
+     3
+    ],
+    [
+     41,
+     4
+    ],
+    [
+     42,
+     3
+    ],
+    [
+     42,
+     4
+    ],
+    [
+     43,
+     3
+    ],
+    [
+     43,
+     4
+    ],
+    [
+     44,
+     3
+    ],
+    [
+     44,
+     4
+    ],
+    [
+     45,
+     3
+    ],
+    [
+     45,
+     4
+    ],
+    [
+     46,
+     3
+    ],
+    [
+     46,
+     4
+    ],
+    [
+     47,
+     3
+    ],
+    [
+     47,
+     4
+    ]
+   ],
+   "centre_on_bounds": true,
+   "destructible": true,
+   "ruin": "L18R_PipeRun",
+   "ruin_yaw_deg": 0.0,
+   "ruin_roll_deg": 9.0,
+   "ruin_sink_m": 1.4,
+   "hp": 6.0,
+   "hit_r": 3.0,
+   "hit_h": 4.0,
+   "removed": true
+  },
+  {
+   "id": "D8",
+   "piece": "L18D_TankPair",
+   "x": 217.0,
+   "y": 0.0,
+   "z": -48.0,
+   "unity_yaw_deg": 0.0,
+   "scale": 1.0,
+   "tilt_deg": 0.0,
+   "tilt_heading_deg": 0.0,
+   "sink_extra_m": 0.0,
+   "base": "ground",
+   "ring": "near",
+   "what": "e: two rusty tanks beside the pipe run | REMOVED 13 Nov (kit l18_pieces_r6, owner addition 55: a part-maker piece, not a proper model)",
+   "tiles": [
+    [
+     104,
+     22
+    ],
+    [
+     104,
+     23
+    ],
+    [
+     104,
+     24
+    ],
+    [
+     104,
+     25
+    ],
+    [
+     105,
+     22
+    ],
+    [
+     105,
+     23
+    ],
+    [
+     105,
+     24
+    ],
+    [
+     105,
+     25
+    ],
+    [
+     106,
+     22
+    ],
+    [
+     106,
+     23
+    ],
+    [
+     106,
+     24
+    ],
+    [
+     106,
+     25
+    ],
+    [
+     107,
+     22
+    ],
+    [
+     107,
+     23
+    ],
+    [
+     107,
+     24
+    ],
+    [
+     107,
+     25
+    ],
+    [
+     108,
+     22
+    ],
+    [
+     108,
+     23
+    ],
+    [
+     108,
+     24
+    ],
+    [
+     108,
+     25
+    ],
+    [
+     109,
+     22
+    ],
+    [
+     109,
+     23
+    ],
+    [
+     109,
+     24
+    ],
+    [
+     109,
+     25
+    ],
+    [
+     110,
+     22
+    ],
+    [
+     110,
+     23
+    ],
+    [
+     110,
+     24
+    ],
+    [
+     110,
+     25
+    ],
+    [
+     111,
+     22
+    ],
+    [
+     111,
+     23
+    ],
+    [
+     111,
+     24
+    ],
+    [
+     111,
+     25
+    ],
+    [
+     112,
+     22
+    ],
+    [
+     112,
+     23
+    ],
+    [
+     112,
+     24
+    ],
+    [
+     112,
+     25
+    ]
+   ],
+   "corners_xz": [
+    [
+     208.5,
+     -52.1
+    ],
+    [
+     225.5,
+     -52.1
+    ],
+    [
+     225.5,
+     -43.9
+    ],
+    [
+     208.5,
+     -43.9
+    ]
+   ],
+   "removed": true
+  },
+  {
+   "id": "D9",
+   "piece": "L18R_CraneStanding",
+   "x": 184.0,
+   "y": 0.0,
+   "z": -234.0,
+   "unity_yaw_deg": 0.0,
+   "scale": 0.326,
+   "tilt_deg": 0.0,
+   "tilt_heading_deg": 0.0,
+   "sink_extra_m": 0.0,
+   "base": "ground",
+   "ring": "near",
+   "what": "f: second crane, game scale (7.0 m), on the blocked south border tiles 90-93 x 116-117; view-only destructible (kit l18_pieces_r6) | REMOVED 13 Nov (kit l18_pieces_r6, owner addition 55): the only blocked tiles inside the play area are the border cliff tops and the bridge rails; at game scale (7 m) on a cliff top the crane / pipe run stands on or in the rock face (frames kits/l18_pieces_r6/proof/edit_D2.jpg, edit_D9.jpg, edit_D7.jpg); on passable tiles units drive through it. The level keeps its harbour cranes, toppled cranes and pipe runs as scenery outside the play area (L18_Surroundings).",
+   "tiles": [
+    [
+     90,
+     116
+    ],
+    [
+     90,
+     117
+    ],
+    [
+     91,
+     116
+    ],
+    [
+     91,
+     117
+    ],
+    [
+     92,
+     116
+    ],
+    [
+     92,
+     117
+    ],
+    [
+     93,
+     116
+    ],
+    [
+     93,
+     117
+    ]
+   ],
+   "centre_on_bounds": true,
+   "destructible": true,
+   "ruin": "L18R_CraneToppled",
+   "ruin_yaw_deg": 0.0,
+   "ruin_roll_deg": 0.0,
+   "ruin_sink_m": 0.3,
+   "hp": 8.0,
+   "hit_r": 2.6,
+   "hit_h": 7.0,
+   "removed": true
+  }
+ ],
+ "sign_swaps": [
+  {
+   "name": "map_object13_52_12",
+   "keep": "map_object13_55_12",
+   "with_key": "crate",
+   "distance_tiles": 3.0
+  },
+  {
+   "name": "map_object13_73_12",
+   "keep": "map_object13_70_12",
+   "with_key": "crate",
+   "distance_tiles": 3.0
+  },
+  {
+   "name": "map_object13_48_45",
+   "keep": "map_object13_45_42",
+   "with_key": "crate",
+   "distance_tiles": 4.24
+  }
+ ]
+}

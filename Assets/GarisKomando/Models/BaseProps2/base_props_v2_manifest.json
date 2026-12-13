@@ -1,0 +1,1799 @@
+{
+ "version": 2,
+ "sets": {
+  "L02_Solar": {
+   "level": "L02",
+   "key": "Solar",
+   "kind": "solar",
+   "title": "Solar farm: six bigger modules on dual-axis pedestals facing the camera, battery bank, inverter, fenced kerb, work light",
+   "fbx": "BP2_L02_Solar.fbx",
+   "tris_intact": 11334,
+   "tris_ring_all_variants": 5336,
+   "tris_ruin": 1934,
+   "bounds_min": [
+    -1.52,
+    -1.25,
+    -0.25
+   ],
+   "bounds_max": [
+    1.52,
+    1.2,
+    2.424
+   ],
+   "ring_bounds_min": [
+    -1.605,
+    -1.405,
+    -0.01
+   ],
+   "ring_bounds_max": [
+    1.605,
+    1.405,
+    0.64
+   ],
+   "nodes": [
+    "AIM_lamp",
+    "AXIS_solp0",
+    "AXIS_solp1",
+    "AXIS_solp2",
+    "AXIS_solp3",
+    "AXIS_solp4",
+    "AXIS_solp5",
+    "AXIS_soly0",
+    "AXIS_soly1",
+    "AXIS_soly2",
+    "AXIS_soly3",
+    "AXIS_soly4",
+    "AXIS_soly5",
+    "BLINK_green_p2.2_d0.12_r2.5",
+    "BP2_L02_Solar",
+    "FIRE_0",
+    "FIRE_1",
+    "FIRE_2",
+    "FIRE_3",
+    "FRONT",
+    "GLINT_0",
+    "GLINT_1",
+    "GLINT_2",
+    "GLINT_3",
+    "GLINT_4",
+    "GLINT_5",
+    "GL_cells0",
+    "GL_cells1",
+    "GL_cells2",
+    "GL_cells3",
+    "GL_cells4",
+    "GL_cells5",
+    "KEEP_RING_E",
+    "KEEP_RING_E_GATE",
+    "KEEP_RING_N",
+    "KEEP_RING_S",
+    "KEEP_RING_S_GATE",
+    "KEEP_RING_W",
+    "KEEP_RING_W_GATE",
+    "LAMP_lamp_i7.5_r7.5_a118",
+    "LENS_lamp0_r7",
+    "LN_lamp",
+    "NRM_sol0",
+    "NRM_sol1",
+    "NRM_sol2",
+    "NRM_sol3",
+    "NRM_sol4",
+    "NRM_sol5",
+    "OBST_r10_6",
+    "OBST_r30_5",
+    "OBST_r30_7",
+    "OBST_r30_8",
+    "OBST_r30_9",
+    "OBST_r34_1",
+    "OBST_r34_2",
+    "OBST_r34_3",
+    "OBST_r34_4",
+    "RUIN",
+    "SOLP_0",
+    "SOLP_1",
+    "SOLP_2",
+    "SOLP_3",
+    "SOLP_4",
+    "SOLP_5",
+    "SOLY_0",
+    "SOLY_1",
+    "SOLY_2",
+    "SOLY_3",
+    "SOLY_4",
+    "SOLY_5",
+    "TOPPLE_lamp"
+   ],
+   "chunks": [
+    "panel",
+    "panel",
+    "shard_a",
+    "shard_b",
+    "shard_a",
+    "shard_b",
+    "shard_a",
+    "frame_bar",
+    "frame_bar",
+    "pipe",
+    "concrete",
+    "sheet_olive",
+    "pole_seg",
+    "lamp_head"
+   ],
+   "obstacles": [
+    [
+     -1.3,
+     -1.1,
+     0.1
+    ],
+    [
+     1.18,
+     -1.02,
+     0.3
+    ],
+    [
+     0.808,
+     -1.202,
+     0.3
+    ],
+    [
+     -0.74,
+     -1.11,
+     0.3
+    ],
+    [
+     -1.112,
+     -0.93,
+     0.3
+    ],
+    [
+     -1.3,
+     -0.48,
+     0.34
+    ],
+    [
+     1.3,
+     -0.48,
+     0.34
+    ],
+    [
+     -1.3,
+     0.68,
+     0.34
+    ],
+    [
+     1.3,
+     0.68,
+     0.34
+    ]
+   ],
+   "panels": 6,
+   "panel_m": [
+    0.96,
+    0.62
+   ],
+   "rest_tilt_deg": 35.0,
+   "yaw_range_deg": 18.0,
+   "tilt_range_deg": [
+    22.0,
+    46.0
+   ],
+   "cable_port": [
+    1.12,
+    -1.0
+   ]
+  },
+  "L02_Fuel": {
+   "level": "L02",
+   "key": "Fuel",
+   "kind": "fuel",
+   "title": "Fuel dump: horizontal fuel tank on saddles, a drum pallet and a lying drum pyramid, hose to a pump stand, bermed pad",
+   "fbx": "BP2_L02_Fuel.fbx",
+   "tris_intact": 13122,
+   "tris_ring_all_variants": 1316,
+   "tris_ruin": 3588,
+   "bounds_min": [
+    -1.4,
+    -1.2,
+    -0.25
+   ],
+   "bounds_max": [
+    1.501,
+    1.2,
+    2.525
+   ],
+   "ring_bounds_min": [
+    -1.72,
+    -1.52,
+    -0.05
+   ],
+   "ring_bounds_max": [
+    1.72,
+    1.52,
+    0.205
+   ],
+   "nodes": [
+    "AIM_lamp",
+    "BP2_L02_Fuel",
+    "FIRE_0",
+    "FIRE_1",
+    "FIRE_2",
+    "FIRE_3",
+    "FIRE_4",
+    "FRONT",
+    "KEEP_RING_E",
+    "KEEP_RING_E_GATE",
+    "KEEP_RING_N",
+    "KEEP_RING_S",
+    "KEEP_RING_S_GATE",
+    "KEEP_RING_W",
+    "KEEP_RING_W_GATE",
+    "LAMP_lamp_i7.5_r7.5_a118",
+    "LENS_lamp0_r7",
+    "LN_lamp",
+    "OBST_r12_14",
+    "OBST_r25_15",
+    "OBST_r28_13",
+    "OBST_r30_16",
+    "OBST_r30_17",
+    "OBST_r30_18",
+    "OBST_r30_19",
+    "OBST_r30_20",
+    "OBST_r30_21",
+    "OBST_r30_22",
+    "OBST_r30_23",
+    "OBST_r30_24",
+    "OBST_r36_12",
+    "OBST_r42_10",
+    "OBST_r42_11",
+    "RUIN",
+    "ST_puddle",
+    "TOPPLE_lamp"
+   ],
+   "chunks": [
+    "drum_rust",
+    "drum_olive",
+    "drum_rust",
+    "drum_burnt",
+    "lid",
+    "lid",
+    "tank_shell",
+    "tank_shell",
+    "hose",
+    "plank",
+    "jerry",
+    "extinguisher",
+    "pole_seg",
+    "lamp_head"
+   ],
+   "obstacles": [
+    [
+     -1.28,
+     0.98,
+     0.12
+    ],
+    [
+     1.2,
+     1.0,
+     0.25
+    ],
+    [
+     1.24,
+     -0.1,
+     0.28
+    ],
+    [
+     -1.279,
+     -1.062,
+     0.3
+    ],
+    [
+     -0.869,
+     -1.09,
+     0.3
+    ],
+    [
+     -0.441,
+     -1.15,
+     0.3
+    ],
+    [
+     -1.082,
+     -0.046,
+     0.3
+    ],
+    [
+     0.462,
+     -1.09,
+     0.3
+    ],
+    [
+     -0.007,
+     -1.11,
+     0.3
+    ],
+    [
+     1.062,
+     -0.48,
+     0.3
+    ],
+    [
+     1.098,
+     -0.885,
+     0.3
+    ],
+    [
+     0.858,
+     1.146,
+     0.3
+    ],
+    [
+     -1.1,
+     -0.6,
+     0.36
+    ],
+    [
+     -1.02,
+     0.52,
+     0.42
+    ],
+    [
+     1.1,
+     0.52,
+     0.42
+    ]
+   ],
+   "cable_port": null
+  },
+  "L02_Generator": {
+   "level": "L02",
+   "key": "Generator",
+   "kind": "generator",
+   "title": "Generator post: big genset (top fan spinning, exhaust puffs, POWER stencil), day tank, distribution box, cable reel, light mast",
+   "fbx": "BP2_L02_Generator.fbx",
+   "tris_intact": 7194,
+   "tris_ring_all_variants": 7400,
+   "tris_ruin": 1302,
+   "bounds_min": [
+    -1.4,
+    -1.2,
+    -0.25
+   ],
+   "bounds_max": [
+    1.4,
+    1.2,
+    3.07
+   ],
+   "ring_bounds_min": [
+    -1.693,
+    -1.478,
+    -0.014
+   ],
+   "ring_bounds_max": [
+    1.705,
+    1.474,
+    0.356
+   ],
+   "nodes": [
+    "AIM_light",
+    "AXIS_fan",
+    "BLINK_amber_p1.2_d0.4_r4",
+    "BLINK_green_p0.8_d0.5_r2.2",
+    "BP2_L02_Generator",
+    "FIRE_0",
+    "FIRE_1",
+    "FIRE_2",
+    "FIRE_3",
+    "FRONT",
+    "KEEP_RING_E",
+    "KEEP_RING_E_GATE",
+    "KEEP_RING_N",
+    "KEEP_RING_S",
+    "KEEP_RING_S_GATE",
+    "KEEP_RING_W",
+    "KEEP_RING_W_GATE",
+    "LAMP_light_i9_r8.5_a116",
+    "LENS_light0_r7",
+    "LENS_light1_r7",
+    "LN_light",
+    "OBST_r15_27",
+    "OBST_r28_26",
+    "OBST_r30_25",
+    "OBST_r30_28",
+    "OBST_r30_29",
+    "OBST_r30_30",
+    "OBST_r30_31",
+    "RUIN",
+    "SMOKE_exhaust",
+    "SPIN_fan_s380",
+    "TOPPLE_light"
+   ],
+   "chunks": [
+    "sheet_olive",
+    "sheet_olive",
+    "sheet_burnt",
+    "louvre",
+    "louvre",
+    "fan",
+    "pipe",
+    "jerry",
+    "sheet_khaki",
+    "sandbag",
+    "sandbag",
+    "pole_seg",
+    "lamp_head"
+   ],
+   "obstacles": [
+    [
+     1.2,
+     1.0,
+     0.15
+    ],
+    [
+     -1.1,
+     -0.86,
+     0.28
+    ],
+    [
+     -1.12,
+     0.86,
+     0.3
+    ],
+    [
+     1.06,
+     -0.687,
+     0.3
+    ],
+    [
+     0.163,
+     -1.12,
+     0.3
+    ],
+    [
+     1.152,
+     0.628,
+     0.3
+    ],
+    [
+     0.767,
+     1.059,
+     0.3
+    ]
+   ],
+   "cable_port": [
+    -1.02,
+    -0.86
+   ]
+  },
+  "L02_Comms": {
+   "level": "L02",
+   "key": "Comms",
+   "kind": "comms",
+   "title": "Comms post: 4.6 m lattice mast (turning dish, red blinking tip, guy wires), canvas tent with a door lamp, radio cabinet",
+   "fbx": "BP2_L02_Comms.fbx",
+   "tris_intact": 7202,
+   "tris_ring_all_variants": 7400,
+   "tris_ruin": 1222,
+   "bounds_min": [
+    -1.575,
+    -1.2,
+    -0.25
+   ],
+   "bounds_max": [
+    1.4,
+    1.2,
+    5.465
+   ],
+   "ring_bounds_min": [
+    -1.7,
+    -1.479,
+    -0.014
+   ],
+   "ring_bounds_max": [
+    1.695,
+    1.48,
+    0.356
+   ],
+   "nodes": [
+    "AIM_lamp",
+    "AXIS_dish",
+    "BLINK_green_p0.7_d0.5_r2.2",
+    "BLINK_red_p1.6_d0.22_r7",
+    "BP2_L02_Comms",
+    "FIRE_0",
+    "FIRE_1",
+    "FIRE_2",
+    "FRONT",
+    "KEEP_RING_E",
+    "KEEP_RING_E_GATE",
+    "KEEP_RING_N",
+    "KEEP_RING_S",
+    "KEEP_RING_S_GATE",
+    "KEEP_RING_W",
+    "KEEP_RING_W_GATE",
+    "LAMP_lamp_i5.5_r6_a120",
+    "LENS_lamp0_r7",
+    "LN_lamp",
+    "OBST_r10_34",
+    "OBST_r12_35",
+    "OBST_r12_36",
+    "OBST_r12_37",
+    "OBST_r24_33",
+    "OBST_r30_38",
+    "OBST_r30_39",
+    "OBST_r30_40",
+    "OBST_r34_32",
+    "RUIN",
+    "SPIN_dish_s18",
+    "TOPPLE_lamp",
+    "TOPPLE_mast"
+   ],
+   "chunks": [
+    "mast_seg",
+    "mast_seg",
+    "dish",
+    "tent_canvas",
+    "tent_canvas",
+    "pipe",
+    "sheet_olive",
+    "sandbag",
+    "sandbag",
+    "pole_seg",
+    "lamp_head"
+   ],
+   "obstacles": [
+    [
+     -0.08,
+     -1.02,
+     0.1
+    ],
+    [
+     1.28,
+     1.08,
+     0.12
+    ],
+    [
+     1.3,
+     -0.52,
+     0.12
+    ],
+    [
+     -0.52,
+     1.1,
+     0.12
+    ],
+    [
+     1.12,
+     -0.14,
+     0.24
+    ],
+    [
+     0.433,
+     -1.094,
+     0.3
+    ],
+    [
+     -1.237,
+     0.12,
+     0.3
+    ],
+    [
+     1.117,
+     0.554,
+     0.3
+    ],
+    [
+     -1.2,
+     -0.42,
+     0.34
+    ]
+   ],
+   "mast_h": 4.6,
+   "cable_port": [
+    1.02,
+    -0.14
+   ]
+  },
+  "L02_Supply": {
+   "level": "L02",
+   "key": "Supply",
+   "kind": "supply",
+   "title": "Supply compound: camo net on six poles over two neat crate stacks, tarp-covered pile, ammo cans, jerry cans, boom barrier at the gate",
+   "fbx": "BP2_L02_Supply.fbx",
+   "tris_intact": 16090,
+   "tris_ring_all_variants": 7612,
+   "tris_ruin": 1462,
+   "bounds_min": [
+    -1.4,
+    -1.2,
+    -0.25
+   ],
+   "bounds_max": [
+    1.575,
+    1.2,
+    2.373
+   ],
+   "ring_bounds_min": [
+    -1.703,
+    -1.477,
+    -0.014
+   ],
+   "ring_bounds_max": [
+    1.701,
+    1.478,
+    2.181
+   ],
+   "nodes": [
+    "AIM_lamp",
+    "BP2_L02_Supply",
+    "CRATE_stacks",
+    "FIRE_0",
+    "FIRE_1",
+    "FIRE_2",
+    "FIRE_3",
+    "FRONT",
+    "KEEP_RING_E",
+    "KEEP_RING_E_GATE",
+    "KEEP_RING_N",
+    "KEEP_RING_S",
+    "KEEP_RING_S_GATE",
+    "KEEP_RING_W",
+    "KEEP_RING_W_GATE",
+    "LAMP_lamp_i7_r7.5_a118",
+    "LENS_lamp0_r7",
+    "LN_lamp",
+    "OBST_r10_41",
+    "OBST_r10_42",
+    "OBST_r10_43",
+    "OBST_r10_44",
+    "OBST_r18_47",
+    "OBST_r18_48",
+    "OBST_r20_46",
+    "OBST_r24_45",
+    "OBST_r30_49",
+    "OBST_r30_50",
+    "OBST_r30_51",
+    "OBST_r30_52",
+    "OBST_r30_53",
+    "OBST_r30_54",
+    "OBST_r30_55",
+    "OBST_r30_56",
+    "OBST_r30_57",
+    "OBST_r30_58",
+    "OBST_r30_59",
+    "OBST_r30_60",
+    "RUIN",
+    "TOPPLE_lamp"
+   ],
+   "chunks": [
+    "sheet_olive",
+    "sheet_olive",
+    "board",
+    "board",
+    "plank",
+    "plank_dark",
+    "ammo_can",
+    "ammo_can",
+    "net",
+    "tarp_piece",
+    "jerry",
+    "sandbag",
+    "sandbag",
+    "pole_seg",
+    "lamp_head"
+   ],
+   "obstacles": [
+    [
+     -1.28,
+     0.02,
+     0.1
+    ],
+    [
+     1.28,
+     0.02,
+     0.1
+    ],
+    [
+     -1.28,
+     1.08,
+     0.1
+    ],
+    [
+     1.28,
+     1.08,
+     0.1
+    ],
+    [
+     1.1,
+     0.56,
+     0.18
+    ],
+    [
+     -1.1,
+     0.56,
+     0.18
+    ],
+    [
+     -1.2,
+     -0.56,
+     0.2
+    ],
+    [
+     1.2,
+     -0.56,
+     0.24
+    ],
+    [
+     0.0,
+     1.114,
+     0.3
+    ],
+    [
+     -1.135,
+     0.187,
+     0.3
+    ],
+    [
+     -1.115,
+     0.954,
+     0.3
+    ],
+    [
+     1.11,
+     0.16,
+     0.3
+    ],
+    [
+     1.112,
+     0.937,
+     0.3
+    ],
+    [
+     1.262,
+     -0.905,
+     0.3
+    ],
+    [
+     -1.178,
+     -1.188,
+     0.3
+    ],
+    [
+     -0.674,
+     -1.192,
+     0.3
+    ],
+    [
+     -1.38,
+     0.55,
+     0.3
+    ],
+    [
+     -0.552,
+     1.054,
+     0.3
+    ],
+    [
+     0.69,
+     1.054,
+     0.3
+    ],
+    [
+     1.303,
+     -0.227,
+     0.3
+    ]
+   ],
+   "cable_port": null
+  },
+  "L17_Solar": {
+   "level": "L17",
+   "key": "Solar",
+   "kind": "solar",
+   "title": "Solar farm: six bigger modules on dual-axis pedestals facing the camera, battery bank, inverter, fenced kerb, work light",
+   "fbx": "BP2_L17_Solar.fbx",
+   "tris_intact": 11798,
+   "tris_ring_all_variants": 5336,
+   "tris_ruin": 1934,
+   "bounds_min": [
+    -1.52,
+    -1.25,
+    -0.25
+   ],
+   "bounds_max": [
+    1.52,
+    1.2,
+    2.424
+   ],
+   "ring_bounds_min": [
+    -1.605,
+    -1.405,
+    -0.01
+   ],
+   "ring_bounds_max": [
+    1.605,
+    1.405,
+    0.64
+   ],
+   "nodes": [
+    "AIM_lamp",
+    "AXIS_solp0",
+    "AXIS_solp1",
+    "AXIS_solp2",
+    "AXIS_solp3",
+    "AXIS_solp4",
+    "AXIS_solp5",
+    "AXIS_soly0",
+    "AXIS_soly1",
+    "AXIS_soly2",
+    "AXIS_soly3",
+    "AXIS_soly4",
+    "AXIS_soly5",
+    "BLINK_green_p2.2_d0.12_r2.5",
+    "BP2_L17_Solar",
+    "FIRE_0",
+    "FIRE_1",
+    "FIRE_2",
+    "FIRE_3",
+    "FRONT",
+    "GLINT_0",
+    "GLINT_1",
+    "GLINT_2",
+    "GLINT_3",
+    "GLINT_4",
+    "GLINT_5",
+    "GL_cells0",
+    "GL_cells1",
+    "GL_cells2",
+    "GL_cells3",
+    "GL_cells4",
+    "GL_cells5",
+    "KEEP_RING_E",
+    "KEEP_RING_E_GATE",
+    "KEEP_RING_N",
+    "KEEP_RING_S",
+    "KEEP_RING_S_GATE",
+    "KEEP_RING_W",
+    "KEEP_RING_W_GATE",
+    "LAMP_lamp_i7.5_r7.5_a118",
+    "LENS_lamp0_r7",
+    "LN_lamp",
+    "NRM_sol0",
+    "NRM_sol1",
+    "NRM_sol2",
+    "NRM_sol3",
+    "NRM_sol4",
+    "NRM_sol5",
+    "OBST_r10_66",
+    "OBST_r30_65",
+    "OBST_r30_67",
+    "OBST_r30_68",
+    "OBST_r30_69",
+    "OBST_r34_61",
+    "OBST_r34_62",
+    "OBST_r34_63",
+    "OBST_r34_64",
+    "RUIN",
+    "SOLP_0",
+    "SOLP_1",
+    "SOLP_2",
+    "SOLP_3",
+    "SOLP_4",
+    "SOLP_5",
+    "SOLY_0",
+    "SOLY_1",
+    "SOLY_2",
+    "SOLY_3",
+    "SOLY_4",
+    "SOLY_5",
+    "TOPPLE_lamp"
+   ],
+   "chunks": [
+    "panel",
+    "panel",
+    "shard_a",
+    "shard_b",
+    "shard_a",
+    "shard_b",
+    "shard_a",
+    "frame_bar",
+    "frame_bar",
+    "pipe",
+    "concrete",
+    "sheet_olive",
+    "pole_seg",
+    "lamp_head"
+   ],
+   "obstacles": [
+    [
+     -1.3,
+     -1.1,
+     0.1
+    ],
+    [
+     1.18,
+     -1.02,
+     0.3
+    ],
+    [
+     0.808,
+     -1.202,
+     0.3
+    ],
+    [
+     -0.74,
+     -1.11,
+     0.3
+    ],
+    [
+     -1.112,
+     -0.93,
+     0.3
+    ],
+    [
+     -1.3,
+     -0.48,
+     0.34
+    ],
+    [
+     1.3,
+     -0.48,
+     0.34
+    ],
+    [
+     -1.3,
+     0.68,
+     0.34
+    ],
+    [
+     1.3,
+     0.68,
+     0.34
+    ]
+   ],
+   "panels": 6,
+   "panel_m": [
+    0.96,
+    0.62
+   ],
+   "rest_tilt_deg": 35.0,
+   "yaw_range_deg": 18.0,
+   "tilt_range_deg": [
+    22.0,
+    46.0
+   ],
+   "cable_port": [
+    1.12,
+    -1.0
+   ]
+  },
+  "L17_Fuel": {
+   "level": "L17",
+   "key": "Fuel",
+   "kind": "fuel",
+   "title": "Fuel dump: horizontal fuel tank on saddles, a drum pallet and a lying drum pyramid, hose to a pump stand, bermed pad",
+   "fbx": "BP2_L17_Fuel.fbx",
+   "tris_intact": 13586,
+   "tris_ring_all_variants": 1344,
+   "tris_ruin": 3588,
+   "bounds_min": [
+    -1.4,
+    -1.2,
+    -0.25
+   ],
+   "bounds_max": [
+    1.501,
+    1.2,
+    2.525
+   ],
+   "ring_bounds_min": [
+    -1.632,
+    -1.433,
+    -0.03
+   ],
+   "ring_bounds_max": [
+    1.632,
+    1.43,
+    0.29
+   ],
+   "nodes": [
+    "AIM_lamp",
+    "BP2_L17_Fuel",
+    "FIRE_0",
+    "FIRE_1",
+    "FIRE_2",
+    "FIRE_3",
+    "FIRE_4",
+    "FRONT",
+    "KEEP_RING_E",
+    "KEEP_RING_E_GATE",
+    "KEEP_RING_N",
+    "KEEP_RING_S",
+    "KEEP_RING_S_GATE",
+    "KEEP_RING_W",
+    "KEEP_RING_W_GATE",
+    "LAMP_lamp_i7.5_r7.5_a118",
+    "LENS_lamp0_r7",
+    "LN_lamp",
+    "OBST_r12_74",
+    "OBST_r25_75",
+    "OBST_r28_73",
+    "OBST_r30_76",
+    "OBST_r30_77",
+    "OBST_r30_78",
+    "OBST_r30_79",
+    "OBST_r30_80",
+    "OBST_r30_81",
+    "OBST_r30_82",
+    "OBST_r30_83",
+    "OBST_r30_84",
+    "OBST_r36_72",
+    "OBST_r42_70",
+    "OBST_r42_71",
+    "RUIN",
+    "ST_puddle",
+    "TOPPLE_lamp"
+   ],
+   "chunks": [
+    "drum_rust",
+    "drum_olive",
+    "drum_rust",
+    "drum_burnt",
+    "lid",
+    "lid",
+    "tank_shell",
+    "tank_shell",
+    "hose",
+    "plank",
+    "jerry",
+    "extinguisher",
+    "pole_seg",
+    "lamp_head"
+   ],
+   "obstacles": [
+    [
+     -1.28,
+     0.98,
+     0.12
+    ],
+    [
+     1.2,
+     1.0,
+     0.25
+    ],
+    [
+     1.24,
+     -0.1,
+     0.28
+    ],
+    [
+     -1.279,
+     -1.062,
+     0.3
+    ],
+    [
+     -0.869,
+     -1.09,
+     0.3
+    ],
+    [
+     -0.441,
+     -1.15,
+     0.3
+    ],
+    [
+     -1.082,
+     -0.046,
+     0.3
+    ],
+    [
+     0.462,
+     -1.09,
+     0.3
+    ],
+    [
+     -0.007,
+     -1.11,
+     0.3
+    ],
+    [
+     1.062,
+     -0.48,
+     0.3
+    ],
+    [
+     1.098,
+     -0.885,
+     0.3
+    ],
+    [
+     0.858,
+     1.146,
+     0.3
+    ],
+    [
+     -1.1,
+     -0.6,
+     0.36
+    ],
+    [
+     -1.02,
+     0.52,
+     0.42
+    ],
+    [
+     1.1,
+     0.52,
+     0.42
+    ]
+   ],
+   "cable_port": null
+  },
+  "L17_Generator": {
+   "level": "L17",
+   "key": "Generator",
+   "kind": "generator",
+   "title": "Generator post: big genset (top fan spinning, exhaust puffs, POWER stencil), day tank, distribution box, cable reel, light mast",
+   "fbx": "BP2_L17_Generator.fbx",
+   "tris_intact": 7658,
+   "tris_ring_all_variants": 3288,
+   "tris_ruin": 1302,
+   "bounds_min": [
+    -1.4,
+    -1.2,
+    -0.25
+   ],
+   "bounds_max": [
+    1.4,
+    1.2,
+    3.07
+   ],
+   "ring_bounds_min": [
+    -1.7,
+    -1.478,
+    -0.02
+   ],
+   "ring_bounds_max": [
+    1.701,
+    1.477,
+    0.255
+   ],
+   "nodes": [
+    "AIM_light",
+    "AXIS_fan",
+    "BLINK_amber_p1.2_d0.4_r4",
+    "BLINK_green_p0.8_d0.5_r2.2",
+    "BP2_L17_Generator",
+    "FIRE_0",
+    "FIRE_1",
+    "FIRE_2",
+    "FIRE_3",
+    "FRONT",
+    "KEEP_RING_E",
+    "KEEP_RING_E_GATE",
+    "KEEP_RING_N",
+    "KEEP_RING_S",
+    "KEEP_RING_S_GATE",
+    "KEEP_RING_W",
+    "KEEP_RING_W_GATE",
+    "LAMP_light_i9_r8.5_a116",
+    "LENS_light0_r7",
+    "LENS_light1_r7",
+    "LN_light",
+    "OBST_r15_87",
+    "OBST_r28_86",
+    "OBST_r30_85",
+    "OBST_r30_88",
+    "OBST_r30_89",
+    "OBST_r30_90",
+    "OBST_r30_91",
+    "RUIN",
+    "SMOKE_exhaust",
+    "SPIN_fan_s380",
+    "TOPPLE_light"
+   ],
+   "chunks": [
+    "sheet_olive",
+    "sheet_olive",
+    "sheet_burnt",
+    "louvre",
+    "louvre",
+    "fan",
+    "pipe",
+    "jerry",
+    "sheet_khaki",
+    "block",
+    "pole_seg",
+    "lamp_head"
+   ],
+   "obstacles": [
+    [
+     1.2,
+     1.0,
+     0.15
+    ],
+    [
+     -1.1,
+     -0.86,
+     0.28
+    ],
+    [
+     -1.12,
+     0.86,
+     0.3
+    ],
+    [
+     1.06,
+     -0.687,
+     0.3
+    ],
+    [
+     0.163,
+     -1.12,
+     0.3
+    ],
+    [
+     1.152,
+     0.628,
+     0.3
+    ],
+    [
+     0.767,
+     1.059,
+     0.3
+    ]
+   ],
+   "cable_port": [
+    -1.02,
+    -0.86
+   ]
+  },
+  "L17_Comms": {
+   "level": "L17",
+   "key": "Comms",
+   "kind": "comms",
+   "title": "Comms post: 4.6 m lattice mast (turning dish, red blinking tip, guy wires), canvas tent with a door lamp, radio cabinet",
+   "fbx": "BP2_L17_Comms.fbx",
+   "tris_intact": 7666,
+   "tris_ring_all_variants": 3288,
+   "tris_ruin": 1222,
+   "bounds_min": [
+    -1.575,
+    -1.2,
+    -0.25
+   ],
+   "bounds_max": [
+    1.4,
+    1.2,
+    5.465
+   ],
+   "ring_bounds_min": [
+    -1.702,
+    -1.478,
+    -0.02
+   ],
+   "ring_bounds_max": [
+    1.702,
+    1.478,
+    0.255
+   ],
+   "nodes": [
+    "AIM_lamp",
+    "AXIS_dish",
+    "BLINK_green_p0.7_d0.5_r2.2",
+    "BLINK_red_p1.6_d0.22_r7",
+    "BP2_L17_Comms",
+    "FIRE_0",
+    "FIRE_1",
+    "FIRE_2",
+    "FRONT",
+    "KEEP_RING_E",
+    "KEEP_RING_E_GATE",
+    "KEEP_RING_N",
+    "KEEP_RING_S",
+    "KEEP_RING_S_GATE",
+    "KEEP_RING_W",
+    "KEEP_RING_W_GATE",
+    "LAMP_lamp_i5.5_r6_a120",
+    "LENS_lamp0_r7",
+    "LN_lamp",
+    "OBST_r10_94",
+    "OBST_r12_95",
+    "OBST_r12_96",
+    "OBST_r12_97",
+    "OBST_r24_93",
+    "OBST_r30_100",
+    "OBST_r30_98",
+    "OBST_r30_99",
+    "OBST_r34_92",
+    "RUIN",
+    "SPIN_dish_s18",
+    "TOPPLE_lamp",
+    "TOPPLE_mast"
+   ],
+   "chunks": [
+    "mast_seg",
+    "mast_seg",
+    "dish",
+    "tent_canvas",
+    "tent_canvas",
+    "pipe",
+    "sheet_olive",
+    "block",
+    "pole_seg",
+    "lamp_head"
+   ],
+   "obstacles": [
+    [
+     -0.08,
+     -1.02,
+     0.1
+    ],
+    [
+     1.28,
+     1.08,
+     0.12
+    ],
+    [
+     1.3,
+     -0.52,
+     0.12
+    ],
+    [
+     -0.52,
+     1.1,
+     0.12
+    ],
+    [
+     1.12,
+     -0.14,
+     0.24
+    ],
+    [
+     1.117,
+     0.554,
+     0.3
+    ],
+    [
+     0.433,
+     -1.094,
+     0.3
+    ],
+    [
+     -1.237,
+     0.12,
+     0.3
+    ],
+    [
+     -1.2,
+     -0.42,
+     0.34
+    ]
+   ],
+   "mast_h": 4.6,
+   "cable_port": [
+    1.02,
+    -0.14
+   ]
+  },
+  "L17_Supply": {
+   "level": "L17",
+   "key": "Supply",
+   "kind": "supply",
+   "title": "Supply compound: camo net on six poles over two neat crate stacks, tarp-covered pile, ammo cans, jerry cans, boom barrier at the gate",
+   "fbx": "BP2_L17_Supply.fbx",
+   "tris_intact": 16554,
+   "tris_ring_all_variants": 3684,
+   "tris_ruin": 1462,
+   "bounds_min": [
+    -1.4,
+    -1.2,
+    -0.25
+   ],
+   "bounds_max": [
+    1.575,
+    1.2,
+    2.373
+   ],
+   "ring_bounds_min": [
+    -1.702,
+    -1.478,
+    -0.02
+   ],
+   "ring_bounds_max": [
+    1.701,
+    1.475,
+    2.181
+   ],
+   "nodes": [
+    "AIM_lamp",
+    "BP2_L17_Supply",
+    "CRATE_stacks",
+    "FIRE_0",
+    "FIRE_1",
+    "FIRE_2",
+    "FIRE_3",
+    "FRONT",
+    "KEEP_RING_E",
+    "KEEP_RING_E_GATE",
+    "KEEP_RING_N",
+    "KEEP_RING_S",
+    "KEEP_RING_S_GATE",
+    "KEEP_RING_W",
+    "KEEP_RING_W_GATE",
+    "LAMP_lamp_i7_r7.5_a118",
+    "LENS_lamp0_r7",
+    "LN_lamp",
+    "OBST_r10_101",
+    "OBST_r10_102",
+    "OBST_r10_103",
+    "OBST_r10_104",
+    "OBST_r18_107",
+    "OBST_r18_108",
+    "OBST_r20_106",
+    "OBST_r24_105",
+    "OBST_r30_109",
+    "OBST_r30_110",
+    "OBST_r30_111",
+    "OBST_r30_112",
+    "OBST_r30_113",
+    "OBST_r30_114",
+    "OBST_r30_115",
+    "OBST_r30_116",
+    "OBST_r30_117",
+    "OBST_r30_118",
+    "OBST_r30_119",
+    "OBST_r30_120",
+    "RUIN",
+    "TOPPLE_lamp"
+   ],
+   "chunks": [
+    "sheet_olive",
+    "sheet_olive",
+    "board",
+    "board",
+    "plank",
+    "plank_dark",
+    "ammo_can",
+    "ammo_can",
+    "net",
+    "tarp_piece",
+    "jerry",
+    "block",
+    "pole_seg",
+    "lamp_head"
+   ],
+   "obstacles": [
+    [
+     -1.28,
+     0.02,
+     0.1
+    ],
+    [
+     1.28,
+     0.02,
+     0.1
+    ],
+    [
+     -1.28,
+     1.08,
+     0.1
+    ],
+    [
+     1.28,
+     1.08,
+     0.1
+    ],
+    [
+     1.1,
+     0.56,
+     0.18
+    ],
+    [
+     -1.1,
+     0.56,
+     0.18
+    ],
+    [
+     -1.2,
+     -0.56,
+     0.2
+    ],
+    [
+     1.2,
+     -0.56,
+     0.24
+    ],
+    [
+     0.0,
+     1.114,
+     0.3
+    ],
+    [
+     -1.135,
+     0.187,
+     0.3
+    ],
+    [
+     -1.115,
+     0.954,
+     0.3
+    ],
+    [
+     1.11,
+     0.16,
+     0.3
+    ],
+    [
+     1.112,
+     0.937,
+     0.3
+    ],
+    [
+     1.262,
+     -0.905,
+     0.3
+    ],
+    [
+     -1.178,
+     -1.188,
+     0.3
+    ],
+    [
+     -0.674,
+     -1.192,
+     0.3
+    ],
+    [
+     -1.38,
+     0.55,
+     0.3
+    ],
+    [
+     -0.552,
+     1.054,
+     0.3
+    ],
+    [
+     0.69,
+     1.054,
+     0.3
+    ],
+    [
+     1.303,
+     -0.227,
+     0.3
+    ]
+   ],
+   "cable_port": null
+  }
+ },
+ "chunks": {
+  "L02": {
+   "fbx": "BP2_L02_Chunks.fbx",
+   "names": {
+    "drum_rust": {
+     "tris": 452
+    },
+    "drum_olive": {
+     "tris": 452
+    },
+    "drum_burnt": {
+     "tris": 452
+    },
+    "lid": {
+     "tris": 84
+    },
+    "tank_shell": {
+     "tris": 140
+    },
+    "hose": {
+     "tris": 60
+    },
+    "sheet_olive": {
+     "tris": 44
+    },
+    "sheet_khaki": {
+     "tris": 44
+    },
+    "sheet_burnt": {
+     "tris": 44
+    },
+    "plank": {
+     "tris": 44
+    },
+    "plank_dark": {
+     "tris": 44
+    },
+    "board": {
+     "tris": 44
+    },
+    "crate_small": {
+     "tris": 180
+    },
+    "ammo_can": {
+     "tris": 240
+    },
+    "shard_a": {
+     "tris": 44
+    },
+    "shard_b": {
+     "tris": 44
+    },
+    "panel": {
+     "tris": 56
+    },
+    "frame_bar": {
+     "tris": 88
+    },
+    "pipe": {
+     "tris": 92
+    },
+    "pole_seg": {
+     "tris": 92
+    },
+    "lamp_head": {
+     "tris": 88
+    },
+    "louvre": {
+     "tris": 44
+    },
+    "fan": {
+     "tris": 360
+    },
+    "jerry": {
+     "tris": 576
+    },
+    "sandbag": {
+     "tris": 100
+    },
+    "block": {
+     "tris": 108
+    },
+    "concrete": {
+     "tris": 44
+    },
+    "dish": {
+     "tris": 464
+    },
+    "mast_seg": {
+     "tris": 360
+    },
+    "tent_canvas": {
+     "tris": 116
+    },
+    "tarp_piece": {
+     "tris": 116
+    },
+    "net": {
+     "tris": 96
+    },
+    "extinguisher": {
+     "tris": 196
+    }
+   }
+  },
+  "L17": {
+   "fbx": "BP2_L17_Chunks.fbx",
+   "names": {
+    "drum_rust": {
+     "tris": 452
+    },
+    "drum_olive": {
+     "tris": 452
+    },
+    "drum_burnt": {
+     "tris": 452
+    },
+    "lid": {
+     "tris": 84
+    },
+    "tank_shell": {
+     "tris": 140
+    },
+    "hose": {
+     "tris": 60
+    },
+    "sheet_olive": {
+     "tris": 44
+    },
+    "sheet_khaki": {
+     "tris": 44
+    },
+    "sheet_burnt": {
+     "tris": 44
+    },
+    "plank": {
+     "tris": 44
+    },
+    "plank_dark": {
+     "tris": 44
+    },
+    "board": {
+     "tris": 44
+    },
+    "crate_small": {
+     "tris": 180
+    },
+    "ammo_can": {
+     "tris": 240
+    },
+    "shard_a": {
+     "tris": 44
+    },
+    "shard_b": {
+     "tris": 44
+    },
+    "panel": {
+     "tris": 56
+    },
+    "frame_bar": {
+     "tris": 88
+    },
+    "pipe": {
+     "tris": 92
+    },
+    "pole_seg": {
+     "tris": 92
+    },
+    "lamp_head": {
+     "tris": 88
+    },
+    "louvre": {
+     "tris": 44
+    },
+    "fan": {
+     "tris": 360
+    },
+    "jerry": {
+     "tris": 576
+    },
+    "sandbag": {
+     "tris": 100
+    },
+    "block": {
+     "tris": 108
+    },
+    "concrete": {
+     "tris": 44
+    },
+    "dish": {
+     "tris": 464
+    },
+    "mast_seg": {
+     "tris": 360
+    },
+    "tent_canvas": {
+     "tris": 116
+    },
+    "tarp_piece": {
+     "tris": 116
+    },
+    "net": {
+     "tris": 96
+    },
+    "extinguisher": {
+     "tris": 196
+    }
+   }
+  }
+ },
+ "atlas": {
+  "L02": "bp_atlas_L02.png",
+  "L17": "bp_atlas_L17.png",
+  "layout": "tools/make_atlas_v2.py"
+ },
+ "frame": {
+  "outer_half_m": [
+   1.7,
+   1.5
+  ],
+  "pad_half_m": [
+   1.4,
+   1.2
+  ],
+  "pad_top_m": 0.045,
+  "skirt_bottom_m": -0.25,
+  "tile_m": 2.0,
+  "front": "-Y (Blender) = the RTS camera side; FRONT_ empty"
+ }
+}

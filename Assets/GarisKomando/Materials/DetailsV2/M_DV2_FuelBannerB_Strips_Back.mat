@@ -1,0 +1,50 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_DV2_FuelBannerB_Strips_Back
+  m_Shader: {fileID: 4800000, guid: 494cc5979816c844ba18efeff1f2eece, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords: []
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 1
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: 2450
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BaseMap:
+        m_Texture: {fileID: 2800000, guid: def61ee2d4a84334ead831266186b867, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _HoleMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AmbientBoost: 1.25
+    - _Cull: 2
+    - _Cutoff: 0.5
+    - _MirrorU: 1
+    - _RimPower: 3.2
+    - _Smoothness: 0.15
+    - _SoftFill: 0.6
+    - _SwayAmp: 0.3
+    - _SwayScale: 1
+    - _Translucency: 0.22
+    m_Colors:
+    - _KeyWarm: {r: 1.06, g: 1, b: 0.92, a: 1}
+    - _RimColor: {r: 0.1, g: 0.09, b: 0.08, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

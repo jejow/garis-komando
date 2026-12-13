@@ -1,0 +1,82 @@
+{
+ "what": "end-title lights = Unity directional lights (URP). Blender sun strength S (W/m2) lights a white Lambert surface to S/pi; URP lights it to intensity x NdotL, so Unity intensity = S / pi (calibrated in tools\\light_check.py). transform.rotation = Quaternion.LookRotation(forward, Vector3.up). Colours are linear RGB = Unity Color (sRGB hex given too). Values are for the Standard / Tonemapping None look of the previews; see README for Neutral.",
+ "lights": {
+  "key": {
+   "blender_sun_strength": 2.85,
+   "unity_intensity": 0.907,
+   "unity_forward": [
+    0.3319,
+    -0.2419,
+    0.9118
+   ],
+   "azimuth_from_front_towards_camera_side_deg": 20.0,
+   "elevation_deg": 14.0,
+   "colour_linear": [
+    1.0,
+    0.95,
+    0.88
+   ],
+   "colour_srgb_hex": "#FFF9F1",
+   "soft_angle_deg": 9.0,
+   "shadows": "Soft",
+   "unity_euler_xyz_deg_approx": [
+    24.2,
+    -0.0,
+    0.0
+   ]
+  },
+  "rim": {
+   "blender_sun_strength": 2.4,
+   "unity_intensity": 0.764,
+   "unity_forward": [
+    0.1447,
+    -0.829,
+    -0.5401
+   ],
+   "azimuth_from_front_towards_camera_side_deg": 165.0,
+   "elevation_deg": 56.0,
+   "colour_linear": [
+    0.75,
+    0.84,
+    1.0
+   ],
+   "colour_srgb_hex": "#E1ECFF",
+   "soft_angle_deg": 3.0,
+   "shadows": "None",
+   "unity_euler_xyz_deg_approx": [
+    122.7,
+    -0.0,
+    0.0
+   ]
+  },
+  "fill": {
+   "blender_sun_strength": 1.4,
+   "unity_intensity": 0.446,
+   "unity_forward": [
+    -0.5064,
+    -0.4695,
+    0.7233
+   ],
+   "azimuth_from_front_towards_camera_side_deg": -35.0,
+   "elevation_deg": 28.0,
+   "colour_linear": [
+    0.8,
+    0.84,
+    0.95
+   ],
+   "colour_srgb_hex": "#E7ECF9",
+   "soft_angle_deg": 20.0,
+   "shadows": "None",
+   "unity_euler_xyz_deg_approx": [
+    43.7,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "floor": {
+  "albedo_srgb_hex": "#2E2419",
+  "fade": "full colour inside an ellipse of radius 2 m (x scaled 1.50) around Unity (0, 0, 1.0), smoothstep to the page colour (black) at 13 m",
+  "mask_png": "exports\\textures\\GARISKOMANDO_EndTitle_FloorFade.png (on a 60 x 60 m plane centred at Unity (0, 0, 1))"
+ }
+}

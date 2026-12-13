@@ -1,0 +1,895 @@
+{
+ "level": "L17",
+ "note": "existing = DEC_*lamp* props of the environment export (NightLights finds them by name); lamps = new posts (x, z world m, yaw deg: the arm points that way), cloned from the level lampTemplate prop.",
+ "existing": [
+  {
+   "name": "DEC_round13_warm_street_lamp_086",
+   "type": "round13_warm_street_lamp",
+   "x": 102.0,
+   "z": -49.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_087",
+   "type": "round13_warm_street_lamp",
+   "x": 118.0,
+   "z": -49.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_088",
+   "type": "round13_warm_street_lamp",
+   "x": 102.0,
+   "z": -61.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_089",
+   "type": "round13_warm_street_lamp",
+   "x": 118.0,
+   "z": -61.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_090",
+   "type": "round13_warm_street_lamp",
+   "x": 102.0,
+   "z": -73.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_091",
+   "type": "round13_warm_street_lamp",
+   "x": 118.0,
+   "z": -73.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_092",
+   "type": "round13_warm_street_lamp",
+   "x": 102.0,
+   "z": -85.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_093",
+   "type": "round13_warm_street_lamp",
+   "x": 118.0,
+   "z": -85.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_094",
+   "type": "round13_warm_street_lamp",
+   "x": 102.0,
+   "z": -121.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_095",
+   "type": "round13_warm_street_lamp",
+   "x": 118.0,
+   "z": -121.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_096",
+   "type": "round13_warm_street_lamp",
+   "x": 102.0,
+   "z": -133.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_097",
+   "type": "round13_warm_street_lamp",
+   "x": 118.0,
+   "z": -133.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_098",
+   "type": "round13_warm_street_lamp",
+   "x": 102.0,
+   "z": -145.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_099",
+   "type": "round13_warm_street_lamp",
+   "x": 118.0,
+   "z": -145.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_100",
+   "type": "round13_warm_street_lamp",
+   "x": 102.0,
+   "z": -157.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_101",
+   "type": "round13_warm_street_lamp",
+   "x": 118.0,
+   "z": -157.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_102",
+   "type": "round13_warm_street_lamp",
+   "x": 35.0,
+   "z": -161.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_103",
+   "type": "round13_warm_street_lamp",
+   "x": 67.0,
+   "z": -161.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_104",
+   "type": "round13_warm_street_lamp",
+   "x": 106.0,
+   "z": -181.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_105",
+   "type": "round13_warm_street_lamp",
+   "x": 114.0,
+   "z": -181.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_106",
+   "type": "round13_warm_street_lamp",
+   "x": 106.0,
+   "z": -203.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_107",
+   "type": "round13_warm_street_lamp",
+   "x": 114.0,
+   "z": -203.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_108",
+   "type": "round13_warm_street_lamp",
+   "x": 106.0,
+   "z": -219.0
+  },
+  {
+   "name": "DEC_round13_warm_street_lamp_109",
+   "type": "round13_warm_street_lamp",
+   "x": 114.0,
+   "z": -219.0
+  }
+ ],
+ "lamps": [
+  {
+   "id": "n000",
+   "x": 44.45,
+   "z": -77.0,
+   "yaw": -90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n001",
+   "x": 44.45,
+   "z": -117.0,
+   "yaw": -90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n002",
+   "x": 50.45,
+   "z": -145.0,
+   "yaw": -90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n003",
+   "x": 92.45,
+   "z": -35.0,
+   "yaw": -90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n004",
+   "x": 92.45,
+   "z": -79.0,
+   "yaw": -90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n005",
+   "x": 96.35,
+   "z": -167,
+   "yaw": -90.0,
+   "kind": "street",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n006",
+   "x": 92.45,
+   "z": -189.0,
+   "yaw": -90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n007",
+   "x": 92.45,
+   "z": -211.0,
+   "yaw": -90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n008",
+   "x": 136.35,
+   "z": -38.35,
+   "yaw": -90.0,
+   "kind": "street",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n009",
+   "x": 132.45,
+   "z": -57.0,
+   "yaw": -90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n010",
+   "x": 136.35,
+   "z": -79,
+   "yaw": -90.0,
+   "kind": "street",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n011",
+   "x": 136.35,
+   "z": -124.35,
+   "yaw": -90.0,
+   "kind": "street",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n012",
+   "x": 132.45,
+   "z": -145.0,
+   "yaw": -90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n013",
+   "x": 136.35,
+   "z": -167,
+   "yaw": -90.0,
+   "kind": "street",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n014",
+   "x": 132.45,
+   "z": -189.0,
+   "yaw": -90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n015",
+   "x": 132.45,
+   "z": -211.0,
+   "yaw": -90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n016",
+   "x": 178.35,
+   "z": -34.35,
+   "yaw": -90.0,
+   "kind": "street",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n017",
+   "x": 174.45,
+   "z": -51.0,
+   "yaw": -90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n018",
+   "x": 174.45,
+   "z": -123.0,
+   "yaw": -90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n019",
+   "x": 174.45,
+   "z": -145.0,
+   "yaw": -90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n020",
+   "x": 45.0,
+   "z": -25.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n021",
+   "x": 67.0,
+   "z": -25.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n022",
+   "x": 111,
+   "z": -21.65,
+   "yaw": 180.0,
+   "kind": "street",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n023",
+   "x": 155.0,
+   "z": -25.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n024",
+   "x": 29.0,
+   "z": -97.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n025",
+   "x": 45.0,
+   "z": -97.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n027",
+   "x": 111,
+   "z": -93.65,
+   "yaw": 180.0,
+   "kind": "street",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n028",
+   "x": 133.0,
+   "z": -97.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n029",
+   "x": 155.0,
+   "z": -97.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n030",
+   "x": 177.0,
+   "z": -97.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n031",
+   "x": 29.0,
+   "z": -147.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n033",
+   "x": 155.0,
+   "z": -147.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n034",
+   "x": 67.0,
+   "z": -189.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n035",
+   "x": 121.0,
+   "z": -189.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n036",
+   "x": 155.0,
+   "z": -189.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n037",
+   "x": 67.0,
+   "z": -229.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n038",
+   "x": 93.0,
+   "z": -229.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n039",
+   "x": 121.0,
+   "z": -229.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n040",
+   "x": 133.0,
+   "z": -229.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n041",
+   "x": 155.0,
+   "z": -229.55,
+   "yaw": 180.0,
+   "kind": "street"
+  },
+  {
+   "id": "n042",
+   "x": 17.0,
+   "z": -30.45,
+   "yaw": 0.0,
+   "kind": "street"
+  },
+  {
+   "id": "n043",
+   "x": 79,
+   "z": -34.35,
+   "yaw": 0.0,
+   "kind": "street",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n044",
+   "x": 145,
+   "z": -34.35,
+   "yaw": 0.0,
+   "kind": "street",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n045",
+   "x": 189,
+   "z": -34.35,
+   "yaw": 0.0,
+   "kind": "street",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n046",
+   "x": 57.0,
+   "z": -102.45,
+   "yaw": 0.0,
+   "kind": "street"
+  },
+  {
+   "id": "n047",
+   "x": 79.0,
+   "z": -102.45,
+   "yaw": 0.0,
+   "kind": "street"
+  },
+  {
+   "id": "n048",
+   "x": 104.35,
+   "z": -106.35,
+   "yaw": 0.0,
+   "kind": "street",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n049",
+   "x": 123.0,
+   "z": -102.45,
+   "yaw": 0.0,
+   "kind": "street"
+  },
+  {
+   "id": "n050",
+   "x": 145,
+   "z": -106.35,
+   "yaw": 0.0,
+   "kind": "street",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n051",
+   "x": 167.0,
+   "z": -102.45,
+   "yaw": 0.0,
+   "kind": "street"
+  },
+  {
+   "id": "n052",
+   "x": 189.0,
+   "z": -102.45,
+   "yaw": 0.0,
+   "kind": "street"
+  },
+  {
+   "id": "n053",
+   "x": 79.0,
+   "z": -152.45,
+   "yaw": 0.0,
+   "kind": "street"
+  },
+  {
+   "id": "n054",
+   "x": 145.0,
+   "z": -152.45,
+   "yaw": 0.0,
+   "kind": "street"
+  },
+  {
+   "id": "n055",
+   "x": 189.0,
+   "z": -152.45,
+   "yaw": 0.0,
+   "kind": "street"
+  },
+  {
+   "id": "n056",
+   "x": 57.0,
+   "z": -234.45,
+   "yaw": 0.0,
+   "kind": "street"
+  },
+  {
+   "id": "n057",
+   "x": 79.0,
+   "z": -234.45,
+   "yaw": 0.0,
+   "kind": "street"
+  },
+  {
+   "id": "n058",
+   "x": 145.0,
+   "z": -234.45,
+   "yaw": 0.0,
+   "kind": "street"
+  },
+  {
+   "id": "n059",
+   "x": 41.65,
+   "z": -134.35,
+   "yaw": 90.0,
+   "kind": "street",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n060",
+   "x": 87.55,
+   "z": -45.0,
+   "yaw": 90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n061",
+   "x": 87.55,
+   "z": -67.0,
+   "yaw": 90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n062",
+   "x": 87.55,
+   "z": -89.0,
+   "yaw": 90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n063",
+   "x": 87.55,
+   "z": -111.0,
+   "yaw": 90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n064",
+   "x": 87.55,
+   "z": -133.0,
+   "yaw": 90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n065",
+   "x": 87.55,
+   "z": -177.0,
+   "yaw": 90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n066",
+   "x": 83.65,
+   "z": -199,
+   "yaw": 90.0,
+   "kind": "street",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n067",
+   "x": 127.55,
+   "z": -67.0,
+   "yaw": 90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n068",
+   "x": 127.55,
+   "z": -177.0,
+   "yaw": 90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n069",
+   "x": 127.55,
+   "z": -199.0,
+   "yaw": 90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n070",
+   "x": 169.55,
+   "z": -133.0,
+   "yaw": 90.0,
+   "kind": "street"
+  },
+  {
+   "id": "n071",
+   "x": 53,
+   "z": -171.65,
+   "yaw": 0.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n072",
+   "x": 185.65,
+   "z": -223,
+   "yaw": -90.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n073",
+   "x": 33,
+   "z": -226.35,
+   "yaw": 180.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n074",
+   "x": 149,
+   "z": -171.65,
+   "yaw": 0.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n075",
+   "x": 177,
+   "z": -162.35,
+   "yaw": 180.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n076",
+   "x": 210.35,
+   "z": -161,
+   "yaw": 180.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n077",
+   "x": 161,
+   "z": -162.35,
+   "yaw": 180.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n078",
+   "x": 172.35,
+   "z": -207,
+   "yaw": 90.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n079",
+   "x": 33,
+   "z": -207.65,
+   "yaw": 0.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n080",
+   "x": 17,
+   "z": -162.35,
+   "yaw": 180.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n081",
+   "x": 47,
+   "z": -202.35,
+   "yaw": 180.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n082",
+   "x": 175,
+   "z": -183.65,
+   "yaw": 0.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n083",
+   "x": 199,
+   "z": -207.65,
+   "yaw": 0.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n084",
+   "x": 167,
+   "z": -240.35,
+   "yaw": 180.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n085",
+   "x": 41.65,
+   "z": -187,
+   "yaw": -90.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n086",
+   "x": 173,
+   "z": -226.35,
+   "yaw": 180.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n087",
+   "x": 167,
+   "z": -171.65,
+   "yaw": 0.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n088",
+   "x": 67,
+   "z": -173.65,
+   "yaw": 0.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n089",
+   "x": 47,
+   "z": -226.35,
+   "yaw": 180.0,
+   "kind": "quay",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n090",
+   "x": 93.0,
+   "z": -17.0,
+   "yaw": 136.3,
+   "kind": "carpark"
+  },
+  {
+   "id": "n091",
+   "x": 102.35,
+   "z": -19.65,
+   "yaw": 242.0,
+   "kind": "carpark",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n092",
+   "x": 117.65,
+   "z": -17,
+   "yaw": 267.9,
+   "kind": "carpark",
+   "note": "moved onto the edge of the next obstacle tile (out of the unit lane)"
+  },
+  {
+   "id": "n093",
+   "x": 127.4,
+   "z": -23.0,
+   "yaw": 258.9,
+   "kind": "carpark"
+  },
+  {
+   "id": "n094",
+   "x": 25.0,
+   "z": -67.0,
+   "yaw": 99.0,
+   "kind": "carpark"
+  },
+  {
+   "id": "n095",
+   "x": 25.0,
+   "z": -107.0,
+   "yaw": 135.8,
+   "kind": "carpark"
+  },
+  {
+   "id": "n096",
+   "x": 37.0,
+   "z": -107.0,
+   "yaw": 339.4,
+   "kind": "carpark"
+  },
+  {
+   "id": "n097",
+   "x": 179.0,
+   "z": -113.0,
+   "yaw": 62.9,
+   "kind": "carpark"
+  },
+  {
+   "id": "n098",
+   "x": 25.0,
+   "z": -119.0,
+   "yaw": 110.7,
+   "kind": "carpark"
+  },
+  {
+   "id": "n099",
+   "x": 69.0,
+   "z": -199.4,
+   "yaw": 337.1,
+   "kind": "carpark"
+  },
+  {
+   "id": "n100",
+   "x": 151.0,
+   "z": -205.0,
+   "yaw": 251.3,
+   "kind": "carpark"
+  },
+  {
+   "id": "n101",
+   "x": 69.0,
+   "z": -219.0,
+   "yaw": 248.5,
+   "kind": "carpark"
+  },
+  {
+   "id": "n102",
+   "x": 145.0,
+   "z": -219.0,
+   "yaw": 30.6,
+   "kind": "carpark"
+  }
+ ]
+}

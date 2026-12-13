@@ -1,0 +1,60 @@
+# mix trims (OzMixProbe L02: before, refine, 2 after passes averaged): dB on top of every existing gain
+# ca <CombatAudio key> <dB> / ad <AudioDirector id or prefix*> <dB>   (OzMixTrim; voices, UI and music are never trimmed)
+# order on screen (dB vs the Alan order line): nuke / collapse / fort booms / vehicle deaths -1..-5 > MLRS / rocket blasts -5..-7 > shells -7..-8
+#   > launches and shots -7..-12 (laser = rocket = Electrobot) > small arms -10..-14 > whooshes -12..-15 > impacts / debris -14..-18 > foley -16..-20
+# explosions
+ca explosion -1.5
+ca tank_impact +1.0
+ca heavy -3.0
+ca vdeath -0.5
+ca collapse -2.5
+ca fortboom -0.5
+ca nuke +2.0
+# cannons and launches (the heavy tank / howitzer / fort gun / Tough rocket / Electrobot sat at or over the voice)
+ca tankshot -4.5
+ca heavyshot -9.5
+ca gunshot -7.5
+ca cannon -12.0
+ca fortgun -9.5
+ca rocket -5.0
+ca mech_rocket -5.0
+ca launch -9.0
+ca mc_rocket -4.0
+ad wpn_electro_fire -10.0
+# beams, flame and small arms (the laser sat 10 dB under the rocket launch)
+ca laser +1.5
+ca sniper +2.0
+ad wpn_pyro_flame_* +3.5
+ca mg +4.5
+ca burst +3.0
+ca rifle +1.5
+ca bolt -4.0
+# whooshes: under their launch and impact
+ca rocket_flight -13.0
+ca shell_whoosh -2.0
+ca mech_flight -6.0
+ca shell_whistle -15.0
+# impacts and debris
+ca rocket_armor -2.0
+ca laser_hit +0.0
+ad imp_electro_hit -10.0
+ca ricochet +3.0
+ca metal_ping -6.5
+ca debris -5.5
+ca rock -6.0
+# engines, doors, footsteps, critters: under the fight
+ca engine_loop -8.0
+ad bld_door_* -3.0
+ad rob_step_* -6.5
+ad critter_* -10.0
+# building machinery: under the fight
+ad bld_factory_hum -4.0
+ad bld_vehicle_factory_hum -4.0
+ad bld_factory_exhaust -3.0
+ad bld_factory_vent -3.0
+ad bld_radar_loop -3.0
+ad bld_radar_loop_enemy -3.0
+ad bld_radar_ping -3.0
+ad bld_repair_work -3.0
+ad bld_repair_hoist -3.0
+ad veh_crane_work -3.0

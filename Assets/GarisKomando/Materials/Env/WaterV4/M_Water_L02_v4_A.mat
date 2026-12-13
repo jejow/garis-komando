@@ -1,0 +1,177 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!21 &2100000
+Material:
+  serializedVersion: 8
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: M_Water_L02_v4_A
+  m_Shader: {fileID: 4800000, guid: 6c63d532134a4543a1a9c82e96304bab, type: 3}
+  m_Parent: {fileID: 0}
+  m_ModifiedSerializedProperties: 0
+  m_ValidKeywords:
+  - _WATER_BEDMAP
+  - _WATER_BED_DETAIL
+  - _WATER_FLOWMAP
+  m_InvalidKeywords: []
+  m_LightmapFlags: 4
+  m_EnableInstancingVariants: 0
+  m_DoubleSidedGI: 0
+  m_CustomRenderQueue: -1
+  stringTagMap: {}
+  disabledShaderPasses: []
+  m_LockedProperties: 
+  m_SavedProperties:
+    serializedVersion: 3
+    m_TexEnvs:
+    - _BedAlbedo:
+        m_Texture: {fileID: 2800000, guid: 2f55d80fef3b4d90aff2514437c03886, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BedMap:
+        m_Texture: {fileID: 2800000, guid: b83392bfaa7b4cd3940b6d2a1e51afc6, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _BedNormal:
+        m_Texture: {fileID: 2800000, guid: 2046c4a7298a477eadf0438fbcc37fc9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Decals:
+        m_Texture: {fileID: 2800000, guid: 459bcd7f9ba2472a95ac0474023a4343, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _DecalsN:
+        m_Texture: {fileID: 2800000, guid: f6bf14afd10e452f84ebc1696e9c2cff, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _FlowMap:
+        m_Texture: {fileID: 2800000, guid: f4f1edd3d4e25e3580e76a65ed128d55, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _NoiseTex:
+        m_Texture: {fileID: 2800000, guid: 0686a6cc1a0d4d3ab150a884b95bdccf, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RippleNormal:
+        m_Texture: {fileID: 2800000, guid: 56535689bfdd46c7b6c57255bb46bd24, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    m_Ints: []
+    m_Floats:
+    - _AddLightStrength: 1
+    - _AdditionalLights: 1
+    - _AmbientStrength: 0.6
+    - _BandBreakup: 0.5
+    - _BandOpacity: 0.95
+    - _BandReach: 1.1
+    - _BandSpacing: 0.45
+    - _BandSpeed: 0.22
+    - _BandTailM: 0.08
+    - _BandWidthM: 0.11
+    - _BandWobble: 0.35
+    - _BedBlendDepth: 0.3
+    - _BedDetail: 1
+    - _BedDetailOn: 1
+    - _BedRelief: 1
+    - _BedTile: 6
+    - _BedTintDepth: 0.5
+    - _BedTintGain: 1
+    - _BedTintMaxLum: 1
+    - _CausticsCurl: 0.9
+    - _CausticsFadeIn: 0.06
+    - _CausticsFadeOut: 1
+    - _CausticsGlow: 0.25
+    - _CausticsMorph: 0.6
+    - _CausticsPatch: 8
+    - _CausticsScale: 1.7
+    - _CausticsSpeed: 0.12
+    - _CausticsStrength: 0.3
+    - _CausticsSurface: 0
+    - _CausticsWarp: 0.12
+    - _CausticsWidth: 0.04
+    - _ChannelDepth: 0.85
+    - _Clarity: 0.343
+    - _DecalCell: 2.4
+    - _DecalShadow: 0.5
+    - _DecalSize: 2.2
+    - _DeepDepth: 1.2
+    - _DeepPatch: 0.5
+    - _DeepPatchScale: 2.2
+    - _DuskDarken: 0.75
+    - _EdgeFade: 0.012
+    - _FallbackDepth: 0.7
+    - _FlowCycle: 6
+    - _FlowDirection: 90
+    - _FoamBright: 1
+    - _FoamGapScale: 8
+    - _FoamLace: 0.55
+    - _FoamLineGaps: 0.4
+    - _FoamLineM: 0.13
+    - _FoamScale: 1.6
+    - _FoamScallop: 0.5
+    - _FresnelPower: 4
+    - _LapSpeed: 1.3
+    - _LightNeutral: 0.85
+    - _MidDepth: 0.45
+    - _NightDarken: 0.5
+    - _NightDesaturate: 0.7
+    - _NoDepth: 0
+    - _NoOpaque: 0
+    - _ObjectFoam: 0.16
+    - _ObjectRing: 0.22
+    - _OpacityMax: 0.97
+    - _PebbleDensity: 0.04
+    - _ReflectionF0: 0.05
+    - _ReflectionStrength: 0.45
+    - _Refraction: 0.12
+    - _RippleScaleA: 4.5
+    - _RippleScaleB: 1.9
+    - _RippleSpeed: 0.22
+    - _RippleStrengthA: 0.55
+    - _RippleStrengthB: 0.5
+    - _RockDensity: 0.16
+    - _ShadowStrength: 0.7
+    - _SheenBlur: 0.8
+    - _SheenFadeHeight: 160
+    - _SheenIntensity: 0.012
+    - _SheenPatchCover: 0.55
+    - _SheenPatchScale: 10
+    - _SheenScale: 5
+    - _SheenSlope: 1
+    - _SheenSoftness: 0.06
+    - _SheenThreshold: 0.075
+    - _SheenWindAngle: 35
+    - _ShelfScale: 0.3
+    - _ShelfWidth: 1.2
+    - _SurfaceNoise: 0.06
+    - _SurfaceNoiseScale: 7
+    - _TerraceLip: 0.06
+    - _TerraceReach: 2.4
+    - _TerraceRelief: 0.6
+    - _TerraceSpacing: 0.55
+    - _TerraceWobble: 0.6
+    - _TerraceWobbleScale: 3.5
+    - _UseBedMap: 1
+    - _UseFlowMap: 1
+    - _WeedDensity: 0.08
+    - _WeedSway: 0.5
+    m_Colors:
+    - _Absorption: {r: 2.276, g: 0.517, b: 0.362, a: 0}
+    - _BedEncode: {r: 1.2, g: -2, b: 6, a: -1.6}
+    - _BedEncodeY: {r: 2.2, g: 0, b: 0, a: 0}
+    - _BedRect: {r: -24, g: -204, b: 192, a: 228}
+    - _BedSandColor: {r: 1, g: 1, b: 1, a: 1}
+    - _BedSiltColor: {r: 0.62, g: 0.72, b: 0.72, a: 1}
+    - _BedTint: {r: 0.485, g: 0.948, b: 0.7516, a: 1}
+    - _BedTintShallow: {r: 0.7139, g: 0.9732, b: 0.9321, a: 1}
+    - _DeepColor: {r: 0.2556, g: 0.434, b: 0.5405, a: 1}
+    - _DeepPatchColor: {r: 0.184, g: 0.3125, b: 0.3892, a: 1}
+    - _FlowRect: {r: -24, g: -204, b: 192, a: 228}
+    - _FoamColor: {r: 0.84, g: 0.87, b: 0.84, a: 0.92}
+    - _MidColor: {r: 0.3476, g: 0.5579, b: 0.6092, a: 1}
+    - _ShallowColor: {r: 0.1876, g: 0.7056, b: 0.7388, a: 1}
+    - _SkyColor: {r: 0.88, g: 0.95, b: 1, a: 1}
+  m_BuildTextureStacks: []
+  m_AllowLocking: 1

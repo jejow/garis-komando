@@ -1,0 +1,2984 @@
+{
+"clips": [
+{
+"n": "legacy-nuclear-launch",
+"l": -16.6
+},
+{
+"n": "legacy-nuke",
+"l": -9.3
+},
+{
+"n": "atom-repair-wrench",
+"l": -19.9
+},
+{
+"n": "building-collapse-20260909",
+"l": -11.8
+},
+{
+"n": "building-destruction-2",
+"l": -8.4
+},
+{
+"n": "building-settle-20260909",
+"l": -10.4
+},
+{
+"n": "cannon-2",
+"l": -13.5
+},
+{
+"n": "cannon",
+"l": -15.2
+},
+{
+"n": "death-2",
+"l": -14.6
+},
+{
+"n": "death",
+"l": -15.2
+},
+{
+"n": "demo-flyby-whoosh",
+"l": -14.7
+},
+{
+"n": "electro-zip-2",
+"l": -16.7
+},
+{
+"n": "electro-zip-3",
+"l": -12.6
+},
+{
+"n": "enter",
+"l": -23.6
+},
+{
+"n": "exit",
+"l": -18.2
+},
+{
+"n": "explosion-heavy-2",
+"l": -13.9
+},
+{
+"n": "explosion-v1-20260909",
+"l": -14.8
+},
+{
+"n": "explosion-v2-20260909",
+"l": -19.1
+},
+{
+"n": "explosion-v3-20260909",
+"l": -20.6
+},
+{
+"n": "explosion",
+"l": -16.7
+},
+{
+"n": "final-buggy-gun-a",
+"l": -17.5
+},
+{
+"n": "final-buggy-gun-b",
+"l": -18.1
+},
+{
+"n": "final-metal-land-a",
+"l": -15.0
+},
+{
+"n": "final-metal-land-b",
+"l": -17.1
+},
+{
+"n": "final-metal-land-c",
+"l": -14.1
+},
+{
+"n": "flag-capture-1",
+"l": -19.5
+},
+{
+"n": "flag-capture-2",
+"l": -15.8
+},
+{
+"n": "flame_loop1",
+"l": -17.9
+},
+{
+"n": "flame_loop2",
+"l": -18.0
+},
+{
+"n": "grenade-throw-2",
+"l": -14.4
+},
+{
+"n": "grenade",
+"l": -14.4
+},
+{
+"n": "heavy-tank-1",
+"l": -8.8
+},
+{
+"n": "heavy-tank-2",
+"l": -10.2
+},
+{
+"n": "heavy-tank-3",
+"l": -8.9
+},
+{
+"n": "heavy-tank-4",
+"l": -11.4
+},
+{
+"n": "heavy-tank-5",
+"l": -9.4
+},
+{
+"n": "heavy",
+"l": -13.5
+},
+{
+"n": "impact-1",
+"l": -17.2
+},
+{
+"n": "impact-2",
+"l": -13.6
+},
+{
+"n": "landing",
+"l": -19.3
+},
+{
+"n": "laser-hit-zap-1",
+"l": -13.6
+},
+{
+"n": "laser-hit-zap-2",
+"l": -11.5
+},
+{
+"n": "laser-impact-electric-a",
+"l": -19.9
+},
+{
+"n": "laser-impact-electric-b",
+"l": -18.9
+},
+{
+"n": "mech-rocket-2",
+"l": -14.1
+},
+{
+"n": "mech-servo-1",
+"l": -21.7
+},
+{
+"n": "mech-servo-2",
+"l": -11.5
+},
+{
+"n": "mlrs-launch-v1-20260909",
+"l": -14.0
+},
+{
+"n": "mlrs-launch-v2-20260909",
+"l": -19.7
+},
+{
+"n": "mlrs-launch-v3-20260909",
+"l": -7.0
+},
+{
+"n": "nuke-descent-20260909",
+"l": -8.7
+},
+{
+"n": "legacy-sniper",
+"l": -14.9
+},
+{
+"n": "rocket-2",
+"l": -8.3
+},
+{
+"n": "rocket-blast-sep11",
+"l": -19.4
+},
+{
+"n": "rocket",
+"l": -7.0
+},
+{
+"n": "sd_air_brake",
+"l": -12.6
+},
+{
+"n": "sd_alarm_klaxon",
+"l": -17.9
+},
+{
+"n": "sd_apc_ramp",
+"l": -20.9
+},
+{
+"n": "sd_body_splash_a",
+"l": -18.6
+},
+{
+"n": "sd_body_splash_b",
+"l": -21.9
+},
+{
+"n": "sd_body_splash_x_a",
+"l": -16.9
+},
+{
+"n": "sd_body_splash_x_b",
+"l": -22.6
+},
+{
+"n": "sd_bridge_collapse_steel_a",
+"l": -17.0
+},
+{
+"n": "sd_bridge_collapse_steel_b",
+"l": -15.1
+},
+{
+"n": "sd_bridge_rebuild_a",
+"l": -16.3
+},
+{
+"n": "sd_bridge_rebuild_b",
+"l": -17.5
+},
+{
+"n": "sd_building_rebuild",
+"l": -20.6
+},
+{
+"n": "sd_building_rebuild_long_a",
+"l": -16.6
+},
+{
+"n": "sd_building_rebuild_long_b",
+"l": -19.4
+},
+{
+"n": "sd_cannon_deploy",
+"l": -20.1
+},
+{
+"n": "sd_casings_tinkle_a",
+"l": -22.1
+},
+{
+"n": "sd_casings_tinkle_b",
+"l": -22.2
+},
+{
+"n": "sd_crane_arm_hydraulic",
+"l": -12.9
+},
+{
+"n": "sd_crane_repair_a",
+"l": -15.4
+},
+{
+"n": "sd_crane_repair_b",
+"l": -16.4
+},
+{
+"n": "sd_crate_pickup",
+"l": -21.1
+},
+{
+"n": "sd_debris_plop_small_a",
+"l": -22.7
+},
+{
+"n": "sd_debris_plop_small_b",
+"l": -22.4
+},
+{
+"n": "sd_debris_plop_small_c",
+"l": -24.3
+},
+{
+"n": "sd_debris_rain_a",
+"l": -17.5
+},
+{
+"n": "sd_debris_rain_b",
+"l": -20.9
+},
+{
+"n": "sd_debris_splash_a",
+"l": -22.3
+},
+{
+"n": "sd_debris_splash_b",
+"l": -17.7
+},
+{
+"n": "sd_debris_wood_a",
+"l": -23.4
+},
+{
+"n": "sd_debris_wood_b",
+"l": -23.1
+},
+{
+"n": "sd_debris_wood_c",
+"l": -21.0
+},
+{
+"n": "sd_door_blast_close_a",
+"l": -16.4
+},
+{
+"n": "sd_door_blast_close_b",
+"l": -15.5
+},
+{
+"n": "sd_door_blast_open_a",
+"l": -21.4
+},
+{
+"n": "sd_door_blast_open_b",
+"l": -24.7
+},
+{
+"n": "sd_door_close",
+"l": -16.5
+},
+{
+"n": "sd_engine_heavy_drive",
+"l": -18.0
+},
+{
+"n": "sd_engine_heavy_idle",
+"l": -18.0
+},
+{
+"n": "sd_engine_jeep_drive",
+"l": -18.0
+},
+{
+"n": "sd_engine_jeep_idle",
+"l": -18.0
+},
+{
+"n": "sd_engine_shutdown_a",
+"l": -17.0
+},
+{
+"n": "sd_engine_shutdown_b",
+"l": -12.0
+},
+{
+"n": "sd_engine_tank_drive",
+"l": -18.0
+},
+{
+"n": "sd_engine_tank_idle",
+"l": -18.0
+},
+{
+"n": "sd_engine_truck_drive",
+"l": -18.0
+},
+{
+"n": "sd_engine_truck_idle",
+"l": -17.9
+},
+{
+"n": "sd_explosion_water_a",
+"l": -23.7
+},
+{
+"n": "sd_explosion_water_b",
+"l": -19.6
+},
+{
+"n": "sd_explosion_water_small_a",
+"l": -24.9
+},
+{
+"n": "sd_explosion_water_small_b",
+"l": -19.6
+},
+{
+"n": "sd_explosion_water_x_a",
+"l": -17.4
+},
+{
+"n": "sd_explosion_water_x_b",
+"l": -17.2
+},
+{
+"n": "sd_factory_airtool",
+"l": -12.0
+},
+{
+"n": "sd_factory_hum_loop",
+"l": -18.0
+},
+{
+"n": "sd_factory_press",
+"l": -16.0
+},
+{
+"n": "sd_fire_crackle_loop",
+"l": -18.8
+},
+{
+"n": "sd_flag_flap_loop",
+"l": -17.9
+},
+{
+"n": "sd_flag_raise_a",
+"l": -14.6
+},
+{
+"n": "sd_flag_raise_b",
+"l": -16.4
+},
+{
+"n": "sd_flame_stop",
+"l": -15.2
+},
+{
+"n": "sd_fort_gate_close_a",
+"l": -15.0
+},
+{
+"n": "sd_fort_gate_close_b",
+"l": -16.2
+},
+{
+"n": "sd_fort_gate_open_a",
+"l": -13.1
+},
+{
+"n": "sd_fort_gate_open_b",
+"l": -13.8
+},
+{
+"n": "sd_gatling_burst_a",
+"l": -10.0
+},
+{
+"n": "sd_gatling_burst_b",
+"l": -9.6
+},
+{
+"n": "sd_gatling_spindown",
+"l": -17.9
+},
+{
+"n": "sd_gatling_spinup",
+"l": -13.9
+},
+{
+"n": "sd_glass_shatter_a",
+"l": -15.4
+},
+{
+"n": "sd_glass_shatter_b",
+"l": -15.8
+},
+{
+"n": "sd_grenade_pin_a",
+"l": -22.7
+},
+{
+"n": "sd_grenade_pin_b",
+"l": -18.7
+},
+{
+"n": "sd_grenade_plop_a",
+"l": -21.5
+},
+{
+"n": "sd_grenade_plop_b",
+"l": -23.0
+},
+{
+"n": "sd_hatch_close_a",
+"l": -20.5
+},
+{
+"n": "sd_hatch_close_b",
+"l": -19.5
+},
+{
+"n": "sd_hoist_chain_a",
+"l": -16.6
+},
+{
+"n": "sd_hoist_chain_b",
+"l": -15.6
+},
+{
+"n": "sd_impact_bullet_sand_a",
+"l": -20.5
+},
+{
+"n": "sd_impact_bullet_sand_b",
+"l": -20.2
+},
+{
+"n": "sd_impact_bullet_sand_c",
+"l": -17.0
+},
+{
+"n": "sd_impact_bullet_sand_d",
+"l": -16.9
+},
+{
+"n": "sd_impact_bullet_stone_a",
+"l": -21.3
+},
+{
+"n": "sd_impact_bullet_stone_b",
+"l": -20.2
+},
+{
+"n": "sd_impact_bullet_stone_c",
+"l": -20.5
+},
+{
+"n": "sd_impact_bullet_stone_d",
+"l": -23.4
+},
+{
+"n": "sd_impact_bullet_water_a",
+"l": -20.3
+},
+{
+"n": "sd_impact_bullet_water_b",
+"l": -21.9
+},
+{
+"n": "sd_impact_bullet_water_c",
+"l": -17.0
+},
+{
+"n": "sd_impact_bullet_water_d",
+"l": -23.1
+},
+{
+"n": "sd_ladder_climb",
+"l": -19.7
+},
+{
+"n": "sd_lamp_fall_a",
+"l": -15.4
+},
+{
+"n": "sd_lamp_fall_b",
+"l": -15.6
+},
+{
+"n": "sd_lamp_glass_a",
+"l": -23.9
+},
+{
+"n": "sd_lamp_glass_b",
+"l": -17.9
+},
+{
+"n": "sd_lamp_spark_a",
+"l": -13.5
+},
+{
+"n": "sd_lamp_spark_b",
+"l": -11.3
+},
+{
+"n": "sd_lamp_spark_c",
+"l": -12.0
+},
+{
+"n": "sd_light_fizzle_a",
+"l": -19.5
+},
+{
+"n": "sd_light_fizzle_b",
+"l": -18.6
+},
+{
+"n": "sd_metal_creak_a",
+"l": -20.8
+},
+{
+"n": "sd_metal_creak_b",
+"l": -16.8
+},
+{
+"n": "sd_nuke_ear_ring",
+"l": -15.1
+},
+{
+"n": "sd_nuke_rumble_tail",
+"l": -14.7
+},
+{
+"n": "sd_nuke_shockwave",
+"l": -14.0
+},
+{
+"n": "sd_radar_dish_loop",
+"l": -17.8
+},
+{
+"n": "sd_radar_ping_a",
+"l": -13.5
+},
+{
+"n": "sd_radar_ping_b",
+"l": -17.1
+},
+{
+"n": "sd_radar_spindown",
+"l": -18.4
+},
+{
+"n": "sd_radar_spinup",
+"l": -13.1
+},
+{
+"n": "sd_ragdoll_clatter_a",
+"l": -17.4
+},
+{
+"n": "sd_ragdoll_clatter_b",
+"l": -18.3
+},
+{
+"n": "sd_ragdoll_clatter_c",
+"l": -16.4
+},
+{
+"n": "sd_ragdoll_clatter_d",
+"l": -16.8
+},
+{
+"n": "sd_robot_death_fizz_a",
+"l": -15.1
+},
+{
+"n": "sd_robot_death_fizz_b",
+"l": -15.9
+},
+{
+"n": "sd_robot_death_fizz_c",
+"l": -14.1
+},
+{
+"n": "sd_robot_melt",
+"l": -13.5
+},
+{
+"n": "sd_robot_servo_a",
+"l": -11.4
+},
+{
+"n": "sd_robot_servo_b",
+"l": -12.4
+},
+{
+"n": "sd_robot_servo_c",
+"l": -14.2
+},
+{
+"n": "sd_rock_chip_small_a",
+"l": -24.1
+},
+{
+"n": "sd_rock_chip_small_b",
+"l": -25.9
+},
+{
+"n": "sd_rock_chip_small_c",
+"l": -21.9
+},
+{
+"n": "sd_rock_chip_small_d",
+"l": -23.3
+},
+{
+"n": "sd_rock_crash_large_a",
+"l": -15.2
+},
+{
+"n": "sd_rock_crash_large_b",
+"l": -13.7
+},
+{
+"n": "sd_rock_crash_large_c",
+"l": -13.6
+},
+{
+"n": "sd_rock_crumble_medium_a",
+"l": -29.9
+},
+{
+"n": "sd_rock_crumble_medium_b",
+"l": -26.4
+},
+{
+"n": "sd_rock_crumble_medium_c",
+"l": -22.9
+},
+{
+"n": "sd_rock_settle_a",
+"l": -29.5
+},
+{
+"n": "sd_rock_settle_b",
+"l": -26.6
+},
+{
+"n": "sd_rocket_flight_loop",
+"l": -17.9
+},
+{
+"n": "sd_sandbag_burst_a",
+"l": -23.4
+},
+{
+"n": "sd_sandbag_burst_b",
+"l": -20.7
+},
+{
+"n": "sd_searchlight_on_a",
+"l": -20.6
+},
+{
+"n": "sd_searchlight_on_b",
+"l": -21.8
+},
+{
+"n": "sd_seat_thud_a",
+"l": -17.6
+},
+{
+"n": "sd_seat_thud_b",
+"l": -22.4
+},
+{
+"n": "sd_shell_whistle_a",
+"l": -6.3
+},
+{
+"n": "sd_shell_whistle_b",
+"l": -9.1
+},
+{
+"n": "sd_shutter_close_a",
+"l": -18.5
+},
+{
+"n": "sd_shutter_close_b",
+"l": -17.1
+},
+{
+"n": "sd_shutter_open_a",
+"l": -17.6
+},
+{
+"n": "sd_shutter_open_b",
+"l": -20.4
+},
+{
+"n": "sd_splash_enter_a",
+"l": -17.7
+},
+{
+"n": "sd_splash_enter_b",
+"l": -20.8
+},
+{
+"n": "sd_squad_march_concrete_loop",
+"l": -17.8
+},
+{
+"n": "sd_squad_march_sand_loop",
+"l": -18.0
+},
+{
+"n": "sd_step_robot_concrete_01",
+"l": -17.4
+},
+{
+"n": "sd_step_robot_concrete_02",
+"l": -19.9
+},
+{
+"n": "sd_step_robot_concrete_03",
+"l": -18.9
+},
+{
+"n": "sd_step_robot_concrete_04",
+"l": -21.7
+},
+{
+"n": "sd_step_robot_concrete_05",
+"l": -17.3
+},
+{
+"n": "sd_step_robot_concrete_06",
+"l": -18.2
+},
+{
+"n": "sd_step_robot_concrete_07",
+"l": -22.9
+},
+{
+"n": "sd_step_robot_concrete_08",
+"l": -21.8
+},
+{
+"n": "sd_step_robot_concrete_09",
+"l": -18.5
+},
+{
+"n": "sd_step_robot_concrete_10",
+"l": -21.9
+},
+{
+"n": "sd_step_robot_concrete_11",
+"l": -22.2
+},
+{
+"n": "sd_step_robot_concrete_12",
+"l": -23.0
+},
+{
+"n": "sd_step_robot_metal_01",
+"l": -14.4
+},
+{
+"n": "sd_step_robot_metal_02",
+"l": -12.9
+},
+{
+"n": "sd_step_robot_metal_03",
+"l": -19.9
+},
+{
+"n": "sd_step_robot_metal_04",
+"l": -12.4
+},
+{
+"n": "sd_step_robot_metal_05",
+"l": -12.2
+},
+{
+"n": "sd_step_robot_metal_06",
+"l": -13.2
+},
+{
+"n": "sd_step_robot_metal_07",
+"l": -20.9
+},
+{
+"n": "sd_step_robot_metal_08",
+"l": -18.8
+},
+{
+"n": "sd_step_robot_metal_09",
+"l": -22.1
+},
+{
+"n": "sd_step_robot_metal_10",
+"l": -17.3
+},
+{
+"n": "sd_step_robot_metal_11",
+"l": -24.4
+},
+{
+"n": "sd_step_robot_metal_12",
+"l": -17.9
+},
+{
+"n": "sd_step_robot_sand_01",
+"l": -17.4
+},
+{
+"n": "sd_step_robot_sand_02",
+"l": -16.8
+},
+{
+"n": "sd_step_robot_sand_03",
+"l": -18.1
+},
+{
+"n": "sd_step_robot_sand_04",
+"l": -15.0
+},
+{
+"n": "sd_step_robot_sand_05",
+"l": -13.9
+},
+{
+"n": "sd_step_robot_sand_06",
+"l": -15.4
+},
+{
+"n": "sd_step_robot_sand_07",
+"l": -17.1
+},
+{
+"n": "sd_step_robot_sand_08",
+"l": -17.4
+},
+{
+"n": "sd_step_robot_sand_x01",
+"l": -18.1
+},
+{
+"n": "sd_step_robot_sand_x02",
+"l": -15.6
+},
+{
+"n": "sd_step_robot_sand_x03",
+"l": -15.1
+},
+{
+"n": "sd_step_robot_sand_x04",
+"l": -13.3
+},
+{
+"n": "sd_step_robot_sand_x05",
+"l": -16.3
+},
+{
+"n": "sd_step_robot_sand_x06",
+"l": -19.3
+},
+{
+"n": "sd_step_robot_water_01",
+"l": -14.8
+},
+{
+"n": "sd_step_robot_water_02",
+"l": -20.5
+},
+{
+"n": "sd_step_robot_water_03",
+"l": -19.0
+},
+{
+"n": "sd_step_robot_water_04",
+"l": -17.2
+},
+{
+"n": "sd_step_robot_water_05",
+"l": -18.5
+},
+{
+"n": "sd_step_robot_water_06",
+"l": -22.4
+},
+{
+"n": "sd_step_robot_water_07",
+"l": -18.9
+},
+{
+"n": "sd_step_robot_water_08",
+"l": -17.4
+},
+{
+"n": "sd_step_robot_water_09",
+"l": -17.5
+},
+{
+"n": "sd_step_robot_water_10",
+"l": -18.7
+},
+{
+"n": "sd_step_robot_water_11",
+"l": -16.8
+},
+{
+"n": "sd_step_robot_water_12",
+"l": -21.3
+},
+{
+"n": "sd_step_robot_wood_01",
+"l": -22.4
+},
+{
+"n": "sd_step_robot_wood_02",
+"l": -22.6
+},
+{
+"n": "sd_step_robot_wood_03",
+"l": -23.8
+},
+{
+"n": "sd_step_robot_wood_04",
+"l": -22.3
+},
+{
+"n": "sd_step_robot_wood_05",
+"l": -24.7
+},
+{
+"n": "sd_step_robot_wood_06",
+"l": -21.8
+},
+{
+"n": "sd_step_robot_wood_07",
+"l": -20.9
+},
+{
+"n": "sd_step_robot_wood_08",
+"l": -22.4
+},
+{
+"n": "sd_step_robot_wood_09",
+"l": -17.0
+},
+{
+"n": "sd_step_robot_wood_10",
+"l": -19.6
+},
+{
+"n": "sd_step_robot_wood_11",
+"l": -21.3
+},
+{
+"n": "sd_step_robot_wood_12",
+"l": -20.6
+},
+{
+"n": "sd_structure_groan_a",
+"l": -13.4
+},
+{
+"n": "sd_structure_groan_b",
+"l": -16.5
+},
+{
+"n": "sd_suspension_creak_a",
+"l": -18.6
+},
+{
+"n": "sd_suspension_creak_b",
+"l": -20.0
+},
+{
+"n": "sd_suspension_creak_c",
+"l": -16.6
+},
+{
+"n": "sd_tank_breech_clank_a",
+"l": -22.7
+},
+{
+"n": "sd_tank_breech_clank_b",
+"l": -20.7
+},
+{
+"n": "sd_tracks_loop",
+"l": -17.9
+},
+{
+"n": "sd_tracks_squeal_a",
+"l": -10.1
+},
+{
+"n": "sd_tracks_squeal_b",
+"l": -14.7
+},
+{
+"n": "sd_turret_spin_whoosh",
+"l": -15.3
+},
+{
+"n": "sd_turret_traverse_loop",
+"l": -17.8
+},
+{
+"n": "sd_ui_alert",
+"l": -10.3
+},
+{
+"n": "sd_ui_click_a",
+"l": -18.0
+},
+{
+"n": "sd_ui_click_b",
+"l": -17.4
+},
+{
+"n": "sd_ui_click_c",
+"l": -19.4
+},
+{
+"n": "sd_ui_count_tick",
+"l": -11.3
+},
+{
+"n": "sd_ui_error_a",
+"l": -19.5
+},
+{
+"n": "sd_ui_error_b",
+"l": -13.8
+},
+{
+"n": "sd_ui_group_assign",
+"l": -15.8
+},
+{
+"n": "sd_ui_group_recall",
+"l": -7.8
+},
+{
+"n": "sd_ui_hover",
+"l": -11.4
+},
+{
+"n": "sd_ui_menu_start",
+"l": -9.9
+},
+{
+"n": "sd_ui_minimap_ping_a",
+"l": -13.6
+},
+{
+"n": "sd_ui_minimap_ping_b",
+"l": -10.3
+},
+{
+"n": "sd_ui_order_attack",
+"l": -12.6
+},
+{
+"n": "sd_ui_order_move",
+"l": -15.7
+},
+{
+"n": "sd_ui_panel_close",
+"l": -18.5
+},
+{
+"n": "sd_ui_panel_open",
+"l": -11.5
+},
+{
+"n": "sd_ui_pause",
+"l": -12.0
+},
+{
+"n": "sd_ui_queue_add_a",
+"l": -20.9
+},
+{
+"n": "sd_ui_queue_add_b",
+"l": -12.5
+},
+{
+"n": "sd_ui_queue_remove_a",
+"l": -16.7
+},
+{
+"n": "sd_ui_queue_remove_b",
+"l": -13.9
+},
+{
+"n": "sd_ui_rally",
+"l": -10.8
+},
+{
+"n": "sd_ui_resume",
+"l": -7.6
+},
+{
+"n": "sd_ui_slider_tick",
+"l": -13.2
+},
+{
+"n": "sd_ui_stamp",
+"l": -20.3
+},
+{
+"n": "sd_ui_tab_switch_a",
+"l": -22.6
+},
+{
+"n": "sd_ui_tab_switch_b",
+"l": -13.3
+},
+{
+"n": "sd_ui_toast_a",
+"l": -10.3
+},
+{
+"n": "sd_ui_toast_b",
+"l": -5.9
+},
+{
+"n": "sd_ui_toggle_off",
+"l": -19.1
+},
+{
+"n": "sd_ui_toggle_on",
+"l": -22.0
+},
+{
+"n": "sd_vehicle_plunge_a",
+"l": -18.0
+},
+{
+"n": "sd_vehicle_plunge_b",
+"l": -18.6
+},
+{
+"n": "sd_wade_loop_a",
+"l": -17.9
+},
+{
+"n": "sd_wade_loop_b",
+"l": -17.7
+},
+{
+"n": "sd_wheels_asphalt_loop",
+"l": -17.9
+},
+{
+"n": "sd_wheels_sand_loop",
+"l": -17.9
+},
+{
+"n": "sd_zone_flip_sweep",
+"l": -16.2
+},
+{
+"n": "sd_zone_lost_sweep",
+"l": -13.0
+},
+{
+"n": "sfx_Seaml_20260906_233100",
+"l": -17.9
+},
+{
+"n": "si_wade_loop",
+"l": -18.0
+},
+{
+"n": "stone-collapse",
+"l": -20.4
+},
+{
+"n": "tank-engine-2",
+"l": -9.8
+},
+{
+"n": "tank",
+"l": -11.3
+},
+{
+"n": "ui-arm-followup-20260909",
+"l": -18.2
+},
+{
+"n": "ui-cancel-followup-20260909",
+"l": -21.1
+},
+{
+"n": "ui-confirm-followup-20260909",
+"l": -19.1
+},
+{
+"n": "ui-select-followup-20260909",
+"l": -24.5
+},
+{
+"n": "v3-armor-ricochet-a",
+"l": -14.0
+},
+{
+"n": "v3-bomb-release-a",
+"l": -6.0
+},
+{
+"n": "v3-capture-raise",
+"l": -12.1
+},
+{
+"n": "v3-capture-start",
+"l": -13.5
+},
+{
+"n": "v3-collapse-large-a",
+"l": -11.8
+},
+{
+"n": "v3-collapse-large-b",
+"l": -9.6
+},
+{
+"n": "v3-collapse-medium-a",
+"l": -14.8
+},
+{
+"n": "v3-collapse-medium-b",
+"l": -21.0
+},
+{
+"n": "v3-collapse-small-a",
+"l": -22.6
+},
+{
+"n": "v3-collapse-small-b",
+"l": -19.3
+},
+{
+"n": "v3-engine-start-a",
+"l": -10.1
+},
+{
+"n": "v3-flag-success",
+"l": -15.6
+},
+{
+"n": "v3-grenade-bounce-a",
+"l": -15.9
+},
+{
+"n": "v3-napalm-ignite-a",
+"l": -9.2
+},
+{
+"n": "v3-ramp-whoosh",
+"l": -14.0
+},
+{
+"n": "v3-rifle-burst-a",
+"l": -10.3
+},
+{
+"n": "v3-rifle-burst-b",
+"l": -11.0
+},
+{
+"n": "v3-rifle-burst-c",
+"l": -10.7
+},
+{
+"n": "v3-rifle-burst-d",
+"l": -10.3
+},
+{
+"n": "v3-rifle-burst-e",
+"l": -9.8
+},
+{
+"n": "v3-rifle-single-a",
+"l": -11.8
+},
+{
+"n": "v3-rifle-single-b",
+"l": -11.0
+},
+{
+"n": "v3-rifle-single-c",
+"l": -13.1
+},
+{
+"n": "v3-rifle-single-d",
+"l": -12.6
+},
+{
+"n": "v3-rifle-single-e",
+"l": -11.7
+},
+{
+"n": "v3-rock-break-a",
+"l": -20.8
+},
+{
+"n": "v3-rock-break-b",
+"l": -25.8
+},
+{
+"n": "v3-rock-collapse-a",
+"l": -10.5
+},
+{
+"n": "v3-rock-collapse-b",
+"l": -14.1
+},
+{
+"n": "v3-rocket-armor-a",
+"l": -10.7
+},
+{
+"n": "v3-tank-impact-a",
+"l": -15.0
+},
+{
+"n": "v3-tank-impact-b",
+"l": -19.1
+},
+{
+"n": "v3-tank-impact-c",
+"l": -20.6
+},
+{
+"n": "v3-tank-shot-b",
+"l": -13.7
+},
+{
+"n": "vehicle-capture-sep11",
+"l": -19.2
+},
+{
+"n": "vehicle-rev-1",
+"l": -10.2
+},
+{
+"n": "city-crow-a",
+"l": -11.0
+},
+{
+"n": "city-crow-b",
+"l": -10.9
+},
+{
+"n": "cp_atom_seagull",
+"l": -13.7
+},
+{
+"n": "cp_atom_splat",
+"l": -17.8
+},
+{
+"n": "gulls",
+"l": -17.0
+},
+{
+"n": "harbor",
+"l": -23.9
+},
+{
+"n": "hoist",
+"l": -19.8
+},
+{
+"n": "sand-worm",
+"l": -14.8
+},
+{
+"n": "sd_amb_city_day_loop",
+"l": -24.0
+},
+{
+"n": "sd_amb_city_night_fog_loop",
+"l": -23.9
+},
+{
+"n": "sd_amb_desert_day_loop",
+"l": -24.0
+},
+{
+"n": "sd_amb_desert_dusk_loop",
+"l": -24.0
+},
+{
+"n": "sd_amb_desert_night_loop",
+"l": -24.0
+},
+{
+"n": "sd_bats_chirp",
+"l": -17.8
+},
+{
+"n": "sd_bird_hit_a",
+"l": -18.2
+},
+{
+"n": "sd_bird_hit_b",
+"l": -13.1
+},
+{
+"n": "sd_bird_splash_a",
+"l": -21.7
+},
+{
+"n": "sd_bird_splash_b",
+"l": -24.2
+},
+{
+"n": "sd_bird_thud_a",
+"l": -17.6
+},
+{
+"n": "sd_bird_thud_b",
+"l": -25.1
+},
+{
+"n": "sd_eagle_cry_a",
+"l": -11.0
+},
+{
+"n": "sd_eagle_cry_b",
+"l": -8.0
+},
+{
+"n": "sd_eagle_cry_c",
+"l": -8.5
+},
+{
+"n": "sd_foghorn_distant",
+"l": -5.1
+},
+{
+"n": "sd_gull_call_a",
+"l": -12.2
+},
+{
+"n": "sd_gull_call_b",
+"l": -12.6
+},
+{
+"n": "sd_gull_takeoff_a",
+"l": -20.4
+},
+{
+"n": "sd_gull_takeoff_b",
+"l": -15.3
+},
+{
+"n": "sd_lamp_buzz_loop",
+"l": -24.0
+},
+{
+"n": "sd_lamp_flicker_a",
+"l": -24.5
+},
+{
+"n": "sd_lamp_flicker_b",
+"l": -23.2
+},
+{
+"n": "sd_owl_hoot",
+"l": -14.9
+},
+{
+"n": "sd_river_flow_loop",
+"l": -24.0
+},
+{
+"n": "sd_sand_gust_a",
+"l": -10.6
+},
+{
+"n": "sd_sand_gust_b",
+"l": -11.2
+},
+{
+"n": "sd_sand_gust_c",
+"l": -13.6
+},
+{
+"n": "sd_searchlight_hum_loop",
+"l": -24.1
+},
+{
+"n": "sd_snake_rattle",
+"l": -12.8
+},
+{
+"n": "sd_worm_dive_a",
+"l": -14.1
+},
+{
+"n": "sd_worm_dive_b",
+"l": -14.1
+},
+{
+"n": "sd_worm_emerge",
+"l": -14.9
+},
+{
+"n": "sd_worm_rumble_a",
+"l": -19.0
+},
+{
+"n": "sd_worm_rumble_b",
+"l": -19.4
+},
+{
+"n": "sd_worm_splat",
+"l": -12.9
+},
+{
+"n": "sd_robot_death_metal_crack_a",
+"l": -21.9
+},
+{
+"n": "sd_robot_death_metal_crack_b",
+"l": -17.5
+},
+{
+"n": "sd_robot_death_crunch_clatter",
+"l": -22.4
+},
+{
+"n": "sd_robot_death_servo_die_a",
+"l": -16.0
+},
+{
+"n": "sd_robot_death_servo_die_b",
+"l": -16.0
+},
+{
+"n": "sd_robot_death_sparks_clatter_a",
+"l": -19.9
+},
+{
+"n": "sd_robot_death_sparks_clatter_b",
+"l": -18.3
+},
+{
+"n": "sd_robot_death_pop_fuse",
+"l": -16.0
+},
+{
+"n": "sd_robot_death_pop_capacitor",
+"l": -17.0
+},
+{
+"n": "sd_robot_death_short_circuit_a",
+"l": -15.7
+},
+{
+"n": "sd_robot_death_short_circuit_b",
+"l": -15.6
+},
+{
+"n": "sd_robot_death_arc_crackle",
+"l": -16.0
+},
+{
+"n": "sd_robot_death_buzz_zaps",
+"l": -16.0
+},
+{
+"n": "sd_robot_death_fizz_powerdown_a",
+"l": -15.7
+},
+{
+"n": "sd_robot_death_fizz_powerdown_b",
+"l": -16.0
+},
+{
+"n": "sd_robot_death_glitch_rattle_a",
+"l": -16.1
+},
+{
+"n": "sd_robot_death_glitch_rattle_b",
+"l": -16.0
+},
+{
+"n": "sd_robot_death_blast_parts_rain",
+"l": -16.0
+},
+{
+"n": "sd_robot_death_blast_tear",
+"l": -17.6
+},
+{
+"n": "sd_robot_death_fire_sizzle",
+"l": -16.0
+},
+{
+"n": "sd_robot_death_fire_warp",
+"l": -16.0
+},
+{
+"n": "sd_robot_death_laser_fry",
+"l": -16.0
+},
+{
+"n": "sd_robot_death_laser_zap_pop",
+"l": -17.0
+},
+{
+"n": "sd_robot_death_crush_squish",
+"l": -19.5
+},
+{
+"n": "sd_robot_death_crush_spring",
+"l": -16.0
+},
+{
+"n": "sd_robot_death_crush_crumple",
+"l": -16.5
+},
+{
+"n": "sd_robot_death_metal_crack_c",
+"l": -19.5
+},
+{
+"n": "sd_robot_death_metal_snap_bolts",
+"l": -21.2
+},
+{
+"n": "sd_robot_death_metal_clang_collapse",
+"l": -16.1
+},
+{
+"n": "sd_rain_city_loop",
+"l": -24.0
+},
+{
+"n": "sd_thunder_far_a",
+"l": -21.0
+},
+{
+"n": "sd_thunder_far_b",
+"l": -21.0
+},
+{
+"n": "sd_thunder_mid_a",
+"l": -18.0
+},
+{
+"n": "sd_thunder_close_a",
+"l": -15.0
+},
+{
+"n": "sd_thunder_close_b",
+"l": -16.1
+},
+{
+"n": "eb_fire_a",
+"l": -11.5
+},
+{
+"n": "eb_fire_b",
+"l": -12.0
+},
+{
+"n": "eb_fire_c",
+"l": -12.6
+},
+{
+"n": "eb_fire_d",
+"l": -12.5
+},
+{
+"n": "eb_hit_a",
+"l": -10.9
+},
+{
+"n": "eb_hit_b",
+"l": -11.2
+},
+{
+"n": "eb_hit_c",
+"l": -10.8
+},
+{
+"n": "eb_charge_a",
+"l": -14.0
+},
+{
+"n": "eb_charge_b",
+"l": -14.0
+},
+{
+"n": "eb_recharge_a",
+"l": -14.0
+},
+{
+"n": "eb_recharge_b",
+"l": -14.0
+},
+{
+"n": "eb_fizzle_a",
+"l": -14.0
+},
+{
+"n": "eb_fizzle_b",
+"l": -14.1
+},
+{
+"n": "eb_stun_loop_a",
+"l": -19.3
+},
+{
+"n": "eb_stun_loop_b",
+"l": -18.7
+},
+{
+"n": "eb_stun_end_a",
+"l": -14.5
+},
+{
+"n": "eb_stun_end_b",
+"l": -14.6
+},
+{
+"n": "eb_idle_hum",
+"l": -18.0
+},
+{
+"n": "eb_spark_a",
+"l": -14.3
+},
+{
+"n": "eb_spark_b",
+"l": -15.5
+},
+{
+"n": "eb_spark_c",
+"l": -14.1
+},
+{
+"n": "eb_death_a",
+"l": -12.0
+},
+{
+"n": "eb_death_b",
+"l": -13.5
+},
+{
+"n": "eb_deploy_a",
+"l": -12.3
+},
+{
+"n": "eb_deploy_b",
+"l": -13.2
+},
+{
+"n": "s3_brake_b",
+"l": -12.6
+},
+{
+"n": "s3_breech_c",
+"l": -22.3
+},
+{
+"n": "s3_bridge_drip",
+"l": -21.6
+},
+{
+"n": "s3_bridge_rise_a",
+"l": -18.3
+},
+{
+"n": "s3_bridge_rise_b",
+"l": -18.3
+},
+{
+"n": "s3_bridge_tick",
+"l": -17.3
+},
+{
+"n": "s3_casings_c",
+"l": -22.1
+},
+{
+"n": "s3_casings_d",
+"l": -22.3
+},
+{
+"n": "s3_creak_c",
+"l": -20.0
+},
+{
+"n": "s3_creak_d",
+"l": -16.9
+},
+{
+"n": "s3_defeat_hit_a",
+"l": -16.3
+},
+{
+"n": "s3_defeat_hit_b",
+"l": -18.4
+},
+{
+"n": "s3_dtl_hydrant_loop",
+"l": -24.0
+},
+{
+"n": "s3_dtl_neon_loop",
+"l": -24.0
+},
+{
+"n": "s3_dtl_neon_spark",
+"l": -13.5
+},
+{
+"n": "s3_dtl_waterfall_loop",
+"l": -24.0
+},
+{
+"n": "s3_dtl_windmill_loop",
+"l": -21.9
+},
+{
+"n": "s3_factory_exhaust_a",
+"l": -16.0
+},
+{
+"n": "s3_factory_exhaust_b",
+"l": -16.0
+},
+{
+"n": "s3_factory_vent_a",
+"l": -22.0
+},
+{
+"n": "s3_factory_vent_b",
+"l": -22.0
+},
+{
+"n": "s3_fire_ignite_b",
+"l": -11.8
+},
+{
+"n": "s3_fire_loop_c",
+"l": -18.8
+},
+{
+"n": "s3_fort_elevate_a",
+"l": -26.1
+},
+{
+"n": "s3_fort_elevate_b",
+"l": -17.8
+},
+{
+"n": "s3_fort_lift_a",
+"l": -24.3
+},
+{
+"n": "s3_fort_lift_b",
+"l": -14.9
+},
+{
+"n": "s3_fort_ready_a",
+"l": -18.7
+},
+{
+"n": "s3_fort_ready_b",
+"l": -18.7
+},
+{
+"n": "s3_fort_traverse_loop_a",
+"l": -17.8
+},
+{
+"n": "s3_fort_traverse_loop_b",
+"l": -17.8
+},
+{
+"n": "s3_fort_traverse_start_a",
+"l": -18.7
+},
+{
+"n": "s3_fort_traverse_start_b",
+"l": -18.7
+},
+{
+"n": "s3_fort_traverse_stop_a",
+"l": -19.7
+},
+{
+"n": "s3_fort_traverse_stop_b",
+"l": -21.2
+},
+{
+"n": "s3_gatling_spindown_b",
+"l": -17.9
+},
+{
+"n": "s3_gatling_spinup_b",
+"l": -14.1
+},
+{
+"n": "s3_grenade_fuse",
+"l": -24.7
+},
+{
+"n": "s3_hatch_open_a",
+"l": -17.8
+},
+{
+"n": "s3_hatch_open_b",
+"l": -17.6
+},
+{
+"n": "s3_hatch_open_c",
+"l": -20.1
+},
+{
+"n": "s3_heavydebris",
+"l": -20.5
+},
+{
+"n": "s3_lock_a",
+"l": -15.3
+},
+{
+"n": "s3_lock_b",
+"l": -15.3
+},
+{
+"n": "s3_lock_c",
+"l": -15.3
+},
+{
+"n": "s3_metal_heavy_a",
+"l": -19.5
+},
+{
+"n": "s3_metal_heavy_b",
+"l": -15.3
+},
+{
+"n": "s3_metal_heavy_c",
+"l": -20.2
+},
+{
+"n": "s3_servo_d",
+"l": -11.4
+},
+{
+"n": "s3_servo_tick_a",
+"l": -18.2
+},
+{
+"n": "s3_servo_tick_b",
+"l": -18.2
+},
+{
+"n": "s3_smash_b",
+"l": -10.8
+},
+{
+"n": "s3_sniper_bolt_a",
+"l": -17.5
+},
+{
+"n": "s3_sniper_bolt_b",
+"l": -17.6
+},
+{
+"n": "s3_toss_whoosh_b",
+"l": -15.3
+},
+{
+"n": "s3_toss_whoosh_c",
+"l": -15.3
+},
+{
+"n": "s3_toss_whoosh_d",
+"l": -16.3
+},
+{
+"n": "s3_tough_reload_a",
+"l": -17.6
+},
+{
+"n": "s3_tough_reload_b",
+"l": -18.4
+},
+{
+"n": "s3_tracks_heavy_loop",
+"l": -17.9
+},
+{
+"n": "s3_ui_band_whoosh",
+"l": -16.5
+},
+{
+"n": "s3_ui_box_b",
+"l": -18.2
+},
+{
+"n": "s3_ui_box_c",
+"l": -18.2
+},
+{
+"n": "s3_ui_camjump_b",
+"l": -16.0
+},
+{
+"n": "s3_ui_camjump_c",
+"l": -15.0
+},
+{
+"n": "s3_ui_chart_draw",
+"l": -15.4
+},
+{
+"n": "s3_ui_deselect_a",
+"l": -18.0
+},
+{
+"n": "s3_ui_deselect_b",
+"l": -18.0
+},
+{
+"n": "s3_ui_disabled_a",
+"l": -23.5
+},
+{
+"n": "s3_ui_disabled_b",
+"l": -23.5
+},
+{
+"n": "s3_ui_drag_cancel",
+"l": -26.1
+},
+{
+"n": "s3_ui_drag_pick",
+"l": -18.2
+},
+{
+"n": "s3_ui_fort_alarm",
+"l": -10.3
+},
+{
+"n": "s3_ui_group_recall_b",
+"l": -9.1
+},
+{
+"n": "s3_ui_group_recall_c",
+"l": -8.7
+},
+{
+"n": "s3_ui_group_store_b",
+"l": -19.9
+},
+{
+"n": "s3_ui_group_store_c",
+"l": -19.8
+},
+{
+"n": "s3_ui_hover_b",
+"l": -12.3
+},
+{
+"n": "s3_ui_hover_c",
+"l": -19.8
+},
+{
+"n": "s3_ui_lock_a",
+"l": -11.4
+},
+{
+"n": "s3_ui_lock_b",
+"l": -12.8
+},
+{
+"n": "s3_ui_lock_c",
+"l": -12.3
+},
+{
+"n": "s3_ui_nono",
+"l": -22.5
+},
+{
+"n": "s3_ui_order_attack_b",
+"l": -14.1
+},
+{
+"n": "s3_ui_order_attack_c",
+"l": -14.0
+},
+{
+"n": "s3_ui_order_attack_d",
+"l": -13.9
+},
+{
+"n": "s3_ui_order_capture_a",
+"l": -18.4
+},
+{
+"n": "s3_ui_order_capture_b",
+"l": -17.8
+},
+{
+"n": "s3_ui_order_enter_a",
+"l": -17.6
+},
+{
+"n": "s3_ui_order_enter_b",
+"l": -17.3
+},
+{
+"n": "s3_ui_order_exit_a",
+"l": -15.7
+},
+{
+"n": "s3_ui_order_exit_b",
+"l": -19.4
+},
+{
+"n": "s3_ui_order_move_b",
+"l": -17.6
+},
+{
+"n": "s3_ui_order_move_c",
+"l": -17.6
+},
+{
+"n": "s3_ui_order_move_d",
+"l": -17.7
+},
+{
+"n": "s3_ui_order_pickup_a",
+"l": -18.9
+},
+{
+"n": "s3_ui_order_pickup_b",
+"l": -18.8
+},
+{
+"n": "s3_ui_order_repair_a",
+"l": -17.2
+},
+{
+"n": "s3_ui_order_repair_b",
+"l": -17.9
+},
+{
+"n": "s3_ui_panel_close_b",
+"l": -20.5
+},
+{
+"n": "s3_ui_panel_close_c",
+"l": -20.4
+},
+{
+"n": "s3_ui_panel_open_b",
+"l": -14.3
+},
+{
+"n": "s3_ui_panel_open_c",
+"l": -14.2
+},
+{
+"n": "s3_ui_plate_land_a",
+"l": -26.3
+},
+{
+"n": "s3_ui_plate_land_b",
+"l": -26.3
+},
+{
+"n": "s3_ui_plate_land_c",
+"l": -26.3
+},
+{
+"n": "s3_ui_plate_land_d",
+"l": -26.3
+},
+{
+"n": "s3_ui_prod_ok_b",
+"l": -20.6
+},
+{
+"n": "s3_ui_prod_ok_c",
+"l": -20.7
+},
+{
+"n": "s3_ui_rally_b",
+"l": -16.8
+},
+{
+"n": "s3_ui_rally_c",
+"l": -13.3
+},
+{
+"n": "s3_ui_rally_clear",
+"l": -13.6
+},
+{
+"n": "s3_ui_rally_point",
+"l": -14.5
+},
+{
+"n": "s3_ui_select_all",
+"l": -25.5
+},
+{
+"n": "s3_ui_select_b",
+"l": -27.1
+},
+{
+"n": "s3_ui_select_c",
+"l": -28.3
+},
+{
+"n": "s3_ui_select_d",
+"l": -24.5
+},
+{
+"n": "s3_ui_toast_c",
+"l": -9.2
+},
+{
+"n": "s3_ui_toast_d",
+"l": -8.7
+},
+{
+"n": "s3_ui_unit_ready_a",
+"l": -20.6
+},
+{
+"n": "s3_ui_unit_ready_b",
+"l": -17.7
+},
+{
+"n": "s3_ui_unit_ready_c",
+"l": -21.0
+},
+{
+"n": "s3_ui_world_hover_a",
+"l": -13.0
+},
+{
+"n": "s3_ui_world_hover_b",
+"l": -13.0
+},
+{
+"n": "s3_victory_hit_a",
+"l": -16.8
+},
+{
+"n": "s3_victory_hit_b",
+"l": -19.2
+},
+{
+"n": "sd_dive_land_sand_a",
+"l": -19.0
+},
+{
+"n": "sd_dive_land_sand_b",
+"l": -21.2
+},
+{
+"n": "sd_dive_land_sand_c",
+"l": -18.8
+},
+{
+"n": "sd_dive_land_concrete_a",
+"l": -17.7
+},
+{
+"n": "sd_dive_land_concrete_b",
+"l": -17.9
+},
+{
+"n": "sd_armour_rustle_a",
+"l": -21.0
+},
+{
+"n": "sd_armour_rustle_b",
+"l": -21.0
+},
+{
+"n": "sd_sandbag_hit_a",
+"l": -22.3
+},
+{
+"n": "sd_sandbag_hit_b",
+"l": -20.6
+},
+{
+"n": "sd_sandbag_hit_c",
+"l": -18.8
+},
+{
+"n": "sd_sandbag_pour_a",
+"l": -21.0
+},
+{
+"n": "sd_sandbag_pour_b",
+"l": -21.0
+},
+{
+"n": "sd_fabric_rip_a",
+"l": -17.5
+},
+{
+"n": "sd_fabric_rip_b",
+"l": -17.5
+},
+{
+"n": "sd_fabric_rip_c",
+"l": -17.5
+},
+{
+"n": "sd_canvas_hit_a",
+"l": -21.2
+},
+{
+"n": "sd_canvas_hit_b",
+"l": -23.5
+},
+{
+"n": "sd_canvas_hit_c",
+"l": -18.6
+},
+{
+"n": "sd_cloth_flap_fall_a",
+"l": -20.0
+},
+{
+"n": "sd_cloth_flap_fall_b",
+"l": -21.7
+},
+{
+"n": "sd_crater_clods_a",
+"l": -28.3
+},
+{
+"n": "sd_crater_clods_b",
+"l": -21.3
+},
+{
+"n": "sd_can_glug_a",
+"l": -24.1
+},
+{
+"n": "sd_can_glug_b",
+"l": -23.0
+},
+{
+"n": "sd_can_glug_c",
+"l": -21.8
+},
+{
+"n": "sd_can_crush_a",
+"l": -21.8
+},
+{
+"n": "sd_can_crush_b",
+"l": -23.3
+},
+{
+"n": "sd_can_clatter_a",
+"l": -19.9
+},
+{
+"n": "sd_can_clatter_b",
+"l": -19.0
+},
+{
+"n": "sd_can_clatter_c",
+"l": -19.2
+},
+{
+"n": "sd_can_clatter_d",
+"l": -22.2
+},
+{
+"n": "sd_phone_beep_a",
+"l": -18.0
+},
+{
+"n": "sd_phone_beep_b",
+"l": -18.0
+},
+{
+"n": "sd_phone_beep_c",
+"l": -18.8
+},
+{
+"n": "sd_fish_cast_a",
+"l": -18.0
+},
+{
+"n": "sd_fish_cast_b",
+"l": -19.2
+},
+{
+"n": "sd_fish_reel_a",
+"l": -16.8
+},
+{
+"n": "sd_fish_reel_b",
+"l": -22.9
+},
+{
+"n": "sd_fish_plop_a",
+"l": -24.0
+},
+{
+"n": "sd_fish_plop_b",
+"l": -27.7
+},
+{
+"n": "sd_fish_splash_a",
+"l": -21.0
+},
+{
+"n": "sd_fish_splash_b",
+"l": -21.7
+},
+{
+"n": "sd_sunbed_creak_a",
+"l": -20.1
+},
+{
+"n": "sd_sunbed_creak_b",
+"l": -14.0
+},
+{
+"n": "sd_neck_servo_a",
+"l": -14.0
+},
+{
+"n": "sd_neck_servo_b",
+"l": -14.0
+},
+{
+"n": "sd_scan_whirr_a",
+"l": -14.0
+},
+{
+"n": "sd_scan_whirr_b",
+"l": -14.0
+},
+{
+"n": "sd_marker_scribble_a",
+"l": -18.4
+},
+{
+"n": "sd_marker_scribble_b",
+"l": -18.0
+},
+{
+"n": "sd_marker_squeak_a",
+"l": -18.0
+},
+{
+"n": "sd_marker_squeak_b",
+"l": -20.5
+},
+{
+"n": "sd_mech_plant_sand_a",
+"l": -19.4
+},
+{
+"n": "sd_mech_plant_sand_b",
+"l": -19.6
+},
+{
+"n": "sd_mech_plant_concrete_a",
+"l": -19.5
+},
+{
+"n": "sd_mech_plant_concrete_b",
+"l": -23.2
+},
+{
+"n": "sd_mech_plant_metal_a",
+"l": -19.4
+},
+{
+"n": "sd_mech_plant_metal_b",
+"l": -19.4
+},
+{
+"n": "sd_flyby_swell_a",
+"l": -15.2
+},
+{
+"n": "sd_flyby_swell_b",
+"l": -14.7
+},
+{
+"n": "sd_flyby_swell_c",
+"l": -16.8
+},
+{
+"n": "s3_fort_gun_tilt_heavy",
+"l": -10.4
+},
+{
+"n": "sd_body_whoosh_a",
+"l": -19.0
+},
+{
+"n": "sd_body_whoosh_b",
+"l": -19.0
+},
+{
+"n": "sd_body_whoosh_c",
+"l": -19.0
+},
+{
+"n": "sd_body_metal_thud_a",
+"l": -20.4
+},
+{
+"n": "sd_body_metal_thud_b",
+"l": -18.9
+},
+{
+"n": "sd_body_metal_thud_c",
+"l": -21.8
+},
+{
+"n": "hero_gun_1",
+"l": -10.5
+},
+{
+"n": "hero_gun_2",
+"l": -10.4
+},
+{
+"n": "hero_gun_3",
+"l": -10.5
+},
+{
+"n": "sd_fortgun_land_concrete_a",
+"l": -14.0
+},
+{
+"n": "sd_fortgun_land_concrete_b",
+"l": -16.6
+},
+{
+"n": "sd_fortgun_land_concrete_c",
+"l": -14.2
+},
+{
+"n": "sd_bridge_plank_knock_a",
+"l": -22.4
+},
+{
+"n": "sd_bridge_plank_knock_b",
+"l": -21.3
+},
+{
+"n": "sd_bridge_plank_knock_c",
+"l": -23.5
+},
+{
+"n": "sd_bridge_plank_knock_d",
+"l": -22.5
+},
+{
+"n": "sd_bridge_plank_knock_e",
+"l": -23.4
+},
+{
+"n": "sd_bridge_plank_knock_f",
+"l": -22.8
+},
+{
+"n": "sd_bridge_wood_creak_a",
+"l": -21.7
+},
+{
+"n": "sd_bridge_wood_creak_b",
+"l": -20.0
+},
+{
+"n": "sd_bridge_wood_creak_c",
+"l": -20.4
+},
+{
+"n": "sd_bridge_wood_creak_d",
+"l": -20.0
+},
+{
+"n": "sd_bridge_beam_groan_a",
+"l": -20.0
+},
+{
+"n": "sd_bridge_beam_groan_b",
+"l": -20.0
+},
+{
+"n": "sd_bridge_rope_strain_a",
+"l": -24.1
+},
+{
+"n": "sd_bridge_rope_strain_b",
+"l": -22.9
+},
+{
+"n": "sd_bridge_rope_strain_c",
+"l": -26.8
+},
+{
+"n": "shuttle_spool_up",
+"l": -18.0
+},
+{
+"n": "shuttle_takeoff",
+"l": -16.0
+},
+{
+"n": "shuttle_hover_loop",
+"l": -20.0
+},
+{
+"n": "shuttle_landing",
+"l": -17.0
+},
+{
+"n": "shuttle_door_open",
+"l": -21.4
+},
+{
+"n": "shuttle_door_close",
+"l": -21.1
+},
+{
+"n": "shuttle_crash_fall",
+"l": -14.0
+},
+{
+"n": "shuttle_v1",
+"l": -18.9
+},
+{
+"n": "shuttle_v2",
+"l": -19.0
+},
+{
+"n": "shuttle_v3",
+"l": -19.0
+},
+{
+"n": "shuttle_v4",
+"l": -19.0
+},
+{
+"n": "shuttle_v5",
+"l": -19.0
+},
+{
+"n": "shuttle_v6",
+"l": -18.9
+},
+{
+"n": "shuttle_v7",
+"l": -19.0
+},
+{
+"n": "shuttle_v8",
+"l": -18.9
+},
+{
+"n": "shuttle_v9",
+"l": -19.0
+},
+{
+"n": "shuttle_v10",
+"l": -19.0
+},
+{
+"n": "shuttle_v11",
+"l": -19.0
+},
+{
+"n": "shuttle_r1",
+"l": -19.0
+},
+{
+"n": "shuttle_r2",
+"l": -19.0
+},
+{
+"n": "shuttle_r3",
+"l": -20.7
+},
+{
+"n": "shuttle_r4",
+"l": -19.1
+},
+{
+"n": "sd_head_pop_a",
+"l": -16.2
+},
+{
+"n": "sd_head_pop_b",
+"l": -16.3
+},
+{
+"n": "sd_head_pop_c",
+"l": -15.8
+},
+{
+"n": "shuttle_skid_scrape",
+"l": -16.0
+},
+{
+"n": "shuttle_flip_whoosh",
+"l": -18.9
+},
+{
+"n": "shuttle_v12",
+"l": -19.0
+},
+{
+"n": "shuttle_v13",
+"l": -19.2
+},
+{
+"n": "shuttle_v14",
+"l": -18.9
+},
+{
+"n": "shuttle_v15",
+"l": -18.9
+},
+{
+"n": "shuttle_v16",
+"l": -19.0
+},
+{
+"n": "shuttle_v17",
+"l": -19.0
+},
+{
+"n": "shuttle_v18",
+"l": -19.0
+},
+{
+"n": "shuttle_v19",
+"l": -19.1
+},
+{
+"n": "shuttle_v20",
+"l": -19.0
+},
+{
+"n": "shuttle_v21",
+"l": -18.9
+},
+{
+"n": "shuttle_v22",
+"l": -19.2
+},
+{
+"n": "shuttle_v23",
+"l": -18.9
+},
+{
+"n": "shuttle_v24",
+"l": -19.0
+},
+{
+"n": "shuttle_v25",
+"l": -18.8
+},
+{
+"n": "s3_ui_paper_slide_a",
+"l": -16.3
+},
+{
+"n": "s3_ui_paper_slide_b",
+"l": -17.3
+},
+{
+"n": "s3_ui_paper_back_a",
+"l": -18.2
+},
+{
+"n": "s3_ui_dossier_in_a",
+"l": -22.5
+},
+{
+"n": "s3_ui_dossier_out_a",
+"l": -25.6
+},
+{
+"n": "s3_ui_dossier_row_a",
+"l": -20.6
+},
+{
+"n": "evilzod_dash_whoosh_1",
+"l": -19.5
+},
+{
+"n": "evilzod_dash_whoosh_2",
+"l": -16.4
+},
+{
+"n": "evilzod_dash_whoosh_3",
+"l": -12.3
+},
+{
+"n": "evilzod_reload_1",
+"l": -18.3
+},
+{
+"n": "evilzod_reload_2",
+"l": -17.2
+},
+{
+"n": "evilzod_shell_1",
+"l": -15.7
+},
+{
+"n": "evilzod_shell_2",
+"l": -16.1
+},
+{
+"n": "evilzod_shot_1",
+"l": -11.3
+},
+{
+"n": "evilzod_shot_2",
+"l": -14.0
+},
+{
+"n": "evilzod_shot_3",
+"l": -15.7
+},
+{
+"n": "evilzod_shot_4",
+"l": -17.9
+},
+{
+"n": "evilzod_shot_5",
+"l": -16.7
+},
+{
+"n": "evilzod_shot_6",
+"l": -14.7
+},
+{
+"n": "evilzod_dash_skid_1",
+"l": -19.0
+},
+{
+"n": "evilzod_dash_skid_2",
+"l": -19.0
+}
+]
+}

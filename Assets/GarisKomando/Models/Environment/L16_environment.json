@@ -1,0 +1,33 @@
+{
+ "level": "L16",
+ "fbx": "L16_environment.fbx",
+ "textures": [
+  "L16_ground_paint.png",
+  "L16_cliff_rock.png"
+ ],
+ "mapping": "x = tx*2+1, north = -(ty*2+1), up = height (verify with the MRK_tile_* empties)",
+ "tiles": [
+  104,
+  128
+ ],
+ "camera_bounds_m": [
+  0,
+  0,
+  208,
+  256
+ ],
+ "water_level": "per tile: Resources/GarisKomando/Maps/L16_water.json",
+ "materials_note": "TER_Ground / TER_RiverBed / TER_Apron: planar UV u = (x + 24) / 256, v = (north + 280) / 304 (the far ground picture); TER_Cliffs (rock tiles and faces steeper than 45 degrees): rock picture, 12.8 m per repeat, flat shaded; WAT_Water: each vertex at its own pool or stream height; COL_Terrain: collider only (renderer off), the walk surface",
+ "objects": {
+  "cells": 311296,
+  "triangles_of_the_full_grid": 620354,
+  "TER_Ground": 212737,
+  "TER_RiverBed": 25624,
+  "TER_Cliffs": 49910,
+  "TER_Apron": 13857,
+  "WAT_Water_before_joining": 54454,
+  "WAT_Water": 3945,
+  "COL_Terrain": 234332,
+  "visible_triangles": 306073
+ }
+}

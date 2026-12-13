@@ -1,0 +1,186 @@
+{
+ "level": "L17",
+ "fbx": "DV2_L17_FuelBanner_Kit.fbx",
+ "atlas": "dv2_atlas_L17.png",
+ "water": "",
+ "props": [
+  {
+   "kind": "banner",
+   "mat": "metal",
+   "health": 6,
+   "hitRadius": 1.6,
+   "hitHeight": 10.76,
+   "blastOnly": false,
+   "intact": false,
+   "debris": [
+    "#c0392b",
+    "#e9d8a6",
+    "#8e2a20",
+    "#9aa3a3"
+   ],
+   "hitClips": [
+    "Foley/sd_canvas_hit_a",
+    "Foley/sd_canvas_hit_b",
+    "Foley/sd_canvas_hit_c"
+   ],
+   "hitEvent": "dtl_banner_bullet",
+   "flapEvent": "dtl_banner_flap_fall",
+   "breakEvent": "dtl_banner_rip",
+   "breakClips": [
+    "Foley/sd_fabric_rip_a",
+    "Foley/sd_fabric_rip_b",
+    "Foley/sd_fabric_rip_c"
+   ],
+   "ripClips": [
+    "Foley/sd_fabric_rip_a",
+    "Foley/sd_fabric_rip_b",
+    "Foley/sd_fabric_rip_c"
+   ],
+   "flapClips": [
+    "Foley/sd_cloth_flap_fall_a",
+    "Foley/sd_cloth_flap_fall_b"
+   ],
+   "clangClips": [
+    "DetailsV2/dv2_sign_fall_a",
+    "DetailsV2/dv2_sign_fall_b"
+   ],
+   "states": [
+    "BANNER_D0",
+    "BANNER_D1+LOOSE_Flap",
+    "BANNER_D2+LOOSE_Strip*"
+   ],
+   "scorch": 0.0,
+   "debrisCount": 16,
+   "sway": 0,
+   "lightColor": "#ffd59a",
+   "lightRange": 9.0,
+   "lightIntensity": 1.6,
+   "glowColor": "#ffe3b5",
+   "loopEvent": "",
+   "loopRes": "",
+   "oneShotEvent": "",
+   "oneShotClips": [],
+   "oneShotEvery": [
+    4,
+    9
+   ],
+   "overhead": {
+    "pole": true,
+    "lean": 18.0,
+    "print": [
+     3.0,
+     6.0
+    ],
+    "post": "DEC_night_lamp_n032",
+    "replaces_lamp": "DEC_night_lamp_n032",
+    "light": {
+     "node": "BANNER_light_C11",
+     "type": "spot",
+     "angle": 80,
+     "pos_unity": [
+      -0.04,
+      9.862,
+      -0.52
+     ],
+     "aim_unity": [
+      0.5368,
+      -0.7509,
+      0.3846
+     ]
+    }
+   },
+   "id": "C11",
+   "node": "DV2_C11_FuelBannerA",
+   "notes": "LAMP-POST banner (fuel_banner_v1_pole): one pole in place of street lamp DEC_night_lamp_n032, two arms, own spot lamp; 2776 rig tris; cloth D0 1536, ruin 1564. View only (no sim item, no tiles). Place at scale 1.0 at the removed lamp's x / z (yaw 180)."
+  },
+  {
+   "kind": "banner",
+   "mat": "metal",
+   "health": 6,
+   "hitRadius": 1.6,
+   "hitHeight": 10.77,
+   "blastOnly": false,
+   "intact": false,
+   "debris": [
+    "#c0392b",
+    "#e9d8a6",
+    "#8e2a20",
+    "#9aa3a3"
+   ],
+   "hitClips": [
+    "Foley/sd_canvas_hit_a",
+    "Foley/sd_canvas_hit_b",
+    "Foley/sd_canvas_hit_c"
+   ],
+   "hitEvent": "dtl_banner_bullet",
+   "flapEvent": "dtl_banner_flap_fall",
+   "breakEvent": "dtl_banner_rip",
+   "breakClips": [
+    "Foley/sd_fabric_rip_a",
+    "Foley/sd_fabric_rip_b",
+    "Foley/sd_fabric_rip_c"
+   ],
+   "ripClips": [
+    "Foley/sd_fabric_rip_a",
+    "Foley/sd_fabric_rip_b",
+    "Foley/sd_fabric_rip_c"
+   ],
+   "flapClips": [
+    "Foley/sd_cloth_flap_fall_a",
+    "Foley/sd_cloth_flap_fall_b"
+   ],
+   "clangClips": [
+    "DetailsV2/dv2_sign_fall_a",
+    "DetailsV2/dv2_sign_fall_b"
+   ],
+   "states": [
+    "BANNER_D0",
+    "BANNER_D1+LOOSE_Flap",
+    "BANNER_D2+LOOSE_Strip*"
+   ],
+   "scorch": 0.0,
+   "debrisCount": 16,
+   "sway": 0,
+   "lightColor": "#ffd59a",
+   "lightRange": 9.0,
+   "lightIntensity": 1.6,
+   "glowColor": "#ffe3b5",
+   "loopEvent": "",
+   "loopRes": "",
+   "oneShotEvent": "",
+   "oneShotClips": [],
+   "oneShotEvery": [
+    4,
+    9
+   ],
+   "overhead": {
+    "pole": true,
+    "lean": 18.0,
+    "print": [
+     3.0,
+     6.0
+    ],
+    "post": "DEC_night_lamp_n026",
+    "replaces_lamp": "DEC_night_lamp_n026",
+    "light": {
+     "node": "BANNER_light_C12",
+     "type": "spot",
+     "angle": 80,
+     "pos_unity": [
+      -0.04,
+      9.875,
+      -0.52
+     ],
+     "aim_unity": [
+      0.5368,
+      -0.7509,
+      0.3846
+     ]
+    }
+   },
+   "id": "C12",
+   "node": "DV2_C12_FuelBannerB",
+   "notes": "LAMP-POST banner (fuel_banner_v1_pole): one pole in place of street lamp DEC_night_lamp_n026, two arms, own spot lamp; 2776 rig tris; cloth D0 1536, ruin 1564. View only (no sim item, no tiles). Place at scale 1.0 at the removed lamp's x / z (yaw 180)."
+  }
+ ]
+}

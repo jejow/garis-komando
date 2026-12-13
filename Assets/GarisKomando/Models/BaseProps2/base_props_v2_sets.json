@@ -1,0 +1,205 @@
+{
+ "sets": [
+  {
+   "level": "L02",
+   "key": "Solar",
+   "kind": "solar",
+   "chunks": [
+    "panel",
+    "panel",
+    "shard_a",
+    "shard_b",
+    "shard_a",
+    "shard_b",
+    "shard_a",
+    "frame_bar",
+    "frame_bar",
+    "pipe",
+    "concrete",
+    "sheet_olive",
+    "pole_seg",
+    "lamp_head"
+   ]
+  },
+  {
+   "level": "L02",
+   "key": "Fuel",
+   "kind": "fuel",
+   "chunks": [
+    "drum_rust",
+    "drum_olive",
+    "drum_rust",
+    "drum_burnt",
+    "lid",
+    "lid",
+    "tank_shell",
+    "tank_shell",
+    "hose",
+    "plank",
+    "jerry",
+    "extinguisher",
+    "pole_seg",
+    "lamp_head"
+   ]
+  },
+  {
+   "level": "L02",
+   "key": "Generator",
+   "kind": "generator",
+   "chunks": [
+    "sheet_olive",
+    "sheet_olive",
+    "sheet_burnt",
+    "louvre",
+    "louvre",
+    "fan",
+    "pipe",
+    "jerry",
+    "sheet_khaki",
+    "sandbag",
+    "sandbag",
+    "pole_seg",
+    "lamp_head"
+   ]
+  },
+  {
+   "level": "L02",
+   "key": "Comms",
+   "kind": "comms",
+   "chunks": [
+    "mast_seg",
+    "mast_seg",
+    "dish",
+    "tent_canvas",
+    "tent_canvas",
+    "pipe",
+    "sheet_olive",
+    "sandbag",
+    "sandbag",
+    "pole_seg",
+    "lamp_head"
+   ]
+  },
+  {
+   "level": "L02",
+   "key": "Supply",
+   "kind": "supply",
+   "chunks": [
+    "sheet_olive",
+    "sheet_olive",
+    "board",
+    "board",
+    "plank",
+    "plank_dark",
+    "ammo_can",
+    "ammo_can",
+    "net",
+    "tarp_piece",
+    "jerry",
+    "sandbag",
+    "sandbag",
+    "pole_seg",
+    "lamp_head"
+   ]
+  },
+  {
+   "level": "L17",
+   "key": "Solar",
+   "kind": "solar",
+   "chunks": [
+    "panel",
+    "panel",
+    "shard_a",
+    "shard_b",
+    "shard_a",
+    "shard_b",
+    "shard_a",
+    "frame_bar",
+    "frame_bar",
+    "pipe",
+    "concrete",
+    "sheet_olive",
+    "pole_seg",
+    "lamp_head"
+   ]
+  },
+  {
+   "level": "L17",
+   "key": "Fuel",
+   "kind": "fuel",
+   "chunks": [
+    "drum_rust",
+    "drum_olive",
+    "drum_rust",
+    "drum_burnt",
+    "lid",
+    "lid",
+    "tank_shell",
+    "tank_shell",
+    "hose",
+    "plank",
+    "jerry",
+    "extinguisher",
+    "pole_seg",
+    "lamp_head"
+   ]
+  },
+  {
+   "level": "L17",
+   "key": "Generator",
+   "kind": "generator",
+   "chunks": [
+    "sheet_olive",
+    "sheet_olive",
+    "sheet_burnt",
+    "louvre",
+    "louvre",
+    "fan",
+    "pipe",
+    "jerry",
+    "sheet_khaki",
+    "block",
+    "pole_seg",
+    "lamp_head"
+   ]
+  },
+  {
+   "level": "L17",
+   "key": "Comms",
+   "kind": "comms",
+   "chunks": [
+    "mast_seg",
+    "mast_seg",
+    "dish",
+    "tent_canvas",
+    "tent_canvas",
+    "pipe",
+    "sheet_olive",
+    "block",
+    "pole_seg",
+    "lamp_head"
+   ]
+  },
+  {
+   "level": "L17",
+   "key": "Supply",
+   "kind": "supply",
+   "chunks": [
+    "sheet_olive",
+    "sheet_olive",
+    "board",
+    "board",
+    "plank",
+    "plank_dark",
+    "ammo_can",
+    "ammo_can",
+    "net",
+    "tarp_piece",
+    "jerry",
+    "block",
+    "pole_seg",
+    "lamp_head"
+   ]
+  }
+ ]
+}

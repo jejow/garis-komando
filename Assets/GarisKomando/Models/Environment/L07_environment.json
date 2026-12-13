@@ -1,0 +1,38 @@
+{
+ "level": "L07",
+ "fbx": "L07_environment.fbx",
+ "textures": [
+  "L07_ground_paint.png",
+  "L07_ground_sdf.png",
+  "L07_cliff_rock.png"
+ ],
+ "mapping": "x = tx*2+1, north = -(ty*2+1), up = height (verify with the MRK_tile_* empties)",
+ "tiles": [
+  84,
+  110
+ ],
+ "camera_bounds_m": [
+  0,
+  0,
+  168,
+  220
+ ],
+ "water_level": -0.3,
+ "lava_level": -0.3,
+ "pit_bed": -0.6,
+ "materials_note": "TER_Ground: M_L07_Ground, planar UV u = (x + 24) / 216, v = (north + 244) / 268; TER_RiverBed: M_L07_PitBed, pits under the lava sheet (lava level -0.30, bed -0.60); TER_Outer: M_Cliff_VolcanicRock (L07 has no TER_Cliffs or TER_Apron: the 216 x 268 m extent is TER_Ground); COL_Terrain: collider only (renderer off). No WAT_ objects: OzLava builds the lake sheet. L07_lava_dress.fbx: LAV_Border_nn (M_L07_Lava, vertex colour as OzLava's sheet), BNK_nn (M_L07_Bank). Cracks are in the ground, GarisKomando/Sand's L07 path.",
+ "objects": {
+  "TER_Ground": 109680,
+  "TER_RiverBed": 6096,
+  "COL_Terrain": 49531,
+  "TER_Outer": 11636
+ },
+ "dress": {
+  "sheets": 9152,
+  "banks": 78516,
+  "bank_batches": 33,
+  "far_glow": 5483,
+  "far_batches": 43
+ },
+ "erupt": 7
+}

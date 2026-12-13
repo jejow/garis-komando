@@ -1,0 +1,933 @@
+{
+ "level": "L02",
+ "frame": "Unity world metres (x, ground y, z); yaw about +Y in degrees; local +x = wall axis, bags stacked in local +y; outward = xz direction toward the walkable tile it guards",
+ "bag": {
+  "length": 0.8,
+  "depth": 0.5,
+  "height": 0.25,
+  "pitch": 0.74
+ },
+ "rules": {
+  "edge_gap": 0.12,
+  "clearance": 0.18,
+  "flat": 0.3,
+  "door_half": 2.7
+ },
+ "segments": [
+  {
+   "x": 122.37,
+   "y": -0.046,
+   "z": -24.6,
+   "yaw": 90.0,
+   "length": 2.28,
+   "bags": 3,
+   "rows": 2,
+   "outward": [
+    -1,
+    0.0
+   ],
+   "anchor": "robot_factory_61_8",
+   "team": "null",
+   "ground_range": 0.047,
+   "name": "DEC_Sandbag_L02_00"
+  },
+  {
+   "x": 122.37,
+   "y": -0.023,
+   "z": -17.15,
+   "yaw": 90.0,
+   "length": 1.54,
+   "bags": 2,
+   "rows": 2,
+   "outward": [
+    -1,
+    0.0
+   ],
+   "anchor": "robot_factory_61_8",
+   "team": "null",
+   "ground_range": 0.08,
+   "name": "DEC_Sandbag_L02_01"
+  },
+  {
+   "x": 122.37,
+   "y": 0.01,
+   "z": -150.6,
+   "yaw": 90.0,
+   "length": 2.28,
+   "bags": 3,
+   "rows": 2,
+   "outward": [
+    -1,
+    0.0
+   ],
+   "anchor": "robot_factory_61_71",
+   "team": "red",
+   "ground_range": 0.04,
+   "name": "DEC_Sandbag_L02_02"
+  },
+  {
+   "x": 122.37,
+   "y": -0.012,
+   "z": -143.15,
+   "yaw": 90.0,
+   "length": 1.54,
+   "bags": 2,
+   "rows": 2,
+   "outward": [
+    -1,
+    0.0
+   ],
+   "anchor": "robot_factory_61_71",
+   "team": "red",
+   "ground_range": 0.016,
+   "name": "DEC_Sandbag_L02_03"
+  },
+  {
+   "x": 129.63,
+   "y": -0.078,
+   "z": -24.55,
+   "yaw": 90.0,
+   "length": 2.28,
+   "bags": 3,
+   "rows": 2,
+   "outward": [
+    1,
+    0.0
+   ],
+   "anchor": "robot_factory_61_8",
+   "team": "null",
+   "ground_range": 0.02,
+   "name": "DEC_Sandbag_L02_04"
+  },
+  {
+   "x": 129.63,
+   "y": -0.014,
+   "z": -17.15,
+   "yaw": 90.0,
+   "length": 1.54,
+   "bags": 2,
+   "rows": 2,
+   "outward": [
+    1,
+    0.0
+   ],
+   "anchor": "robot_factory_61_8",
+   "team": "null",
+   "ground_range": 0.058,
+   "name": "DEC_Sandbag_L02_05"
+  },
+  {
+   "x": 129.63,
+   "y": -0.012,
+   "z": -150.55,
+   "yaw": 90.0,
+   "length": 2.28,
+   "bags": 3,
+   "rows": 2,
+   "outward": [
+    1,
+    0.0
+   ],
+   "anchor": "robot_factory_61_71",
+   "team": "red",
+   "ground_range": 0.048,
+   "name": "DEC_Sandbag_L02_06"
+  },
+  {
+   "x": 129.63,
+   "y": 0.052,
+   "z": -143.15,
+   "yaw": 90.0,
+   "length": 1.54,
+   "bags": 2,
+   "rows": 2,
+   "outward": [
+    1,
+    0.0
+   ],
+   "anchor": "robot_factory_61_71",
+   "team": "red",
+   "ground_range": 0.019,
+   "name": "DEC_Sandbag_L02_07"
+  },
+  {
+   "x": 14.37,
+   "y": -0.23,
+   "z": -34.6,
+   "yaw": 90.0,
+   "length": 2.28,
+   "bags": 3,
+   "rows": 2,
+   "outward": [
+    -1,
+    0.0
+   ],
+   "anchor": "robot_factory_7_13",
+   "team": "null",
+   "ground_range": 0.023,
+   "name": "DEC_Sandbag_L02_08"
+  },
+  {
+   "x": 14.37,
+   "y": -0.183,
+   "z": -27.15,
+   "yaw": 90.0,
+   "length": 1.54,
+   "bags": 2,
+   "rows": 2,
+   "outward": [
+    -1,
+    0.0
+   ],
+   "anchor": "robot_factory_7_13",
+   "team": "null",
+   "ground_range": 0.023,
+   "name": "DEC_Sandbag_L02_09"
+  },
+  {
+   "x": 14.37,
+   "y": 0.012,
+   "z": -156.6,
+   "yaw": 90.0,
+   "length": 2.28,
+   "bags": 3,
+   "rows": 2,
+   "outward": [
+    -1,
+    0.0
+   ],
+   "anchor": "robot_factory_7_74",
+   "team": "null",
+   "ground_range": 0.007,
+   "name": "DEC_Sandbag_L02_10"
+  },
+  {
+   "x": 14.37,
+   "y": -0.011,
+   "z": -149.15,
+   "yaw": 90.0,
+   "length": 1.54,
+   "bags": 2,
+   "rows": 2,
+   "outward": [
+    -1,
+    0.0
+   ],
+   "anchor": "robot_factory_7_74",
+   "team": "null",
+   "ground_range": 0.037,
+   "name": "DEC_Sandbag_L02_11"
+  },
+  {
+   "x": 21.63,
+   "y": -0.054,
+   "z": -34.55,
+   "yaw": 90.0,
+   "length": 2.28,
+   "bags": 3,
+   "rows": 2,
+   "outward": [
+    1,
+    0.0
+   ],
+   "anchor": "robot_factory_7_13",
+   "team": "null",
+   "ground_range": 0.034,
+   "name": "DEC_Sandbag_L02_12"
+  },
+  {
+   "x": 21.63,
+   "y": -0.076,
+   "z": -27.15,
+   "yaw": 90.0,
+   "length": 1.54,
+   "bags": 2,
+   "rows": 2,
+   "outward": [
+    1,
+    0.0
+   ],
+   "anchor": "robot_factory_7_13",
+   "team": "null",
+   "ground_range": 0.046,
+   "name": "DEC_Sandbag_L02_13"
+  },
+  {
+   "x": 21.63,
+   "y": 0.046,
+   "z": -156.55,
+   "yaw": 90.0,
+   "length": 2.28,
+   "bags": 3,
+   "rows": 2,
+   "outward": [
+    1,
+    0.0
+   ],
+   "anchor": "robot_factory_7_74",
+   "team": "null",
+   "ground_range": 0.012,
+   "name": "DEC_Sandbag_L02_14"
+  },
+  {
+   "x": 21.63,
+   "y": 0.077,
+   "z": -149.15,
+   "yaw": 90.0,
+   "length": 1.54,
+   "bags": 2,
+   "rows": 2,
+   "outward": [
+    1,
+    0.0
+   ],
+   "anchor": "robot_factory_7_74",
+   "team": "null",
+   "ground_range": 0.01,
+   "name": "DEC_Sandbag_L02_15"
+  },
+  {
+   "x": 124.48,
+   "y": -0.013,
+   "z": -16.37,
+   "yaw": 0.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "robot_factory_61_8",
+   "team": "null",
+   "ground_range": 0.046,
+   "name": "DEC_Sandbag_L02_16"
+  },
+  {
+   "x": 127.52,
+   "y": 0.003,
+   "z": -16.37,
+   "yaw": 0.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "robot_factory_61_8",
+   "team": "null",
+   "ground_range": 0.052,
+   "name": "DEC_Sandbag_L02_17"
+  },
+  {
+   "x": 28.37,
+   "y": -0.114,
+   "z": -26.05,
+   "yaw": 90.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 3,
+   "outward": [
+    -1,
+    0.0
+   ],
+   "anchor": "fort_front_14_7",
+   "team": "blue",
+   "ground_range": 0.258,
+   "name": "DEC_Sandbag_L02_18"
+  },
+  {
+   "x": 28.37,
+   "y": -0.11,
+   "z": -23.38,
+   "yaw": 90.0,
+   "length": 2.28,
+   "bags": 3,
+   "rows": 3,
+   "outward": [
+    -1,
+    0.0
+   ],
+   "anchor": "fort_front_14_7",
+   "team": "blue",
+   "ground_range": 0.222,
+   "name": "DEC_Sandbag_L02_19"
+  },
+  {
+   "x": 47.63,
+   "y": 0.02,
+   "z": -26.05,
+   "yaw": 90.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 3,
+   "outward": [
+    1,
+    0.0
+   ],
+   "anchor": "fort_front_14_7",
+   "team": "blue",
+   "ground_range": 0.224,
+   "name": "DEC_Sandbag_L02_20"
+  },
+  {
+   "x": 47.63,
+   "y": -0.003,
+   "z": -23.38,
+   "yaw": 90.0,
+   "length": 2.28,
+   "bags": 3,
+   "rows": 3,
+   "outward": [
+    1,
+    0.0
+   ],
+   "anchor": "fort_front_14_7",
+   "team": "blue",
+   "ground_range": 0.231,
+   "name": "DEC_Sandbag_L02_21"
+  },
+  {
+   "x": 16.48,
+   "y": -0.14,
+   "z": -26.37,
+   "yaw": 0.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "robot_factory_7_13",
+   "team": "null",
+   "ground_range": 0.059,
+   "name": "DEC_Sandbag_L02_22"
+  },
+  {
+   "x": 19.52,
+   "y": -0.114,
+   "z": -26.37,
+   "yaw": 0.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "robot_factory_7_13",
+   "team": "null",
+   "ground_range": 0.037,
+   "name": "DEC_Sandbag_L02_23"
+  },
+  {
+   "x": 93.7,
+   "y": -0.217,
+   "z": -44.37,
+   "yaw": 0.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "vehicle_factory_46_22",
+   "team": "null",
+   "ground_range": 0.033,
+   "name": "DEC_Sandbag_L02_24"
+  },
+  {
+   "x": 96.74,
+   "y": -0.241,
+   "z": -44.37,
+   "yaw": 0.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "vehicle_factory_46_22",
+   "team": "null",
+   "ground_range": 0.033,
+   "name": "DEC_Sandbag_L02_25"
+  },
+  {
+   "x": 99.04,
+   "y": -0.193,
+   "z": -44.37,
+   "yaw": 0.0,
+   "length": 1.54,
+   "bags": 2,
+   "rows": 2,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "vehicle_factory_46_22",
+   "team": "null",
+   "ground_range": 0.045,
+   "name": "DEC_Sandbag_L02_26"
+  },
+  {
+   "x": 67.7,
+   "y": -0.05,
+   "z": -76.37,
+   "yaw": 0.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "vehicle_factory_33_38",
+   "team": "null",
+   "ground_range": 0.027,
+   "name": "DEC_Sandbag_L02_27"
+  },
+  {
+   "x": 70.74,
+   "y": -0.073,
+   "z": -76.37,
+   "yaw": 0.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "vehicle_factory_33_38",
+   "team": "null",
+   "ground_range": 0.023,
+   "name": "DEC_Sandbag_L02_28"
+  },
+  {
+   "x": 73.04,
+   "y": -0.076,
+   "z": -76.37,
+   "yaw": 0.0,
+   "length": 1.54,
+   "bags": 2,
+   "rows": 2,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "vehicle_factory_33_38",
+   "team": "null",
+   "ground_range": 0.01,
+   "name": "DEC_Sandbag_L02_29"
+  },
+  {
+   "x": 45.7,
+   "y": 0.218,
+   "z": -122.37,
+   "yaw": 0.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "vehicle_factory_22_61",
+   "team": "null",
+   "ground_range": 0.024,
+   "name": "DEC_Sandbag_L02_30"
+  },
+  {
+   "x": 48.74,
+   "y": 0.21,
+   "z": -122.37,
+   "yaw": 0.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "vehicle_factory_22_61",
+   "team": "null",
+   "ground_range": 0.107,
+   "name": "DEC_Sandbag_L02_31"
+  },
+  {
+   "x": 51.04,
+   "y": 0.085,
+   "z": -122.37,
+   "yaw": 0.0,
+   "length": 1.54,
+   "bags": 2,
+   "rows": 2,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "vehicle_factory_22_61",
+   "team": "null",
+   "ground_range": 0.101,
+   "name": "DEC_Sandbag_L02_32"
+  },
+  {
+   "x": 124.48,
+   "y": 0.012,
+   "z": -142.37,
+   "yaw": 0.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "robot_factory_61_71",
+   "team": "red",
+   "ground_range": 0.03,
+   "name": "DEC_Sandbag_L02_33"
+  },
+  {
+   "x": 127.52,
+   "y": 0.04,
+   "z": -142.37,
+   "yaw": 0.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "robot_factory_61_71",
+   "team": "red",
+   "ground_range": 0.031,
+   "name": "DEC_Sandbag_L02_34"
+  },
+  {
+   "x": 16.48,
+   "y": 0.045,
+   "z": -148.37,
+   "yaw": 0.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "robot_factory_7_74",
+   "team": "null",
+   "ground_range": 0.049,
+   "name": "DEC_Sandbag_L02_35"
+  },
+  {
+   "x": 19.52,
+   "y": 0.068,
+   "z": -148.37,
+   "yaw": 0.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "robot_factory_7_74",
+   "team": "null",
+   "ground_range": 0.021,
+   "name": "DEC_Sandbag_L02_36"
+  },
+  {
+   "x": 96.37,
+   "y": -0.026,
+   "z": -156.0,
+   "yaw": 90.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 3,
+   "outward": [
+    -1,
+    0.0
+   ],
+   "anchor": "fort_back_48_72",
+   "team": "red",
+   "ground_range": 0.297,
+   "name": "DEC_Sandbag_L02_37"
+  },
+  {
+   "x": 96.37,
+   "y": -0.168,
+   "z": -153.33,
+   "yaw": 90.0,
+   "length": 2.28,
+   "bags": 3,
+   "rows": 3,
+   "outward": [
+    -1,
+    0.0
+   ],
+   "anchor": "fort_back_48_72",
+   "team": "red",
+   "ground_range": 0.278,
+   "name": "DEC_Sandbag_L02_38"
+  },
+  {
+   "x": 115.63,
+   "y": 0.08,
+   "z": -156.0,
+   "yaw": 90.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 3,
+   "outward": [
+    1,
+    0.0
+   ],
+   "anchor": "fort_back_48_72",
+   "team": "red",
+   "ground_range": 0.272,
+   "name": "DEC_Sandbag_L02_39"
+  },
+  {
+   "x": 115.63,
+   "y": 0.057,
+   "z": -153.33,
+   "yaw": 90.0,
+   "length": 2.28,
+   "bags": 3,
+   "rows": 3,
+   "outward": [
+    1,
+    0.0
+   ],
+   "anchor": "fort_back_48_72",
+   "team": "red",
+   "ground_range": 0.223,
+   "name": "DEC_Sandbag_L02_40"
+  },
+  {
+   "x": 30.37,
+   "y": 0.093,
+   "z": -15.05,
+   "yaw": 90.0,
+   "length": 1.54,
+   "bags": 2,
+   "rows": 2,
+   "outward": [
+    -1,
+    0.0
+   ],
+   "anchor": "fort_front_14_7",
+   "team": "blue",
+   "ground_range": 0.217,
+   "name": "DEC_Sandbag_L02_41"
+  },
+  {
+   "x": 45.63,
+   "y": -0.141,
+   "z": -15.05,
+   "yaw": 90.0,
+   "length": 1.54,
+   "bags": 2,
+   "rows": 2,
+   "outward": [
+    1,
+    0.0
+   ],
+   "anchor": "fort_front_14_7",
+   "team": "blue",
+   "ground_range": 0.223,
+   "name": "DEC_Sandbag_L02_42"
+  },
+  {
+   "x": 78.37,
+   "y": -0.299,
+   "z": -40.15,
+   "yaw": 90.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    -1,
+    0.0
+   ],
+   "anchor": "radar_39_18",
+   "team": "null",
+   "ground_range": 0.037,
+   "name": "DEC_Sandbag_L02_43"
+  },
+  {
+   "x": 78.37,
+   "y": -0.263,
+   "z": -37.48,
+   "yaw": 90.0,
+   "length": 2.28,
+   "bags": 3,
+   "rows": 2,
+   "outward": [
+    -1,
+    0.0
+   ],
+   "anchor": "radar_39_18",
+   "team": "null",
+   "ground_range": 0.054,
+   "name": "DEC_Sandbag_L02_44"
+  },
+  {
+   "x": 54.37,
+   "y": 0.167,
+   "z": -142.15,
+   "yaw": 90.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    -1,
+    0.0
+   ],
+   "anchor": "radar_27_69",
+   "team": "null",
+   "ground_range": 0.09,
+   "name": "DEC_Sandbag_L02_45"
+  },
+  {
+   "x": 54.37,
+   "y": 0.193,
+   "z": -139.48,
+   "yaw": 90.0,
+   "length": 2.28,
+   "bags": 3,
+   "rows": 2,
+   "outward": [
+    -1,
+    0.0
+   ],
+   "anchor": "radar_27_69",
+   "team": "null",
+   "ground_range": 0.009,
+   "name": "DEC_Sandbag_L02_46"
+  },
+  {
+   "x": 113.63,
+   "y": -0.082,
+   "z": -145.15,
+   "yaw": 90.0,
+   "length": 1.54,
+   "bags": 2,
+   "rows": 2,
+   "outward": [
+    1,
+    0.0
+   ],
+   "anchor": "fort_back_48_72",
+   "team": "red",
+   "ground_range": 0.231,
+   "name": "DEC_Sandbag_L02_47"
+  },
+  {
+   "x": 32.35,
+   "y": 0.033,
+   "z": -14.37,
+   "yaw": 0.0,
+   "length": 2.28,
+   "bags": 3,
+   "rows": 3,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "fort_front_14_7",
+   "team": "blue",
+   "ground_range": 0.265,
+   "name": "DEC_Sandbag_L02_48"
+  },
+  {
+   "x": 43.65,
+   "y": -0.137,
+   "z": -14.37,
+   "yaw": 0.0,
+   "length": 2.28,
+   "bags": 3,
+   "rows": 3,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "fort_front_14_7",
+   "team": "blue",
+   "ground_range": 0.214,
+   "name": "DEC_Sandbag_L02_49"
+  },
+  {
+   "x": 85.63,
+   "y": -0.224,
+   "z": -38.0,
+   "yaw": 90.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    1,
+    0.0
+   ],
+   "anchor": "radar_39_18",
+   "team": "null",
+   "ground_range": 0.073,
+   "name": "DEC_Sandbag_L02_50"
+  },
+  {
+   "x": 61.63,
+   "y": 0.155,
+   "z": -140.0,
+   "yaw": 90.0,
+   "length": 3.02,
+   "bags": 4,
+   "rows": 2,
+   "outward": [
+    1,
+    0.0
+   ],
+   "anchor": "radar_27_69",
+   "team": "null",
+   "ground_range": 0.053,
+   "name": "DEC_Sandbag_L02_51"
+  },
+  {
+   "x": 111.65,
+   "y": -0.141,
+   "z": -144.37,
+   "yaw": 0.0,
+   "length": 2.28,
+   "bags": 3,
+   "rows": 3,
+   "outward": [
+    0.0,
+    1
+   ],
+   "anchor": "fort_back_48_72",
+   "team": "red",
+   "ground_range": 0.252,
+   "name": "DEC_Sandbag_L02_52"
+  }
+ ],
+ "per_anchor": {
+  "robot_factory_61_8": 6,
+  "robot_factory_61_71": 6,
+  "robot_factory_7_13": 6,
+  "robot_factory_7_74": 6,
+  "fort_front_14_7": 8,
+  "vehicle_factory_46_22": 3,
+  "vehicle_factory_33_38": 3,
+  "vehicle_factory_22_61": 3,
+  "fort_back_48_72": 6,
+  "radar_39_18": 3,
+  "radar_27_69": 3
+ },
+ "bag_count": 296
+}

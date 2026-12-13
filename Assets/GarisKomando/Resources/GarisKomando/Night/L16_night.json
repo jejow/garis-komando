@@ -1,0 +1,97 @@
+{
+ "level": "L16",
+ "note": "existing = the 15 lamp posts of level 16, placed in the scene as props named DEC_Service_lamp_L16_<id> (the night lights find lamp props by name): 4 at the two fort mouths (b), 5 at big crossroads (c), 6 at factories (f). lamps = posts added at run time: none.",
+ "existing": [
+  {
+   "name": "DEC_Service_lamp_L16_b000",
+   "type": "Service_lamp",
+   "x": 97.0,
+   "z": -43.5
+  },
+  {
+   "name": "DEC_Service_lamp_L16_b001",
+   "type": "Service_lamp",
+   "x": 111.0,
+   "z": -43.5
+  },
+  {
+   "name": "DEC_Service_lamp_L16_b002",
+   "type": "Service_lamp",
+   "x": 97.0,
+   "z": -212.5
+  },
+  {
+   "name": "DEC_Service_lamp_L16_b003",
+   "type": "Service_lamp",
+   "x": 111.0,
+   "z": -212.5
+  },
+  {
+   "name": "DEC_Service_lamp_L16_c004",
+   "type": "Service_lamp",
+   "x": 183.5,
+   "z": -207.5
+  },
+  {
+   "name": "DEC_Service_lamp_L16_c005",
+   "type": "Service_lamp",
+   "x": 141.5,
+   "z": -207.5
+  },
+  {
+   "name": "DEC_Service_lamp_L16_c006",
+   "type": "Service_lamp",
+   "x": 19.5,
+   "z": -73.5
+  },
+  {
+   "name": "DEC_Service_lamp_L16_c007",
+   "type": "Service_lamp",
+   "x": 53.5,
+   "z": -207.5
+  },
+  {
+   "name": "DEC_Service_lamp_L16_c008",
+   "type": "Service_lamp",
+   "x": 141.5,
+   "z": -43.5
+  },
+  {
+   "name": "DEC_Service_lamp_L16_f009",
+   "type": "Service_lamp",
+   "x": 183.5,
+   "z": -225.0
+  },
+  {
+   "name": "DEC_Service_lamp_L16_f010",
+   "type": "Service_lamp",
+   "x": 141.5,
+   "z": -73.0
+  },
+  {
+   "name": "DEC_Service_lamp_L16_f011",
+   "type": "Service_lamp",
+   "x": 32.5,
+   "z": -35.5
+  },
+  {
+   "name": "DEC_Service_lamp_L16_f012",
+   "type": "Service_lamp",
+   "x": 162.5,
+   "z": -187.5
+  },
+  {
+   "name": "DEC_Service_lamp_L16_f013",
+   "type": "Service_lamp",
+   "x": 191.5,
+   "z": -125.5
+  },
+  {
+   "name": "DEC_Service_lamp_L16_f014",
+   "type": "Service_lamp",
+   "x": 162.5,
+   "z": -33.5
+  }
+ ],
+ "lamps": []
+}
