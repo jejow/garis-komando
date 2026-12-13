@@ -7,9 +7,9 @@
 //     to the road it names, facing the camera, and the arm's own blade is switched off. Each name is one copy of level 17's details atlas
 //     (Models/DetailsV2/dv2_atlas_L17_<NAME>.png, material Materials/DetailsV2/M_DV2_Paint_L17_<NAME>.mat): the same model, look and night
 //     glow, only the name differs. The sign is a LOOSE_ part of the light (DetailProp throws it when the light breaks);
-//   * R3.34 level 18's dark untextured boxes = the 12 Zod map objects 14 (GarisKomandoSetup: city map object 14 -> Z_city_block, two flat dark Unity
+//   * R3.34 level 18's dark untextured boxes = the 12 base map objects 14 (GarisKomandoSetup: city map object 14 -> Z_city_block, two flat dark Unity
 //     cubes; the rocks that share the prefab were rebuilt long ago, these 12 never were): each gets the finished textured concrete block
-//     (L18S_ConcreteBlock, Z's own city block: weathered grey concrete, chipped corner, lifting loops); the Zod object stays (name, place, turn,
+//     (L18S_ConcreteBlock, the standard city block: weathered grey concrete, chipped corner, lifting loops); the Zod object stays (name, place, turn,
 //     size, sim binding): only its two cubes go. Level 17's own 22 map objects 14 are NOT touched (not in this kit's rows; same fix on request).
 //   * kit l18_placeholder_boxes_r6 (14 Nov, FAILS A17: the owner on exe 14b, 'these two placeholder nonsense boses on l18'): that textured
 //     block read as a pale box with a face; the 12 are sandbag positions now (Editor/OzL18SandbagNests.cs). Blocks() builds those and the
@@ -80,7 +80,7 @@ namespace GarisKomando.EditorTools
             return true;
         }
 
-        // ------------------------------------------------------------------ R3.34: level 18's Zod map objects 14
+        // ------------------------------------------------------------------ R3.34: level 18's base map objects 14
         // kit l18_placeholder_boxes_r6: the textured concrete block (L18S_ConcreteBlock) read as a placeholder box; the 12 are sandbag positions
         // now (Editor/OzL18SandbagNests.cs: SandbagsV2 kit, level 17's material, Intact / Damaged / Rubble, View/OzSandbagNest.cs breaks them).
         public static string Blocks() => OzL18SandbagNests.Build(false);
@@ -203,14 +203,14 @@ namespace GarisKomando.EditorTools
                 int done = blocks.Count(t => t.Find(OzL18SandbagNests.NestName)), old = blocks.Count(t => t.Find(BlockName)), cubes = blocks.Sum(t => t.GetComponentsInChildren<MeshFilter>(true).Count(m => m.sharedMesh && m.sharedMesh.name == "Cube"));
                 var sm = AssetDatabase.LoadAssetAtPath<Material>(OzL18SandbagNests.MatPath);
                 int wrong = blocks.Sum(t => t.GetComponentsInChildren<MeshRenderer>(true).Count(r => r.sharedMaterial != sm));
-                Row(blocks.Count == 12 && done == 12, $"Zod map objects 14 drawn as sandbag positions (kit l18_placeholder_boxes_r6): {done} of {blocks.Count} (12)");
+                Row(blocks.Count == 12 && done == 12, $"base map objects 14 drawn as sandbag positions (kit l18_placeholder_boxes_r6): {done} of {blocks.Count} (12)");
                 Row(old == 0, $"old concrete blocks (L18S_ConcreteBlock) left on them: {old}");
                 Row(cubes == 0, $"flat dark cubes left on them: {cubes}");
                 Row(wrong == 0, $"renderers on them not wearing M_SandbagsV2_L17: {wrong}");
                 int other = 0;
                 if (zo) foreach (var mf in zo.GetComponentsInChildren<MeshFilter>(false))
                         if (mf.sharedMesh && mf.sharedMesh.name == "Cube" && mf.GetComponent<MeshRenderer>() && mf.GetComponent<MeshRenderer>().enabled && TopName(zo.transform, mf.transform).StartsWith("map_object")) other++;   // exe C 13 Nov: map objects only (flag banners and the bridge underlay are cube meshes by design)
-                Row(other == 0, $"visible flat Unity cubes left among all the Zod map objects (placeholder boxes): {other}");
+                Row(other == 0, $"visible flat Unity cubes left among all the base map objects (placeholder boxes): {other}");
             }
             return $"{(pass == n ? "PASS" : "FAIL")} {pass}/{n}: " + string.Join(" | ", rows);
         }

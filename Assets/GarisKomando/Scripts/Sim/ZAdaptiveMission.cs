@@ -14,7 +14,7 @@ namespace GarisKomando.Sim
         static Dictionary<string, string> CreateMapIndex()
         {
             var maps = new Dictionary<string, string>();
-            foreach (var id in Levels) maps.Add(id, $"p02_bb_orig{id.Substring(1)}.map");
+            foreach (var id in Levels) maps.Add(id, $"GK_{id}.map");
             return maps;
         }
 

@@ -35,10 +35,10 @@ namespace GarisKomando
     ///  P10 DEPLOY level 2 from there: the level plays in the blue mode exactly as the old box did (OzPlayBlue.Active, the human blue, the
     ///      camera over the blue fort); nothing of the faction screen exists in the level. Back to the main menu.
     ///  P11 PLAY, then BACK to the main menu: the posters unloaded and swept, the texture memory back.
-    ///  P12 'Zod exact': the EvilZod poster is locked (ui_disabled, the side stays).
+    ///  P12 'Classic mode': the EvilZod poster is locked (ui_disabled, the side stays).
     ///  P13 1366 x 768: the screen fits (posters, tips, titles, the BACK button apart); pictures. Back to 1920 x 1080 and the Game view's own size.
     /// Pictures-only (menu ... 75a Pictures Only): P1, P2, the pictures of P4 / P5 / P6 at the Game view's current size, back.
-    /// The player's settings are put back (the side, 'Zod exact', the Game view's size), also when Play stops first. Lines and pictures in
+    /// The player's settings are put back (the side, 'Classic mode', the Game view's size), also when Play stops first. Lines and pictures in
     /// the kit's proof/play_n (a new folder each run). Test only (editor).
     /// </summary>
     public sealed class OzFactionProof : MonoBehaviour
@@ -93,7 +93,7 @@ namespace GarisKomando
             string root = Folder(); int n = 1;
             while (Directory.Exists(Path.Combine(root, "play_" + n))) n++;
             dir = Path.Combine(root, "play_" + n); Directory.CreateDirectory(dir);
-            boxWas = OzPlayBlue.Box; hadExact = PlayerPrefs.HasKey("oz_zod_exact"); exactWas = PlayerPrefs.GetInt("oz_zod_exact", 0);
+            boxWas = OzPlayBlue.Box; hadExact = PlayerPrefs.HasKey(ZConst.ClassicRulesKey); exactWas = PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0);
             heardWas = OzFaction.ProofHeardKeep();
             viewWas = OzFinalGateView.SelectedIndex();
             SceneManager.sceneLoaded += OnLoaded;
@@ -115,7 +115,7 @@ namespace GarisKomando
         {
             putBack = true;
             OzPlayBlue.Box = boxWas;
-            if (hadExact) PlayerPrefs.SetInt("oz_zod_exact", exactWas); else PlayerPrefs.DeleteKey("oz_zod_exact");
+            if (hadExact) PlayerPrefs.SetInt(ZConst.ClassicRulesKey, exactWas); else PlayerPrefs.DeleteKey(ZConst.ClassicRulesKey);
             OzFaction.ProofHeardPutBack(heardWas);                                                           // 1.3 item 6
             PlayerPrefs.Save();
             var m = Menu(); if (m) m.ProofFactionPointer(null);
@@ -499,15 +499,15 @@ namespace GarisKomando
 
         IEnumerator ZodExact()
         {
-            PlayerPrefs.SetInt("oz_zod_exact", 1);
+            PlayerPrefs.SetInt(ZConst.ClassicRulesKey, 1);
             yield return OpenByPlay("P12");
             var m = Menu(); bool box = OzPlayBlue.Box; int locked = GarisKomandoMainMenu.FactionLocked; float l0 = LogNow;
             var lockRt = m.ProofPoster(1) ? m.ProofPoster(1).Find("Locked") : null;
             m.ProofFactionClick(OzFaction.Blue); yield return Real(0.6f);
-            Check($"P12 'Zod exact': the EvilZod poster locked (shade {(lockRt && lockRt.gameObject.activeInHierarchy)}), a click answers ui_disabled ({Sounds(l0, "ui_disabled")} x), the screen stays ({m.ProofView}), the side unchanged",
+            Check($"P12 'Classic mode': the EvilZod poster locked (shade {(lockRt && lockRt.gameObject.activeInHierarchy)}), a click answers ui_disabled ({Sounds(l0, "ui_disabled")} x), the screen stays ({m.ProofView}), the side unchanged",
                   lockRt && lockRt.gameObject.activeInHierarchy && GarisKomandoMainMenu.FactionLocked == locked + 1 && Sounds(l0, "ui_disabled") >= 1 && m.ProofView == "Faction" && OzPlayBlue.Box == box);
             yield return Shot("zod_exact_locked");
-            if (hadExact) PlayerPrefs.SetInt("oz_zod_exact", exactWas); else PlayerPrefs.DeleteKey("oz_zod_exact");
+            if (hadExact) PlayerPrefs.SetInt(ZConst.ClassicRulesKey, exactWas); else PlayerPrefs.DeleteKey(ZConst.ClassicRulesKey);
             m.ProofFactionBack(); yield return Real(1.5f);
         }
 

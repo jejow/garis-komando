@@ -5,7 +5,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// GarisKomando deviation DV107 "enemy strike groups". The engine's computer never gathers: every 4 to 12 s it orders a random 15 to 35 %
-    /// (+1) of its idle units, one unit per nearest target (zbot.cpp:127-201), so its units reach a defended place one by one.
+    /// (+1) of its idle units, one unit per nearest target, so its units reach a defended place one by one.
     /// With DV107 the computer now and then collects a group in front of its fort and sends it as one body at the place where most
     /// of the other side's army stands together. Everything is behind ONE switch, <see cref="ZWorld.StrikeGroupDeviation"/>
     /// (Options row ENEMY STRIKE GROUPS, saved in oz_strike_groups, ON by default, set by the game at every start; off in the
@@ -726,7 +726,7 @@ namespace GarisKomando.Sim
             return -1;
         }
 
-        /// <summary>The computer's move order (attack-move, like every order of zbot.cpp) through the command layer.</summary>
+        /// <summary>The computer's move order (attack-move, like every order of simulation) through the command layer.</summary>
         bool StrikeMove(ZObject u, int x, int y)
         {
             var wp = new ZWaypoint { mode = WpMode.Move, refId = -1, x = x, y = y, attackTo = true, playerGiven = true };

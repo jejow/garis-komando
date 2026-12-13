@@ -10,7 +10,7 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// (Sim/ZObject.BoardingRules.cs), measured headless in the same sim as the parity rows (both switches off in every Zod row).
+    /// (Sim/ZObject.BoardingRules.cs), measured headless in the same sim as the parity rows (both switches off in every baseline row).
     /// Menus: GarisKomando/Deviations/Eject Lock (oz_eject_lock), GarisKomando/Deviations/Enter Fallback (oz_enter_fallback), Probe DV58 + DV59.
     /// </summary>
     public static partial class GarisKomandoParity
@@ -57,14 +57,14 @@ namespace GarisKomando.EditorTools
             var on = EjectProbe(true, false); var off = EjectProbe(false, false); var ord = EjectProbe(true, true);
             string F(double v) => v < 0 ? "never" : v.ToString("0.00", CultureInfo.InvariantCulture) + " s";
             bool ok = on.reEnter >= 15.0 && on.reEnter < 16.5 && on.auto && off.reEnter >= 0 && off.reEnter < 3.0 && ord.reEnter > 0 && ord.reEnter < 8.0 && !ord.auto && on.locks == 1;
-            bool pref = getInt("oz_eject_lock", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_eject_lock", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             return new Deviation
             {
                 id = "DV58", change = "Eject lock: a gun the player ejected is not auto-entered by anyone for 15 s (explicit orders still enter)",
-                zod = "only the ejected crew is kept out of cannons (just_left_cannon until its next order); any other idle robot within auto_grab_vehicle_distance walks straight back in (zobject.cpp:1603-1853), so the player's eject is undone at once",
+                zod = "only the ejected crew is kept out of cannons (just_left_cannon until its next order); any other idle robot within auto_grab_vehicle_distance walks straight back in, so the player's eject is undone at once",
                 gariskomando = $"EJECT_VEHICLE on a cannon by a human team (ZWorld.Eject) locks it for {ZObject.EjectLockTicks} sim ticks (15 s): no unit of any team auto-enters it (idle auto-grab, DV55 closest grabber, an auto ENTER waypoint already on its way); a player click or a CPU bot order enters at once; afterwards the normal auto-grab resumes. Also: the ejected crew no longer counts as DV55's closer grabber (it never takes a cannon back). The CPU never ejects",
-                measured = $"L02 test map, red gun + idle red grunt squad 3 tiles off, player eject at 1 s: re-entered {F(on.reEnter)} after the eject (auto-grab, lock {on.locks}); Zod exact: {F(off.reEnter)}; player ENTER order 2 s after the eject: entered {F(ord.reEnter)} after the eject (order, during the lock)",
-                toggle = $"ZWorld.EjectLockDeviation (PlayerPrefs oz_eject_lock = {(getInt("oz_eject_lock", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Eject Lock; off in 'Zod exact' oz_zod_exact 1 and in every Zod row)",
+                measured = $"L02 test map, red gun + idle red grunt squad 3 tiles off, player eject at 1 s: re-entered {F(on.reEnter)} after the eject (auto-grab, lock {on.locks}); Classic mode: {F(off.reEnter)}; player ENTER order 2 s after the eject: entered {F(ord.reEnter)} after the eject (order, during the lock)",
+                toggle = $"ZWorld.EjectLockDeviation (PlayerPrefs oz_eject_lock = {(getInt("oz_eject_lock", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Eject Lock; off in 'Classic mode' and in every baseline row)",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }
@@ -135,17 +135,17 @@ namespace GarisKomando.EditorTools
             for (int k = 0; k < 4; k++)
             {
                 ok &= on[k].firstIn && on[k].secondOk && on[k].oneDriver && on[k].fallbacks >= 1 && off[k].fallbacks == 0;
-                m.Add($"{on[k].name}: first in {on[k].firstIn}, one driver {on[k].oneDriver}; the other squad {on[k].end2nd} {P(on[k].dist2nd)} tiles from the target spot (Zod exact: {off[k].end2nd} {P(off[k].dist2nd)} tiles)");
+                m.Add($"{on[k].name}: first in {on[k].firstIn}, one driver {on[k].oneDriver}; the other squad {on[k].end2nd} {P(on[k].dist2nd)} tiles from the target spot (Classic mode: {off[k].end2nd} {P(off[k].dist2nd)} tiles)");
             }
             m.Add($"two runs identical {same}");
-            bool pref = getInt("oz_enter_fallback", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_enter_fallback", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             return new Deviation
             {
                 id = "DV59", change = "A player's enter order on a vehicle / gun / APC that another unit got first, or that was destroyed or captured on the way, becomes a walk to the spot next to it",
-                zod = "an ENTER waypoint ends the moment its target can no longer be entered (zobject.cpp:2584-2667, KillWP): the squad freezes wherever it stands mid-path",
+                zod = "an ENTER waypoint ends the moment its target can no longer be entered (KillWP): the squad freezes wherever it stands mid-path",
                 gariskomando = "a human team's ENTER order (playerGiven) whose target can no longer be entered turns into a plain MOVE (no attack-move) to the reachable spot next to the target nearest the squad (8 directions, half its size + 12 px; the order's last spot when the target is gone); the squad walks on in formation and stops there; the first to arrive still gets in (one driver; an APC takes one passenger squad). Minions wait one tick for their leader's new order. CPU squads keep Zod's KillWP (bot-vs-bot balance, like DV35). View: BoardingView starts a boarding only at the sim's Entered event, so nothing is ever half-played",
                 measured = "L02 test map, red = the player: " + string.Join("; ", m),
-                toggle = $"ZWorld.EnterFallbackDeviation (PlayerPrefs oz_enter_fallback = {(getInt("oz_enter_fallback", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Enter Fallback; off in 'Zod exact' oz_zod_exact 1 and in every Zod row)",
+                toggle = $"ZWorld.EnterFallbackDeviation (PlayerPrefs oz_enter_fallback = {(getInt("oz_enter_fallback", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Enter Fallback; off in 'Classic mode' and in every baseline row)",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }

@@ -23,7 +23,7 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV175", change = "MAYHEM: the computer builds every unit and gun in 90 % of the time the player's side takes for it",
                 zod = "both sides build at the same speed: T = the unit's build_time x (1 - 0.5 x the share of flags owned) x (1 + 1.25 x the building's damage share), "
-                      + "counted from the start of the item (zbuilding.cpp:633-667); no difficulty changes a build time",
+                      + "counted from the start of the item; no difficulty changes a build time",
                 gariskomando = $"on MAYHEM, in a match of a human against the computer (red or blue: PLAY AS BLUE too), every item of the computer's fort and factories takes "
                         + $"{ZWorld.CpuBuildFasterScale:0.0} x Zod's time of the same item on the player's side (the same flags and damage), e.g. a grunt 72 s -> 64.8 s, a jeep "
                         + "81 s -> 72.9 s, a heavy tank 309 s -> 278.1 s with no flags and no damage; the item is done on the first 100 Hz tick at or after its time (the "

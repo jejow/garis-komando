@@ -11,7 +11,7 @@ namespace GarisKomando.EditorTools
     /// (ZWorld.Create + Tick, no scene; the box's state is handed in, the player's own box is never read or written). Menu GarisKomando/V1.1/Shuttle:
     /// K444 Level 17 Shuttles Check (out of Play). The level starts are made as ZGame makes them (human red against the CPU blue; HARD with
     /// the fort door guns of DV73, EASY with the start crews of DV63, DV32's parked start, DV66's exit lanes, HEAD START on and off).
-    ///  A. the box: offered for levels 16 and 17 on EASY / MEDIUM (never HARD, never level 2, never 'Zod exact'); level 17's rule switch
+    ///  A. the box: offered for levels 16 and 17 on EASY / MEDIUM (never HARD, never level 2, never 'Classic mode'); level 17's rule switch
     ///     stays on whatever the box; the fort shuttle's answer (ZWorld.L17StartShuttle) = level 17, EASY / MEDIUM, the box on;
     ///  B. 12 level-17 starts (EASY / MEDIUM / HARD x the box on / off x HEAD START on / off): the empty car-park shuttle in every one (its
     ///     spot, its heading, the null team, no pilot, nobody aboard), the fort shuttle exactly where the box asks (its spot, red, its
@@ -30,7 +30,7 @@ namespace GarisKomando.EditorTools
     ///     no CPU order ever targets it, no robot of a CPU ever has an ENTER on it, the CPU never flies the fort shuttle; the matches go on to
     ///     their end (or the time);
     ///  F. levels 2 and 16: every object the same with the rule on and off, and a CPU match's state hash the same after 120 s;
-    ///  G. the rule off: no shuttle on level 17; 'Zod exact' (DV118 off): none;
+    ///  G. the rule off: no shuttle on level 17; 'Classic mode' (DV118 off): none;
     ///  H. the same start twice: the same objects; the same 120 s match twice: the same hash.
     /// </summary>
     public static class OzL17ShuttleCount
@@ -41,7 +41,7 @@ namespace GarisKomando.EditorTools
         /// <summary>Level 17's HEAD START (ZGame.EasyL17Types), parked empty (DV32).</summary>
         public static readonly string[] HeadStartL17 = { "missile_launcher", "heavy" };
         static readonly GameDifficulty[] Diffs = { GameDifficulty.Easy, GameDifficulty.Medium, GameDifficulty.Hard };
-        const string L17File = "p02_bb_orig17.map";
+        const string L17File = "GK_L17.map";
 
         static string D(GameDifficulty d) => d == GameDifficulty.Easy ? "EASY" : d == GameDifficulty.Medium ? "MEDIUM" : "HARD";
         static string Sig(ZObject o) => o.Kind + ":" + o.Type + ":" + o.Owner + "@" + o.LocX + "," + o.LocY + ":" + o.WidthPix + "x" + o.HeightPix + ":" + o.MaxHealth;
@@ -199,7 +199,7 @@ namespace GarisKomando.EditorTools
                         at.Append($" {lv} {D(d)}: {(off ? "offered" : slot ? "locked" : "-")}{(lv == "L17" ? ", fort ship " + (st1 ? "on" : "off") + " / off" : "")};");
                     }
                 sb.AppendLine("A. the box ->" + at);
-                sb.AppendLine(OzV11Kit.Verdict(aOk, "the box: levels 16 and 17 on EASY / MEDIUM (locked on HARD, no slot on level 2, never in 'Zod exact'); level 17's rule switch on whatever the box; the fort ship = level 17, EASY / MEDIUM, the box on"));
+                sb.AppendLine(OzV11Kit.Verdict(aOk, "the box: levels 16 and 17 on EASY / MEDIUM (locked on HARD, no slot on level 2, never in 'Classic mode'); level 17's rule switch on whatever the box; the fort ship = level 17, EASY / MEDIUM, the box on"));
 
                 // ---------------------------------------------------------------- B / C. the starts
                 int starts = 0; var bBad = new StringBuilder(); var cBad = new StringBuilder(); var nearLines = new List<string>();
@@ -381,7 +381,7 @@ namespace GarisKomando.EditorTools
                     var m = ZMapData.FromJson(m17); ZWorld.ParkingKeepOut = new List<(int, int, int)>(); ZWorld.ParkingKeepOutMap = m.file;
                     var zx = ZWorld.Create(settings, m17, 1, true);
                     gOk &= zx.Objects.Count(o => o.IsShuttle) == 0 && zx.L17ShuttlesMade == 0;
-                    sb.AppendLine(OzV11Kit.Verdict(gOk, $"the rule off: no shuttle on level 17 ({off.Objects.Count(o => o.IsShuttle)}); 'Zod exact' (DV118 off): none ({zx.Objects.Count(o => o.IsShuttle)})"));
+                    sb.AppendLine(OzV11Kit.Verdict(gOk, $"the rule off: no shuttle on level 17 ({off.Objects.Count(o => o.IsShuttle)}); 'Classic mode' (DV118 off): none ({zx.Objects.Count(o => o.IsShuttle)})"));
                     var a = Start(settings, m17, "L17", GameDifficulty.Easy, true, true, true, 3, false, keepOut, out _); var b = Start(settings, m17, "L17", GameDifficulty.Easy, true, true, true, 3, false, keepOut, out _);
                     bool hOk = a.Objects.Select(SigId).SequenceEqual(b.Objects.Select(SigId));
                     long[] hh = new long[2];

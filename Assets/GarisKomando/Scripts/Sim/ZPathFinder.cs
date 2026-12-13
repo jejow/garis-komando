@@ -6,7 +6,7 @@ namespace GarisKomando.Sim
     public enum PfTile { Normal, Impassable, Water, Road }
 
     /// <summary>
-    /// Port of zpath_finding.cpp + zpath_finding_astar.cpp: four tile grids (robot / vehicle, with and without destroyable
+    /// Port of simulation + simulation four tile grids (robot / vehicle, with and without destroyable
     /// barriers), integer side/diagonal weights (road 1/(1.689+0.5), water 1/0.7, vehicles summed over their 2x2),
     /// 4-connected regions, the straight-line "direct path" test and the 8-direction A* with Zod's quirks (Manhattan
     /// heuristic in tiles against weights of ~100, first-lowest open-list scan with swap-remove, the closed-list update
@@ -41,7 +41,7 @@ namespace GarisKomando.Sim
             KindReset(w, h);   // 1.5 DV192 / DV193 (kit sim_notes11): the Bizon's and the heavy tanks' grids (Sim/ZBigTanks.Ground.cs)
         }
 
-        /// <summary>zpath_finding.cpp:417-471 (C float tile_speed, int weights = truncation)</summary>
+        /// <summary>simulation (C float tile_speed, int weights = truncation)</summary>
         public void SetTileInfo(int x, int y, PfTile t)
         {
             if (x < 0 || y < 0 || x >= W || y >= H) return;
@@ -64,7 +64,7 @@ namespace GarisKomando.Sim
             KindTileInfo(x, y, t);   // 1.5 DV192 / DV193 (kit sim_notes11)
         }
 
-        /// <summary>zpath_finding.cpp:473-546: a vehicle tile weighs the sum of its 2x2 footprint.</summary>
+        /// <summary>simulation: a vehicle tile weighs the sum of its 2x2 footprint.</summary>
         public void SetTileWideWeights()
         {
             var ws = new int[W, H]; var wd = new int[W, H];
@@ -85,7 +85,7 @@ namespace GarisKomando.Sim
                 }
         }
 
-        /// <summary>zpath_finding.cpp:608-627</summary>
+        /// <summary>simulation</summary>
         public void SetImpassable(int x, int y, bool impassable = true, bool destroyable = false)
         {
             if (x < 0 || y < 0 || x >= W || y >= H) return;
@@ -106,7 +106,7 @@ namespace GarisKomando.Sim
         public bool StepOk(int sx, int sy, int ex, int ey, bool isRobot, bool noRocks) => TileOk(sx, sy, ex, ey, isRobot, Grid(isRobot, noRocks));
         Info[,] Grid(bool isRobot, bool noRocks) => isRobot ? (noRocks ? robotNoRocks : robot) : (noRocks ? VGN : VG);   // 1.5 DV192 / DV193 (kit sim_notes11)
 
-        // ------------------------------------------------------------------ regions (zpath_finding.cpp:159-285)
+        // ------------------------------------------------------------------ regions
         public void RebuildRegions() { BuildRegions(robot, robotRegion); BuildRegions(vehicle, vehicleRegion); KindRegions(); }   // 1.5 DV192 / DV193 (kit sim_notes11)
 
         void BuildRegions(Info[,] info, int[,] region)
@@ -141,7 +141,7 @@ namespace GarisKomando.Sim
             return isRobot ? robotRegion[sx, sy] == robotRegion[ex, ey] : VR[sx, sy] == VR[ex, ey];   // 1.5 DV192 / DV193 (kit sim_notes11)
         }
 
-        // ------------------------------------------------------------------ movement blocking (zpath_finding.cpp:629-698)
+        // ------------------------------------------------------------------ movement blocking
         public bool WithinImpassable(int x, int y, int w, int h, out int stopX, out int stopY, bool isRobot)
         {
             stopX = stopY = 0;
@@ -162,7 +162,7 @@ namespace GarisKomando.Sim
             return false;
         }
 
-        /// <summary>zpath_finding.cpp:568-595</summary>
+        /// <summary>simulation</summary>
         public bool ShouldBeAbleToMoveTo(int sx, int sy, int ex, int ey, bool isRobot)
         {
             if (!InSameRegion(sx, sy, ex, ey, isRobot)) return false;
@@ -171,11 +171,11 @@ namespace GarisKomando.Sim
             return TilePassable(tx, ty, false) && TilePassable(tx + 1, ty, false) && TilePassable(tx, ty + 1, false) && TilePassable(tx + 1, ty + 1, false);
         }
 
-        /// <summary>zpath_finding.cpp:700-712: impassable for the normal grid but passable for the no-rocks grid.</summary>
+        /// <summary>simulation: impassable for the normal grid but passable for the no-rocks grid.</summary>
         public bool HasDestroyableBarrier(int x, int y) =>
             TileOnMap(x, y) && robotNoRocks[x, y].passable && !robot[x, y].passable;
 
-        /// <summary>ZPath_Finding_Bresenham (zpath_finding.cpp:13-92): tiles after the start up to and including the end.</summary>
+        /// <summary>ZPath_Finding_Bresenham: tiles after the start up to and including the end.</summary>
         public static IEnumerable<(int x, int y)> Bresenham(int stx, int sty, int etx, int ety, int w, int h)
         {
             if (stx < 0 || sty < 0 || stx >= w || sty >= h || etx < 0 || ety < 0 || etx >= w || ety >= h) yield break;
@@ -201,7 +201,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        // ------------------------------------------------------------------ Find_Path (zpath_finding.cpp:810-900)
+        // ------------------------------------------------------------------ Find_Path
         /// <summary>Returns 0 when no search is needed (direct line possible, or start/end in different regions: the unit
         /// then heads straight for the target like Zod). Otherwise a non-zero id and the path in <paramref name="points"/>.</summary>
         public int FindPath(int sx, int sy, int ex, int ey, bool isRobot, bool hasExplosives, out List<(int x, int y)> points) { int rp = ZRuleProf.Enter(ZRuleProf.Path); int r = FindPathCore(sx, sy, ex, ey, isRobot, hasExplosives, out points); ZRuleProf.Exit(rp); return r; }   // b109: rule tick timer per part, log only (Sim/ZRuleProf.cs)
@@ -218,7 +218,7 @@ namespace GarisKomando.Sim
             return nextThreadId;
         }
 
-        /// <summary>zpath_finding.cpp:903-1019</summary>
+        /// <summary>simulation</summary>
         public bool DirectPathPossible(int sx, int sy, int ex, int ey, bool isRobot, bool hasExplosives)
         {
             const int crawl = 4;
@@ -250,7 +250,7 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        // ------------------------------------------------------------------ A* (zpath_finding_astar.cpp)
+        // ------------------------------------------------------------------ A*
         struct P { public int x, y, px, py, g, h, f; }
 
         sealed class PArray

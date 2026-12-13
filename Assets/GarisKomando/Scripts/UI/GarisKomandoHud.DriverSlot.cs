@@ -4,9 +4,7 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// 1.5 (Discord report 10 Nov;
-    /// driver should be clearly listed in the selection box of the tank. we cant
-    /// change icons but at least we can say Driver: Pscyco... ensure nothing overlaps and it fits correctly in the selection box where avatar
+    /// Show the actual driver and portrait in the selected vehicle card.
     /// The rules were right (DriverType is the robot that got in), but the card showed the vehicle's own picture, whose art always has
     /// a grunt at the controls, and named the driver only in the small muted line under the name. The card of a vehicle or gun (the shuttle
     /// keeps its PILOT slot, UI/GarisKomandoHud.ShuttleAboard.cs, which is the model here) now names its driver in the stat slot that read CREW:

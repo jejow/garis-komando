@@ -1,7 +1,5 @@
-// GarisKomando/PyroGround: the burning ground surface of the flamer fire of our earlier projects, ported from its napalm ground shader
-// and terrain hook (diffuse x (1 - napalm.a), emissive += napalm.rgb x napalm.a x 5.2). There it is injected into the terrain
-// material; GarisKomando draws it as a ground-conforming grid 4 cm over the terrain (Offset -1, no
-// z-fight) with Blend One OneMinusSrcAlpha, which is exactly dst x (1 - a) + emissive: the same result on the lit ground.
+// GarisKomando/PyroGround draws a grid 4 cm above the terrain. Offset -1 prevents z-fighting.
+// Blend One OneMinusSrcAlpha combines the lit ground with the emissive surface using dst * (1 - a) + emissive.
 //  * seeded three-lobe footprint (the same shape that places the tongues), near-black char, a thin hot edge, hot flowing spots
 //    (two scrolling fBm octaves), glowing cracks, and the HDR orange heart sqrt(mask) x (2.1, .65, .02);
 //  * GarisKomando: a soft warm glow on the ground around the patch (_OZPatch.z: full when the light budget gave the patch no real light,

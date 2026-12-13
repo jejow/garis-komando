@@ -7,7 +7,7 @@ namespace GarisKomando.Sim
 
     /// <summary>
     /// GarisKomando deviation DV122 "a kneeling or lying sniper is a smaller target" (Zod has no stance: every robot is hit alike, one hit
-    /// roll against damage_chance, zobject.cpp:2187, and the same blast for every body, zserver.cpp:1043-1112).
+    /// roll against damage_chance, and the same blast for every body).
     /// <para>Before: the stance was the view's own choice (BS01Stance, RobotWeaponPose), so a sniper drawn lying flat was hit exactly as a
     /// standing one. Now the stance is a RULE and the view only draws it, so what is seen is what is hit.</para>
     /// <para>The stance rule (the view's rules of before, moved here unchanged; deterministic, no random draw): a sniper on foot (not the
@@ -33,7 +33,7 @@ namespace GarisKomando.Sim
     /// gun, a crate blast) takes <see cref="ZWorld.KneelBlastPct"/> % / <see cref="ZWorld.ProneBlastPct"/> % of its HP from him (less body
     /// above the ground). A headshot keeps its 15 % of the hits: lying head-first towards the shooter the head is still what shows, so
     /// fewer hits give fewer headshots and nothing more is taken off.</para>
-    /// Switch <see cref="ZWorld.ProneTargetDeviation"/>: View/ZGame.cs sets it at every start (off in 'Zod exact'); off in headless
+    /// Switch <see cref="ZWorld.ProneTargetDeviation"/>: View/ZGame.cs sets it at every start (off in 'Classic mode'); off in headless
     /// worlds, in the parity report's Zod rows and in the counted checks unless they set it. Off: no stance, every roll and blast as before,
     /// unit for unit.
     /// </summary>
@@ -207,7 +207,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV122 switch (see ZObject.ProneTarget.cs). View/ZGame.cs sets it at every start (off in 'Zod exact'); headless default off.</summary>
+        /// <summary>DV122 switch (see ZObject.ProneTarget.cs). View/ZGame.cs sets it at every start (off in 'Classic mode'); headless default off.</summary>
         public static bool ProneTargetDeviation = false;
         /// <summary>DV122: per cent of a gun's hit chance against a kneeling / lying sniper (also the share of zaps and of flat shells that
         /// land on him). Chosen with the counted check (K305 kit, out/range_1000.txt): 18 % / 40 % fewer hits.</summary>

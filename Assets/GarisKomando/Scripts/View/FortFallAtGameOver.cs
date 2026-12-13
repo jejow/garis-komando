@@ -8,9 +8,9 @@ namespace GarisKomando
     /// <summary>
     ///
     /// Cause: the fort only explodes on its sim Death event. Zod destroys a team's forts when its LAST unit is destroyed
-    /// (zserver.cpp:1925-1965 CheckNoUnitsDestroyFort, called from UpdateObjectHealth), but the game also ends when the last unit is
+    /// (CheckNoUnitsDestroyFort, called from UpdateObjectHealth), but the game also ends when the last unit is
     /// lost without dying: its driver sniped (the vehicle turns neutral), a crew ejected, a vehicle entering the repair station.
-    /// EndGameRequirementsMet (zserver.cpp:337-362) then sees one team left and ends the game with the loser's fort still standing
+    /// EndGameRequirementsMet  then sees one team left and ends the game with the loser's fort still standing
     /// (ZWorld.CheckEndGame, 1:1) - no Death event, no collapse, no nuke.
     ///
     /// Fix (view only; the sim is untouched and the game is already over): the frame the sim reports GameOver, every fort of a

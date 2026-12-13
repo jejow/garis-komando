@@ -18,7 +18,7 @@ namespace GarisKomando.Sim
     /// from under the tracks), or <see cref="CrushBlastTicks"/> after a drive that ended early. The drive's end is <see cref="CrushBrakePx"/>
     /// beyond the clear point, and over its last part the Bizon brakes at <see cref="CrushBrakeAccelPx"/> px/s2 (its speed capped by
     /// sqrt(2 a d), d = whole px left, never below its plain speed): the crush runs at the boost's momentum, then it stops.</para>
-    /// <para>Switch <see cref="ZWorld.CrushRollOffDeviation"/>: View/ZGame.cs on at every start (off in 'Zod exact'); headless default off; the
+    /// <para>Switch <see cref="ZWorld.CrushRollOffDeviation"/>: View/ZGame.cs on at every start (off in 'Classic mode'); headless default off; the
     /// parity report's Zod rows and the counted checks hold it off; it acts only with DV183 on. Off: not one field changes.</para>
     /// </summary>
     public partial class ZObject
@@ -97,7 +97,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV187 (kit bizon_crush_climb). ZGame turns it on at every start (off in 'Zod exact'); headless default off.</summary>
+        /// <summary>DV187 (kit bizon_crush_climb). ZGame turns it on at every start (off in 'Classic mode'); headless default off.</summary>
         public static bool CrushRollOffDeviation = false;
 
         /// <summary>The parity report and the older counted checks: off while this lives.</summary>

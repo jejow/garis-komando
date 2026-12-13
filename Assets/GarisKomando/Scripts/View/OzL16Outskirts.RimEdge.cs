@@ -120,7 +120,7 @@ namespace GarisKomando
         {
             var p = t.position; if (Outside(p) > 0f) return false;
             float din = Mathf.Min(Mathf.Min(p.x, map.x - p.x), Mathf.Min(-p.z, map.y + p.z)); if (din > RimEdgeBand + 0.01f) return false;
-            if (t.name.StartsWith("RIM2_", System.StringComparison.Ordinal) || p.y > RimFloorTop) return true;   // the rim's plateau: the Zod map calls some of its tiles walkable
+            if (t.name.StartsWith("RIM2_", System.StringComparison.Ordinal) || p.y > RimFloorTop) return true;   // the rim's plateau: the base map calls some of its tiles walkable
             var own = t.GetComponent<MeshFilter>(); if (own && own.sharedMesh && FarKindOf(own.sharedMesh) >= 0) return true;   // a '_lite' tree on the floor reads as the jungle outside
             if (!RimFloorMap()) return false;
             int tx = Mathf.FloorToInt(p.x * 0.5f), ty = Mathf.FloorToInt(-p.z * 0.5f);                    // the rules' 2 m tiles (OzTreeFall's own)

@@ -19,11 +19,11 @@ namespace GarisKomando.EditorTools
     /// boulder, wreck, palm / sign / lamp: what the pointer meets near the ground, 20 %), a flag, a grenade crate or an empty vehicle
     /// (10 %). 1 s of battle time after each order every selected unit and squad member is looked at: under way (2 px or more from
     /// where the order found it), carrying the order out from where it stands (firing at its target in range, at its spot already),
-    /// standing with a reason (ZObject.OrderStandWhy: refused by Zod's rules, a gun, stunned, waiting in traffic, given up, gone),
+    /// standing with a reason (ZObject.OrderStandWhy: refused by base rules, a gun, stunned, waiting in traffic, given up, gone),
     /// or SILENT (it has its order and stands, or the order ended without a step and without a reason). The next order follows at once
     /// (players re-click while units still walk). Every 10th order is the previous click again, to the same units (a player who sees
     /// units stand clicks the same spot again): the case of a waypoint equal to the old one (cause B).
-    /// Cause A is counted on its own: a unit that can move whose ATTACK was refused by Zod's rule (it then stands, the refusal noted).
+    /// Cause A is counted on its own: a unit that can move whose ATTACK was refused by base rule (it then stands, the refusal noted).
     /// Such a unit is "standing with a reason" in the SILENT column (the note is the reason), so the SILENT column alone cannot show
     /// cause A; the column "attack refused although it can move" does (empty vehicles and guns as targets left out: DV81's rows).
     /// Each level runs twice with the same seed: "after" = the game's switches with the item 29 fixes (DV158 on, the restart on, DV166 on);
@@ -56,7 +56,7 @@ namespace GarisKomando.EditorTools
         }
 
         // ------------------------------------------------------------------ the player's click, headless
-        /// <summary>View/PlayerInput.cs NearHostiles: a hostile unit within attack radius + agro distance (zplayer.cpp:2726-2744).</summary>
+        /// <summary>View/PlayerInput.cs NearHostiles: a hostile unit within attack radius + agro distance.</summary>
         static bool NearHostiles(ZWorld w, ZObject u)
         {
             if (u.U == null) return false;

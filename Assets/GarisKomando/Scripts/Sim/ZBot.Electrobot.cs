@@ -3,8 +3,8 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// electrobot_v1, GarisKomando deviation DV46 "the CPU builds one Electrobot at a time". Zod's bot picks the first unit of its preferred
-    /// list a building can make (medium, light, jeep, pyro, tough, sniper, tough, psycho; zbot.cpp:20-27, :1372-1432), so it never
+    /// electrobot_v1, GarisKomando deviation DV46 "the CPU builds one Electrobot at a time". the default bot picks the first unit of its preferred
+    /// list a building can make (medium, light, jeep, pyro, tough, sniper, tough, psycho), so it never
     /// builds a Laser and would never build the Electrobot (DV45): only the player would ever field one.
     /// <para>With DV46 (needs DV45), in every production round before Zod's pick: when the team has no living Electrobot (on foot, as a
     /// driver, as an APC passenger, in a repair bay) and no producer claimed for one yet, its first producer that can make one at its
@@ -52,9 +52,9 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>DV46: Zod's pick of this producer, or the Electrobot when it holds the claim. A producer still making Electrobots
-        /// after its claim ended goes back to Zod's pick; where Zod's bot has no pick for it at all (a level-0 robot factory with the D1
+        /// after its claim ended goes back to Zod's pick; where the default bot has no pick for it at all (a level-0 robot factory with the D1
         /// all-levels toggle on: grunt, electrobot, gatling, none of them preferred) it goes back to its list's entry 0, the building's
-        /// default production, as Zod's bot leaves such a factory. Without that it repeated Electrobots (harness, L02 with the toggle:
+        /// default production, as the default bot leaves such a factory. Without that it repeated Electrobots (harness, L02 with the toggle:
         /// three alive per CPU). With the toggle off every producer that can make him has a Zod pick, so nothing changes there.</summary>
         string ElectrobotPick(ZObject b, string zodPick)
         {
@@ -73,7 +73,7 @@ namespace GarisKomando.Sim
         }
 
         // ------------------------------------------------------------------ DV72 the Electrobot leaves with another unit
-        /// <summary>DV72 knobs: how near (px between top-left corners, the Zod bot's distance) an ordered unit must stand to take the
+        /// <summary>DV72 knobs: how near (px between top-left corners, the default bot's distance) an ordered unit must stand to take the
         /// Electrobot along, and how long (game s) he waits for company before he gets Zod's own order alone.</summary>
         public const int ELB_JOIN_PX = 320;
         public const double ELB_WAIT = 240;
@@ -82,8 +82,8 @@ namespace GarisKomando.Sim
         public int ElectrobotEscorted { get; private set; }
         public int ElectrobotAlone { get; private set; }
 
-        /// <summary>GarisKomando deviation DV72 "the CPU's Electrobot comes with support" (needs DV46). The Zod bot pairs every idle unit with
-        /// its own nearest target (zbot.cpp:222-414), so the single Electrobot always walked alone. With DV72 the idle Electrobot is
+        /// <summary>GarisKomando deviation DV72 "the CPU's Electrobot comes with support" (needs DV46). The default bot pairs every idle unit with
+        /// its own nearest target, so the single Electrobot always walked alone. With DV72 the idle Electrobot is
         /// taken out of Zod's wave (here, before ReduceUnitsToPercent) and ElectrobotEscort gives him his order at the end of the
         /// round. Normal CPU only (the Easy CPU keeps its rounds). Returns the held-back Electrobots, null when there is none.</summary>
         List<ZObject> ElectrobotHoldBack(List<ZObject> units)

@@ -6,7 +6,7 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// The rules send a repairing crane from the bridge's end to its MIDDLE and back (Zod's GetCraneCenter, brobot / bbridge.cpp). A destroyed
+    /// The rules send a repairing crane from the bridge's end to its MIDDLE and back (Zod's GetCraneCenter, brobot / simulation). A destroyed
     /// 3D bridge has no walk deck (ZGame.MakeWalkable builds one only for the intact and the damaged model), so the drawn crane took the river
     /// bed's height: it sank into the standing stump, and in the middle the deck is gone (level 18's long bridges: 10 m of fallen deck).
     /// VIEW ONLY (no rule, no timing, the crane's place in the rules unchanged):

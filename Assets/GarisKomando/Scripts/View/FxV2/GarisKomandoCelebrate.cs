@@ -63,7 +63,7 @@ namespace GarisKomando
         /// <summary>
         /// Every robot speaks with the same Alan voice,
         /// so a CPU crowd shouting "Yeee-haa! Nice one!" sounded like OUR robots cheering our defeat. When the player lost, the crowd
-        /// has no whoops and no victory lines: only Z's loss lines (despair + insults at the commander) and the CPU taunts above.</summary>
+        /// has no whoops and no victory lines: only the base loss lines (despair + insults at the commander) and the CPU taunts above.</summary>
         static readonly string[] PlayerLost =
         {
             "alan_youre_crap", "alan_youve_blown_it", "alan_we_hate_you", "alan_moron", "alan_its_over", "alan_rubbish", "alan_i_want_my_mum",

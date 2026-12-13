@@ -212,7 +212,7 @@ namespace GarisKomando
         IEnumerator All()
         {
             Application.targetFrameRate = 60;
-            if (!Bind()) { Log("no playable shuttle (level 16 in Play, the option SHUTTLE on, not 'Zod exact')"); fails++; Finish(); yield break; }
+            if (!Bind()) { Log("no playable shuttle (level 16 in Play, the option SHUTTLE on, not 'Classic mode')"); fails++; Finish(); yield break; }
             T0 = Time.unscaledTime; flushedTo = T0;
             Log($"K256h death altitude proof '{mode}', {UnityEngine.SceneManagement.SceneManager.GetActiveScene().name}, {Screen.width}x{Screen.height}; DropWhole {OzShuttleBreakup.DropWhole}, KeepShipDrawn {OzShuttleBreakup.KeepShipDrawn}, crew landing {OzShuttleCrewLanding.Enabled}");
             foreach (var k in Kills)

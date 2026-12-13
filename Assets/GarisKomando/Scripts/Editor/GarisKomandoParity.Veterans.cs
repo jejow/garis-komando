@@ -90,18 +90,18 @@ namespace GarisKomando.EditorTools
             var w0 = Legacy(1); var g = w0.S.Unit("grunt");
             double snipe = g.attack_snipe_chance, hit = g.attack_damage_chance;
             double pSnipe = Grid(snipe), pSnipeVet = Grid(snipe * ZWorld.VeteranSnipeFactor);
-            double pHit = Grid(hit), pHitVet = Math.Min(1.0, hit * ZWorld.VeteranHitFactor);   // hit = roll <= chance (zobject.cpp:2187)
+            double pHit = Grid(hit), pHitVet = Math.Min(1.0, hit * ZWorld.VeteranHitFactor);   // hit = roll <= chance
             bool okPromo = pr.killsAt == ZWorld.VeteranKills && pr.squadVet && pr.jeepVet && pr.events == 1 && prOff.killsAt < 0 && prOff.events == 0;
             bool okSnipe = Near(normal.driver, normal.hits, pSnipe) && Near(vetT.driver, vetT.hits, pSnipeVet) && Near(offT.driver, offT.hits, pSnipe);
             bool okHit = Near(normal.hits, normal.shots, pHit) && Near(vetS.hits, vetS.shots, Grid(pHitVet)) && Near(offT.hits, offT.shots, pHit);
-            bool pref = getInt("oz_veterans", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_veterans", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             return new Deviation
             {
                 id = "DV12", change = "Veteran crews: kills promote a squad / crew; veterans stay buttoned up (much harder to snipe), aim a bit better, gold star",
-                zod = "the base simulation has no veterancy, experience or rank (no kill count in zobject.h/.cpp; ZUnitRating in zbot.cpp is a static per-type table for the CPU's targeting; the only level is a building's production level)",
+                zod = "the base simulation has no veterancy, experience or rank (no kill count in the base rules; ZUnitRating in simulation is a static per-type table for the CPU's targeting; the only level is a building's production level)",
                 gariskomando = $"a kill (enemy robot / vehicle / cannon destroyed, or a driver sniped, by a live unit) is credited to the squad (every member carries the count) or to the vehicle's / cannon's crew; promotion at ZWorld.VeteranKills = {ZWorld.VeteranKills}; the rank travels with the crew (vehicle enter / eject, repair station), a sniped driver loses it; perks: snipe chance against a veteran crew x{ZWorld.VeteranSnipeFactor:0.##} (Zod's roll and lid kept, the view never pops a veteran commander out of the hatch), hitscan damage_chance x{ZWorld.VeteranHitFactor:0.##} (cap 1), missile scatter x{ZWorld.VeteranScatterNum}/{ZWorld.VeteranScatterDen}, turret / torso slew x{1.35:0.##} (view only); gold star at the health bar and on the portrait, Alan's promotion line (Rachel off screen); no random draws of its own, deterministic",
                 measured = $"L02 test map: red grunt squad promoted after {pr.killsAt} kills at {pr.at:0.0} s ({pr.events} Promoted event, squad {(pr.squadVet ? "all veteran" : "NOT all veteran")}), its leader boarded a jeep: {(pr.jeepVet ? "veteran crew" : "NOT veteran")}; off: {(prOff.killsAt < 0 ? "no promotion" : "PROMOTED")}. 3 grunts vs a jeep, 4 x 60 s: driver share of hits normal crew {S(normal.driver, normal.hits):0.000} ({normal.hits} hits, Zod {pSnipe:0.000}), veteran crew {S(vetT.driver, vetT.hits):0.000} ({vetT.hits} hits, expected {pSnipeVet:0.000}), veteran with DV12 off {S(offT.driver, offT.hits):0.000}; hit share normal {S(normal.hits, normal.shots):0.000} ({normal.shots} shots, Zod {pHit:0.000}), veteran grunts {S(vetS.hits, vetS.shots):0.000} (expected {Grid(pHitVet):0.000})",
-                toggle = $"PlayerPrefs oz_veterans = {(getInt("oz_veterans", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Veteran Crews; off in 'Zod exact' (oz_zod_exact = 1), in this parity report's measurements and in the bot checks",
+                toggle = $"PlayerPrefs oz_veterans = {(getInt("oz_veterans", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Veteran Crews; off in 'Classic mode', in this parity report's measurements and in the bot checks",
                 status = !(okPromo && okSnipe && okHit) ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }
@@ -115,7 +115,7 @@ namespace GarisKomando.EditorTools
             bool on = PlayerPrefs.GetInt("oz_veterans", 1) != 1;
             PlayerPrefs.SetInt("oz_veterans", on ? 1 : 0); PlayerPrefs.Save();
             Debug.Log($"GarisKomando veteran crews (deviation DV12) from the next Play: {(on ? $"ON: {ZWorld.VeteranKills} kills promote a squad / crew (gold star, buttoned up, a little more accurate)" : "OFF: no ranks, like Zod")}" +
-                      (PlayerPrefs.GetInt("oz_zod_exact", 0) == 1 ? " (still off while 'Zod exact' oz_zod_exact = 1)" : ""));
+                      (PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 1 ? " (still off while 'Classic mode' is on)" : ""));
         }
 
         [MenuItem(VeteransMenu, true)]

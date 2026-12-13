@@ -1692,7 +1692,7 @@ namespace GarisKomando.Intro
             foreach (var node in titleNodes)
                 if (node.name.EndsWith("_Logo3D_Letters", System.StringComparison.Ordinal))
                 {
-                    // The shipped sign contains the original letters as geometry. Use the branded animated title.
+                    // Keep the same animated wordmark as the main menu.
                     endTitle.SetActive(false);
                     return;
                 }

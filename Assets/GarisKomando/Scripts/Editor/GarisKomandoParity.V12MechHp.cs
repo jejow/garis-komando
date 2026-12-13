@@ -32,24 +32,24 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV147", change = "The mech has 5 % less health (it carries a second weapon, the hand gun of DV146): 6418 HP instead of 6756",
-                zod = $"Z's medium tank (GarisKomando's mech, type {ZMechHp.Type}) has health 0.675676 = 6756 HP (default_settings.txt, kept as Zod's)",
+                zod = $"the base medium tank (GarisKomando's mech, type {ZMechHp.Type}) has health 0.675676 = 6756 HP (default_settings.txt, kept as Zod's)",
                 gariskomando = $"every parse of the game's settings gives the mech health x {ZMechHp.Factor:0.##} rounded to six places (0.641892 = 6418 HP): every mech made, built, captured or repaired, " +
                         "the player's and the computer's, the Unit editor's GarisKomando set (its default stats; a Custom value reset to GarisKomando's), a Custom level's rows; a Custom value of the player's stays his. " +
                         $"Only the mech: the APC and the missile launcher keep Zod's 6756 HP, the medium tank its own {s.Unit(ZMTank.Type)?.MaxHealth} HP. Deterministic: a fixed factor",
                 measured = m1 + " (the whole report: menu GarisKomando/V1.2/Mech HP + CPU mix: counted rules check)",
-                toggle = "ZWorld.MechHpDeviation (code switch; ZGame: on, off in 'Zod exact'; headless default off: Zod's mech)",
+                toggle = "ZWorld.MechHpDeviation (code switch; ZGame: on, off in 'Classic mode'; headless default off: Zod's mech)",
                 status = error == null && p1 ? DevActive : DevCheck,
             });
             list.Add(new Deviation
             {
                 id = "DV148", change = "The computer builds mechs AND medium tanks in a mix: for each mech-tier build the one its team has built fewer of, a coin when even",
-                zod = "Z's computer builds its preferred unit, the medium tank (GarisKomando's mech), wherever it can; DV145 gave it the medium tank where its team had fewer of them on the field, which in play gave long runs of mechs",
+                zod = "the base computer builds its preferred unit, the medium tank (GarisKomando's mech), wherever it can; DV145 gave it the medium tank where its team had fewer of them on the field, which in play gave long runs of mechs",
                 gariskomando = "where the computer's pick is the mech and the producer can make the medium tank: the one of the two its team has built fewer of this game (its producers' finished units) " +
                         "counting what its other producers are making or about to make; when even, a draw on the computer's own random stream (seeded from its seed; no other stream moves); " +
                         $"the choice holds until that producer finishes a unit; a build already {ZBot.MTANK_KEEP_S:0.#} s along is finished, and the vehicle in the making at 8:00 too (DV115). " +
                         "Deterministic: the same seed gives the same games",
                 measured = m2 + " (the whole report: menu GarisKomando/V1.2/Mech HP + CPU mix: counted rules check)",
-                toggle = "ZWorld.MechMixDeviation (code switch; ZGame: on, off in 'Zod exact'; headless default off: DV145's own rule)",
+                toggle = "ZWorld.MechMixDeviation (code switch; ZGame: on, off in 'Classic mode'; headless default off: DV145's own rule)",
                 status = error == null && p2 ? DevActive : DevCheck,
             });
         }

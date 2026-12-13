@@ -22,12 +22,12 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV190", change = "SHUTTLE NEAREST LANDING (extends DV118): the player's shuttle ordered onto a place where it cannot land flies to the nearest place where it can, instead of the order being refused",
-                zod = "Z has no playable shuttle (DV118 is GarisKomando's); its click filter (K256g) refused a move to a place where the ship can never land",
+                zod = "The base game has no playable shuttle (DV118 is GarisKomando's); its click filter (K256g) refused a move to a place where the ship can never land",
                 gariskomando = "a human team's click (the filter of SHUTTLE ORDERS = LANDABLE SPOTS ONLY) whose landing point is a place where the ship can never land (ZWorld.ShuttleNeverLands, unchanged) goes to the nearest tile middle where it can (the same test) within "
                         + ZWorld.ShuttleNearestTiles + " tiles of the clicked tile (whole tile offsets, nearest by dx*dx + dy*dy, ties by dy then dx; not the edge band, not an own repair station); none: refused as before (the NO cursor, the blip + the toast NO PLACE TO LAND HERE); "
                         + "a landable click, STOP, the repair order, ANYWHERE and every computer order (DV137 / DV138 never pass the filter): unchanged",
                 measured = measured,
-                toggle = "ZWorld.ShuttleNearestLandingDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; the parity report's Zod rows and probes hold it off; needs DV118)",
+                toggle = "ZWorld.ShuttleNearestLandingDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off; needs DV118)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

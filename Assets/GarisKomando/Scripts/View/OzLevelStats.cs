@@ -19,7 +19,7 @@ namespace GarisKomando
     /// <item>The choice is remembered (<see cref="Pref"/>: 0 GARISKOMANDO, 1 CUSTOM). Only the player's own DEPLOY arms it (<see cref="Arm"/>,
     /// as PLAY AS BLUE), keeping the profile's text as it was at that moment; RESTART / NEXT keep it, the main menu ends it. A level
     /// opened any other way (the editor's Play on a level scene, a proof or the soak calling the menu's Deploy, the frame-rate bench, a bot
-    /// match, the Unit editor's playground) plays GarisKomando's own numbers. Not offered in 'Zod exact'.</item>
+    /// match, the Unit editor's playground) plays GarisKomando's own numbers. Not offered in 'Classic mode'.</item>
     /// <item>View/ZGame.cs Awake, before the world is built: the DV142 switch, then <see cref="AtLevelStart"/>: the text read and checked
     /// value by value (View/OzLevelStatsPlan.cs: unknown units / values, fixed values and non-numbers left out, numbers kept inside the
     /// Unit editor's limits, each said in the log; GarisKomando's own number for every value not given), the Unit editor's own plan of it, the
@@ -53,8 +53,8 @@ namespace GarisKomando
             get => PlayerPrefs.GetInt(Pref, 0) == 1;
             set { PlayerPrefs.SetInt(Pref, value ? 1 : 0); PlayerPrefs.Save(); }
         }
-        /// <summary>Offered outside 'Zod exact' (there every number is Z's).</summary>
-        public static bool Offered() => PlayerPrefs.GetInt("oz_zod_exact", 0) == 0;
+        /// <summary>Available outside Classic mode, which uses fixed values.</summary>
+        public static bool Offered() => PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 0;
 
         // ---------------------------------------------------------------- the profile on this computer
         /// <summary>The Unit editor's saved Custom profile (its View/OzUeProfile.cs KeyValues, KeyName, KeyBase).</summary>
@@ -69,7 +69,7 @@ namespace GarisKomando
         /// a Custom level puts its own back when it goes).</summary>
         public static UeRules RulesAsLevelStart()
         {
-            bool z = PlayerPrefs.GetInt("oz_zod_exact", 0) == 0;
+            bool z = PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 0;
             var r = UeRules.FromGame();
             r.sniperOn = z; r.pairOn = z;                                                                   // ZGame: SniperBalanceDeviation, RiflePairDeviation
             r.smallArmsOn = z;                                                                              // 1.5 DV212 (kit small_arms_balance_r8): ZGame sets ZWorld.SmallArmsDeviation the same
@@ -108,12 +108,12 @@ namespace GarisKomando
 
         /// <summary>DEPLOY (UI/GarisKomandoMainMenu.cs), before the loading screen: the next level plays the Custom profile when the choice is
         /// CUSTOM, it is offered, a profile exists and the player deployed it himself (the DEPLOY button, ENTER, a double click on the
-        /// level's card). A proof, the soak or a tool calling the menu's Deploy starts an GARIS KOMANDO level whatever the choice.</summary>
+        /// level's card). A proof, the soak or a tool calling the menu's Deploy starts a GARIS KOMANDO level whatever the choice.</summary>
         public static void Arm(string level, bool byPlayer)
         {
             Active = false; ActiveLevel = ""; armedText = armedName = null; ArmedProfile = null;
             if (!Box) { Debug.Log($"{Log} for {level}: GARIS KOMANDO ({Pref} 0)"); return; }
-            if (!Offered()) { Debug.Log($"{Log} for {level}: GARIS KOMANDO ('Zod exact': CUSTOM is not offered)"); return; }
+            if (!Offered()) { Debug.Log($"{Log} for {level}: GARIS KOMANDO ('Classic mode': CUSTOM is not offered)"); return; }
             if (!byPlayer) { Debug.Log($"{Log} for {level}: GARIS KOMANDO (not the player's own DEPLOY: a proof or a test)"); return; }
             var p = ReadProfile();
             if (!p.Exists) { Debug.Log($"{Log} for {level}: GARIS KOMANDO (CUSTOM chosen, but the Custom stats cannot be used: {p.Error ?? "no value differs from GarisKomando's"})"); return; }

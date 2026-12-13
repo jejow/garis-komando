@@ -29,8 +29,8 @@ namespace GarisKomando.Sim
     ///   speed      in lava a robot walks at LavaWalkSpeed (Zod's water speed, 0.7: wading).
     ///   events     LavaStep (radius 1 in, 0 out, 2 critical at heat LavaCriticalHeat), the usual Death event (flag = fire).
     /// Deterministic: whole pixels and HP, the sim clock, list order, fixed scan orders; no random draw (Zod's rand() is untouched).
-    /// Switch: ZWorld.LavaDeviation (the game sets it at every start from OPTIONS "LAVA BURNS ROBOTS", default on; off in 'Zod exact';
-    /// headless default off, so every parity row and counted check runs without it). Off = Zod exactly, tick for tick: nobody enters lava.
+    /// Switch: ZWorld.LavaDeviation (the game sets it at every start from OPTIONS "LAVA BURNS ROBOTS", default on; off in 'Classic mode';
+    /// headless default off, so every parity row and counted check runs without it). Off = the base rules, tick for tick: nobody enters lava.
     /// Maps without lava: nothing runs (Map.HasLava).
     /// </summary>
     public sealed partial class ZWorld

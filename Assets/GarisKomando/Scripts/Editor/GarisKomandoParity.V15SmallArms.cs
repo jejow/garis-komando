@@ -24,11 +24,11 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV212", change = "Small arms hit ROBOTS ON FOOT harder: a body hit of a grunt on a grunt 155 HP (was 125: 7 hits fell a grunt), of a grunt on any other robot 100 (was 11), of a psycho 40 (was 26), of the jeep's gun 45 (was 27), of the gatling 75 (was 45); hulls, drivers and buildings exactly as before; the owner: \"grunts vs grunts ... not so long; jeep must be doing more damage vs robots; psychos ... more damage vs other robots (no change to vehicles); gatling ... killing grunts and other robots faster, no change vs vehicles\"",
-                zod = "a bullet that hits removes the shooter's attack_damage whatever it hits (zobject.cpp:2187-2199): grunt 11, psycho 26, jeep gun 27, gatling 39 (GarisKomando DV170: 45); GarisKomando DV78 already gave a grunt 125 on a grunt and the 1.2 sniper balance its pairs",
+                zod = "a bullet that hits removes the shooter's attack_damage whatever it hits: grunt 11, psycho 26, jeep gun 27, gatling 39 (GarisKomando DV170: 45); GarisKomando DV78 already gave a grunt 125 on a grunt and the 1.2 sniper balance its pairs",
                 gariskomando = "Sim/ZObject.SmallArms.cs SmallArmsHit, called on the result of BaseHitDamage (Sim/ZObject.RiflePair.cs): when the shooter is a grunt or psycho on foot, the jeep or the gatling gun and the target is a robot on foot (not a fort roof defender, not Evil Zod), the hit removes the shooter's DV212 value (ZWorld.VsRobotHit / SmallArmsPair) when that is higher than today's. " +
-                        "Unchanged: the hit roll, the fire interval, range, the snipe roll and every driver hit (DC2), a hull hit, buildings (bullets never target one), grenades, every other shooter, the hatch drivers' guns (DV87). Part 2 (SmallArmsZ95Deviation: bullets barely scratch hulls, the Z95 crew roll) is OFF: an offer to the owner, set off at every start. Integers only, no random draw of its own",
+                        "Unchanged: the hit roll, the fire interval, range, the snipe roll and every driver hit (DC2), a hull hit, buildings (bullets never target one), grenades, every other shooter, the hatch drivers' guns (DV87). Part 2 (SmallArmsAlternateDeviation: bullets barely scratch hulls, the alternate crew roll) is OFF: disabled at every start. Integers only, no random draw of its own",
                 measured = measured,
-                toggle = "ZWorld.SmallArmsDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; the parity report's Zod rows and probes hold it off; off in every counted check unless the check sets it). Part 2: ZWorld.SmallArmsZ95Deviation, off (View/ZGame.cs)",
+                toggle = "ZWorld.SmallArmsDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off; off in every counted check unless the check sets it). Part 2: ZWorld.SmallArmsAlternateDeviation, off (View/ZGame.cs)",
                 status = !pass ? DevCheck : DevActive,
             });
         }
@@ -98,7 +98,7 @@ namespace GarisKomando.EditorTools
         [MenuItem("Garis Komando/Checks/V1.5/Small arms vs robots: Play check (a level playing)")]
         static void Play()
         {
-            if (!Application.isPlaying) { Debug.LogWarning(OzSmallArmsPlayCheck.Tag + " start a level in Play first (L02, the normal mode, not 'Zod exact')"); return; }
+            if (!Application.isPlaying) { Debug.LogWarning(OzSmallArmsPlayCheck.Tag + " start a level in Play first (L02, the normal mode, not 'Classic mode')"); return; }
             if (OzSmallArmsPlayCheck.Running) { Debug.LogWarning(OzSmallArmsPlayCheck.Tag + " already running"); return; }
             OzSmallArmsPlayCheck.Folder = PlayFolder;
             OzSmallArmsPlayCheck.Begin();

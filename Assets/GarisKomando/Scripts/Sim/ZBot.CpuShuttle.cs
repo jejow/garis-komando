@@ -8,7 +8,7 @@ namespace GarisKomando.Sim
     /// routes). Before it the computer never used a shuttle: its order rounds leave every shuttle out, a computer team's order to one was
     /// refused and only a human team's squad could board one. With DV138 each computer player (every <see cref="ZBot"/> that is not
     /// ignored) runs one shuttle plan of its own beside its order rounds. Everything is behind ONE switch,
-    /// <see cref="ZWorld.CpuShuttleDeviation"/> (the game: on at every level start, off in 'Zod exact'; the static default is off and the
+    /// <see cref="ZWorld.CpuShuttleDeviation"/> (the game: on at every level start, off in 'Classic mode'; the static default is off and the
     /// counted checks, the parity report and the computer's own checks keep it off unless they set it): with the switch off not one line
     /// below changes a state, and the human's own shuttle obeys exactly the rules it had.
     /// <para>THE RULE (every number is a constant of ZWorld below).</para>
@@ -64,7 +64,7 @@ namespace GarisKomando.Sim
     /// </summary>
     public sealed partial class ZWorld
     {
-        /// <summary>DV138: the one switch. The game sets it at every level start, off in 'Zod exact'. Headless default off.</summary>
+        /// <summary>DV138: the one switch. The game sets it at every level start, off in 'Classic mode'. Headless default off.</summary>
         public static bool CpuShuttleDeviation = false;
 
         /// <summary>At least this long (s) between the end of one run and the next take-off.</summary>

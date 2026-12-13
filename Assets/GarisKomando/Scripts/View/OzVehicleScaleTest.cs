@@ -19,7 +19,7 @@ namespace GarisKomando
     /// ramps, seat / hatch anchors, the APC's benches; torn-off wreck pieces and the flying turret start from the drawn size). Drivers and
     /// crews are posed by BoardingView in world space: they follow through BoardingView.HullGrow (the K386 path that already shrinks them
     /// with a hull growing out of a factory). The shuttle (a ZKind.Vehicle in the rules) is NOT scaled: it is GarisKomando's own carrier, not one
-    /// of Z's vehicles, and its bay, ramp, flight and crash are staged around its full size. Guns are not vehicles and stay.</item>
+    /// of the base vehicles, and its bay, ramp, flight and crash are staged around its full size. Guns are not vehicles and stay.</item>
     /// <item>What stays: the rules (the sim never reads this class; it is told one number, the size, for the heavy tank's rock rule, Sim/ZObject.HeavyRock.cs), the sim footprint, paths, speeds, hit chances, ranges, the view's unit
     /// spacing radius (measured at the bind, full size), the 1.9 m selection ring (the same ring for every vehicle today) and the health
     /// bar's length (from max health). The pick box, the selection brackets and the health bar's place come from the drawn mesh

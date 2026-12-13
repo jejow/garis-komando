@@ -45,7 +45,7 @@ namespace GarisKomando.EditorTools
             return f == null ? 0 : Convert.ToInt32(f.GetValue(null));
         }
 
-        /// <summary>The switches of a normal game (View/ZGame.cs Awake with the default settings: no 'Zod exact', Medium, one CPU),
+        /// <summary>The switches of a normal game (View/ZGame.cs Awake with the default settings: no 'Classic mode', Medium, one CPU),
         /// plus the version 1.1 rules that are installed. Dispose the result to put everything back.</summary>
         public static Switches GameSwitches()
         {
@@ -107,7 +107,7 @@ namespace GarisKomando.EditorTools
             TrySet(typeof(ZWorld), "BridgeHealthDeviation", false);                        // 1.5 DV207 (kit bridge_health_r3): bridges 46546 hit points: off in every counted check unless the check sets it itself (a Play session leaves it on)
             TrySet(typeof(ZWorld), "BridgeDeckAimDeviation", false);                       // 1.5 DV210 (kit bridge_aim_further_r6): off in every counted check unless the check sets it itself (a Play session leaves it on)
             TrySet(typeof(ZWorld), "BigTankUpDeviation", false);                           // 1.5 DV211 (kit bizon_mammoth_driver_up_r7): off in every counted check unless the check sets it itself (a Play session leaves it on)
-            TrySet(typeof(ZWorld), "SmallArmsDeviation", false); TrySet(typeof(ZWorld), "SmallArmsZ95Deviation", false);   // 1.5 DV212 (kit small_arms_balance_r8): off in every counted check unless the check sets it itself (a Play session leaves part 1 on)
+            TrySet(typeof(ZWorld), "SmallArmsDeviation", false); TrySet(typeof(ZWorld), "SmallArmsAlternateDeviation", false);   // 1.5 DV212 (kit small_arms_balance_r8): off in every counted check unless the check sets it itself (a Play session leaves part 1 on)
             TrySet(typeof(ZWorld), "TowerAnswerDeviation", false);                         // DV153 fort tower guns are answered: off in every counted check unless the check sets it itself (a Play session leaves it on)
             TrySet(typeof(ZWorld), "FortAutoRushDeviation", false);                        // 1.4 DV168 the run in from near the gate: off in every counted check unless the check sets it itself (a Play session leaves it on)
             TrySet(typeof(ZWorld), "GatlingBuffDeviation", false);                         // 1.4 DV170 the gatling's range and damage per shot: off in every counted check unless the check sets it itself (a Play session leaves it on)

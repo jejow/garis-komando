@@ -18,7 +18,7 @@ namespace GarisKomando.Sim
     /// (range = his own range + the roof bonus), never sniping drivers, the sandbag cover, the respawn time, the calm before he goes
     /// down. Off = the grunt of release 1.0.</item>
     /// </list>
-    /// Both switches are static like the other deviation switches: on in the game (nothing in the game turns them off; with 'Zod exact'
+    /// Both switches are static like the other deviation switches: on in the game (nothing in the game turns them off; with 'Classic mode'
     /// their parent rules DV12 / DV41 are off, so they do nothing); the parity report's other rows and the version 1.1 counted checks
     /// run with them off (<see cref="Kc5RulesOff"/>, OzV11Kit.GameSwitches); their own probes and checks set them.
     /// </summary>

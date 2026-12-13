@@ -47,7 +47,7 @@ namespace GarisKomando
             G = ZGame.I; W = G.World; rts = FindFirstObjectByType<RtsCamera>();
             if (!string.IsNullOrEmpty(Folder)) Directory.CreateDirectory(Folder);
             md.AppendLine($"# Mammoth ram Play check ({System.DateTime.Now:yyyy-MM-dd HH:mm}), level {G.level}").AppendLine();
-            if (!ZWorld.MammothRamDeviation || !ZWorld.MammothDeviation) { md.AppendLine("DV182 or DV180 is off ('Zod exact'?): nothing to check"); Finish(); yield break; }
+            if (!ZWorld.MammothRamDeviation || !ZWorld.MammothDeviation) { md.AppendLine("DV182 or DV180 is off ('Classic mode'?): nothing to check"); Finish(); yield break; }
             var me = G.player; var foe = me == Team.Red ? Team.Blue : Team.Red;
             foreach (var row in new[] { "P1 one heavy ahead", "P2 two heavies side by side", "P3 two heavies one behind the other", "P4 a Bizon ahead" })
             {

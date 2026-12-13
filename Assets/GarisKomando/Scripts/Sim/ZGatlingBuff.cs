@@ -5,12 +5,12 @@ namespace GarisKomando.Sim
     /// <summary>
     /// "Gatling add 10% range and 15% more damage per shot"). Only the unit type "gatling" (the GATLING of the CANNONS row: built,
     /// stored, placed, the empty ones on the maps, crewed by either side, the player's and the computer's). Zod's row in
-    /// default_settings.txt stays Zod's (unit.gatling.attack_radius=120, attack_damage=0.003976; zsettings.cpp:203-214), and while the
+    /// default_settings.txt stays Zod's (unit.gatling.attack_radius=120, attack_damage=0.003976), and while the
     /// switch is on every parse of the game's settings text gives the gatling:
     /// <list type="bullet">
     /// <item><b>Range</b> x 1.10 in whole px, rounded: <see cref="Radius"/>(120) = 132 px = 16.5 m (8 px = 1 m; Zod's 15 m).</item>
     /// <item><b>Damage per shot</b> x <see cref="DamageFactor"/>: the row's own double times 1.15 (0.003976 x 1.15 = 0.0045724), so the HP one
-    /// hit removes (ZUnitSettings.Damage, zobject.cpp:183, truncated like Zod) is 45 instead of 39.</item>
+    /// hit removes (ZUnitSettings.Damage, truncated like Zod) is 45 instead of 39.</item>
     /// </list>
     /// Everything else of the gatling is Zod's: fire rate (attack_speed 0.1 s), hit chance 0.65, snipe chance 0.4, health, build time.
     /// No other type changes: the jeep's gun, the Electrobot's tesla gatling (type "electrobot"), an APC's crew weapon, the fort's tower
@@ -23,7 +23,7 @@ namespace GarisKomando.Sim
     /// the switch as the level start will). A Custom level (DV142) plays the rows of its saved profile, and the Unit editor saves every
     /// value a Custom set can change: a profile saved before 1.4 keeps Zod's gatling (15 m, 39 HP a hit), one saved in 1.4 has 16.5 m / 45.
     /// Switch: <see cref="ZWorld.GatlingBuffDeviation"/>, false here (headless worlds, the parity's Zod rows, the Unit editor's Classic
-    /// set and every older counted check keep Zod's gatling); View/ZGame.cs turns it on at every start unless 'Zod exact'.
+    /// set and every older counted check keep Zod's gatling); View/ZGame.cs turns it on at every start unless 'Classic mode'.
     /// Deterministic: an integer range and one IEEE multiplication of two constants at parse time; no random draw, no clock.
     /// </summary>
     public static class ZGatlingBuff
@@ -67,7 +67,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>DV170 the gatling reaches 10 % farther and hits 15 % harder per shot (Sim/ZGatlingBuff.cs). View/ZGame.cs sets it at every
-        /// start (off in 'Zod exact'); off by default so headless worlds, the parity's Zod rows and the tests keep Zod's gatling.</summary>
+        /// start (off in 'Classic mode'); off by default so headless worlds, the parity's Zod rows and the tests keep Zod's gatling.</summary>
         public static bool GatlingBuffDeviation = false;
 
         /// <summary>The parity's Zod rows and probes: Zod's gatling while this lives (a Play session leaves the switch on).</summary>

@@ -30,7 +30,7 @@ namespace GarisKomando.EditorTools
                         + "orders wait and start from his spot; he is a target and can be killed meanwhile; the throw itself does not hurt him (the round's own splash may). A hull "
                         + "destroyed later frees him at once, as before. The sim's own tick times and fixed tick counts only, no random draw (deterministic)",
                 measured = measured,
-                toggle = "ZWorld.DriverThrownDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; the parity report's Zod rows switch it off)",
+                toggle = "ZWorld.DriverThrownDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows switch it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

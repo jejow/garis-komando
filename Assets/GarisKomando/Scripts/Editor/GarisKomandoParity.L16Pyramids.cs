@@ -78,11 +78,11 @@ namespace GarisKomando.EditorTools
             }
             catch (Exception ex) { measured = "the probe threw " + ex.GetType().Name + ": " + ex.Message; pass = false; }
             finally { ZWorld.L16PyramidsDeviation = was; ZWorld.L16ShuttleDeviation = shuttleWas; }
-            bool on = getInt("oz_zod_exact", 0) == 0;
+            bool on = getInt(ZConst.ClassicRulesKey, 0) == 0;
             list.Add(new Deviation
             {
                 id = "DV89", change = "Level 16: the two overgrown pyramids are destroyable map items (explosives only, three stages); their squares stay closed; low ruin pieces and fires do not block direct fire",
-                zod = "no such objects: the jungle map has no pyramid; rock tiles, huts and the map's own objects are the only destroyable map items (omapobject.cpp:77), each with a map object's hit points; no line of sight at all (DV23 is GarisKomando's)",
+                zod = "no such objects: the jungle map has no pyramid; rock tiles, huts and the map's own objects are the only destroyable map items, each with a map object's hit points; no line of sight at all (DV23 is GarisKomando's)",
                 gariskomando = "ZWorld.L16Pyramids.cs: on the level 16 map two neutral map items of the detail kind (DV67's path: attacked by explosives only, hurt by missile splash, never a target of the computer player or of automatic fire, " +
                         $"no death debris) with {ZWorld.L16PyramidHitPoints[0]} hit points for the big and {ZWorld.L16PyramidHitPoints[1]} for the small one (one heavy tank needs about 38 s and about 21 s); the 8 x 8 and 6 x 6 tile squares under them are closed in the level data (with the tiles under the other ruin pieces and the fires: DV86's kind of change) " +
                         "and stay closed when a pyramid is destroyed, so a pyramid is never a destroyable block and no path changes in any stage. Line of sight (DV23, one line in ZSight's constructor): a pyramid's square is in the sight grid under the pyramid's own id, " +
@@ -91,7 +91,7 @@ namespace GarisKomando.EditorTools
                         "no unit enters them, but units shoot across them; the taller ruin pieces block like cliffs. The view shows the damaged stage at half the hit points and the rubble mound on the death event. " +
                         "The ruin pieces, fires, huts' look and lamp posts of the level are view only",
                 measured = measured,
-                toggle = $"ZWorld.L16PyramidsDeviation: the game sets it at every start, off in 'Zod exact' (oz_zod_exact = {(on ? "0" : "1")}); headless default on (it acts on the level 16 map file only)",
+                toggle = $"ZWorld.L16PyramidsDeviation: the game sets it at every start, off in 'Classic mode' (ClassicRulesKey = {(on ? "0" : "1")}); headless default on (it acts on the level 16 map file only)",
                 status = !pass ? DevCheck : on ? DevActive : DevActive + " (off by pref)",
             });
         }

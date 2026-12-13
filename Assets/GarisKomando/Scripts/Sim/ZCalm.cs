@@ -4,9 +4,9 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Version 1.1: calm movement (the switch: ZWorld.CalmMoveDeviation; on in the game, off in 'Zod exact' and wherever the switch is not
+    /// Version 1.1: calm movement (the switch: ZWorld.CalmMoveDeviation; on in the game, off in 'Classic mode' and wherever the switch is not
     /// set: the rules exactly as before, tick for tick).
-    /// <para>Why. The original engine has no unit collision: units drive through each other, and its paths run from tile to tile in eight
+    /// <para>Why. When units ignore collision, they drive through each other. Paths run from tile to tile in eight
     /// directions. GarisKomando keeps units apart (ZSeparation.cs and the files round it). Both show as swerving: a unit alone turns one way
     /// and at once the other way where its path leaves or meets the tile grid, units weave round each other in tight places, a route is
     /// re-planned while nothing has changed, and in a fight a unit gets one small move after the other from different rules.</para>
@@ -304,7 +304,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>Calm movement (Sim/ZCalm.cs, Sim/ZObject.Calm.cs). Static like every rule switch: the game sets it at every match start
-        /// (View/ZGame.cs: on unless 'Zod exact'); headless default OFF, so every counted check and the parity report run without it unless
+        /// (View/ZGame.cs: on unless 'Classic mode'); headless default OFF, so every counted check and the parity report run without it unless
         /// they set it. A future online match must send it with the match settings.</summary>
         public static bool CalmMoveDeviation = false;
     }

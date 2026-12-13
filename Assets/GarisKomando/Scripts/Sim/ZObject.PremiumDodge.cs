@@ -1,9 +1,9 @@
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Zod: every unit steps aside from a shell or rocket fired at it (DodgeMissile, zobject.cpp:3657-3714) at its own speed, whoever drives;
+    /// Zod: every unit steps aside from a shell or rocket fired at it (DodgeMissile) at its own speed, whoever drives;
     /// the step's length is the time till the blast x that speed (+ up to half again, a random draw).
-    /// GarisKomando, while <see cref="ZWorld.PremiumDodgeDeviation"/> is on (View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off):
+    /// GarisKomando, while <see cref="ZWorld.PremiumDodgeDeviation"/> is on (View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off):
     /// <list type="bullet">
     /// <item>Who: the light tank, the medium tank, the heavy tank and the mech (<see cref="IsHatchVehicle"/>, the four of DV171) of a team, while
     /// their driver is NOT a grunt (<see cref="DriverType"/>: a psycho, sniper, tough, pyro, laser or Electrobot put in, e.g. with DV171's EXIT
@@ -78,8 +78,8 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV173 PREMIUM DRIVER DODGE (Sim/ZObject.PremiumDodge.cs). View/ZGame.cs: on at every start, off in 'Zod exact'; headless
-        /// default off (every Zod row, every older counted check and the bot tools as before).</summary>
+        /// <summary>DV173 PREMIUM DRIVER DODGE (Sim/ZObject.PremiumDodge.cs). View/ZGame.cs: on at every start, off in 'Classic mode'; headless
+        /// default off (every baseline row, every older counted check and the bot tools as before).</summary>
         public static bool PremiumDodgeDeviation = false;
         /// <summary>DV173: a premium-driven tank's / mech's speed while it steps aside, and the speed its step is planned with (x 1.08, the low end
         /// of the owner's 8-10 %: chosen in the kit premium_driver_dodge with tools/dodge_model.py and the counted check's sweep; at most 0.29 m

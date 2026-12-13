@@ -5,7 +5,7 @@ namespace GarisKomando
     /// <summary>
     /// Version 1.1, the Options row FAST UNITS PASS SLOW ONES (ADVANCED tab, under SMOOTHER PATHING, both Options screens). OFF by
     /// default (it is a test: the player can try it); saved in oz_overtake; read by View/ZGame.cs at every match start
-    /// (ZWorld.OvertakeDeviation; always off in 'Zod exact'). The rule: Sim/ZOvertake.cs.
+    /// (ZWorld.OvertakeDeviation; always off in 'Classic mode'). The rule: Sim/ZOvertake.cs.
     /// Off = the rules of version 1.0 exactly: a unit queues behind any unit going its way.
     /// </summary>
     public static class OzOvertake

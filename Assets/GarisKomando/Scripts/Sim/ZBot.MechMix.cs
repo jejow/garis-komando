@@ -17,7 +17,7 @@ namespace GarisKomando.Sim
     /// mixed order, whatever the losses. The choice holds for that producer until it finishes a unit (BuiltCount), so the build is never
     /// swapped back and forth; DV145's rules stay: a mech / medium tank build already <see cref="MTANK_KEEP_S"/> s along is finished, and
     /// DV115's vehicle in the making at 8:00 is finished first.
-    /// Switch: <see cref="ZWorld.MechMixDeviation"/> (View/ZGame.cs: on, off in 'Zod exact'; headless default off). Off = DV145's own rule
+    /// Switch: <see cref="ZWorld.MechMixDeviation"/> (View/ZGame.cs: on, off in 'Classic mode'; headless default off). Off = DV145's own rule
     /// (MTankPick) exactly. Deterministic: counts of the bot's own team, the bot's own seeded stream drawn only on a tie, the same
     /// STOP_BUILDING + START_BUILDING commands.
     /// </summary>

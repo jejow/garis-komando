@@ -5,7 +5,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// 1.2 item 13, deviation DV137 "the computer repairs its strongest damaged vehicle". Zod's computer sends a damaged vehicle to its
-    /// repair station only when its order round happens to pair the two (the mutual-nearest match of zbot.cpp, with attack_to set, no way
+    /// repair station only when its order round happens to pair the two (the mutual-nearest match of simulation, with attack_to set, no way
     /// back), which is rare. With DV137 a computer player that owns a repair station sends, once every <see cref="ZWorld.CpuRepairEverySec"/>
     /// game seconds (x 1.3 on Easy, K434), its strongest damaged vehicle there and brings it back, exactly as the player's R key does:
     ///  * who: its own heavy tanks first, then missile launchers, then shuttles, else a medium tank (the mech); within a kind the one
@@ -37,12 +37,12 @@ namespace GarisKomando.Sim
     /// One trip at a time per computer player; the next one at the earliest a period after the last one was sent; with no station or no
     /// damaged vehicle of those kinds the clock waits. Deterministic: sim time and the object list order only, no random draw (neither the
     /// server's rand nor the bot's own), so lockstep and replays stay in step and the switch off leaves every tick as it was.
-    /// Needs DV62 (the pad repair, ZWorld.RepairInPlaceDeviation); off in 'Zod exact'. Headless default off.
+    /// Needs DV62 (the pad repair, ZWorld.RepairInPlaceDeviation); off in 'Classic mode'. Headless default off.
     /// </summary>
     public sealed partial class ZWorld
     {
         /// <summary>DV137: the computer repairs its strongest damaged vehicle (Sim/ZBot.CpuRepair.cs). The game sets it at every start, off in
-        /// 'Zod exact'; headless default off (the counted checks and the parity report hold it off unless they set it themselves).</summary>
+        /// 'Classic mode'; headless default off (the counted checks and the parity report hold it off unless they set it themselves).</summary>
         public static bool CpuRepairDeviation = false;
         /// <summary>DV137: game seconds between two repair trips of one computer player; the first one from this time of the match on. x 1.3 on Easy (K434).</summary>
         public const double CpuRepairEverySec = 300.0;

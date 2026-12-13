@@ -12,7 +12,7 @@ namespace GarisKomando.EditorTools
     /// <summary>
     /// headless in the same sim the parity rows use (each probe once with the switch on and once off, other deviations as the build
     /// has them; every switch restored). Compiles in the headless harness too (GARISKOMANDO_HARNESS: no UnityEditor). Menus:
-    /// GarisKomando/Deviations/... (PlayerPrefs, read by ZGame at every start; all off in 'Zod exact' oz_zod_exact = 1).
+    /// GarisKomando/Deviations/... (PlayerPrefs, read by ZGame at every start; all off in 'Classic mode').
     /// </summary>
     public static partial class GarisKomandoParity
     {
@@ -73,17 +73,17 @@ namespace GarisKomando.EditorTools
         static Deviation DevFortMortar(Func<string, int, int> getInt)
         {
             var on = FortMortarProbe(true); var off = FortMortarProbe(false);
-            bool pref = getInt("oz_fort_mortar", 1) == 1 && getInt("oz_fortgun_sim", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_fort_mortar", 1) == 1 && getInt("oz_fortgun_sim", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             bool ok = on.shots >= 2 && Math.Abs(on.interval - ZObject.FortMortarReload) < 0.1 && on.flight > 2.5 && on.gunDead > 0 && off.shots > on.shots;
             return new Deviation
             {
                 id = "DV25", change = "Fort mortar: the DV7 fort gun reloads 30 s, lobs a slow dodgeable shell, and can be destroyed",
-                zod = "forts have no weapon (bfort.cpp); DV7 gave the fort roof gun the Zod howitzer's numbers (4.86 s, 95 px/s shell with lead, 200 px), untargetable",
+                zod = "forts have no weapon; DV7 gave the fort roof gun the Zod howitzer's numbers (4.86 s, 95 px/s shell with lead, 200 px), untargetable",
                 gariskomando = $"with DV7: one shot every {ZObject.FortMortarReload:0} s (after the 1.4 s lay), aimed at where the target stands (no lead) + Zod's +-16 px scatter, flight = a 60 deg lob under {ZObject.FortMortarGravity:0} m/s^2 from {ZObject.FortMortarMuzzleM:0} m (ZObject.FortMortarFlight: {ZObject.FortMortarFlight(144):0.0}-{ZObject.FortMortarFlight(200):0.0} s), the target still gets Zod's DodgeMissile; damage / splash = howitzer; " +
                         $"the gun has {ZObject.FortGunMaxHealth} HP: every enemy shell that damages the fort damages its gun by as much; destroyed = silent for the game; no fire after the game over; view: barrel at 60 deg, reload ring, heavier boom + whoosh, camera shake on screen",
                 measured = $"L02 blue fort vs a static red heavy tank 170 px west, 70 s: {on.shots} shots every {NbS(on.interval)}, flight {NbS(on.flight)} (DV25 off: {off.shots} shots every {NbS(off.interval)}, flight {NbS(off.flight)}); " +
                            $"a red heavy tank ordered onto the fort from 6 tiles off the gate destroys the gun at {NbS(on.gunDead)} (gun HP left {on.gunHp})",
-                toggle = $"PlayerPrefs oz_fort_mortar = {(getInt("oz_fort_mortar", 1) == 1 ? "1 (on, default)" : "0 (off: DV7 with the howitzer's numbers)")}; menu GarisKomando/Deviations/Fort Mortar; needs DV7 (oz_fortgun_sim); off in 'Zod exact' and in the parity report's Zod rows (no fort gun)",
+                toggle = $"PlayerPrefs oz_fort_mortar = {(getInt("oz_fort_mortar", 1) == 1 ? "1 (on, default)" : "0 (off: DV7 with the howitzer's numbers)")}; menu GarisKomando/Deviations/Fort Mortar; needs DV7 (oz_fortgun_sim); off in 'Classic mode' and in the parity report's Zod rows (no fort gun)",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }
@@ -123,17 +123,17 @@ namespace GarisKomando.EditorTools
         static Deviation DevBuildingReach(Func<string, int, int> getInt)
         {
             var on = BuildingReachProbe(true); var off = BuildingReachProbe(false);
-            bool pref = getInt("oz_building_reach", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_building_reach", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             int R = SettingsUnit("heavy").attack_radius;
             bool ok = on.first >= 0 && on.wall <= R + 0.5 && on.wall >= R - 24 && on.hpLost > 0 && off.first >= 0 && off.centre <= R + 0.5;
             return new Deviation
             {
                 id = "DV26", change = "Building reach: units shell the nearest wall of a building as soon as it is in range",
-                zod = "range is centre to centre (WithinAttackRadius, points_within_distance); a shell at a building is aimed at its centre and its splash is measured from the centre (zserver.cpp:1080-1098): a tank must drive to ~50 px of a fort's wall before it fires",
+                zod = "range is centre to centre (WithinAttackRadius, points_within_distance); a shell at a building is aimed at its centre and its splash is measured from the centre: a tank must drive to ~50 px of a fort's wall before it fires",
                 gariskomando = "range, the aim point (the nearest wall, 4 px in, then Zod's scatter) and the aimed building's own blast falloff are measured to the building's walls: its mesh tiles (ZClearance coverage >= 40 %, the gate included; a type without a table: its rect); units, other buildings and every other blast keep Zod's centre rule",
                 measured = $"L02, a heavy tank (range {R} px) 8 tiles off the blue fort's gate ordered to attack the fort: first shot at {NbS(on.first)} from {on.wall:0} px off the wall ({on.centre:0} px from the centre), fort HP -{on.hpLost} in the next 30 s; " +
-                           $"Zod rule: {NbS(off.first)} from {off.wall:0} px off the wall ({off.centre:0} px from the centre), HP -{off.hpLost}",
-                toggle = $"PlayerPrefs oz_building_reach = {(getInt("oz_building_reach", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Building Reach; off in 'Zod exact' and in the parity report's rows",
+                           $"base rule: {NbS(off.first)} from {off.wall:0} px off the wall ({off.centre:0} px from the centre), HP -{off.hpLost}",
+                toggle = $"PlayerPrefs oz_building_reach = {(getInt("oz_building_reach", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Building Reach; off in 'Classic mode' and in the parity report's rows",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }
@@ -184,16 +184,16 @@ namespace GarisKomando.EditorTools
         static Deviation DevExposedDrivers(Func<string, int, int> getInt)
         {
             var on = ExposedProbe(true); var off = ExposedProbe(false);
-            bool pref = getInt("oz_exposed_drivers", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_exposed_drivers", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             bool ok = on.first == "jeep" && off.first == "grunt" && on.rear < on.front && on.rearRolls > 0 && off.rearRolls == 0;
             return new Deviation
             {
                 id = "DV27", change = "Exposed drivers: snipers target an exposed driver first; a vehicle hit from behind loses its driver faster",
-                zod = "no such rule: passive engagement takes the first enemy in range in object order (zobject.cpp:1603-1853); the snipe roll has no direction (zobject.cpp:2190, snipe_chance per hit); CanBeSniped is the lid only (zvehicle.cpp:178-186, zcannon.cpp:46-49)",
+                zod = "no such rule: passive engagement takes the first enemy in range in object order; the snipe roll has no direction (snipe_chance per hit); CanBeSniped is the lid only ",
                 gariskomando = $"a unit that can snipe (Zod's can_snipe: grunt, psycho, sniper, pyro, laser, jeep, gatling) auto-targets an enemy in range whose driver is exposed (CanBeSniped: jeep / cannon crew, a tank with its lid open) before any other, and switches to one while it stands on no order; " +
-                        $"a hit from inside the rear {ZWorld.RearDeg:0} deg cone of where the vehicle looks (its target, else its last heading) rolls the snipe at {ZWorld.RearSnipeFactor:0.#} x Zod's chance (max {ZWorld.RearSnipeCap:0.##}); the same one rand() draw; howitzers keep Zod's rule (a shell never snipes)",
-                measured = $"red grunt squad, a blue grunt (older) and a blue jeep in range: first target {on.first} (Zod rule: {off.first}); blue jeep facing a decoy, sniped by a red grunt squad (median of 6): from the front {NbS(on.front)}, from behind {NbS(on.rear)} ({on.rearRolls} rear rolls) (Zod rule: {NbS(off.front)} / {NbS(off.rear)})",
-                toggle = $"PlayerPrefs oz_exposed_drivers = {(getInt("oz_exposed_drivers", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Exposed Drivers; off in 'Zod exact' and in the parity report's rows",
+                        $"a hit from inside the rear {ZWorld.RearDeg:0} deg cone of where the vehicle looks (its target, else its last heading) rolls the snipe at {ZWorld.RearSnipeFactor:0.#} x Zod's chance (max {ZWorld.RearSnipeCap:0.##}); the same one rand() draw; howitzers keep base rule (a shell never snipes)",
+                measured = $"red grunt squad, a blue grunt (older) and a blue jeep in range: first target {on.first} (base rule: {off.first}); blue jeep facing a decoy, sniped by a red grunt squad (median of 6): from the front {NbS(on.front)}, from behind {NbS(on.rear)} ({on.rearRolls} rear rolls) (base rule: {NbS(off.front)} / {NbS(off.rear)})",
+                toggle = $"PlayerPrefs oz_exposed_drivers = {(getInt("oz_exposed_drivers", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Exposed Drivers; off in 'Classic mode' and in the parity report's rows",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }
@@ -246,21 +246,21 @@ namespace GarisKomando.EditorTools
 
         static Deviation DevApproach(Func<string, int, int> getInt)
         {
-            bool pref = getInt("oz_attack_approach", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_attack_approach", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             var parts = new List<string>(); bool ok = true;
             foreach (var t in new[] { "missile_launcher", "heavy", "grunt" })
             {
                 var on = ApproachProbe(true, t); var off = ApproachProbe(false, t);
-                parts.Add($"{t}: fired {on.fired}/{on.n}, median {NbS(on.median)} after {on.driven:0} px driven (Zod rule {off.fired}/{off.n}, {NbS(off.median)}, {off.driven:0} px)");
+                parts.Add($"{t}: fired {on.fired}/{on.n}, median {NbS(on.median)} after {on.driven:0} px driven (base rule {off.fired}/{off.n}, {NbS(off.median)}, {off.driven:0} px)");
                 ok &= on.n > 0 && on.fired >= off.fired;
             }
             return new Deviation
             {
                 id = "DV28", change = "Attack approach: an attack on a target out of range goes to the nearest reachable spot in range",
-                zod = "an ATTACK waypoint walks toward the target itself (NearestAttackLoc, zobject.cpp:1985-2040) and stops when in range: a target across a river is reached by the long way round (a far bridge) even when the bank is in range; with GarisKomando's bridge queue a unit can wait at a bridge 1 px out of range",
+                zod = "an ATTACK waypoint walks toward the target itself (NearestAttackLoc) and stops when in range: a target across a river is reached by the long way round (a far bridge) even when the bank is in range; with GarisKomando's bridge queue a unit can wait at a bridge 1 px out of range",
                 gariskomando = "the goal is the nearest footprint in range found by a breadth-first walk of the unit's own A* graph (DV26: to a building's walls; a clear line for direct fire, DV23; no Zod barrier; never on a bridge deck, never on a parked unit), and the unit walks that walk (round parked units); a unit that got stuck on the way falls back to Zod's goal and the pathing layer's detours; none in range anywhere = Zod's goal",
                 measured = "L02, 8 seeded out-of-range attack orders per type on a static light tank: " + string.Join("; ", parts),
-                toggle = $"PlayerPrefs oz_attack_approach = {(getInt("oz_attack_approach", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Attack Approach; off in 'Zod exact' and in the parity report's rows",
+                toggle = $"PlayerPrefs oz_attack_approach = {(getInt("oz_attack_approach", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Attack Approach; off in 'Classic mode' and in the parity report's rows",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }
@@ -289,15 +289,15 @@ namespace GarisKomando.EditorTools
         static Deviation DevArmourChip(Func<string, int, int> getInt)
         {
             var on = ChipProbe(true); var off = ChipProbe(false);
-            bool pref = getInt("oz_armour_chip", 0) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_armour_chip", 0) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             bool ok = off.grunts > 0 && on.grunts > off.grunts && on.jeep > off.jeep;
             return new Deviation
             {
                 id = "DV29", change = "Armour chip (proposal, default OFF): light automatic weapons chip vehicle / cannon hulls harder",
-                zod = "bullets deal their full Zod damage to anything (zobject.cpp:2187-2199); measured time-to-kill matches Zod for every attacker / target pair: a grunt squad needs 73 s for a light tank's hull, 181 s for a heavy's (DC2 snipes the driver first: 32 / 57 s)",
+                zod = "bullets deal their full Zod damage to anything; measured time-to-kill matches Zod for every attacker / target pair: a grunt squad needs 73 s for a light tank's hull, 181 s for a heavy's (DC2 snipes the driver first: 32 / 57 s)",
                 gariskomando = $"OFF by default. On: grunt, psycho, jeep, gatling (and a bullet-crewed APC) bullets deal {ZWorld.ArmourChipFactor:0.#} x damage to a vehicle / cannon hull; driver hits, robots, rockets and shells unchanged",
                 measured = $"hull damage to a lid-shut light tank in 10 s: grunt squad {off.grunts} (on: {on.grunts}), jeep {off.jeep} (on: {on.jeep})",
-                toggle = $"PlayerPrefs oz_armour_chip = {(getInt("oz_armour_chip", 0) == 1 ? "1 (on)" : "0 (off, default)")}; menu GarisKomando/Deviations/Armour Chip (proposal); off in 'Zod exact'",
+                toggle = $"PlayerPrefs oz_armour_chip = {(getInt("oz_armour_chip", 0) == 1 ? "1 (on)" : "0 (off, default)")}; menu GarisKomando/Deviations/Armour Chip (proposal); off in 'Classic mode'",
                 status = !ok ? DevCheck : pref ? DevActive : "OFF (proposal)",
             };
         }
@@ -332,7 +332,7 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV9 (NB12)", change = "Tanks do not duel-manoeuvre against a jeep (back toward Zod inside DV9)",
-                zod = "an ATTACK / AGRO waypoint whose target is in range stops and fires (zobject.cpp:2356-2362)",
+                zod = "an ATTACK / AGRO waypoint whose target is in range stops and fires ",
                 gariskomando = "DV9 keeps its manoeuvres for jeeps against anything and for light / medium / heavy tanks against tanks, APCs, MLRS and cannons; a tank whose target is a jeep stops and fires like Zod",
                 measured = $"20 s attack orders, DV9 on: heavy vs jeep {on.tankVsJeep} manoeuvres (before NB12: {off.tankVsJeep}), jeep vs jeep {on.jeepVsJeep}, heavy vs light tank {on.tankVsTank}",
                 toggle = $"PlayerPrefs oz_tank_duel_jeep = {(getInt("oz_tank_duel_jeep", 0) == 1 ? "1 (tanks duel jeeps again)" : "0 (default)")}; menu GarisKomando/Deviations/Tank Duels Against Jeeps; DV9 off = Zod",
@@ -357,7 +357,7 @@ namespace GarisKomando.EditorTools
         {
             bool on = PlayerPrefs.GetInt(key, def) != 1;
             PlayerPrefs.SetInt(key, on ? 1 : 0); PlayerPrefs.Save();
-            Debug.Log($"GarisKomando {what} from the next Play: {(on ? "ON" : "OFF")} ({key} = {(on ? 1 : 0)})" + (PlayerPrefs.GetInt("oz_zod_exact", 0) == 1 ? " (still off while 'Zod exact' oz_zod_exact = 1)" : ""));
+            Debug.Log($"GarisKomando {what} from the next Play: {(on ? "ON" : "OFF")} ({key} = {(on ? 1 : 0)})" + (PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 1 ? " (still off while 'Classic mode' is on)" : ""));
         }
         const string MenuMortar = "GarisKomando/Deviations/Fort Mortar (oz_fort_mortar)", MenuReach = "GarisKomando/Deviations/Building Reach (oz_building_reach)",
                      MenuExposed = "GarisKomando/Deviations/Exposed Drivers (oz_exposed_drivers)", MenuApproach = "GarisKomando/Deviations/Attack Approach (oz_attack_approach)",

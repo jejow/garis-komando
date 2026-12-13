@@ -31,7 +31,7 @@ namespace GarisKomando
     /// the arrow head) at OzRepeatSwitchLayout.RailWidth (2 u, at least 2 px; drawn at least 2 px thick), the hint at x 70, SET RALLY 208 x 32
     /// at 15 and the X 32 x 32 at 229 (y 82), its glyph 16 u in the middle.</item>
     /// <item>Extra layouts at 1920x1080, 100 %: a queue of 2 with LAST and with ALL (the marks follow the last filled slot); the REPEAT QUEUE rule
-    /// off for a moment (ALL disabled, its tooltip); a rally point set (the X live) and none (the X greyed); the 'Zod exact' row
+    /// off for a moment (ALL disabled, its tooltip); a rally point set (the X live) and none (the X greyed); the 'Classic mode' row
     /// (GarisKomandoProductionWindow.ProofZodExact: 1.3's QUEUE row at 1.3's places, the kit's bottom row); the 1.3 look for the before picture.</item>
     /// <item>The hint's texts beside the switch measured with the game's text engine at their own size: each inside its box.</item>
     /// <item>The clicks as a player makes them: the check's own mouse (a device of its own, OzRepeatSwitchMouse; the editor's mouse is off
@@ -115,7 +115,7 @@ namespace GarisKomando
             W = g ? g.World : null;
             if (!g || W == null || !hud || hud.Production == null) { Report = Tag + " FAIL: no level playing (ZGame, GarisKomandoHud)"; Debug.LogWarning(Report); yield break; }
             pw = hud.Production;
-            if (!ZWorld.FifoQueueDeviation || pw.ZodExactRow) { Report = Tag + " FAIL: 'Zod exact' (or no DV21) in this session: the switch is not shown; start a level in the normal mode"; Debug.LogWarning(Report); yield break; }
+            if (!ZWorld.FifoQueueDeviation || pw.ZodExactRow) { Report = Tag + " FAIL: 'Classic mode' (or no DV21) in this session: the switch is not shown; start a level in the normal mode"; Debug.LogWarning(Report); yield break; }
             if (!ZWorld.RepeatQueueDeviation) { Report = Tag + " FAIL: the REPEAT QUEUE rule (DV169) is off in this session: start a level in the normal mode"; Debug.LogWarning(Report); yield break; }
             me = hud.Player;
             fort = W.Objects.FirstOrDefault(o => o.IsFort && o.Owner == me && !o.Destroyed) ?? W.Objects.FirstOrDefault(o => o.IsProducer && o.Owner == me && !o.Destroyed);
@@ -199,7 +199,7 @@ namespace GarisKomando
                     yield return Settle();
                     if (pw.ClearLive) { extraBad++; states++; lines.Add("FAIL  no rally point: the X is live"); }
                 }
-                {   // 'Zod exact': 1.3's QUEUE row with the kit's bottom row (LAST: REPEAT on, so 1.3's glyph shows too)
+                {   // 'Classic mode': 1.3's QUEUE row with the kit's bottom row (LAST: REPEAT on, so 1.3's glyph shows too)
                     SetMode(GarisKomandoProductionWindow.RepeatLast);
                     pw.ProofZodExact(true);
                     yield return Settle();
@@ -210,9 +210,9 @@ namespace GarisKomando
                     string where = ClassicPlaces(parts);
                     overlaps += ov; outside += outs; words += wd; if (!onScreen) offScreen++; if (!st) states++; if (where != null) places++;
                     bool ok = ov + outs + wd == 0 && onScreen && st && where == null; if (!ok) extraBad++;
-                    lines.Add($"{(ok ? "OK   " : "FAIL ")} 1920x1080 UI 100 % 'Zod exact' row: {parts.Count} parts, overlaps {ov}, kit parts outside {outs}, words outside {wd}, "
+                    lines.Add($"{(ok ? "OK   " : "FAIL ")} 1920x1080 UI 100 % 'Classic mode' row: {parts.Count} parts, overlaps {ov}, kit parts outside {outs}, words outside {wd}, "
                               + $"states {(st ? "right (1.3's REPEAT row, the X)" : "WRONG")}, places {(where == null ? "right (1.3's glyph 311 / 30, REPEAT 98 x 32 at 340, the hint to 438)" : "WRONG: " + where)}{r}");
-                    yield return Picture("extra_zod_exact_row.png", "'Zod exact': 1.3's QUEUE row (REPEAT ON / OFF), the kit's bottom row");
+                    yield return Picture("extra_zod_exact_row.png", "'Classic mode': 1.3's QUEUE row (REPEAT ON / OFF), the kit's bottom row");
                     pw.ProofZodExact(false);
                     yield return Settle();
                 }
@@ -531,7 +531,7 @@ namespace GarisKomando
             return at.Result;
         }
 
-        /// <summary>'Zod exact': 1.3's QUEUE row at 1.3's places (OzLayout: the glyph 24 u at 311 / 30, REPEAT ON / OFF 98 x 32 at 340 in the
+        /// <summary>'Classic mode': 1.3's QUEUE row at 1.3's places (OzLayout: the glyph 24 u at 311 / 30, REPEAT ON / OFF 98 x 32 at 340 in the
         /// slots' middle, the hint right-aligned at 438) and the kit's bottom row; null when all are right.</summary>
         string ClassicPlaces(List<GarisKomandoProductionWindow.LayoutPart> parts)
         {

@@ -61,7 +61,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV98", change = "A squad member left far behind becomes a squad of his own",
-                zod = "a squad stays one squad until its members die, whatever the distance between them (zobject.cpp minion lists); its frame then spans every member",
+                zod = "a squad stays one squad until its members die, whatever the distance between them (minion lists); its frame then spans every member",
                 gariskomando = $"ZWorld.SquadSplit.cs: once a second of game time, a robot whose nearest squad mate is farther than {ZWorld.SquadSplitPx} px ({ZWorld.SquadSplitPx / 8} m, about one screen at the standard camera) leaves his squad " +
                         "and is a single robot from then on with his own orders; when the one left alone is the leader, the first of the others leads them (the hand-over the rules make when a leader dies). " +
                         "Nothing is created or removed: the robot counts stay the same, the number of squads grows by one. View: UI/GarisKomandoUnitOverlay.cs draws a squad's frame only round the members near its main group (a member farther out gets a small frame of his own)",

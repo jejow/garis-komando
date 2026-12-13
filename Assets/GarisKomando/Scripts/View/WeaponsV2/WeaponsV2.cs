@@ -10,7 +10,7 @@ namespace GarisKomando
     /// <item>CombatView.DrawShot: SkipShot (the sniper's aimed cadence), OwnsRecoil, Shot (grunt / psycho / laser / sniper are drawn by
     /// WeaponsV2Runner at execution order 96, after WeaponHold (80) and BS01TypeKit (85) posed the weapon, so every round leaves the
     /// real muzzle socket of the drawn gun).</item>
-    /// <item>CombatView.MissileFired: HoldMissile (only with deviation DV11 off = Zod exact: the Tough raises and settles before the first
+    /// <item>CombatView.MissileFired: HoldMissile (only with deviation DV11 off = Classic mode: the Tough raises and settles before the first
     /// rocket, which then flies the remaining time so it still lands on the sim's blast; with DV11 on, the default, the SIM gives the
     /// first rocket from the carry 0.8 s of prepare, ZObject.ToughPrepare.cs, and the view is steady by then) and LaunchTough (rocket
     /// from the tube's Muzzle socket, back-blast from its BackBlast socket, after WeaponHold).</item>
@@ -140,7 +140,7 @@ namespace GarisKomando
 
         /// <summary>
         /// cannon driver (e.flag2 = a snipe roll, the driver pool is empty now; ZWorld.UpdateObjectDriverHealth disengages every
-        /// attacker that same tick, so Zod's client fire clock often never fell due again and the snipe had no visible shot, and the
+        /// attacker that same tick, so base client fire clock often never fell due again and the snipe had no visible shot, and the
         /// sniper's aimed cadence made that worse). CombatView.ArmFireClock (edit CV5), the sniper gate and the MG use it.</summary>
         public static bool KillRoll(ZEvent e, ZObject t) =>
             t != null && (t.Destroyed || (Enabled && e.flag && e.flag2 && t.Kind != ZKind.Robot && t.Drivers.Count == 0));

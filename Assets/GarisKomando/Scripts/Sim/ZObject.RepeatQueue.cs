@@ -23,12 +23,12 @@ namespace GarisKomando.Sim
     /// </list>
     /// Deterministic: it runs inside ResetProduction, after a unit is built (ZWorld.RulesSideEffects, object order); list operations and
     /// the build-list test only: no random draw, no float, no clock. Switch <see cref="ZWorld.RepeatQueueDeviation"/>: off in the rule file
-    /// (headless worlds and the parity's Zod rows keep the rules as they were); View/ZGame.cs turns it on at every start unless 'Zod exact'.
+    /// (headless worlds and the parity's Zod rows keep the rules as they were); View/ZGame.cs turns it on at every start unless 'Classic mode'.
     /// It acts only inside DV21's first-in-first-out branch (ZWorld.FifoQueueDeviation).
     /// </summary>
     public sealed partial class ZWorld
     {
-        /// <summary>DV169 REPEAT QUEUE (off in the rule file; View/ZGame.cs turns it on at every start unless 'Zod exact').</summary>
+        /// <summary>DV169 REPEAT QUEUE (off in the rule file; View/ZGame.cs turns it on at every start unless 'Classic mode').</summary>
         public static bool RepeatQueueDeviation = false;
         /// <summary>DV169 statistics (checks, Play log): units the rule sent back to the end of a queue.</summary>
         public int RepeatQueueTurns { get; internal set; }
@@ -36,7 +36,7 @@ namespace GarisKomando.Sim
         public int RepeatQueueSkips { get; internal set; }
 
         /// <summary>DV169 command: the REPEAT QUEUE switch of a factory / fort the team owns (the player's build menu; the computer never
-        /// calls it). Refused while the rule is off ('Zod exact') or without DV21's queue.</summary>
+        /// calls it). Refused while the rule is off ('Classic mode') or without DV21's queue.</summary>
         public bool SetBuildingRepeatQueue(Team team, ZObject b, bool on)
         {
             if (!RepeatQueueDeviation || !FifoQueueDeviation || !Owns(team, b) || !b.IsProducer) return false;

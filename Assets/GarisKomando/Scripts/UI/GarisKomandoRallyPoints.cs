@@ -8,14 +8,14 @@ namespace GarisKomando
 {
     /// <summary>
     /// Factory rally points, Zod style. The Sim already stores and applies them (ZWorld.SetRallyPoints keeps MOVE waypoints
-    /// only, zcore.cpp:189-194; RulesSideEffects appends them after the new unit's FORCE_MOVE out of the door,
-    /// zserver.cpp:1240-1256); this component is the player side:
-    ///  - Zod's own gesture (zplayer.cpp:2866-2878, zplayer_events.cpp:390-429, 596-603): with a production window open and
+    /// only; RulesSideEffects appends them after the new unit's FORCE_MOVE out of the door,
+    /// simulation); this component is the player side:
+    ///  - Zod's own gesture: with a production window open and
     ///    NOTHING selected, right-click the map or the minimap = rally point (MOVE_WP, attack_to = true). Hold Shift to chain
     ///    several; releasing Shift sends the chain. Each send replaces the factory's whole rally list.
     ///  - The production window's SET RALLY button arms a rally tool: the next left click on the map or minimap sets the
     ///    point even while units stay selected (Shift+clicks chain, Esc cancels); CLEAR removes the rally list.
-    ///  - Display like Zod (zplayer.cpp:2143-2145, zobject.cpp:1135-1206: drawn while the window is open, from the unit
+    ///  - Display like Zod (simulation: drawn while the window is open, from the unit
     ///    creation point inside the building to the exit, then through every rally point): marching dots, a team flag on
     ///    each point, a pulsing ring on the last one, a ghost flag under the pointer while the tool is armed. UI kit rule
     ///    (UI_STYLE_GUIDE.md 1.1 / 9.9): world marks are INK white with a dark keyline, never amber (the L02 sand is amber);
@@ -26,7 +26,7 @@ namespace GarisKomando
     [DefaultExecutionOrder(11)]
     public class GarisKomandoRallyPoints : MonoBehaviour
     {
-        [Tooltip("Also draw the flags of every own factory's rally route in the 3D view (Zod: only the open window's)")] public bool showAllInWorld;
+        [Tooltip("Show rally flags for all friendly factories in the 3D view.")] public bool showAllInWorld;
 
         public bool Armed { get; private set; }
         public ZObject Building
@@ -80,11 +80,11 @@ namespace GarisKomando
             var b = Building; if (b == null || W == null) return;
             if (pendingFor != b) { pending.Clear(); pendingFor = b; }
             px = Mathf.Clamp(px, 0, W.Map.WidthPix - 1); py = Mathf.Clamp(py, 0, W.Map.HeightPix - 1);
-            pending.Add(new ZWaypoint { mode = WpMode.Move, refId = -1, x = px, y = py, attackTo = true, playerGiven = true });   // zplayer.cpp:2869-2875
+            pending.Add(new ZWaypoint { mode = WpMode.Move, refId = -1, x = px, y = py, attackTo = true, playerGiven = true });   // simulation
             if (!chain) Send(); else AudioDirector.UI("ui_rally_point", 1f, 1f + 0.06f * Mathf.Min(6, pending.Count - 1));   // sound_v3
         }
 
-        /// <summary>SEND_RALLYPOINTS (zserver_events.cpp:423-448): replaces the building's rally list.</summary>
+        /// <summary>SEND_RALLYPOINTS: replaces the building's rally list.</summary>
         public void Send()
         {
             var b = pendingFor;
@@ -144,7 +144,7 @@ namespace GarisKomando
             // rally tool: this left press was captured by the HUD, PlayerInput never saw it
             if (Armed && m.leftButton.wasReleasedThisFrame && hud.PressCapture == GarisKomandoHud.Capture.Rally && PointerGround(mp, out var lp))
                 AddPoint(lp.x, lp.y, shift);
-            // releasing the last Shift sends the chain (zplayer_events.cpp:596-603)
+            // releasing the last Shift sends the chain
             if (kb != null && kb.shiftKey.wasReleasedThisFrame && !kb.shiftKey.isPressed && pending.Count > 0) Send();
             if (Armed && kb != null && kb.escapeKey.wasPressedThisFrame) { Disarm(); pending.Clear(); pendingFor = null; AudioDirector.UI("ui_cancel"); }   // sound_v3
 

@@ -4,14 +4,14 @@ using System.Globalization;
 
 namespace GarisKomando.Sim
 {
-    /// <summary>One unit's settings block (zsettings.h:17-44), ints and doubles typed like Zod.</summary>
+    /// <summary>One unit's settings block, ints and doubles used by the simulation.</summary>
     public sealed class ZUnitSettings
     {
         public string name;
         public int group_amount, move_speed, attack_radius, attack_damage_radius, attack_missile_speed, build_time;
         public double attack_damage, attack_damage_chance, attack_speed, attack_snipe_chance, health, max_run_time;
 
-        // zsettings.cpp:292-330
+        // simulation
         public void CensorNegatives()
         {
             if (group_amount < 0) group_amount = 0; if (move_speed < 0) move_speed = 0; if (attack_radius < 0) attack_radius = 0;
@@ -24,17 +24,17 @@ namespace GarisKomando.Sim
         public void CensorNonMissileUnit() { attack_damage_radius = 0; attack_missile_speed = 0; }
         public void CensorMissileUnit() { attack_damage_chance = 0; }
 
-        public int MaxHealth => (int)(health * ZConst.MAX_UNIT_HEALTH);        // zobject.cpp:189 (truncates)
-        public int Damage => (int)(attack_damage * ZConst.MAX_UNIT_HEALTH);    // zobject.cpp:183
+        public int MaxHealth => (int)(health * ZConst.MAX_UNIT_HEALTH);        // simulation (truncates)
+        public int Damage => (int)(attack_damage * ZConst.MAX_UNIT_HEALTH);    // simulation
     }
 
     /// <summary>
-    /// Parses default_settings.txt exactly like zsettings.cpp (key=value, "unit.&lt;name&gt;.&lt;field&gt;", "building.*", "map_item.*",
-    /// "global.global.*"), then applies CensorSettings (zsettings.cpp:332-390). Every raw key is kept in <see cref="Raw"/>.
+    /// Parses default_settings.txt using key=value pairs ("unit.&lt;name&gt;.&lt;field&gt;", "building.*", "map_item.*",
+    /// "global.global.*"), then applies CensorSettings. Every raw key is kept in <see cref="Raw"/>.
     /// </summary>
     public sealed class ZSettings
     {
-        public static readonly string[] Robots = { "grunt", "psycho", "sniper", "tough", "pyro", "laser", "electrobot" };   // electrobot_v1 DV45: GarisKomando's seventh robot (not in Z)
+        public static readonly string[] Robots = { "grunt", "psycho", "sniper", "tough", "pyro", "laser", "electrobot" };   // electrobot_v1 DV45: GarisKomando's seventh robot (not in the base game)
         public static readonly string[] Vehicles = { "jeep", "light", "medium", ZMTank.Type, "heavy", "apc", "missile_launcher", "crane" };   // DV145 the medium tank (Sim/ZMTank.cs)
         public static readonly string[] Cannons = { "gatling", "gun", "howitzer", "missile_cannon" };
 
@@ -129,7 +129,7 @@ namespace GarisKomando.Sim
             hut_animal_roam_distance = Atoi(R(g + "hut_animal_roam_distance"));
         }
 
-        /// <summary>zsettings.cpp:332-390</summary>
+        /// <summary>simulation</summary>
         void CensorSettings()
         {
             foreach (var n in new[] { "grunt", "psycho", "sniper", "pyro", "laser", "jeep", "gatling", "electrobot" }) Units[n].CensorNonMissileUnit();   // electrobot_v1: a direct hit

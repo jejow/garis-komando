@@ -7,7 +7,7 @@ namespace GarisKomando.Sim
     /// difficulty is Easy (ZBotDifficulty.Easy: human vs computer on EASY; MEDIUM and HARD play the Zod computer, ZBotDifficulty.Normal,
     /// which never reaches a line below), every timer x <see cref="ZWorld.EasyDecisionSlow"/>:
     /// <list type="bullet">
-    /// <item>THE ORDER ROUNDS (zbot.cpp's planner: which idle units leave the factories and the fort, for which flag, crate, empty vehicle,
+    /// <item>THE ORDER ROUNDS (simulation's planner: which idle units leave the factories and the fort, for which flag, crate, empty vehicle,
     /// repair station or enemy fort) run on a clock of their own: one look every AI_INTERVAL x EASY_AI_INTERVAL_SCALE x 1.3 = 2.6 s (was
     /// 2 s), the round delays x 1.3 (13 / 16.25 / 26 / 39 s by the flag tier, was 10 / 12.5 / 20 / 30 s), the first round no sooner than
     /// EASY_START_DELAY x 1.3 = 58.5 s (was 45 s). On the 2.6 s clock every gap between two rounds is exactly 1.3 x today's (13 / 18.2 /
@@ -54,7 +54,7 @@ namespace GarisKomando.Sim
         /// <summary>K434 statistics (checks): looks of the slower planner that passed the start; strike groups that stood longer, and per
         /// group (window opened, ready to leave, left) in game seconds (left = -1 while it still stands or when it was given up).</summary>
         public int EasyPlanLooks { get; private set; }
-        /// <summary>The game time of this computer player's latest order round (zbot.cpp's last_order_time; 0 before the first). Checks and the Play watch.</summary>
+        /// <summary>The game time of this computer player's latest order round (simulation's last_order_time; 0 before the first). Checks and the Play watch.</summary>
         public double LastRoundAt => lastOrderTime;
         public int EasyStrikeHolds { get; private set; }
         public readonly List<(int group, double opened, double ready, double left)> EasyStrikeHoldLog = new List<(int, double, double, double)>();

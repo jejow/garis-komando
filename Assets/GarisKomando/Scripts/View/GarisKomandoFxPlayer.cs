@@ -1020,7 +1020,7 @@ namespace GarisKomando
 
         /// <summary>A hitscan shot: muzzle flash, LEG additive tracer + bloom sleeve, impact on arrival (per surface).</summary>
         /// <param name="mps">
-        /// 37.5 m/s x gameSpeed (parity P5: EBullet / EFlame / ELaser move 300 px/s, ebullet.cpp:7).</param>
+        /// 37.5 m/s x gameSpeed (parity P5: EBullet / EFlame / ELaser move 300 px/s).</param>
         /// <summary>H0 round 3 (GP3): seconds from the shot until the drawn round reaches `to` (bolt: its head; LEG tracer: its
         /// particle) = the impact frame. Shot() draws with it and BlastWave.BulletDelay throws a robot killed by it with the same
         /// number, so the round, its impact and the throw land on one frame.</summary>

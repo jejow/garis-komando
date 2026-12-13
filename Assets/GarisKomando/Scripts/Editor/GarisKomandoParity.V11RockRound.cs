@@ -28,7 +28,7 @@ namespace GarisKomando.EditorTools
                 measured = (pass ? "PASS" : "FAIL") + $": a Tough and a light tank sent past rocks, 4 pairs of points per map and kind: rocks blasted {blOff} -> {blOn}, arrived {arrOff} -> {arrOn}";
             }
             catch (Exception ex) { measured = "the check threw " + ex.GetType().Name + ": " + ex.Message; pass = false; }
-            bool exact = getInt("oz_zod_exact", 0) != 0;
+            bool exact = getInt(ZConst.ClassicRulesKey, 0) != 0;
             var inv = CultureInfo.InvariantCulture;
             list.Add(new Deviation
             {
@@ -37,7 +37,7 @@ namespace GarisKomando.EditorTools
                 gariskomando = $"when such a unit's straight line or path runs through a destroyable rock, its way round on the normal grid is measured too: it walks or drives round when that way exists and is at most {ZPathing.RockRatio.ToString(inv)} times as long and at most {ZPathing.RockExtra.ToString(inv)} px ({(ZPathing.RockExtra / 16).ToString("0.#", inv)} tiles) longer; otherwise it blasts as in Zod. " +
                         $"The choice holds for the same goal for {ZPathing.RockKeep.ToString(inv)} s. Every team alike. Why: units wasted grenades and time cutting a small corner of a rock (Sim/ZPathing.RockRound.cs)",
                 measured = "Garis Komando/V1.1/Count Movement Kit (KC1), C9: " + measured,
-                toggle = $"ZWorld.RockRoundDeviation: the game turns it on at every start unless 'Zod exact' (oz_zod_exact = {(exact ? "1" : "0")}); no Options row; the parity report, the Deviations block and every counted check turn it off for their own runs",
+                toggle = $"ZWorld.RockRoundDeviation: the game turns it on at every start unless 'Classic mode' (ClassicRulesKey = {(exact ? "1" : "0")}); no Options row; the parity report, the Deviations block and every counted check turn it off for their own runs",
                 status = !pass ? DevCheck : DevActive,
             });
         }

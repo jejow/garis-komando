@@ -36,7 +36,7 @@ namespace GarisKomando.EditorTools
                         $"with DV108's x {k.HealthMul} / x {k.DamageMul} and DV112's x {b.HealthPct / 100.0:0.00}: hit points {k.HealthMul * h:0.00} x a grunt's, the strong shot {k.DamageMul * d:0.00} x a grunt's hit, grenades {gr:0.00} x the game's; " +
                         "range, the pause between shots and throws, the hit chance, the blast radius, speed, the driver hit and the self-repair share (20 % of full health a minute) unchanged; acts only while DV112 is on",
                 measured = measured,
-                toggle = "ZWorld.HeroPlusDeviation: on (a code switch); it acts only while ZWorld.HeroBoostDeviation (DV112) is on, which the game sets at every start (off in 'Zod exact', where no hero squad exists) and every headless world leaves off; off in the version 1.1 counted checks (OzV11Kit.GameSwitches), this probe sets it",
+                toggle = "ZWorld.HeroPlusDeviation: on (a code switch); it acts only while ZWorld.HeroBoostDeviation (DV112) is on, which the game sets at every start (off in 'Classic mode', where no hero squad exists) and every headless world leaves off; off in the version 1.1 counted checks (OzV11Kit.GameSwitches), this probe sets it",
                 status = pass ? DevActive : DevCheck,
             });
         }

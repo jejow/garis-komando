@@ -22,11 +22,11 @@ namespace GarisKomando.Sim
     /// with the hit points the list kept, 3 x a grunt's maximum, the strong shot and the slower trigger; when both get out together
     /// Brad leads. A vehicle destroyed or a driver sniped with them inside: they are lost, as grunts are.
     /// Losing them is a normal loss of a squad: no rule of the match looks at them (no defeat, no event of its own).
-    /// Placement: an EXTRA squad. The level data's own list "heroes" (beside "objects"; Zod's maps have none) holds entries
+    /// Placement: an EXTRA squad. The level data's own list "heroes" (beside "objects"; base maps have none) holds entries
     /// {"kind": "robot:grunt", "owner", "x", "y", "squad": "&lt;kind id&gt;", "at": [x0, y0, x1, y1, ...] start tiles per member,
     /// leader first, "start": "lounger", "camp": [x, y]}; while <see cref="ZWorld.HeroSquadDeviation"/> is on each entry is created
     /// as that hero squad ON TOP of the map's own units (nothing of the map is replaced or moved), right after the level's own
-    /// objects (every object of the map keeps its id). Switch off ('Zod exact', every headless world by default): the list is not
+    /// objects (every object of the map keeps its id). Switch off ('Classic mode', every headless world by default): the list is not
     /// read at all. "start" (the two begin the level lying in the sun-lounger antic) and "camp" (a burning campfire beside them)
     /// are read by the view only.
     /// No random draw, no clock.
@@ -84,7 +84,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>DV108 switch: the level data's "heroes" entries are placed as extra hero squads. The game sets it at every start
-        /// (off in 'Zod exact'); off by default so every headless world is the map alone.</summary>
+        /// (off in 'Classic mode'); off by default so every headless world is the map alone.</summary>
         public static bool HeroSquadDeviation = false;
         /// <summary>
         /// ALAN &amp; BRAD are the red side's heroes. On: the level data's "heroes" entries are not placed (no squad, so no start camp). The game

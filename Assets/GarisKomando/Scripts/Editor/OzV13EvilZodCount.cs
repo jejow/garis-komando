@@ -731,7 +731,7 @@ namespace GarisKomando.EditorTools
                 try
                 {
                     var w = ZWorld.Create(set, Plain, 1); var o = w.CreateRobotGroup(E, 400, 400, Team.Blue);
-                    Check(!o.IsEvilZod && !o.NoAutoEnter && !o.EvilDashing, "P2 switch off: the flag stays false ('Zod exact': neither panel offers him)");
+                    Check(!o.IsEvilZod && !o.NoAutoEnter && !o.EvilDashing, "P2 switch off: the flag stays false ('Classic mode': neither panel offers him)");
                 }
                 finally { ZWorld.EvilZodDeviation = was; }
             }

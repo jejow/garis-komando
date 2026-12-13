@@ -58,7 +58,7 @@ namespace GarisKomando
             Rt.gameObject.SetActiveFast(true);
         }
 
-        /// <summary>1.5 (Discord 10 Nov, the vehicle card's DRIVER slot, UI/GarisKomandoHud.DriverSlot.cs): a robot type's round face; a type the
+        /// <summary>1.5 (the vehicle card's DRIVER slot, UI/GarisKomandoHud.DriverSlot.cs): a robot type's round face; a type the
         /// production badge has no face for (the Electrobot: no factory builds it, so only the class glyph) shows its own card portrait
         /// (UnitArt.Portrait) cut round by a grunt face's disc, as <see cref="Hero"/> does, instead of the bare glyph.</summary>
         public void RobotOrPortrait(string type, Team team)

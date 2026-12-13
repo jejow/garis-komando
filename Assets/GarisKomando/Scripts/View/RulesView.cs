@@ -184,7 +184,7 @@ namespace GarisKomando
         }
 
         /// <summary>Bridges swap between the intact and destroyed prefab (same transform), both ways.</summary>
-        // ------------------------------------------------------------------ bridges: intact / damaged / destroyed (Zod bbridge.cpp)
+        // ------------------------------------------------------------------ bridges: intact / damaged / destroyed
         // Zod draws the damaged image while 0 < health < max/2 and the destroyed one when dead; revive goes back to intact.
         readonly Dictionary<int, GameObject[]> bridgeVariants = new Dictionary<int, GameObject[]>();
         readonly Dictionary<int, int> bridgeState = new Dictionary<int, int>();

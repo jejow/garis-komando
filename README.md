@@ -127,7 +127,7 @@ fullscreen, edge scroll, health bars, screen shake, calm screen, graphics qualit
 | - / + | Game speed: slower / faster |
 | Esc | Pause menu (resume, options, controls, restart, quit). It also closes the production window or cancels a tool |
 
-A production window shows the build time using Zod's formula. Each flag you own makes production faster; damage to
+A production window shows the build time for the selected unit. Each flag you own makes production faster; damage to
 the building makes it slower.
 
 ### Command line and capture kit (for recording; normal players never need it)

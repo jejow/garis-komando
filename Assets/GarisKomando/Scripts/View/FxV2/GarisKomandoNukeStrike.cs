@@ -16,7 +16,7 @@ namespace GarisKomando
     /// glow halo) with the nuke-descent whistle.</item>
     /// <item>Impact: a slow-motion beat (time scale SlowMo for SlowMoHold real seconds, eased back), the exposure + bloom flash
     /// (GarisKomandoBloomDirector.Flash), the queued building collapse + NukeFx (mushroom, shock ring, side explosions), a ring of
-    /// secondary blasts running out with the shock wave (Zod bfort.cpp 12-17 side explosions, spread wider), burning debris,
+    /// secondary blasts running out with the shock wave (Zod simulation 12-17 side explosions, spread wider), burning debris,
     /// </item>
     /// </list>
     /// RulesView.BuildingDeath (fort branch, fx_v2 patch) calls Begin(); both fort halves die together and are merged into one

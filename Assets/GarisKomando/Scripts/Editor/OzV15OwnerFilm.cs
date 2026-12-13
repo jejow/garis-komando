@@ -532,7 +532,7 @@ namespace GarisKomando
                 }
                 case "T": goalT = new Vector3(F(e[2]), F(e[3]), F(e[4])); if (e.Length > 5) dEnd = F(e[5]); break;
                 case "SF":
-                {   // round 6 A (14 Nov): f,SF,Type,Field,value = a public static number / switch of an GarisKomando view type set for the takes (tuning on frames)
+                {   // round 6 A (14 Nov): f,SF,Type,Field,value = a public static number / switch of a GarisKomando view type set for the takes (tuning on frames)
                     var t = typeof(ZGame).Assembly.GetType("GarisKomando." + e[2].Trim()); var fi = t != null ? t.GetField(e[3].Trim(), System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.Static) : null;
                     object was = fi != null ? fi.GetValue(null) : null;
                     if (fi != null) fi.SetValue(null, fi.FieldType == typeof(bool) ? (object)(e[4].Trim() == "1" || e[4].Trim().ToLower() == "true") : fi.FieldType == typeof(int) ? (object)int.Parse(e[4].Trim()) : (object)F(e[4]));

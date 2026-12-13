@@ -72,7 +72,7 @@ namespace GarisKomando
                 g = ZGame.I ? ZGame.I : FindFirstObjectByType<ZGame>(); W = g ? g.World : null; input = FindFirstObjectByType<PlayerInput>();
                 var hud = GarisKomandoHud.I;
                 if (!g || W == null || !input || !hud) { Report = Tag + " FAIL: no level playing"; Debug.LogWarning(Report); yield break; }
-                if (!ZWorld.VehicleExitDeviation) { Report = Tag + " FAIL: EXIT DRIVER is off in this session ('Zod exact'): start a level in the normal mode"; Debug.LogWarning(Report); yield break; }
+                if (!ZWorld.VehicleExitDeviation) { Report = Tag + " FAIL: EXIT DRIVER is off in this session ('Classic mode'): start a level in the normal mode"; Debug.LogWarning(Report); yield break; }
                 me = hud.Player; foe = me == Team.Red ? Team.Blue : Team.Red;
                 if (!string.IsNullOrEmpty(Folder)) Directory.CreateDirectory(Folder);
                 StartCoroutine(Peace());

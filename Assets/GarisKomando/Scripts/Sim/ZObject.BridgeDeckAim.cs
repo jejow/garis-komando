@@ -20,15 +20,15 @@ namespace GarisKomando.Sim
     /// weapon's damage and blast radius, DV207's 46546 hit points, no friendly fire (ZWorld.ProcessMissileDamage), every other target (a
     /// building keeps DV26's nearest wall), the heavy tank's second barrel (Zod's aim at the bridge's centre, on the deck already), a Tough
     /// hatch driver's rocket, the Pyro's flame (DV113: its ground fire at the near end its flame touches). The bridge takes the full blast of
-    /// every shot now, so it falls to somewhat fewer shots than with DV210 off (counted in the kit's README; the MLRS stays at Z's 6).</para>
-    /// <para>Switch <see cref="ZWorld.BridgeDeckAimDeviation"/>: View/ZGame.cs on at every level start, off in 'Zod exact'; headless default
+    /// every shot now, so it falls to somewhat fewer shots than with DV210 off (counted in the kit's README; the MLRS stays at the base 6).</para>
+    /// <para>Switch <see cref="ZWorld.BridgeDeckAimDeviation"/>: View/ZGame.cs on at every level start, off in 'Classic mode'; headless default
     /// off; off in every counted check unless the check sets it (Editor/OzV11Kit.cs); the parity report's Zod rows and probes hold it off; its
     /// row DV210 (Editor/GarisKomandoParity.V15BridgeAim.cs). Integers only, no random draw, deterministic. The view half (shells drawn on the deck at
     /// this point, the MLRS's cosmetic ripple kept off the shooter's side): View/OzBridgeDeckHits.cs.</para>
     /// </summary>
     public sealed partial class ZWorld
     {
-        /// <summary>DV210 switch (static like the others). View/ZGame.cs sets it at every level start (off in 'Zod exact').</summary>
+        /// <summary>DV210 switch (static like the others). View/ZGame.cs sets it at every level start (off in 'Classic mode').</summary>
         public static bool BridgeDeckAimDeviation = false;
 
         /// <summary>DV210: how far past the bridge's near end a shot is aimed (px; 40 = 5 m), never past the middle of the bridge.</summary>

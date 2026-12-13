@@ -10,10 +10,10 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// Zod (zobject.cpp:2102-2213, ProcessAttackDamage): a robot whose squad carries
+    /// Zod (ProcessAttackDamage): a robot whose squad carries
     /// grenades throws one at whatever it attacks, robots included. Measured headless on L02 open ground (bots removed): per robot
     /// type, a red squad carrying 6 grenades attacks (a) a blue grunt squad and (b) a crewed blue light tank for 20 s (targets
-    /// unarmed so the fight runs its length), once with DV40 and once Zod exact: grenades thrown, weapon shots, grenade damage.
+    /// unarmed so the fight runs its length), once with DV40 and once Classic mode: grenades thrown, weapon shots, grenade damage.
     /// </summary>
     public static partial class GarisKomandoParity
     {
@@ -69,14 +69,14 @@ namespace GarisKomando.EditorTools
                 ok &= pass;
                 sb.Append($"{t}: vs robots {rob.nades} grenades / {rob.shots} shots, vs light tank {veh.nades} grenades, Zod vs robots {zod.nades} grenades{(pass ? "" : " FAIL")}; ");
             }
-            bool pref = getInt("oz_grenade_rule", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_grenade_rule", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             return new Deviation
             {
                 id = "DV40", change = "Grenades: every robot type but the grunt fights robots with its own weapon and throws grenades only at vehicles, guns and buildings",
-                zod = "a robot whose squad carries grenades throws one at whatever it attacks, robots included (zobject.cpp:2102-2213 ProcessAttackDamage)",
+                zod = "a robot whose squad carries grenades throws one at whatever it attacks, robots included (ProcessAttackDamage)",
                 gariskomando = "psycho, sniper, tough, pyro and laser keep their weapon against robots and throw only at vehicles, cannons, buildings, rocks; grunts throw at anything as in Zod; throw speed, scatter and ammo stay Zod's (damage and radius: DV104)",
                 measured = "L02 headless duels (20 s, 6 grenades, unarmed targets): " + sb,
-                toggle = $"PlayerPrefs oz_grenade_rule = {(getInt("oz_grenade_rule", 1) == 1 ? "1 (on, default)" : "0 (off)")}; off in 'Zod exact'",
+                toggle = $"PlayerPrefs oz_grenade_rule = {(getInt("oz_grenade_rule", 1) == 1 ? "1 (on, default)" : "0 (off)")}; off in 'Classic mode'",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }

@@ -431,7 +431,7 @@ namespace GarisKomando
                     string fog = sources != null && sources.TryGetValue("OzFogOfWar.cs", out var fs) ? fs : null;
                     string whyOff = Body(fog, "string WhyOff()");
                     R("N2", with.Contains("UE_Playground") && whyOff != null && whyOff.Contains("OzUnitEditor.IsPlayground") && whyOff.Contains("game.IsMayhem") && !whyOff.Contains("OzFogOfWarOption.On"),
-                        "the Unit editor's playground has a ZGame but WhyOff refuses the fog there (and outside MAYHEM, a computer match, 'Zod exact' unless MAYHEM: 1.4 MAYHEM)");
+                        "the Unit editor's playground has a ZGame but WhyOff refuses the fog there (and outside MAYHEM, a computer match, 'Classic mode' unless MAYHEM: 1.4 MAYHEM)");
                 }
                 else say("  (N rows skipped: no project folder given)");
             }

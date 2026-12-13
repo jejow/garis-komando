@@ -17,7 +17,7 @@ namespace GarisKomando.EditorTools
     ///  T2 the same, n = 42, 60, 100 (the window over): not thrown, free in the next tick (1.4's K3);
     ///  T3 a target while thrown: an enemy grunt beside him CanAttackObject = true at +1 and +259 of the thrown hold (DV171's own exception
     ///     carried on); DV132's shuttle / APC passengers are not touched (the rule reads DV171's own record only);
-    ///  T4 DV179 off ('Zod exact' / the 1.4 rule): n = 0 and 20: not thrown, free in the next tick; n = 60 (after the window): DV179 on and
+    ///  T4 DV179 off ('Classic mode' / the 1.4 rule): n = 0 and 20: not thrown, free in the next tick; n = 60 (after the window): DV179 on and
     ///     off give the same fingerprint 6 s later (the rule changes nothing outside its window);
     ///  T5 the same thrown scene twice: the same fingerprint.
     /// </summary>

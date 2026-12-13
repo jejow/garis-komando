@@ -98,7 +98,17 @@ namespace GarisKomando
             set == UeSet.GarisKomando ? "GarisKomando (this game, as played)" : set == UeSet.Classic ? "Classic (base rules)"
             : set == UeSet.Retro ? "Retro (alternate unit values)" : "Custom (your own values)";
         /// <summary>The set's key in a saved file ("based_on").</summary>
-        public static string FileKey(UeSet set) => set == UeSet.GarisKomando ? "gariskomando" : set == UeSet.Classic ? "zod" : set == UeSet.Retro ? "wiki" : "custom";
+        public static string FileKey(UeSet set) => set == UeSet.GarisKomando ? "gariskomando" : set == UeSet.Classic ? "classic" : set == UeSet.Retro ? "retro" : "custom";
+
+        // Older saved files used different names. Resolve them on import only.
+        internal static UeSet ReadBaseKey(string key, UeSet fallback)
+        {
+            if (key == "zod") return UeSet.Classic;
+            if (key == "wiki") return UeSet.Retro;
+            foreach (var set in Sources)
+                if (FileKey(set) == key) return set;
+            return fallback;
+        }
         static readonly Color ColGarisKomando = new Color32(0xF2, 0xB8, 0x4B, 255), ColZod = new Color32(0x8F, 0xC7, 0xA0, 255), ColWiki = new Color32(0xD6, 0xCF, 0xAE, 255),
                               ColCustom = new Color32(0x6F, 0xD3, 0xE8, 255);
         static readonly Color LightGarisKomando = new Color32(0xFF, 0xD9, 0x83, 255), LightZod = new Color32(0xB6, 0xE3, 0xC3, 255), LightWiki = new Color32(0xEF, 0xE9, 0xCF, 255),
@@ -435,7 +445,7 @@ namespace GarisKomando
             if (o == null) { message = "THIS FILE IS NOT A STATS FILE (NOT JSON)."; return false; }
             bool formatOk = !o.TryGetValue("format", out var f) || (f is string fs && fs == FileFormat);
             if (!formatOk || !o.TryGetValue("units", out var uo) || !(uo is Dictionary<string, object> units))
-            { message = "THIS FILE IS NOT AN GARIS KOMANDO STATS FILE."; return false; }
+            { message = "THIS FILE IS NOT A GARIS KOMANDO STATS FILE."; return false; }
             var d = D;
             int n = 0, m = 0;
             foreach (var kv in units)
@@ -454,7 +464,7 @@ namespace GarisKomando
             }
             if (o.TryGetValue("name", out var nm) && nm is string ns && ns.Trim().Length > 0) d.customName = ns.Trim().Length > 60 ? ns.Trim().Substring(0, 60) : ns.Trim();
             if (o.TryGetValue("based_on", out var bo) && bo is string bs)
-                foreach (var s in Sources) if (FileKey(s) == bs) d.customBase = s;
+                d.customBase = ReadBaseKey(bs, d.customBase);
             bool newer = o.TryGetValue("version", out var ver) && Number(ver) > FileVersion;
             saveDirty = true; saveAt = Time.unscaledTime;
             d.customPlan = MakePlan(d, UeSet.Custom);

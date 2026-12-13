@@ -30,7 +30,7 @@ namespace GarisKomando.EditorTools
         static readonly string M = ZMTank.Type;
 
 #pragma warning disable 0649   // filled by JsonUtility
-        [Serializable] class Card { public string title, in_z, now; }
+        [Serializable] class Card { public string title, previous, now; }
         [Serializable] class Section { public string heading; public Card[] entries; }
         [Serializable] class Changes { public Section[] sections; }
         [Serializable] class Note { public string stat, wiki, play, diff; }
@@ -139,7 +139,7 @@ namespace GarisKomando.EditorTools
             check(robot == 0, "build menus: no robot factory list has it (" + robot + ")");
             ZWorld.MTankDeviation = false;
             int zod = 0; foreach (var b in new[] { "fort_front", "fort_back", "vehicle_factory" }) for (int lv = 0; lv <= 5; lv++) if (ZBuildLists.For(b, lv).Contains(M)) zod++;
-            check(zod == 0, "build menus in 'Zod exact': no list has it (" + zod + ")");
+            check(zod == 0, "build menus in 'Classic mode': no list has it (" + zod + ")");
         }
 
         // ------------------------------------------------------------------ 3. names, card words and numbers
@@ -240,8 +240,8 @@ namespace GarisKomando.EditorTools
                 check(c != null && c.now.IndexOf("medium tank", StringComparison.OrdinalIgnoreCase) >= 0, "CHANGES & UPDATES: \"" + t + "\" names the medium tank");
             }
             var mech = C("Vehicles", "The Mech");
-            check(mech != null && mech.in_z.StartsWith("Z had no Mech") && own != null && own.in_z.IndexOf("Mech", StringComparison.Ordinal) < 0,   // owner item 186: Z never had mechs
-                  "CHANGES & UPDATES: \"The Mech\" (in Z) is an original unit, \"The Medium Tank\" (in Z) no longer names the Mech: " + mech?.in_z + " | " + own?.in_z);
+            check(mech != null && mech.previous.StartsWith("Earlier rosters did not include a Mech") && own != null && own.previous.IndexOf("Mech", StringComparison.Ordinal) < 0,   // Check the baseline roster.
+                  "CHANGES & UPDATES: check the earlier Mech and Medium Tank descriptions.");
             check(mech != null && mech.now.IndexOf("medium tank", StringComparison.OrdinalIgnoreCase) < 0 && mech.now.Contains("rockets") && mech.now.Contains("machine gun"),
                   "CHANGES & UPDATES: \"The Mech\" (now): its two kinds of weapons, never called a medium tank: " + mech?.now);
         }

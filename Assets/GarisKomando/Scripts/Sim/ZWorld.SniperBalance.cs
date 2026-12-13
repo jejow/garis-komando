@@ -9,8 +9,8 @@ namespace GarisKomando.Sim
     /// </summary>
     public sealed partial class ZWorld
     {
-        /// <summary>The 1.2 sniper balance switch. Static like SnipeDeviation: View/ZGame.cs sets it at every start (off in 'Zod exact');
-        /// off by default so headless worlds (parity rows, tests) keep Zod's numbers.</summary>
+        /// <summary>The 1.2 sniper balance switch. Static like SnipeDeviation: View/ZGame.cs sets it at every start (off in 'Classic mode');
+        /// off by default so headless worlds (parity rows, tests) keep base numbers.</summary>
         public static bool SniperBalanceDeviation = false;
         public static double SniperHitChance = 0.75, SniperReload = 0.45;
 

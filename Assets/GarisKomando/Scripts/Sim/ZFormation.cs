@@ -4,9 +4,9 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     ///
-    /// Zod has no follow offsets: CloneMinionWayPoints (zobject.cpp) hands every minion the leader's identical waypoints, each
+    /// Zod has no follow offsets: CloneMinionWayPoints  hands every minion the leader's identical waypoints, each
     /// minion path-finds to the same point and the squad walks one behind the other (stacked in Zod, single file with the
-    /// GarisKomando spacing); only ScuffleUnits spreads it when idle. So the V is an GarisKomando change, done in the sim, deterministically:
+    /// GarisKomando spacing); only ScuffleUnits spreads it when idle. So the V is a GarisKomando change, done in the sim, deterministically:
     ///  - while the squad leader walks a MOVE (player, bot, attack-move or rally order; the minion holds the same cloned
     ///    waypoint), each minion steers straight at its slot behind the leader instead of walking its own copy of the path:
     ///    member i (1..) sits in row r = (i + 1) / 2 on side (-1)^i: RowBack x r px behind the leader, SideOut x r px to the
@@ -27,7 +27,7 @@ namespace GarisKomando.Sim
     ///    more than MaxLag px behind its slot leaves the formation and walks its own path.
     /// The leader is never touched: its path, speed and arrival are Zod's; the minions stop with it (Zod clears their orders
     /// when the leader's MOVE ends) and stand in the V. Toggle ZWorld.FormationDeviation (static; PlayerPrefs oz_vformation_sim,
-    /// off in 'Zod exact').
+    /// off in 'Classic mode').
     /// </summary>
     public static class ZFormation
     {
@@ -105,7 +105,7 @@ namespace GarisKomando.Sim
             double lag = Math.Sqrt(dx * dx + dy * dy), own = RealMoveSpeed;                     // keep the leader's pace (it may walk a road while this
             double pace = Math.Max(own, Leader.RealMoveSpeed);                                  // minion walks the verge beside it), plus a catch-up while
             double k = 1 + (lag > ZFormation.CatchUpFrom ? Math.Min(ZFormation.CatchUp - 1, (lag - ZFormation.CatchUpFrom) / ZFormation.CatchUpRamp) : 0);   // behind its slot
-            if (World.Pathing != null && World.Pathing.CommitOn && World.Pathing.PaceCapped(this)) pace = Math.Min(pace * k, World.Pathing.FollowTopSpeed(this)) / k;   // pathing v3: never past its own Zod speed x catch-up (x 1 in water / on a slow tile, ZCommit.Follow.cs)
+            if (World.Pathing != null && World.Pathing.CommitOn && World.Pathing.PaceCapped(this)) pace = Math.Min(pace * k, World.Pathing.FollowTopSpeed(this)) / k;   // pathing v3: never past its own base speed x catch-up (x 1 in water / on a slow tile, ZCommit.Follow.cs)
             if (own > 1e-6 && pace * k > own) { double f = pace * k / own; Dx = (float)(Dx * f); Dy = (float)(Dy * f); }
             if (!ProcessMove(dt, true, out _, out _))
             {                                                                                // a wall the sweep missed: own path
@@ -195,7 +195,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>GarisKomando deviation DV24 (squad V formation, ZFormation). OFF = Zod (minions walk the leader's path, single file).
-        /// Static like DuelDeviation; ZGame sets it at every start (PlayerPrefs oz_vformation_sim, off in 'Zod exact').</summary>
+        /// Static like DuelDeviation; ZGame sets it at every start (PlayerPrefs oz_vformation_sim, off in 'Classic mode').</summary>
         public static bool FormationDeviation = true;
     }
 }

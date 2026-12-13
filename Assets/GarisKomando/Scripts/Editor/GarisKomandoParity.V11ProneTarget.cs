@@ -532,12 +532,12 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV122", change = "A kneeling or lying sniper is a smaller target: the stance is a rule, the view draws it",
-                zod = "no stance: one hit roll against damage_chance for every robot (zobject.cpp:2187), the same blast for every body (zserver.cpp:1043-1112); GarisKomando's kneel / prone was drawn only",
+                zod = "no stance: one hit roll against damage_chance for every robot, the same blast for every body; GarisKomando's kneel / prone was drawn only",
                 gariskomando = "Sim/ZObject.ProneTarget.cs: a sniper on foot takes stand / kneel / prone by rule (once a fight, down after 0.3 s still with a target, up only for a real walk, down until 6 s without a target; never in water); " +
                         $"guns hit a kneeling / lying sniper with {ZWorld.KneelHitPct} % / {ZWorld.ProneHitPct} % of their hit chance (not the pyro's flame), the Electrobot's zap lands on him as often (else into the ground beside him), so does a flat tank / gun shell that would reach him (else it skims {ZWorld.ShellOverPx} px further on, behind him; one that falls short is not moved), " +
                         $"blasts take {ZWorld.KneelBlastPct} % / {ZWorld.ProneBlastPct} % of their HP; headshots stay 15 % of the hits. The view draws the rules' stance (View/BS01Stance.Rules.cs, View/SniperCoverView.cs)",
                 measured = measured,
-                toggle = "ZWorld.ProneTargetDeviation: View/ZGame.cs sets it at every start (off in 'Zod exact'); off in headless worlds, in the Zod rows and in the version 1.1 counted checks unless they set it",
+                toggle = "ZWorld.ProneTargetDeviation: View/ZGame.cs sets it at every start (off in 'Classic mode'); off in headless worlds, in the Zod rows and in the version 1.1 counted checks unless they set it",
                 status = pass ? DevActive : DevCheck,
             };
         }
@@ -596,7 +596,7 @@ namespace GarisKomando.EditorTools
             foreach (var o in new[] { sq, g1, g2 }) { g.SpawnUnitView(o); staged.Add(o.Id); foreach (var m in o.Minions) { g.SpawnUnitView(m); staged.Add(m.Id); } }
             ZWorld.ResetCoverCounters(); BS01Stance.RuleCounts.Clear(); BS01Stance.RuleDownsDrawn = BS01Stance.RuleUpsDrawn = BS01Stance.RuleMismatches = 0; BS01Stance.RuleMismatchSecs = 0f; SniperCoverView.ZapMissesDrawn = 0;
             UnityEngine.Debug.Log($"[Garis Komando V1.1] K305 stage: 3 snipers of {g.player} at tile {bx >> 4},{by >> 4} (#{snipers[0].Id} held LYING, #{(snipers.Count > 1 ? snipers[1].Id : -1)} KNEELING, #{(snipers.Count > 2 ? snipers[2].Id : -1)} STANDING; they cannot die), " +
-                                  $"two {enemy} grunt squads 13 m east (cannot die); headshots off for the stage; DV122 {(ZWorld.ProneTargetDeviation ? "ON" : "OFF (the rule is off: 'Zod exact'?)")}. " +
+                                  $"two {enemy} grunt squads 13 m east (cannot die); headshots off for the stage; DV122 {(ZWorld.ProneTargetDeviation ? "ON" : "OFF (the rule is off: 'Classic mode'?)")}. " +
                                   "Watch 30 s, then menu GarisKomando/V1.1/Sniper: K305 Report stance and hits (Play); GarisKomando/V1.1/Sniper: K305 End stage (Play) takes the units away.");
         }
 

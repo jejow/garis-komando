@@ -95,8 +95,8 @@ namespace GarisKomando
             return delay;
         }
 
-        /// <summary>H0 round 2 (GP3): the sniper's crack now flies at Zod's 37.5 m/s like every drawn round (rsniper.cpp:173 EBullet,
-        /// ebullet.cpp:7), so a killing round is in the air for up to ~0.5 s. The rule that robots fly on the impact frame,
+        /// <summary>H0 round 2 (GP3): the sniper's crack now flies at Zod's 37.5 m/s like every drawn round (EBullet,
+        /// simulation), so a killing round is in the air for up to ~0.5 s. The rule that robots fly on the impact frame,
         /// never before, then holds for rounds too: a robot killed this frame by a Hitscan hit of its killer is thrown when that round
         /// (drawn at once for a killing roll, WeaponsV2Runner / LegacyMatch.Shot / GarisKomandoPyroFire) reaches it, from the killer's side
         /// (CombatView keeps its own 'from'). View only: the sim's death tick and damage are untouched. Crushes and older hits (no Hitscan

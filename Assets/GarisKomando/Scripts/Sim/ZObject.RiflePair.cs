@@ -4,7 +4,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// Rifle pairs, deviation DV78. Zod: a bullet that hits removes the attacker's attack_damage whatever the target is
-    /// (zobject.cpp:2187-2199); a grunt's rifle takes 11 HP of a grunt's 1081 per hit, so two grunt squads without grenades
+    /// ; a grunt's rifle takes 11 HP of a grunt's 1081 per hit, so two grunt squads without grenades
     /// stand and fire at each other for minutes. GarisKomando: for the attacker / target pairs of ZWorld.RiflePair a bullet that hits the
     /// robot removes the pair's own value instead. Only the damage of that hit changes: the hit roll, the cooldown, the range, who
     /// is engaged, grenades (thrown as before while the squad has any) and every pair not listed stay Zod's. The roof defender of a
@@ -27,7 +27,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV78 switch. Static like SnipeDeviation: ZGame sets it at every start (on, off in 'Zod exact' oz_zod_exact = 1);
+        /// <summary>DV78 switch. Static like SnipeDeviation: ZGame sets it at every start (on, off in 'Classic mode');
         /// off by default so every headless world (parity rows, tests) keeps Zod's damage.</summary>
         public static bool RiflePairDeviation = false;
 

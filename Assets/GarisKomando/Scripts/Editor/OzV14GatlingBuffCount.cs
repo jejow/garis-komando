@@ -12,7 +12,7 @@ namespace GarisKomando.EditorTools
     /// 1.4, the gatling buff, rule DV170 (Sim/ZGatlingBuff.cs): the counted check, headless on the Sim alone, nothing saved: menu
     /// GarisKomando/V1.4/Gatling Buff: Count (headless, DV170), and off-project on the editor's Mono (the kit's tools/harness). One line per fact,
     /// [Garis Komando V1.4 gatling buff] PASS n/n. The check sets the rule's switch itself (on as View/ZGame.cs does at a level start, off as
-    /// in 'Zod exact') on top of the counted checks' usual game switches, and puts it back.
+    /// in 'Classic mode') on top of the counted checks' usual game switches, and puts it back.
     ///  S  the settings: off = Zod's gatling (120 px, 0.003976, 39 HP a hit); on = 132 px (16.5 m) and 0.003976 x 1.15 = 0.0045724 (45 HP a
     ///     hit); every other field of the gatling unchanged; the Zod hold and the Classic parse read Zod's gatling with the switch on;
     ///  O  every other unit type: every settings field, and the weapon of a unit made from it, the same off and on (the jeep's gun and the
@@ -30,7 +30,7 @@ namespace GarisKomando.EditorTools
     ///  L  the battlefield screen's check of the saved Custom profile (View/OzLevelStats.cs RulesAsLevelStart, as UI/GarisKomandoMainMenu.UnitStats.cs
     ///     calls it): in a fresh session it sets the gatling's switch as the level start will (with DV147's mech switch); an untouched profile
     ///     saved in 1.4 counts 0 changes (no selector, as before); a profile saved before 1.4 (the gatling 15 m / 39) counts the gatling's 2.
-    ///     L reads the real 'Zod exact' preference and only reads it; the switches are put back.
+    ///     L reads the real 'Classic mode' preference and only reads it; the switches are put back.
     /// </summary>
     public static class OzV14GatlingBuffCount
     {
@@ -69,7 +69,7 @@ namespace GarisKomando.EditorTools
             var on = Parse(settings, true); int a2 = ZGatlingBuff.Applied;
             var g0 = off.Unit(ZGatlingBuff.Type); var g1 = on.Unit(ZGatlingBuff.Type);
             Check(g0 != null && g0.attack_radius == ZodRadius && Same(g0.attack_damage, ZodDamage) && g0.Damage == ZodHit && a1 == a0,
-                $"switch off ('Zod exact', headless): the gatling's range {g0?.attack_radius} px ({M(g0?.attack_radius ?? 0)}), damage {N(g0?.attack_damage ?? 0)} = {g0?.Damage} HP a hit (Zod: 120 px, 0.003976, 39); not applied");
+                $"switch off ('Classic mode', headless): the gatling's range {g0?.attack_radius} px ({M(g0?.attack_radius ?? 0)}), damage {N(g0?.attack_damage ?? 0)} = {g0?.Damage} HP a hit (Zod: 120 px, 0.003976, 39); not applied");
             double want = ZodDamage * ZGatlingBuff.DamageFactor;
             Check(g1 != null && g1.attack_radius == NewRadius && Same(g1.attack_damage, want) && g1.attack_damage.ToString("R", CultureInfo.InvariantCulture) == "0.0045724" && g1.Damage == NewHit && a2 == a1 + 1,
                 $"switch on (the game): the gatling's range {g1?.attack_radius} px ({M(g1?.attack_radius ?? 0)}), damage {N(g1?.attack_damage ?? 0)} (bits {BitConverter.DoubleToInt64Bits(g1?.attack_damage ?? 0):X16} = 0.003976 x 1.15) = {g1?.Damage} HP a hit; applied once a parse");
@@ -291,7 +291,7 @@ namespace GarisKomando.EditorTools
             using (Rule(true)) { var oz = OzUeLiveStats.Table(ZSettings.Parse(settings), rules); r1 = oz[ZGatlingBuff.Type][(int)UeStat.Range].value; d1 = oz[ZGatlingBuff.Type][(int)UeStat.Damage].value; }
             using (Rule(false)) { var oz = OzUeLiveStats.Table(ZSettings.Parse(settings), rules); r0 = oz[ZGatlingBuff.Type][(int)UeStat.Range].value; d0 = oz[ZGatlingBuff.Type][(int)UeStat.Damage].value; }
             Check(r1 == NewRadius / 8.0 && d1 == NewHit && r0 == ZodRadius / 8.0 && d0 == ZodHit,
-                $"the Unit editor's GarisKomando set (its default stats, the gatling's card): on {F(r1, "0.0")} m / {d1} HP a hit, off ('Zod exact') {F(r0, "0.0")} m / {d0}");
+                $"the Unit editor's GarisKomando set (its default stats, the gatling's card): on {F(r1, "0.0")} m / {d1} HP a hit, off ('Classic mode') {F(r0, "0.0")} m / {d0}");
             if (statSets == null) { Info("the stats sets file (unit_stat_sets.json) was not given: its Classic set not checked"); return; }
             using (Rule(true))
             {
@@ -317,13 +317,13 @@ namespace GarisKomando.EditorTools
             bool mh = ZWorld.MechHpDeviation, gb = ZWorld.GatlingBuffDeviation;
             try
             {
-                bool zodExact = UnityEngine.PlayerPrefs.GetInt("oz_zod_exact", 0) != 0;                  // read only
+                bool zodExact = UnityEngine.PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) != 0;                  // read only
                 ZWorld.MechHpDeviation = false; ZWorld.GatlingBuffDeviation = false;                       // a fresh session: no level has set the switches yet
                 var r = OzLevelStats.RulesAsLevelStart();
                 bool on = ZWorld.GatlingBuffDeviation;
                 Check(on == !zodExact && on == ZWorld.MechHpDeviation,
-                    $"the battlefield screen's rules (OzLevelStats.RulesAsLevelStart) in a fresh session: the gatling's switch {(on ? "on" : "off")} as the level start sets it ('Zod exact' {(zodExact ? "on" : "off")}), as DV147's mech switch");
-                if (zodExact) { Info("'Zod exact' is on: the profile part of L is not run (CUSTOM is not offered in 'Zod exact')"); return; }
+                    $"the battlefield screen's rules (OzLevelStats.RulesAsLevelStart) in a fresh session: the gatling's switch {(on ? "on" : "off")} as the level start sets it ('Classic mode' {(zodExact ? "on" : "off")}), as DV147's mech switch");
+                if (zodExact) { Info("'Classic mode' is on: the profile part of L is not run (CUSTOM is not offered in 'Classic mode')"); return; }
                 var table = OzLevelStatsPlan.GarisKomandoTable(settings, r);
                 var g = table[ZGatlingBuff.Type];
                 string saved = OzLevelStatsPlan.TextOf(table, r, null);                                      // an untouched profile as the 1.4 Unit editor's SAVE writes it
@@ -343,7 +343,7 @@ namespace GarisKomando.EditorTools
             finally { ZWorld.MechHpDeviation = mh; ZWorld.GatlingBuffDeviation = gb; }
         }
 
-        /// <summary>L alone (the harness runs it a second time with 'Zod exact' on in its PlayerPrefs stand-in; in Unity L reads the real preference
+        /// <summary>L alone (the harness runs it a second time with 'Classic mode' on in its PlayerPrefs stand-in; in Unity L reads the real preference
         /// once, inside <see cref="Run"/>).</summary>
         public static string LevelScreen(string settings)
         {

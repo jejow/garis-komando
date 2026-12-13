@@ -3,10 +3,10 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// <para>Zod: the driver of a light, medium or heavy tank is only a picture over the open lid (zvehicle.cpp:268-330); the lid
-    /// opens 4 times in 5 when the tank takes a new target that can hit drivers and closes 0 to 1.4 s after the tank lets go of it
-    /// (zvehicle.cpp:198-240, zobject.cpp:1574-1588). The APC fires its crew's weapon from inside and never shows anybody
-    /// (vapc.cpp:266-342). Release 1.0 of GarisKomando: the tank driver aims and "fires" as a picture only (BoardingView), the lone APC
+    /// <para>Zod: the driver of a light, medium or heavy tank is only a picture over the open lid; the lid
+    /// opens 4 times in 5 when the tank takes a new target that can hit drivers and closes 0 to 1.4 s after the tank lets go of it.
+    /// The APC fires its crew's weapon from inside and never shows anybody.
+    /// Release 1.0 of GarisKomando: the tank driver aims and "fires" as a picture only (BoardingView), the lone APC
     /// driver fires a grunt squad's rifle out of the side ports (DV15, ZWorld.CrewRifleMul).</para>
     /// <para>DV87, three parts. Nothing here changes WHEN a tank driver comes up or goes back in.</para>
     /// <list type="bullet">
@@ -38,7 +38,7 @@ namespace GarisKomando.Sim
     /// APC driver's shots stay the APC's own Hitscan / MissileFired events.
     /// Deterministic: sim time and the world's Zod rand() stream only (one hit roll per direct shot, Zod's two scatter draws per
     /// rocket), no frame time, no view state. Switch: ZWorld.DriverFireDeviation (the game turns it on at every start, off in
-    /// 'Zod exact'; headless default off). A Play session leaves the switch on in the editor: the parity report (GarisKomandoParity.Run
+    /// 'Classic mode'; headless default off). A Play session leaves the switch on in the editor: the parity report (GarisKomandoParity.Run
     /// and CollectDeviations) turns it off for its own rows and puts it back, so every earlier row runs without it and draws
     /// nothing extra; the DV87 row's probe turns it on itself.
     /// </summary>
@@ -64,7 +64,7 @@ namespace GarisKomando.Sim
         public bool ApcDriverUp => dfUpSince >= 0 && IsApc && !Destroyed && Owner != Team.Neutral && Drivers.Count == 1 && Passengers.Count == 0;
 
         /// <summary>DV87: the robot type whose weapon the hatch driver fires: the type that drives the vehicle (a vehicle that starts
-        /// crewed or leaves a factory is driven by a grunt, zvehicle.cpp:155-168).</summary>
+        /// crewed or leaves a factory is driven by a grunt).</summary>
         public string DriverGunType => World == null || string.IsNullOrEmpty(DriverType) || World.S.Unit(DriverType) == null ? "grunt" : DriverType;
         /// <summary>DV87: HP one hit of the hatch driver's weapon removes: his type's attack_damage; the grunt's rifle x CrewRifleMul
         /// (the crane driver's rifle, DV31).</summary>
@@ -106,7 +106,7 @@ namespace GarisKomando.Sim
             if (dfUpSince < 0 || time - dfUpSeen > 0.1)                                              // he comes up (again): the lid and his rise first
             { dfUpSince = time; dfNextShot = Math.Max(dfNextShot, time + ZWorld.CraneGunPopSeconds); }
             dfUpSeen = time;
-            if (time < dfNextShot) return;                                                            // the same test as a robot's own cooldown (zobject.cpp:2113) and the crane driver's
+            if (time < dfNextShot) return;                                                            // the same test as a robot's own cooldown  and the crane driver's
             var u = DriverGunRow; string type = DriverGunType; int damage = DriverGunDamage; double cycle = DriverGunCycle;
             if (u == null || damage <= 0 || cycle <= 0) return;
             var t = AttackObject;                                                                    // the tank's own target first
@@ -116,7 +116,7 @@ namespace GarisKomando.Sim
                 if (!DriverFireValid(t, u.attack_radius))
                 {
                     t = null;
-                    if (time >= dfNextScan) { dfNextScan = time + 0.5; t = DriverFireNearest(u.attack_radius); }   // Zod's passive check interval (zobject.cpp:1603)
+                    if (time >= dfNextScan) { dfNextScan = time + 0.5; t = DriverFireNearest(u.attack_radius); }   // Zod's passive check interval
                 }
             }
             dfTarget = t;
@@ -126,7 +126,7 @@ namespace GarisKomando.Sim
             if (type == "tough") { DriverRocket(time, t, u, damage); return; }
             if (type == ZElectro.Type) { DriverBolt(time, t, damage); return; }
             if (type == "pyro") GroundFireShot(t);                                                    // DV117: a hatch Pyro's shot lights the ground at its target, hit or miss (Sim/ZWorld.GroundFire.cs)
-            if (CoverMiss(t, World.Rng.Roll(), ZWorld.HitChanceOf(type, u), type == "pyro")) { World.Emit(ZEventType.DriverShot, this, t, t.CenterX, t.CenterY, 0, 0, false); return; }   // miss (Zod's hit roll, zobject.cpp:2187; DV122: a kneeling / lying sniper is a smaller target, Sim/ZObject.ProneTarget.cs)
+            if (CoverMiss(t, World.Rng.Roll(), ZWorld.HitChanceOf(type, u), type == "pyro")) { World.Emit(ZEventType.DriverShot, this, t, t.CenterX, t.CenterY, 0, 0, false); return; }   // miss (Zod's hit roll; DV122: a kneeling / lying sniper is a smaller target, Sim/ZObject.ProneTarget.cs)
             DriverHits++;
             int hp0 = t.Health;
             t.DamageHealth(damage); t.LastEnemyHit = time;
@@ -160,7 +160,7 @@ namespace GarisKomando.Sim
             return best;
         }
 
-        /// <summary>What Zod's server pass does after a hit of this tick (ZWorld.Tick, side effects): the death relay with this
+        /// <summary>What base server pass does after a hit of this tick (ZWorld.Tick, side effects): the death relay with this
         /// vehicle as the attacker (the kill goes to its crew, DV12) and the squad's help call (DV53).</summary>
         void DriverHitBooked(ZObject t, int hp0)
         {
@@ -169,7 +169,7 @@ namespace GarisKomando.Sim
             if (t.Destroyed && dfTarget == t) dfTarget = null;
         }
 
-        /// <summary>The Tough's rocket from the hatch: Zod's missile (zobject.cpp:2140-2160): led, scattered 32 px, his splash, his
+        /// <summary>The Tough's rocket from the hatch: Zod's missile: led, scattered 32 px, his splash, his
         /// missile speed (DV52); the target gets Zod's dodge call. ZMissile.driver marks it for the view.</summary>
         void DriverRocket(double time, ZObject t, ZUnitSettings u, int damage)
         {
@@ -228,7 +228,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>DV87 hatch drivers fire their own weapon (ZObject.DriverFire.cs). The game turns it on at every start (off in
-        /// 'Zod exact'); headless default off.</summary>
+        /// 'Classic mode'); headless default off.</summary>
         public static bool DriverFireDeviation = false;
         /// <summary>DV87 part B: seconds between two looks at where a crewed tank stands (bridge, door lane) for the rest check; an
         /// open lid and the APC driver in a fight ask every tick.</summary>

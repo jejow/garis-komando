@@ -3,7 +3,7 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// GarisKomando deviation DV164 "the heavy tank clears a rock it clips" (1.3). Zod blasts a rock only when a path runs into it (zobject.cpp:3716-3747); a unit that stands
+    /// GarisKomando deviation DV164 "the heavy tank clears a rock it clips" (1.3). Zod blasts a rock only when a path runs into it; a unit that stands
     /// by one leaves it alone. The heavy tank is the one unit drawn so much bigger than its 32 x 32 px box that it goes into a rock while it stands: a long barrel on a turret
     /// that keeps turning.
     /// <para>The rule: a crewed heavy tank, standing idle for <see cref="ZWorld.HeavyRockIdleSeconds"/>, no enemy in reach, turns its gun on a rock it clips and shoots until
@@ -22,7 +22,7 @@ namespace GarisKomando.Sim
     /// its 1 x 3 sprite, 2 m to the north of it; and the blast hurts that rock alone (<see cref="ZMissile.onlyId"/>): a shell's 50 px splash would take the rocks next to it, and an
     /// empty vehicle or a hut, with no order given. A rock takes explosives only, and a heavy tank has them; a rock that cannot be hurt is passed over.</para>
     /// <para>Both teams and the computer alike: nothing here asks who drives. Deterministic: whole pixels, the sim clock, the object list's order (the nearest rock, the first
-    /// of equals), no random draw of its own. Switch <see cref="ZWorld.HeavyRockDeviation"/>: View/ZGame.cs sets it at every level start, off in 'Zod exact'; static default off, so
+    /// of equals), no random draw of its own. Switch <see cref="ZWorld.HeavyRockDeviation"/>: View/ZGame.cs sets it at every level start, off in 'Classic mode'; static default off, so
     /// headless worlds, the parity's rows and every older counted check are as they were, tick for tick. Pure C# like the rest of the Sim folder.</para>
     /// </summary>
     public partial class ZObject
@@ -113,7 +113,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>The rule's switch: see <see cref="ZObject"/>'s notes above (the game: on, off in 'Zod exact'; headless default off).</summary>
+        /// <summary>The rule's switch: see <see cref="ZObject"/>'s notes above (the game: on, off in 'Classic mode'; headless default off).</summary>
         public static bool HeavyRockDeviation = false;
         /// <summary>The drawn vehicle size, per cent. The view keeps it equal to OPTIONS VEHICLE SIZE; headless 90, that row's default.</summary>
         public static int HeavyRockDrawnPct = 90;
@@ -123,7 +123,7 @@ namespace GarisKomando.Sim
         /// level 7, 1.36 m on levels 2 and 17, about 1.26 m on level 16. Rocks stand on whole tiles, so the distances come in steps: at the default size 8 to 10 px all shoot the same
         /// rocks on level 7, every rock the tips touch and a few the tips pass by 0.23 m or less; 7 px would leave about a fifth of the touched ones standing.</summary>
         public const int HeavyRockBarrelPx = 33, HeavyRockRingPx = 3, HeavyRockRadiusPx = 9;
-        /// <summary>A rock's drawn foot below its top-left: the middle of its bottom tile (orock.cpp:675).</summary>
+        /// <summary>A rock's drawn foot below its top-left: the middle of its bottom tile.</summary>
         public const int RockFootPx = 40;
         /// <summary>Rocks taken on by this rule in this world (checks).</summary>
         public int HeavyRockTargets;

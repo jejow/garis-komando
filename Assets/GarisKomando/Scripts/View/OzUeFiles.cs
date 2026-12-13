@@ -192,7 +192,7 @@ namespace GarisKomando
             }
             catch (Exception) { error = "COULD NOT READ THE FILE."; return false; }
             if (!OzUeJson.TryParse(text, out tree, out _)) { tree = null; error = "THIS FILE IS NOT A STATS FILE (NOT JSON)."; return false; }
-            if (!(tree is Dictionary<string, object>) || OzUeJson.Str(tree, "format", null) != Format) { tree = null; error = "THIS FILE IS NOT AN GARIS KOMANDO STATS FILE."; return false; }
+            if (!(tree is Dictionary<string, object>) || OzUeJson.Str(tree, "format", null) != Format) { tree = null; error = "THIS FILE IS NOT A GARIS KOMANDO STATS FILE."; return false; }
             return true;
         }
 
@@ -208,7 +208,7 @@ namespace GarisKomando
             catch (Exception e) { Debug.LogException(e); ok = false; m = null; }
             if (!ok)
             {
-                message = string.IsNullOrEmpty(m) ? "THIS FILE IS NOT AN GARIS KOMANDO STATS FILE." : m;
+                message = string.IsNullOrEmpty(m) ? "THIS FILE IS NOT A GARIS KOMANDO STATS FILE." : m;
                 Refused++; LastError = message; Debug.LogWarning("[Garis Komando UnitEditor] load refused (" + path + "): " + message);
                 return false;
             }

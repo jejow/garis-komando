@@ -26,13 +26,13 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV145", change = "A new vehicle, the MEDIUM TANK (type mtank): built right after the Mech, in the Mech's time, at the Mech's tech level; 10 % more health than the Mech, about 15 % slower, the Light Tank's cannon",
-                zod = "Z's medium tank slot is GarisKomando's walking Mech (type medium); Z has no other tank between the light and the heavy tank",
+                zod = "the base medium tank slot is GarisKomando's walking Mech (type medium); The base game has no other tank between the light and the heavy tank",
                 gariskomando = $"unit.{ZMTank.Type} in default_settings.txt: build {u?.build_time} s (the mech's {m?.build_time} s), {u?.MaxHealth} HP (the mech's {m?.MaxHealth} x 1.10), speed {u?.move_speed} (the mech's {m?.move_speed} x 0.85 to the whole number), " +
                         $"the light tank's gun (range {u?.attack_radius} px, {u?.Damage} damage, blast {u?.attack_damage_radius} px, shell {u?.attack_missile_speed} px/s, reload {u?.attack_speed:0.###} s); a lid tank like the light tank " +
                         "(hatch, its driver snipable as the light tank's, explosives, turret debris); listed right after the mech in every fort and vehicle factory list that has the mech (levels 2-5), never in robot factories; " +
                         "the CPU builds it where Zod's pick is the mech, whichever of the two its team has fewer of (about one each; a build under way is finished first). Deterministic: no random draw",
                 measured = measured,
-                toggle = "ZWorld.MTankDeviation (code switch; ZGame: on, off in 'Zod exact'; headless default off: Zod's build lists)",
+                toggle = "ZWorld.MTankDeviation (code switch; ZGame: on, off in 'Classic mode'; headless default off: base build lists)",
                 status = pass ? DevActive : DevCheck,
             });
         }

@@ -50,7 +50,7 @@ namespace GarisKomando
     ///    (AudioDirector.ShuttleVoice.cs holds them).
     ///  * DESTROYED: it falls apart into its modelled pieces (OzShuttleBreakup, at the drawn kill moment).
     ///  * The option SHUTTLE off, or no playable shuttle: <see cref="TakeOver"/> hides the scene's ship (off) or leaves the decoration
-    ///    as it was ('Zod exact').
+    ///    as it was ('Classic mode').
     /// View only: nothing here changes the rules.
     /// </summary>
     [DefaultExecutionOrder(200)]
@@ -210,7 +210,7 @@ namespace GarisKomando
         {
             if (!ship || !g || g.World == null) return false;
             var w = g.World;
-            if (w.PlayableShuttle == null && !w.L16ShuttleOptionOff) return false;            // the decoration as before ('Zod exact': the hut)
+            if (w.PlayableShuttle == null && !w.L16ShuttleOptionOff) return false;            // the decoration as before ('Classic mode': the hut)
             if (w.L16CampHutRemoved)
             {   // the hut beside the start camp is out of the rules in both cases: not drawn
                 var zod = GameObject.Find("ZodObjects"); var ch = zod ? zod.transform.Find("hut_" + ZWorld.L16CampHutTile[0] + "_" + ZWorld.L16CampHutTile[1]) : null;

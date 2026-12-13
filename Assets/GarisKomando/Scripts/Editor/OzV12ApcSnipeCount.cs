@@ -19,7 +19,7 @@ namespace GarisKomando.EditorTools
     /// <item>L the same fights on level 2 (its ground, without its units), at the open spot farthest from its buildings.</item>
     /// <item>P / U unchanged: an APC with a grunt squad aboard as passengers, a veteran crew, an APC on a standing bridge: the rule on is
     /// tick for tick the rule off (the driver never comes up, the APC can never be sniped).</item>
-    /// <item>R rules: when the APC can be sniped (driver inside, up, back in, 'Zod exact', empty, a squad boarding), the HP of one driver
+    /// <item>R rules: when the APC can be sniped (driver inside, up, back in, 'Classic mode', empty, a squad boarding), the HP of one driver
     /// hit on it per attacker, every other target's driver hit unchanged.</item>
     /// <item>E the emptied APC: neutral, no driver, no orders, stopped, enterable; a red grunt squad takes it (its leader drives, the others
     /// ride, DV15).</item>

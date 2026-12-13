@@ -119,7 +119,7 @@ namespace GarisKomando
         /// Linear, no acceleration: the drag stays smooth and predictable.</summary>
         [Tooltip("Middle-button drag speed (x the 1:1 ground grab)")] [Range(1f, 2f)] public float middleDragFactor = 1.3f;
 
-        /// <summary>Zod fly-to (zplayer.cpp:1761-1846): each 100 Hz frame the view moves 10 % of the remaining distance;
+        /// <summary>Zod fly-to: each 100 Hz frame the view moves 10 % of the remaining distance;
         /// scrolling is disabled while flying. Time-based here: t = 1 - 0.9^(dt*100).</summary>
         public void FlyTo(Vector3 worldPoint)
         {
@@ -189,7 +189,7 @@ namespace GarisKomando
                 Vector2 p = mouse.position.ReadValue();
                 if (mouse.middleButton.isPressed && MiddleTurns(kb) && FreeTurn(mouse.delta.ReadValue())) { }   // free look (testing mode): the middle button turns and tilts the view instead of scrolling; 1.4 MIDDLE MOUSE: with DRAG MAP, ALT TURNS VIEW only while Alt is held (View/RtsCamera.CamControls.cs)
                 else if (mouse.middleButton.isPressed)
-                {   // Zod middle-button "fly": the view follows the mouse delta (zplayer_events.cpp:88-109)
+                {   // Zod middle-button "fly": the view follows the mouse delta
                     MiddleDrag(mouse.delta.ReadValue());                                                     // v1.3 item 35: the same lines, in MiddleDrag
                 }
                 bool rightScroll = OzRightDrag.Scrolling(mouse);                                                 // 1.4 RIGHT-DRAG SCROLL: a right press dragged past a few pixels moves the map as the middle drag does (View/OzRightDrag.cs); off (default): never

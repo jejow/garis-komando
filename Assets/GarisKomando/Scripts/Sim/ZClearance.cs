@@ -5,7 +5,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     ///
-    /// Zod blocks a building's own tile pattern (ZWorld.SetMapImpassables: bfort.cpp:550-620 etc.). The 3D models do not match
+    /// Zod blocks a building's own tile pattern (ZWorld.SetMapImpassables: simulation etc.). The 3D models do not match
     /// it everywhere: the imported fort is 20.0 x 19.8 m (10 x 9.9 tiles) centred in Zod's 10 x 12 (fort_front) / 10 x 11
     /// (fort_back) rect, so it covers rows 9-10 of the rect that Zod leaves walkable (the front wall and gatehouse of the red
     /// fort, the back wall of the blue one), plus tower corners Zod keeps open ((0,1) (0,2) (0,7) (0,8) (1,8) and mirrored);
@@ -23,7 +23,7 @@ namespace GarisKomando.Sim
     ///  - view: UnitView pushes a drawn unit out of the mesh-covered tiles and live prop tiles (rocks, huts, map objects;
     ///    PushOut) so view-side spacing never slides a model into a wall or a rock (view only, never writes the sim).
     /// The coverage table is also the building part of the line-of-sight grid (DV23, ZSight): coverage >= 40 % blocks sight.
-    /// Toggle: ZWorld.ClearanceDeviation (static, read when a world is created; PlayerPrefs oz_clearance_sim, off in 'Zod exact').
+    /// Toggle: ZWorld.ClearanceDeviation (static, read when a world is created; PlayerPrefs oz_clearance_sim, off in 'Classic mode').
     /// </summary>
     public sealed class ZClearance
     {
@@ -209,7 +209,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>GarisKomando deviation DV22 (building clearance, ZClearance). Read when a world is created. OFF = Zod's own building
-        /// tiles only. ZGame sets it at every start (PlayerPrefs oz_clearance_sim, off in 'Zod exact' oz_zod_exact = 1).</summary>
+        /// tiles only. ZGame sets it at every start (PlayerPrefs oz_clearance_sim, off in 'Classic mode').</summary>
         public static bool ClearanceDeviation = true;
         /// <summary>The building mesh table of this world (always present; its pathing part only when DV22 was on at creation).</summary>
         public ZClearance Clearance { get; private set; }

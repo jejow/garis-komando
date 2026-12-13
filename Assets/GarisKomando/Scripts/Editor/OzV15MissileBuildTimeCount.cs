@@ -12,7 +12,7 @@ namespace GarisKomando.EditorTools
     /// 1.5, the missile cannon builds 40 % longer than the howitzer, rule DV191 (Sim/ZMissileBuildTime.cs): the counted check, headless on the
     /// Sim alone, on the real level 2 map, nothing saved: menu GarisKomando/V1.5/Missile Build Time: Count (headless, DV191), and off-project on the
     /// editor's Mono (the kit's kit_tools/harness). One line per fact, [Garis Komando V1.5 missile build time] PASS n/n; a fact with no sample is a
-    /// FAIL. The check sets the rule's switch itself (on as View/ZGame.cs does at a level start, off as in 'Zod exact') and puts it back.
+    /// FAIL. The check sets the rule's switch itself (on as View/ZGame.cs does at a level start, off as in 'Classic mode') and puts it back.
     ///  N  the numbers: off = the text's rows (howitzer 179 s, missile cannon 182 s); on = (179 x 14 + 5) / 10 = 251 s (the nearest whole
     ///     second to 250.6), applied once a parse; the formula = x 1.4 rounded half up for every whole second 0..2000; the Zod hold and the
     ///     Classic parse read 182 s with the switch on; a text without the howitzer's build time leaves the missile cannon's own row
@@ -61,7 +61,7 @@ namespace GarisKomando.EditorTools
             .Where(f => f.FieldType == typeof(int) || f.FieldType == typeof(double)).OrderBy(f => f.Name, StringComparer.Ordinal).ToArray();
         static bool Same(object a, object b) => a is double x && b is double y ? BitConverter.DoubleToInt64Bits(x) == BitConverter.DoubleToInt64Bits(y) : Equals(a, b);
 
-        /// <summary>Zod's build time (zbuilding.cpp:633-667), written out here on its own: base x (1 - 0.5 z) x (1 + 1.25 (1 - hp/max)).</summary>
+        /// <summary>base build time, written out here on its own: base x (1 - 0.5 z) x (1 + 1.25 (1 - hp/max)).</summary>
         public static double Zod(int baseSeconds, double zone, int health, int maxHealth)
         {
             double z = Math.Max(0, Math.Min(1, zone));
@@ -89,7 +89,7 @@ namespace GarisKomando.EditorTools
             var h0 = off.Unit(H); var m0 = off.Unit(M); var h1 = on.Unit(H); var m1 = on.Unit(M);
             off.Raw.TryGetValue("unit." + M + ".build_time", out double rawM); off.Raw.TryGetValue("unit." + H + ".build_time", out double rawH);
             Check(m0 != null && h0 != null && m0.build_time == ZodMissile && h0.build_time == ZodHowitzer && rawM == ZodMissile && rawH == ZodHowitzer && a1 == a0,
-                $"N1 switch off ('Zod exact', headless): the missile cannon {m0?.build_time} s ({Mmss(m0?.build_time ?? 0)}), the howitzer {h0?.build_time} s ({Mmss(h0?.build_time ?? 0)}): the text's own rows "
+                $"N1 switch off ('Classic mode', headless): the missile cannon {m0?.build_time} s ({Mmss(m0?.build_time ?? 0)}), the howitzer {h0?.build_time} s ({Mmss(h0?.build_time ?? 0)}): the text's own rows "
                 + $"(unit.{M}.build_time={rawM}, unit.{H}.build_time={rawH}); not applied");
             int want = h1 != null ? (h1.build_time * 14 + 5) / 10 : -1;
             Check(m1 != null && h1 != null && m1.build_time == want && m1.build_time == NewMissile && h1.build_time == ZodHowitzer && a2 == a1 + 1,
@@ -323,7 +323,7 @@ namespace GarisKomando.EditorTools
             double b1, b0;
             using (Rule(true)) b1 = OzUeLiveStats.Table(ZSettings.Parse(settings), rules)[M][(int)UeStat.Build].value;
             using (Rule(false)) b0 = OzUeLiveStats.Table(ZSettings.Parse(settings), rules)[M][(int)UeStat.Build].value;
-            Check(b1 == NewMissile && b0 == ZodMissile, $"U1 the Unit editor's GarisKomando set (the missile cannon's card, BUILD): on {b1} s, off ('Zod exact') {b0} s");
+            Check(b1 == NewMissile && b0 == ZodMissile, $"U1 the Unit editor's GarisKomando set (the missile cannon's card, BUILD): on {b1} s, off ('Classic mode') {b0} s");
             var js = UnityEngine.Resources.Load<UnityEngine.TextAsset>(OzUeSetData.ResourcePath);
             if (js == null) { Info("U2 the stats sets file (" + OzUeSetData.ResourcePath + ") is missing: its Classic set not checked"); return; }
             using (Rule(true))
@@ -341,12 +341,12 @@ namespace GarisKomando.EditorTools
             bool was = ZWorld.MissileTurretBuildTimeDeviation, mh = ZWorld.MechHpDeviation, gb = ZWorld.GatlingBuffDeviation;
             try
             {
-                bool zodExact = UnityEngine.PlayerPrefs.GetInt("oz_zod_exact", 0) != 0;                  // read only
+                bool zodExact = UnityEngine.PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) != 0;                  // read only
                 ZWorld.MissileTurretBuildTimeDeviation = false;                                            // a fresh session: no level has set the switch yet
                 OzLevelStats.RulesAsLevelStart();
                 bool on = ZWorld.MissileTurretBuildTimeDeviation;
                 Check(on == !zodExact && on == ZWorld.GatlingBuffDeviation,
-                    $"L1 the battlefield screen's rules (OzLevelStats.RulesAsLevelStart) in a fresh session: the missile cannon's switch {(on ? "on" : "off")} as the level start sets it ('Zod exact' {(zodExact ? "on" : "off")}), as DV170's gatling switch");
+                    $"L1 the battlefield screen's rules (OzLevelStats.RulesAsLevelStart) in a fresh session: the missile cannon's switch {(on ? "on" : "off")} as the level start sets it ('Classic mode' {(zodExact ? "on" : "off")}), as DV170's gatling switch");
             }
             finally { ZWorld.MissileTurretBuildTimeDeviation = was; ZWorld.MechHpDeviation = mh; ZWorld.GatlingBuffDeviation = gb; }
         }

@@ -5,7 +5,7 @@ namespace GarisKomando.Sim
     /// unchanged, paths between 92 key points +1 tile at most).</summary>
     public static class ZWrecksData
     {
-        public const string MapFile = "p02_bb_orig17.map";
+        public const string MapFile = "GK_L17.map";
         /// <summary>tile x, tile y, width, height (tiles) per wreck.</summary>
         public static readonly int[] Tiles = { 14, 93, 2, 1, 93, 90, 1, 2, 12, 116, 2, 1 };
         public static readonly string[] Ids = { "HW1", "HW2", "HW3" };

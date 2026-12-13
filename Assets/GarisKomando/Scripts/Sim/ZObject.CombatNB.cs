@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// switch on ZWorld (ZGame sets them at every start from PlayerPrefs; all off in 'Zod exact' oz_zod_exact = 1 and in the
+    /// switch on ZWorld (ZGame sets them at every start from PlayerPrefs; all off in 'Classic mode' and in the
     /// parity report's Zod rows). Pure sim: integer / double maths on the pixel grid, sim time, Zod's rand() stream never drawn
     /// by any of them (a toggle never changes the number of draws), no UnityEngine.
     /// <list type="bullet">
@@ -14,17 +14,17 @@ namespace GarisKomando.Sim
     /// fort also damages its gun (FortGunMaxHealth). Destroyed = silent for the rest of the game.</item>
     /// <item><b>DV26 building reach</b> (NB14): range to a building is measured to its walls (the building's own mesh tiles, the
     /// ZClearance coverage table, the gate included), not to its centre (Zod: points_within_distance centre to centre,
-    /// zobject.cpp:4760-4765 WithinAttackRadius); the shell is aimed at the nearest wall (4 px inside) and the building's own blast
-    /// damage falls off from its walls (Zod: from its centre, zserver.cpp:1080-1098), so a tank shells the nearest wall section as soon
+    /// simulation WithinAttackRadius); the shell is aimed at the nearest wall (4 px inside) and the building's own blast
+    /// damage falls off from its walls (Zod: from its centre), so a tank shells the nearest wall section as soon
     /// as it is in range instead of driving up to it.</item>
-    /// <item><b>DV27 exposed drivers</b> (NB11): Zod has no rear-hit or target-preference rule (zobject.cpp:1603-1853 engages the first
-    /// enemy in range in object order; the snipe roll zobject.cpp:2190 has no direction; zvehicle.cpp:178-186 CanBeSniped is lid only).
+    /// <item><b>DV27 exposed drivers</b> (NB11): Zod has no rear-hit or target-preference rule (engages the first
+    /// enemy in range in object order; the snipe roll simulation has no direction CanBeSniped is lid only).
     /// GarisKomando: a snipe-capable unit (Zod's can_snipe: grunt, psycho, sniper, pyro, laser, jeep, gatling) auto-targets an enemy in range
     /// whose driver is exposed (CanBeSniped: jeep / gatling crew, a tank with its lid open) before any other, and a hit from behind
     /// (the attacker inside the rear RearDeg cone of where the vehicle looks: its target, else its last heading) rolls the snipe
     /// with RearSnipeFactor x Zod's chance (capped): flanking pays.</item>
     /// <item><b>DV28 attack approach</b> (NB13): an attack order on a target out of range walks to the NEAREST reachable spot in range
-    /// (with a clear line for direct fire) instead of Zod's walk at the target itself (NearestAttackLoc, zobject.cpp:1985-2040), so
+    /// (with a clear line for direct fire) instead of Zod's walk at the target itself (NearestAttackLoc), so
     /// a unit never takes the long way round (a far bridge) to reach a target it can already shoot across a river, and its path ends
     /// where it can fire (the bridge queue and lanes never hold it one pixel out of range).</item>
     /// <item><b>DV29 armour chip</b> (NB5 proposal, default OFF): bullets of the light automatic weapons (grunt, psycho, jeep,

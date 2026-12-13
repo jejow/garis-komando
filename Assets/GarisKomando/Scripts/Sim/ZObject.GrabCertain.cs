@@ -6,7 +6,7 @@ namespace GarisKomando.Sim
     /// GarisKomando deviation DV84 "one unit takes it, for certain" (on top of DV38 one unit per target and DV55 the closest unit goes;
     /// human teams only, the CPU keeps Zod's idle grabs).
     /// <para>Zod: every idle robot within 220 px of an empty vehicle or of a flag that is not its team's walks to it by itself,
-    /// each for itself (zobject.cpp:1603-1853; auto_grab_vehicle_distance / auto_grab_flag_distance, zsettings.cpp:277). GarisKomando
+    /// each for itself (auto_grab_vehicle_distance / auto_grab_flag_distance). GarisKomando
     /// sends one unit per target (DV38) and only the closest idle one (DV55). Three holes made that "nobody":</para>
     /// <para>(1) The closest unit that sees the target but cannot get to it (shut in by parked hulls or guns, held in a crowd)
     /// tried, ended its try without a word (a crowd arrival or a give-up of a MOVE leaves no memory, ZStuckGuard.cs) and stood
@@ -27,7 +27,7 @@ namespace GarisKomando.Sim
     /// passed. A squad leader or vehicle on the player's plain move (the attack-move, not a retreat ordered next to enemies) now
     /// looks every half second: a flag that is not ours, or (robots) an empty vehicle, within
     /// <see cref="ZWorld.CloseGrabPx"/> px (5 tiles) that it sees, can reach and nobody has claimed, gets Zod's own grab waypoint
-    /// in FRONT of the order (as Zod puts an attack in front of an attack-move, zobject.cpp:3285-3339); the unit takes it and
+    /// in FRONT of the order (as Zod puts an attack in front of an attack-move); the unit takes it and
     /// goes on with its order. At most ONE robot of a squad leaves for a vehicle per player order: the order itself carries the
     /// mark (<see cref="ZWaypoint.grabDone"/>, every leg of it), so a new leader does not start again and a squad that passes a
     /// row of empty vehicles arrives with everybody else. Guns are never taken out of a march (a robot in a gun stays there);

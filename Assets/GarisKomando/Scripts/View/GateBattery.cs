@@ -576,7 +576,7 @@ namespace GarisKomando
             Check("cannon flow: factory accepts a cannon order", cannon != null);
             if (cannon == null) yield break;
             int zoneCannons = W.CannonsInZone(fac);
-            if (zoneCannons >= ZObject.MAX_STORED_CANNONS) Note($"zone already holds {zoneCannons} cannons: Zod discards a 5th (zbuilding.cpp:429-452)");
+            if (zoneCannons >= ZObject.MAX_STORED_CANNONS) Note($"zone already holds {zoneCannons} cannons: Zod discards a 5th ");
             fac.BFinal = W.Time + 5.0; fac.BInit = W.Time - 20.0;                        // staged: finish in 5 s
             var p = WPos(fac); Rts(p, 30f);
             float t = 0; while (t < 12f && Count(ZEventType.CannonStored) == 0) { t += Time.deltaTime; yield return null; }

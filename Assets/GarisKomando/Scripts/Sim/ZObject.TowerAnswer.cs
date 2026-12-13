@@ -3,8 +3,7 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// A player on Discord: units
-    /// <para>Zod's guns on a fort's four tower spots (bfort.cpp:534-548) stand INSIDE the fort's blocked tiles (ZWorld.SetMapImpassables:
+    /// <para>The guns on a fort's four tower spots stand INSIDE the fort's blocked tiles (ZWorld.SetMapImpassables:
     /// fort rows 0-8 are impassable, the tower spots (1,0) (7,0) (1,3) (7,3) among them). They are shot from outside, from where a unit stands,
     /// but as a GOAL they are never reachable. Three automatic rules of the game treated them like any other target and failed on them:</para>
     /// <list type="bullet">
@@ -25,10 +24,10 @@ namespace GarisKomando.Sim
     /// squad's leader or a tank, which steps aside from it (Zod's DodgeMissile; a tank blasts the rock in its way, Zod's
     /// DoAttackImpassableAtCoords) and is still stepping when the shell lands, so the help call passed it by as "not idle"; a squad's robots got
     /// the chase, and the leader's list, copied onto them when its step ended (Zod's squad copy), took it away again; the unit stood under the
-    /// shells, or walked off to a flag, and never answered. Units in range already fire by Zod's own rules (CheckPassiveEngage, every 0.5 s; vehicles and DV57's
+    /// shells, or walked off to a flag, and never answered. Units in range already fire by base own rules (CheckPassiveEngage, every 0.5 s; vehicles and DV57's
     /// light robots also while they move); nothing changes for them, nor for ranges, damage, rates, rolls, the player's own orders (a plain
     /// move given near enemies stays Zod's no-fight move) or any other target. Deterministic: sim time, object order, no random draw.</para>
-    /// <para>Switch <see cref="ZWorld.TowerAnswerDeviation"/>: View/ZGame.cs turns it on at every start (off in 'Zod exact'); static default
+    /// <para>Switch <see cref="ZWorld.TowerAnswerDeviation"/>: View/ZGame.cs turns it on at every start (off in 'Classic mode'); static default
     /// off, so headless worlds, the parity's Zod rows and every older counted check keep the rules as they were.</para>
     /// </summary>
     public partial class ZObject
@@ -86,7 +85,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV153 switch (code switch; View/ZGame.cs: on, off in 'Zod exact'; headless default off).</summary>
+        /// <summary>DV153 switch (code switch; View/ZGame.cs: on, off in 'Classic mode'; headless default off).</summary>
         public static bool TowerAnswerDeviation = false;
         /// <summary>DV153 statistics (the counted check): automatic chases of a tower gun given as an ATTACK, attacks on one with no shot spot,
         /// help-call chases that went in behind a step aside.</summary>

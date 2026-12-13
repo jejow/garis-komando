@@ -6,7 +6,7 @@ namespace GarisKomando
     /// <summary>
     ///   cannot beat the -18 LUFS voices, plus category buses: every weapon / explosion / impact / collapse lands >= 6 dB under
     ///   Alan / Rachel at every zoom (closest view, dead centre) and >= 12 dB while a line plays (SFX duck -6 dB);
-    /// - Zod's rule that only sources in or near the view are heard. Only UI and voices are 2D.
+    /// - base rule that only sources in or near the view are heard. Only UI and voices are 2D.
     /// clamp(h x .08, 3, 14) m over the focus (was x .2, 6-30: nothing on the ground was ever at full level); world / foley keys use the
     /// RTS "presence" curves (full level within 6 m, -8 dB at the screen edge of the default view, silent at 150 m, x zoom); quiet
     /// off-screen combat is quieter and muffled instead of culled (the "distant battle" rule, up to 1.5 screens out).
@@ -256,12 +256,12 @@ namespace GarisKomando
                         cutoff = 900f + 17100f * Mathf.Pow(1f - prog, 1.7f);
                     }
                     else if (p == 1)
-                    {   // fieldSoundMix (:341-345)
+                    {   // fieldSoundMix
                         gain = Mathf.Pow(1f - x, 1.1f) / (1f + Mathf.Max(0f, d - 5f) * 0.022f);
                         cutoff = 4000f + 14000f * Mathf.Pow(1f - x, 0.8f);
                     }
                     else
-                    {   // collapseSoundMix (:335-338)
+                    {   // collapseSoundMix
                         gain = Mathf.Pow(1f - x, 0.55f) / (1f + Mathf.Max(0f, d - 5f) * 0.009f);
                         cutoff = 5000f + 13000f * Mathf.Pow(1f - x, 0.8f);
                     }

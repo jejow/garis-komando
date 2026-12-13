@@ -3,7 +3,7 @@
 namespace GarisKomando
 {
     /// <summary>The fifth level's card (after the Car Park, by number). The facts and the card's small map are read from the level's own map
-    /// (Resources/GarisKomando/Maps/L18_grid); the chips below are the fallback, counted from the Zod map (128 x 120 tiles, 14 zones, 12 flags).
+    /// (Resources/GarisKomando/Maps/L18_grid); the chips below are the fallback, counted from the base map (128 x 120 tiles, 14 zones, 12 flags).
     /// Poster, preview clips, wordmark and loading frame are made from real game frames after the scene exists (Unity pass).</summary>
     public static class OzLevelL18
     {

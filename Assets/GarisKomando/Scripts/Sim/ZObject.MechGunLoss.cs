@@ -19,7 +19,7 @@ namespace GarisKomando.Sim
     /// rockets fire as before.</item>
     /// </list>
     /// Deterministic: sim health and the world's rand() stream only, no frame time, no view state. Switch: ZWorld.MechGunLossDeviation (the
-    /// game sets it with DV146, so it is off in 'Zod exact'; headless default off); without DV146 there is no hand gun to lose.
+    /// game sets it with DV146, so it is off in 'Classic mode'; headless default off); without DV146 there is no hand gun to lose.
     /// View: View/MechGunLossView.cs (the gun's forearm falls off with physics, the arm stays without it).
     /// </summary>
     public partial class ZObject
@@ -72,7 +72,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV149 the mech loses its hand gun (ZObject.MechGunLoss.cs). The game sets it with DV146 (off in 'Zod exact'); headless default off.</summary>
+        /// <summary>DV149 the mech loses its hand gun (ZObject.MechGunLoss.cs). The game sets it with DV146 (off in 'Classic mode'); headless default off.</summary>
         public static bool MechGunLossDeviation = false;
         /// <summary>DV149: the health line (share of full health left after the hit: under it a heavy hit may knock the gun off), the chance
         /// per such hit, and the share of the reference shell's damage that makes a blast's hit heavy.</summary>

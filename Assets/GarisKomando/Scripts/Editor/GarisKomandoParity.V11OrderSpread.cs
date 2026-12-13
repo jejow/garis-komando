@@ -43,7 +43,7 @@ namespace GarisKomando.EditorTools
                         "draw, no clock). A waiting unit stands, as a unit waiting for its path does. Every later request of the same units, every order to fewer selected units and every order with own spots are untouched. " +
                         "Why: one order to a huge selection ran 60 to 140 path searches in one tick, a visible stall",
                 measured = measured,
-                toggle = "ZPathing.LiveOrderSpread: on in every game; it acts only inside DV44's group orders, so 'Zod exact' and the DV44 switch turn it off with them",
+                toggle = "ZPathing.LiveOrderSpread: on in every game; it acts only inside DV44's group orders, so 'Classic mode' and the DV44 switch turn it off with them",
                 status = pass ? DevActive : DevCheck,
             });
         }

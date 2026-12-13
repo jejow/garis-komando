@@ -6,7 +6,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// The Unit editor's NUKE extra. The dock tile (UI/OzUeDock.cs) is dragged or
-    /// click-placed on the field like the flag and the crate (View/OzUePlace.cs, View/OzUePlayground.Nuke.cs); Call then starts the levels'
+    /// click-placed on the field like the flag and the crate (View/OzUePlaceDriver.cs, View/OzUePlayground.Nuke.cs); Call then starts the levels'
     /// own ending strike on that floor point (View/FxV2/GarisKomandoNukeStrike.cs, its playground form: the same bomber in the player's colour, the
     /// same launch alarm, engine, fly-by, release, whistle, slow fall and exhaust; View/FxV2/GarisKomandoNukeStrike.Playground.cs). At the impact:
     /// the levels' own blast (NukeFx: flash, mushroom, shock ring, side explosions, rumble) and the rules' blast (Sim/ZWorld.Playground.cs

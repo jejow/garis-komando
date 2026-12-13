@@ -45,7 +45,7 @@ namespace GarisKomando
         /// (none under 1.6), the chunks thrown high (none under 1.2) and the 'large' class (glow radius 3.7 under 3.8) stay as in 1.2.
         /// Places and sizes grow together, so the layers overlap as before: one pixel is as bright as before (no white-out); the
         /// blast covers BiggerK^2 = 1.69 x the area. Fire to 2.43 x 1.30 = 3.16 m of 4.5 m (70 %, Zod 69 %, 1.2 54 %); with
-        /// Zod's 30 px ('Zod exact', DV104 off) 2.82 of 3.75 m (75 %). Left as in 1.2: a blast on water, a blast up at the flying
+        /// Zod's 30 px ('Classic mode', DV104 off) 2.82 of 3.75 m (75 %). Left as in 1.2: a blast on water, a blast up at the flying
         /// shuttle (OzAirShots), a burst grenade crate and a blast under 30 px. Editor switch: GarisKomando/V1.3/Grenade blast drawn bigger.</summary>
         public static bool Bigger = true;
         /// <summary>1.3 item 32: how much bigger (2.43 m -> 3.16 m). 1 = as 1.2.</summary>

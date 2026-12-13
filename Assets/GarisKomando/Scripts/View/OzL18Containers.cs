@@ -11,7 +11,7 @@ namespace GarisKomando
     /// <list type="bullet">
     /// <item>The containers are static scene objects made by menu GarisKomando/L18 Bridge Game/22 (Environment/L18_Containers, one host per container
     /// named "&lt;id&gt;_container", a child "Standing" with its LOD group and a hidden child "Wreck"). At the start each host is bound to its sim
-    /// object (by the footprint of the rule's table); a host without one ('Zod exact', a refused footprint) is hidden, so nothing stands in open
+    /// object (by the footprint of the rule's table); a host without one ('Classic mode', a refused footprint) is hidden, so nothing stands in open
     /// water the rules do not know.</item>
     /// <item>Hit (its hit points fall): sparks, rust and paint flakes, a splash at the water line, a metal clang, the box shudders a little.</item>
     /// <item>Destroyed (the rule's object is gone): the game's metal break-up and debris, rust and paint bits, a big splash and spray, the metal

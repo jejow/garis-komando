@@ -11,7 +11,7 @@ namespace GarisKomando
     /// <item>GarisKomandoElectroFx: a zap that missed a kneeling / lying sniper (an ElectroBolt event with no target) strikes the ground at
     /// the event's point (<see cref="ZapMissAt"/>), not the sniper.</item>
     /// </list>
-    /// With the rule off (the switch, 'Zod exact') every one of them is as before.
+    /// With the rule off (the switch, 'Classic mode') every one of them is as before.
     /// </summary>
     public static class SniperCoverView
     {

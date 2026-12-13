@@ -5,7 +5,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// GarisKomando 1.5 deviation DV189 "RAM FIRST" (kit ram_first, on top of DV180 / DV181 the big tanks, DV182 the Mammoth's ram and DV183 the Bizon's
-    /// Z has no ram; every number is
+    /// The base game has no ram; every number is
     /// GarisKomando's.
     /// <para>WHO: a crewed Mammoth / Bizon whose ram / crush rules are on (DV180 + DV182 / DV181 + DV183), not on HOLD POSITION, not stunned, not
     /// already ramming, and whose own state would let a ram start (DV182's RamMayStart).</para>
@@ -26,7 +26,7 @@ namespace GarisKomando.Sim
     /// other units, the ram never starting), the chase longer than <see cref="RamFirstMaxTicks"/> ticks, or the pathing marks the target unreachable.
     /// HOLD POSITION: no chase (unchanged). A plain MOVE order is obeyed (no detour: only ATTACK / AGRO waypoints and the idle pick chase).</para>
     /// <para>Deterministic: whole numbers only in every decision (squared distances, tick counts), object order, no random draw of its own, no
-    /// clock. Switch <see cref="ZWorld.BigTankRamFirstDeviation"/>: View/ZGame.cs on at every start (off in 'Zod exact'); headless default off; the
+    /// clock. Switch <see cref="ZWorld.BigTankRamFirstDeviation"/>: View/ZGame.cs on at every start (off in 'Classic mode'); headless default off; the
     /// parity report and the counted checks hold it off; it also needs DV180 / DV182 (Mammoth) or DV181 / DV183 (Bizon). Off: every hook returns at
     /// its first line, not one field of any unit changes.</para>
     /// </summary>
@@ -140,7 +140,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV189 RAM FIRST (Sim/ZObject.RamFirst.cs). ZGame turns it on at every start (off in 'Zod exact'); headless default off.</summary>
+        /// <summary>DV189 RAM FIRST (Sim/ZObject.RamFirst.cs). ZGame turns it on at every start (off in 'Classic mode'); headless default off.</summary>
         public static bool BigTankRamFirstDeviation = false;
 
         /// <summary>The parity report and the older counted checks: off while this lives.</summary>

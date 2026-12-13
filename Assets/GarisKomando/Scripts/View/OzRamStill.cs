@@ -15,7 +15,7 @@ namespace GarisKomando
     /// </list>
     /// The Mammoth's flip (OzMammothRamView / OzRamLever / OzRamFlipPhysics) and the Bizon's press (OzCrushRide / OzCrushSquash) still place the
     /// hull as before: they own it while they run. View only: the rules are never written. Switch <see cref="On"/>; it also follows the rules'
-    /// switch ZWorld.RamChainDeviation (off in 'Zod exact': the old picture).
+    /// switch ZWorld.RamChainDeviation (off in 'Classic mode': the old picture).
     /// </summary>
     public static class OzRamStill
     {

@@ -22,8 +22,8 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = RadarBarsDvId, change = "Enemy health bars show only while the player owns a standing radar (view only)",
-                zod = "an enemy's name and health bar show on mouse-over for any team, with no radar condition (zplayer.cpp:2178-2189 RenderHover; zobject.cpp:555-608, "
-                      + "RenderHealth 611-700); the radar only plays its sounds (oflag.cpp:111-124, zserver.cpp:2053-2057, zplayer.cpp:1146-1188)",
+                zod = "an enemy's name and health bar show on mouse-over for any team, with no radar condition (RenderHover, "
+                      + "RenderHealth 611-700); the radar only plays its sounds ",
                 gariskomando = "while the player's side owns no standing radar (a building of type radar, not a ruin), the health bars of enemy robots, vehicles, guns and shuttles are "
                         + "not drawn: not on mouse-over, not on a spread squad's members, not with HEALTH BARS ON EVERY DAMAGED UNIT (no mark at all there); the unit panel would read "
                         + "HEALTH · NEEDS RADAR. The player's own units and the neutral ones (empty vehicles and guns, neutral buildings) keep their bars. The radar truth is the one of "
@@ -32,8 +32,8 @@ namespace GarisKomando.EditorTools
                         + "time). Brackets, name chips, the grenade icon, the veteran star and the unit facts are unchanged. "
                         + "No sim state: the rules and the computer never read it",
                 measured = measured,
-                toggle = $"PlayerPrefs oz_radar_dots = {(pref ? "1 (on, default)" : "0 (off: every unit and every bar shown)")} (DV33's switch); off in the Unit editor, in 'Zod exact' "
-                         + "(oz_zod_exact = 1, read once per match) and in a match without a human side",
+                toggle = $"PlayerPrefs oz_radar_dots = {(pref ? "1 (on, default)" : "0 (off: every unit and every bar shown)")} (DV33's switch); off in the Unit editor, in 'Classic mode' "
+                         + "(ClassicRulesKey = 1, read once per match) and in a match without a human side",
                 status = !pass ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             });
         }

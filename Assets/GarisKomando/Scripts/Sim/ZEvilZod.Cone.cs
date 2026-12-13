@@ -20,7 +20,7 @@ namespace GarisKomando.Sim
     /// DV12) and the squad's help call (DV53), as the mech's hand gun does (ZObject.MechHandGun.cs). Object order; no random draw anywhere.</item>
     /// </list>
     /// Switch <see cref="ZWorld.EvilConeDeviation"/>: on by default (the game never sets it; it does something only where an EvilZod fires, and DV161 has him only
-    /// outside 'Zod exact'); off = his shot is DV161's single hit, bit for bit.
+    /// outside 'Classic mode'); off = his shot is DV161's single hit, bit for bit.
     /// </summary>
     public static class ZEvilCone
     {

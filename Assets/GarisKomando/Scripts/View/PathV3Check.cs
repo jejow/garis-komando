@@ -109,7 +109,7 @@ namespace GarisKomando
             g = ZGame.I; W = g.World; lv = g.level; cam = FindFirstObjectByType<RtsCamera>();
             if (W == null || lv == null || !Sites.ContainsKey(lv)) { Report = $"failed: load L02 or L17 first (level '{lv}')"; yield break; }
             var bots = new List<ZBot>(W.Bots); W.Bots.Clear();                                    // no CPU orders meanwhile (put back at the end)
-            bool saved = ZWorld.PathV3Deviation; float speed0 = g.gameSpeed; g.gameSpeed = CheckSpeed;   // a short Play: the sim runs CheckSpeed x (Zod's own speed setting)
+            bool saved = ZWorld.PathV3Deviation; float speed0 = g.gameSpeed; g.gameSpeed = CheckSpeed;   // a short Play: the sim runs CheckSpeed x (base own speed setting)
             md.AppendLine($"# PathV3Check {System.DateTime.Now:yyyy-MM-dd HH:mm} {lv} (pathing v3: before = oz_path_v3 off = the live pathing, after = on)\n");
             md.AppendLine("| stage | group | mode | units | reversals > 135 deg (drawn) | heading flips > 90 deg (drawn) | body yaw flips > 90 deg | longest stand with an order s | settle max s | micro-moves after arrival (drawn / sim) | orders left | closest members walking m | all arrived s | DV47 unsticks / units on soft tiles / unit-frames on hard tiles | zoned unit-frames % | bars (after) |");
             md.AppendLine("|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|");

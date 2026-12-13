@@ -5,7 +5,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// GarisKomando deviation DV157 "the computer mans empty guns" (version 1.3, item 11). The engine's computer treats an empty gun like any other
-    /// target of its order rounds (zbot.cpp:513-576 collects it, :222-414 pairs units and targets mutually nearest), so a gun that is never
+    /// target of its order rounds (pairs each unit with its nearest eligible target), so a gun that is never
     /// the nearest target of an idle unit (one deep in its own land, one beside a road its squads walk past on their way to something else)
     /// stays empty all game. With DV157, in every order round (after the round's delay, right before DV37's car-park pass and the
     /// engine's random wave), the computer also sends robot squads to man empty guns:
@@ -28,12 +28,12 @@ namespace GarisKomando.Sim
     /// (ZBot.Command -> ZWorld.SendWaypoints, the Zod ENTER order), from what the computer knows (its known waypoints, its regions).
     /// Deterministic: the object list's order, whole-number distances, ties by id; no random draw. Switch:
     /// <see cref="ZWorld.CpuGunManDeviation"/> (View/ZGame.cs sets it at every start from PlayerPrefs oz_cpu_man_guns, default on; off in
-    /// 'Zod exact'; the static default is off, so headless checks and the parity rows keep the engine's computer unless they set it).
+    /// 'Classic mode'; the static default is off, so headless checks and the parity rows keep the engine's computer unless they set it).
     /// With the switch off GunManRound returns at once: the computer is tick for tick today's.
     /// </summary>
     public sealed partial class ZWorld
     {
-        /// <summary>DV157: the one switch. View/ZGame.cs sets it at every start (PlayerPrefs oz_cpu_man_guns, default 1; off in 'Zod exact');
+        /// <summary>DV157: the one switch. View/ZGame.cs sets it at every start (PlayerPrefs oz_cpu_man_guns, default 1; off in 'Classic mode');
         /// off by default (headless).</summary>
         public static bool CpuGunManDeviation = false;
         /// <summary>"Passes guns on the way": the squad leader's centre within this many px of the gun's centre (160 px = 10 tiles = 20 m,
@@ -162,7 +162,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>One squad per gun also against the engine's own matching: its second pass of a round runs over every target, the targeted
-        /// ones too (zbot.cpp:161-169, Stage1AI_3), so it could send a second squad to a gun this rule's squad is walking to. Such a gun leaves
+        /// ones too (Stage1AI_3), so it could send a second squad to a gun this rule's squad is walking to. Such a gun leaves
         /// the round's targets while that squad's known first order is still the ENTER of it. Only guns this rule sent a squad to: before the
         /// rule's first order the list is empty and the round is the engine's own.</summary>
         void KeepRuleGunsSingle(List<ZObject> targets)

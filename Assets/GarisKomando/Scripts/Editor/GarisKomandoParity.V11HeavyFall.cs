@@ -39,7 +39,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV124", change = "A big faller (the shot-down shuttle, the fort's cannon, a blown-off turret) fells the tree it comes down on",
-                zod = "no trees in the rules: a turret's debris missile (vlight.cpp:261-278, cgatling.cpp:279-296) is a 40 HP blast that never destroys a tree; Zod has no shuttle and no fort cannon toss",
+                zod = "no trees in the rules: a turret's debris missile  is a 40 HP blast that never destroys a tree; Zod has no shuttle and no fort cannon toss",
                 gariskomando = "ZWorld.HeavyFall.cs: the trees of the rules (DV88 level 16 tree tiles, DV67 level 2 palms and cacti, Zod's level 2 map-object cacti) with their DRAWN trunks (ZHeavyFallData, read from the scenes); " +
                         $"a tank's or gun's turret lands on its debris blast: the trees within {ZWorld.TurretCoverM("light"):0.0}-{ZWorld.TurretCoverM("heavy"):0.0} m (half its short side as it lies) of that point are destroyed then; " +
                         $"the shuttle shot down in the air (at least {ZWorld.ShuttleFallMinM:0.0} m up) comes down after min({ZWorld.ShuttleFallMaxSec:0.0} s, sqrt(2 h / g)) carried on by its velocity: the trees within {ZWorld.ShuttleCoverM:0.0} m of that point are destroyed when it lands; " +
@@ -47,7 +47,7 @@ namespace GarisKomando.EditorTools
                         "each by the rules' own death path (Death event with the faller as the attacker, the tile opens). No draw of the rules' random stream. With its fort (the game over) the view fells what the cannon lands on. " +
                         "View only: View/OzTreeCrush.cs (the drawn break waits until the drawn faller reaches the tree; the shuttle's pieces steered onto the rules' place; the trunks round a crash solid for the big pieces: a standing tree stops them, a drawn tree with no rules falls when one touches it)",
                 measured = measured,
-                toggle = "ZWorld.HeavyFallDeviation: on in the game, off in 'Zod exact' (oz_zod_exact) and in every counted check unless it sets it itself",
+                toggle = "ZWorld.HeavyFallDeviation: on in the game, off in 'Classic mode' (ClassicRulesKey) and in every counted check unless it sets it itself",
                 status = pass ? DevActive : DevCheck,
             });
         }

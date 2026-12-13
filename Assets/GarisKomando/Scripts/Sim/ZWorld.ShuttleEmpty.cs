@@ -179,7 +179,7 @@ namespace GarisKomando.Sim
         /// the top-left tile of its 2 x 2 tiles, as every vehicle's) is a playable shuttle with its middle there: "null" = an EMPTY one, a team
         /// = crewed by its pilot (the CPU never flies one). It faces north (ZWorld.ShuttleDropHeadingDeg), turned to a free side by the
         /// landing spot rule when north does not fit. It never becomes level 16's own ship (ZWorld.PlayableShuttle). The shuttle rule off
-        /// ('Zod exact') or the option SHUTTLE off: the entry makes nothing. True = the entry was a shuttle's (made or skipped).</summary>
+        /// ('Classic mode') or the option SHUTTLE off: the entry makes nothing. True = the entry was a shuttle's (made or skipped).</summary>
         internal bool ShuttleFromMap(ZMapData.Obj o, Team owner)
         {
             if (o == null || string.IsNullOrEmpty(o.kind) || o.Category != "vehicle" || o.kind.IndexOf(':') < 0 || o.Type != ShuttleType) return false;

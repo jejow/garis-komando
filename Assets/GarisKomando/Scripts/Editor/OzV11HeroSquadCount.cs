@@ -447,7 +447,7 @@ namespace GarisKomando.EditorTools
                 sb.AppendLine(OzV11Kit.Verdict(placed && front && sameMap && redOn == redOff + 2 && blueOn == blueOff && psyOn == psyOff && psyOn == on.S.Unit("psycho").group_amount,
                     $"level 16 extra squad: switch on: {(brad != null ? $"Brad tile ({brad.LocX / 16},{brad.LocY / 16})" : "NO Brad")}, {(alan != null ? $"Alan tile ({alan.LocX / 16},{alan.LocY / 16})" : "NO Alan")} (side by side, Brad on the left); " +
                     $"red start robots {redOff} -> {redOn} (+2), the psycho squad at tile (58,112) there with both ({psyOff} / {psyOn} robots), blue units {blueOff} -> {blueOn}, " +
-                    $"the map's {off.Map.objects.Count} entries and all {off.Objects.Count} objects of its world the same; switch off ('Zod exact'): no hero, the map alone"));
+                    $"the map's {off.Map.objects.Count} entries and all {off.Objects.Count} objects of its world the same; switch off ('Classic mode'): no hero, the map alone"));
                 // the start tiles and the campfire tile: open ground, clear of the shuttle square, its searchlight, buildings, map items and every building's exit lane / fort gate face
                 var sq = ZWorld.L16ShuttleSquare; var sl = ZWorld.L16ShuttleSearchlightTile;
                 var tiles = new List<(string what, int x, int y, int r)>();

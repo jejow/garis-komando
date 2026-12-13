@@ -27,7 +27,7 @@ namespace GarisKomando.Sim
     /// <see cref="BigTankTripStallSec"/> s (no queue of the movement layer, no stun, no fight; measured: a crane healed before it stood on the
     /// bay's doorstep and the Mammoth waited 7 minutes) is sent back by the computer's own command and is the planner's again
     /// (<see cref="BigTankTripStall"/>).</para>
-    /// <para>Switch <see cref="ZWorld.BotBigTanksDeviation"/>: View/ZGame.cs on at every start (off in 'Zod exact'); headless default off; the
+    /// <para>Switch <see cref="ZWorld.BotBigTanksDeviation"/>: View/ZGame.cs on at every start (off in 'Classic mode'); headless default off; the
     /// parity report and the counted checks hold it off. Off: not one order changes. Only the computer's own big tanks are asked, so a level
     /// without one (levels 2, 7, 16, 17) plays tick for tick as before. Deterministic: the reachability components are a pure function of the
     /// path finder's grids, the ring search scans in a fixed order; no random draw, no clock.</para>

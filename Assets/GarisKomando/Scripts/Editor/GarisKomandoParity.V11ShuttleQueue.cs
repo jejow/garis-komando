@@ -27,7 +27,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV125", change = "The shuttle flies the whole Shift queue: through the middle points in the air, landing only at the last (as every vehicle follows its waypoint list)",
-                zod = "no shuttle in Zod (DV118 is an GarisKomando unit); DV118 alone gave the ship only the FIRST move of a list, so a queued route was dropped",
+                zod = "no shuttle in Zod (DV118 is a GarisKomando unit); DV118 alone gave the ship only the FIRST move of a list, so a queued route was dropped",
                 gariskomando = "a list of two or more move points (SEND_WAYPOINTS, as for every unit; the list replaces the old one): the LAST point is the goal (its landing-spot rule, the air traffic's spot, the hover when it cannot land, EXIT given in the air, a repair station: as for one point), " +
                         $"the points before it are middle points (at most {ZWorld.ShuttleViaMax}; one on the point before it is dropped): it climbs and turns toward the first, then flies through each at the cruise height without stopping, coming down or landing: " +
                         $"within its pass radius ({ZWorld.ShuttlePassMinM:0.0}-{ZWorld.ShuttlePassMaxM:0.0} m: the arc of its turn at the pass speed) the next point becomes the target, so it eases its turn through the point; " +
@@ -36,7 +36,7 @@ namespace GarisKomando.EditorTools
                         "the air traffic (K338) plans each ship along its route; one point, STOP, a repair order and the CPU (refused) unchanged. Deterministic: the order's points and the ship's sim state only. " +
                         "View: the route drawing shows each middle point up in the air at the cruise height over its spot (a small ring on the ground under it, a faint drop between), the legs level between them and only the last leg coming down to the goal (View/SelectionOverlay.ShuttleQueue.cs)",
                 measured = measured,
-                toggle = "ZWorld.ShuttleQueueDeviation (code switch, on; off = DV118 as it was: the first move of a list only); matters only while DV118 makes shuttles (off in 'Zod exact')",
+                toggle = "ZWorld.ShuttleQueueDeviation (code switch, on; off = DV118 as it was: the first move of a list only); matters only while DV118 makes shuttles (off in 'Classic mode')",
                 status = pass ? DevActive : DevCheck,
             });
         }

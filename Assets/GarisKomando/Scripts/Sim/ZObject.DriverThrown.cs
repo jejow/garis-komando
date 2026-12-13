@@ -8,7 +8,7 @@ namespace GarisKomando.Sim
     /// Before (1.4): the driver let out by EXIT DRIVER stands on his ground spot beside the hull from the EXIT's tick and is held as getting
     /// out until his figure's feet touch the ground (ZObject.DriverOutHoldTicks: 1.36-1.46 s); when the hull is destroyed meanwhile the hold
     /// ends at once (DriverOutHullGone) and the view lets his figure take the same calm jump with a somersault at once.
-    /// Now, while <see cref="ZWorld.DriverThrownDeviation"/> is on (View/ZGame.cs: on at every start, off in 'Zod exact'; headless default
+    /// Now, while <see cref="ZWorld.DriverThrownDeviation"/> is on (View/ZGame.cs: on at every start, off in 'Classic mode'; headless default
     /// off): a hull destroyed BEFORE his take-off (its death time, KillAt, less than <see cref="DriverThrownWindowTicks"/> after the EXIT's
     /// click: the lid opening and his crouch on the rim; the take-off is 0.42 s after the click) throws him: instead of ending, his hold
     /// becomes <see cref="DriverThrownTicks"/> from the tick his hold sees the hull gone (the flight off the hull, the fall, the time on the
@@ -59,7 +59,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV179 switch (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off, as DV171 / DV176;
+        /// <summary>DV179 switch (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off, as DV171 / DV176;
         /// OzV11Kit.GameSwitches and the parity's Zod rows hold it off). Off = as before: a hull destroyed while its driver gets out frees
         /// him at once.</summary>
         public static bool DriverThrownDeviation = false;

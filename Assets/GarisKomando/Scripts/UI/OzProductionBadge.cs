@@ -7,12 +7,12 @@ using UnityEngine.UI;
 namespace GarisKomando
 {
     /// <summary>
-    /// Zod's building timer (zbuilding.cpp:516-542, brobot.cpp:166-169 / 320-340) and Zod's level numeral
-    /// (level_img, brobot.cpp:377-380, bvehicle.cpp:381) as ONE object, the design panel's "dog tag": a raised medallion whose rim IS
+    /// Zod's building timer (/ 320-340) and Zod's level numeral
+    /// (level_img) as ONE object, the design panel's "dog tag": a raised medallion whose rim IS
     /// the progress ring, the unit's own production-card art cut into its face, fused to a chamfered gunmetal plate with two rows: the
     /// time in a recessed glass well (the mission clock's), and under it "TECH [n]", the production window's word with the level
     /// numeral in a socket (n = BuildLevel + 1 = the window's lit TECH pips). A cue flag on the plate's top edge says PAUSED / PLACE
-    /// while the time keeps running (Zod shows the time whenever the building is not in SELECT, bfort.cpp:191-194).
+    /// while the time keeps running (Zod shows the time whenever the building is not in SELECT).
     /// One silhouette, one keyline, one bevel, one shadow; the kit's live tab on the top edge; the owner stripe at the plate's end;
     /// a pointer notch at the building. Factories without a badge (neutral, idle enemy, destroyed) keep their level as a small
     /// "TECH [n]" tag (OzLevelTag), as Zod draws level_img on every factory.
@@ -437,8 +437,8 @@ namespace GarisKomando
         }
     }
 
-    /// <summary>A factory's level without a badge: Zod draws level_img on every robot and vehicle factory whatever its owner or state
-    /// (brobot.cpp:377-380, bvehicle.cpp:381), so a neutral factory you might capture, an idle enemy factory and a ruin keep their
+    /// <summary>A factory's level without a badge: Zod draws level_img on every robot and vehicle factory whatever its owner or state,
+    /// so a neutral factory you might capture, an idle enemy factory and a ruin keep their
     /// level as a small "TECH [n]" tag with a pointer (at the overview: the socket only). Forts carry none (Zod draws no level on
     /// forts; a producing fort shows it on its badge).</summary>
     public sealed class OzLevelTag
@@ -652,7 +652,7 @@ namespace GarisKomando
             else
             {
                 if (paused)
-                {   // the owner's 70-unit limit (zbuilding.cpp:77-83 GetBuildState): SIGNAL ring pulsing at 1 Hz, hazard in the unfilled channel,
+                {   // the owner's 70-unit limit (GetBuildState): SIGNAL ring pulsing at 1 Hz, hazard in the unfilled channel,
                     // SIGNAL time (the window's curTime rule), the PAUSED flag blinking like the window's chip
                     v.fillKey = "signal"; v.fillAlpha = reduced ? 1f : 0.775f + 0.225f * Mathf.Cos(now * Mathf.PI * 2f);
                     v.hazard = Mathf.Clamp01(1f - prog); v.cap = false; v.tab = OzUi.Signal;

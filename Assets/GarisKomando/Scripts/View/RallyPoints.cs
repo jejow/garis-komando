@@ -8,14 +8,14 @@ namespace GarisKomando
     /// <summary>
     /// Rally points, Z / Zod style. The Sim already has them (ZObject.RallyPoints, ZWorld.SetRallyPoints, appended to every
     /// new unit after its force-move out of the door, kept on capture); this is the player side:
-    /// - left-click your own fort / robot factory / vehicle factory (a click that selects no unit, zplayer.cpp:3253-3331)
+    /// - left-click your own fort / robot factory / vehicle factory (a click that selects no unit)
     ///   selects it (Zod opens its production window; the HUD's window can call Select / Deselect instead);
     /// - with that building selected and NO units selected, right-button release on the map sets its rally point
-    ///   (zplayer.cpp:2866-2878: MOVE, attack-move, player given); Shift + right-clicks chain several and are sent when Shift
-    ///   is released (zplayer_events.cpp:394-427, 598-602); a new plain right-click replaces the list (zcore.cpp:580-630);
+    ///   (MOVE, attack-move, player given); Shift + right-clicks chain several and are sent when Shift
+    ///   is released; a new plain right-click replaces the list;
     /// - a click elsewhere, Esc, or losing / destroying the building deselects it.
     /// Drawn: corner brackets around the selected building, Zod's rally line (creation point -> exit -> each rally point,
-    /// zobject.cpp:1113-1330) as marching dots, a team flag planted on the last rally point (a small post on the others),
+    /// simulation) as marching dots, a team flag planted on the last rally point (a small post on the others),
     /// and optionally the flags of every own factory. Execution order 10: runs after PlayerInput's Update.
     /// Stand-alone fallback: it needs no HUD, and it stands by automatically while the UI track's GarisKomandoRallyPoints (HUD
     /// production window + SET RALLY tool) is in the scene.
@@ -30,7 +30,7 @@ namespace GarisKomando
 
         public PlayerInput input;
         public ZGame game;
-        [Tooltip("flags of every own factory stay visible (Zod shows the rally line only for the open building)")] public bool showAllOwnFlags = true;
+        [Tooltip("Keep the rally flags of all friendly factories visible.")] public bool showAllOwnFlags = true;
         public Color dotColor = new Color(0.94f, 0.93f, 0.86f, 0.9f);
         public float dotSpacing = 1.1f;
 
@@ -110,7 +110,7 @@ namespace GarisKomando
             o != null && o.Kind == ZKind.Building && o.IsProducer && !o.Destroyed && game != null && o.Owner == game.player && game.World.Get(o.Id) == o;
 
         // ------------------------------------------------------------------ selection API (HUD production window, factory list)
-        /// <summary>Zod ObjectMakeGuiWindow (zplayer.cpp:3969-3994): own building only; clears the unsent rally points.</summary>
+        /// <summary>Zod ObjectMakeGuiWindow: own building only; clears the unsent rally points.</summary>
         public bool Select(ZObject b)
         {
             if (!IsOwnProducer(b)) return false;
@@ -126,7 +126,7 @@ namespace GarisKomando
             Selected = null; SelectedChanged?.Invoke(null);
         }
 
-        /// <summary>SEND_RALLYPOINTS for the player's team (the Sim keeps MOVE points only, zcore.cpp:189-194).</summary>
+        /// <summary>SEND_RALLYPOINTS for the player's team (the Sim keeps MOVE points only).</summary>
         public bool Set(ZObject b, IList<ZWaypoint> points)
         {
             if (!Ready || b == null) return false;
@@ -172,7 +172,7 @@ namespace GarisKomando
             {
                 var px = ZGame.WorldToPx(gp);
                 // Zod's MapCoordsOfMouseWithHud can only return points on the map (the view never scrolls past it); the 3D
-                // terrain extends beyond the Zod grid, so clamp like the HUD's rally tool does (never an off-map MOVE)
+                // terrain extends beyond the base grid, so clamp like the HUD's rally tool does (never an off-map MOVE)
                 var map = game.World.Map;
                 int x = Mathf.Clamp(px.x, 0, map.WidthPix - 1), y = Mathf.Clamp(px.y, 0, map.HeightPix - 1);
                 if (x != px.x || y != px.y) { gp = ZGame.PxToWorld(x, y); gp.y = game.GroundY(gp.x, gp.z); }

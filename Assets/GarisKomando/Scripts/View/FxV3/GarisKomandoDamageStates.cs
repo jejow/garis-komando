@@ -16,7 +16,7 @@ namespace GarisKomando
     /// fort keeps a slow pulsing orange glow (a point light breathing over ~3 s, embers, a quiet crackle loop).</item>
     /// <item><b>ZF1 hit flash:</b> a unit that loses health flashes warm white for 0.09 s (TeamLit _EmissionColor through its
     /// </item>
-    /// <item><b>HX1 heat shimmer:</b> every GarisKomandoFxPlayer blast gets an GarisKomando/HeatDistort mode-0 shimmer that swells and fades;
+    /// <item><b>HX1 heat shimmer:</b> every GarisKomandoFxPlayer blast gets a GarisKomando/HeatDistort mode-0 shimmer that swells and fades;
     /// every fire above (units, buildings, the fort ruin, fresh vehicle wrecks) a mode-2 rising plume. Nearest first, capped.</item>
     /// </list>
     /// </summary>

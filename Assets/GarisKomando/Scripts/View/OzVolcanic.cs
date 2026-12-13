@@ -32,7 +32,7 @@ namespace GarisKomando
         public static readonly Color32 MiniGround = new Color32(98, 84, 72, 255), MiniRoad = new Color32(126, 114, 102, 255),
             MiniCliff = new Color32(118, 106, 100, 255), MiniCliffDark = new Color32(88, 78, 74, 255),
             MiniLavaCrust = new Color32(216, 84, 22, 255), MiniLavaHot = new Color32(252, 156, 40, 255);
-        /// <summary>A lava tile on the small maps (kind 2 = Z's animated hot pools).</summary>
+        /// <summary>A lava tile on the small maps (kind 2 = the base animated hot pools).</summary>
         public static Color32 MiniLava(int kind) => kind >= 2 ? MiniLavaHot : MiniLavaCrust;
 
         /// <summary>The portrait backdrop's name for a level: the desert's on level 2 and 16 as today, the city's on level 17; level 7 its

@@ -20,7 +20,7 @@ namespace GarisKomando.EditorTools
     ///   F3  a third pick (BACK, GENERAL ZOD again): no line, no hold.
     ///  part 2 (stop Play, start Play on the MainMenu scene again = a game restart, run the menu again):
     ///   F4  the mark is still saved; a pick: no line, the level selection on the next frames.
-    /// Then the marks, the side and 'Zod exact' are put back. One line "[Garis Komando faction line once] PASS n/n ..." per part, the lines in
+    /// Then the marks, the side and 'Classic mode' are put back. One line "[Garis Komando faction line once] PASS n/n ..." per part, the lines in
     /// </summary>
     public static class OzV13FactionLineOnceCheck
     {
@@ -47,7 +47,7 @@ namespace GarisKomando.EditorTools
         }
 
         [MenuItem("Garis Komando/Checks/V1.3/Faction pick: put the player's marks back (after a broken run)")]
-        public static void PutBackMenu() { PutBack(); SessionState.EraseInt(PartKey); Debug.Log(Tag + " the marks, the side and 'Zod exact' put back; the next run starts with part 1"); }
+        public static void PutBackMenu() { PutBack(); SessionState.EraseInt(PartKey); Debug.Log(Tag + " the marks, the side and 'Classic mode' put back; the next run starts with part 1"); }
 
         static void Step()
         {
@@ -72,7 +72,7 @@ namespace GarisKomando.EditorTools
         {
             SessionState.SetString(KeepKey, string.Join(",", OzFaction.ProofHeardKeep()));
             SessionState.SetInt(BoxKey, OzPlayBlue.Box ? 1 : 0);
-            SessionState.SetInt(ExactKey, PlayerPrefs.HasKey("oz_zod_exact") ? PlayerPrefs.GetInt("oz_zod_exact", 0) : -1);
+            SessionState.SetInt(ExactKey, PlayerPrefs.HasKey(global::GarisKomando.Sim.ZConst.ClassicRulesKey) ? PlayerPrefs.GetInt(global::GarisKomando.Sim.ZConst.ClassicRulesKey, 0) : -1);
         }
 
         static void PutBack()
@@ -81,7 +81,7 @@ namespace GarisKomando.EditorTools
             if (k.Length > 0) OzFaction.ProofHeardPutBack(k.Split(',').Select(s => int.TryParse(s, out int v) ? v : -1).ToArray());
             int box = SessionState.GetInt(BoxKey, -1); if (box >= 0) OzPlayBlue.Box = box == 1;
             int ex = SessionState.GetInt(ExactKey, -2);
-            if (ex == -1) PlayerPrefs.DeleteKey("oz_zod_exact"); else if (ex >= 0) PlayerPrefs.SetInt("oz_zod_exact", ex);
+            if (ex == -1) PlayerPrefs.DeleteKey(global::GarisKomando.Sim.ZConst.ClassicRulesKey); else if (ex >= 0) PlayerPrefs.SetInt(global::GarisKomando.Sim.ZConst.ClassicRulesKey, ex);
             PlayerPrefs.Save();
             SessionState.EraseString(KeepKey); SessionState.EraseInt(BoxKey); SessionState.EraseInt(ExactKey);
         }
@@ -123,7 +123,7 @@ namespace GarisKomando.EditorTools
         static IEnumerator Part1(GarisKomandoMainMenu m)
         {
             Keep();
-            if (PlayerPrefs.GetInt("oz_zod_exact", 0) == 1) { PlayerPrefs.SetInt("oz_zod_exact", 0); PlayerPrefs.Save(); }   // the EvilZod poster is locked in 'Zod exact'
+            if (PlayerPrefs.GetInt(global::GarisKomando.Sim.ZConst.ClassicRulesKey, 0) == 1) { PlayerPrefs.SetInt(global::GarisKomando.Sim.ZConst.ClassicRulesKey, 0); PlayerPrefs.Save(); }   // the EvilZod poster is locked in 'Classic mode'
             OzFaction.ProofForgetLine();
             Check(!OzFaction.LineHeard(OzFaction.Red) && !OzFaction.LineHeard(OzFaction.Blue), $"F0 a clean profile for the line: no mark saved ({OzFaction.HeardPref}), once per side {OzFaction.OncePerSide}");
             // F1 the first pick
@@ -159,7 +159,7 @@ namespace GarisKomando.EditorTools
                   $"F4.2 a pick after the restart: no line {!pLine}, the stamp x{pStamps}, the hold {pHold:0.00} s, the level selection after {pHeld:0.000} s / {pFrames} frames");
             m.ProofBackFromSelect(); yield return 0.6f; m.ProofMain(); yield return 0.6f;
             PutBack(); SessionState.EraseInt(PartKey);
-            Finish("part 2", "the player's marks, side and 'Zod exact' put back");
+            Finish("part 2", "the player's marks, side and 'Classic mode' put back");
         }
 
         static void Finish(string part, string next)

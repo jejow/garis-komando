@@ -92,7 +92,7 @@ namespace GarisKomando
         {
             Application.targetFrameRate = 60;
             if (W == null || hud == null || input == null) { Log("no game (level 16 in Play)"); fails++; Finish(); yield break; }
-            if (!ZWorld.ShuttlePlayableDeviation) { Log("the shuttle rule is off ('Zod exact')"); fails++; Finish(); yield break; }
+            if (!ZWorld.ShuttlePlayableDeviation) { Log("the shuttle rule is off ('Classic mode')"); fails++; Finish(); yield break; }
             if (!OzShuttleCaptureFx.On) { Log("OzShuttleCaptureFx.On is false"); fails++; Finish(); yield break; }
             me = g.player;
             Log($"K389 shuttle capture flash proof, {UnityEngine.SceneManagement.SceneManager.GetActiveScene().name}, {Screen.width}x{Screen.height}, world time {W.Time:F1} s");

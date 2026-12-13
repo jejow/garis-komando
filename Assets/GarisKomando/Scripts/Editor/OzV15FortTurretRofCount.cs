@@ -11,7 +11,7 @@ namespace GarisKomando.EditorTools
     /// <summary>
     /// 1.5, fort-mounted missile cannons fire 2x slower, rule DV177 (Sim/ZObject.FortTurretRof.cs): the counted check, headless on the Sim alone,
     /// nothing saved: menu GarisKomando/V1.5/Fort Turret Reload: Count (headless, DV177). One line per fact, [Garis Komando V1.5 fort turret reload] PASS n/n.
-    /// The check sets the rule's switch itself (on as View/ZGame.cs does at a level start, off as in 'Zod exact') on top of the counted checks'
+    /// The check sets the rule's switch itself (on as View/ZGame.cs does at a level start, off as in 'Classic mode') on top of the counted checks'
     /// usual game switches (OzV11Kit.GameSwitches, put back after), and puts it back. Its scenes hold the fort's own big gun (DV7), the fort's
     /// roof crew (DV41) and DV73 off so only the cannon under test fires; the level part sets DV73 itself.
     ///  S  the rows: the settings parse is the same off and on (the rule changes no row: the Unit editor and the build card read the row);
@@ -41,7 +41,7 @@ namespace GarisKomando.EditorTools
         public const double ZodReload = 1.124;
         const int Big = 1000000000;
         const int FortTx = 20, FortTy = 20;                             // the fort_front's top-left tile on the plain map
-        const int TowerTx = FortTx + 7, TowerTy = FortTy + 0;           // its tower spot (7,0) (bfort.cpp:534-548: fort-local px 112, 0)
+        const int TowerTx = FortTx + 7, TowerTy = FortTy + 0;           // its tower spot (7,0) (fort-local px 112, 0)
         const int GroundTx = 60, GroundTy = 20;                         // a ground spot 31 tiles east (496 px: out of every gun's reach of the other)
         const int TargetPx = 96;                                        // the target's centre this far north of the cannon's centre
 

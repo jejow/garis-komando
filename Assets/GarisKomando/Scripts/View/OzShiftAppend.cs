@@ -19,7 +19,7 @@ namespace GarisKomando
     /// <item>Left alone: a plain click (it replaces the order, as before), a squad member (its leader's list is cloned to it), a shuttle
     /// (OzShuttleQueueInput puts the route it still has to fly in front), a patrol (it never ends: the queue replaces it, as before).</item>
     /// </list>
-    /// Switch <see cref="ZWorld.ShiftAppendDeviation"/> (on; off = Zod: the queue replaces the order; off in 'Zod exact', View/ZGame.cs).
+    /// Switch <see cref="ZWorld.ShiftAppendDeviation"/> (on; off = Zod: the queue replaces the order; off in 'Classic mode', View/ZGame.cs).
     /// The Shift preview (View/SelectionOverlay.cs) draws the queue's line from where the list that will be sent goes on (<see cref="PreviewFrom"/>).
     /// </summary>
     public static class OzShiftAppend

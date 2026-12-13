@@ -456,7 +456,7 @@ namespace GarisKomando
                         AudioDirector.Fire("bld_factory_exhaust", stackTopW, o.Id, 0.5f, 1.12f);
                     }
                 }
-                // Z's work lamp: flashes while repairing (~1.6 Hz, soft edges), a faint ember when owned and idle, dark when neutral
+                // the base work lamp: flashes while repairing (~1.6 Hz, soft edges), a faint ember when owned and idle, dark when neutral
                 float k = working ? 0.3f + 0.7f * Mathf.SmoothStep(0f, 1f, Mathf.PingPong(now * 3.2f + seed, 1f)) : own ? 0.05f : 0f;
                 var c = new Color(1f, 0.62f, 0.24f) * (0.04f + 3.4f * k); c.a = 1f;
                 bulbMr.GetPropertyBlock(mpb); mpb.SetColor(ColorId, c); bulbMr.SetPropertyBlock(mpb);
@@ -541,7 +541,7 @@ namespace GarisKomando
 
             void Hoist(float dt, float dtAmb, float now, bool own)
             {
-                bool working = own && o.RepairingUnit && !OzStationCrane.Away(o.Id);            // Zod's flat 5 s repair (brepair.cpp); DV118: the hook stays up over the shuttle (View/OzStationCrane.cs)
+                bool working = own && o.RepairingUnit && !OzStationCrane.Away(o.Id);            // Zod's flat 5 s repair; DV118: the hook stays up over the shuttle (View/OzStationCrane.cs)
                 if (working != wasWorking)
                 {
                     Sound(working ? "repair_hoist_down" : "repair_hoist_up", o, hook.position);

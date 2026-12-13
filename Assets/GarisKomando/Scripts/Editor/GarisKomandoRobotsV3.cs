@@ -8,7 +8,7 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// (refs/robots_v3/{tough,psycho,sniper,pyro,laser}_ref.png) as five new models of the BS-01 family: the SAME skeleton names and
+    /// Five new models of the BS-01 family: the SAME skeleton names and
     /// hierarchy as BS01_Robot (SkinRoot / Armature / mixamorig*), rigid mech parts on the bones, the BS-01 face, a flat-colour vinyl
     /// atlas whose alpha is the team mask (TeamLit mode 3, like M_BS01_Kit), separate weapons with named sockets.
     /// Menu "Garis Komando/Robots v3: 1 Import + prefabs":

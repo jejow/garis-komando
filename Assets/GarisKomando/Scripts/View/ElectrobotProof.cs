@@ -217,7 +217,7 @@ namespace GarisKomando
                 if (fort.Building) W.StopBuilding(Team.Red, fort);
                 bool st = W.StartBuilding(Team.Red, fort, ZElectro.Type);
                 double dur = fort.BFinal - fort.BInit;
-                Mark($"production: StartBuilding electrobot {st}, Zod build time here {dur:0.0} s (harness: brought forward to finish in 4 s)");
+                Mark($"production: StartBuilding electrobot {st}, base build time here {dur:0.0} s (harness: brought forward to finish in 4 s)");
                 yield return Shot("V6_production_window_producing", 0.8f);
                 hud.Production.Close();
                 fort.BInit = W.Time - dur + 4.0; fort.BFinal = W.Time + 4.0;

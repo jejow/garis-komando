@@ -21,7 +21,7 @@ namespace GarisKomando.EditorTools
             return dir;
         }
 
-        // attacker, target, no-way expected (Zod's zunitrating.cpp: a UCR_WILL_DIE row = no way)
+        // attacker, target, no-way expected (Zod's simulation a UCR_WILL_DIE row = no way)
         static readonly (string a, string t, bool noWay)[] Pairs =
         {
             ("grunt", "heavy", true), ("grunt", "gun", true), ("grunt", "howitzer", true), ("grunt", "missile_cannon", true), ("grunt", "gatling", true),

@@ -20,7 +20,7 @@ namespace GarisKomando.Sim
     /// (no robot leader) keep DV84's 80 px for flags. DV130 still holds a flag while the squad is under fire; DV84's watch gives a stalled try
     /// up (the order copy behind it then goes on). Retreats and direct orders never turn off (DV84's gates). The computer is not touched.</para>
     /// Deterministic: sim time, object order, whole numbers, no random draw of its own. Switch: ZWorld.MarchGrabDeviation (the game turns it
-    /// on at every start, off in 'Zod exact'; headless default off; the parity report holds it off).
+    /// on at every start, off in 'Classic mode'; headless default off; the parity report holds it off).
     /// </summary>
     public sealed partial class ZWorld
     {

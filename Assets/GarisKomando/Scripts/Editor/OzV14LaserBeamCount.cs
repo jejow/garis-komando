@@ -10,7 +10,7 @@ namespace GarisKomando.EditorTools
     ///  S  the drawn speeds: the laser bolt 1.2 x Zod's 37.5 m/s = 45 m/s x game speed (0.5, 1, 2); grunt, psycho and sniper rounds still 37.5 x;
     ///  H  the laser's head time (shot -> impact frame, also BlastWave's throw) at 4, 8, 12 and 17 m: (d - lead - 0.85) / 45, 1 / 1.2 of before;
     ///  W  the bolt as before (2 bolts 0.085 s apart, 1.7 m long), the sleeve 0.42 m wide (0.5 before);
-    ///  C  Zod's client fire clock (View/ZodClientFire.cs), 60 seeds x 30 s at 60 fps: every laser shot comes right after a charge step of
+    ///  C  base client fire clock (View/ZodClientFire.cs), 60 seeds x 30 s at 60 fps: every laser shot comes right after a charge step of
     ///     0.05-0.08 s (one charge per shot), and no other kind (rifle, sniper, toggle, pyro) ever reads Charging; the clock's mean period 0.529 s.
     /// In Play (menu GarisKomando/V1.4/Laser Beam: Play Count, a level playing with laser robots firing): the runner's counts, the drawn laser bolts'
     /// mean speed 45 x game speed, charges seen when shots are seen.

@@ -14,13 +14,13 @@ namespace GarisKomando.Sim
     /// (2.25 s) instead of every 113 (1.13 s): half the rate of fire. Its first shot at a new target comes as before (the reload starts when
     /// it fires); damage, blast, range (and DV162's high-ground 10 % on top), rocket speed, hit rules, health and crew stay as they are.</para>
     /// <para>Where: one hook in ZObject.ProcessAttackDamage, after Zod's reload line (<c>nextDamageTime = time + AttackSpeed;</c>,
-    /// zobject.cpp:2102-2213, the only place a cannon's reload is set) and its two no-shot exits (the target no longer attackable; DV23's
+    /// simulation, the only place a cannon's reload is set) and its two no-shot exits (the target no longer attackable; DV23's
     /// LOS hold), so only a shot that really leaves waits twice: <see cref="FortTurretRofReload"/> adds the row's attack_speed once
     /// more. A reload spent without a shot stays Zod's single one, so the first shot at the next target is never held up. AttackSpeed itself (the row's value) is not changed, so the Unit editor's card, the build menu's card, Custom unit stats (DV142,
     /// a Custom reload is doubled on a tower the same way) and every other reader keep the row; <see cref="ReloadSeconds"/> gives the pause
     /// this object really has (checks, a future card line).</para>
     /// <para>Switch <see cref="ZWorld.FortTurretRofDeviation"/>: false here (headless worlds, the parity's Zod rows, every older counted check
-    /// keep Zod's reload); View/ZGame.cs turns it on at every start unless 'Zod exact' (every difficulty, MAYHEM included, bot matches too).
+    /// keep Zod's reload); View/ZGame.cs turns it on at every start unless 'Classic mode' (every difficulty, MAYHEM included, bot matches too).
     /// Deterministic: no random draw, no clock, no Unity, no new number type: one more addition of the unit's own reload to the sim's own
     /// clock, exactly as Zod's reload line adds it; object state only.</para>
     /// </summary>
@@ -52,7 +52,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>DV177 a missile cannon on a fort's tower reloads twice as long (Sim/ZObject.FortTurretRof.cs). View/ZGame.cs sets it at every
-        /// start (off in 'Zod exact'); off by default so headless worlds, the parity's Zod rows and the tests keep Zod's reload.</summary>
+        /// start (off in 'Classic mode'); off by default so headless worlds, the parity's Zod rows and the tests keep Zod's reload.</summary>
         public static bool FortTurretRofDeviation = false;
 
         /// <summary>Statistics (the counted check; no rule reads it): reloads DV177 made longer.</summary>

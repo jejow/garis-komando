@@ -15,7 +15,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV166", change = "A squad member ahead of its leader walks on to the goal instead of standing until he has walked past it",
-                zod = "every minion gets the leader's waypoint (CloneMinionWayPoints, zobject.cpp) and path-finds to the same point itself; GarisKomando's squad " +
+                zod = "every minion gets the leader's waypoint (CloneMinionWayPoints) and path-finds to the same point itself; GarisKomando's squad " +
                       "follow (DV24 / DV44) has the minions follow the leader's trail instead, and one level with or in front of him on his way stood until " +
                       "he had walked up to it and past it (staged 6 tiles in front: its first step after about 3 s, 16 px towards the goal after about 5 s)",
                 gariskomando = "such a member farther than " + ZPathing.AheadReach + " px from its leader, or beside his line with a wall or rock right in " +
@@ -26,7 +26,7 @@ namespace GarisKomando.EditorTools
                 measured = "counted headless (Editor/OzV13GroupOrderCount.cs, menu GarisKomando/V1.3/Count Group Orders Not Moving (item 29)): squad members " +
                            "standing 1 s after 200 seeded group orders per level while their leader walks, before and after; report " +
                            "work/records/milestones/v1_3_20261030/item29_group_orders/counts.txt",
-                toggle = "ZWorld.AheadWalkDeviation (code switch; ZGame: on, off in 'Zod exact'; headless default off)",
+                toggle = "ZWorld.AheadWalkDeviation (code switch; ZGame: on, off in 'Classic mode'; headless default off)",
                 status = DevActive,
             });
         }

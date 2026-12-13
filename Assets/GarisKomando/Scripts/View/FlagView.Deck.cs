@@ -13,7 +13,7 @@ namespace GarisKomando
     /// never under the deck (a field loaded from a file makes the platforms and the flags in one frame).</item>
     /// <item>The capture ring: draped on the platform's own surface (OzNeutralFlagWaves.Ground: the walk deck), its cells that step more than
     /// OzNeutralFlagWaves.StepMax off the flag's level (the floor beside the walls) are not drawn, the neutral flag waves' rule.</item>
-    /// <item>A platform destroyed: the flag stays (flags are never destroyed, as in Z) and comes down to the floor with its ring, its looks and
+    /// <item>A platform destroyed: the flag stays (flags are never destroyed, under base rules) and comes down to the floor with its ring, its looks and
     /// its wave (<see cref="PlatformGone"/>, from View/OzUePlatformView.cs OzUePlatformViews.Died).</item>
     /// </list>
     /// A flag on the ground and every flag of every level: not one line here runs (no platform table there: ZWorld.PlatformTablesMade false).

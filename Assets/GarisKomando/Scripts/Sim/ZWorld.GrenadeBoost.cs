@@ -17,11 +17,11 @@ namespace GarisKomando.Sim
     /// aside of the unit that is thrown at are Zod's. The blasts of a destroyed grenade crate (ZWorld.cs DeathDebris: 1666, 40 px),
     /// of a rock and of every shell and rocket keep their numbers and Zod's one rule for every target.
     /// Deterministic: whole numbers only, no random draw, no clock. Switch: ZWorld.GrenadeBoostDeviation (the game sets it at
-    /// every start: on, off in 'Zod exact' and with oz_grenade_boost = 0; headless default off, so every parity row and every
+    /// every start: on, off in 'Classic mode' and with oz_grenade_boost = 0; headless default off, so every parity row and every
     /// other check runs with Zod's grenade). With the switch off every number and the blast line are Zod's own, tick for tick.
     /// its two numbers are taken x GrenadeStrongerPct / 100 more (115: a direct hit 1916 -> 2203, an area hit 1499 -> 1724 at the
     /// centre of the blast, each rounded half up); the 36 px radius, the fall-off, the throw, the flight, the scatter, the time between
-    /// throws and 20 a box stay as they were. It acts only while DV104 is on, so 'Zod exact' and oz_grenade_boost = 0 keep Zod's
+    /// throws and 20 a box stay as they were. It acts only while DV104 is on, so 'Classic mode' and oz_grenade_boost = 0 keep Zod's
     /// GarisKomando/V1.3/Grenades stronger: counted (headless, DV160), Editor/OzV13GrenadeCount.cs).
     /// </summary>
     public sealed partial class ZWorld

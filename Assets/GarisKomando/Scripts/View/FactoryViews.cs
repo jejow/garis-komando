@@ -125,7 +125,7 @@ namespace GarisKomando
             StepPuffs(dtFx);
         }
 
-        // ------------------------------------------------------------------ factory hum (zplayer.cpp:1144-1194)
+        // ------------------------------------------------------------------ factory hum
         // Zod plays ONE ROBOT_FACTORY_SND loop while any robot or vehicle factory in view is alive, owned and not idle
         // (BUILDING or PAUSED at the unit cap); forts never hum. The loop sits at the nearest such factory.
         AudioSource humSrc; bool humState, humTried; ZObject humAt;

@@ -8,12 +8,12 @@ namespace GarisKomando.Sim
     /// (ProgressEps = 2 px) for StuckWindow = 0.8 s while it is not waiting in an orderly way (fighting, repair queue,
     /// lane, queue behind a unit that moves or waits in order, Zod's scripted building moves). Each stuck step escalates
     /// once per waypoint and never goes back without real progress, so nothing oscillates:
-    ///   1. re-path from here exactly like a new Zod waypoint (SetTarget + Find_Path, zobject.cpp:2709-2733);
+    ///   1. re-path from here exactly like a new waypoint (SetTarget + Find_Path);
     ///   2. a MOVE resolves its goal to the nearest point reachable from where the unit stands (ZReach); other orders skip 2;
     ///   3. clean give-up: KillWP (order cleared, the squad gets the rest of the list, the unit idles). ATTACK / AGRO / ENTER /
     ///      PICKUP / building targets are remembered as unreachable for 6 s so agro, attack-move and idle auto-grab do not
-    ///      loop on them (zobject.cpp:1603-1853, :3285-3339).
-    /// A FORCE_MOVE (units leaving their factory, zserver.cpp:1611-1621) is never cancelled: it passes through the units in
+    ///      loop on them.
+    /// A FORCE_MOVE (units leaving their factory) is never cancelled: it passes through the units in
     /// its way for 1 s instead. Head-on deadlocks (a cycle of units each held by the next) back off the lowest-priority unit
     /// (lane travellers, then FORCE_MOVE, then vehicles, then leaders, then lower id keep going). Idle minions left more than
     /// 3 tiles from their idle leader walk back to it (Zod stops minions wherever they are when the leader finishes).
@@ -356,7 +356,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>Zod clears a squad's orders the moment its leader finishes a MOVE, so minions queued behind (at a bridge, in a
-        /// crowd) stop wherever they are, far from their leader (zobject.cpp:4344-4356, research 6.3). When the leader's MOVE
+        /// crowd) stop wherever they are, far from their leader (research 6.3). When the leader's MOVE
         /// ended near its goal (not a Stop order), a minion more than 2 tiles away walks on to its leader and stops next to it.</summary>
         void FollowThrough(ZObject m)
         {

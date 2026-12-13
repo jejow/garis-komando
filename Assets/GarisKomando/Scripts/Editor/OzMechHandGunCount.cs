@@ -15,7 +15,7 @@ namespace GarisKomando.EditorTools
     ///  3 the arc: the rocket target a jeep, one red grunt squad at a time at 0 / +-10 / +20 / +30 / +45 / -20 / -30 / +90 / 180 deg from
     ///    the gun's line to it: shot only inside -15 .. +35 deg (outward +), every shot's own angle measured again here;
     ///  4 range: a squad 128 px from the mech (inside its rocket range, outside the Psycho's 120): never shot by the hand gun;
-    ///  5 the rule off ('Zod exact'): no hand-gun shot; 6 the computer's mech with no order (passive engage): it fires by itself;
+    ///  5 the rule off ('Classic mode'): no hand-gun shot; 6 the computer's mech with no order (passive engage): it fires by itself;
     ///  7 the same seed twice: the same shots (deterministic);
     ///  8 balance (a report, no verdict): one mech against 2 grunt squads / 2 psycho squads / 1 of each, everybody real, rule off vs on.
     /// </summary>
@@ -213,7 +213,7 @@ namespace GarisKomando.EditorTools
                     rk5 += r.rockets.Count; offShots += r.shots.Count;
                 }
                 ZWorld.MechHandGunDeviation = true;
-                sb.AppendLine(OzV11Kit.Verdict(rk5 > 0 && offShots == 0, $"the rule off ('Zod exact'): {rk5} rocket shots, {offShots} hand-gun shots"));
+                sb.AppendLine(OzV11Kit.Verdict(rk5 > 0 && offShots == 0, $"the rule off ('Classic mode'): {rk5} rocket shots, {offShots} hand-gun shots"));
 
                 // ---------------------------------------------------------------- 6 the computer's mech, no order
                 int cpuShots = 0;

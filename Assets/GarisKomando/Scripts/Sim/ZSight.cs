@@ -5,7 +5,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     ///
-    /// Zod's only engagement test besides range is EngageBarrierBetween (zmap.cpp:2266-2295: a destroyable rock / hut / map
+    /// Zod's only engagement test besides range is EngageBarrierBetween (a destroyable rock / hut / map
     /// object between two tiles, both Bresenham directions); it is kept unchanged. DV23 adds, for DIRECT fire only, the same
     /// symmetric tile walk (ZPathFinder.Bresenham from the shooter's centre tile to the target's centre tile and back) over a
     /// sight grid: cliffs (tile class Impassable), building tiles whose mesh covers >= 40 % (ZClearance table, forts incl.
@@ -25,7 +25,7 @@ namespace GarisKomando.Sim
     /// Cheap and deterministic: a result depends only on the two tiles, the exemptions and which blockers are alive, so it is
     /// memoised per (shooter tile, target tile, exemptions); the memo is dropped whenever a blocker dies or revives (a
     /// signature over the blockers, checked once per sim tick at the first query). Pure sim: tile grid, no Unity physics, no
-    /// frame time. Toggle: ZWorld.LosDeviation (static; PlayerPrefs oz_los_sim, off in 'Zod exact').
+    /// frame time. Toggle: ZWorld.LosDeviation (static; PlayerPrefs oz_los_sim, off in 'Classic mode').
     /// </summary>
     public sealed class ZSight
     {
@@ -79,7 +79,7 @@ namespace GarisKomando.Sim
             }
             else if (o.Kind == ZKind.MapItem && BlocksSight(o))
             {
-                int tx = o.LocX >> 4, ty = (o.LocY >> 4) + (o.Type == "rock" ? 2 : 0);   // a rock blocks its bottom tile (orock.cpp:675)
+                int tx = o.LocX >> 4, ty = (o.LocY >> 4) + (o.Type == "rock" ? 2 : 0);   // a rock blocks its bottom tile
                 Set(tx, ty, o.Id); blockers.Add(o); signature = long.MinValue; sigTime = double.NaN;
             }
         }
@@ -245,7 +245,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>GarisKomando deviation DV23 (line of sight for direct fire, ZSight). OFF = Zod (range + destroyable barriers only).
-        /// Static like DuelDeviation; ZGame sets it at every start (PlayerPrefs oz_los_sim, off in 'Zod exact' oz_zod_exact = 1).</summary>
+        /// Static like DuelDeviation; ZGame sets it at every start (PlayerPrefs oz_los_sim, off in 'Classic mode').</summary>
         public static bool LosDeviation = true;
         ZSight sight;
         /// <summary>The line-of-sight grid (built on first use, after the map objects exist).</summary>
@@ -274,7 +274,7 @@ namespace GarisKomando.Sim
         /// The unit's EYES, whatever its weapon
         /// (arcing fire included): the same DV23 tile line. Every automatic move toward something (idle agro, attack-move picks,
         /// auto-grab of flags, empty vehicles / cannons and grenade crates) needs it; explicit player orders never do. Off with
-        /// the DV23 switch ('Zod exact': Zod's blind radius checks).</summary>
+        /// the DV23 switch ('Classic mode': Zod's blind radius checks).</summary>
         public bool CanSee(ZObject t) => t == null || !ZWorld.LosDeviation || !AutoSight || World == null || World.Sight.Clear(this, t);
         /// <summary></summary>
         public static bool AutoSight = true;

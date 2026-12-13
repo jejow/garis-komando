@@ -1,4 +1,4 @@
-// View only, not a deviation: the sim keeps Zod's timing (RobotEnterObject, zserver.cpp:1375-1421: the robot is gone and the vehicle
+// View only, not a deviation: the sim keeps base timing (RobotEnterObject, simulation: the robot is gone and the vehicle
 // changes team in the tick its centre touches the vehicle; Entered + OwnerChanged events). BoardingView then plays the climb-in
 // (ladder / hatch / seat / door, 0.7-1.3 s + up to 1 s round the hull, zobject budgets in BoardingView), and until now CombatView
 // repainted the vehicle, started its engine and played the capture cue at once, AudioDirector had Rachel / the robot say "Vehicle

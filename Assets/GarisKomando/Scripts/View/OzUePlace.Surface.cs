@@ -4,7 +4,7 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// The drop preview (View/OzUePlace.cs Preview) stands on the very surface the drop will stand on:
+    /// The drop preview (View/OzUePlaceDriver.cs Preview) stands on the very surface the drop will stand on:
     /// <list type="bullet">
     /// <item><see cref="OnSurface"/>: on a ramp platform (deck, ramp, rails) the rules' own height there (ZWorld.PlatformHeightM: the numbers the
     /// walk deck is built from and the placed flag's pole foot, View/FlagView.Deck.cs DeckFoot), elsewhere what it was (the ground). The ring, the

@@ -4,7 +4,7 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// 1.2 item 6 (the unit editor, View/OzUePlace.cs): the drop preview's models as their team's see-through ghost (View/OzUeGhost.cs)
+    /// 1.2 item 6 (the unit editor, View/OzUePlaceDriver.cs): the drop preview's models as their team's see-through ghost (View/OzUeGhost.cs)
     /// and the pieces the drop's words need: the squad's range ring on the canvas and the words' widths (View/OzUeWords.cs places them).
     /// </summary>
     internal sealed partial class OzUePlaceDriver

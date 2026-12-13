@@ -23,18 +23,18 @@ namespace GarisKomando.EditorTools
             }
             catch (Exception ex) { measured = "the probe threw " + ex.GetType().Name + ": " + ex.Message; pass = false; }
             finally { ZWorld.ApcSnipeDeviation = was; }
-            bool on = getInt("oz_zod_exact", 0) == 0;
+            bool on = getInt(ZConst.ClassicRulesKey, 0) == 0;
             list.Add(new Deviation
             {
                 id = "DV143", change = "The APC's lone driver can be shot out while he is up in the roof hatch firing (DV87 part C), like the crane's driver and the driver of a tank with its lid open",
-                zod = "the APC fires its crew's weapon from inside, shows nobody and can never be sniped (vapc.cpp sets no can_be_sniped, zobject.cpp:77; CanBeSniped zobject.cpp:4693-4696)",
+                zod = "the APC fires its crew's weapon from inside, shows nobody and can never be sniped (sets no can_be_sniped; CanBeSniped simulation)",
                 gariskomando = "while the APC's driver rides alone and is up (from the moment the APC has a target until CraneGunLinger after it last had one) the APC is a vehicle whose driver can be hit: " +
-                        "Zod's list of who can snipe, the hit and snipe rolls with each attacker's own chance (zobject.cpp:2187-2199) and the GarisKomando factors on them (DV27, DV121), " +
+                        "Zod's list of who can snipe, the hit and snipe rolls with each attacker's own chance  and the GarisKomando factors on them (DV27, DV121), " +
                         $"the driver's own health as the pool; one driver hit removes at least {ZWorld.ApcDriverHitFloor} HP (the crane driver's floor, DV141; snipers x{ZWorld.SniperDriverFactor}); " +
                         "the emptied APC turns neutral like every sniped vehicle (stopped, orders gone, any team can drive it: a squad's leader drives, the others ride, DV15); " +
                         "with passengers aboard, for a veteran crew and on a bridge or in a door lane (DV82) he stays inside as before and the APC cannot be sniped",
                 measured = measured,
-                toggle = $"ZWorld.ApcSnipeDeviation: the game sets it at every start, off in 'Zod exact' (oz_zod_exact = {(on ? "0" : "1")}); needs DC2 (SnipeDeviation) and DV87 (DriverFireDeviation); held off in the other rows' probes and the counted checks",
+                toggle = $"ZWorld.ApcSnipeDeviation: the game sets it at every start, off in 'Classic mode' (ClassicRulesKey = {(on ? "0" : "1")}); needs DC2 (SnipeDeviation) and DV87 (DriverFireDeviation); held off in the other rows' probes and the counted checks",
                 status = !pass ? DevCheck : on ? DevActive : DevActive + " (off by pref)",
             });
         }

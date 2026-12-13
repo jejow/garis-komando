@@ -540,7 +540,7 @@ namespace GarisKomando.EditorTools
         /// <summary>GarisKomando/Details v2/Fuel banner check (Play, L17): per banner, the RTS camera at 30 m on it, then 8 rifle-style shots
         /// through the print 0.4 s apart (each crosses the print: a new hole + the canvas knock), a splash in the outer reach (D1: the
         /// flap tears off and falls, the slap on the landing frame), 4 s later a blast in full reach (D2: strips + rip + clang). The break
-        /// itself is the sim's: order a tank / Tough attack on the banner afterwards (explosives only, the Zod rule). The report lists the
+        /// itself is the sim's: order a tank / Tough attack on the banner afterwards (explosives only, the base rule). The report lists the
         /// FuelBanner log and every DetailsV2 sound since the check started.</summary>
         [MenuItem("Garis Komando/Details v2/Fuel banner check (Play)")]
         public static string FuelBannerCheck()

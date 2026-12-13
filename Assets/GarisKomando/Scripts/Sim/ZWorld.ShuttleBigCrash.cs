@@ -27,7 +27,7 @@ namespace GarisKomando.Sim
     /// <item>Every shuttle the same (level 16's, level 17's, the testing panel's, the computer's under DV138; a Custom level's own hit points
     /// scale it). Deterministic: whole numbers, no random draw, no clock.</item>
     /// </list>
-    /// Switch <see cref="ZWorld.ShuttleBigCrashDeviation"/> (code switch; ZGame: with DV118, so off in 'Zod exact'; headless default off,
+    /// Switch <see cref="ZWorld.ShuttleBigCrashDeviation"/> (code switch; ZGame: with DV118, so off in 'Classic mode'; headless default off,
     /// so every older counted check keeps its numbers): off = the 1.2 rough landing exactly (one in 4, no hit points lost).
     /// </summary>
     public partial class ZObject
@@ -85,7 +85,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV154 switch (code switch; ZGame: with DV118, off in 'Zod exact'; headless default off). Off = the 1.2 rough landing.</summary>
+        /// <summary>DV154 switch (code switch; ZGame: with DV118, off in 'Classic mode'; headless default off). Off = the 1.2 rough landing.</summary>
         public static bool ShuttleBigCrashDeviation = false;
         /// <summary>
         /// stay, one in 3 of those is the big one (about one landing in 12). On (code switch only): one landing in 3 of ALL landings is the

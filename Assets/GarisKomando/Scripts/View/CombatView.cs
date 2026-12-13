@@ -16,7 +16,7 @@ namespace GarisKomando
         ZGame game; RulesView rules;
         public int Handled { get; private set; }
 
-        /// <summary>Zod's client bullet, flame and laser effects travel 300 px/s = 37.5 m/s (ebullet.cpp:7, eflame.cpp:10, elaser.cpp:9).</summary>
+        /// <summary>base client bullet, flame and laser effects travel 300 px/s = 37.5 m/s.</summary>
         public const float ZodBulletMps = 300f / 8f;
         // parity P5: Z draws and plays a hitscan shot on the client's own fire-animation clock (ZodClientFire), not on every server
         // damage roll: about half as many shots as rolls (grunt 1/s for 2 rolls/s). Damage stays on the sim. `last` = the latest
@@ -186,14 +186,14 @@ namespace GarisKomando
         void Hitscan(ZEvent e, ZObject a, ZObject t, FxManager fx, CombatAudio au)
         {
             if (a == null || t == null) return;
-            // parity P5: a roll only arms the attacker's Zod client fire clock; StepFireClocks draws the shots that fall due through
+            // parity P5: a roll only arms the attacker's base client fire clock; StepFireClocks draws the shots that fall due through
             // DrawShot (UnitAim hold / replay + LegacyMatch.Shot as before). A shot UnitAim held and now replays is drawn as is.
             if (!UnitAim.Replaying && ArmFireClock(e, a, t, fx, au)) return;
             DrawShot(e, a, t, fx, au);
         }
 
-        /// <summary>parity P5: records a damage roll on the attacker's Zod client fire clock. False = draw this roll now (APC crew:
-        /// one bullet per roll, vapc.cpp:134-152; types without a Zod fire sprite clock).</summary>
+        /// <summary>parity P5: records a damage roll on the attacker's base client fire clock. False = draw this roll now (APC crew:
+        /// one bullet per roll; types without a Zod fire sprite clock).</summary>
         bool ArmFireClock(ZEvent e, ZObject a, ZObject t, FxManager fx, CombatAudio au)
         {
             if (a.Kind == ZKind.Vehicle && a.Type == "apc") return false;
@@ -201,14 +201,14 @@ namespace GarisKomando
             if (kind == ZodClientFire.Kind.PerRoll) return false;
             double now = game.World.Time;
             if (!clocks.TryGetValue(a.Id, out var c)) clocks[a.Id] = c = new FireClock { clock = new ZodClientFire(kind, a.Id * 7919 + 17) };
-            if (now > c.armedUntil || c.last.otherId != t.Id) { c.clock.Reset(now); c.killDrawn = false; c.charged = false; }   // a new attack: the fire sprite starts over (zrobot.cpp:96,161)
+            if (now > c.armedUntil || c.last.otherId != t.Id) { c.clock.Reset(now); c.killDrawn = false; c.charged = false; }   // a new attack: the fire sprite starts over
             c.armedUntil = now + a.AttackSpeed + 0.15; c.last = e;
             if (WeaponsV2.KillRoll(e, t) && !c.killDrawn) { c.killDrawn = true; DrawShot(e, a, t, fx, au); }   // the killing roll always shows (its death plays this frame); weapons_v2 review: so does the driver snipe (the sim disengages every attacker that tick)
             return true;
         }
 
-        /// <summary>parity P5: steps every attacking unit's Zod client fire clock to the sim time and draws the shots that fell due
-        /// (at most one per unit and frame, like the Zod client).</summary>
+        /// <summary>parity P5: steps every attacking unit's base client fire clock to the sim time and draws the shots that fell due
+        /// (at most one per unit and frame, like the base client).</summary>
         void StepFireClocks(FxManager fx, CombatAudio au)
         {
             if (clocks.Count == 0) return;
@@ -280,7 +280,7 @@ namespace GarisKomando
             if (au) au.PlayPitched("metal_ping", at, 0.32f, 0.7f, target, Random.Range(0.92f, 1.12f), "v3-armor-ricochet-a", "impact-1", "impact-2");
         }
 
-        // ------------------------------------------------------------------ drivers (Zod: zobject.cpp:2187-2199, zserver.cpp:1808-1874)
+        // ------------------------------------------------------------------ drivers (Zod: simulation)
         /// <summary>Where the driver sits: tanks expose the commander in the turret hatch while the lid is open, jeeps and
         /// cannons seat him behind the gun.</summary>
         Vector3 SeatPos(ZObject v)
@@ -299,7 +299,7 @@ namespace GarisKomando
             return p - from;
         }
 
-        /// <summary>Non-lethal driver hit (Zod flashes the driver sprite white, zvehicle.cpp:298-341): a spark and a ping at
+        /// <summary>Non-lethal driver hit (Zod flashes the driver sprite white): a spark and a ping at
         /// the seat so the ~20-40 driver hits of a match read, the player's own driver grunts (Alan, throttled).</summary>
         void DriverHit(ZEvent e, ZObject v, ZObject by, FxManager fx, CombatAudio au)
         {
@@ -315,7 +315,7 @@ namespace GarisKomando
 
         /// <summary>Driver killed (SNIPE_OBJECT): the vehicle is already neutral in the sim (OwnerChanged repaints it grey,
         /// the sim stopped it and cleared its orders). Burst at the seat, a death cry, Alan's line, and Zod's flying body
-        /// (ERobotTurrent, zplayer_events.cpp:1117-1134) in the colour of the team that lost it.</summary>
+        /// (ERobotTurrent) in the colour of the team that lost it.</summary>
         void Sniped(ZEvent e, ZObject v, ZObject by, FxManager fx, CombatAudio au)
         {
             if (v == null) return;
@@ -554,7 +554,7 @@ namespace GarisKomando
                         pil.Break(blast);                                                            // plays dst_rock_crash_large itself
                         break;
                     }
-                    if (OzSandbagNest.SimDied(game, o, ViewOf(e.otherId) ? ViewOf(e.otherId).transform.position : p)) break;   // 1.5 kit l18_placeholder_boxes_r6: level 18's Zod map objects 14 are sandbag positions: they break as sandbags (bags, sand, the sandbag sounds), not as stone (View/OzSandbagNest.cs)
+                    if (OzSandbagNest.SimDied(game, o, ViewOf(e.otherId) ? ViewOf(e.otherId).transform.position : p)) break;   // 1.5 kit l18_placeholder_boxes_r6: level 18's base map objects 14 are sandbag positions: they break as sandbags (bags, sand, the sandbag sounds), not as stone (View/OzSandbagNest.cs)
                     if (o.Type == "hut" && L16Hut.SimDied(game, o, ViewOf(e.otherId) ? ViewOf(e.otherId).transform.position : p)) break;   // level 16: the thatched hut breaks itself (straw and wood, its fallen state, the wood sound)
                     if (o.Type == "hut" && game.StaticViews.TryGetValue(o.Id, out var hgo) && hgo && hgo.GetComponentInChildren<BaseProp>(true) is BaseProp bprop)
                     {   // base_props_v1: the military base set breaks itself (fuel fireball / glass / sparks, chunks, ruin, fire, sounds)

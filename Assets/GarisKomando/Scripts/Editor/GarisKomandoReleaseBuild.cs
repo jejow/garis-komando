@@ -404,7 +404,7 @@ Changed:
 - While your squad marches, the one robot nearest a flag that is not yours runs off to take it, and the one nearest an empty gun by the way goes to man it; the rest keep walking.
 - Units shoot at the guns on an enemy fort's towers as soon as the tower is within their reach, before the robots on the roof or anything else.
 - Pits and ravines lower than the ground around them no longer block sight or shots; they still cannot be crossed.
-- Bridges go down about as fast as in Z: an MLRS needs six volleys instead of eleven, and other weapons need fewer shots too.
+- Bridges take fewer hits: an MLRS needs six volleys instead of eleven, and other weapons need fewer shots too.
 - A destroyed bridge goes up in a chain of blasts, a long bridge in three big charges along its span.
 - A crane repairs a bridge from the bank at its end instead of driving out onto the broken span, to a new construction sound, and you hear 'Bridge repaired' once.
 - GRAPHICS QUALITY LOW leaves out the sun and fire glints on the water and draws the far scenery more simply, to run lighter.

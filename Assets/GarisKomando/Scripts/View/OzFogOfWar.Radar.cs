@@ -23,7 +23,7 @@ namespace GarisKomando
     /// View/OzFogOfWar.Minimap.cs), so it eases with the fog; the soft edge field and its signed distance (FieldDist) are made again on
     /// every frame the reveal map changed (the fog's own Upload / RunField), and the units held off under the fog (HideCovered, Covers) read
     /// the same reveal map, so the circle shows them as it opens.</item>
-    /// <item>Only while the fog is on (never in 'Zod exact', the Unit editor, a computer match): RadarStep runs on the fog's own path only.
+    /// <item>Only while the fog is on (never in 'Classic mode', the Unit editor, a computer match): RadarStep runs on the fog's own path only.
     /// The rules and the computer never read it.</item>
     /// </list>
     /// </summary>

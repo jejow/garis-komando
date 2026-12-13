@@ -1,9 +1,7 @@
 // GarisKomando/WaterV4: clear desert-oasis water for the L02 desert river, URP 17.3 (Unity 6.3, Forward+). The L17 harbour keeps its approved muddy olive on GarisKomando/WaterStylized (v3), untouched.
 //
-// The desert water follows a reference (refs/style_refs/
-// water_ref_desert_oasis_topdown.png = the primary target, water_ref_desert_oasis.png = the transparency of the shallows):
-// the reference's water palette was sampled (k-means in CIELAB) and every colour here was fitted on the offline preview
-// to it at the game's exposure, dE2000 <= 1.2 per zone (README_IMPORT.md section 2). Nothing here is emissive: the bed
+// The desert river uses a shallow-water palette calibrated at gameplay exposure.
+// Transmitted light and the colour of the bed determine the final tint. The bed
 // tint can only transmit (every channel <= 1), the body is a lit albedo, the foam is white paint lit by the scene (its
 // gain capped at 1.5), caustics and sheen are subtle. At the shore the water is almost fully transparent: the warm sand
 // bed with its ripple terraces (stepped ledges parallel to the shore, from the bed map's shore distance) shows through a
@@ -11,7 +9,7 @@
 // with darker blue patches over the deep bed. The shore foam is soft broken white wave lines lapping in and out on some
 // stretches of the shoreline (never a closed rim), like the top-down reference.
 //
-// Why v4: v3 read as a flat pastel cut-out with soft edges and nothing inside (refs/style_refs/issue_water_v3_flat.png):
+// Flat terrain previously made the shallows difficult to read.
 // the real bed is a flat 0.75 m everywhere past 1 m from the bank (one colour), and the bed was plain tan paint.
 //
 // What an RTS camera at 55-70 m needs on top (all measured on offline previews composited over real game frames):

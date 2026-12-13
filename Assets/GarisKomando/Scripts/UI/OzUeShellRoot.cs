@@ -9,7 +9,7 @@ namespace GarisKomando
     /// <summary>
     /// 1.2 item 6 (the unit editor, View/OzUnitEditor.cs): module P4's root component (added by OzUnitEditor, built once the HUD has its
     /// Root). The shell of prototype C round 2d: the top bar (SAVE / LOAD / SHARE / ? / MAIN MENU), the toast, the arm bar, the help
-    /// card, the share and LOAD dialogs, and the drivers of the keys (View/OzUeKeys.cs), the placing (View/OzUePlace.cs), the world
+    /// card, the share and LOAD dialogs, and the drivers of the keys (View/OzUeKeys.cs), the placing (View/OzUePlaceDriver.cs), the world
     /// marks (View/OzUeMarks.cs) and their drawing (View/OzUeDraw.cs). MAIN MENU, and Esc when nothing else is open, ask LEAVE THE UNIT
     /// EDITOR? (1.2 item 109: STAY | LEAVE, and SAVE &amp; LEAVE while Custom changes are not saved; the field paused while it shows) and
     /// RESET STATS asks before it puts every Custom value back to GarisKomando (UI/OzUeLeave.cs). Layout follows the canvas the editor has now
@@ -157,7 +157,7 @@ namespace GarisKomando
                 int a = help.Audit(log, "texts") + dialogs.Audit(log);
                 Check(a == 0, "help card, SHARE and LOAD windows' texts: none under 11 u; both windows " + OzUeWinPlan.MaxH.ToString("0", CultureInfo.InvariantCulture)
                               + " u tall at most, LOAD as wide with 1 .. 6 rows (" + a + " problems)");
-                // 1.2 item 109: the SHARE window's row (DISCORD, COPY FILE PATH | OPEN FOLDER, the main button) and LOAD's (OPEN FOLDER | LOAD),
+                // SHARE contains COPY FILE PATH and OPEN FOLDER. LOAD contains OPEN FOLDER and LOAD.
                 // each button where its plan puts it (TextMeshPro's widths), inside the plate's margins, none over another, one row
                 bool rowOk = dialogs.RowsAsPlanned(out string rowText);
                 Check(rowOk, "the SHARE and LOAD windows' buttons where their plans put them, one row inside the plate's margins, none over another: " + rowText);

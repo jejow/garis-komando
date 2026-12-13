@@ -4,16 +4,14 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Zod: a bullet that hits removes the shooter's attack_damage whatever it hits (zobject.cpp:2187-2199): grunt 11, psycho 26, jeep gun
+    /// Zod: a bullet that hits removes the shooter's attack_damage whatever it hits: grunt 11, psycho 26, jeep gun
     /// 27, gatling 39 (GarisKomando DV170: 45). GarisKomando DV212 part 1 (SmallArmsDeviation): a hit of a grunt, a psycho, the jeep's gun or the
     /// gatling gun on a ROBOT ON FOOT removes the shooter's own vs-robot value (VsRobotHit, or the pair in SmallArmsPair) when that is higher
     /// than what it removes today (DV78's pair or Zod's damage). Only the HP of a body hit on a robot changes: the hit roll, the snipe roll,
     /// a driver hit, a hull hit, a building (bullets never target one), the fire interval, the range, grenades and every other shooter stay
     /// as they are. Fort roof defenders (DV41) and Evil Zod (DV161) are left out on both sides. Pure sim, integers, no extra rand() draw.
-    /// DV212 part 2 (SmallArmsZ95Deviation, OFF and in no menu yet: an offer to the owner, measured only): Z95's "bullets barely scratch a
-    /// hull, the crew roll matters": a hull hit of the psycho, the jeep's gun and the gatling a quarter (the grunt's rifle on a hull keeps
-    /// Zod's 11: one grunt already takes the original's time on a jeep, about 164 s); a crew roll of at least Z95's 60/128 for the four;
-    /// a crew hit of at least the shooter's hit on a grunt (a driver is a grunt: the grunt's 155 = Z95's 7 crew hits).
+    /// DV212 part 2 is an optional test variant. It is disabled at startup and has no menu option.
+    /// The variant applies separate minimum values to the crew roll and crew damage.
     /// </summary>
     public partial class ZObject
     {
@@ -29,7 +27,7 @@ namespace GarisKomando.Sim
                 int v = ZWorld.SmallArmsRobotHit(Type, t.Type);
                 return v > d ? v : d;                                                     // never lower than today
             }
-            if (ZWorld.SmallArmsZ95Deviation && (t.Kind == ZKind.Vehicle || t.Kind == ZKind.Cannon) && ZWorld.SmallArmsHullQuarter(Type))
+            if (ZWorld.SmallArmsAlternateDeviation && (t.Kind == ZKind.Vehicle || t.Kind == ZKind.Cannon) && ZWorld.SmallArmsHullQuarter(Type))
                 return Math.Max(1, (d + ZWorld.SmallArmsHullDivisor / 2) / ZWorld.SmallArmsHullDivisor);   // part 2: a quarter, rounded, at least 1
             return d;
         }
@@ -37,22 +35,22 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV212 part 1 switch. Static like RiflePairDeviation: ZGame sets it at every start (on; off in 'Zod exact'); off by
+        /// <summary>DV212 part 1 switch. Static like RiflePairDeviation: ZGame sets it at every start (on; off in 'Classic mode'); off by
         /// default so every headless world (parity rows, tests) keeps today's damage.</summary>
         public static bool SmallArmsDeviation = false;
 
-        /// <summary>DV212 part 2 switch (the owner's Z idea, an offer): OFF by default; View/ZGame.cs sets it OFF at every start (the one
+        /// <summary>DV212 part 2 switch (alternate rules, an offer): OFF by default; View/ZGame.cs sets it OFF at every start (the one
         /// </summary>
-        public static bool SmallArmsZ95Deviation = false;
+        public static bool SmallArmsAlternateDeviation = false;
 
         /// <summary>Holds both DV212 switches for a block (the parity report's Zod rows and probes, checks), then puts them back.</summary>
         public static IDisposable SmallArmsOff() => new SmallArmsHold(false, false);
         public static IDisposable SmallArmsOn() => new SmallArmsHold(true, false);
         sealed class SmallArmsHold : IDisposable
         {
-            readonly bool was = SmallArmsDeviation, wasZ95 = SmallArmsZ95Deviation;
-            public SmallArmsHold(bool on, bool z95) { SmallArmsDeviation = on; SmallArmsZ95Deviation = z95; }
-            public void Dispose() { SmallArmsDeviation = was; SmallArmsZ95Deviation = wasZ95; }
+            readonly bool was = SmallArmsDeviation, wasAlternate = SmallArmsAlternateDeviation;
+            public SmallArmsHold(bool on, bool alternate) { SmallArmsDeviation = on; SmallArmsAlternateDeviation = alternate; }
+            public void Dispose() { SmallArmsDeviation = was; SmallArmsAlternateDeviation = wasAlternate; }
         }
 
         /// <summary>DV212 for the Unit editor's stats (View/OzUeLiveStats.cs VsGrunt): the HP one hit of this unit type removes from a
@@ -77,7 +75,7 @@ namespace GarisKomando.Sim
         };
 
         /// <summary>DV212: shooter / target pairs that take the place of VsRobotHit. grunt>grunt 155 = 7 hits fell a grunt, the original
-        /// Z's 7 (5 of 30 HP; DV78 125 = 9 hits, Zod 11 = 99).</summary>
+        /// the base 7 (5 of 30 HP; DV78 125 = 9 hits, Zod 11 = 99).</summary>
         public static readonly Dictionary<(string attacker, string target), int> SmallArmsPair = new Dictionary<(string attacker, string target), int>
         {
             [("grunt", "grunt")] = 155,
@@ -85,8 +83,8 @@ namespace GarisKomando.Sim
 
         /// <summary>DV212 part 2: hull hit = today's / SmallArmsHullDivisor (rounded, at least 1) for these shooters.</summary>
         public const int SmallArmsHullDivisor = 4;
-        /// <summary>DV212 part 2: Z95's crew roll per confirmed hit of a grunt on an occupied jeep (the owner's research: 60/128).</summary>
-        public const double SmallArmsZ95CrewRoll = 60.0 / 128.0;
+        /// <summary>DV212 part 2: minimum crew roll in the optional variant.</summary>
+        public const double SmallArmsAlternateCrewRoll = 60.0 / 128.0;
 
         public static bool IsSmallArmType(ZKind kind, string type) =>
             kind == ZKind.Robot ? (type == "grunt" || type == "psycho") : kind == ZKind.Vehicle ? type == "jeep" : kind == ZKind.Cannon && type == "gatling";
@@ -100,14 +98,14 @@ namespace GarisKomando.Sim
             return VsRobotHit.TryGetValue(attacker, out int v) ? v : 0;
         }
 
-        /// <summary>DV212 part 2: the crew roll of a small arm at least Z95's 60/128 (off: sc as it is).</summary>
+        /// <summary>DV212 part 2: the crew roll of a small arm at least 60/128 (off: sc as it is).</summary>
         internal static double SmallArmsCrewRoll(ZObject attacker, double sc) =>
-            SmallArmsZ95Deviation && attacker != null && attacker.IsSmallArm && sc < SmallArmsZ95CrewRoll ? SmallArmsZ95CrewRoll : sc;
+            SmallArmsAlternateDeviation && attacker != null && attacker.IsSmallArm && sc < SmallArmsAlternateCrewRoll ? SmallArmsAlternateCrewRoll : sc;
 
         /// <summary>DV212 part 2: a crew hit of a small arm removes at least the shooter's hit on a grunt (off: d as it is).</summary>
         internal static int SmallArmsDriverHit(ZObject attacker, int d)
         {
-            if (!SmallArmsZ95Deviation || attacker == null || !attacker.IsSmallArm) return d;
+            if (!SmallArmsAlternateDeviation || attacker == null || !attacker.IsSmallArm) return d;
             int v = SmallArmsRobotHit(attacker.Type, "grunt");
             return v > d ? v : d;
         }

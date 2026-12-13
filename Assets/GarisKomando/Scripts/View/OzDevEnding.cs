@@ -7,7 +7,7 @@ namespace GarisKomando
     ///  * Ctrl+Alt+W = the enemy fort falls now (win), Ctrl+Alt+L = our fort falls now (loss): GarisKomandoVictory.DebugFortFalls, the real
     ///    chain (RulesView -> strike -> nuke, TeamEliminated, GameOver -> ending -> end screen); only the last kill is sped up;
     ///  * -ozend win|loss &lt;game seconds&gt;: the same at that match time (a real match on autopilot with -level L02 -demo first);
-    ///  * -ozfast &lt;x&gt;: game speed x until 25 s before -ozend (the unrecorded lead-in), real Zod speed from then on;
+    ///  * -ozfast &lt;x&gt;: game speed x until 25 s before -ozend (the unrecorded lead-in), real base speed from then on;
     ///    vehicle (the one nearest the view centre), then it dies through the sim's own death path; Ctrl+Alt+K = the same at once for
     ///    the APC / crane nearest the view centre (the true-60 kill -> settled wreck take of the modelled APC / crane kit);
     ///  * -ozautopilot: a standard CPU bot also plays OUR side in a normal match (not a bot match: Zod's briefing and the nuke
@@ -44,11 +44,11 @@ namespace GarisKomando
         {
             var g = ZGame.I; if (!g || g.World == null) return;
             if (autopilot && piloted != g.World)
-            {   // our side on a Zod bot (normal difficulty), added once per world; the match stays a human-vs-CPU match for the view
+            {   // our side on a standard CPU opponent (normal difficulty), added once per world; the match stays a human-vs-CPU match for the view
                 piloted = g.World;
                 bool has = false; foreach (var b in g.World.Bots) if (b.Team == g.player) has = true;
                 if (!has) g.World.Bots.Add(new Sim.ZBot(g.World, g.player, g.seed + 202) { Difficulty = Sim.ZBotDifficulty.Normal });
-                Debug.Log($"[Garis Komando] -ozautopilot: {g.player} plays on a Zod bot ({(has ? "already there" : "added")}), Zod transmissions stay live");
+                Debug.Log($"[Garis Komando] -ozautopilot: {g.player} plays on a standard CPU opponent ({(has ? "already there" : "added")}), Zod transmissions stay live");
             }
             var kb = Keyboard.current;
             if (kb != null && kb.ctrlKey.isPressed && kb.altKey.isPressed)
@@ -64,7 +64,7 @@ namespace GarisKomando
             if (fast > 1f && !slowed)
             {
                 if (t < endAt - 25.0) g.gameSpeed = fast;
-                else { g.gameSpeed = 1f; slowed = true; Debug.Log($"[Garis Komando] -ozdev: real Zod speed from {t:0} s (the take window)"); }
+                else { g.gameSpeed = 1f; slowed = true; Debug.Log($"[Garis Komando] -ozdev: real base speed from {t:0} s (the take window)"); }
             }
             if (t >= endAt) { fired = true; if (endKind == "leave") FortFallAtGameOver.DebugLeave("-ozend leave at " + t.ToString("0")); else Fall(endKind != "loss", "-ozend at " + t.ToString("0")); }   // open_fixes_3nov: -ozend leave <s>
         }

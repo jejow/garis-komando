@@ -12,13 +12,13 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// Driver sniping parity (EditMode, headless sim, no scene). Zod sources: can_snipe / can_be_sniped / has_lid per class
-    /// (rgrunt.cpp:11, rpsycho.cpp:10, rsniper.cpp:10, rpyro.cpp:10, rlaser.cpp:10, vjeep.cpp:25-26, vlight.cpp:22,39,
-    /// vmedium.cpp:23,40, vheavy.cpp:37-38, cgatling.cpp:13, zcannon.cpp:9-10), CanBeSniped (zobject.cpp:4693-4696,
-    /// zvehicle.cpp:178-186, zcannon.cpp:46-49), the lid (zobject.cpp:1559-1594, zvehicle.cpp:198-240), the roll
-    /// (zobject.cpp:2187-2199: hit, then (rand()%10000)/10000.0 &lt;= attack_snipe_chance), the driver HP pool
-    /// (zobject.cpp:334-359) and the server follow-up (zserver.cpp:1808-1874).
-    /// Every test runs Zod exact (ZWorld.SnipeDeviation = false, restored afterwards) except section 6, which checks the
+    /// Driver sniping parity (EditMode, headless sim, no scene). Baseline rules: can_snipe / can_be_sniped / has_lid per class
+    /// (
+    /// simulation), CanBeSniped (
+    /// simulation), the lid, the roll
+    /// (hit, then (rand()%10000)/10000.0 &lt;= attack_snipe_chance), the driver HP pool
+    ///  and the server follow-up.
+    /// Every test runs Classic mode (ZWorld.SnipeDeviation = false, restored afterwards) except section 6, which checks the
     /// listed GarisKomando deviation DC2 (driver-hit floor per target, snipers x3, open-seat snipe chance) against its targets.
     /// </summary>
     [TestFixture]
@@ -83,7 +83,7 @@ namespace GarisKomando.EditorTools
                 Assert.AreEqual(lidded.Contains(t), o.HasLid, $"{t}.has_lid");
                 double exp = chance.TryGetValue(t, out var c) ? c : 0.0;
                 Assert.LessOrEqual(Math.Abs(o.SnipeChance - exp), 1e-9, $"{t}.attack_snipe_chance {o.SnipeChance} vs {exp}");
-                if (o.Kind != ZKind.Robot) Assert.AreEqual(1081, o.Drivers.Count == 1 ? o.Drivers[0] : -1, $"{t}: one full-health grunt driver (zvehicle.cpp:155-168)");
+                if (o.Kind != ZKind.Robot) Assert.AreEqual(1081, o.Drivers.Count == 1 ? o.Drivers[0] : -1, $"{t}: one full-health grunt driver ");
             }
         }
 
@@ -109,7 +109,7 @@ namespace GarisKomando.EditorTools
                 var o = Place(w, c, CX, CY, Team.Red);
                 Assert.IsTrue(o.CanBeSniped(), $"ejectable crewed {c} is snipable");
                 o.Ejectable = false;
-                Assert.IsFalse(o.CanBeSniped(), $"fort-turret (non-ejectable) {c} is never snipable (zcannon.cpp:46-49)");
+                Assert.IsFalse(o.CanBeSniped(), $"fort-turret (non-ejectable) {c} is never snipable ");
             }
         }
 
@@ -124,7 +124,7 @@ namespace GarisKomando.EditorTools
             int n = 2000, open = 0;
             for (int i = 0; i < n; i++) { tank.Disengage(); w.Tick(2.0); tank.Engage(g); if (tank.LidOpen) open++; }
             double p = (double)open / n;
-            Assert.LessOrEqual(Math.Abs(p - 0.8), 0.03, $"lid open on engaging a grunt: {p:P1}, Zod 80 % (zvehicle.cpp:198-207)");
+            Assert.LessOrEqual(Math.Abs(p - 0.8), 0.03, $"lid open on engaging a grunt: {p:P1}, Zod 80 % ");
             int openTough = 0;
             for (int i = 0; i < 300; i++) { tank.Disengage(); w.Tick(2.0); tank.Engage(tough); if (tank.LidOpen) openTough++; }
             Assert.AreEqual(0, openTough, "a Tough cannot snipe: the lid stays closed");
@@ -153,7 +153,7 @@ namespace GarisKomando.EditorTools
         }
 
         /// <summary>Zod's SignalLidShouldOpen never cancels a close already scheduled by the last Disengage
-        /// (zvehicle.cpp:198-220): after a kill the lid shuts within 1.4 s even if the tank engages the next grunt at once.</summary>
+        /// : after a kill the lid shuts within 1.4 s even if the tank engages the next grunt at once.</summary>
         [Test]
         public void RetargetDoesNotCancelAPendingLidClose()
         {
@@ -234,7 +234,7 @@ namespace GarisKomando.EditorTools
                     foreach (var e in w.Events) { if (e.type == ZEventType.MissileFired && e.objId == a.Id) fired++; if (e.type == ZEventType.DriverHit || e.type == ZEventType.Sniped) driverHits++; }
                     w.Events.Clear();
                 }
-                Assert.AreEqual(d0, t.Drivers[0], $"{attacker}: driver HP untouched (missile branch, zobject.cpp:2102-2185)");
+                Assert.AreEqual(d0, t.Drivers[0], $"{attacker}: driver HP untouched (missile branch)");
             }
             Assert.Greater(fired, 0L, $"{attacker} fired");
             Assert.AreEqual(0L, driverHits, $"{attacker} never hits a driver");
@@ -261,10 +261,10 @@ namespace GarisKomando.EditorTools
                 w.Events.Clear();
             }
             int dmg = s.Damage, need = (1081 + dmg - 1) / dmg;
-            Assert.AreEqual(1081 - dmg, firstLeft, "a driver hit subtracts the attacker's normal damage (zobject.cpp:334-359)");
+            Assert.AreEqual(1081 - dmg, firstLeft, "a driver hit subtracts the attacker's normal damage ");
             Assert.AreEqual(1, sniped, "sniped once");
             Assert.AreEqual(need, driverHits, $"{need} sniper driver hits empty a 1081 HP driver");
-            Assert.AreEqual(need - 1, driverHitEvents, "every non-lethal driver hit raises DriverHit (zserver.cpp:1810-1818)");
+            Assert.AreEqual(need - 1, driverHitEvents, "every non-lethal driver hit raises DriverHit ");
         }
 
         [Test]
@@ -292,10 +292,10 @@ namespace GarisKomando.EditorTools
                 Assert.IsTrue(toNeutral, "OwnerChanged -> Neutral raised for the view (grey paint)");
                 Assert.AreEqual(Team.Neutral, jeep.Owner, "neutral");
                 Assert.AreEqual(0, jeep.Drivers.Count, "no driver");
-                Assert.AreEqual(0, jeep.Waypoints.Count, "waypoints cleared (zserver.cpp:1840-1848)");
+                Assert.AreEqual(0, jeep.Waypoints.Count, "waypoints cleared ");
                 Assert.IsFalse(jeep.IsMoving, "stopped");
                 Assert.IsTrue(jeep.AttackObject == null, "disengaged");
-                Assert.IsTrue(Squad(a).All(m => m.AttackObject != jeep), "every attacker disengaged (zserver.cpp:1850-1870)");
+                Assert.IsTrue(Squad(a).All(m => m.AttackObject != jeep), "every attacker disengaged ");
                 Assert.IsTrue(jeep.CanBeEntered(), "enterable");
                 foreach (var m in Squad(a)) m.Damage = 0;
                 var g = Place(w, "grunt", jeep.CenterX - 70, jeep.CenterY, team, 1);
@@ -316,7 +316,7 @@ namespace GarisKomando.EditorTools
         }
 
         /// <summary>Needs patches/02_sim_ZWorld.diff: the Sniped event names the sniper and the team that lost the driver
-        /// (Zod's client drew the flying body in the old owner's colour, zplayer_events.cpp:1133).</summary>
+        /// (base client drew the flying body in the old owner's colour).</summary>
         [Test]
         public void SnipedEventCarriesSniperAndOldOwner()
         {
@@ -353,7 +353,7 @@ namespace GarisKomando.EditorTools
                 var a = U(c.a); var t = U(c.t);
                 ZWorld.SnipeDeviation = false; int zod = w.DriverHitDamage(a, t);
                 ZWorld.SnipeDeviation = true; int dev = w.DriverHitDamage(a, t);
-                Assert.AreEqual(c.zod, zod, $"{c.a} -> {c.t} Zod exact");
+                Assert.AreEqual(c.zod, zod, $"{c.a} -> {c.t} Classic mode");
                 Assert.AreEqual(c.dev, dev, $"{c.a} -> {c.t} DC2");
             }
         }
@@ -372,7 +372,7 @@ namespace GarisKomando.EditorTools
         }
 
         /// <summary>3 grunts keep firing (immortal) at a crewed stationary target that fires back (so the tank lid opens by
-        /// Zod's rule): mean time to kill the driver near the DC2 targets, and the hull does not usually die first (it does in
+        /// base rule): mean time to kill the driver near the DC2 targets, and the hull does not usually die first (it does in
         /// the ~20 % of fights where Zod's lid roll keeps the commander inside).</summary>
         static List<(int outcome, double t)> Duels(string attacker, int n, string target, int seeds, double cap, bool passive = false, bool mortal = false)
         {
@@ -446,7 +446,7 @@ namespace GarisKomando.EditorTools
         public void ZodExactGruntsStillLoseToTheHull()
         {
             var r = Duels("grunt", 3, "jeep", 10, 120);
-            Assert.AreEqual(0, r.Count(x => x.outcome == 0), "Zod exact: 3 grunts never empty a jeep (99 driver hits) before its hull dies");
+            Assert.AreEqual(0, r.Count(x => x.outcome == 0), "Classic mode: 3 grunts never empty a jeep (99 driver hits) before its hull dies");
         }
 
         /// <summary>DC2 open seats (switch on), counted: the driver share of the hits on a jeep / a gatling is Zod's
@@ -479,8 +479,8 @@ namespace GarisKomando.EditorTools
                 var a = Place(w, kv.Key.attacker, CX, CY, Team.Red, 1); var t = Place(w, kv.Key.target, CX, CY, Team.Red, 1);
                 double zodChance = w.S.Unit(kv.Key.attacker).attack_snipe_chance;
                 ZWorld.SnipeDeviation = false;
-                Assert.AreEqual(a.Damage, w.DriverHitDamage(a, t), $"{kv.Key} Zod exact: driver hit");
-                Assert.AreEqual(zodChance, ZWorld.SnipeChanceOn(a, t), 1e-6, $"{kv.Key} Zod exact: chance");
+                Assert.AreEqual(a.Damage, w.DriverHitDamage(a, t), $"{kv.Key} Classic mode: driver hit");
+                Assert.AreEqual(zodChance, ZWorld.SnipeChanceOn(a, t), 1e-6, $"{kv.Key} Classic mode: chance");
                 ZWorld.SnipeDeviation = true;
                 int hit = kv.Value.hit > 0 ? kv.Value.hit : ZWorld.DriverHitFloor.TryGetValue(kv.Key.target, out int floor) ? floor : 0;
                 Assert.AreEqual(Math.Max(a.Damage, hit), w.DriverHitDamage(a, t), $"{kv.Key} DC2: driver hit");
@@ -489,7 +489,7 @@ namespace GarisKomando.EditorTools
         }
 
         /// <summary>DC2 open seats: a psycho squad sometimes empties a crewed gatling that fires back and more often destroys
-        /// it (ZWorld.OpenSeatPair; Zod exact: the hull dies first almost every time).</summary>
+        /// it (ZWorld.OpenSeatPair; Classic mode: the hull dies first almost every time).</summary>
         [Test]
         public void DeviationPsychoSquadSometimesEmptiesAGatling()
         {
@@ -500,7 +500,7 @@ namespace GarisKomando.EditorTools
             Assert.GreaterOrEqual(hull, 8, $"the gatling is still destroyed in most fights (hull first in {hull}/30)");
         }
 
-        /// <summary>DC2 open seats, everything mortal, the lid by Zod's rule: one attacker (a full squad for robots) empties a
+        /// <summary>DC2 open seats, everything mortal, the lid by base rule: one attacker (a full squad for robots) empties a
         /// healthy light tank that fires back in some fights and loses most (ZWorld.OpenSeatPair; with the plain floor: 0 of 40).
         /// A grunt squad alone is shot before it lands its driver hits (almost never); its pair value shows when the squad is
         /// left alone (DeviationGruntSquadIsQuickOnALightTank).</summary>
@@ -562,7 +562,7 @@ namespace GarisKomando.EditorTools
                 }
                 Assert.Greater(flag2, 0L, $"{lv}: snipe-capable units land driver hits in 180 s of bot play");
                 // one driver hit per report, except when two shooters hit the same driver in the tick that kills him
-                // (the first report disengages the second shooter, zserver.cpp:1850-1856), so allow a few percent
+                // (the first report disengages the second shooter), so allow a few percent
                 Assert.LessOrEqual(driverHit + sniped, flag2, $"{lv}: no report without a driver hit");
                 Assert.GreaterOrEqual(driverHit + sniped, (long)Math.Floor(0.95 * flag2), $"{lv}: every driver hit becomes a DriverHit or Sniped event ({driverHit}+{sniped} of {flag2})");
             }

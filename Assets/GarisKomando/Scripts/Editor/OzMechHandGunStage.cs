@@ -69,7 +69,7 @@ namespace GarisKomando.EditorTools
             foreach (var m in mechs) W.SendWaypoints(Team.Red, m, new List<ZWaypoint> { new ZWaypoint { mode = WpMode.Attack, refId = jeep.Id, x = jeep.CenterX, y = jeep.CenterY } });
             if (!hooked) { hooked = true; MechHandGunView.Seen += Watch; }
             Debug.Log($"[OzMechHandGun] staged at tile ({tx},{ty}): red mech v1 #{mechs[0].Id} north, v2 #{mechs[1].Id} south, attacking the blue jeep #{jeep.Id} 7 tiles east; " +
-                      $"grunt squad S #{squadS.Id} (inside both arcs), squad T #{squadT.Id} (outside both arcs), a light tank and a gun beside S; rule {(ZWorld.MechHandGunDeviation ? "ON" : "OFF ('Zod exact')")}");
+                      $"grunt squad S #{squadS.Id} (inside both arcs), squad T #{squadT.Id} (outside both arcs), a light tank and a gun beside S; rule {(ZWorld.MechHandGunDeviation ? "ON" : "OFF ('Classic mode')")}");
         }
 
         /// <summary>Counts the staged mechs' hand-gun shots by target kind (MechHandGunView.Seen: every sim shot the view reads).</summary>

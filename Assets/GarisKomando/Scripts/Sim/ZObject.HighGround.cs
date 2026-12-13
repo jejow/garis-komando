@@ -4,7 +4,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// later.
-    /// <para>Zod: range is flat, 2D, the same from anywhere (ZObject.WithinAttackRadius, zobject.cpp:4760-4765). The game's own height is drawn only.</para>
+    /// <para>Zod: range is flat, 2D, the same from anywhere (ZObject.WithinAttackRadius). The game's own height is drawn only.</para>
     /// <para>The rule: a unit fires <see cref="ZWorld.HighGroundRangePct"/> % as far at a target BELOW it. High = a fort tower gun on any level, or any
     /// robot, vehicle or gun on the deck of a Unit editor platform (Sim/ZWorld.Platforms.cs), medium and high alike. A ramp is not high ground. A target on
     /// the same level, or higher, gets no change: <see cref="StandLevel"/> against <see cref="TargetLevel"/>. The flying shuttle is above everything. A fort's
@@ -24,7 +24,7 @@ namespace GarisKomando.Sim
     /// <para>The ring: <see cref="RingRadius"/>, the range at something below. View/AttackRangeRings*.cs, OzGunRange, the Unit editor's marks.</para>
     /// <para>Whole pixels: <see cref="ZWorld.HighGroundRange"/> is integer maths, rounded to the nearest pixel. No random draw, no event, no field written,
     /// no frame time. Switch <see cref="ZWorld.HighGroundDeviation"/>: View/ZGame.cs sets it at every level start from OPTIONS "HIGH GROUND SHOOTS FARTHER"
-    /// (UI/OzHighGroundOption.cs, oz_high_ground, default on); off in 'Zod exact'; static default off, so headless worlds, the parity's Zod rows and every
+    /// (UI/OzHighGroundOption.cs, oz_high_ground, default on); off in 'Classic mode'; static default off, so headless worlds, the parity's Zod rows and every
     /// older counted check keep the rules as they were. Off = Zod's flat range, tick for tick. Pure C# like the rest of the Sim folder.</para>
     /// </summary>
     public partial class ZObject
@@ -58,7 +58,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV162 switch: see <see cref="ZObject"/>'s notes above (the game: OPTIONS, on by default, off in 'Zod exact'; headless default off).</summary>
+        /// <summary>DV162 switch: see <see cref="ZObject"/>'s notes above (the game: OPTIONS, on by default, off in 'Classic mode'; headless default off).</summary>
         public static bool HighGroundDeviation = false;
         /// <summary>The range from high ground at a target below, per cent of the plain range.</summary>
         public const int HighGroundRangePct = 110;

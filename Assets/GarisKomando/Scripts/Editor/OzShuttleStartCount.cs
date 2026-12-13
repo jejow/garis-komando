@@ -10,7 +10,7 @@ namespace GarisKomando.EditorTools
     /// K347, the SHUTTLE box of the battlefield screen (rule DV118; UI/OzShuttleStart.cs), counted headless (ZWorld.Create, no scene;
     /// nothing is saved: the box's state is handed to OzShuttleStart.Rule, the player's own box is never read or written). Menu
     /// GarisKomando/V1.1/Shuttle: K347 Start Box Check (no Play).
-    ///  A. the box is offered on EASY and MEDIUM only, on levels 16 and 17 (never on HARD, never on level 2, never in 'Zod exact'), and
+    ///  A. the box is offered on EASY and MEDIUM only, on levels 16 and 17 (never on HARD, never on level 2, never in 'Classic mode'), and
     ///     the rule switch it gives at the start (ZWorld.ShuttleOn): level 16 = the box on EASY / MEDIUM, off on HARD; levels 2 and 17: on;
     ///  B. 18 level starts as the game makes them (levels 16, 2, 17 x EASY / MEDIUM / HARD x the box on / off; HARD with the fort door
     ///     guns of DV73, level 17 EASY with its start crews of DV63, as ZGame sets them): level 16 with the box on EASY / MEDIUM: the
@@ -85,7 +85,7 @@ namespace GarisKomando.EditorTools
                         table.Append($" {lv} {D(d)}: {(off ? "offered" : "-")}, switch {(r1 ? "on" : "off")} / {(r0 ? "on" : "off")};");
                     }
                 sb.AppendLine("A. box on / off ->" + table);
-                sb.AppendLine(OzV11Kit.Verdict(offerOk && zodOk, "the box is offered for levels 16 and 17 on EASY and MEDIUM only (not on HARD, not on level 2, never in 'Zod exact')"));
+                sb.AppendLine(OzV11Kit.Verdict(offerOk && zodOk, "the box is offered for levels 16 and 17 on EASY and MEDIUM only (not on HARD, not on level 2, never in 'Classic mode')"));
                 sb.AppendLine(OzV11Kit.Verdict(ruleOk, "the rule switch at the start: level 16 = the box on EASY / MEDIUM and off on HARD; levels 2 and 17: on whatever the box"));
 
                 // ---------------------------------------------------------------- B. the 18 starts, C. the testing panel in each

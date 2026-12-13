@@ -117,7 +117,7 @@ namespace GarisKomando
             string where = $"blast at ({at.x:F0}, {at.z:F0}), the shuttle {dist:F0} m from it";
             if (!Enabled) { Status = where + ": the throw is switched off"; return; }
             if (!check && !GarisKomandoEnding.Running) { Status = where + ": the game is still on, the view does not throw the ship"; return; }
-            if (ship.RuleOff) { Status = where + ": 'Zod exact': no ship"; return; }
+            if (ship.RuleOff) { Status = where + ": 'Classic mode': no ship"; return; }
             if (dist > Reach) { Status = where + $": out of the throw's reach ({Reach:F0} m), it stays as it stands"; Debug.Log("[Garis Komando] L16 shuttle blast: " + Status); return; }
             if (!Drawn()) { Status = where + ": nothing of the ship is drawn any more"; return; }
             reachAt = fireTime + GarisKomandoFortShockwave.TimeAt(dist); LastReachAfter = reachAt - fireTime;

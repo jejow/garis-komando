@@ -299,7 +299,7 @@ namespace GarisKomando
                 yield return WaitFor(() => fac.Health >= fac.MaxHealth, 12f);
                 Log($"(31) {fac.Type} health {fac.Health}/{fac.MaxHealth} after {Time.unscaledTime - tR:F1} s, mends {ZObject.CraneFixes - fx0}, crane sounds {OzSoundLog.Since(tR).Count(e => e.key != null && e.key.Contains("crane"))}");
                 Check("(31) the crane goes and mends the damaged building to full health", fac.Health >= fac.MaxHealth && ZObject.CraneFixes > fx0);
-                // a destroyed neutral building: the repair cursor too (Zod's rule)
+                // a destroyed neutral building: the repair cursor too (base rule)
                 var dead = W.Objects.FirstOrDefault(o => o.Kind == ZKind.Building && !o.IsFort && !o.IsBridge && o != fac && o.Owner == Team.Neutral && !o.Destroyed && o.GetCraneCenter(out _, out _));
                 if (dead != null)
                 {

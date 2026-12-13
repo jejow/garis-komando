@@ -28,7 +28,7 @@ namespace GarisKomando
     /// renderers held off only while that camera draws, every other value given back right after it); the health bars, hover frames,
     /// production badges and crate markers skip what the fog covers (<see cref="Covers"/>); the minimap is covered the same way
     /// (View/OzFogOfWar.Minimap.cs). Once the ground is explored, everything there shows as today.</item>
-    /// <item>Never: in the Unit editor, in 'Zod exact', in a match without a human side, during the briefing, a flyover, the ending
+    /// <item>Never: in the Unit editor, in 'Classic mode', in a match without a human side, during the briefing, a flyover, the ending
     /// (the match decided) and flyby or capture cameras (<see cref="GateWhy"/>). Off: nothing of it runs or is drawn.</item>
     /// </list>
     /// The computer plays as today (it never reads the fog), so the same fight gives the same result with the fog on or off.
@@ -131,7 +131,7 @@ namespace GarisKomando
         string WhyOff()
         {
             if (OzUeHooks.Active || OzUnitEditor.IsPlayground(SceneManager.GetActiveScene())) return "the Unit editor";
-            if (PlayerPrefs.GetInt("oz_zod_exact", 0) != 0 && !(game && game.IsMayhem)) return "'Zod exact'";   // 1.4 MAYHEM (lead, 5 Nov): the player chose the fog: MAYHEM keeps it in 'Zod exact' too
+            if (PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) != 0 && !(game && game.IsMayhem)) return "'Classic mode'";   // 1.4 MAYHEM (lead, 5 Nov): the player chose the fog: MAYHEM keeps it in 'Classic mode' too
             if (!game || game.blueBot == game.redBot) return "no human side (a computer match)";
             if (forceSession < 0) return "switched off on the testing panel";
             if (forceSession == 0 && !game.IsMayhem) return "not MAYHEM (the fog of war is MAYHEM's: HARD + the fog)";

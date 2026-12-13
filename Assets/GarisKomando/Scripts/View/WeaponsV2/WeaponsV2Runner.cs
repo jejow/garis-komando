@@ -9,14 +9,14 @@ namespace GarisKomando
 {
     /// <summary>
     /// BS01TypeKit (85) posed the gun, so every bolt, tracer, laser bolt, crack and rocket leaves the drawn muzzle socket and every
-    /// back-blast the drawn tube's BackBlast socket. CombatView still decides WHEN (Zod's client fire clock on the sim's rolls, the
+    /// back-blast the drawn tube's BackBlast socket. CombatView still decides WHEN (base client fire clock on the sim's rolls, the
     /// <list type="bullet">
     /// <item>
     /// bolt1-4) from the real muzzle, the metal ping on vehicles, a small rifle kick.</item>
     /// <item>PSYCHO: a heavy machine gun. MG bursts (WeaponsV2Logic.MgBurst) with a tracer, a muzzle flash, a brass casing and a kick on
     /// EVERY round, sitting on the round onsets of the burst clip being heard; strobing muzzle light, impacts per round (sparks on
     /// hits, dust / splashes on misses, ricochets on armour).</item>
-    /// <item>LASER: Z's moving laser dashes (elaser.cpp: 2 m dash at 300 px/s) as a Star Wars double tap: two 1.7 m HDR green bolts with
+    /// <item>LASER: the base moving laser dashes (2 m dash at 300 px/s) as a Star Wars double tap: two 1.7 m HDR green bolts with
     /// white cores that bloom by day and night, a green muzzle glow + light, and a zap where they hit: green-white sparks, jagged
     /// </item>
     /// <item>SNIPER: aims deliberately (laser sight on the target + a scope glint for 0.6 s+ before each aimed shot, WeaponsV2Logic.
@@ -39,7 +39,7 @@ namespace GarisKomando
         /// 0.42 = a crisper, less flame-like beam. The white-cored bolt itself (0.13 m wide, 1.7 m long) is as before.</summary>
         public const float LaserSleeveWidth = 0.42f;
         public static float SniperTracerMps = CombatView.ZodBulletMps;
-        public static float MgTracerMul = 1f;            // x Zod's 37.5 m/s (ebullet.cpp:7)
+        public static float MgTracerMul = 1f;            // x Zod's 37.5 m/s
         public static readonly Color LaserCore = new Color(0.62f, 1f, 0.55f), LaserGlow = new Color(0.16f, 1f, 0.22f), LaserLight = new Color(0.35f, 1f, 0.4f);
         public static readonly Color MgTracer = new Color(1f, 0.86f, 0.42f), MgSleeve = new Color(1f, 0.55f, 0.18f);
         public static readonly Color SightRed = new Color(1f, 0.12f, 0.08f), GlintWhite = new Color(0.85f, 0.95f, 1f), SniperTrail = new Color(1f, 0.96f, 0.86f);
@@ -541,7 +541,7 @@ namespace GarisKomando
                 z.EmitChannel(Ch("wv2_casing", "m12_metal"), port, v, Random.Range(1.8f, 2.6f), 0.26f * s, Color.white, 1f);
                 Casings++;
             }
-            // jolt that restarts from 0 on each call) only on every 2nd round, ~6 / s = the live Zod client cadence it had before: at
+            // jolt that restarts from 0 on each call) only on every 2nd round, ~6 / s = the live base client cadence it had before: at
             // 11.5 / s the whole robot, feet included, sawtoothed 3 cm at 12 Hz (a skating shiver the legs gate would flag)
             if (r.robot && r.view) { if ((r.round & 1) == 1) r.view.OnFire(); if (r.pose) r.pose.OnRound(1.8f, 0f); }
             hits.Add(Anc(new Hit { at = now + life, pos = to, dir = sd, kind = HitKind.Mg, target = hit && t != null ? t.Id : -1, shooter = r.id, hit = hit, surf = SurfaceOf(t, hit, to, z) }));

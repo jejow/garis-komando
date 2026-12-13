@@ -4,18 +4,17 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Buildings (zbuilding.cpp, bfort/brobot/bvehicle/brepair/bradar/bbridge.cpp): zone link, production state machine with
-    /// Zod's build-time formula, LIFO queue and endless repeat, stored cannons, rally points, the repair station's 5 s swap,
-    /// anchor points; and the three unit waypoints that use them: CRANE_REPAIR (zobject.cpp:2915-3091), UNIT_REPAIR
-    /// (:3093-3283) and ENTER_FORT (:2774-2913).
+    /// Buildings track their zone, production queue, stored cannons, rally points and repair anchors.
+    /// A repair station swaps units after five seconds. CRANE_REPAIR, UNIT_REPAIR and ENTER_FORT
+    /// use the anchors to guide units to the correct building.
     /// </summary>
     public partial class ZObject
     {
-        // ---- zone (connected_zone = first zone containing the top-left, zserver.cpp:802)
+        // ---- zone (connected_zone = first zone containing the top-left)
         public int ZoneIndex = -1;
-        public readonly List<ZObject> LinkedObjects = new List<ZObject>();   // flags: the buildings of their zone (oflag.cpp:72-99)
+        public readonly List<ZObject> LinkedObjects = new List<ZObject>();   // flags: the buildings of their zone
 
-        // ---- production (zbuilding.h:78-87)
+        // ---- production
         public int Level;                                    // blevel 0..5
         /// <summary>The level the build list is read at: blevel + the owner's difficulty bonus (ZWorld.TechBonus, 0 = Zod).</summary>
         public int BuildLevel => System.Math.Min(5, Level + (World != null && (int)Owner >= 0 && (int)Owner < 3 ? World.TechBonus[(int)Owner] : 0));
@@ -34,7 +33,7 @@ namespace GarisKomando.Sim
         public readonly List<ZWaypoint> RallyPoints = new List<ZWaypoint>();
         public const int MAX_QUEUE_ITEMS = 5, MAX_STORED_CANNONS = 4;
 
-        // ---- repair station (brepair.cpp)
+        // ---- repair station
         public bool RepairingUnit; public double RepairTime;
         public string RepairType, RepairDriverType; public readonly List<int> RepairDrivers = new List<int>();
         public readonly List<ZWaypoint> RepairWaypoints = new List<ZWaypoint>();
@@ -78,7 +77,7 @@ namespace GarisKomando.Sim
             }
             return false;
         }
-        /// <summary>GetCraneEntrance (two for bridges) and GetCraneCenter (brobot.cpp:477-489 ... bbridge.cpp:454-481).</summary>
+        /// <summary>GetCraneEntrance (two for bridges) and GetCraneCenter (... simulation).</summary>
         public bool GetCraneEntrance(out int x, out int y, out int x2, out int y2)
         {
             x = y = x2 = y2 = 0; int h = HeightPix, w = WidthPix;
@@ -107,20 +106,20 @@ namespace GarisKomando.Sim
             }
             return false;
         }
-        public bool GetRepairEntrance(out int x, out int y) { x = LocX + 32; y = LocY + 96; return Type == "repair"; }   // brepair.cpp:459-471
+        public bool GetRepairEntrance(out int x, out int y) { x = LocX + 32; y = LocY + 96; return Type == "repair"; }   // simulation
         public bool GetRepairCenter(out int x, out int y) { x = LocX + 32; y = LocY + 32; return Type == "repair"; }
 
         // ------------------------------------------------------------------ rules
-        public bool CanEnterFort(Team team) => IsFort && team != Owner && !Destroyed;                     // bfort.cpp:483-489
-        public bool CanBeRepairedByCrane(Team team) =>                                                     // zobject.cpp:4494-4504
+        public bool CanEnterFort(Team team) => IsFort && team != Owner && !Destroyed;                     // simulation
+        public bool CanBeRepairedByCrane(Team team) =>                                                     // simulation
             Kind == ZKind.Building && !IsFort &&
             (Destroyed ? ZWorld.CraneAnyRuinDeviation || Owner == Team.Neutral || team == Owner            // DV74: a destroyed building / bridge in any zone (Zod: own or neutral)
                        : (Owner == Team.Neutral || team == Owner) && ZWorld.CraneFixDeviation && Health < MaxHealth && GetCraneCenter(out _, out _));   // DV61: a damaged standing one too (own or neutral)
-        public bool CanBeRepaired() => Kind == ZKind.Vehicle && !Destroyed && Health < MaxHealth;        // zvehicle.cpp:170-176
-        public bool CanRepairUnit(Team team) => Type == "repair" && Owner != Team.Neutral && team == Owner && !Destroyed;   // brepair.cpp:473-480
+        public bool CanBeRepaired() => Kind == ZKind.Vehicle && !Destroyed && Health < MaxHealth;        // simulation
+        public bool CanRepairUnit(Team team) => Type == "repair" && Owner != Team.Neutral && team == Owner && !Destroyed;   // simulation
 
-        // ------------------------------------------------------------------ production (zbuilding.cpp)
-        /// <summary>zbuilding.cpp:633-667: T = base * (1 - 0.5 z) * (1 + 1.25 (1 - hp/max)), from the ORIGINAL start time.</summary>
+        // ------------------------------------------------------------------ production
+        /// <summary>simulation: T = base * (1 - 0.5 z) * (1 + 1.25 (1 - hp/max)), from the ORIGINAL start time.</summary>
         public double BuildTimeModified(int baseSeconds)
         {
             double z = Math.Max(0, Math.Min(1, ZoneOwnage));
@@ -135,7 +134,7 @@ namespace GarisKomando.Sim
             if (!IsProducer || CurUnit == null) return;
             BFinal = BInit + BuildTimeModified(World.S.Unit(CurUnit)?.build_time ?? 0);
         }
-        /// <summary>zbuilding.cpp:621-631: only when the fraction really changed.</summary>
+        /// <summary>simulation: only when the fraction really changed.</summary>
         public void ResetBuildTime(double zoneOwnage)
         {
             if (zoneOwnage == ZoneOwnage) return;
@@ -143,7 +142,7 @@ namespace GarisKomando.Sim
             RecalcBuildTime();
         }
 
-        /// <summary>zbuilding.cpp:115-144 SetBuildingProduction (no destroyed check in Zod; DV155: a destroyed building takes none).</summary>
+        /// <summary>simulation SetBuildingProduction (no destroyed check in Zod; DV155: a destroyed building takes none).</summary>
         public bool SetBuildingProduction(string unit)
         {
             if (Owner == Team.Neutral || !IsProducer || unit == null) return false;
@@ -156,7 +155,7 @@ namespace GarisKomando.Sim
             if (Queue.Count == 0 && !ZWorld.FifoQueueDeviation) Queue.Add(unit);                           // the repeat copy (Zod; DV21 repeats by flag)
             return true;
         }
-        /// <summary>zbuilding.cpp:146-168: new entries go to the FRONT (built next, LIFO).</summary>
+        /// <summary>simulation: new entries go to the FRONT (built next, LIFO).</summary>
         public bool AddBuildingQueue(string unit, bool pushToFront = true)
         {
             if (Owner == Team.Neutral || !IsProducer || Queue.Count >= MAX_QUEUE_ITEMS) return false;
@@ -166,24 +165,24 @@ namespace GarisKomando.Sim
             if (pushToFront && !ZWorld.FifoQueueDeviation) Queue.Insert(0, unit); else Queue.Add(unit);   // DV21: first in, first out
             return true;
         }
-        public bool CancelBuildingQueue(int i, string unit)                                                // zbuilding.cpp:170-189
+        public bool CancelBuildingQueue(int i, string unit)                                                // simulation
         {
             if (i < 0 || i >= Queue.Count || Queue[i] != unit) return false;
             Queue.RemoveAt(i); return true;
         }
-        public void StopBuildingProduction(bool clearQueue = true)                                         // zbuilding.cpp:275-287
+        public void StopBuildingProduction(bool clearQueue = true)                                         // simulation
         {
             Building = false; CurUnit = null;
             if (clearQueue) Queue.Clear();
         }
-        /// <summary>zbuilding.cpp:100-113: an idle building starts build-list entry 0.</summary>
+        /// <summary>simulation: an idle building starts build-list entry 0.</summary>
         public bool SetBuildingDefaultProduction()
         {
             if (!IsProducer || Building || CurUnit != null) return false;
             var list = ZBuildLists.For(Type, BuildLevel);
             return list.Count > 0 && SetBuildingProduction(list[0]);
         }
-        /// <summary>zbuilding.cpp:477-506: pop the front item and start it (it repeats when it was the last one).</summary>
+        /// <summary>simulation: pop the front item and start it (it repeats when it was the last one).</summary>
         public void ResetProduction()
         {
             if (ZWorld.FifoQueueDeviation)
@@ -206,7 +205,7 @@ namespace GarisKomando.Sim
         public double ProductionProgress => !Building || BFinal <= BInit ? 0 : Math.Max(0, Math.Min(1, (World.Time - BInit) / (BFinal - BInit)));
         public double ProductionTimeLeft => Building ? Math.Max(0, BFinal - World.Time) : 0;
 
-        /// <summary>Building part of ProcessServer: BuildUnit (zbuilding.cpp:401-416) and RepairUnit (brepair.cpp:548-563).</summary>
+        /// <summary>Building part of ProcessServer: BuildUnit  and RepairUnit.</summary>
         void ProcessBuilding(double time)
         {
             BuildUnitType = null; RepairUnitReady = false;
@@ -218,7 +217,7 @@ namespace GarisKomando.Sim
             if (IsFort) { ProcessFortGun(time); FortDefenderStep(time); }                                  // DV7 fort gun (GarisKomando); fort_defender_v1 DV41 roof defender
         }
 
-        /// <summary>brepair.cpp:487-512 SetRepairUnit: store the vehicle and start the flat 5 s.</summary>
+        /// <summary>simulation SetRepairUnit: store the vehicle and start the flat 5 s.</summary>
         public bool SetRepairUnit(ZObject unit)
         {
             if (unit == null || RepairingUnit || !CanRepairUnit(unit.Owner)) return false;
@@ -234,7 +233,7 @@ namespace GarisKomando.Sim
         }
 
         // ------------------------------------------------------------------ unit waypoints that use buildings
-        /// <summary>zobject.cpp:2774-2913: path to the gate, walk inside (fort destroyed), walk back out.</summary>
+        /// <summary>simulation: path to the gate, walk inside (fort destroyed), walk back out.</summary>
         void ProcessEnterFortWP(double dt, bool isNew)
         {
             var wp = Waypoints[0];
@@ -279,7 +278,7 @@ namespace GarisKomando.Sim
         /// <summary>DV61 proof counter: damaged-building mends started.</summary>
         public static int CraneFixes;
 
-        /// <summary>zobject.cpp:2915-3091: path to the (nearest) crane entrance, drive to the centre, drive back out, repair.</summary>
+        /// <summary>simulation: path to the (nearest) crane entrance, drive to the centre, drive back out, repair.</summary>
         void ProcessCraneRepairWP(double dt, bool isNew)
         {
             var wp = Waypoints[0];
@@ -337,7 +336,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>zobject.cpp:3093-3283: path to the entrance, wait while the station is busy, drive in (the server swaps
+        /// <summary>simulation: path to the entrance, wait while the station is busy, drive in (the server swaps
         /// the vehicle for a fresh copy after 5 s), or back out if the station can't take us any more.</summary>
         void ProcessUnitRepairWP(double dt, bool isNew)
         {

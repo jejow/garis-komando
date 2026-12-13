@@ -44,7 +44,7 @@ namespace GarisKomando.EditorTools
             if (!EditorApplication.isPlaying) { Debug.LogWarning(Tag + " enter Play mode first (a running level)"); return; }
             var g = ZGame.I; var w = g ? g.World : null; var rts = Object.FindFirstObjectByType<RtsCamera>();
             string no = w == null ? "no level is running" : !rts ? "no game camera" : g.paused ? "the game is paused: close the menu first" :
-                        !ZWorld.JeepChargeDeviation ? "the rule is off ('Zod exact' or the run-over option off)" :
+                        !ZWorld.JeepChargeDeviation ? "the rule is off ('Classic mode' or the run-over option off)" :
                         w.Time < ZWorld.CalmStartSec + 1 ? "the level's first 20 s (calm start): try again in a few seconds" : null;
             if (no != null) { Report = Tag + " NOT RUN: " + no; Debug.LogError(Report); return; }
             Team me = g.player == Team.Neutral ? Team.Red : g.player;                                   // K322: the player's side (with the computer player out of the session the first selectable object of a 'human' side was Blue's)

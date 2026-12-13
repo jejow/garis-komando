@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 namespace GarisKomando
 {
     /// <summary>
-    /// Level 16: the animals of the small huts on stilts (16: the robots' shuttle stands in the place of one, the robots' start camp took another). The huts are Z's hut-animal houses (Zod ahutanimal.cpp: on the jungle
+    /// Level 16: the animals of the small huts on stilts (16: the robots' shuttle stands in the place of one, the robots' start camp took another). The huts are the base hut-animal houses (Zod simulation on the jungle
     /// planet an ostrich, a rat or a turtle; 3 to 5 come out of a hut, walk and look round within 7 tiles and go home again). The game
     /// has none of those models; the desert's hares do the same from their burrows (DesertCritters), so the jungle huts get the
     /// game's own hare model in a darker jungle-brown coat and the hares' own ways and sounds:

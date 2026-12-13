@@ -172,9 +172,9 @@ namespace GarisKomando
             md.AppendLine($"# Small arms against robots (DV212), Play check ({System.DateTime.Now:yyyy-MM-dd HH:mm}), level {G.level}").AppendLine();
             try
             {
-                if (!was) Row("switch", false, "DV212 is OFF as the game set it (the game turns it on at every start; 'Zod exact'?): the ON fights below turn it on for the fight");
-                md.AppendLine($"switches as the game set them: DV212 {(was ? "on" : "off")}, part 2 (the Z idea) {(ZWorld.SmallArmsZ95Deviation ? "ON (it must be off)" : "off")}, DV78 rifle pair {(ZWorld.RiflePairDeviation ? "on" : "off")}; the player {me}").AppendLine();
-                if (ZWorld.SmallArmsZ95Deviation) Row("part 2", false, "SmallArmsZ95Deviation is ON: it must stay off until the owner says yes");
+                if (!was) Row("switch", false, "DV212 is OFF as the game set it (the game turns it on at every start; 'Classic mode'?): the ON fights below turn it on for the fight");
+                md.AppendLine($"switches as the game set them: DV212 {(was ? "on" : "off")}, part 2 (alternate rules) {(ZWorld.SmallArmsAlternateDeviation ? "ON (it must be off)" : "off")}, DV78 rifle pair {(ZWorld.RiflePairDeviation ? "on" : "off")}; the player {me}").AppendLine();
+                if (ZWorld.SmallArmsAlternateDeviation) Row("part 2", false, "SmallArmsAlternateDeviation is ON during a standard rules check");
                 G.gameSpeed = 1f;
                 ZWorld.AfterTickHook = Tick;
                 foreach (var (name, a, an, b, bn) in new[] { ("GRUNT DUEL", "grunt", 1, "grunt", 1), ("PSYCHO v GRUNT", "psycho", 3, "grunt", 3) })

@@ -7,7 +7,7 @@ namespace GarisKomando
     /// <summary>
     /// Intact until 50 % HP, then the broken stump with a dust puff and a few chunks; at 0 HP (Zod
     /// removes the rock) the biome's 8-chunk set flies (no rubble heap: only a scorch and a few loose stones that fade) with real physics, bounces,
-    /// settles, freezes and sinks away. Rocks take explosive damage only (orock.cpp), so every stage change is a blast.
+    /// settles, freezes and sinks away. Rocks take explosive damage only, so every stage change is a blast.
     /// </summary>
     public partial class RockPillar : MonoBehaviour                                      // 1.4 speed-up 4: + View/RockPillar.ViewScans.cs (its registry)
     {

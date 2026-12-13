@@ -12,7 +12,7 @@ namespace GarisKomando.EditorTools
 {
     /// <summary>
     /// vehicles_nb_v1, deviations DV30 (heavy tank twin barrels) and DV31 (crane driver shoots back), Sim/ZObject.VehiclesNb.cs.
-    /// Measured headless in the same sim the parity rows use, once with the switch on and once Zod exact:
+    /// Measured headless in the same sim the parity rows use, once with the switch on and once Classic mode:
     ///  * DevHeavyPair: a heavy tank against an unkillable, harmless light tank 6 tiles away on the empty L02 test map for
     ///    HeavyCycles cycles: shells per cycle, the one-two gap, the damage each shell carries (MissileExploded.value) and their
     ///    sum per cycle against Zod's Damage, the cycle length, and the hull damage the target really took per cycle.
@@ -77,7 +77,7 @@ namespace GarisKomando.EditorTools
         static Deviation DevHeavyPair(Func<string, int, int> getInt)
         {
             var on = HeavyPairProbe(true); var off = HeavyPairProbe(false);
-            bool pref = getInt("oz_heavy_pair", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_heavy_pair", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             double tick = ZConst.TICK + 1e-6;
             bool ok = on.cycles >= HeavyCycles - 1 && on.shells >= 2 * on.cycles && Math.Abs(on.gap - ZWorld.HeavyPairGap) <= tick && on.gapMax <= ZWorld.HeavyPairGap + tick
                       && on.pairSumOk >= on.cycles - 1 && on.firstDmg + on.secondDmg == on.zodDamage && Math.Abs(on.cycle - off.cycle) <= tick
@@ -87,10 +87,10 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV30", change = "Heavy tank fires its two barrels one-two (half of Zod's damage each)",
-                zod = $"one shell of Damage = {off.zodDamage} HP every attack_speed (zobject.cpp:2102-2213; heavy 4.088 s), splash 50 px, 135 px/s",
+                zod = $"one shell of Damage = {off.zodDamage} HP every attack_speed (heavy 4.088 s), splash 50 px, 135 px/s",
                 gariskomando = $"the cycle's shell carries floor(Damage / 2), a second shell with the rest leaves ZWorld.HeavyPairGap = {ZWorld.HeavyPairGap:0.00} s later with Zod's lead, scatter, speed and splash; the pair sums to Zod's Damage exactly; cycle, range and dodge unchanged",
-                measured = $"L02 test map, heavy vs a harmless light tank 6 tiles away, {on.cycles} cycles: DV30 {on.shells} shells, gap {S(on.gap)} (max {S(on.gapMax)}), shells carry {on.firstDmg} + {on.secondDmg} = {on.firstDmg + on.secondDmg} HP (pairs summing to Zod's {on.zodDamage}: {on.pairSumOk}/{on.cycles}), cycle {S(on.cycle)}, hull damage {on.hullPerCycle:0} HP per cycle; Zod exact {off.shells} shells, {off.firstDmg} HP each, cycle {S(off.cycle)}, hull damage {off.hullPerCycle:0} HP per cycle",
-                toggle = $"PlayerPrefs oz_heavy_pair = {(getInt("oz_heavy_pair", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Heavy Tank Twin Barrels; off in 'Zod exact' (oz_zod_exact = 1) and in the parity report's and the aim parity check's measurements",
+                measured = $"L02 test map, heavy vs a harmless light tank 6 tiles away, {on.cycles} cycles: DV30 {on.shells} shells, gap {S(on.gap)} (max {S(on.gapMax)}), shells carry {on.firstDmg} + {on.secondDmg} = {on.firstDmg + on.secondDmg} HP (pairs summing to Zod's {on.zodDamage}: {on.pairSumOk}/{on.cycles}), cycle {S(on.cycle)}, hull damage {on.hullPerCycle:0} HP per cycle; Classic mode {off.shells} shells, {off.firstDmg} HP each, cycle {S(off.cycle)}, hull damage {off.hullPerCycle:0} HP per cycle",
+                toggle = $"PlayerPrefs oz_heavy_pair = {(getInt("oz_heavy_pair", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Heavy Tank Twin Barrels; off in 'Classic mode' and in the parity report's and the aim parity check's measurements",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }
@@ -135,19 +135,19 @@ namespace GarisKomando.EditorTools
         static Deviation DevCraneGun(Func<string, int, int> getInt)
         {
             var on = CraneGunProbe(true); var off = CraneGunProbe(false);
-            bool pref = getInt("oz_crane_gun", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_crane_gun", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             double tick = ZConst.TICK + 1e-6, rate = on.shots > 0 ? (double)on.hits / on.shots : 0;
-            bool ok = on.shots >= 40 && on.wrongTarget == 0 && Math.Abs(on.cycle - on.zodCycle) <= 2 * tick && Math.Abs(on.dmgPerHit - on.zodDmg) < 1e-6   // cycle: Zod's own tick quantisation (0.5 s -> 0.51)
+            bool ok = on.shots >= 40 && on.wrongTarget == 0 && Math.Abs(on.cycle - on.zodCycle) <= 2 * tick && Math.Abs(on.dmgPerHit - on.zodDmg) < 1e-6   // cycle: base own tick quantisation (0.5 s -> 0.51)
                       && Math.Abs(rate - on.zodChance) <= 0.12 && on.firstAfter >= ZWorld.CraneGunPopSeconds - tick && on.firstAfter <= ZWorld.CraneGunPopSeconds + 0.5 + 2 * tick
                       && on.waypoints == 0 && off.shots == 0 && off.waypoints == 0;
             string S(double s) => s < 0 ? "never" : s.ToString("0.00", CultureInfo.InvariantCulture) + " s";
             return new Deviation
             {
                 id = "DV31", change = "Crane driver pops out of the cab hatch and shoots back at units attacking the crane",
-                zod = "the crane has no weapon (attack_damage 0: never CanAttack, never engages or agros, cvehicle crane.cpp)",
+                zod = "the crane has no weapon (attack_damage 0: never CanAttack, never engages or agros, cvehicle simulation)",
                 gariskomando = $"a crewed crane picks, every 0.5 s, the first enemy unit ATTACKING it (its attack target or an Attack / Agro waypoint on it) in rifle range with a clear line; the driver pops out (ZWorld.CraneGunPopSeconds = {ZWorld.CraneGunPopSeconds:0.0} s) and fires the grunt's rifle ({on.zodDmg} HP, {on.zodChance:0%}, {on.zodCycle:0.0##} s, 120 px; no snipe), stays up {ZWorld.CraneGunLinger:0.0} s after his last shot; the crane keeps its orders, never agros, CanAttack() stays false",
-                measured = $"L02 test map, crane attacked by a grunt 5 tiles away (a harmless grunt also in range): DV31 {on.shots} shots in 40 s, all at the attacker ({on.wrongTarget} at others), first {S(on.firstAfter)} after the attack began, cycle {S(on.cycle)}, hits {rate:0%}, {on.dmgPerHit:0.#} HP per hit, crane waypoints {on.waypoints}; Zod exact {off.shots} shots, waypoints {off.waypoints}",
-                toggle = $"PlayerPrefs oz_crane_gun = {(getInt("oz_crane_gun", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Crane Driver Shoots Back; off in 'Zod exact' (oz_zod_exact = 1) and in the parity report's measurements",
+                measured = $"L02 test map, crane attacked by a grunt 5 tiles away (a harmless grunt also in range): DV31 {on.shots} shots in 40 s, all at the attacker ({on.wrongTarget} at others), first {S(on.firstAfter)} after the attack began, cycle {S(on.cycle)}, hits {rate:0%}, {on.dmgPerHit:0.#} HP per hit, crane waypoints {on.waypoints}; Classic mode {off.shots} shots, waypoints {off.waypoints}",
+                toggle = $"PlayerPrefs oz_crane_gun = {(getInt("oz_crane_gun", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Crane Driver Shoots Back; off in 'Classic mode' and in the parity report's measurements",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }
@@ -162,7 +162,7 @@ namespace GarisKomando.EditorTools
             bool on = PlayerPrefs.GetInt("oz_heavy_pair", 1) != 1;
             PlayerPrefs.SetInt("oz_heavy_pair", on ? 1 : 0); PlayerPrefs.Save();
             Debug.Log($"GarisKomando heavy tank twin barrels (deviation DV30) from the next Play: {(on ? "ON: left then right barrel, half of Zod's damage each" : "OFF: Zod's one shell of full damage")}" +
-                      (PlayerPrefs.GetInt("oz_zod_exact", 0) == 1 ? " (still off while 'Zod exact' oz_zod_exact = 1)" : ""));
+                      (PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 1 ? " (still off while 'Classic mode' is on)" : ""));
         }
         [MenuItem(HeavyPairMenu, true)]
         static bool ToggleHeavyPairCheck() { Menu.SetChecked(HeavyPairMenu, PlayerPrefs.GetInt("oz_heavy_pair", 1) == 1); return true; }
@@ -173,7 +173,7 @@ namespace GarisKomando.EditorTools
             bool on = PlayerPrefs.GetInt("oz_crane_gun", 1) != 1;
             PlayerPrefs.SetInt("oz_crane_gun", on ? 1 : 0); PlayerPrefs.Save();
             Debug.Log($"GarisKomando crane driver shoots back (deviation DV31) from the next Play: {(on ? "ON" : "OFF: Zod's crane has no weapon")}" +
-                      (PlayerPrefs.GetInt("oz_zod_exact", 0) == 1 ? " (still off while 'Zod exact' oz_zod_exact = 1)" : ""));
+                      (PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 1 ? " (still off while 'Classic mode' is on)" : ""));
         }
         [MenuItem(CraneGunMenu, true)]
         static bool ToggleCraneGunCheck() { Menu.SetChecked(CraneGunMenu, PlayerPrefs.GetInt("oz_crane_gun", 1) == 1); return true; }

@@ -11,7 +11,7 @@ namespace GarisKomando
     ///    a single-mesh imported model (APC, crane, cannon bases) uses the fragments GarisKomando/Deaths/Bake Wreck Fragments cut once in the
     ///    editor (bins: x halves x z halves x 3 height layers), so the break works in players too;
     ///  * each piece a rigid body (box collider on the debris layer, mass = volume x 5 clamped .8-160 like pieceFrom, x 10),
-    ///    launch = destroy():156-164: away from the centre x 5.8 x (.24 + .92 / (1 + d / reach)), up 3.8 + i%3 x .65 + 1.5,
+    ///    Pieces fly away from the centre x 5.8 x (.24 + .92 / (1 + d / reach)), up 3.8 + i%3 x .65 + 1.5,
     ///    barrels / turrets / launchers / pods +8 up and +-2.4 sideways, spin (sin a 4.3, 1.4 cos a, -cos a 4.3), friction .9,
     ///    restitution .12, damping .28 / .95; a cook-off throws at 55 %;
     ///  * the three heaviest pieces keep burning for 3.5-6 s (fire, light, then smoke), first contacts clank (dst_debris_metal,

@@ -3,7 +3,7 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// GarisKomando 1.5 deviation DV182 "the MAMMOTH RAM" (kit mammoth_ram, on top of DV180 the Mammoth, Sim/ZBigTanks.cs). Z has no ram; every number is
+    /// GarisKomando 1.5 deviation DV182 "the MAMMOTH RAM" (kit mammoth_ram, on top of DV180 the Mammoth, Sim/ZBigTanks.cs). The base game has no ram; every number is
     /// GarisKomando's. The Mammoth's front carries spikes: when an ENEMY vehicle is close in front of its hull it rams it by itself.
     /// <para>WHO: a crewed Mammoth of any team (player or computer) with its switch on, moving or standing, not stunned, not on HOLD POSITION, not
     /// leaving a building, not in a fort door, not mid way through an entry, repair, crane job, factory exit, lava walk or step aside (its first
@@ -36,7 +36,7 @@ namespace GarisKomando.Sim
     /// <para>Deterministic: whole numbers only in every decision (squared distances, integer dot / cross products, the heading as whole
     /// numbers x 1024, tick counts), object order, no random draw, no clock. The one double is the heading's length once per look (Math.Sqrt,
     /// exact in IEEE) and the boost factor handed to Zod's own RunSpeed. Switch <see cref="ZWorld.MammothRamDeviation"/>: View/ZGame.cs on at every
-    /// start (off in 'Zod exact'); headless default off; the parity report and the counted checks hold it off; it also needs DV180's own switch.
+    /// start (off in 'Classic mode'); headless default off; the parity report and the counted checks hold it off; it also needs DV180's own switch.
     /// Off: not one field of any unit changes.</para>
     /// </summary>
     public partial class ZObject
@@ -374,7 +374,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV182 the MAMMOTH RAM (Sim/ZObject.MammothRam.cs). ZGame turns it on at every start (off in 'Zod exact'); headless default off.</summary>
+        /// <summary>DV182 the MAMMOTH RAM (Sim/ZObject.MammothRam.cs). ZGame turns it on at every start (off in 'Classic mode'); headless default off.</summary>
         public static bool MammothRamDeviation = false;
         /// <summary>The ram's own waypoint (a MOVE in front of the order, never the player's).</summary>
         public const int RefRam = -182;

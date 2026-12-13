@@ -3,14 +3,14 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Zod (brepair.cpp:487-563, zserver.cpp:1350-1373 / 1496-1571): the vehicle drives to the station centre, is deleted, and 5 s later a
+    /// Zod (/ 1496-1571): the vehicle drives to the station centre, is deleted, and 5 s later a
     /// fresh full-health copy is created there and force-moves out. With DV62 the same trip (entrance, wait while the bay is taken, drive in
     /// to the centre) ends ON the pad: the vehicle stays in the world (it can be shot and its passive engage still fires), the station heals
     /// it in ticks of 0.25 s, from its health at arrival to full in Zod's 5 s (hits taken on the pad add time), then it drives back out to
     /// the entrance. A human player's order while it stands on the pad calls it off at once (it drives out first, then follows the order);
     /// after a full repair a human team's vehicle drives back to where it was when the repair trip began, unless more orders are queued.
     /// The CPU's vehicles keep Zod's flow otherwise (its orders queue behind the repair, no automatic return). Deterministic: sim ticks
-    /// only, no RNG. OFF (PlayerPrefs oz_repair_pad 0 or 'Zod exact') = Zod's swap.
+    /// only, no RNG. OFF (PlayerPrefs oz_repair_pad 0 or 'Classic mode') = Zod's swap.
     /// </summary>
     public partial class ZObject
     {
@@ -161,13 +161,13 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>
-        /// OFF = Zod's 5 s swap. PlayerPrefs oz_repair_pad, oz_zod_exact.</summary>
+        /// OFF = Zod's 5 s swap. PlayerPrefs oz_repair_pad, ClassicRulesKey.</summary>
         public static bool RepairInPlaceDeviation = true;
         /// <summary>DV62: game seconds from the arrival health to full (Zod's flat repair time) and the heal tick.</summary>
         public const double RepairPadSeconds = 5.0, RepairPadTick = 0.25;
         /// <summary>DV77: a vehicle fires out of its repair bay on its whole way in and out, not only while it stands on the pad or
         /// drives off it: the sight line leaves the station's own walls out from the moment the vehicle drives in. The repair and its
-        /// time are untouched. OFF = DV62 alone. Needs DV62 and DV23; off in 'Zod exact'.</summary>
+        /// time are untouched. OFF = DV62 alone. Needs DV62 and DV23; off in 'Classic mode'.</summary>
         public static bool RepairBayFireDeviation = false;
     }
 }

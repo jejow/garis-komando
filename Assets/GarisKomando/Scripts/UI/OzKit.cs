@@ -77,7 +77,7 @@ namespace GarisKomando
         public static int Cut(string size) => size == "lg" ? 12 : size == "md" ? 10 : 8;
 
         /// <summary>
-        /// Dress a panel root (already sized, in canvas units) as an GarisKomando plate (guide 4.1): hard shadow, 9-sliced body,
+        /// Dress a panel root (already sized, in canvas units) as a GarisKomando plate (guide 4.1): hard shadow, 9-sliced body,
         /// optional olive header band (height = header u), amber / alert tab, owner stripe and 4 rivets. The pieces are
         /// inserted as the first children, so the panel's own content keeps drawing on top. Returns the body Image.
         /// size = "lg" (chamfer 12), "md" (10), "sm" (8).

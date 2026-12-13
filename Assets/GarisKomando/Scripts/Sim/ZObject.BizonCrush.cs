@@ -4,7 +4,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// GarisKomando 1.5 deviation DV183 "the BIZON CRUSH" (kit bizon_crush, on top of DV181 the Bizon, Sim/ZBigTanks.cs, and DV182 the Mammoth's ram,
-    /// Sim/ZObject.MammothRam.cs, whose machinery it shares). Z has no crush; every number is GarisKomando's.
+    /// Sim/ZObject.MammothRam.cs, whose machinery it shares). The base game has no crush; every number is GarisKomando's.
     /// <para>WHO and WHEN: the same rules as the Mammoth's ram (a crewed Bizon of any team, the target close in the narrow arc in front of its hull,
     /// the way drivable, the nearest one, a short boost x <see cref="RamBoostPct"/> / 100, the order kept behind it, the cool-down after it).</para>
     /// <para>WHOM: an enemy crewed VEHICLE (any type, the Mammoth and the Bizon too) AND an enemy ground gun / turret (a cannon with its crew that
@@ -22,7 +22,7 @@ namespace GarisKomando.Sim
     /// roll-over at its own room (it is never driven through; the drive ends held, the target still dies by the 3 s rule) and is the next
     /// candidate after the cool-down.</para>
     /// <para>Deterministic: whole numbers only (squared distances, tick counts), object order, no random draw. Switch
-    /// <see cref="ZWorld.BizonCrushDeviation"/>: View/ZGame.cs on at every start (off in 'Zod exact'); headless default off; the parity report and
+    /// <see cref="ZWorld.BizonCrushDeviation"/>: View/ZGame.cs on at every start (off in 'Classic mode'); headless default off; the parity report and
     /// the counted checks hold it off; it also needs DV181's own switch. Off: not one field of any unit changes.</para>
     /// </summary>
     public partial class ZObject
@@ -125,7 +125,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV183 the BIZON CRUSH (Sim/ZObject.BizonCrush.cs). ZGame turns it on at every start (off in 'Zod exact'); headless default off.</summary>
+        /// <summary>DV183 the BIZON CRUSH (Sim/ZObject.BizonCrush.cs). ZGame turns it on at every start (off in 'Classic mode'); headless default off.</summary>
         public static bool BizonCrushDeviation = false;
 
         /// <summary>The parity report and the older counted checks: off while this lives.</summary>

@@ -83,7 +83,7 @@ namespace GarisKomando.EditorTools
             foreach (var m in mechs) W.SendWaypoints(Team.Red, m, new List<ZWaypoint> { new ZWaypoint { mode = WpMode.Attack, refId = jeep.Id, x = jeep.CenterX, y = jeep.CenterY } });
             if (!hooked) { hooked = true; EditorApplication.update += Respawn; }
             Debug.Log($"[OzMechHandGunAim] staged at tile ({tx},{ty}): red mech v1 #{mechs[0].Id} north, v2 #{mechs[1].Id} south, attacking the blue jeep #{jeep.Id} 7 tiles east; " +
-                      $"two lone blue grunts beside each gun at +25 / -10 deg (3 hits each, back 1.5 s after they fall); rule {(ZWorld.MechHandGunDeviation ? "ON" : "OFF ('Zod exact')")}; menu 21 for the counters");
+                      $"two lone blue grunts beside each gun at +25 / -10 deg (3 hits each, back 1.5 s after they fall); rule {(ZWorld.MechHandGunDeviation ? "ON" : "OFF ('Classic mode')")}; menu 21 for the counters");
         }
 
         /// <summary>A fallen robot of the stage stands up again on its spot 1.5 s (sim time) after it fell.</summary>

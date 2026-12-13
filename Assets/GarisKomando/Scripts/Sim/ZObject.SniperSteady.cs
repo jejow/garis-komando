@@ -6,9 +6,9 @@ namespace GarisKomando.Sim
     /// GarisKomando deviation DV120 "the sniper stands and fires" (Zod has no such rule; the model is DV83 for the Electrobot,
     /// ZObject.ElectroSteady.cs). Snipers already never step aside from a shell or a grenade (b49, ZObject.Calm.cs CalmStandsFirm).
     /// <para>What still made them walk about in a fight without anything to dodge: (1) a walking robot never fires and never takes a
-    /// new target (zobject.cpp:1615, ZObject.cs CheckPassiveEngage; snipers are not FiresOnMove): on an agro walk, a help walk (DV53) or
+    /// new target (ZObject.cs CheckPassiveEngage; snipers are not FiresOnMove): on an agro walk, a help walk (DV53) or
     /// the approach of an attack towards ONE enemy it walked on past every other enemy already in its 144 px; (2) an agro walk turns
-    /// back to where it began when its target leaves the leash (zobject.cpp:2233-2328): there and back; (3) every walk stopped at the
+    /// back to where it began when its target leaves the leash: there and back; (3) every walk stopped at the
     /// very edge of the range and every idle check (0.5 s) started a new one for an enemy just outside it (Zod's agro: range + 40 px),
     /// so the enemies' own small moves and each kill gave the next 3-20 px step: start, stop, start. Headshots (DV116) end fights about
     /// 1.7 times as fast, so these steps came 1.75 times as often, and the view turned each one into "get up, step, lie down"
@@ -31,7 +31,7 @@ namespace GarisKomando.Sim
     /// A move, a force move, entering, a fort entry, a grenade crate, a repair and every step aside of the spacing layer (also the one
     /// for a vehicle of its team) are never held.</para>
     /// Deterministic: sim state and object order only, no random draw. Switch ZWorld.SniperSteadyDeviation: View/ZGame.cs sets it at
-    /// every start (off in 'Zod exact'); off in headless worlds and in the counted checks unless they set it (OzV11Kit.GameSwitches).
+    /// every start (off in 'Classic mode'); off in headless worlds and in the counted checks unless they set it (OzV11Kit.GameSwitches).
     /// </summary>
     public partial class ZObject
     {
@@ -166,7 +166,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV120 switch (see ZObject.SniperSteady.cs). View/ZGame.cs sets it at every start (off in 'Zod exact'); headless
+        /// <summary>DV120 switch (see ZObject.SniperSteady.cs). View/ZGame.cs sets it at every start (off in 'Classic mode'); headless
         /// default off.</summary>
         public static bool SniperSteadyDeviation = false;
         /// <summary>DV120: a sniper's walk stops for an enemy (and an agro walk closes in on its own target) this many px inside its range

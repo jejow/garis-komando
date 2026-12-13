@@ -181,7 +181,7 @@ namespace GarisKomando
             block ??= new MaterialPropertyBlock();
             TeamReadability.EnsureGlobals();                                          // teamcolor_v2
             Color c = TeamColors.Paint(team).linear;
-            // Z's colours come from unlit 2D sprites; under 3D lighting the neutral 115 grey reads as charcoal, so the
+            // the base colours come from unlit 2D sprites; under 3D lighting the neutral 115 grey reads as charcoal, so the
             // neutral paint albedo is lifted to read as the same grey on screen (red/blue are saturated enough).
             if (team == Team.Neutral) { c *= 3.0f; c.a = 1; }   // x2.2 read khaki-brown under the warm key; toy-clean light warm grey
             c = FillPaint(c);                                                         // 1.5 vehicle_colour_fill: a vehicle's fill (TeamPaint.Fill.cs), else K389's ease (TeamPaint.Ease.cs; unchanged without one)

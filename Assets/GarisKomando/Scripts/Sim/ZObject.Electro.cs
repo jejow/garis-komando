@@ -6,7 +6,7 @@ namespace GarisKomando.Sim
     public enum ElectroPhase { Charged = 0, Windup = 1, Recharging = 2 }
 
     /// <summary>
-    /// Z had six robot types and no weapon that stuns (zobject.cpp:2102-2213 only removes health). The Electrobot is a
+    /// The base game had six robot types and no weapon that stuns (only removes health). The Electrobot is a
     /// seventh robot: squad of 1, the Tough's health (3378 HP), the Sniper's range (144 px), move 12 px/s (the Tough's), built after
     /// the Laser with the Laser's 179 s. Its tesla gatling is a direct hit (no missile, no splash, no hit roll: lightning never misses,
     /// but it needs Zod's engage rules and a clear line, DV23) of the Tough rocket's 1666 HP, on a tick-exact cycle: a 0.35 s windup,
@@ -22,8 +22,8 @@ namespace GarisKomando.Sim
     /// StunRefresh, StunPulse (value = whole seconds left), StunEnd (flag = ended early). Per-frame state: ElPhase, ElectroCharge01,
     /// Stunned, StunTicksLeft, LastZapHit.</para>
     /// Switches (static like the other deviations; ZGame sets them at every start): ZWorld.ElectrobotDeviation (build lists, PlayerPrefs
-    /// oz_electrobot), ZWorld.ElectrobotBotDeviation (DV46 CPU, ZBot.Electrobot.cs, oz_electrobot_cpu), both off in 'Zod exact'
-    /// (oz_zod_exact = 1) and in every Zod row of the parity report. With both off no Electrobot can exist and the sim is the previous
+    /// oz_electrobot), ZWorld.ElectrobotBotDeviation (DV46 CPU, ZBot.Electrobot.cs, oz_electrobot_cpu), both off in 'Classic mode'
+    /// (ClassicRulesKey = 1) and in every baseline row of the parity report. With both off no Electrobot can exist and the sim is the previous
     /// build bit for bit.
     /// </summary>
     public static class ZElectro
@@ -65,7 +65,7 @@ namespace GarisKomando.Sim
 
         public bool IsElectrobot => Kind == ZKind.Robot && Type == ZElectro.Type;
         /// <summary>This unit fires the tesla gatling: an Electrobot, or an APC whose crew weapon is his (Zod: the APC takes its crew's
-        /// weapon, vapc.cpp:266-342; D13).</summary>
+        /// weapon; D13).</summary>
         public bool IsElectroWeapon => IsElectrobot || (Kind == ZKind.Vehicle && Type == "apc" && Drivers.Count > 0 && CrewWeaponType == ZElectro.Type);
         /// <summary>D7: he enters vehicles and cannons only on a direct order (no idle auto-grab, the CPU never sends him).</summary>
         public bool NoAutoEnter => (ZWorld.ElectrobotNoAutoEnter && IsElectrobot) || HeroNoAutoBoard || IsEvilZod;   // KH (item 186): the heroes board only on the player's order too (Sim/ZHeroSquad.Kh.cs)
@@ -82,7 +82,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>ProcessServer, every tick before the stun hold: the recharge ends on its tick (ElectroReady); a windup whose target
-        /// was dropped (a robot that walks disengages, zobject.cpp:3519-3520) fizzles. One compare for every other object.</summary>
+        /// was dropped (a robot that walks disengages) fizzles. One compare for every other object.</summary>
         void ElectroTick()
         {
             if (elPhase == ElectroPhase.Charged) return;
@@ -215,7 +215,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>The stun ends (its tick, or early: owner change, deleted). The unit resumes its orders as a fresh start of the same
-        /// waypoint from where it stands (Zod's new-waypoint path, zobject.cpp:2709-2733), and the pathing layer's stuck clocks restart,
+        /// waypoint from where it stands (Zod's new-waypoint path), and the pathing layer's stuck clocks restart,
         /// so 15 s of standing never count as stuck, frozen or jammed.</summary>
         void EndStun(bool early)
         {
@@ -267,18 +267,18 @@ namespace GarisKomando.Sim
         public long TickIndex { get; private set; }
 
         /// <summary>DV45 (electrobot_v1): the Electrobot is in the fort / robot factory build lists (levels 4-5, after the Laser). OFF =
-        /// Zod's build lists (ZBuildLists), no Electrobot. PlayerPrefs oz_electrobot; off in 'Zod exact' and in the parity Zod rows.</summary>
+        /// base build lists (ZBuildLists), no Electrobot. PlayerPrefs oz_electrobot; off in 'Classic mode' and in the parity Zod rows.</summary>
         public static bool ElectrobotDeviation = true;
         /// <summary>DV46 (electrobot_v1): the CPU builds one Electrobot at a time (ZBot.Electrobot.cs). Needs DV45. PlayerPrefs
-        /// oz_electrobot_cpu; off in 'Zod exact'.</summary>
+        /// oz_electrobot_cpu; off in 'Classic mode'.</summary>
         public static bool ElectrobotBotDeviation = true;
         /// <summary>DV72: the CPU's Electrobot leaves with another unit of his team (ZBot.Electrobot.cs, ElectrobotEscort). Needs DV46.
-        /// ZGame turns it on at every start (off in 'Zod exact'); headless checks keep the previous rounds unless they switch it on.</summary>
+        /// ZGame turns it on at every start (off in 'Classic mode'); headless checks keep the previous rounds unless they switch it on.</summary>
         public static bool ElectrobotEscortDeviation = false;
         /// <summary>
         /// in the ROBOT FACTORY lists at every level (after the Laser at 4-5, after the last robot below), so he can be built on L02
         /// (whose producers are levels 0-1) on every difficulty; forts keep levels 4-5. Needs DV45. PlayerPrefs oz_electrobot_all_levels;
-        /// off in 'Zod exact' and in the parity Zod rows (DV45 off there = Zod's lists whatever this says).</summary>
+        /// off in 'Classic mode' and in the parity Zod rows (DV45 off there = Zod's lists whatever this says).</summary>
         public static bool ElectrobotAllLevels = false;
         /// <summary>
         /// false = stunnable like everyone (checked by the harness).</summary>

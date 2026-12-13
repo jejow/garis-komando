@@ -410,7 +410,7 @@ namespace GarisKomando
         {
             if (!ZWorld.VehicleExitDeviation)
             {
-                foreach (var t in row) Log($"2 {Kind(t.type)} #{t.o.Id}: EXIT DRIVER and back in", false, "EXIT DRIVER is off in this session ('Zod exact'): start a level in the normal mode");
+                foreach (var t in row) Log($"2 {Kind(t.type)} #{t.o.Id}: EXIT DRIVER and back in", false, "EXIT DRIVER is off in this session ('Classic mode'): start a level in the normal mode");
                 yield break;
             }
             foreach (var t in row) Restart(t);

@@ -11,7 +11,7 @@ namespace GarisKomando.EditorTools
     /// GarisKomando/V1.4/Mayhem Build: Count (headless, DV175), and off-project on the editor's Mono (the kit's tools/harness). One line per fact,
     /// [Garis Komando V1.4 mayhem build] PASS n/n; a fact with no sample is a FAIL, never a PASS.
     /// The rule in numbers: an item of the computer's side takes ZWorld.CpuBuildFasterScale (0.9) x the time the same item takes the human's
-    /// side (Zod's formula: the same base time, flags and damage), in seconds bit for bit; it is done on the first 100 Hz tick at or after
+    /// side (the production formula: the same base time, flags and damage), in seconds bit for bit; it is done on the first 100 Hz tick at or after
     /// that time, the game's own rounding for both sides, so in ticks it is 0.9 x the player's ticks to within one tick.
     ///  T  every producible type (every unit and gun of the four producers' level-5 lists as a game has them: the medium tank switch DV145
     ///     on for the sweep, put back after; 19 types, mtank by name): on MAYHEM, both ways round (the human red against
@@ -44,7 +44,7 @@ namespace GarisKomando.EditorTools
 
         static Team Other(Team t) => t == Team.Red ? Team.Blue : Team.Red;
 
-        /// <summary>Zod's build time (zbuilding.cpp:633-667), written out here on its own: base x (1 - 0.5 z) x (1 + 1.25 (1 - hp/max)).</summary>
+        /// <summary>base build time, written out here on its own: base x (1 - 0.5 z) x (1 + 1.25 (1 - hp/max)).</summary>
         public static double Zod(int baseSeconds, double zone, int health, int maxHealth)
         {
             double z = Math.Max(0, Math.Min(1, zone));
@@ -106,7 +106,7 @@ namespace GarisKomando.EditorTools
         // ------------------------------------------------------------------------------------------------ T and H
         static void TH(string settings, string map, string[] only)
         {
-            bool mt = ZWorld.MTankDeviation; ZWorld.MTankDeviation = true;                                  // DV145 as in a game (View/ZGame.cs: on unless 'Zod exact'): the lists offer the medium tank after the mech
+            bool mt = ZWorld.MTankDeviation; ZWorld.MTankDeviation = true;                                  // DV145 as in a game (View/ZGame.cs: on unless 'Classic mode'): the lists offer the medium tank after the mech
             try { Sweep(settings, map, only); }
             finally { ZWorld.MTankDeviation = mt; }                                                        // put back as it was (headless default off)
         }

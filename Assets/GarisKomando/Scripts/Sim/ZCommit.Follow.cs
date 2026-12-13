@@ -15,9 +15,9 @@ namespace GarisKomando.Sim
     ///    half-width V (a gap, a bridge, a lane) or a minion has had no slot at all for VBadTicks: each minion then walks the trail
     ///    FileGap behind the one before it (ranks by who is nearest the leader along the trail, then kept). The V re-opens after
     ///    FileMin s once every slot has fitted for VReturnTicks. Hysteresis and minimum commit times on every switch: no flicker.
-    ///  - Pace (never the leader's speed, never a Zod rule changed): the minion's own Zod speed (tile, run, damage: RealMoveSpeed)
+    ///  - Pace (never the leader's speed, never a base rule changed): the minion's own base speed (tile, run, damage: RealMoveSpeed)
     ///    is the top; it keeps its place by matching its smoothed leader: DV24's catch-up (up to CatchUp x, on dry ground only;
-    ///    in water or on any slow tile never faster than its own Zod speed) when behind its place, slower down to a stop when ahead
+    ///    in water or on any slow tile never faster than its own base speed) when behind its place, slower down to a stop when ahead
     ///    of it, a car-following limit behind the unit ahead in the file, and a stop / go hysteresis (it stops under StopSpeed and
     ///    walks again over GoSpeed): no bang-bang stop-go, and a unit never walks back to a place behind it.
     ///  - Steering: a point AimAhead px ahead of the minion's own projection on the trail (never behind it), moved into its V lane
@@ -706,8 +706,8 @@ namespace GarisKomando.Sim
             m.Leader != null && m.Waypoints.Count > 0 && m.Leader.Waypoints.Count > 0 && m.Waypoints[0].Equals(m.Leader.Waypoints[0]) && !(m.PC.ownPath && m.PC.ownWp.Equals(m.Waypoints[0]));
 
         /// <summary>ProcessMoveWP (DV44): a minion walking a regroup MOVE back to its squad (its own path) more than RegroupHurry px from its
-        /// spot hurries at DV24's catch-up on dry ground (the same pace rule as a following minion behind its place: its own Zod speed x
-        /// CatchUp, x 1 in water or on a slow tile); every other unit, and the last stretch, at its own Zod speed.</summary>
+        /// spot hurries at DV24's catch-up on dry ground (the same pace rule as a following minion behind its place: its own base speed x
+        /// CatchUp, x 1 in water or on a slow tile); every other unit, and the last stretch, at its own base speed.</summary>
         internal double RegroupPace(ZObject o)
         {
             if (!FollowOn(o) || !o.IsMinion || o.Kind != ZKind.Robot || o.Waypoints.Count == 0 || o.Waypoints[0].refId != RefRegroup || SlowGround(o)) return 1;
@@ -717,7 +717,7 @@ namespace GarisKomando.Sim
         public const double RegroupHurry = 24;
 
         /// <summary>PlanDisplace (DV44): how far a walking squad minion (following or regrouping) may still be displaced by a walker this
-        /// tick - what is left of its pace (FollowTopSpeed x dt) after its own step: walk + displacement never beat its own Zod speed x
+        /// tick - what is left of its pace (FollowTopSpeed x dt) after its own step: walk + displacement never beat its own base speed x
         /// DV24's catch-up (x 1 in water). Anybody else: no limit here (the layer's own rules).</summary>
         internal double PushRoom(ZObject o, double dt)
         {
@@ -727,10 +727,10 @@ namespace GarisKomando.Sim
             return Math.Sqrt(Math.Max(0, top * top - (wx * wx + wy * wy)));
         }
 
-        /// <summary>Walking there costs at most its own Zod speed (water, slow tiles): no catch-up.</summary>
+        /// <summary>Walking there costs at most its own base speed (water, slow tiles): no catch-up.</summary>
         bool SlowGround(ZObject m) => W.Map.TileWalkSpeed(m.CenterX, m.CenterY) < 1.0;
 
-        /// <summary>The minion's top speed on its follow: its own Zod speed (RealMoveSpeed: tile, run, damage) x DV24's CatchUp on
+        /// <summary>The minion's top speed on its follow: its own base speed (RealMoveSpeed: tile, run, damage) x DV24's CatchUp on
         /// normal / road ground, x 1 in water or on any slow tile.</summary>
         internal double FollowTopSpeed(ZObject m) => m.RealMoveSpeed * (SlowGround(m) ? 1.0 : ZFormation.CatchUp);
 

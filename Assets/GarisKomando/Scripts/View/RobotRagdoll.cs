@@ -6,7 +6,7 @@ namespace GarisKomando
     /// <summary>
     /// colliders on 11 main bones, character joints with human-ish limits, Animator off, and an impulse from the killing
     /// shot or blast (up and away, tumbling). Cheap: at most MaxActive simulating at once (others play the death clip),
-    /// bodies freeze (kinematic) once settled or after MaxSimSeconds, and the corpse stays like Z's dead robot sprite
+    /// bodies freeze (kinematic) once settled or after MaxSimSeconds, and the corpse stays like the base dead robot sprite
     /// until UnitView sinks it. Parts sit on the debris layer, which ignores itself and collides with the ground and decks.
     /// </summary>
     public class RobotRagdoll : MonoBehaviour

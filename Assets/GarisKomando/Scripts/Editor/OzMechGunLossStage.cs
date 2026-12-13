@@ -76,7 +76,7 @@ namespace GarisKomando.EditorTools
             Aim(W, staged[0].mech);
             if (!hooked) { hooked = true; EditorApplication.update += Watch; }
             Debug.Log($"[OzMechGunLoss] staged at tile ({tx},{ty}): red mech v1 #{staged[0].mech.Id} north, v2 #{staged[1].mech.Id} south at {Pin * 100:0} % health; the blue light tank #{tank.Id} " +
-                      $"7 tiles east shells v1 first ({ShellHp} HP: heavy by the rule, heavy from {W.GunLossHeavyHp} HP), then v2; rule DV149 {(ZWorld.MechGunLossDeviation ? "ON" : "OFF ('Zod exact')")}, DV146 {(ZWorld.MechHandGunDeviation ? "ON" : "OFF")}; " +
+                      $"7 tiles east shells v1 first ({ShellHp} HP: heavy by the rule, heavy from {W.GunLossHeavyHp} HP), then v2; rule DV149 {(ZWorld.MechGunLossDeviation ? "ON" : "OFF ('Classic mode')")}, DV146 {(ZWorld.MechHandGunDeviation ? "ON" : "OFF")}; " +
                       "menu 24 sends them to repair, menu 25 prints the counters");
         }
 

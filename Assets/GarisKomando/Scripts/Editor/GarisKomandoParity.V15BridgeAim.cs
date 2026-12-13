@@ -26,11 +26,11 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV210", change = "A rocket, shell or grenade at a bridge lands on its deck a few metres past the end nearer to the shooter (4-6 m, a 1 m spread from shot to shot, never past the middle), not at the entrance at the shooter's feet; units still stop before the bridge where they did",
-                zod = "Zod aims a shot at a building or bridge at its centre +-16 px (zobject.cpp:2140-2160); GarisKomando's DV26 (combat_nb_v1) aims it at the nearest point of the building's walls, which for a bridge (no wall table: its whole rectangle) is the middle of its near end, the entrance",
+                zod = "Zod aims a shot at a building or bridge at its centre +-16 px; GarisKomando's DV26 (combat_nb_v1) aims it at the nearest point of the building's walls, which for a bridge (no wall table: its whole rectangle) is the middle of its near end, the entrance",
                 gariskomando = "Sim/ZObject.BridgeDeckAim.cs, called first in DV26's WallAim: at a bridge the aim point is on the deck's centre line, 40 px (5 m) +- 8 px past the near end (by an integer hash of shooter, bridge and tick: no random draw), at most half the bridge's length; a shooter beside the deck at its own depth or more, a shooter on the deck 5 m ahead of itself. Zod's scatter after it as before. " +
                         "Range (DV26: to the bridge's nearest point), damage, blast radius, DV207's hit points, no friendly fire, every other target, the heavy's second barrel and the Pyro's flame unchanged; every shot now hits inside the bridge (before 45 % landed outside it), so it falls to somewhat fewer shots (the MLRS stays at 6; the Tough squad 32 -> 28, the tanks 25-26 -> 23). View half (view only): View/OzBridgeDeckHits.cs: the hits drawn at the sim's point on the deck, and the shooter's own team gets no shrapnel / flinch from a shot at a bridge (the sim never hurts it)",
                 measured = measured,
-                toggle = "ZWorld.BridgeDeckAimDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; the parity report's Zod rows and probes hold it off; off in every counted check unless the check sets it)",
+                toggle = "ZWorld.BridgeDeckAimDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off; off in every counted check unless the check sets it)",
                 status = !pass ? DevCheck : DevActive,
             });
         }
@@ -89,7 +89,7 @@ namespace GarisKomando.EditorTools
             if (!Application.isPlaying || !g || g.World == null) { Debug.LogWarning("[Garis Komando V1.5] Bridge aim (Play): enter Play on a level first"); return; }
             var hits = OzBridgeDeckHits.Recent(); var cuts = OzBridgeDeckHits.CutsSeen();
             var real = hits.Where(h => h.real).ToArray(); var ripple = hits.Where(h => !h.real).ToArray();
-            L(ZWorld.BridgeDeckAimDeviation && OzBridgeDeckHits.On, $"switches: DV210 (sim) {(ZWorld.BridgeDeckAimDeviation ? "on" : "OFF")}, the view half {(OzBridgeDeckHits.On ? "on" : "OFF")} (both on in normal play, the sim's off in 'Zod exact')");
+            L(ZWorld.BridgeDeckAimDeviation && OzBridgeDeckHits.On, $"switches: DV210 (sim) {(ZWorld.BridgeDeckAimDeviation ? "on" : "OFF")}, the view half {(OzBridgeDeckHits.On ? "on" : "OFF")} (both on in normal play, the sim's off in 'Classic mode')");
             L(OzBridgeDeckHits.Probe, $"the deck probe and the cut watch {(OzBridgeDeckHits.Probe ? "on" : "OFF: run 'Bridge aim: clear the drawn hits (Play)' before the takes")}");
             L(real.Length > 0, $"{real.Length} blasts drawn on bridges, {ripple.Length} MLRS ripple rockets ({OzBridgeDeckHits.RippleMoved} of {OzBridgeDeckHits.RippleSeen} put back onto the deck) since the last clear");
             if (real.Length > 0)

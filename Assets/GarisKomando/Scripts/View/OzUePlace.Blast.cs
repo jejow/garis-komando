@@ -3,9 +3,9 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// 1.2 item 6 (the unit editor, View/OzUePlace.cs Words): the drop preview's blast ring for the words' place. A unit whose shot bursts
+    /// 1.2 item 6 (the unit editor, View/OzUePlaceDriver.cs Words): the drop preview's blast ring for the words' place. A unit whose shot bursts
     /// (Blast over 0.6 m, as the light tank's 5 m) shows a thin solid ring of that radius round the drop's centre (INK 30 %,
-    /// View/OzUePlace.cs Preview); the drop's words keep clear of it as of the range ring (View/OzUeWords.cs: it counts as part of the
+    /// View/OzUePlaceDriver.cs Preview); the drop's words keep clear of it as of the range ring (View/OzUeWords.cs: it counts as part of the
     /// preview, so "under the models" is under it too).
     /// </summary>
     internal sealed partial class OzUePlaceDriver

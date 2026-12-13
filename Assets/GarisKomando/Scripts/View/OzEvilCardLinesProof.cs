@@ -13,7 +13,7 @@
 //  P5  the screen left mid-line (BACK): his line fades out (gone in 0.5 s, the sound log's FADE), the card folds, no line after.
 //  ALL frames: EvilZod's voice never plays together with another voice (the faction joke's source, the commander's, the announcer /
 //      robots of the director).
-// The player's settings are put back (the side, 'Zod exact', the Game view's size). Lines, sound log and pictures in
+// The player's settings are put back (the side, 'Classic mode', the Game view's size). Lines, sound log and pictures in
 #if UNITY_EDITOR
 using System.Collections;
 using System.Collections.Generic;
@@ -55,7 +55,7 @@ namespace GarisKomando
             int n = 1;
             while (Directory.Exists(Path.Combine(root, "play_" + n))) n++;
             dir = Path.Combine(root, "play_" + n); Directory.CreateDirectory(dir);
-            boxWas = OzPlayBlue.Box; hadExact = PlayerPrefs.HasKey("oz_zod_exact"); exactWas = PlayerPrefs.GetInt("oz_zod_exact", 0);
+            boxWas = OzPlayBlue.Box; hadExact = PlayerPrefs.HasKey(global::GarisKomando.Sim.ZConst.ClassicRulesKey); exactWas = PlayerPrefs.GetInt(global::GarisKomando.Sim.ZConst.ClassicRulesKey, 0);
             heardWas = OzFaction.ProofHeardKeep();
             viewWas = OzFinalGateView.SelectedIndex();
             started = true; runL0 = LogNow;
@@ -73,7 +73,7 @@ namespace GarisKomando
         {
             putBack = true; watching = false;
             OzPlayBlue.Box = boxWas;
-            if (hadExact) PlayerPrefs.SetInt("oz_zod_exact", exactWas); else PlayerPrefs.DeleteKey("oz_zod_exact");
+            if (hadExact) PlayerPrefs.SetInt(global::GarisKomando.Sim.ZConst.ClassicRulesKey, exactWas); else PlayerPrefs.DeleteKey(global::GarisKomando.Sim.ZConst.ClassicRulesKey);
             OzFaction.ProofHeardPutBack(heardWas);                                                           // 1.3 item 6
             PlayerPrefs.Save();
             if (viewWas >= 0) OzFinalGateView.Select(viewWas);
@@ -189,7 +189,7 @@ namespace GarisKomando
         {
             yield return Real(1f);
             if (!ZodBriefing.Enabled || GameBoot.TestMode || !ZodBriefing.I) { Check($"the cameo is on in the main menu (oz_zod_cameo {(ZodBriefing.Enabled ? 1 : 0)}, test mode {GameBoot.TestMode}, ZodBriefing {(ZodBriefing.I ? "there" : "MISSING")})", false); Finish(); yield break; }
-            if (PlayerPrefs.GetInt("oz_zod_exact", 0) == 1) { PlayerPrefs.SetInt("oz_zod_exact", 0); Log("'Zod exact' off for the run (the EvilZod poster is locked there); put back at the end"); }
+            if (PlayerPrefs.GetInt(global::GarisKomando.Sim.ZConst.ClassicRulesKey, 0) == 1) { PlayerPrefs.SetInt(global::GarisKomando.Sim.ZConst.ClassicRulesKey, 0); Log("'Classic mode' off for the run (the EvilZod poster is locked there); put back at the end"); }
             yield return SetSize(1920, 1080);
             watching = true; StartCoroutine(Watch());
             var m = Menu();

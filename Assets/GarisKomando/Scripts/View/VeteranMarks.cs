@@ -16,7 +16,7 @@ namespace GarisKomando
     ///    for the player's crews (vo_promoted) and Rachel's "Unit promoted." when that crew is off screen (ann_unit_promoted);
     ///  * buttoned up: BoardingView never pops a veteran commander out of the hatch (<see cref="ButtonedUp"/>);
     ///  * quicker aim: UnitAim slews a veteran's turret / torso <see cref="AimBoost"/> x faster (<see cref="AimSlew"/>). View only:
-    ///    Zod's sim has no aim time; UnitAim only holds the DRAWN shot until the gun points at the target.
+    ///    base sim has no aim time; UnitAim only holds the DRAWN shot until the gun points at the target.
     /// </summary>
     [DefaultExecutionOrder(40)]                                                          // after ZGame ticked (-50), before CombatView (50) clears the events
     public class VeteranMarks : MonoBehaviour

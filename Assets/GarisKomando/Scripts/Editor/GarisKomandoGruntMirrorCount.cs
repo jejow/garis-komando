@@ -14,7 +14,7 @@ namespace GarisKomando.EditorTools
     /// not shoot; counted: hits landed and the HP one hit removes, for the grunt pair and for every control pair. Part 2 (fights):
     /// two fresh units, everything mortal, both fire; counted over Fights fights: seconds until one side is dead, the time of each
     /// death on the way, shots and hits, who is left. Mirror rows: two grunt squads without grenades standing in range, and one
-    /// squad ordered to attack from out of range. Two entries: the GarisKomando rules (ZWorld.RiflePairDeviation on) and Zod exact (off);
+    /// squad ordered to attack from out of range. Two entries: the GarisKomando rules (ZWorld.RiflePairDeviation on) and Classic mode (off);
     /// the switch is restored afterwards.
     /// </summary>
     public static class GarisKomandoGruntMirrorCount
@@ -33,7 +33,7 @@ namespace GarisKomando.EditorTools
         [MenuItem("Garis Komando/Deviations/Count Grunt Mirror Fights (GarisKomando rules)")]
         static void CountGarisKomando() { Debug.Log(Report(true)); }
 
-        [MenuItem("Garis Komando/Deviations/Count Grunt Mirror Fights (Zod exact)")]
+        [MenuItem("Garis Komando/Deviations/Count Grunt Mirror Fights (Classic mode)")]
         static void CountZod() { Debug.Log(Report(false)); }
 
         static string settings, flat;
@@ -142,7 +142,7 @@ namespace GarisKomando.EditorTools
                  + " | " + (deaths.Count > 0 ? string.Join(", ", deaths.ToArray()) : "-");
         }
 
-        /// <summary>The whole count as text. gariskomando = the rifle pair rule on (the game), else Zod exact.</summary>
+        /// <summary>The whole count as text. gariskomando = the rifle pair rule on (the game), else Classic mode.</summary>
         public static string Report(bool gariskomando)
         {
             bool was = ZWorld.RiflePairDeviation;
@@ -151,7 +151,7 @@ namespace GarisKomando.EditorTools
             {
                 ZWorld.RiflePairDeviation = gariskomando;
                 var gw = NewWorld(1); var g = gw.CreateObject("robot", "grunt", CX, CY, Team.Red);
-                sb.AppendLine("[Garis Komando] grunt mirror fights, " + (gariskomando ? "GarisKomando rules (RiflePairDeviation on)" : "Zod exact (RiflePairDeviation off)"));
+                sb.AppendLine("[Garis Komando] grunt mirror fights, " + (gariskomando ? "GarisKomando rules (RiflePairDeviation on)" : "Classic mode (RiflePairDeviation off)"));
                 sb.AppendLine("grunt: " + g.MaxHealth + " HP, rifle " + g.Damage + " HP per hit (Zod), hit chance " + g.DamageChance.ToString("0.00", CultureInfo.InvariantCulture) + ", one shot every " + g.AttackSpeed.ToString("0.00", CultureInfo.InvariantCulture)
                               + " s, range " + g.AttackRadius + " px, squad of " + gw.S.Unit("grunt").group_amount + "; pair table: grunt on grunt " + ZWorld.RiflePair[("grunt", "grunt")] + " HP");
                 sb.AppendLine();

@@ -13,7 +13,7 @@ namespace GarisKomando
     /// like Zod's pause (ZGame.paused: the sim clock stops; Time.timeScale 0 freezes the animations; UI runs on unscaled
     /// time) and dims the world through a post volume (saturation -55, exposure -1.2, vignette 0.4) plus a GM_950 35 %
     /// overlay. Left: the hazard-lidded pause panel with the PAUSED stencil and RESUME / OPTIONS / CONTROLS / RESTART LEVEL /
-    /// QUIT TO MAIN MENU. Right: OPTIONS (game speed 25-400 % like gmm_options.cpp, music / effects / voice volumes, edge
+    /// QUIT TO MAIN MENU. Right: OPTIONS (game speed 25-400 %, music / effects / voice volumes, edge
     /// scroll, health bars, screen shake, reduced motion, UI scale) or CONTROLS (the key list). Settings persist in
     /// PlayerPrefs (oz_*). Esc does not open the menu while a production window, the rally tool or cannon placement owns
     /// it (those close first), and never over the end screen. Fixes Zod quirk 1: Esc no longer quits.
@@ -81,9 +81,12 @@ namespace GarisKomando
             bRestart = Big("RESTART LEVEL", HudButtonStyle.Normal, () => OzConfirm.Ask("RESTART THE LEVEL?", "THE MATCH STARTS OVER FROM THE BEGINNING.", () => OzScenes.Restart(), id => OzSfx.Ui(id), canvas.sortingOrder + 10));
             bQuit = Big("QUIT TO MAIN MENU", HudButtonStyle.Danger, () => OzConfirm.Ask("QUIT TO THE MAIN MENU?", "THIS MATCH ENDS HERE AND ITS PROGRESS IS LOST.", () => { OzSfx.Ui("ui_back"); OzScenes.MainMenu(); }, id => OzSfx.Ui(id), canvas.sortingOrder + 10));
             // system browser (OzFeedback, Application.OpenURL); the game stays paused, nothing else changes. The HUD plays ui_click.
-            bReport = HudButton.Make(pausePanel, "BtnReportBug", "REPORT A BUG  ↗", new Vector2(OzLayout.PauseBtnW, 36f), HudButtonKind.Small, 11, 0.16f);
-            bReport.Rt.Place(new OzRect(OzLayout.PauseBtnX, OzLayout.PauseBtnY0 + OzLayout.PauseBtnStep * bi + 4f, OzLayout.PauseBtnW, 36f));
-            bReport.Priority = 100; bReport.OnClick = c => OzFeedback.Open("pause menu");
+            if (!string.IsNullOrEmpty(OzFeedback.Url))
+            {
+                bReport = HudButton.Make(pausePanel, "BtnReportBug", "REPORT A BUG  ↗", new Vector2(OzLayout.PauseBtnW, 36f), HudButtonKind.Small, 11, 0.16f);
+                bReport.Rt.Place(new OzRect(OzLayout.PauseBtnX, OzLayout.PauseBtnY0 + OzLayout.PauseBtnStep * bi + 4f, OzLayout.PauseBtnW, 36f));
+                bReport.Priority = 100; bReport.OnClick = c => OzFeedback.Open("pause menu");
+            }
             Hud.Label(pausePanel, "Foot", "GAME TIME IS FROZEN WHILE PAUSED", 9, OzUi.Dim, 0.2f, OzStyle.Plain).At(OzLayout.PauseBtnX, OzLayout.PauseFootY);
 
             // ---- side panel: options / controls

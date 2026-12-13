@@ -227,12 +227,12 @@ namespace GarisKomando.EditorTools
                       && r.bystanderLoss == 0 && r.toughHold1 == cyc && r.toughHold2 == stun && r.toughEndAfter == stun && r.toughMoveAfter >= 0 && r.toughMoveAfter <= 1 && r.toughRockets >= 3
                       && r.lightHold == stun && r.lightMoveAfter >= 0 && r.lightMoveAfter <= 1 && r.lightShells >= 1 && r.gunBolts >= 2 && r.gunStuns == 0 && r.gruntKilled && r.gruntStuns == 0
                       && r.elbStuns == 0 && r.rngEqual && r.repeatEqual && r.noBuildingTarget;
-            bool pref = getInt("oz_electrobot", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_electrobot", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             string S(long ticks) => (ticks * ZConst.TICK).ToString("0.00", CultureInfo.InvariantCulture) + " s";
             return new Deviation
             {
-                id = "DV45", change = "Electrobot: a new robot that Z never had (squad of 1, tesla gatling, 15 s stun)",
-                zod = "Z has six robot types: grunt, psycho, sniper, tough, pyro, laser (default_settings.txt, zbuildlist.cpp:22-236). No weapon stuns: every hit only removes health (zobject.cpp:2102-2213).",
+                id = "DV45", change = "Electrobot: a new robot that the base game never had (squad of 1, tesla gatling, 15 s stun)",
+                zod = "The base game has six robot types: grunt, psycho, sniper, tough, pyro, laser (default_settings.txt). No weapon stuns: every hit only removes health.",
                 gariskomando = $"unit.electrobot in default_settings.txt: squad {r.group}, {r.hp} HP (= Tough), range {r.range} px (= Sniper), {r.damage} HP per bolt (= the Tough rocket), splash {r.splash}, hit chance 1.0 with a line of sight (DV23), no driver sniping, no explosives (never buildings, rocks or bridges), no grenades, move 12 px/s. " +
                         $"A bolt every {S(cyc)} = {cyc} ticks ({S(win)} charge + {S(ZElectro.RechargeTicks)} recharge). A bolt that does not kill stuns robots and vehicles for {S(stun)} = {stun} ticks, refreshed by a new bolt, never stacked: no movement, the unit still fires at enemies in range, and its orders wait. " +
                         $"Cannons, the fort defender and other Electrobots are never stunned. Build time {r.build} s (= Laser), TECH VII: ONLY forts build him, in the fort list of every level right after the Laser (else after the last robot); robot and vehicle factories keep Zod's lists (the D1 every-level toggle is retired); the UI shows a fort as TECH VII. He never auto-enters a vehicle. Sim ticks only, no rand draw. " +
@@ -241,7 +241,7 @@ namespace GarisKomando.EditorTools
                 measured = $"probe (L17 test field): HP {r.hp}, range {r.range} px; build lists {(r.listOk ? "OK (forts only, every level, after the Laser / last robot; no factory; fort shown TECH VII; none with DV45 off)" : "WRONG")}, retired D1 toggle {(r.allLevelsOk ? "OK (changes nothing)" : "WRONG")}; bolts at ticks {r.bolts} after the engage ({r.cycleMin}-{r.cycleMax} ticks apart); {r.damage} HP per bolt, the {r.craneHp} HP crane dead on bolt {r.craneBolts}, a bystander 6 px off it {r.bystanderLoss} HP while the crane stood; " +
                            $"Tough under a move order: bolt 2 came {r.toughHold1} ticks after bolt 1, stun ended {r.toughEndAfter} ticks after the last bolt, it moved {r.toughMoveAfter} tick(s) after the stun's end, fired {r.toughRockets} rockets while stunned, {r.toughHp} HP left; light tank: held {r.lightHold} ticks, moved {r.lightMoveAfter} tick(s) after the end, fired {r.lightShells} shells while stunned; " +
                            $"gun: {r.gunBolts} bolts, {r.gunStuns} stuns; grunt: killed by 1 bolt {r.gruntKilled}, {r.gruntStuns} stuns; Electrobot target: {r.elbStuns} stuns; an attack order on the enemy fort dropped {r.noBuildingTarget}; Zod's rand() stream equal with and without him {r.rngEqual}; two runs identical (event hash) {r.repeatEqual}",
-                toggle = $"ZWorld.ElectrobotDeviation (PlayerPrefs oz_electrobot = {(getInt("oz_electrobot", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Electrobot; off in 'Zod exact' oz_zod_exact 1 and in every Zod row: Zod's build lists, no Electrobot); " +
+                toggle = $"ZWorld.ElectrobotDeviation (PlayerPrefs oz_electrobot = {(getInt("oz_electrobot", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Electrobot; off in 'Classic mode' and in every baseline row: base build lists, no Electrobot); " +
                          "D1 all-levels toggle retired (forts only); full checklist: electrobot_v1 sim harness",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
@@ -287,16 +287,16 @@ namespace GarisKomando.EditorTools
         {
             var a = ElectrobotBotProbe("L17", 400); var c = ElectrobotBotProbe("L02", 400);
             bool ok = a.red + a.blue >= 1 && a.maxAlive <= 1 && a.enterOrders == 0 && c.maxAlive <= 1 && c.enterOrders == 0;
-            bool pref = getInt("oz_electrobot_cpu", 1) == 1 && getInt("oz_electrobot", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_electrobot_cpu", 1) == 1 && getInt("oz_electrobot", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             string T(double t) => t < 0 ? "-" : t.ToString("0", CultureInfo.InvariantCulture) + " s";
             return new Deviation
             {
                 id = "DV46", change = "The CPU builds one Electrobot at a time",
-                zod = "zbot.cpp:20-27 preferred list (medium, light, jeep, pyro, tough, sniper, tough, psycho), first match wins (zbot.cpp:1372-1432): Zod's bot never builds a Laser, so it would never build an Electrobot",
-                gariskomando = "each production round, with the same STOP / START commands: when the CPU has no Electrobot (on foot or aboard) and none in production, its first producer that can make one builds it, then goes back to Zod's pick (or, where Zod's bot has no pick for that building, to its default production, list entry 0); the CPU never orders its Electrobot into a vehicle or cannon; no random draw. A factory captured mid-build still delivers its Electrobot to the new owner (Zod's capture rule, zserver.cpp:2009-2063), so a CPU can briefly own a second one that way",
+                zod = "simulation preferred list (medium, light, jeep, pyro, tough, sniper, tough, psycho), first match wins: the default bot never builds a Laser, so it would never build an Electrobot",
+                gariskomando = "each production round, with the same STOP / START commands: when the CPU has no Electrobot (on foot or aboard) and none in production, its first producer that can make one builds it, then goes back to Zod's pick (or, where the default bot has no pick for that building, to its default production, list entry 0); the CPU never orders its Electrobot into a vehicle or cannon; no random draw. A factory captured mid-build still delivers its Electrobot to the new owner (Zod's capture rule), so a CPU can briefly own a second one that way",
                 measured = $"bot vs bot seed 1, 400 s: L17 Electrobots built red {a.red} (first at {T(a.firstRed)}), blue {a.blue} (first at {T(a.firstBlue)}), at most {a.maxAlive} alive per CPU, {a.enterOrders} enter orders on him; " +
                            $"L02, 400 s (from the forts): red {c.red} (first at {T(c.firstRed)}), blue {c.blue} (first at {T(c.firstBlue)}), at most {c.maxAlive} alive per CPU, {c.enterOrders} enter orders",
-                toggle = $"ZWorld.ElectrobotBotDeviation (PlayerPrefs oz_electrobot_cpu = {(getInt("oz_electrobot_cpu", 1) == 1 ? "1 (on, default)" : "0 (off)")}; needs DV45; menu GarisKomando/Deviations/CPU Electrobot; off in 'Zod exact'); bot-vs-bot balance: electrobot_v1 sim/reports",
+                toggle = $"ZWorld.ElectrobotBotDeviation (PlayerPrefs oz_electrobot_cpu = {(getInt("oz_electrobot_cpu", 1) == 1 ? "1 (on, default)" : "0 (off)")}; needs DV45; menu GarisKomando/Deviations/CPU Electrobot; off in 'Classic mode'); bot-vs-bot balance: electrobot_v1 sim/reports",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }

@@ -99,7 +99,7 @@ namespace GarisKomando
         // ---------------------------------------------------------------------------- the cloth
         Bones bones; CapeJson d; MeshFilter filter; Renderer rend; Mesh mesh; bool ready, fresh = true;
         /// <summary>
-        /// The Unit editor's drop preview (View/OzUePlace.cs MakeModel) jumps to the pointer every frame, so the cloth whipped about. A held
+        /// The Unit editor's drop preview (View/OzUePlaceDriver.cs MakeModel) jumps to the pointer every frame, so the cloth whipped about. A held
         /// cloak keeps its rest shape on his body (no cloth steps); every EvilZod on the field keeps the full cloth.</summary>
         [NonSerialized] public bool Held;
         Vector3[] p, prev, restW, verts, normals, pinWas; float[] restDown, restSide; Vector3 lastO; int n;

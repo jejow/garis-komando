@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// own switch (off = Zod; 'Zod exact' turns them off, ZGame):
+    /// own switch (off = Zod; 'Classic mode' turns them off, ZGame):
     /// <para>DV53 squad help.
     /// Zod has no retaliation: a robot only agros on an enemy inside its own attack radius + 40 px,
     /// so an attacker that out-ranges the squad (sniper 144, laser 136, heavy 144 vs a grunt's 120) kills it member by member.
@@ -14,7 +14,7 @@ namespace GarisKomando.Sim
     /// long enough to reach it (+32 px): it closes in, fires, and walks back when the shooter leaves the leash (Zod's agro return).
     /// At most one call per victim per second. Orders, fights and moves in progress are never touched; cannons stay put.</para>
     /// <para>DV54 capture run. Zod only
-    /// starts a run when the target is within move_speed x stamina and skips one run in five (zobject.cpp:2058-2079). A move onto a
+    /// starts a run when the target is within move_speed x stamina and skips one run in five. A move onto a
     /// flag and an enter order now always start the run when the unit has stamina (>= 0.3 s); it runs for its max_run_time (Zod's
     /// stamina drain, run_unit_speed 1.8x), then walks; recharge unchanged. Zod's 1-in-5 roll is still drawn where Zod draws it.</para>
     /// <para>DV55 close grab.
@@ -22,11 +22,11 @@ namespace GarisKomando.Sim
     /// auto-grab); now a held unit still takes an empty vehicle within <see cref="ZWorld.CloseGrabPx"/> (5 tiles) / a flag within
     /// <see cref="ZWorld.CloseGrabFlagPx"/> (Zod's own flag distance) that it
     /// sees and can reach, and on a human team only the closest eligible idle unit (squad = one unit) goes for any auto-grab.</para>
-    /// <para>DV56 CPU commits idle groups. The Zod bot orders only a
+    /// <para>DV56 CPU commits idle groups. The default bot orders only a
     /// 15-35 % wave per round, one unit per target (mutual nearest), so with few targets a big group stands by its fort. Every
     /// <see cref="ZBot.COMMIT_INTERVAL"/> s, when <see cref="ZBot.COMMIT_MIN"/>+ of its units (leaders / vehicles) have stood idle
     /// for <see cref="ZBot.COMMIT_IDLE"/> s, the Normal CPU keeps the <see cref="ZBot.COMMIT_KEEP"/> nearest its fort as a defence
-    /// and sends the rest together (attack-move, Zod's bot waypoint) to the foreign flag nearest them, else into the enemy fort
+    /// and sends the rest together (attack-move, the default bot waypoint) to the foreign flag nearest them, else into the enemy fort
     /// (robots) / at the nearest enemy (vehicles); same bot regions as MatchTargets_3. The Easy CPU keeps Zod's rounds.</para>
     /// Laser bots that did not shoot from a bridge were a DV23 fix, not a deviation: the bridge rail tiles (class Impassable along the
     /// deck) blocked the sight line like a cliff; ZSight now clears every bridge footprint tile and the map's side-face tiles one
@@ -42,12 +42,12 @@ namespace GarisKomando.Sim
         public static bool CloseGrabDeviation = true;
         /// <summary>DV56 CPU commits idle groups. PlayerPrefs oz_bot_commit.</summary>
         public static bool BotCommitDeviation = true;
-        /// <summary>DV71 the CPU builds Lasers sometimes (ZBot.LaserPick). ZGame turns it on at every start (off in 'Zod exact');
+        /// <summary>DV71 the CPU builds Lasers sometimes (ZBot.LaserPick). ZGame turns it on at every start (off in 'Classic mode');
         /// headless checks keep Zod's picks unless they switch it on.</summary>
         public static bool BotLaserDeviation = false;
         public const int HelpLeashExtra = 32, CloseGrabPx = 80;
         /// <summary>DV55: a held unit (DV38) still takes a FLAG it sees within this many px: Zod's own auto_grab_flag_distance
-        /// (zsettings.cpp:277, default_settings.txt:244). Empty vehicles keep CloseGrabPx. One unit per flag, the closest, as before.</summary>
+        /// (default_settings.txt:244). Empty vehicles keep CloseGrabPx. One unit per flag, the closest, as before.</summary>
         public static int CloseGrabFlagPx = 220;
         public const double HelpCooldown = 1.0;
         /// <summary>Statistics (checks / proofs): help calls, AGRO waypoints they gave, capture runs started.</summary>
@@ -84,7 +84,7 @@ namespace GarisKomando.Sim
         /// <summary>
         /// back off, regroup, to a waiting bay: bridge decks, crowds; not in Zod) do not stop a robot from engaging an enemy in range
         /// (Zod's robots engage only when standing, and in Zod they would be standing there), nor does the server's own nudge
-        /// (ScuffleUnits' unowned MOVE, zserver.cpp:974-1041: a few px in Zod, a long shuffle on a crowded bridge deck).</summary>
+        /// (ScuffleUnits' unowned MOVE, simulation: a few px in Zod, a long shuffle on a crowded bridge deck).</summary>
         public bool LayerShuffle
         {
             get

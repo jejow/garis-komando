@@ -127,7 +127,7 @@ namespace GarisKomando.EditorTools
                     sb.Append(bad == 0 ? "OK   " : "FAIL ").Append("ground rule in the placement rule: allowed spots with it / without it: L02 ").Append(valid[0, 0]).Append(" / ").Append(valid[0, 1])
                       .Append(", L17 ").Append(valid[1, 0]).Append(" / ").Append(valid[1, 1]).Append("; marked tiles on water or impassable ground with it: ").Append(bad).Append('\n');
                 }
-                else sb.Append("NOTE the ground rule is not in ZWorld.CannonPlacable (the kit was applied without it): the area follows the Zod rule, water included\n");
+                else sb.Append("NOTE the ground rule is not in ZWorld.CannonPlacable (the kit was applied without it): the area follows the base rule, water included\n");
 
                 // ---------------------------------------------------------------- part 2: the ring against the weapon
                 ZWorld.GunGroundRule = keep;

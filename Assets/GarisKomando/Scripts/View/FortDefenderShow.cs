@@ -77,7 +77,7 @@ namespace GarisKomando
             bool run0 = dn && dn.running; if (dn) dn.running = false;
             dir = Records + "/milestones/fort_defender"; System.IO.Directory.CreateDirectory(dir);
             sb.AppendLine($"# FortDefenderShow {Tag} {System.DateTime.Now:yyyy-MM-dd HH:mm} {g.level}\n");
-            if (!ZWorld.FortDefenderDeviation || !FortDefenderView.I) { sb.AppendLine("DV41 is off (oz_fort_defender = 0 or 'Zod exact'): nothing to show"); Finish(run0); yield break; }
+            if (!ZWorld.FortDefenderDeviation || !FortDefenderView.I) { sb.AppendLine("DV41 is off (oz_fort_defender = 0 or 'Classic mode'): nothing to show"); Finish(run0); yield break; }
             var fort = W.Objects.Find(o => o.IsFort && o.Owner == g.player && !o.Destroyed);
             if (fort == null || !g.StaticViews.TryGetValue(fort.Id, out var fvGo) || !fvGo) { sb.AppendLine("no fort of the player's"); Finish(run0); yield break; }
             var fv = fvGo.transform;

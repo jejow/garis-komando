@@ -8,13 +8,13 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// Counted driver-snipe check: an Editor menu, headless sim on a flat map, no scene, no Play mode. Zod sources: the roll
-    /// zobject.cpp:2187-2199 (hit, then roll &lt;= attack_snipe_chance = driver, else hull), the chances zsettings.cpp
-    /// (grunt / psycho 0.3, sniper 0.8, laser 0.6, jeep / gatling 0.4), the 1081 HP driver pool zvehicle.cpp:155-168.
+    /// Counted driver-snipe check: an Editor menu, headless sim on a flat map, no scene, no Play mode. Baseline rules: the roll
+    /// simulation (hit, then roll &lt;= attack_snipe_chance = driver, else hull), the chances simulation
+    /// (grunt / psycho 0.3, sniper 0.8, laser 0.6, jeep / gatling 0.4), the 1081 HP driver pool simulation.
     /// Part 1 (share): the target cannot die and does not shoot, a tank's lid is held open; counted: hits landed and the
     /// driver hits among them. Part 2 (fights): everything mortal, the target shoots back, the lid follows the rule; counted
     /// over Fights fights: driver sniped, hull destroyed first, attackers lost (dead, or their own driver sniped; the last
-    /// column counts the own-driver cases among them), no result within the time cap. Two entries: the GarisKomando rules (ZWorld.SnipeDeviation on) and Zod exact (off); the switches are
+    /// column counts the own-driver cases among them), no result within the time cap. Two entries: the GarisKomando rules (ZWorld.SnipeDeviation on) and Classic mode (off); the switches are
     /// restored afterwards. Vehicles stand and fire (no duel manoeuvres), as in SnipeParityTests.
     /// </summary>
     public static class GarisKomandoSnipeCount
@@ -32,7 +32,7 @@ namespace GarisKomando.EditorTools
         [MenuItem("Garis Komando/Deviations/Count Driver Snipes (GarisKomando rules)")]
         static void CountGarisKomando() => Run(true);
 
-        [MenuItem("Garis Komando/Deviations/Count Driver Snipes (Zod exact)")]
+        [MenuItem("Garis Komando/Deviations/Count Driver Snipes (Classic mode)")]
         static void CountZod() => Run(false);
 
         [MenuItem("Garis Komando/Deviations/Count Driver Snipes (GarisKomando rules, 200 fights)")]
@@ -135,7 +135,7 @@ namespace GarisKomando.EditorTools
             try
             {
                 ZWorld.SnipeDeviation = gariskomando; ZWorld.DuelDeviation = false;
-                sb.AppendLine($"[Garis Komando] driver snipe count, {(gariskomando ? "GarisKomando rules (SnipeDeviation on)" : "Zod exact (SnipeDeviation off)")}");
+                sb.AppendLine($"[Garis Komando] driver snipe count, {(gariskomando ? "GarisKomando rules (SnipeDeviation on)" : "Classic mode (SnipeDeviation off)")}");
                 sb.AppendLine($"share: {ShareSeeds} x {ShareSeconds:0} s, target cannot die, a tank's lid held open | fights: {fights} per pair (seeds {seedBase + 1}-{seedBase + fights}), all mortal, cap {FightCap:0} s, lid by the rule");
                 sb.AppendLine("attacker -> target | hits | driver hits | share | Zod chance | chance in use | HP per driver hit | fights: driver sniped | per 40 | wanted per 40 | hull first | attackers lost | no result | mean s to the snipe | of the lost: own driver sniped");
                 var zodWorld = NewWorld(1);

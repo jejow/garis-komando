@@ -6,15 +6,15 @@ using UnityEngine.UI;
 namespace GarisKomando
 {
     /// <summary>
-    /// Z's on-map unit marks (zobject.cpp:555-808) in the kit's style (guide 9.9), drawn on a screen overlay canvas under
+    /// The on-map unit marks  in the kit's style (guide 9.9), drawn on a screen overlay canvas under
     /// the HUD panels:
     ///  - selection brackets: Bits/sel_brackets_lg / _sm (one sliced image, thin, half-transparent) in RED_HI / BLUE_HI /
     ///    NEUTRAL around every selected unit (the whole spread-out squad of the 3D view), 3 u outside it;
     ///  - Zod's small health bar over selected and hovered units: Bars/hp_world_frame with green = health and Zod's "lost"
-    ///    yellow up to max health, the box itself as long as the unit is tough (zobject.cpp:611-700), ALERT under 30 %;
+    ///    yellow up to max health, the box itself as long as the unit is tough, ALERT under 30 %;
     ///  - hover label chip (unit type, a team bar, an amber star for own units instead of Zod's " *");
-    ///  - control group badge at the top-left of selected units (zobject.cpp:796-805);
-    ///  - Zod's building timer (zbuilding.cpp:516-542) over every producing fort / factory (enemy ones too, like Zod) as ONE
+    ///  - control group badge at the top-left of selected units;
+    ///  - Zod's building timer  over every producing fort / factory (enemy ones too, like Zod) as ONE
     ///    production badge (production_badge_v2, OzProductionBadge.cs: the unit's art inside the progress ring, the time and the
     ///    building's TECH level on the fused plate, READY / PAUSED / PLACE / SELECT states); amber brackets around the building whose
     ///    window is open;
@@ -26,7 +26,7 @@ namespace GarisKomando
     [DefaultExecutionOrder(70)]                                                     // after UnitView (60) placed the models
     public partial class GarisKomandoUnitOverlay : MonoBehaviour
     {
-        [Tooltip("Zod bar length for 10000 HP in HUD units (Zod: 36 px at its 648x484 frame)")] public float barPer10k = 64f;
+        [Tooltip("Length of the health bar for 10,000 HP, in HUD units.")] public float barPer10k = 64f;
         [Tooltip("Shortest health bar (guide 9.9: 26 u)")] public float minBar = 26f;
         [Tooltip("Longest health bar (guide 9.9: 48 u)")] public float maxBar = 48f;
         public bool buildingTimers = true;
@@ -41,7 +41,7 @@ namespace GarisKomando
         public static float TimerPortrait = 36f; public static bool EnemyTimerPortrait = false;
         /// <summary>production_badge_v2: idle producers (nothing chosen) keep a badge with the TECH level: own = SELECT (TimerIdle, on), enemy
         /// = IDLE (EnemyTimerIdle, off). LevelTags: every robot / vehicle factory without a badge (neutral, idle enemy, destroyed) keeps its
-        /// level as a small TECH [n] tag, like Zod's level_img (brobot.cpp:377-380, bvehicle.cpp:381). CompactEnemy / CompactOwn: badges
+        /// level as a small TECH [n] tag, like Zod's level_img. CompactEnemy / CompactOwn: badges
         /// shrink to the medallion above OzLayout.TagCompactEnter m of camera height (the overview; enemies on, own off); a producing
         /// building's badge keeps its time at every height (1.2 item 71, UI/GarisKomandoUnitOverlay.TimeAlways.cs).</summary>
         public static bool TimerIdle = true, EnemyTimerIdle = false, LevelTags = true, CompactEnemy = true, CompactOwn = false;
@@ -294,8 +294,8 @@ namespace GarisKomando
             return 1f;
         }
 
-        /// <summary>Zod's building timer (zbuilding.cpp:516-542; every producing building, enemy ones too: the server relays building
-        /// state to all players, zserver.cpp:2398-2413) as the one-piece production badge (OzProductionBadge), and Zod's level_img on
+        /// <summary>Zod's building timer (every producing building, enemy ones too: the server relays building
+        /// state to all players) as the one-piece production badge (OzProductionBadge), and Zod's level_img on
         /// every factory without a badge (OzLevelTag). Per building an OzBadgeState watches the Sim (read only) on and off screen: unit
         /// ready (the Sim's events), enter / exit fades, the face swap, the plate width, the compact form. On screen: anchor =
         /// CenterWorld(b) + 7 m up on a whole pixel (the medallion centre), then neighbouring badges are nudged apart (upper one keeps its
@@ -547,7 +547,7 @@ namespace GarisKomando
             m.bar.gameObject.SetActiveFast(barNode);
             if (barNode)
             {
-                // Zod (zobject.cpp:611-700): the box is as long as the unit's max health (36 px per 10000), green = health, yellow = lost
+                // Zod: the box is as long as the unit's max health (36 px per 10000), green = health, yellow = lost
                 float len = Mathf.Clamp(barPer10k * ho.MaxHealth / (float)ZConst.MAX_UNIT_HEALTH, minBar, maxBar);
                 m.bar.sizeDelta = new Vector2(len, OzLayout.HpBarH); m.bar.anchoredPosition = new Vector2(0, OzLayout.HpBarGap);
                 float f = Mathf.Clamp01(ho.Health / (float)ho.MaxHealth);

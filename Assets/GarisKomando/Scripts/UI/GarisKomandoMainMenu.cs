@@ -22,7 +22,7 @@ namespace GarisKomando
     /// place of the in-match game speed.
     ///
     /// Level select: two cards (LEVEL 2 DESERT, LEVEL 17 CAR PARK) whose preview video plays while hovered / focused,
-    /// facts and a minimap inset read from the level's own Zod map, and the deploy bar: CPU [NORMAL | EASY]
+    /// facts and a minimap inset read from the level's own base map, and the deploy bar: CPU [NORMAL | EASY]
     /// (GarisKomandoDifficulty, PlayerPrefs oz_difficulty), HEAD START (PlayerPrefs oz_headstart, L02 only, read by ZGame) and
     /// DEPLOY, which shows the loading screen and loads the level scene. Keyboard: arrows / WASD, Enter, Esc, C, H.
     ///
@@ -245,7 +245,7 @@ namespace GarisKomando
             AddItem("PLAY", "SELECT FACTION", () => GoFaction());                                              // k75a: the faction screen first (GENERAL ZOD or GENERAL EVILZOD), then the level selection
             AddItem("UNIT EDITOR", "PLAYGROUND · ALL UNITS · STATS", () => GoUnitEditor());              // 1.2 item 6: the unit editor's playground (UI/GarisKomandoMainMenu.UnitEditor.cs, View/OzUnitEditor.cs)
             AddItem("OPTIONS", "AUDIO · SCROLL · HUD", () => ToggleSide(Side.Options));
-            AddItem("CONTROLS", "THE ZOD KEY MAP", () => ToggleSide(Side.Controls));
+            AddItem("CONTROLS", "KEY BINDINGS", () => ToggleSide(Side.Controls));
             AddItem("QUIT", "BACK TO THE DESKTOP", () => OzConfirm.Ask("QUIT GARIS KOMANDO?", "BACK TO THE DESKTOP.", Quit, Sfx, canvas.sortingOrder + 50));
             rail = Hud.Img(p, "RailMarker", OzUi.Amber);
             rail.rectTransform.Place(new OzRect(OzMenuLayout.RailX * CW / OzLayout.RefW, OzMenuLayout.ItemY0 + OzMenuLayout.RailDY, OzMenuLayout.RailW, OzMenuLayout.RailH));

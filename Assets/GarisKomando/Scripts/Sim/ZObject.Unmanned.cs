@@ -3,9 +3,9 @@ namespace GarisKomando.Sim
     /// <summary>
     /// GarisKomando deviation DV79 "unmanned stop": a vehicle with nobody inside never moves, turns or fires.
     /// <para>Zod: the hit that kills the driver clears the drivers and sets the null team; "disengage, clear waypoints, and stop
-    /// movement" are "done at the server level" (zobject.cpp:334-359), in the pass after every object has run
-    /// (ZServer::UpdateObjectDriverHealth, zserver.cpp:1808-1874), and only while the shooter still has an attack object then
-    /// (zserver.cpp:1212). An ejected vehicle is cleared in the eject handler (zserver_events.cpp:631-731).</para>
+    /// movement" are "done at the server level" , in the pass after every object has run
+    /// (ZServer::UpdateObjectDriverHealth), and only while the shooter still has an attack object then.
+    /// An ejected vehicle is cleared in the eject handler.</para>
     /// <para>GarisKomando has layers that hand out moves by themselves: the patrol record (DV68, ZObject.Patrol.cs) issues the next leg to a
     /// unit that has no waypoint, the bridge queue (DV8, ZBridges.cs) drives a unit that stands idle on a deck off it. Neither asked
     /// whether anybody sits in the vehicle, and ProcessServer runs any waypoint a unit holds, whoever owns it.</para>
@@ -17,7 +17,7 @@ namespace GarisKomando.Sim
     /// Entering it is unchanged (CanBeEntered); from the tick a robot is inside it is a normal vehicle again.</para>
     /// Deterministic: sim state only, no random draw of its own (the lid's own close roll of Disengage is drawn in the server
     /// pass as before, or in the vehicle's own hold when it runs after its shooter in that tick). Switch: ZWorld.UnmannedStopDeviation (the game turns it on at every start; headless default
-    /// off = Zod's server pass alone). Listed as DV79 in the parity report's Deviations.
+    /// off = base server pass alone). Listed as DV79 in the parity report's Deviations.
     /// </summary>
     public partial class ZObject
     {

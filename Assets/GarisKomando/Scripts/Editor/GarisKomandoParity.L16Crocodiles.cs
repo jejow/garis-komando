@@ -29,8 +29,8 @@ namespace GarisKomando.EditorTools
                 pass = err == null && mine.Count > 0 && mine.All(l => l.StartsWith("PASS"));
                 return err ?? (mine.Count == 0 ? "no verdict line in the check's report" : string.Join("; ", mine.Select(l => l.Substring(0, 4) + ": " + l.Substring(6))));
             }
-            bool game = getInt("oz_zod_exact", 0) == 0;
-            string Toggle(string field, string pref) => $"ZWorld.{field}: the game turns it on at every start (PlayerPrefs {pref} = {getInt(pref, 1)}, default 1), off in 'Zod exact' (oz_zod_exact = {(game ? "0" : "1")}); headless default off, so every other row runs without it";
+            bool game = getInt(ZConst.ClassicRulesKey, 0) == 0;
+            string Toggle(string field, string pref) => $"ZWorld.{field}: the game turns it on at every start (PlayerPrefs {pref} = {getInt(pref, 1)}, default 1), off in 'Classic mode' (ClassicRulesKey = {(game ? "0" : "1")}); headless default off, so every other row runs without it";
             string Status(bool pass, string pref) => !pass ? DevCheck : game && getInt(pref, 1) == 1 ? DevActive : DevActive + " (off by pref)";
 
             string m1 = Cell(out bool p1, "crocodiles of the table", "squad crossings lose one", "crossings lose two", "with the switch off level 16", "computer against computer");
@@ -50,7 +50,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV92", change = "Level 16: a robot wading near a hunting crocodile hurries",
-                zod = "a robot on a water tile moves at 0.7 of its speed, whatever happens round it (zmap.cpp GetTileWalkSpeed); running costs stamina (zobject.cpp ProcessRunStamina)",
+                zod = "a robot on a water tile moves at 0.7 of its speed, whatever happens round it (GetTileWalkSpeed); running costs stamina (ProcessRunStamina)",
                 gariskomando = $"a robot on a water tile within {ZWorld.CrocHurryM:0} m of a crocodile that warns, stalks, rises, lunges or rolls wades {ZWorld.CrocHurryFactor} times as fast while that lasts and {ZWorld.CrocHurryAfter:0} s longer; stamina untouched; a robot that runs anyway keeps the running speed (the larger of the two, never both); it ends the moment the robot stands on dry ground (Sim/ZObject.cs RunSpeed, Sim/ZWorld.Crocodiles.cs)",
                 measured = "Garis Komando/L16 Jungle/Checks/Count Crocodile Rule (short): " + m2,
                 toggle = Toggle("CrocHurryDeviation", "oz_croc_hurry") + "; needs DV91",
@@ -60,7 +60,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV93", change = "Level 16: a robot in the water with no order walks to the bank when a crocodile hunts near",
-                zod = "an idle unit starts nothing because of a danger it cannot shoot; it stands where it was left (zobject.cpp:1603-1853 CheckPassiveEngage)",
+                zod = "an idle unit starts nothing because of a danger it cannot shoot; it stands where it was left (CheckPassiveEngage)",
                 gariskomando = $"a single robot or squad leader with no order, not on hold position, that wades (or whose squad still wades while it stands on the bank) gets a move of its own to the nearest dry tile within {ZWorld.CrocFleeTiles} tiles when a crocodile hunts within {ZWorld.CrocFleeM:0} m or has picked one of its squad: never a tile within {ZWorld.CrocFleeKeepM:0} m of the animal or nearer to the animal than to itself (else the plain nearest); looked for every 0.5 s. " +
                         $"Until the hunt in that pool is over and {ZWorld.CrocWaryAfter:0} s more ({ZWorld.CrocWaryMax:0} s at most) it starts nothing by itself (no chase, no flag, no vehicle, no crate), like a unit on hold position; it still shoots what is in range; any order ends it. A robot on an order keeps going; a robot on hold position stays (Sim/ZWorld.Crocodiles.cs CrocFleeStep, Sim/ZObject.cs CheckPassiveEngage)",
                 measured = "Garis Komando/L16 Jungle/Checks/Count Crocodile Rule (short): " + m3,
@@ -71,9 +71,9 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV94", change = "Level 16: the swamp is no short cut (water weighs double in the robots' path search; no wading round a bridge; no idle walk across the swamp)",
-                zod = "a water tile weighs 1 / 0.7 of a ground tile in the path search on every map (zpath_finding.cpp:417-471); an idle robot walks to any flag, empty vehicle or crate within its grab distance (zobject.cpp:1603-1853)",
+                zod = "a water tile weighs 1 / 0.7 of a ground tile in the path search on every map; an idle robot walks to any flag, empty vehicle or crate within its grab distance ",
                 gariskomando = $"on a map with a crocodile table a swamp tile weighs {ZWorld.CrocWaterCost:0.#} times as much in the ROBOT grids of the path search (142 becomes 285; vehicle grids untouched, vehicles never enter water), and as much in the bridge layer's own search; robots do not wade round a bridge while a way over it exists; " +
-                        $"an idle robot starts no walk of its own to a flag, an empty vehicle or a crate whose straight line from it crosses more than {ZWorld.CrocSwampTiles} swamp tiles. A straight walk with nothing in its way is still taken as it is (the engine's own rule, zpath_finding.cpp:903-1019), and an order into the water is obeyed (Sim/ZPathFinder.cs SetTileInfo, Sim/ZBridges.cs, Sim/ZObject.cs CheckPassiveEngage)",
+                        $"an idle robot starts no walk of its own to a flag, an empty vehicle or a crate whose straight line from it crosses more than {ZWorld.CrocSwampTiles} swamp tiles. A straight walk with nothing in its way is still taken as it is (the engine's own rule), and an order into the water is obeyed (Sim/ZPathFinder.cs SetTileInfo, Sim/ZBridges.cs, Sim/ZObject.cs CheckPassiveEngage)",
                 measured = "Garis Komando/L16 Jungle/Checks/Count Crocodile Rule (short): " + m4,
                 toggle = Toggle("CrocWaterCostDeviation", "oz_croc_water_cost"),
                 status = Status(p4, "oz_croc_water_cost"),

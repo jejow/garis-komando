@@ -5,7 +5,7 @@
 //   * the unique pieces: the level's own ruin models (Models/L18/Ruins/L18R_*.fbx, the surroundings' LOD groups and materials) and the
 //     kit's harbour pieces (L18D_*.fbx, the outer world's materials); static, no collider, no map or rule change;
 //   * sign swaps: of each close pair of Zod stop signs on one road, one shows the crate model (its scene object keeps the name the view
-//     binds to the Zod map object, which stays: view only).
+//     binds to the base map object, which stays: view only).
 // Menus: GarisKomando/L18 Bridge Game/20 Dressing (open scene) places everything under Environment/L18_Dressing (its old copy is replaced) and
 // saves nothing by itself (save the scene); 21 checks the open scene against the file (counts, no collider, sign swaps), no write.
 using System.Collections.Generic;
@@ -191,7 +191,7 @@ namespace GarisKomando.EditorTools
             }
             int removed = 0;
             foreach (var c in root.GetComponentsInChildren<Collider>(true)) { Object.DestroyImmediate(c); removed++; }   // view only: never a physics body
-            // sign swaps: the scene object keeps its name (the view binds the Zod map object by "<type>_<x>_<y>"), its model becomes the crate
+            // sign swaps: the scene object keeps its name (the view binds the base map object by "<type>_<x>_<y>"), its model becomes the crate
             int sw = 0;
             foreach (var s in doc.sign_swaps ?? new Swap[0])
             {

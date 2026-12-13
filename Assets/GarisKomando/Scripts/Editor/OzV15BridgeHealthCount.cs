@@ -7,7 +7,7 @@ using GarisKomando.Sim;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// 1.5 kit bridge_health_r3: the counted check of DV207 "bridges as weak as in Z" (Sim/ZWorld.BridgeHealth.cs), no Unity API (the kit's Mono
+    /// 1.5 kit bridge_health_r3: the counted check of DV207 "adjusted bridge durability" (Sim/ZWorld.BridgeHealth.cs), no Unity API (the kit's Mono
     /// harness runs it too). Every number is counted on the plain simulation with the game's switches: one bridge of each kind (short L02 / L17 /
     /// L18, long L16 / L18) at full health (the L17 / L18 ones that start destroyed are stood up for the count), the map's start units taken away,
     /// one attacker (a squad of the usual size, or one vehicle / gun) of the red team on the road beside one end of the bridge, given the
@@ -185,7 +185,7 @@ namespace GarisKomando.EditorTools
 
         static void Line(StringBuilder sb, ref int fails, bool ok, string text) { sb.Append(ok ? "PASS  " : "FAIL  ").Append(text).Append('\n'); if (!ok) fails++; }
 
-        /// <summary>The whole check (menu GarisKomando/Checks/V1.5/Bridge health as in Z (no Play), the harness's 'check'). Lines PASS / FAIL.</summary>
+        /// <summary>The whole check (menu GarisKomando/Checks/V1.5/Bridge durability (no Play), the harness's 'check'). Lines PASS / FAIL.</summary>
         public static string Run(string settings, Func<string, string> map) => Check(settings, map, false);
 
         /// <summary>The parity row's short probe: L02's middle bridge, the MLRS and the Tough squad, the hit points of every L02 bridge.</summary>

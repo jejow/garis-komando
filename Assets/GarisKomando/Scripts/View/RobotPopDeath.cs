@@ -7,15 +7,15 @@ using UnityEngine.Rendering;
 namespace GarisKomando
 {
     /// <summary>How a robot's death is drawn (deaths_mech_v1). The sim already sends Zod's two death flags (ZWorld.RelayObjectDeath =
-    /// zserver.cpp:1747-1748: fire = a pyro flame hit in the last 1.5 s, missile = any splash hit in the last 1.5 s).</summary>
+    /// simulation: fire = a pyro flame hit in the last 1.5 s, missile = any splash hit in the last 1.5 s).</summary>
     public enum RobotDeathKind { Ragdoll, Melt, Pop }
 
     /// <summary>
     /// <c>if (do_missile_death) ERobotTurrent (the body flips through the air, die5, 33 frames, 3.5-4.4 s)
-    /// else ERobotDeath(do_fire_death)</c>; ERobotDeath (erobotdeath.cpp:19,33-43) plays the 17-frame melt after a flame, else
+    /// else ERobotDeath(do_fire_death)</c>; ERobotDeath  plays the 17-frame melt after a flame, else
     /// one of FOUR death animations picked by <c>rand() % 4</c> - and all four are small pop explosions (assets/units/robots/
     /// die1-4: a star flash with bits flying, a flash with green sparks and bits, a ring flash scattering dark bits, a flash with an
-    /// expanding ring). So in Z: splash kills (grenade, rocket, tank / cannon / howitzer shell, MLRS, debris) throw the body,
+    /// expanding ring). So in the base game: splash kills (grenade, rocket, tank / cannon / howitzer shell, MLRS, debris) throw the body,
     /// flame kills melt, and EVERY other kill (grunt / psycho / sniper bullets, lasers, jeep / gatling / APC guns) pops.
     /// <see cref="Mix"/> = Zod (default) mirrors that exactly: missile -> ragdoll, fire -> melt, otherwise pop (variant = hash % 4,
     /// deterministic from the dead robot's and the killer's ids, never Random in the sim). <see cref="DeathMix.Shares"/> is an

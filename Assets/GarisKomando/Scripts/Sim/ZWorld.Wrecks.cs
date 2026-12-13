@@ -5,21 +5,21 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// The old car wrecks half sunk in the open L17 harbour water are sim objects. Zod has no such object (a
-    /// destroyed vehicle leaves no sim remains; GarisKomando's burning hulls are view only), so each wreck uses Zod's own rules for
-    /// destroyable map barriers (rocks, huts, map objects: orock.cpp:678-686, ohut.cpp:247, omapobject.cpp:77):
-    ///  * a neutral map item of type <see cref="WreckType"/> with Zod's map-object hit points (map_item.map_item.health = 0.166667
+    /// destroyed vehicle leaves no sim remains; GarisKomando's burning hulls are view only), so each wreck uses base own rules for
+    /// destroyable map barriers (rocks, huts, map objects: simulation):
+    ///  * a neutral map item of type <see cref="WreckType"/> with base map-object hit points (map_item.map_item.health = 0.166667
     ///    x MAX_UNIT_HEALTH = 1667 HP), attacked by explosives only (Toughs, tanks, cannons, the MLRS, grenades) and hurt by any
     ///    missile splash, like a hut or a city block;
     ///  * its whole footprint (2 x 1 or 1 x 2 shallow-water tiles) is a destroyable impassable (ZPathFinder.SetImpassable(x, y,
     ///    true, destroyable: true)): robots path round it on their normal grid; units with explosives plan through it on the
-    ///    no-rocks grid and blast it when they reach it (DoAttackImpassableAtCoords, zobject.cpp:3716-3747); it blocks
+    ///    no-rocks grid and blast it when they reach it (DoAttackImpassableAtCoords); it blocks
     ///    EngageBarrierBetween like a rock; the view keeps drawn units off it (ZClearance.ViewTile: HasDestroyableBarrier);
     ///  * destroyed: the Death event, KillAt, DeleteObject -> SetMapImpassables(o, false) opens every footprint tile again. No
     ///    debris missile (Zod throws one for map_object types only; the view throws the panels).
     /// Vehicles never enter water tiles, so only robots are affected. The spots (ZWrecksData, generated from
     /// tools/plan_wrecks.py) keep 2 open water tiles all round and 5 tiles from every bridge, flag, building, vehicle and cannon,
     /// never split a robot region and lengthen no path between flags, doors and 60 sample tiles by more than 1 tile.
-    /// Static switch like the other deviations: ZGame sets it at every start (PlayerPrefs oz_l17_wrecks, off in 'Zod exact');
+    /// Static switch like the other deviations: ZGame sets it at every start (PlayerPrefs oz_l17_wrecks, off in 'Classic mode');
     /// headless bot matches and the parity suite use the default (on). Needs the 3 one-line hooks apply.py adds (ZWorld.Create,
     /// ZWorld.SetMapImpassables, ZObject.CausesImpassAtCoord).
     /// </summary>
@@ -44,7 +44,7 @@ namespace GarisKomando.Sim
                 o.WidthPix = w * 16; o.HeightPix = h * 16; o.SetCords(tx * 16, ty * 16);
                 o.IsDestroyableImpass = true;                                                 // SetClassFlags gave AttackedByExplosives
                 o.VehicleWreck = true;   // 1.5 DV192 / DV193 (kit sim_notes11): a car wreck the heavy tank, the Bizon and the Mammoth crush
-                o.MaxHealth = o.Health = (int)(S.map_item_health * ZConst.MAX_UNIT_HEALTH);   // Zod map object HP (1667)
+                o.MaxHealth = o.Health = (int)(S.map_item_health * ZConst.MAX_UNIT_HEALTH);   // base map object HP (1667)
                 SetMapImpassables(o);                                                         // the whole footprint, destroyable
                 Wrecks.Add(o);
             }

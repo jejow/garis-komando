@@ -15,7 +15,7 @@ namespace GarisKomando.EditorTools
     ///  R  the radar truth (OzStrikeWarning.OwnsRadar, shared with the minimap's dots and the strike warning): every radar neutral at the start, a
     ///     zone given, a radar ruined, the other side's radar, a second radar;
     ///  D  the rule on real objects, settled: own / enemy robot / enemy gun / neutral empty vehicle / neutral building / rock x radar yes / no x the
-    ///     rule on, DV33's switch off, the Unit editor, 'Zod exact', a computer match (a real world with both CPUs): only an enemy without a radar
+    ///     rule on, DV33's switch off, the Unit editor, 'Classic mode', a computer match (a real world with both CPUs): only an enemy without a radar
     ///     with the rule on gets 0, everything else 1;
     ///  P  the unit panel's label (HEALTH · NEEDS RADAR only for an enemy shown without a radar; its length and short form; P4: it switches in
     ///     the same frame as the bar, after the fade out and on the fade in's first drawn frame, at 60 and 25 fps);
@@ -27,7 +27,7 @@ namespace GarisKomando.EditorTools
     ///  G  no garbage: 300 frames of the radar truth + the rule + six bars, 0 bytes; the radar truth's cost a call on level 2; G1 only where the
     ///     thread counter sees a known 4 KB array (round 2: Unity's Boehm Mono returns 0, then G1 is an INFO line, not a PASS);
     ///  S  the Sim never names the rule (source scan of Scripts/Sim; the rules and the computer cannot read it);
-    ///  W  (the editor only) the game's own wiring: OzRadarBars.WhyOffNow reads DV33's live switch, the Unit editor, 'Zod exact', the human side;
+    ///  W  (the editor only) the game's own wiring: OzRadarBars.WhyOffNow reads DV33's live switch, the Unit editor, 'Classic mode', the human side;
     ///     BarAlpha / Hides / BarOff read the game's one state; the frame cache; the fade's length (0.35 s, CALM MODE or not); W7 the garbage of
     ///     that path, as G1 (INFO where the counter cannot count; the Play proof's Q2 counts it with the engine's own counter).
     /// </summary>
@@ -130,7 +130,7 @@ namespace GarisKomando.EditorTools
                 ("the rule on", OzRadarBarsRule.WhyOff(true, false, false, human)),
                 ("DV33's switch off", OzRadarBarsRule.WhyOff(false, false, false, human)),
                 ("the Unit editor", OzRadarBarsRule.WhyOff(true, true, false, human)),
-                ("'Zod exact'", OzRadarBarsRule.WhyOff(true, false, true, human)),
+                ("'Classic mode'", OzRadarBarsRule.WhyOff(true, false, true, human)),
                 ("a computer match (both CPUs)", OzRadarBarsRule.WhyOff(true, false, false, cpuHuman)),
             };
             Check(human && !cpuHuman && rules[0].why == null && rules.Skip(1).All(x => x.why != null),
@@ -432,7 +432,7 @@ namespace GarisKomando.EditorTools
                 GarisKomandoMinimap.RadarRule = false;
                 string sw = OzRadarBars.WhyOffNow(w, Me, false, false);
                 Check(on == null && pg == OzRadarBarsRule.WhyOff(true, true, false, true) && zx == OzRadarBarsRule.WhyOff(true, false, true, true) && cm == OzRadarBarsRule.WhyOff(true, false, false, false) && sw == OzRadarBarsRule.WhyOff(false, false, false, true) && !OzUeHooks.Active,
-                      $"W1 the game's wiring (OzRadarBars.WhyOffNow): on in a red-vs-CPU match; off: the playground ({pg}), 'Zod exact' ({zx}), both CPUs ({cm}), GarisKomandoMinimap.RadarRule false = DV33's switch ({sw})");
+                      $"W1 the game's wiring (OzRadarBars.WhyOffNow): on in a red-vs-CPU match; off: the playground ({pg}), 'Classic mode' ({zx}), both CPUs ({cm}), GarisKomandoMinimap.RadarRule false = DV33's switch ({sw})");
             }
             finally { GarisKomandoMinimap.RadarRule = rule0; }
             var cast = Cast(w);
@@ -497,7 +497,7 @@ namespace GarisKomando.EditorTools
                 Check(owns1 && Math.Abs(up.Commit / 60f - Hold) <= 1f / 60f + 1e-4f && Math.Abs(tIn - Fade) <= 1f / 60f + 1e-4f && r.Alpha(foe.Owner) == 1f,
                       $"a radar given to red: followed after the {Hold:0.0} s hold ({up.Commit / 60f:0.000} s), the enemy bar fades in over {tIn:0.000} s (smootherstep)");
                 var off = Settled(OzRadarBarsRule.WhyOff(true, false, true, true), false);
-                Check(off.Alpha(foe.Owner) == 1f && !off.Hides(foe.Owner), "'Zod exact' (as the base simulation): every bar shown without a radar");
+                Check(off.Alpha(foe.Owner) == 1f && !off.Hides(foe.Owner), "'Classic mode' (as the base simulation): every bar shown without a radar");
                 Check(OzRadarBarsRule.PanelLabel(Settled(null, false).BarOff(foe.Owner)) == "HEALTH · NEEDS RADAR" && OzRadarBarsRule.PanelLabel(Settled(null, false).BarOff(own.Owner)) == "HEALTH", "the unit panel's label for an enemy without a radar: HEALTH · NEEDS RADAR");
             }
             catch (Exception ex) { Check(false, "the probe threw " + ex.GetType().Name + ": " + ex.Message); }

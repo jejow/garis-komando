@@ -9,7 +9,7 @@ namespace GarisKomando
     /// The cloth life of the two
     /// ROCKET FUEL banners (fuel_banner_v1 kit, props C11 / C12, kind "banner"), next to the prop's DetailProp, which still owns the
     /// frame, the lamps, the night light, the hit knock and the break (DV67: the banner is a sim map item like every details_v2 prop,
-    /// Zod map-object HP, attacked by explosives only; its death in the sim breaks it).
+    /// base map-object HP, attacked by explosives only; its death in the sim breaks it).
     ///   D0 (as placed): the weathered print, 7 baked holes. Every shot segment that really crosses the print stamps a new hole
     ///      (holes atlas cell into the per-banner mask: a REAL cut, shadows too; view only, never sim HP); the knock plays the
     ///      canvas hit (kit hitEvent / hitClips).

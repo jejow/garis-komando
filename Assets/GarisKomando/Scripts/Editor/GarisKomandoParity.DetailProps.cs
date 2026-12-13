@@ -14,7 +14,7 @@ namespace GarisKomando.EditorTools
     {
         static Deviation DevDetailProps(Func<string, int, int> getInt)
         {
-            bool pref = getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt(ZConst.ClassicRulesKey, 0) == 0;
             bool was = ZWorld.DetailPropsDeviation;
             try
             {
@@ -50,12 +50,12 @@ namespace GarisKomando.EditorTools
                     id = "DV67", change = "Destructible details (wind-pump, signs, palms, cacti, stones, shrubs, traffic lights, road-works signal, bus stop, neon, hydrants, street signs) are attackable map items; the wind-pump stands on open ground at the L02 east shore",
                     zod = "no such objects (GarisKomando's own decor); the L02 tile (38, 56) at the east shore is open ground",
                     gariskomando = "ZWorld.DetailProps.cs: neutral map items \"detail_prop\" from ZDetailPropsData (generated from placement_L02/L17.json, the drawn props' own placement), " +
-                            "Zod map-object HP, attacked by explosives only (rifles cannot hurt them, like a cactus), hurt by missile splash, no sight block, no death debris, never a bot " +
+                            "base map-object HP, attacked by explosives only (rifles cannot hurt them, like a cactus), hurt by missile splash, no sight block, no death debris, never a bot " +
                             "or auto target; only tiles that were passable at load are blocked (destroyable, like a rock): today only the wind-pump's tile (38, 56); destroyed -> the tile " +
                             "is ground again (flat ruins < 0.3 m). The view binds each prop to its item (DetailPropHub), takes no view damage (knock only) and breaks on the sim death. " +
                             "The tumbleweeds stay view only (they roll): shots and splash still burst them, they cannot be ordered as targets",
                     measured = a + " | " + b,
-                    toggle = "follows 'Zod exact' (oz_zod_exact = 1 turns it off); bot matches use the same switch",
+                    toggle = "follows 'Classic mode' turns it off); bot matches use the same switch",
                     status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
                 };
             }

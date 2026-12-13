@@ -192,7 +192,7 @@ namespace GarisKomando.EditorTools
             "View/ZGame.cs|Int|\"oz_tough_prepare\"|1",
             "View/ZGame.cs|Int|\"oz_veterans\"|1",
             "View/ZGame.cs|Int|\"oz_vformation_sim\"|1",
-            "View/ZGame.cs|Int|\"oz_zod_exact\"|0",
+            "View/ZGame.cs|Int|\"ClassicRulesKey\"|0",
             "View/ZGame.cs|Int|OzSettingTips.PrefPathV3|0",
             "View/ZGame.cs|Int|ParkedStartPref|1",
             "View/Zod/ZodBriefing.Nuke.cs|String|key|\"\"",

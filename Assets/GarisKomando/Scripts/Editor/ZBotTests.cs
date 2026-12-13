@@ -12,7 +12,7 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// standard CPU player checks (zbot.cpp / zbot_events.cpp, research zod_controls_ui_ai.md section 6), headless on the real
+    /// standard CPU player checks (/ simulation, research zod_controls_ui_ai.md section 6), headless on the real
     /// maps, in the style of GarisKomandoParity: aggression tiers, first-round timing, wave size, target spread, mutual-nearest
     /// matching, the eligibility table, the bot client's view (regions, invisible map items, relayed waypoints), factory
     /// exits, production choices, grenade collection and vehicle/cannon capture end to end, bot vs bot on L02 and L17,
@@ -20,7 +20,7 @@ namespace GarisKomando.EditorTools
     /// </summary>
     public static class ZBotTests
     {
-        /// <summary>PlayerPrefs key ZGame.Awake reads: 1 = both teams CPU (bot vs bot demo) at Zod speed; a faster demo only
+        /// <summary>PlayerPrefs key ZGame.Awake reads: 1 = both teams CPU (bot vs bot demo) at base speed; a faster demo only
         /// through the explicit pref oz_demo_speed.</summary>
         public const string DemoPref = "oz_botmatch";
 
@@ -41,7 +41,7 @@ namespace GarisKomando.EditorTools
         {
             bool on = PlayerPrefs.GetInt(DemoPref, 0) != 1;
             PlayerPrefs.SetInt(DemoPref, on ? 1 : 0); PlayerPrefs.Save();
-            Debug.Log($"GarisKomando bot demo mode {(on ? "ON: red and blue are CPU players (Zod speed) from the next Play" : "OFF: red = player, blue = CPU")}");
+            Debug.Log($"GarisKomando bot demo mode {(on ? "ON: red and blue are CPU players (base speed) from the next Play" : "OFF: red = player, blue = CPU")}");
         }
         [MenuItem(DemoMenu, true)]
         static bool ToggleDemoCheck() { Menu.SetChecked(DemoMenu, PlayerPrefs.GetInt(DemoPref, 0) == 1); return true; }
@@ -67,7 +67,7 @@ namespace GarisKomando.EditorTools
         public static string Run(string settingsText, Func<string, string> mapText, string reportPath, bool matches = true, double matchSeconds = 600)
         {
             S = settingsText; M = mapText;
-            bool snipeDeviation = ZWorld.SnipeDeviation; ZWorld.SnipeDeviation = false;   // DC2: the standard CPU checks run Zod exact
+            bool snipeDeviation = ZWorld.SnipeDeviation; ZWorld.SnipeDeviation = false;   // DC2: the standard CPU checks run Classic mode
             bool vetDev = ZWorld.VeteranDeviation; ZWorld.VeteranDeviation = false;         // veterancy_v1 DV12: Zod has no ranks
             using var strikeGroupsHold = ZWorld.StrikeGroupsOff();                          // DV107: the computer's own checks measure the engine's computer, no strike groups (a Play session leaves the switch on); put back when this method ends
             using var cpuShuttleHold = ZWorld.CpuShuttleOff();                              // DV138: nor its shuttle plan (a Play session leaves the switch on); put back when this method ends
@@ -104,8 +104,8 @@ namespace GarisKomando.EditorTools
             int pass = rows.Count(r => r.pass);
             sb.AppendLine("# GarisKomando bot checks (standard CPU player)");
             sb.AppendLine();
-            sb.AppendLine($"Generated {DateTime.Now:yyyy-MM-dd HH:mm} by `GarisKomando/Run Bot Checks` (headless Zod sim, 100 Hz ticks). **{pass}/{rows.Count} PASS**. " +
-                          "Source: zbot.cpp / zbot_events.cpp, research zod_controls_ui_ai.md section 6.");
+            sb.AppendLine($"Generated {DateTime.Now:yyyy-MM-dd HH:mm} by `GarisKomando/Run Bot Checks` (headless base sim, 100 Hz ticks). **{pass}/{rows.Count} PASS**. " +
+                          "Source: simulation / simulation, research zod_controls_ui_ai.md section 6.");
             sb.AppendLine();
             sb.AppendLine("| Test | Expected (Zod) | Measured (GarisKomando) | Result | Note |");
             sb.AppendLine("|---|---|---|---|---|");
@@ -117,7 +117,7 @@ namespace GarisKomando.EditorTools
             return summary + "\n" + string.Join("\n", rows.Where(r => !r.pass).Select(r => $"FAIL {r.test}: {r.expected} vs {r.measured} {r.note}"));
         }
 
-        // ------------------------------------------------------------------ GoAllOut_3 (zbot.cpp:635-691)
+        // ------------------------------------------------------------------ GoAllOut_3
         static void Tiers(List<Row> rows)
         {
             var w = Bare("L02", 1);
@@ -139,7 +139,7 @@ namespace GarisKomando.EditorTools
             var got = new List<string>(); bool ok = true;
             foreach (var c in cases) { Own(c.b, c.r); var t = Tier(); got.Add(t); if (t != c.exp) ok = false; }
             rows.Add(new Row { test = "aggression tier (all-out / wave / delay) for 9 flag splits on L02 (7 flags)", expected = string.Join("; ", cases.Select(c => $"B{c.b}R{c.r}: {c.exp}")),
-                               measured = string.Join("; ", cases.Select((c, i) => $"B{c.b}R{c.r}: {got[i]}")), pass = ok, note = "neutral counts as an owner (zbot.cpp:649-659)" });
+                               measured = string.Join("; ", cases.Select((c, i) => $"B{c.b}R{c.r}: {got[i]}")), pass = ok, note = "neutral counts as an owner " });
             w.Flags.Clear();
             var none = Tier();
             rows.Add(new Row { test = "aggression tier with no flags", expected = "all-out 0.35 4s", measured = none, pass = none == "all-out 0.35 4s" });
@@ -160,14 +160,14 @@ namespace GarisKomando.EditorTools
                 else if (first >= 0 && second < 0 && bot.Rounds >= 2) second = w.Time;
             }
             rows.Add(new Row { test = "CPU tick: first order round", expected = "4.01 s (AI every 1 s from 0.01, last_order_time 0 + 4 s delay)", measured = $"{first:F2} s",
-                               pass = Math.Abs(first - 4.01) < 0.005, note = "zbot.cpp:10-11, 100-125, 140" });
+                               pass = Math.Abs(first - 4.01) < 0.005, note = "simulation" });
             rows.Add(new Row { test = "CPU tick: next round after the tier delay", expected = "exactly the tier delay later (4 / 5 / 8 / 12 s)", measured = $"{second - first:F2} s later ({bot.LastDelay:0} s tier now)",
                                pass = new[] { 4.0, 5.0, 8.0, 12.0 }.Any(d => Math.Abs(second - first - d) < 0.005) });
             rows.Add(new Row { test = "CPU production pick on its first tick", expected = "blue fort switches Grunt -> Jeep at 0.01 s (STOP + START)", measured = $"{buildAt0} STOP+START pairs at 0.01 s",
                                pass = buildAt0 >= 1, note = string.Join("; ", bot.Log.Take(4)) });
         }
 
-        // ------------------------------------------------------------------ ReduceUnitsToPercent (zbot.cpp:176-201)
+        // ------------------------------------------------------------------ ReduceUnitsToPercent
         static void Wave(List<Row> rows)
         {
             var w = Bare("L02", 3); var bot = new ZBot(w, Team.Blue, 3);
@@ -178,7 +178,7 @@ namespace GarisKomando.EditorTools
                                note = "(int)(p x n) + 1, random pick without repeats" });
         }
 
-        // ------------------------------------------------------------------ RemoveTargetedFromTargets (zbot.cpp:203-220)
+        // ------------------------------------------------------------------ RemoveTargetedFromTargets
         static void Spread(List<Row> rows)
         {
             List<ZObject> N(int n) => Enumerable.Range(0, n).Select(i => new ZObject { Id = 910000 + i }).ToList();
@@ -188,7 +188,7 @@ namespace GarisKomando.EditorTools
                                note = "undo when 25 % or less would remain" });
         }
 
-        // ------------------------------------------------------------------ GiveOutOrders_3 mutual-nearest (zbot.cpp:222-414)
+        // ------------------------------------------------------------------ GiveOutOrders_3 mutual-nearest
         static void MutualNearest(List<Row> rows)
         {
             var w = Bare("L02", 4);
@@ -203,11 +203,11 @@ namespace GarisKomando.EditorTools
             bool shape = wp.mode == WpMode.Move && wp.x == f1.CenterX && wp.y == f1.CenterY && wp.attackTo && wp.playerGiven;
             rows.Add(new Row { test = "mutual-nearest: U1(10,10) U2(16,10), flags F1(14,10) F2(30,10)", expected = "U1 -> F2, U2 -> F1 (greedy nearest would send U1 -> F1); MOVE to the flag centre, attack_to, player_given",
                                measured = $"U1 -> {To(u1)}, U2 -> {To(u2)}; {(shape ? "waypoint shape ok" : $"waypoint {wp.mode} ({wp.x},{wp.y}) at {wp.attackTo} pg {wp.playerGiven}")}",
-                               pass = To(u1) == "F2" && To(u2) == "F1" && shape, note = "distance between top-left corners (zobject.cpp:918-926)" });
+                               pass = To(u1) == "F2" && To(u2) == "F1" && shape, note = "distance between top-left corners " });
             rows.Add(new Row { test = "orders counted", expected = "2 orders, 0 rejected", measured = $"{bot.Orders} orders, {bot.RejectedOrders} rejected", pass = bot.Orders == 2 && bot.RejectedOrders == 0 });
         }
 
-        // ------------------------------------------------------------------ MatchTargets_3 table (zbot.cpp:416-511)
+        // ------------------------------------------------------------------ MatchTargets_3 table
         static void Eligibility(List<Row> rows)
         {
             var w = Bare("L02", 5);
@@ -245,7 +245,7 @@ namespace GarisKomando.EditorTools
             var lu = units.ToList(); legacy.MatchTargets_3(lu, new List<ZObject> { redFort, repair, ruin });
             int legacyPairs = legacy.Candidates(redFort).Count + legacy.Candidates(repair).Count + legacy.Candidates(ruin).Count;
             bool pathSays = w.Path.InSameRegion(g0.LocX + 8, g0.LocY + 8, redFort.CenterX, redFort.CenterY, true);
-            rows.Add(new Row { test = "bot regions = tile classes at map read (zmap.cpp:700-705), not ZWorld.Path", expected = "red fort_back, repair station and ruined factory centres reachable",
+            rows.Add(new Row { test = "bot regions = tile classes at map read, not ZWorld.Path", expected = "red fort_back, repair station and ruined factory centres reachable",
                                measured = $"client regions: {bot.Candidates(redFort).Count + bot.Candidates(repair).Count + bot.Candidates(ruin).Count} pairs; ZWorld.Path regions (first port): {legacyPairs} pairs, fort_back centre same region = {pathSays}",
                                pass = bot.Candidates(redFort).Count == 6, note = "info: ZWorld.Create rebuilds regions after placing objects, so every building centre tile is region -2 there" });
         }
@@ -265,7 +265,7 @@ namespace GarisKomando.EditorTools
             var lu = new List<ZObject>(); var ltg = new List<ZObject>(); legacy.CollectOurUnits_3(lu, ltg);
             rows.Add(new Row { test = "client view: a squad fighting on its own (server AGRO waypoint) looks idle", expected = "idle for the bot (never relayed), busy for the first port",
                                measured = !agro ? "no AGRO waypoint appeared" : $"bot: {(u.Contains(blue) ? "idle" : "busy")}, known list {bot.KnownWaypoints(blue).Count}; first port: {(lu.Contains(blue) ? "idle" : "busy")}, targeted {ltg.Count}",
-                               pass = agro && u.Contains(blue) && !lu.Contains(blue) && bot.KnownWaypoints(blue).Count == 0, note = "zobject.cpp:1749-1758 push_back without updated_waypoints (only KillWP sets it, :3341-3343); relay only on KillWP (zserver.cpp:1193-1198)" });
+                               pass = agro && u.Contains(blue) && !lu.Contains(blue) && bot.KnownWaypoints(blue).Count == 0, note = "simulation push_back without updated_waypoints (only KillWP sets it); relay only on KillWP " });
         }
 
         /// <summary>A row of `len` robot-passable ground tiles with no destroyable barrier on it and no flag or crate within
@@ -310,7 +310,7 @@ namespace GarisKomando.EditorTools
             var k = bot.KnownWaypoints(tough);
             rows.Add(new Row { test = "client view: a Tough blasting a rock (player order) looks idle", expected = "order relayed to the bot; rock unknown to it -> idle; first port: busy",
                                measured = !sent ? "attack order refused" : $"known first {(k.Count > 0 ? k[0].mode.ToString() : "none")}; bot: {(u.Contains(tough) ? "idle" : "busy")}; first port: {(lu.Contains(tough) ? "idle" : "busy")}",
-                               pass = sent && k.Count > 0 && k[0].refId == rock.Id && u.Contains(tough) && !lu.Contains(tough), note = "zbot_events.cpp:96-118 drops rocks, huts, map objects" });
+                               pass = sent && k.Count > 0 && k[0].refId == rock.Id && u.Contains(tough) && !lu.Contains(tough), note = "simulation drops rocks, huts, map objects" });
         }
 
         // ------------------------------------------------------------------ factory exit (FORCE_MOVE ref -1 = idle; kept first)
@@ -337,10 +337,10 @@ namespace GarisKomando.EditorTools
             rows.Add(new Row { test = "fresh squad leaving the fort (FORCE_MOVE exit) is idle and keeps its exit", expected = "known first ForceMove, idle; order -> ForceMove + Move",
                                measured = $"known first {(k.Count > 0 ? k[0].mode.ToString() : "none")}, {(u.Contains(fresh) ? "idle" : "busy")}; list after the order: {list}",
                                pass = k.Count > 0 && k[0].mode == WpMode.ForceMove && u.Contains(fresh) && fresh.Waypoints.Count == 2 && fresh.Waypoints[0].mode == WpMode.ForceMove && fresh.Waypoints[1].mode == WpMode.Move,
-                               note = "zserver.cpp:1621-1634 relays the exit; zcore.cpp:540-551 keeps a non-overwritable first waypoint" });
+                               note = "simulation relays the exit keeps a non-overwritable first waypoint" });
         }
 
-        // ------------------------------------------------------------------ ChooseBuildOrders (zbot.cpp:20-27, 1372-1432)
+        // ------------------------------------------------------------------ ChooseBuildOrders
         static void Production(List<Row> rows)
         {
             var w = Bare("L02", 9);
@@ -361,7 +361,7 @@ namespace GarisKomando.EditorTools
             int before = bot.BuildChanges; bot.ChooseBuildOrders(); bot.ChooseBuildOrders();
             rows.Add(new Row { test = "no STOP/START while already building the preferred unit", expected = "0 changes", measured = $"{bot.BuildChanges - before} changes", pass = bot.BuildChanges == before });
             var order = string.Join(",", ZBot.Preferred);
-            rows.Add(new Row { test = "preferred build list", expected = "medium,light,jeep,pyro,tough,sniper,tough,psycho", measured = order, pass = order == "medium,light,jeep,pyro,tough,sniper,tough,psycho", note = "zbot.cpp:20-27" });
+            rows.Add(new Row { test = "preferred build list", expected = "medium,light,jeep,pyro,tough,sniper,tough,psycho", measured = order, pass = order == "medium,light,jeep,pyro,tough,sniper,tough,psycho", note = "simulation" });
         }
 
         // ------------------------------------------------------------------ ignored (Manage Bots Off)
@@ -370,7 +370,7 @@ namespace GarisKomando.EditorTools
             var w = World("L02", 10);
             var bot = ZBot.Attach(w, Team.Red, false, 10)[0]; bot.Ignored = true;
             while (w.Time < 30) { w.Tick(ZConst.TICK); w.Events.Clear(); }
-            rows.Add(new Row { test = "ignored bot (Manage Bots: Off)", expected = "0 orders, 0 production changes in 30 s", measured = $"{bot.Orders} orders, {bot.BuildChanges} changes", pass = bot.Orders == 0 && bot.BuildChanges == 0, note = "zbot.cpp:111-112" });
+            rows.Add(new Row { test = "ignored bot (Manage Bots: Off)", expected = "0 orders, 0 production changes in 30 s", measured = $"{bot.Orders} orders, {bot.BuildChanges} changes", pass = bot.Orders == 0 && bot.BuildChanges == 0, note = "simulation" });
         }
 
         // ------------------------------------------------------------------ demo switch

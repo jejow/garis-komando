@@ -5,7 +5,7 @@ using System.Text;
 namespace GarisKomando
 {
     /// <summary>
-    /// 1.2 item 6 (the unit editor, View/OzUePlace.cs Words): where the drop preview's words go (the line "GRUNT  x5  (15 robots)" and,
+    /// 1.2 item 6 (the unit editor, View/OzUePlaceDriver.cs Words): where the drop preview's words go (the line "GRUNT  x5  (15 robots)" and,
     /// while a tile is armed, the hint under it, each on its dark plate), in canvas units from the canvas bottom. The words keep clear of
     /// every see-through model and its member ring (lo .. hi: the preview's lowest and highest point on the screen) and also of the
     /// squad's range ring (dashed 6 / 5, radius = the unit's range: its polyline on the screen) and that ring's metres label, and of the

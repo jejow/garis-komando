@@ -13,10 +13,10 @@ namespace GarisKomando.EditorTools
     /// each match the way View/ZGame.cs Awake does (the Play session's rule switches with the default settings, ZWorld.Create, the CPU of
     /// each side the setup names with its seed and difficulty, the tech bonus, the head start), with the sides of View/OzSides.cs, and
     /// gives the human team's orders with a scripted player through the player's own command (ZWorld.SendWaypoints with the human's team).
-    ///  A  the side rules: a normal start is Z's (red human, blue CPU: ZGame's scene values), PLAY AS BLUE gives blue to the human and red
+    ///  A  the side rules: a normal start is the base (red human, blue CPU: ZGame's scene values), PLAY AS BLUE gives blue to the human and red
     ///     to the CPU with the same difficulty rule, a bot match ignores the box; the end word, the colour words, the start shuttles, the
     ///     start camera's offset.
-    ///  B  per level (2, 16, 17), the human blue, MEDIUM (the red CPU the Zod bot, blue's build lists +2), HEAD START on: only red has a
+    ///  B  per level (2, 16, 17), the human blue, MEDIUM (the red CPU the default bot, blue's build lists +2), HEAD START on: only red has a
     ///     CPU; blue is the human team (calm start, orders); the head start stands at the blue fort; orders: blue's own units only; the
     ///     SHUTTLE box's ship by the BLUE fort on levels 16 and 17 (DV144; the red fort's spots empty; level 17's two empty car-park
     ///     ships); the red CPU builds, orders and
@@ -44,7 +44,7 @@ namespace GarisKomando.EditorTools
         static string F0(double v) => v.ToString("0", Inv);
 
         // ================================================================================================ the match set-up
-        /// <summary>The rule switches of a Play session with the default settings (View/ZGame.cs Awake: not 'Zod exact', the chosen
+        /// <summary>The rule switches of a Play session with the default settings (View/ZGame.cs Awake: not 'Classic mode', the chosen
         /// difficulty, the start shuttles of the sides), on top of OzV11Kit.GameSwitches (the caller disposes that one). Each switch is set
         /// by name, so a rule that is not in this build is simply left out.</summary>
         public static void PlaySession(string level, bool easy, bool hard, OzSideSetup s)
@@ -261,7 +261,7 @@ namespace GarisKomando.EditorTools
         {
             sb.AppendLine("A  the side rules (View/OzSides.cs)");
             var n = OzSides.For(false, false); var b = OzSides.For(true, false); var d = OzSides.For(true, true);
-            V(n.Human == Team.Red && n.Cpu == Team.Blue && n.BlueBot && !n.RedBot && !n.PlayBlue, "a normal start is Z's and the scene's: the human RED, the CPU drives BLUE (blueBot on, redBot off): " + n);
+            V(n.Human == Team.Red && n.Cpu == Team.Blue && n.BlueBot && !n.RedBot && !n.PlayBlue, "a normal start is the base and the scene's: the human RED, the CPU drives BLUE (blueBot on, redBot off): " + n);
             V(b.Human == Team.Blue && b.Cpu == Team.Red && !b.BlueBot && b.RedBot && b.PlayBlue, "PLAY AS BLUE: the human BLUE, the CPU drives RED (blueBot off, redBot on): " + b);
             V(d.Demo && d.BlueBot && d.RedBot && !d.PlayBlue && OzSides.For(false, true).Demo, "a bot match: both teams CPU, the box never applies: " + d);
             V(OzSides.BotDifficulty(Team.Red, b, ZBotDifficulty.Easy) == ZBotDifficulty.Easy && OzSides.BotDifficulty(Team.Blue, n, ZBotDifficulty.Easy) == ZBotDifficulty.Easy
@@ -282,7 +282,7 @@ namespace GarisKomando.EditorTools
 
         static void PartB(string settings, string mapJson, string level, bool quick)
         {
-            sb.AppendLine($"B  level {level}, PLAY AS BLUE, MEDIUM (the red CPU is the Zod bot, blue's build lists +{MediumTech}), HEAD START on");
+            sb.AppendLine($"B  level {level}, PLAY AS BLUE, MEDIUM (the red CPU is the default bot, blue's build lists +{MediumTech}), HEAD START on");
             var s = OzSides.For(true, false);
             PlaySession(level, false, false, s);
             var w = NewMatch(settings, mapJson, level, s, ZBotDifficulty.Normal, MediumTech, true, Seed);

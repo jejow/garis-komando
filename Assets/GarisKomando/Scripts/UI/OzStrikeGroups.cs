@@ -23,7 +23,7 @@ namespace GarisKomando
             {
                 PlayerPrefs.SetInt(Pref, value ? 1 : 0); PlayerPrefs.Save();
                 bool live = ZGame.I != null && ZGame.I.World != null;
-                if (live) ZWorld.StrikeGroupDeviation = value && PlayerPrefs.GetInt("oz_zod_exact", 0) == 0;
+                if (live) ZWorld.StrikeGroupDeviation = value && PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 0;
                 Debug.Log($"[Garis Komando Options] enemy strike groups: {(value ? "ON" : "OFF")} ({Pref} {(value ? 1 : 0)}, saved{(live ? ", live: the rule is " + (ZWorld.StrikeGroupDeviation ? "on" : "off") + " in this match" : ", read at the next match start")})");
             }
         }

@@ -39,7 +39,7 @@ namespace GarisKomando.EditorTools
 
         static void SsSet(Type t, string name, bool v) { var f = t.GetField(name, BindingFlags.Public | BindingFlags.Static); if (f != null && !f.IsLiteral && !f.IsInitOnly && f.FieldType == typeof(bool)) f.SetValue(null, v); }
 
-        /// <summary>The rule switches of a normal game (View/ZGame.cs at a level start, default settings, no 'Zod exact'), set by name so
+        /// <summary>The rule switches of a normal game (View/ZGame.cs at a level start, default settings, no 'Classic mode'), set by name so
         /// the fight is the same whichever switches the caller had (the parity report, the menu, the headless runner).</summary>
         static void SsGameSwitches()
         {
@@ -440,13 +440,13 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV120", change = "Snipers stand and fire: no walk past an enemy in range, no walk back",
-                zod = "a walking robot neither fires nor takes a new target (zobject.cpp:1615); an agro walk returns to where it began when its target leaves the leash (zobject.cpp:2233-2328) and stops at the edge of the range",
+                zod = "a walking robot neither fires nor takes a new target; an agro walk returns to where it began when its target leaves the leash  and stops at the edge of the range",
                 gariskomando = "Sim/ZObject.SniperSteady.cs: a sniper on foot on an agro / help walk or on the approach of an attack stops for an enemy it can kill inside its range (a robot, a vehicle or gun with a crew it can snipe): " +
                         "16 px inside its range (at once when it comes nearer): the agro walk ends, the attack waits and goes on afterwards (its own target first); an agro walk never turns back; " +
                         "while its squad fired in the last second and an enemy stands within 16 px outside its range it keeps its spot (no creep after each kill). " +
                         "The player's move, enter, crate, fort and repair orders and every step aside are never held. View (K248b): one stance per fight, no get-up for a nudge (View/SniperStanceGate.cs); down only where the fight needs no more walking (K248d: Sim/ZObject.SniperSettle.cs)",
                 measured = measured,
-                toggle = "ZWorld.SniperSteadyDeviation: View/ZGame.cs sets it at every start (off in 'Zod exact'); off in headless worlds and in the version 1.1 counted checks unless they set it",
+                toggle = "ZWorld.SniperSteadyDeviation: View/ZGame.cs sets it at every start (off in 'Classic mode'); off in headless worlds and in the version 1.1 counted checks unless they set it",
                 status = pass ? DevActive : DevCheck,
             };
         }

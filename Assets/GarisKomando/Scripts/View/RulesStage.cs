@@ -47,7 +47,7 @@ namespace GarisKomando
         }
 
         // parity P2: the stage speeds up its production waits (2x/4x). The fast speed lives only inside WaitSimFast, and its
-        // finally restores Zod speed (an exception inside the wait unwinds through it); OnDisable covers Play stop / removal.
+        // finally restores base speed (an exception inside the wait unwinds through it); OnDisable covers Play stop / removal.
         IEnumerator WaitSimFast(float speed, double seconds, System.Func<bool> until)
         {
             game.gameSpeed = speed;

@@ -10,7 +10,7 @@ namespace GarisKomando
     /// full shuttle at once: the rules' unit (ZWorld.SpawnShuttle: its pilot, its hit points, the nearest free 6 x 6 m pad within 6
     /// tiles, nose up the screen) and the same view as level 16's own ship (OzPlayableShuttle.SpawnView: hull, rear ramp door, jets,
     /// dust, shadow, lights, sounds, voices, the break-up), on any level. The player's one flies on his orders; the CPU never flies one
-    /// (a blue one just stands there, a target). Offered only while the shuttle rule is on (not in 'Zod exact').
+    /// (a blue one just stands there, a target). Offered only while the shuttle rule is on (not in 'Classic mode').
     /// </summary>
     public static class OzCheatShuttle
     {

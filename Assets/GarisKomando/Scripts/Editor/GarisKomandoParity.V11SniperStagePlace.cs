@@ -47,8 +47,8 @@ namespace GarisKomando.EditorTools
         /// fight, no reversal, nobody in water; the kit's out/census.txt, out/sweep_known_places.txt).</summary>
         public static readonly Dictionary<string, int[]> Known = new Dictionary<string, int[]>(StringComparer.OrdinalIgnoreCase)
         {
-            { "p02_bb_orig02.map", new[] { 9, 63, 8, 63 } },                 // Level 2: the open sand and road in the south-west (K322: 7,65 out: a sniper stood right behind the rock pillar on 7,66, drawn see-through; 9,46 out: a pillar 2 tiles in front; 8,63 in: clean in every headless fight)
-            { "p02_bb_orig16.map", new[] { 15, 115, 76, 63 } },              // Level 16: the south-west clearing, the east (K322: 17,108 out: a rock right in front, the clear view refuses it)
+            { "GK_L02.map", new[] { 9, 63, 8, 63 } },                 // Level 2: the open sand and road in the south-west (K322: 7,65 out: a sniper stood right behind the rock pillar on 7,66, drawn see-through; 9,46 out: a pillar 2 tiles in front; 8,63 in: clean in every headless fight)
+            { "GK_L16.map", new[] { 15, 115, 76, 63 } },              // Level 16: the south-west clearing, the east (K322: 17,108 out: a rock right in front, the clear view refuses it)
         };
 
         /// <summary>Known places whose fight is clean but whose snipers walk off after it, in all of the kit's headless fights there: Level 2
@@ -57,7 +57,7 @@ namespace GarisKomando.EditorTools
         /// and every place near the middle of the screen that passes all the tests.</summary>
         public static readonly Dictionary<string, int[]> WalkOff = new Dictionary<string, int[]>(StringComparer.OrdinalIgnoreCase)
         {
-            { "p02_bb_orig02.map", new[] { 9, 46 } },
+            { "GK_L02.map", new[] { 9, 46 } },
         };
 
         /// <summary>Tile (x, y) of this map is one of the <see cref="WalkOff"/> places.</summary>

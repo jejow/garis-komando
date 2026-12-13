@@ -7,11 +7,11 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// Version 1.2 item 62: "when in Z we ask a super weak unit to kill super strong they say like 'you joking' lines ... when you ask
+    /// Version 1.2 item 62: "when in the base game we ask a super weak unit to kill super strong they say like 'you joking' lines ... when you ask
     /// grunt to kill heavy tank or heavy turret he goes for it but says lines like you must be joking ... check that they dont repeat
     /// too often, and dont overlap".
-    /// Zod's rule, as the game had it (NoWayOrder in View/AudioDirector.cs = zplayer.cpp DevWayPointsNoWay + the UCR_WILL_DIE rows of
-    /// zunitrating.cpp): exactly one unit selected (a squad counts as one), its order an attack, the target a unit type it cannot beat
+    /// base rule, as the game had it (NoWayOrder in View/AudioDirector.cs = simulation DevWayPointsNoWay + the UCR_WILL_DIE rows of
+    /// simulation): exactly one unit selected (a squad counts as one), its order an attack, the target a unit type it cannot beat
     /// (a grunt at any tank, jeep, gun or stronger robot; a jeep at a tank or a heavy gun; ...) -> a no-way line instead of the
     /// acknowledgement. The order itself goes out as always: the unit goes. A building or an even fight never gets one.
     /// Why it was hardly ever heard: the line went through the ordinary order answer, which says nothing while a robot line has more

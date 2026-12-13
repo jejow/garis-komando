@@ -6,7 +6,7 @@ namespace GarisKomando
     /// Options, GAME tab: FRIENDLY UNITS OVERLAP, a cycle row NO / YES (saved as oz_overlap, default NO). YES = the player's and the computer's moving units pass
     /// through units of their own team, under standard rules (fewer detours in a crowd); they still go round buildings, rocks, trees,
     /// water and every obstacle, and keep apart from enemies. NO = they keep apart (the game as before). Applied at once and at every
-    /// match start (View/ZGame.cs); never in 'Zod exact'. The rule: Sim/ZPathing.Overlap.cs.
+    /// match start (View/ZGame.cs); never in 'Classic mode'. The rule: Sim/ZPathing.Overlap.cs.
     /// </summary>
     public static class OzOverlapOption
     {
@@ -27,7 +27,7 @@ namespace GarisKomando
             }
         }
 
-        /// <summary>The rule's switch from the saved choice (never in 'Zod exact').</summary>
-        public static void Apply() => GarisKomando.Sim.ZWorld.FriendsOverlap = PlayerPrefs.GetInt("oz_zod_exact", 0) == 0 && On;
+        /// <summary>The rule's switch from the saved choice (never in 'Classic mode').</summary>
+        public static void Apply() => GarisKomando.Sim.ZWorld.FriendsOverlap = PlayerPrefs.GetInt(global::GarisKomando.Sim.ZConst.ClassicRulesKey, 0) == 0 && On;
     }
 }

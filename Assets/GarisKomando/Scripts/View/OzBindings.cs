@@ -127,7 +127,7 @@ namespace GarisKomando
             for (int i = 0; i < Defs.Length; i++) { cur[i] = Defs[i].key; PlayerPrefs.DeleteKey(Defs[i].pref); }
             PlayerPrefs.Save();
             Version++;
-            Debug.Log("[OzBindings] every key back to the default (Zod key map + GarisKomando camera), saved");
+            Debug.Log("[OzBindings] every key back to the default (keyboard and camera), saved");
         }
 
         // ------------------------------------------------------------------ reads for the input code

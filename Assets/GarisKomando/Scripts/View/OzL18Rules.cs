@@ -13,7 +13,7 @@ namespace GarisKomando
     /// (the default): each replaced tank's driver (a robot the rules made after the map, so no scene object) gets its view in <see cref="AtStart"/>.</item>
     /// <item>DV197: the two river stumps are static scene objects (menu GarisKomando/L18 Bridge Game/10 River stumps, Environment/L18_RiverStumps,
     /// one child per stump named by its id, "R1_..." / "R2_..."). <see cref="AtStart"/> shows a stump only while the rules closed its tiles
-    /// ('Zod exact' or a refused footprint: it is hidden, so nothing stands in open water).</item>
+    /// ('Classic mode' or a refused footprint: it is hidden, so nothing stands in open water).</item>
     /// </list>
     /// </summary>
     public static class OzL18Rules
@@ -58,7 +58,7 @@ namespace GarisKomando
             string tanks = "";
             foreach (var t in w.L18BigTanks) tanks += $" {t.Type} of {t.Owner} at ({t.LocX / 16},{t.LocY / 16}){(t.Drivers.Count > 0 ? " crewed" : " empty")};";
             Debug.Log($"[Garis Komando] level 18 rules: river stumps (DV197) {w.L18Stumps.Count} in the rules, {StumpsShown} shown, {StumpsHidden} hidden{(root ? "" : " (no Environment/" + StumpsRoot + " in the scene: run menu GarisKomando/L18 Bridge Game/10 River stumps)")}; "
-                      + $"big tanks (DV198){(tanks.Length > 0 ? tanks : " none ('Zod exact')")} scene swaps {TankSwaps}, drivers beside them {drivers}; "
+                      + $"big tanks (DV198){(tanks.Length > 0 ? tanks : " none ('Classic mode')")} scene swaps {TankSwaps}, drivers beside them {drivers}; "
                       + $"the computer and the big tanks (DV199) {(ZWorld.BotBigTanksDeviation ? "ON" : "off")}; the start shuttle (DV200) {(w.L18FortShuttle != null ? $"#{w.L18FortShuttle.Id} of {w.L18FortShuttle.Owner} at ({w.L18FortShuttle.CenterX / 16},{w.L18FortShuttle.CenterY / 16})" : "none (" + (w.L18ShuttleWhy.Length > 0 ? w.L18ShuttleWhy : "the box or a switch off") + ")")}");
             TankSwaps = 0;
         }

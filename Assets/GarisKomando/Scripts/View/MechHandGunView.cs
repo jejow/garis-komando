@@ -23,7 +23,7 @@ namespace GarisKomando
     /// inward, + <see cref="ArcSlackDeg"/> for the upper body's slew; pitch within <see cref="PitchMaxDeg"/>), eased in and back to rest;
     /// a slight eased wobble while a burst runs (<see cref="WobbleYawDeg"/> / <see cref="WobblePitchDeg"/>) and a small slide back per round.</item>
     /// </list>
-    /// View only: the sim decides every shot, its target and its hit; nothing here changes them. With the rule off ('Zod exact') no event
+    /// View only: the sim decides every shot, its target and its hit; nothing here changes them. With the rule off ('Classic mode') no event
     /// arrives and nothing is drawn. Switch: <see cref="Enabled"/> (off = the shots stay in the sim, undrawn).
     /// </summary>
     [DefaultExecutionOrder(64)]   // after UnitAim (62) posed the upper body and the shoulder; before BoardingView (70) and MechWalk (79)

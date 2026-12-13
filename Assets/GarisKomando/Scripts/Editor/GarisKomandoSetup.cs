@@ -663,7 +663,7 @@ namespace GarisKomando.EditorTools
             var envAsset = AssetDatabase.LoadAssetAtPath<GameObject>($"{Env}/{lv}_environment.fbx");
             var env = (GameObject)PrefabUtility.InstantiatePrefab(envAsset);
             env.name = "Environment";
-            // pick the root yaw that puts the tile markers where the Zod grid says (0 with bakeAxisConversion, 180 was needed before)
+            // pick the root yaw that puts the tile markers where the base grid says (0 with bakeAxisConversion, 180 was needed before)
             float bestYaw = 0; float bestErr = float.MaxValue;
             foreach (float yawTry in new[] { 0f, 180f, 90f, 270f })
             {
@@ -1138,7 +1138,7 @@ namespace GarisKomando.EditorTools
         }
 
         static List<ZObj> Forts = new List<ZObj>();
-        // Zod fort turret spots (2x2 cannon top-left, local tiles): (1,0) (1,3) (7,0) (7,3)  (bfort.cpp:534-548)
+        // Zod fort turret spots (2x2 cannon top-left, local tiles): (1,0) (1,3) (7,0) (7,3)
         static bool IsOnFort(ZObj o) => Forts.Any(f =>
             (o.x - f.x == 1 || o.x - f.x == 7) && (o.y - f.y == 0 || o.y - f.y == 3));
 

@@ -170,13 +170,13 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV116", change = "Sniper headshot: 8 % (1.2; 1.1: 15 %) of a sniper's hits on a robot destroy it at once",
-                zod = "a sniper's bullet that hits a robot removes the sniper's normal damage (zobject.cpp:2192); no headshots",
+                zod = "a sniper's bullet that hits a robot removes the sniper's normal damage; no headshots",
                 gariskomando = $"Sim/ZObject.Headshot.cs: a sniper's hit on a robot on foot (every robot type, the hero squads too; never a vehicle, gun, building or map item) is a headshot with {ZWorld.HeadshotPct} % chance: " +
                         "that hit takes all the health the robot has left. Only hits roll; driver snipes are unchanged. The roll is its own stream (a hash of shooter, target, clock and roll count): the world's random numbers are untouched, " +
                         "the same match gives the same headshots. View (UnitView.Headshot.cs): the round ends at the head, the head falls off with physics like the robots' rocket-fuel can, the body collapses as a ragdoll without the death fling, " +
                         "a metal ping; the player's sniper calls it on camera at most once in three headshots and never twice within 20 s (vo_headshot_sniper)",
                 measured = measured,
-                toggle = "ZWorld.SniperHeadshotDeviation: View/ZGame.cs sets it at every start (off in 'Zod exact'); off in headless worlds, the other rows and the version 1.1 counted checks unless they set it",
+                toggle = "ZWorld.SniperHeadshotDeviation: View/ZGame.cs sets it at every start (off in 'Classic mode'); off in headless worlds, the other rows and the version 1.1 counted checks unless they set it",
                 status = pass ? DevActive : DevCheck,
             };
         }

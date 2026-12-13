@@ -66,7 +66,7 @@ namespace GarisKomando.EditorTools
             if (stack.Count > 0 || (started >= 0f && EditorApplication.timeSinceStartup - started < MaxSeconds)) { Debug.LogWarning(Tag + " a run is still going"); return; }
             var g = ZGame.I; var rts = Object.FindFirstObjectByType<RtsCamera>();
             string no = !g || g.World == null ? "no level is running" : !rts ? "no game camera" : g.paused ? "the game is paused: close the menu first" : g.World.GameOver ? "the match is over"
-                      : !ZWorld.DriverFireDeviation ? "the rule is switched off (Zod exact): there is nothing to stage" : null;
+                      : !ZWorld.DriverFireDeviation ? "the rule is switched off (Classic mode): there is nothing to stage" : null;
             if (no != null) { Report = Tag + " NOT RUN: " + no; Debug.LogError(Report); return; }
             SessionState.SetFloat(RunKey, (float)EditorApplication.timeSinceStartup);
             var gv = System.Type.GetType("UnityEditor.GameView,UnityEditor"); if (gv != null) EditorWindow.FocusWindowIfItsOpen(gv);

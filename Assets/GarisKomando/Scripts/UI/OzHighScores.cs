@@ -40,7 +40,7 @@ namespace GarisKomando
     /// Level high scores and ranks.
     ///
     /// The open engine port has no score, rank or table (its end of game only counts which team still has units,
-    /// zserver.cpp:325-367, and adds a win or a loss to an online account, zserver.cpp:2885-2925), so the count is GarisKomando's own,
+    /// simulation, and adds a win or a loss to an online account), so the count is GarisKomando's own,
     /// made from the numbers the end screen already shows:
     ///
     ///     SCORE = VICTORY 10 000                                   (a won level only)

@@ -433,7 +433,7 @@ namespace GarisKomando
                 yield return ToPlay(90f);
                 g = ZGame.I; f = OzFogOfWar.I;
                 string refused = "no fog component"; bool on = false; if (f) on = f.SetForced(true, out refused);
-                Row("G1", on && OzFogOfWar.Wanted, on ? "the fog switched on for this match (as the testing panel's FOG ON)" : "refused: " + refused + " (a level as a human, not the Unit editor, 'Zod exact' off)");
+                Row("G1", on && OzFogOfWar.Wanted, on ? "the fog switched on for this match (as the testing panel's FOG ON)" : "refused: " + refused + " (a level as a human, not the Unit editor, 'Classic mode' off)");
                 if (!on) yield break;
                 yield return Seconds(OzFowGate.FadeSeconds + 0.3f);
                 f.CoverAgain(); yield return Seconds(OzFogOfWar.RevealSeconds + 0.6f);

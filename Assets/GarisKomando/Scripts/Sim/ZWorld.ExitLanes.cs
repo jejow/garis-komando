@@ -19,8 +19,8 @@ namespace GarisKomando.Sim
     ///     stuck on its exit move against such a blocker is sent to the nearest free cell (ZStuckGuard) instead of passing through it.
     ///  3. empty vehicles stay hard obstacles of the pathing layer (ZPathing.Static: gate spacing, detours, DV36) and every side of a
     ///     parked vehicle is reachable (part 1), so a robot ordered to board walks to the side it comes from and gets in (Zod's Enter).
-    /// Switch: <see cref="ExitLanesDeviation"/> (ZGame: PlayerPrefs oz_exit_lanes, default on, off in 'Zod exact'); static default off, so
-    /// the parity rows and headless tools keep Zod's map positions unless they opt in.
+    /// Switch: <see cref="ExitLanesDeviation"/> (ZGame: PlayerPrefs oz_exit_lanes, default on, off in 'Classic mode'); static default off, so
+    /// the parity rows and headless tools keep base map positions unless they opt in.
     /// </summary>
     public sealed partial class ZWorld
     {
@@ -320,8 +320,8 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>DV66: a new vehicle's exit move ends with its whole box this far (px) clear of the building's box. Zod: the vehicle
-        /// factory is 4 x 5 tiles (bvehicle.cpp:17-18) and its exit point lies 96 px down, 16 px below the box, so a 32 px vehicle ends
-        /// the FORCE_MOVE (zserver.cpp:1614-1621) with its tail flush in the door and turns there.</summary>
+        /// factory is 4 x 5 tiles  and its exit point lies 96 px down, 16 px below the box, so a 32 px vehicle ends
+        /// the FORCE_MOVE  with its tail flush in the door and turns there.</summary>
         public const int VehicleExitClearPx = 12;
         /// <summary>DV66 statistics: vehicle exit points moved out along the exit line.</summary>
         public int VehicleExitExtends;

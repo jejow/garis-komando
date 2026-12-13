@@ -4,19 +4,19 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// switch (default on, ZGame sets them at every start from PlayerPrefs; off in 'Zod exact' and in every parity run):
+    /// switch (default on, ZGame sets them at every start from PlayerPrefs; off in 'Classic mode' and in every parity run):
     /// <list type="bullet">
     /// <item><b>DV60 the CPU finishes the game</b>.
-    /// Zod's bot gives its order rounds to a random
+    /// the default bot gives its order rounds to a random
     /// 15-35 % (+1) of its idle units every 4-12 s and matches each target to ONE mutually nearest unit, so an enemy fort is one target
     /// among the flags, crates and vehicles and a group parked beside it can wait minutes (headless: a blue squad 7.8 tiles from the
     /// red fort stood 180 s). With DV60, every 2 s after Zod's round, each of the bot's own IDLE squad leaders and vehicles (no
     /// waypoint, not fighting, not stunned, can move) within <see cref="ZWorld.BotFinishTiles"/> tiles of a live enemy fort (or
     /// <see cref="ZWorld.BotFinishTilesAllOut"/> while Zod's all-out tier says the bot is ahead on flags) and in the same region gets
     /// the ENTER FORT order through the same command path as Zod's own orders (SEND_WAYPOINTS; the Easy CPU's attacker cap does not hold it back, it still counts toward it).
-    /// Killing every enemy unit still ends the game as in Zod (zserver.cpp:1925-1965).</item>
+    /// Killing every enemy unit still ends the game as in Zod.</item>
     /// <item><b>DV61 the crane mends damaged buildings</b>.
-    /// Zod's crane only rebuilds DESTROYED buildings (zobject.cpp:4494-4504). With DV61 an own or neutral
+    /// Zod's crane only rebuilds DESTROYED buildings. With DV61 an own or neutral
     /// building (not a fort) that still stands but lost health is a crane target too (cursor, order, CPU): the crane drives to its
     /// crane entrance, stops there (never into the walls), works <see cref="ZWorld.CraneFixSeconds"/> s with the crane animation and
     /// sparks, then the building is back to full health (Zod's AutoRepair). Destroyed buildings: Zod's drive in / out as before.</item>
@@ -89,7 +89,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>
-        /// PlayerPrefs oz_bot_finish, oz_zod_exact.</summary>
+        /// PlayerPrefs oz_bot_finish, ClassicRulesKey.</summary>
         public static bool BotFinishDeviation = true;
         /// <summary>DV60: tiles from the enemy fort centre within which an idle CPU unit storms it; while Zod's all-out tier is on.</summary>
         public const int BotFinishTiles = 14, BotFinishTilesAllOut = 30;
@@ -97,19 +97,19 @@ namespace GarisKomando.Sim
         public const double BotFinishInterval = 2.0;
 
         /// <summary>
-        /// PlayerPrefs oz_crane_fix, oz_zod_exact.</summary>
+        /// PlayerPrefs oz_crane_fix, ClassicRulesKey.</summary>
         public static bool CraneFixDeviation = true;
         /// <summary>DV61: game seconds the crane works at the entrance of a damaged building.</summary>
         public const double CraneFixSeconds = 4.0;
 
         /// <summary>GarisKomando deviation DV74 "a crane rebuilds any destroyed building or bridge". Zod's crane may only rebuild a destroyed
-        /// building whose zone is neutral or its own team's (zobject.cpp:4494-4504), so a ruin in a zone the other side holds gave no
+        /// building whose zone is neutral or its own team's, so a ruin in a zone the other side holds gave no
         /// repair cursor and no order. With DV74 every destroyed building that is not a fort, and every destroyed bridge, is a crane
         /// target for every team, whoever owns its zone (ZObject.CanBeRepairedByCrane: cursor, order, the command check). Nothing else
         /// changes: the rebuilt building still belongs to its zone's owner, forts are never rebuilt, mending a damaged standing building
         /// (DV61) stays own / neutral. The CPU follows the same rule but only picks bridges and ruins of its own or a neutral zone
         /// (ZBot.CraneJob): a ruin rebuilt in the other side's zone would be that side's building.
-        /// ZGame turns it on at every start (off in 'Zod exact'); headless checks keep Zod's rule unless they switch it on.</summary>
+        /// ZGame turns it on at every start (off in 'Classic mode'); headless checks keep base rule unless they switch it on.</summary>
         public static bool CraneAnyRuinDeviation = false;
     }
 }

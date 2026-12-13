@@ -4,9 +4,9 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Version 1.1, DV109: calm follow behind a slower unit (the switch: ZWorld.CalmFollowDeviation; on in the game, off in 'Zod exact' and
+    /// Version 1.1, DV109: calm follow behind a slower unit (the switch: ZWorld.CalmFollowDeviation; on in the game, off in 'Classic mode' and
     /// wherever the switch is not set: the rules exactly as before, tick for tick).
-    /// <para>Why. The original engine has no unit collision: a fast unit drives through a slow one. GarisKomando keeps units apart
+    /// <para>Why. Without collision checks, a fast unit drives through a slow one. GarisKomando keeps units apart
     /// (ZSeparation.cs): a unit that catches up with a slower one going its way drove at its full speed until the spacing, then had its
     /// step cut to the free part at once (a hard brake), and every time the gap opened a little (the slower unit's speed changing on
     /// another ground, a corner, the calm movement rule letting the same team come closer step by step, the spacing growing back near
@@ -181,7 +181,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>DV109 calm follow behind a slower unit (Sim/ZPathing.CalmFollow.cs). Static like every rule switch: the game sets it at
-        /// every match start (View/ZGame.cs: on unless 'Zod exact'); headless default OFF, so every counted check and the parity report
+        /// every match start (View/ZGame.cs: on unless 'Classic mode'); headless default OFF, so every counted check and the parity report
         /// run without it unless they set it. A future online match must send it with the match settings.</summary>
         public static bool CalmFollowDeviation = false;
     }

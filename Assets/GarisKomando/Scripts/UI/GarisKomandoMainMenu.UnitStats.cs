@@ -6,7 +6,7 @@ namespace GarisKomando
     // ============================================================================================================================
     // 1.2 item 60: the UNIT STATS selector of the battlefield screen (its state, words and rules: View/OzLevelStats.cs; the level start:
     // View/OzLevelStatsPlan.cs; the rule DV142: Sim/ZWorld.CustomStats.cs). Shown ONLY while a Custom profile with at least one change
-    // exists (the Unit editor's Custom stats on this computer) and outside 'Zod exact'; else the screen is exactly as before.
+    // exists (the Unit editor's Custom stats on this computer) and outside 'Classic mode'; else the screen is exactly as before.
     //   [ UNIT STATS      [GARISKOMANDO][CUSTOM] ]      a small plate standing on the deploy bar right over DEPLOY, exactly DEPLOY's width,
     //   [            DEPLOY · JUNGLE      ]      8 u over the bar (the tooltips' line): the numbers the DEPLOY below it plays with
     //  * The bar's row has no room for a fourth block on 16:10 (2560 x 1600) and narrower canvases, and the OBJECTIVE card's lines are
@@ -51,7 +51,7 @@ namespace GarisKomando
                     Debug.Log($"[Garis Komando Menu] UNIT STATS: no Custom profile ({usProfile.Error ?? "no value differs from GarisKomando's"}): the choice is GARIS KOMANDO again ({OzLevelStats.Pref} 0)");
                 }
                 Debug.Log(usShown ? $"[Garis Komando Menu] UNIT STATS shown: a Custom profile \"{usProfile.Name}\" with {usProfile.Changed} change(s) (choice {(OzLevelStats.Box ? "CUSTOM" : "GARIS KOMANDO")})"
-                                  : $"[Garis Komando Menu] UNIT STATS not shown ({(!OzLevelStats.Offered() ? "'Zod exact'" : usProfile.Error ?? "no value differs from GarisKomando's")}): the battlefield screen as before");
+                                  : $"[Garis Komando Menu] UNIT STATS not shown ({(!OzLevelStats.Offered() ? "'Classic mode'" : usProfile.Error ?? "no value differs from GarisKomando's")}): the battlefield screen as before");
                 return usShown;
             }
         }
@@ -114,7 +114,7 @@ namespace GarisKomando
         void RefreshUnitStats()
         {
             if (!usRoot) return;
-            bool offered = OzLevelStats.Offered();                                                              // 'Zod exact' turned on in OPTIONS meanwhile: hidden (as PLAY AS BLUE's line)
+            bool offered = OzLevelStats.Offered();                                                              // 'Classic mode' turned on in OPTIONS meanwhile: hidden (as PLAY AS BLUE's line)
             if (usRoot.gameObject.activeSelf != offered) usRoot.gameObject.SetActive(offered);
             if (!offered) { usTipPlate = usTipA = usTipB = false; }
             bool custom = OzLevelStats.Box;

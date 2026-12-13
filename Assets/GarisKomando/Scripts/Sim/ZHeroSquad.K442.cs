@@ -19,7 +19,7 @@ namespace GarisKomando.Sim
     /// Applied inside DV112's own three numbers (ZHeroBoost.Health / Damage / Grenade, Sim/ZHeroSquad.Kh4.cs), so it reaches every place
     /// DV112 reaches (ZWorld.MakeHero at the start and every time a member gets out of a crew list, ZObject.HeroHit, ZObject.HeroGrenade)
     /// and nothing else; it acts only while <see cref="ZWorld.HeroBoostDeviation"/> is on (the game sets that at every start, off in
-    /// 'Zod exact', where no hero squad exists). Switch <see cref="ZWorld.HeroPlusDeviation"/>: on (a code switch); the counted checks
+    /// 'Classic mode', where no hero squad exists). Switch <see cref="ZWorld.HeroPlusDeviation"/>: on (a code switch); the counted checks
     /// turn it off (Editor/OzV11Kit.cs GameSwitches) unless they set it themselves. No random draw, no clock: integer maths only.
     /// </summary>
     public sealed class ZHeroPlusRow

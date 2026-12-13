@@ -4,7 +4,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// GarisKomando 1.5 deviation DV196 "the Mammoth fights on while it rams" (kit mammoth_ram_fight_n26c, on top of DV182 the ram, DV188 the ram polish
-    /// Z has no ram; every
+    /// The base game has no ram; every
     /// number is GarisKomando's.
     /// <list type="bullet">
     /// <item>WHEN: a crewed Mammoth from the start of its ram, through the lift / push and a chained ram (DV195), until every vehicle it doomed is
@@ -21,7 +21,7 @@ namespace GarisKomando.Sim
     /// <item>AFTER the ram (its victims destroyed): the normal targeting (Zod's passive look) as before.</item>
     /// </list>
     /// Deterministic: whole-number tick counts, Zod's own range and pick tests, object order, no random draw of its own. Switch
-    /// <see cref="ZWorld.RamFightDeviation"/>: View/ZGame.cs on at every start (off in 'Zod exact'); headless default off; the parity report's
+    /// <see cref="ZWorld.RamFightDeviation"/>: View/ZGame.cs on at every start (off in 'Classic mode'); headless default off; the parity report's
     /// Zod rows and the older counted checks hold it off. Off: the hook returns at its first test (no field of any unit changes).
     /// </summary>
     public partial class ZObject
@@ -72,7 +72,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV196 (Sim/ZObject.RamFight.cs). ZGame turns it on at every start (off in 'Zod exact'); headless default off.</summary>
+        /// <summary>DV196 (Sim/ZObject.RamFight.cs). ZGame turns it on at every start (off in 'Classic mode'); headless default off.</summary>
         public static bool RamFightDeviation = false;
 
         /// <summary>The parity report and the older counted checks: off while this lives.</summary>

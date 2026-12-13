@@ -65,11 +65,11 @@ namespace GarisKomando.EditorTools
             }
             catch (Exception ex) { measured = "the probe threw " + ex.GetType().Name + ": " + ex.Message; pass = false; }
             finally { ZWorld.L16ShuttleDeviation = was; }
-            bool on = getInt("oz_zod_exact", 0) == 0;
+            bool on = getInt(ZConst.ClassicRulesKey, 0) == 0;
             list.Add(new Deviation
             {
                 id = "DV95", change = "Level 16: the two robots' landing shuttle stands right of the red fort in the place of one hut of the map: a destroyable map item on a 4 x 4 tile square (the ship is a third of the fort's side long); it does nothing else",
-                zod = $"a hut stands on tile {hx},{hy} of the jungle map (one tile, a hut's hit points, a destroyable barrier that also blocks direct fire, ohut.cpp:247); the fifteen tiles round it are open ground; no such object as a shuttle",
+                zod = $"a hut stands on tile {hx},{hy} of the jungle map (one tile, a hut's hit points, a destroyable barrier that also blocks direct fire); the fifteen tiles round it are open ground; no such object as a shuttle",
                 gariskomando = "ZWorld.L16Shuttle.cs: on the level 16 map that hut leaves the rules at map load (the level file is not edited) and one neutral map item of the detail kind (DV67's path: attacked by explosives only, hurt by missile splash, " +
                         "no death debris, never a target of the computer player or of automatic fire) takes its place on the 4 x 4 tiles " +
                         $"{sq[0]} to {sq[0] + sq[2] - 1}, {sq[1]} to {sq[1] + sq[3] - 1} with {ZWorld.L16ShuttleHutsOfHealth} huts' hit points ({hpWant}: a hut's for each tile). " +
@@ -78,7 +78,7 @@ namespace GarisKomando.EditorTools
                         "It produces nothing and cannot be captured, entered or repaired. The view draws it in the team colour of the fort beside it, with blinking lamps and their glow on the grass, blinking neon strips, a thin exhaust wisp, a damaged stage at half the hit points and a burnt wreck on the death event, " +
                         "(view only). The hut beside the robots' start camp (south-east of its campfire) leaves the rules at map load the same way (16 huts are left)",
                 measured = measured,
-                toggle = $"ZWorld.L16ShuttleDeviation: the game sets it at every start, off in 'Zod exact' (oz_zod_exact = {(on ? "0" : "1")}): the hut stands there again and the ship is not drawn; headless default on (it acts on the level 16 map file only)",
+                toggle = $"ZWorld.L16ShuttleDeviation: the game sets it at every start, off in 'Classic mode' (ClassicRulesKey = {(on ? "0" : "1")}): the hut stands there again and the ship is not drawn; headless default on (it acts on the level 16 map file only)",
                 status = !pass ? DevCheck : on ? DevActive : DevActive + " (off by pref)",
             });
         }

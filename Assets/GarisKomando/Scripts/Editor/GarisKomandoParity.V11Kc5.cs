@@ -106,7 +106,7 @@ namespace GarisKomando.EditorTools
                 gariskomando = $"Sim/ZWorld.Kc5Rules.cs: on the tick of the kill that promotes a crew (DV12, ZVeterancy.cs AddKill), every living unit of it (the squad leader and his squad, or the vehicle / cannon the crew drives) " +
                         $"that is not at full health gets full health x {ZWorld.VeteranHealPct} / 100 (rounded down) back, capped at its full health. A rank handed on later (boarding, leaving, a repair) heals nothing",
                 measured = measured,
-                toggle = "ZWorld.VeteranHealDeviation: on in the game (with DV12; 'Zod exact' turns DV12 off, so nothing heals); off in the other rows and the version 1.1 counted checks unless they set it",
+                toggle = "ZWorld.VeteranHealDeviation: on in the game (with DV12; 'Classic mode' turns DV12 off, so nothing heals); off in the other rows and the version 1.1 counted checks unless they set it",
                 status = pass ? DevActive : DevCheck,
             };
         }
@@ -171,12 +171,12 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV111", change = "The fort's roof defender (DV41) is a sniper instead of a grunt with the crew rifle",
-                zod = "forts have no crew of their own (bfort.cpp); DV41 sent up a grunt with the grunt's shot x 3 (the crane driver's rifle)",
+                zod = "forts have no crew of their own; DV41 sent up a grunt with the grunt's shot x 3 (the crane driver's rifle)",
                 gariskomando = "Sim/ZWorld.Kc5Rules.cs + ZObject.FortDefender.cs: the man is a sniper of the fort's team with Zod's sniper settings (health, range, shot, hit chance, cycle); every other DV41 rule is kept: " +
                         "when and where he comes up, the deck walk, a clear line for every shot, grenade lobs when no spot has a line (his range + the roof bonus), no driver sniping, the sandbag cover, the respawn, going down. " +
                         "View: the sniper's model, rifle, crack and aim; on the roof he kneels, never lies prone (RobotWeaponPose)",
                 measured = measured,
-                toggle = "ZWorld.FortSniperDeviation: on in the game (with DV41; 'Zod exact' turns DV41 off); off in the other rows and the version 1.1 counted checks unless they set it",
+                toggle = "ZWorld.FortSniperDeviation: on in the game (with DV41; 'Classic mode' turns DV41 off); off in the other rows and the version 1.1 counted checks unless they set it",
                 status = pass ? DevActive : DevCheck,
             };
         }

@@ -300,7 +300,7 @@ namespace GarisKomando.EditorTools
                     bool mlrsOk = mlrs.Count > 0 && mlrs.All(x => x.on.killed && x.on.shots <= 6);
                     Line(sb, ref fails, named.Count > 0 && bad.Count == 0 && mlrsOk,
                         "the bridge still falls (DV207 unchanged): " + string.Join("; ", named.Select(x => $"{x.where.Split(' ')[0]} {x.where.Split(' ')[1]} {x.a.label} {x.off.shots} -> {x.on.shots} shots ({Sec(x.off.killAt)} -> {Sec(x.on.killAt)} s)")) +
-                        (bad.Count > 0 ? $"; MORE shots or standing: {bad[0].where} {bad[0].a.label}" : "") + (mlrsOk ? "; MLRS at most Z's 6" : "; MLRS over 6"));
+                        (bad.Count > 0 ? $"; MORE shots or standing: {bad[0].where} {bad[0].a.label}" : "") + (mlrsOk ? "; MLRS at most the base 6" : "; MLRS over 6"));
                 }
                 {
                     var bad = played.Where(x => Math.Abs(x.on.firstShot - x.off.firstShot) > 1e-9 || x.on.fx != x.off.fx || x.on.fy != x.off.fy).ToList();

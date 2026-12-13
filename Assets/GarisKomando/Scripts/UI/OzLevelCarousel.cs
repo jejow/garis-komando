@@ -136,7 +136,7 @@ namespace GarisKomando
     /// <see cref="After"/>
     /// the menu order is L02, L07, L16, L17, and the battlefield screen becomes the carousel by itself. The card's art is item 12's: the still Resources/GarisKomando/Loading/L07_loading_1 (or
     /// NO PREVIEW and the loading screen the plain name until they are made). The facts come from the map (L07_grid, item 12); the
-    /// chips below are the fallback, counted from the Zod map by item 12 (check/L07_lava_stats.json).
+    /// chips below are the fallback, counted from the base map by item 12 (check/L07_lava_stats.json).
     /// </summary>
     public static class OzLevelL07
     {

@@ -5,10 +5,10 @@ namespace GarisKomando.Sim
     /// <summary>
     /// There are no ranks in between).
     /// <para>Rule, the MEDIUM TANK only (<see cref="ZMTank.Type"/>, never the mech's "medium"): a shell's scatter (Zod's one draw per axis,
-    /// rand()%32 - 16, zobject.cpp:2155) is widened x <see cref="ZWorld.MTankGreenScatter"/> while the tank is NOT a veteran (no gold star);
+    /// rand()%32 - 16) is widened x <see cref="ZWorld.MTankGreenScatter"/> while the tank is NOT a veteran (no gold star);
     /// a veteran medium tank keeps its scatter exactly as before (DV12). Two states only: veteran or not. The same random draws as before
     /// (only their size changes): no draw of its own, sim only, deterministic. Light tank, heavy, mech and every other unit: untouched.</para>
-    /// <para>Switch <see cref="ZWorld.MTankAimDeviation"/>: ZGame turns it on with DV145 (off in 'Zod exact'); headless default off.</para>
+    /// <para>Switch <see cref="ZWorld.MTankAimDeviation"/>: ZGame turns it on with DV145 (off in 'Classic mode'); headless default off.</para>
     /// </summary>
     public partial class ZObject
     {
@@ -31,7 +31,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV151 switch (code switch; ZGame: with DV145, off in 'Zod exact'; headless default off).</summary>
+        /// <summary>DV151 switch (code switch; ZGame: with DV145, off in 'Classic mode'; headless default off).</summary>
         public static bool MTankAimDeviation = false;
         /// <summary>
         /// Run 11 fix: x1.10,

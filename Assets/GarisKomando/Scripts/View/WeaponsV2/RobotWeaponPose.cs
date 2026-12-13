@@ -263,7 +263,7 @@ namespace GarisKomando
         /// <summary>retry: the sniper is (going) prone: its first visible shot waits until it lies steady (prone down 0.8 s).</summary>
         public bool GoingProne => External ? ExtBusy && ExtPose == "prone" : Want == Stance.Prone && Current != Stance.Stand && poseRaw < 1f;
 
-        /// <summary>The target the sim will engage (UnitAim.Predict's rule, zobject.cpp:1603-1853): the raise starts as soon as a
+        /// <summary>The target the sim will engage (UnitAim.Predict's rule): the raise starts as soon as a
         /// Tough stands still with an enemy in range, up to one passive-engage check (0.5 s) before the sim engages.</summary>
         ZObject Predict()
         {
@@ -284,7 +284,7 @@ namespace GarisKomando
             bool target = (o.AttackObject != null && !o.AttackObject.Destroyed) || (predicted != null && !predicted.Destroyed);
             float before = Tough.Raise01;
             // retry, DV11 (ZObject.ToughPrepare.cs): the sim says when the first rocket leaves; raise faster if the normal raise + settle
-            // would not be done by then (game speed 2-4x), so the rocket always leaves a steady tube at Zod's speed
+            // would not be done by then (game speed 2-4x), so the rocket always leaves a steady tube at base speed
             var w = game ? game.World : null;
             if (w != null && o.ToughReadyAt > 0) Tough.SyncToSim(now, (float)(o.ToughReadyAt - w.Time) / Mathf.Max(0.25f, game.gameSpeed));
             Tough.Step(now, dt, target);
@@ -576,7 +576,7 @@ namespace GarisKomando
             PoseWeight = Current == Stance.Stand ? 0f : 1f; poseRaw = 0f; hasWritten = false;
         }
 
-        //      Zod client fire cycle (parity P6: 0.778 s), which matched the drawn shots before; weapons_v2 draws an aimed shot only every
+        //      base client fire cycle (parity P6: 0.778 s), which matched the drawn shots before; weapons_v2 draws an aimed shot only every
         //      1.05-1.6 s, so the robot kicked once or twice per visible shot with NO shot, also while the laser sight was on: it read
         //      like the grunts' shooting, not like aiming. Now: one kick at the clip's own rate on each VISIBLE aimed
         //      shot (OnRound), then the pose holds still on the loop's start frame (the aim) until the next one. The sim is untouched.

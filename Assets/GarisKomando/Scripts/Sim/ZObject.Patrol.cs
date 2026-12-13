@@ -3,11 +3,11 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// "modern RTS orders" (Z had none of these; Shift-queue, Ctrl+0-9, double-click and attack-move already exist):
+    /// "modern RTS orders" (The base game had none of these; Shift-queue, Ctrl+0-9, double-click and attack-move already exist):
     ///  * PATROL: a looping attack-move between where the unit stood (A) and the clicked point (B). Each leg is Zod's own attack-move
-    ///    waypoint (MOVE with attackTo, zobject.cpp:3285-3339 CheckAttackTo: an enemy in agro range gets an ATTACK waypoint in front, the
+    ///    waypoint (MOVE with attackTo CheckAttackTo: an enemy in agro range gets an ATTACK waypoint in front, the
     ///    leg resumes after the fight); when a leg ends the next one is issued toward the other end, for ever, until any new order.
-    ///    Kept as a patrol record on the unit (not a new WpMode: WpMode mirrors zobject.h's modes and every Zod move path stays the same).
+    ///    Kept as a patrol record on the unit (not a new WpMode: WpMode mirrors simulation's modes and every Zod move path stays the same).
     ///  * STOP: Zod's empty SEND_WAYPOINTS (the unit stops where it is; it still fights what comes into range).
     ///  * HOLD POSITION: stop, and no automatic walking: passive engagement only fires at enemies already in range (no AGRO chase, no
     ///    auto-grab of flags / vehicles / crates, no squad help call), until any new order.

@@ -12,15 +12,15 @@ namespace GarisKomando
     /// <list type="bullet">
     /// <item><b>Jet</b>: while a Pyro fires (every drawn Zod shot re-cues its jet for .4 s, cue()), 300 flipbook
     /// sprites/s leave the flamer's Muzzle (read AFTER WeaponHold placed the gun: this runs at order 97), fly at Zod's flame speed
-    /// (300 px/s = 37.5 m/s x game speed, eflame.cpp:10), spread to a 1.77 m end radius, grow 3.45x and burn from yellow to
+    /// (300 px/s = 37.5 m/s x game speed), spread to a 1.77 m end radius, grow 3.45x and burn from yellow to
     /// red (GarisKomandoPyroFlamePool + GarisKomando/PyroFlame, HDR additive: blooms day and night). The stream ends on the target like Zod's
     /// EFlame (the sim hits the target only), with a short splash past it.</item>
     /// <item>
-    /// used when a Pyro flames a building or a bridge: in Zod never (explosive-only targets, rpyro.cpp:149 / ZObject.CanAttackObject),
+    /// used when a Pyro flames a building or a bridge: in Zod never (explosive-only targets / ZObject.CanAttackObject),
     /// in GarisKomando on the player's Ctrl order (DV113, Sim/ZObject.PyroForceBurn.cs); map items never; else robots, vehicles and cannons burn):
     /// every .08 s soft blurred licks spawn on the target's surface facing the camera and ride its bones / hull
     /// (GarisKomandoPyroBurnSurface); a flickering light 8 x (.8 + .2 sin 9t); the paint chars +.055 per hit up to .48 (TeamPaint.Charred,
-    /// only units / buildings that have a TeamPaint). Visual only: Zod's pyro deals no burn damage (rpyro.cpp, zobject.cpp).</item>
+    /// only units / buildings that have a TeamPaint). Visual only: Zod's pyro deals no burn damage.</item>
     /// <item><b>Things it touches</b>: decor props and static map objects the drawn stream passes through burn as visual sticky
     /// fire for the 12.5 s structure time (see TouchAlong).</item>
     /// <item><b>Burning ground</b>: where the stream lands on the ground (misses, the feet of burning robots, the base of hit
@@ -105,7 +105,7 @@ namespace GarisKomando
         public bool touchFire = true;
         [Range(0f, 0.02f)] public float shimmerStrength = 0.0105f;
         /// <summary>
-        /// Each shimmer is an GarisKomando/HeatDistort mode-2 plume standing on the fire, plumeHeight x its width tall.</summary>
+        /// Each shimmer is a GarisKomando/HeatDistort mode-2 plume standing on the fire, plumeHeight x its width tall.</summary>
         [Range(1f, 3f)] public float plumeHeight = 1.8f;
         /// <summary>Proof: plumes drawn last frame / peak.</summary>
         public static int PlumesDrawn, PeakPlumes;
@@ -326,7 +326,7 @@ namespace GarisKomando
         /// rest wait a frame (a patch grows 12 cm per refresh, so every refresh used to rebuild at once: frame spikes in big fights).</summary>
         public const int MaxGridRebuildsPerFrame = 2;
         static float GameSpeed => ZGame.I ? Mathf.Max(0.25f, ZGame.I.gameSpeed) : 1f;
-        /// <summary>Zod's flame effect speed: 300 px/s = 37.5 m/s of game time (eflame.cpp:10), x the game speed.</summary>
+        /// <summary>Zod's flame effect speed: 300 px/s = 37.5 m/s of game time, x the game speed.</summary>
         static float Speed => CombatView.ZodBulletMps * GameSpeed;
 
         bool OnScreen(Vector3 p, float margin)
@@ -378,7 +378,7 @@ namespace GarisKomando
             {   // a miss: the flame goes past and lands on the ground a little further on (downward fire licks along the ground)
                 var h = to - from; h.y = 0f; var hn = h.sqrMagnitude > 0.01f ? h.normalized : Vector3.forward;
                 // the ground: for a nearly flat stream that is 20-40 m past the target, so misses set the road, the far sand and the cliffs
-                // alight 6-20 tiles behind the target. Zod's flame (eflame.cpp) goes to the target: the miss now lands along the aim line
+                // alight 6-20 tiles behind the target. Zod's flame  goes to the target: the miss now lands along the aim line
                 // between 1.5 m short of the target and 0.8 m past it, never beyond the stream's reach.
                 var tp = tv ? tv.transform.position : game ? game.CenterWorld(t) : to; tp.y = 0f; var f0 = from; f0.y = 0f;
                 float tgt = Vector3.Distance(f0, tp), along = Mathf.Clamp(h.magnitude + 0.8f, Mathf.Max(0.5f, tgt - 1.5f), Mathf.Min(Range, tgt + 0.8f));

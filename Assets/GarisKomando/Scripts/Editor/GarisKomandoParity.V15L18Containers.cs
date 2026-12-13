@@ -28,9 +28,9 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV201", change = "level 18: seven rusty shipping containers half sunk and tilted in the water, destructible",
-                zod = "Z's level 18 has open shallow water in its canals and pools",
-                gariskomando = "each a neutral wreck map item exactly as the Car Park's harbour wrecks (DV39): Zod's map-object hit points, explosives only, hurt by splash, its 3 (the leaning pair's west one 6) shallow-water tiles a destroyable impassable until it is destroyed (robots and the amphibious Bizon wade round it, it bars a line of fire like a rock), then every tile open again; not crushable; made after every other object (every older id kept); places: no lane's keep-clear area, 3+ tiles off a bridge span's side and 5+ past its ends, 2+ from flags, buildings and units; no region split, the fort-to-fort wade the same, the ways between flags, gates and a 9-tile lattice at most 1 tile longer",
-                measured = cell, toggle = "ZWorld.L18ContainersDeviation (View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off); the view draws a container only while the rule has it (View/OzL18Containers.cs)",
+                zod = "the base level 18 has open shallow water in its canals and pools",
+                gariskomando = "each a neutral wreck map item exactly as the Car Park's harbour wrecks (DV39): base map-object hit points, explosives only, hurt by splash, its 3 (the leaning pair's west one 6) shallow-water tiles a destroyable impassable until it is destroyed (robots and the amphibious Bizon wade round it, it bars a line of fire like a rock), then every tile open again; not crushable; made after every other object (every older id kept); places: no lane's keep-clear area, 3+ tiles off a bridge span's side and 5+ past its ends, 2+ from flags, buildings and units; no region split, the fort-to-fort wade the same, the ways between flags, gates and a 9-tile lattice at most 1 tile longer",
+                measured = cell, toggle = "ZWorld.L18ContainersDeviation (View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off); the view draws a container only while the rule has it (View/OzL18Containers.cs)",
                 status = pass ? DevActive : DevCheck,
             });
         }

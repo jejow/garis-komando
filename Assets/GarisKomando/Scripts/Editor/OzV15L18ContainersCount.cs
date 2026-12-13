@@ -9,7 +9,7 @@ namespace GarisKomando.EditorTools
     /// <summary>
     /// 1.5 kit level18_containers: the counted check of DV201 (Sim/ZWorld.L18Containers.cs), headless, on level 18's own map file. The row's
     /// switch is set here (the rest as OzV11Kit.GameSwitches has them); nothing is left changed.
-    ///  made     7 containers, none refused: neutral DV39-style wreck map items, Zod's map-object hit points, explosives only, not crushable, every
+    ///  made     7 containers, none refused: neutral DV39-style wreck map items, base map-object hit points, explosives only, not crushable, every
     ///           footprint tile shallow water that was open and is now closed; every older object keeps its id; switch off: none, every tile open.
     ///  places   no footprint tile on a lane or a bridge deck's keep-clear area; every bridge (standing or destroyed) 3 tiles or more off its span's side
     ///           and 5 past its ends (the crane's approach and repair area); 2 tiles
@@ -228,14 +228,14 @@ namespace GarisKomando.EditorTools
                 Check(w.L18Containers.Count == n && w.L18ContainersRefused == 0, $"DV201 made: {w.L18Containers.Count} of {n} containers, {w.L18ContainersRefused} refused");
                 int hp = (int)(w.S.map_item_health * ZConst.MAX_UNIT_HEALTH);
                 Check(w.L18Containers.All(o => o.Type == ZWorld.WreckType && o.Kind == ZKind.MapItem && o.Owner == Team.Neutral && o.MaxHealth == hp && o.Health == hp && o.IsDestroyableImpass && o.AttackedByExplosives && !o.VehicleWreck),
-                      $"DV201 each a neutral wreck map item (the harbour wrecks' kind), {hp} HP (Zod's map object), destroyable impassable, explosives only, not a car wreck (never crushed)");
+                      $"DV201 each a neutral wreck map item (the harbour wrecks' kind), {hp} HP (base map object), destroyable impassable, explosives only, not a car wreck (never crushed)");
                 int closed = 0, water = 0, open0 = 0, tiles = 0;
                 for (int k = 0; k < n; k++) foreach (var p in Foot(k)) { tiles++; if (!w.Path.TilePassable(p.x, p.y, true)) closed++; if (w0.Map.ClassAt(p.x, p.y) == ZClass.Water) water++; if (w0.Path.TilePassable(p.x, p.y, true)) open0++; }
                 Check(closed == tiles && water == tiles && open0 == tiles, $"DV201 footprints: {tiles} tiles, {water} shallow water, {open0} open without the row, {closed} closed with it");
                 bool idsSame = w0.Objects.Count + n == w.Objects.Count;
                 for (int i = 0; idsSame && i < w0.Objects.Count; i++) idsSame = w0.Objects[i].Id == w.Objects[i].Id && w0.Objects[i].Type == w.Objects[i].Type;
                 Check(idsSame && w.Objects.Skip(w0.Objects.Count).All(o => o.Type == ZWorld.WreckType), $"DV201 objects at map load {w.Objects.Count} with the row, {w0.Objects.Count} without: every older object keeps its id and type, the containers come last");
-                Check(w0.L18Containers.Count == 0 && w0.Objects.All(o => o.Type != ZWorld.WreckType), "DV201 switch off ('Zod exact'): no container, the water open");
+                Check(w0.L18Containers.Count == 0 && w0.Objects.All(o => o.Type != ZWorld.WreckType), "DV201 switch off ('Classic mode'): no container, the water open");
                 // ---------------------------------------------------------------- places
                 var bad = PlaceProblems(w0);
                 foreach (var b in bad.Take(12)) Info(b);

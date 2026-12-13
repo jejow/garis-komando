@@ -23,10 +23,10 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV206", change = "A crane repairs a bridge from its land end: it stops at the bridge's nearest reachable dry end and works there; it never drives onto a destroyed span or over the water",
-                zod = "ProcessCraneRepairWP (zobject.cpp:2915-3091): the crane paths to the nearest crane entrance (2 tiles past either end, bbridge.cpp:454-481), drives straight to the bridge's centre (over the river when the deck is down: the game treats it as wading and it sinks), drives back out to the entrance, and the bridge is repaired on the next tick",
+                zod = "ProcessCraneRepairWP: the crane paths to the nearest crane entrance (2 tiles past either end), drives straight to the bridge's centre (over the river when the deck is down: the game treats it as wading and it sinks), drives back out to the entrance, and the bridge is repaired on the next tick",
                 gariskomando = "Sim/ZObject.CraneLandEnd.cs: bridges only (other buildings unchanged): the stop is Zod's entrance at the nearer end the crane can drive to whose 2 x 2 box is on dry ground off the bridge's own box (else up to 2 tiles further out along the axis); there it works for as long as Zod's drive in and out would have taken (the same straight line and tile speeds, 4 s at least, 40 s at most) and the bridge is repaired on the next tick after the work, as in Zod. A damaged bridge that still stands is mended from the same stop (DV61's 4 s). No dry reachable stop = Zod's pick",
                 measured = measured,
-                toggle = "ZWorld.CraneLandEndDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; the parity report's Zod rows and probes hold it off; off in every counted check unless the check sets it)",
+                toggle = "ZWorld.CraneLandEndDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off; off in every counted check unless the check sets it)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

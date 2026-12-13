@@ -29,7 +29,7 @@ namespace GarisKomando.Sim
     /// Deterministic: integers only (pixels and the world's tick index), no random draw, the world's object order (FlagStepOffTick runs once a
     /// tick right after CheckFlagCaptures); no float or double is read or computed here (the heading is the integer pixel vector of its own
     /// last moves, not the view's facing).
-    /// Switch: ZWorld.FlagStepOffDeviation (View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; held off in the parity's
+    /// Switch: ZWorld.FlagStepOffDeviation (View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; held off in the parity's
     /// Zod rows and every counted check that does not set it itself). Off = Zod: nothing here runs (the order hook only notes the stop spot).
     /// The flag never blocks movement in the rules (checked for this kit: no flag is SetImpassable, IsDestroyableImpass stays false; flags only
     /// count as occupied for a shuttle's landing spot, the Unit editor's placement and the platform / exit-lane spot tests).
@@ -227,7 +227,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>DV184 switch: a vehicle steps off the flag it captured (Sim/ZObject.FlagStepOff.cs). View/ZGame.cs: on at every start, off in
-        /// 'Zod exact'. Headless default off (Zod: it parks on the flag).</summary>
+        /// 'Classic mode'. Headless default off (Zod: it parks on the flag).</summary>
         public static bool FlagStepOffDeviation = false;
         /// <summary>Checks: step-offs started, captures that stayed (both teams, every world of this process).</summary>
         public static int FlagStepOffs, FlagStepOffStays;

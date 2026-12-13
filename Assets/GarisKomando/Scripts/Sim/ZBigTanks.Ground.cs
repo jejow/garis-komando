@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// 11 Nov 2026). Z has neither; every number is GarisKomando's.
+    /// 11 Nov 2026). The base game has neither; every number is GarisKomando's.
     /// <para>DV192 (N12): the BIZON is the only tank that drives through WATER (the L02 river, the L16 swamp, the L17 harbour: every tile of class
     /// Water) and LAVA (the L07 lava tiles, class Impassable with lava data) as passable ground. On such a tile it drives at
     /// <see cref="ZWorld.BizonWadePace"/> of its pace (Zod's robots wade at 0.7); it keeps firing as on land; it never starts a ram / crush while
@@ -20,7 +20,7 @@ namespace GarisKomando.Sim
     /// their own 4-connected regions) where water and lava tiles are open unless an object blocks them. Every vehicle-grid read of the path finder
     /// (TilePassable, the A* and the straight-line test, WithinImpassable, the regions, ZReach's components) goes to them only while the rules work
     /// for a Bizon (<see cref="ZPathFinder.Kind"/>: its own ProcessServer, its queued path search, the pathing layer's box tests of it). The caches
-    /// the pathing layer shares between units (lanes, zones, bridges) are always built on Zod's grids, ZReach keeps one component set per grid
+    /// the pathing layer shares between units (lanes, zones, bridges) are always built on base grids, ZReach keeps one component set per grid
     /// kind: no other unit's path, step or result changes.</para>
     /// <para>DV193 (N22): the HEAVY TANK (v1 and v2: one rules type), the BIZON and the MAMMOTH no longer stop at or path round a VEHICLE WRECK
     /// (DV39's harbour car wrecks, the checks' test wreck; never the Unit editor's holo obstacle, a rock, a hut or a prop): for them its tiles are
@@ -29,7 +29,7 @@ namespace GarisKomando.Sim
     /// with sparks and the crash; no kill credit, no debris shell, no random draw), so its tiles open as for any destroyed barrier. Every other
     /// unit treats wrecks as before (round them, or blast them with explosives).</para>
     /// <para>Switches <see cref="ZWorld.BizonAmphibDeviation"/>, <see cref="ZWorld.BigTankWreckDeviation"/>: View/ZGame.cs on at every start (off in
-    /// 'Zod exact'); headless default off; the parity report and the counted checks hold them off. Off: the grids are kept but never read, not one
+    /// 'Classic mode'); headless default off; the parity report and the counted checks hold them off. Off: the grids are kept but never read, not one
     /// field of any unit changes. Deterministic: whole numbers and bools only, object order, no random draw, no clock.</para>
     /// </summary>
     public sealed partial class ZPathFinder
@@ -160,7 +160,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>The world's map-load hook, after Zod's SetTileWideWeights: the heavy grid takes Zod's 2x2 sums, the Bizon's grid sums its own
-        /// tile weights over the same 2x2 (zpath_finding.cpp:473-546).</summary>
+        /// tile weights over the same 2x2.</summary>
         public void KindWide()
         {
             if (heavyG == null) return;
@@ -210,9 +210,9 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV192 the Bizon is amphibious (ZGame: on at every start, off in 'Zod exact'; headless default off).</summary>
+        /// <summary>DV192 the Bizon is amphibious (ZGame: on at every start, off in 'Classic mode'; headless default off).</summary>
         public static bool BizonAmphibDeviation = false;
-        /// <summary>DV193 the heavy tank, the Bizon and the Mammoth crush vehicle wrecks (ZGame: on at every start, off in 'Zod exact'; headless default off).</summary>
+        /// <summary>DV193 the heavy tank, the Bizon and the Mammoth crush vehicle wrecks (ZGame: on at every start, off in 'Classic mode'; headless default off).</summary>
         public static bool BigTankWreckDeviation = false;
         /// <summary>DV192: the Bizon's pace on a water or lava tile (x its move speed; Zod's robots wade at 0.7).</summary>
         public const double BizonWadePace = 0.6;

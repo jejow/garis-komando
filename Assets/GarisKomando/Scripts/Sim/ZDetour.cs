@@ -35,7 +35,7 @@ namespace GarisKomando.Sim
 
         /// <summary>ZObject.StartPath hook: Zod's A* result is kept unless one of its legs (from where the unit really stands,
         /// then point to point) would clip a blocked tile with the unit's own box. Zod's search re-parents closed entry #1 to
-        /// a node that is not its neighbour (zpath_finding_astar.cpp, the `if(int i = ... != -1)` bug) and starts vehicles from
+        /// a node that is not its neighbour (the `if(int i = ... != -1)` bug) and starts vehicles from
         /// loc + 8; such a leg makes the unit stop at the wall and drop the order. Then a clean search on the same graph
         /// (same TileOk moves, same grid) supplies the points.</summary>
         public List<(int x, int y)> CheckPath(ZObject o, List<(int x, int y)> pts)

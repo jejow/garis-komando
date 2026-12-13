@@ -6,7 +6,7 @@ namespace GarisKomando.Sim
     /// <summary>
     /// (a building, a flag, rocks, a closed tile, water, the map's edge band, or ground too near one of them for its 6 x 6 m pad), and there the
     /// click only gave the red NO cursor and the refusal blip.
-    ///  * The rule (switch <see cref="ShuttleNearestLandingDeviation"/>: View/ZGame.cs on at every start, off in 'Zod exact'; headless default
+    ///  * The rule (switch <see cref="ShuttleNearestLandingDeviation"/>: View/ZGame.cs on at every start, off in 'Classic mode'; headless default
     ///    off): a HUMAN team's move order for its shuttle (one click, handed to <see cref="ShuttleOrdersFilter"/> by the view's PlayerInput, the
     ///    option SHUTTLE ORDERS = LANDABLE SPOTS ONLY) whose landing point is a place where it can never land (<see cref="ShuttleNeverLands"/>,
     ///    unchanged) goes to the NEAREST tile middle where it can (the same test) within <see cref="ShuttleNearestTiles"/> tiles of the clicked
@@ -23,7 +23,7 @@ namespace GarisKomando.Sim
     /// </summary>
     public sealed partial class ZWorld
     {
-        /// <summary>DV190 switch (off = the click filter refuses as before). The game sets it at every start (off in 'Zod exact'); headless default off.</summary>
+        /// <summary>DV190 switch (off = the click filter refuses as before). The game sets it at every start (off in 'Classic mode'); headless default off.</summary>
         public static bool ShuttleNearestLandingDeviation;
         /// <summary>DV190: the search radius in tiles (8 tiles = 16 m) round the clicked tile.</summary>
         public const int ShuttleNearestTiles = 8;

@@ -23,14 +23,14 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV183", change = "the BIZON CRUSH: a Bizon rolls over an enemy vehicle or ground gun close in front of its hull by itself (a short boost); the target is squashed under its tracks and destroyed",
-                zod = "Z has no crush and no Bizon (DV181 is GarisKomando's); vehicles never hurt vehicles or guns by contact",
+                zod = "The base game has no crush and no Bizon (DV181 is GarisKomando's); vehicles never hurt vehicles or guns by contact",
                 gariskomando = $"the Mammoth's ram rules (DV182) for the start: a crewed Bizon, the target inside +/- {ZObject.RamStartArcDeg} deg of its heading and at most {ZObject.RamStartGapPx} px hull to hull, "
                         + $"the way drivable, the boost ACCELERATING from its speed to x {ZObject.CrushBoostPct / 100.0:0.00} over {ZObject.RamRampTicks} ticks (whole-percent steps), held through the crush; targets: enemy crewed vehicles of any type and enemy guns standing on the ground (never a fort tower gun, never one on a deck or building). "
                         + $"Front contact holds the target and the Bizon drives on over it; it is destroyed with its crew when the Bizon's front is two thirds across it, at the latest {ZObject.CrushFallbackTicks} ticks "
                         + $"({ZObject.CrushFallbackTicks * ZConst.TICK:0.00} s) after the contact (the Bizon's kill), whatever its health; one target at a time, then its order goes on; {ZObject.RamCoolTicks} ticks before the next. "
                         + "Whole numbers, sim ticks and object order only, no random draw (deterministic)",
                 measured = measured,
-                toggle = "ZWorld.BizonCrushDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; needs DV181's switch; the parity report's Zod rows and probes hold it off)",
+                toggle = "ZWorld.BizonCrushDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; needs DV181's switch; the parity report's Zod rows and probes hold it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

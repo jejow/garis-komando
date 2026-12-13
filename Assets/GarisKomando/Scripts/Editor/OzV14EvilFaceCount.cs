@@ -464,7 +464,7 @@ namespace GarisKomando.EditorTools
         {
             pass = fail = 0; sb = new StringBuilder();
             bool was = ZWorld.EvilZodDeviation, auto = ZWorld.EvilAutoDashDeviation, face = ZWorld.EvilFaceFireDeviation;
-            ZWorld.EvilZodDeviation = true; ZWorld.EvilAutoDashDeviation = true; ZWorld.EvilFaceFireDeviation = true;   // as View/ZGame.cs: EvilZod on outside 'Zod exact'; the 1.4 switches at their defaults
+            ZWorld.EvilZodDeviation = true; ZWorld.EvilAutoDashDeviation = true; ZWorld.EvilFaceFireDeviation = true;   // as View/ZGame.cs: EvilZod on outside 'Classic mode'; the 1.4 switches at their defaults
             try { body(); }
             catch (Exception ex) { Check(false, "the check threw " + ex.GetType().Name + ": " + ex.Message + " at " + (ex.StackTrace ?? "").Split('\n').FirstOrDefault()); }
             finally { ZWorld.EvilZodDeviation = was; ZWorld.EvilAutoDashDeviation = auto; ZWorld.EvilFaceFireDeviation = face; }

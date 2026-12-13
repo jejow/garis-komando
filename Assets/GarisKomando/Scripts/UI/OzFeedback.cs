@@ -20,6 +20,7 @@ namespace GarisKomando
 
         public static void Open(string from)
         {
+            if (string.IsNullOrEmpty(Url)) return;
             LastOpened = Url; LastFrom = from; Opened++;
             if (ProofNoOpen) { Debug.Log($"[Garis Komando Feedback] OpenURL (proof: browser not opened) from {from}: {Url}"); return; }
             Debug.Log($"[Garis Komando Feedback] OpenURL from {from}: {Url}");

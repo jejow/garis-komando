@@ -6,15 +6,15 @@ namespace GarisKomando.Sim
     /// <summary>
     /// GarisKomando deviation DV103 (version 1.1, walking round rocks). Zod plans the path of a unit that carries explosives (a Tough, a
     /// robot with grenades, a vehicle with a missile gun) on the grid on which destroyable rocks are open ground
-    /// (zpath_finding.cpp:810-900, the "no rocks" grids), and the unit blasts every rock that stands on that line or path when it
-    /// bumps into it (zobject.cpp:3716-3747), even when the rock only clips a corner and the way round is hardly longer.
+    /// (the "no rocks" grids), and the unit blasts every rock that stands on that line or path when it
+    /// bumps into it, even when the rock only clips a corner and the way round is hardly longer.
     /// With DV103, when such a unit's path or straight line runs through a destroyable rock, its way round on the normal grid is
     /// measured too; when the way round exists and is at most RockRatio times as long AND at most RockExtra px longer, the unit
     /// walks or drives round (it plans on the normal grid); otherwise (no way round, or clearly longer) it blasts as in Zod.
     /// The choice is kept for the same goal for RockKeep s (no change of mind while it walks). Lengths are geometric (tile steps,
     /// 16 px a side, 22.6 px a diagonal, each step weighted by its ground as Zod's search weighs it: a road shorter, water longer),
     /// measured by the rule's own small search; Zod's own search is not touched.
-    /// Every team alike. Off (Zod exact, the parity rows): Zod's choice exactly.
+    /// Every team alike. Off (Classic mode, the parity rows): Zod's choice exactly.
     /// </summary>
     public sealed partial class ZPathing
     {
@@ -105,7 +105,7 @@ namespace GarisKomando.Sim
         }
         const int RockMaxExpansions = 30000;
 
-        /// <summary>The travel weight of a tile against open ground, as Zod's search weighs it (zpath_finding.cpp: a road 1 / 1.689, water
+        /// <summary>The travel weight of a tile against open ground, as Zod's search weighs it (a road 1 / 1.689, water
         /// 1 / 0.7, and on a level whose swamp weighs double for robots, twice that for a robot).</summary>
         double StepWeight(int tx, int ty, bool robot)
         {
@@ -170,7 +170,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV103 walking round rocks (off in the rule file; View/ZGame.cs turns it on at every start unless 'Zod exact').</summary>
+        /// <summary>DV103 walking round rocks (off in the rule file; View/ZGame.cs turns it on at every start unless 'Classic mode').</summary>
         public static bool RockRoundDeviation = false;
     }
 }

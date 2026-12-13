@@ -29,7 +29,7 @@ namespace GarisKomando.EditorTools
                         + "door axis) he always goes by the point behind it first, so his last step points out of the door (1.4, row G5).",
                 measured = measured,
                 toggle = "View/ZGame.cs at every start: ZWorld.EvilLastDefenseTeam (Blue for a red player) and ZWorld.AddEvilRetryHelp (the lose screen's one-shot flag, UI/OzUi.cs "
-                         + "OzScenes.RestartAfterLoss); both need ZWorld.EvilZodDeviation (off in 'Zod exact'); never in a bot match, a headless check or the Unit editor",
+                         + "OzScenes.RestartAfterLoss); both need ZWorld.EvilZodDeviation (off in 'Classic mode'); never in a bot match, a headless check or the Unit editor",
                 status = !pass ? DevCheck : DevActive,
             });
         }

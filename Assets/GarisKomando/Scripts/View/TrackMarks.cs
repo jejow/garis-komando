@@ -68,7 +68,7 @@ namespace GarisKomando
                  "bank slopes and dune crests stay under the print instead of poking through a flat quad")] public float bendSplit = 0.025f;
         [Tooltip("Max width (m) of one quad across a ribbon / footprint; wider prints are subdivided so they hug the ground")]
         public float maxQuadWidth = 0.42f;
-        [Tooltip("Metres of the terrain extent outside the Zod map (level_terrain_data.py APRON)")] public float paintApron = 24f;
+        [Tooltip("Extra terrain outside the playable area, in metres.")] public float paintApron = 24f;
         public float robotFootScale = 1f, mechFootScale = 1f;
 
         [Header("Look (sent to the material)")]

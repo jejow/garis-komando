@@ -86,14 +86,14 @@ namespace GarisKomando
             var r = Vehicle(redType, Team.Red, a); var bl = Vehicle(blueType, Team.Blue, b);
             Attack(r, bl); Attack(bl, r);
             Look((a + b) * 0.5f, cameraHeight);
-            string msg = $"DuelStage: {r} vs {bl} at tile ({sx},{sy}); DV9 duel manoeuvres {(ZWorld.DuelDeviation ? "ON" : "OFF (Zod exact)")}";
+            string msg = $"DuelStage: {r} vs {bl} at tile ({sx},{sy}); DV9 duel manoeuvres {(ZWorld.DuelDeviation ? "ON" : "OFF (Classic mode)")}";
             Debug.Log(msg); return msg;
         }
 
         /// <summary>Slow-rocket dodge demo: a blue Mobile Missile (shell 70 px/s, ~2 s of flight at 150 px) fires at a red heavy
         /// ("heavy") or at a red grunt squad ("squad") that is driving / walking across its front on a plain MOVE order: the
         /// target sidesteps every shell (Zod DodgeMissile: a straight run of 1.0-1.5 x flight time x its speed, x1.8 while it
-        /// has stamina) and then carries on with its order. Robots only dodge while they are not shooting (Zod rule).</summary>
+        /// has stamina) and then carries on with its order. Robots only dodge while they are not shooting (base rule).</summary>
         public static string RocketAt(string what = "heavy", int tileX = -1, int tileY = -1, float cameraHeight = 50f)
         {
             if (W == null) return "not playing";

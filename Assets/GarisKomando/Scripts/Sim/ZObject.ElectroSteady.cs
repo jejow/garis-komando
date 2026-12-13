@@ -3,15 +3,15 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// GarisKomando deviation DV83 "the Electrobot stands and fires" (part of the Electrobot, DV45; he does not exist in Z).
+    /// GarisKomando deviation DV83 "the Electrobot stands and fires" (part of the Electrobot, DV45; he does not exist in the base game).
     /// <para>He inherited three rules every Zod robot has, and with his weapon they made him walk about under fire instead of
     /// shooting. (1) A robot the shell is aimed at steps aside unless it holds a target at that moment (DodgeMissile,
-    /// zobject.cpp:3657-3714): each shell gives a new random point and, while he walks to it, the next shell another one. He is
+    /// simulation): each shell gives a new random point and, while he walks to it, the next shell another one. He is
     /// without a target whenever the shooter stands outside or at the edge of his 144 px (heavy tank and missile cannon 144,
     /// Mobile Missile 160, howitzer 200, the fort's gun), while he walks, and for up to half a second after each kill. (2) A robot
-    /// never fires while it moves (zobject.cpp:3519) and a moving robot does not look for targets (zobject.cpp:1615): on an agro or
+    /// never fires while it moves  and a moving robot does not look for targets: on an agro or
     /// help walk towards one enemy he ignored every other enemy inside his range. (3) An agro walk returns to where it began when
-    /// its target leaves the leash (zobject.cpp:2233-2328): back and forth with a target that hovers at the edge. With a 0.35 s
+    /// its target leaves the leash: back and forth with a target that hovers at the edge. With a 0.35 s
     /// windup that fizzles on the first step and one bolt every 4 s he got 0.2 to 0.7 bolts out before he died.</para>
     /// <para>DV83: (1) he never steps aside for a shell; (2) while an enemy unit he can hit stands inside his range and his gun is
     /// charged or winding up, he stands and fires before any walking step: an agro or help walk ends there (he stands and fights),

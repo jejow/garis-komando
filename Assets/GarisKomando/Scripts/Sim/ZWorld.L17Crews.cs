@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Zod starts every owned map vehicle with ONE grunt driver inside (zvehicle.cpp:155-168 SetInitialDrivers); DV32 parks L17's start
+    /// Zod starts every owned map vehicle with ONE grunt driver inside (SetInitialDrivers); DV32 parks L17's start
     /// vehicles empty and neutral, which removes those drivers. With DV63 the player's fort sends out one grunt per parked start vehicle (still empty)
     /// of its side, one every <see cref="ZL17Balance.CrewGapSeconds"/> s through its own door, as if it had just built it (Created +
     /// UnitBuilt like BuildingCreateUnit, so the view opens and closes the door, plays the roll-out sound, Rachel's "Robot manufactured"
@@ -11,7 +11,7 @@ namespace GarisKomando.Sim
     /// turns red). Deterministic (fixed times, vehicles nearest the fort first, ties by id, no random draw). Needs ParkedStart (DV32);
     /// the fort's own production timer is untouched; a fort whose production was stopped sends none.
     /// Switch: ZGame sets it at every start: on only on EASY in human vs CPU games, for the player's side (PlayerPrefs oz_l17_crews,
-    /// default on, off in 'Zod exact'); Medium, Hard, bot matches and the headless tests keep the live behaviour (static default off).
+    /// default on, off in 'Classic mode'); Medium, Hard, bot matches and the headless tests keep the live behaviour (static default off).
     /// </summary>
     public static class ZL17Balance
     {

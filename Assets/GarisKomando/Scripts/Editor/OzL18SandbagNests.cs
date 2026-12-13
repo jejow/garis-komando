@@ -1,4 +1,4 @@
-// Editor only. Level 18's twelve Zod map objects 14 get a sandbag position from the approved SandbagsV2 kit instead of the
+// Editor only. Level 18's twelve base map objects 14 get a sandbag position from the approved SandbagsV2 kit instead of the
 // pale textured cube of kit l18_street_r3 (L18S_ConcreteBlock), which read as a placeholder box with a face.
 //   The level stores destructible cover as "map_item:map_object14" in Resources/GarisKomando/Maps/L18_grid.json.
 //   The simulation keeps the same rules for each block:
@@ -30,7 +30,7 @@ namespace GarisKomando.EditorTools
         public const string MatPath = "Assets/GarisKomando/Materials/Env/M_SandbagsV2_L17.mat";
         /// <summary>The kit drawn at x0.95: footprint 1.46 x 1.90 m inside the 2 m Zod tile.</summary>
         public const float Scale = 0.95f;
-        /// <summary>Level 18's Zod map objects 14 (L18_grid.json); level 17 has 22 of the same, NOT touched by this kit.</summary>
+        /// <summary>Level 18's base map objects 14 (L18_grid.json); level 17 has 22 of the same, NOT touched by this kit.</summary>
         public const int Want = 12, L17Count = 22;
         const float Lod0Height = 0.18f, CullHeight = 0.01f, MaxSpread = 0.06f;
         static readonly string[] Stages = { "Intact", "Damaged", "Rubble" };
@@ -60,7 +60,7 @@ namespace GarisKomando.EditorTools
         public static float FrontYaw(int ty, int mapHeight) => ty < mapHeight / 2 ? 180f : 0f;
 
         // ------------------------------------------------------------------ menus
-        [MenuItem("Garis Komando/V1.5/L18 placeholder boxes r6/1 Sandbag nests on the 12 Zod map objects 14 (open level 18 scene, saves it)", false, 7795)]
+        [MenuItem("Garis Komando/V1.5/L18 placeholder boxes r6/1 Sandbag nests on the 12 base map objects 14 (open level 18 scene, saves it)", false, 7795)]
         public static string BuildMenu()
         {
             var s = Build(true);
@@ -195,7 +195,7 @@ namespace GarisKomando.EditorTools
             if (map == null || !root || !mat) return "FAIL " + pass + "/" + n + ": " + string.Join(" | ", rows);
             var inMap = (map.objects ?? new MapObj[0]).Where(o => o.kind == "map_item:map_object14").Select(o => $"map_object14_{o.x}_{o.y}").OrderBy(s => s, System.StringComparer.Ordinal).ToList();
             var targets = root.transform.Cast<Transform>().Where(t => t.name.StartsWith("map_object14_")).OrderBy(t => t.name, System.StringComparer.Ordinal).ToList();
-            Row(inMap.Count == Want && targets.Select(t => t.name).SequenceEqual(inMap), $"Zod map objects 14: {targets.Count} in the scene, {inMap.Count} in L18_grid.json, the same names ({Want})");
+            Row(inMap.Count == Want && targets.Select(t => t.name).SequenceEqual(inMap), $"base map objects 14: {targets.Count} in the scene, {inMap.Count} in L18_grid.json, the same names ({Want})");
             var ground = GameObject.Find("COL_Terrain")?.GetComponent<Collider>();
             int nests = 0, oldBlocks = 0, cubes = 0, wrongMat = 0, colliders = 0, badStages = 0, badPlace = 0, badFront = 0, outTile = 0, floatOrSunk = 0, badLink = 0;
             float hMin = float.MaxValue, hMax = 0f, worstGap = 0f;
@@ -242,10 +242,10 @@ namespace GarisKomando.EditorTools
             int other = 0;
             foreach (var mf in root.GetComponentsInChildren<MeshFilter>(false))
                 if (mf.sharedMesh && mf.sharedMesh.name == "Cube" && mf.GetComponent<MeshRenderer>() && mf.GetComponent<MeshRenderer>().enabled && TopName(root.transform, mf.transform).StartsWith("map_object")) other++;
-            Row(other == 0, $"visible flat Unity cubes left among all the Zod map objects (placeholder boxes): {other}");
+            Row(other == 0, $"visible flat Unity cubes left among all the base map objects (placeholder boxes): {other}");
             var l17 = Map(OzCity.CarPark);
             int l17n = l17?.objects?.Count(o => o.kind == "map_item:map_object14") ?? -1;
-            rows.Add($"INFO level 17 has {l17n} Zod map objects 14 (Z_city_block, two dark Unity cubes each), NOT changed by this kit ({L17Count} expected)");
+            rows.Add($"INFO level 17 has {l17n} base map objects 14 (Z_city_block, two dark Unity cubes each), NOT changed by this kit ({L17Count} expected)");
             return $"{(pass == n ? "PASS" : "FAIL")} {pass}/{n}: " + string.Join(" | ", rows);
         }
 

@@ -28,9 +28,8 @@ namespace GarisKomando
     ///     close box (picture load); A5 OPEN FOLDER (counted, not handed to the file browser); A6 LOAD: the values, the field unchanged;
     ///  A7 LOAD with "Also load its units" turned on by a click (picture load_units): the field cleared and built again from the file;
     ///  A8 the close box closes LOAD;
-    ///  W4 SHARE YOUR STATS (SHARE saves first): its line, DISCORD, COPY FILE PATH | OPEN FOLDER (main, ENTER), the close box (picture
-    ///     share); A9 COPY FILE PATH: the path on the clipboard (put back after), the toast PATH COPIED with it; A10 DISCORD: the game's
-    ///     Discord link (the links' proof switch: logged, not handed to the browser); A11 OPEN FOLDER (counted); Esc closes it;
+    ///  W4 SHARE YOUR STATS saves first. A9 copies the path. A10 checks local actions.
+    ///  A11 counts OPEN FOLDER and closes the dialog with Esc.
     ///  W5 RESET ALL CUSTOM STATS? (RESET STATS in the top bar): its line, CANCEL (ESC) | RESET (main, ENTER) (picture reset); A12 Esc
     ///     cancels, nothing changes; A13 RESET by a click: every Custom value is GarisKomando's, the field on GarisKomando, the saved profile removed.
     /// Every save goes to the check's own folder (Folder/files_&lt;size&gt;, else the temporary cache), never to the player's Documents; the
@@ -149,7 +148,7 @@ namespace GarisKomando
         static HudButton HudOf(RectTransform rt)
         {
             var sh = OzUeShellRoot.I; if (!sh) return null;
-            foreach (var b in new[] { sh.Ask.stay, sh.Ask.noSave, sh.Ask.saveGo, sh.Ask.cancel, sh.Ask.resetNow, sh.Dialogs.discord, sh.Dialogs.copy, sh.Dialogs.folder, sh.Dialogs.loadFolder, sh.Dialogs.loadBtn })
+            foreach (var b in new[] { sh.Ask.stay, sh.Ask.noSave, sh.Ask.saveGo, sh.Ask.cancel, sh.Ask.resetNow, sh.Dialogs.copy, sh.Dialogs.folder, sh.Dialogs.loadFolder, sh.Dialogs.loadBtn })
                 if (b != null && b.Rt == rt) return b;
             return null;
         }
@@ -375,12 +374,12 @@ namespace GarisKomando
             yield return Click(Centre(dl.LoadRoot.Find("Close") as RectTransform)); yield return Frames(3);
             Check(opened && !dl.Open && Count(t, "ui_panel_close") >= 1, "A8 the close box (a click) closes LOAD with ui_panel_close");
 
-            // ---- W4 SHARE, A9 COPY FILE PATH, A10 DISCORD, A11 OPEN FOLDER, Esc
+            int openedBeforeShare = OzLinks.Opened;
             saves = OzUeFiles.Saves; t = Time.unscaledTime;
             yield return Click(Centre(shell.Top.share.Rt)); yield return Seconds(0.4f);
             row = Row(dl.ShareRoot); fit = Fits(dl.ShareRoot, out words);
             bool w4 = dl.ShareOpen && OzUeFiles.Saves == saves + 1 && fit && OzUeToast.Last == OzUePlan.SavedToast
-                      && row == OzUeDialogs.DiscordLabel + " | " + OzUeDialogs.CopyLabel + " | " + OzUeDialogs.FolderLabel + " [" + OzUePlan.KeyEnter + "]*";
+                      && row == OzUeDialogs.CopyLabel + " | " + OzUeDialogs.FolderLabel + " [" + OzUePlan.KeyEnter + "]*";
             yield return Shot("share");
             Check(w4 && UiSound(t), "W4 SHARE (a click) saves (the toast " + OzUeToast.Last + ") and shows \"" + words + "\" with " + row + " and the close box (" + w4 + "); a UI sound");
             int copies = OzUeDialogs.Copies; t = Time.unscaledTime;
@@ -388,10 +387,7 @@ namespace GarisKomando
             string copied = GUIUtility.systemCopyBuffer;
             Check(OzUeDialogs.Copies == copies + 1 && copied == OzUeFiles.Shown(OzUeFiles.FilePath) && OzUeToast.Last == "PATH COPIED" && OzUeToast.LastSub == copied && dl.ShareOpen && Count(t, "ui_confirm") >= 1,
                   "A9 COPY FILE PATH (a click): \"" + copied + "\" on the clipboard (put back at the end), the toast PATH COPIED with it, the window stays; ui_confirm");
-            int opened0 = OzLinks.Opened; t = Time.unscaledTime;
-            yield return Click(Centre(dl.discord.Rt)); yield return Frames(3);
-            Check(OzLinks.Opened == opened0 + 1 && OzLinks.LastKey == OzLinks.Discord && OzLinks.LastFrom == OzUeDialogs.DiscordFrom && dl.ShareOpen && UiSound(t),
-                  "A10 DISCORD (a click): the game's Discord link (" + OzLinks.Site(OzLinks.Discord) + "; the check logs it, not handed to the browser), the window stays; a UI sound");
+            Check(dl.ShareOpen && OzLinks.Opened == openedBeforeShare, "A10 SHARE keeps the file local");
             fo = OzUeDialogs.FolderOpens; t = Time.unscaledTime;
             yield return Click(Centre(dl.folder.Rt)); yield return Frames(3);
             bool a11 = OzUeDialogs.FolderOpens == fo + 1 && dl.ShareOpen && UiSound(t);

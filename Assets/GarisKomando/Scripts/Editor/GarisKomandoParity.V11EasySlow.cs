@@ -23,7 +23,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV127", change = "The EASY computer takes its big decisions 30 % slower: its order rounds, strike groups, fort finish and idle sweep wait 1.3 x longer; production, combat and MEDIUM / HARD unchanged",
-                zod = "one computer, the Zod bot (zbot.cpp: a look every 1 s, rounds 4 / 5 / 8 / 12 s apart); DV4's Easy computer already looked every 2 s, rounds x 2.5, first order after 45 s",
+                zod = "one computer, the default bot (a look every 1 s, rounds 4 / 5 / 8 / 12 s apart); DV4's Easy computer already looked every 2 s, rounds x 2.5, first order after 45 s",
                 gariskomando = $"EASY only (ZBotDifficulty.Easy; MEDIUM / HARD play the Zod computer, never reached): the order rounds on their own {tick * k:0.0} s clock, round delays x {ZBot.EASY_ORDER_DELAY_SCALE * k:0.00}, the first round from {ZBot.EASY_START_DELAY * k:0.0} s " +
                         $"(every gap exactly x {k:0.0}: 13 / 18.2 / 26 / 39 s, was 10 / 14 / 20 / 30 s); the fort finish (DV60) on the same clock; strike groups (DV107) from {ZWorld.StrikeStartSec * k / 60:0.0} min, {ZWorld.StrikeGapSec * k / 60:0.0} min apart, " +
                         $"{ZWorld.StrikeRetrySec * k:0} s after a given-up window, a ready group stands at its fort until its opening + {k:0.0} x its time to get ready (nobody joins meanwhile), re-target every {ZWorld.StrikeRetargetSec * k:0.0} s; " +

@@ -197,7 +197,7 @@ namespace GarisKomando
             return true;
         }
 
-        /// <summary>View/OzUePlace.cs FloorPoint: while the BOX is being placed, a pointer on a box gives that box's top: the top face's point (near
+        /// <summary>View/OzUePlaceDriver.cs FloorPoint: while the BOX is being placed, a pointer on a box gives that box's top: the top face's point (near
         /// its middle = straight on top, near an edge = half over, brick style), a side face the box's middle (on top of that stack).</summary>
         public static void TopRay(Ray ray, ref Vector3 p)
         {

@@ -25,13 +25,13 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV162", change = $"High ground shoots farther: {ZWorld.HighGroundRangePct - 100} % more range at a target below, for fort tower guns and for what stands on a Unit editor platform's deck",
-                zod = "range is flat, 2D, the same from anywhere (zobject.cpp:4760-4765); a tower gun has its table range",
+                zod = "range is flat, 2D, the same from anywhere; a tower gun has its table range",
                 gariskomando = "Sim/ZObject.HighGround.cs: a fort tower gun on every level, and a robot, vehicle or gun on the deck of a Unit editor platform, medium and high alike, reaches " +
                         $"{ZWorld.HighGroundRangePct} % of its range, whole pixels, at a target below it. A ramp gives nothing, a target on the same level or higher gets no change, the flying shuttle is above everything. " +
                         "The hatch driver, the mech's hand gun and the crane's rifle go by the same rule. The computer's units run the same test. The agro reach is range + 40 px, so it stretches only for a custom range. " +
                         "View: the range ring shows the longer range. Damage, hit chance, reload and DV23's line are unchanged. Deterministic: no random draw",
                 measured = measured,
-                toggle = "ZWorld.HighGroundDeviation: OPTIONS 'HIGH GROUND SHOOTS FARTHER' (oz_high_ground, default on), off in 'Zod exact' (View/ZGame.cs); off by default headless, in the parity rows and in the counted checks",
+                toggle = "ZWorld.HighGroundDeviation: OPTIONS 'HIGH GROUND SHOOTS FARTHER' (oz_high_ground, default on), off in 'Classic mode' (View/ZGame.cs); off by default headless, in the parity rows and in the counted checks",
                 status = pass ? DevActive : DevCheck,
             };
         }

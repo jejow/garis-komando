@@ -4,12 +4,12 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Two deviations, one switch (ZWorld.PathV3Deviation, PlayerPrefs oz_path_v3, off in 'Zod exact'):
+    /// Two deviations, one switch (ZWorld.PathV3Deviation, PlayerPrefs oz_path_v3, off in 'Classic mode'):
     ///
     /// DV44 re-scoped. DV44's squad trail follow (PT1), path budget (PT2)
     /// and quiet arrivals (PT3) (ZCommit*.cs) run everywhere EXCEPT inside ZONES, where the unit keeps the live pathing layer
     /// (DV6 / DV8 / DV24 / DV36 rules: its own Zod path, the lanes' and bridge queue's back-and-forth, the live pushes and arrivals).
-    /// Zones are derived at level load from the Zod grid (again whenever passability changes), deterministically, PER GRID (a unit
+    /// Zones are derived at level load from the base grid (again whenever passability changes), deterministically, PER GRID (a unit
     /// asks the mask of its own grid: robots the robot grid, vehicles their 2x2 footprint):
     ///  - every bridge (intact or destroyed): its rect + BridgeEnd tiles past each end along its axis + 1 tile either side, and the
     ///    keep-clear area of the live lane on its deck (where the bridge queue lines units up);
@@ -672,7 +672,7 @@ namespace GarisKomando.Sim
             for (int i = 0; i < laneMaster.Count; i++) if (!laneHidden[i]) Lanes.Add(laneMaster[i]);
             lanesStamp++;                                                                // (the cells of LanesNear follow the list, ZLanes.cs)
         }
-        /// <summary>ZFormation.FormationStep (v3, review round 1 + 2): the live DV24 step of a zoned minion is capped at its own Zod speed in water
+        /// <summary>ZFormation.FormationStep (v3, review round 1 + 2): the live DV24 step of a zoned minion is capped at its own base speed in water
         /// and on any slow tile (DV24's catch-up never applies there, as for DV44's follow); on other ground it is the live step exactly
         /// (round 1 capped it everywhere: the zoned minions then walked unlike live in the head-on passages, more reversals).</summary>
         internal bool PaceCapped(ZObject m) => TestPaceCap && (!ZonesOn || (!(R4(4) && Zoned(m)) && (!R2(512) || SlowGround(m))));   // (DV44 everywhere, A/B: round 1's cap; review round 3: never in a zone, the live DV24 step as is)
@@ -904,7 +904,7 @@ namespace GarisKomando.Sim
         void EnsureZoneMap()
         {
             var pf = W.Path;
-            using var gridKindHold = pf.Kind(ZPathFinder.GridZod);   // 1.5 DV192 / DV193 (kit sim_notes11): the zones are shared: Zod's grids
+            using var gridKindHold = pf.Kind(ZPathFinder.GridZod);   // 1.5 DV192 / DV193 (kit sim_notes11): the zones are shared: base grids
             if (zR != null && zVersion == pf.Version && zLanes == lanesVersion) return;     // (rebuilt with the lanes: EnsureLanes runs first in BeginTick)
             zVersion = pf.Version; zLanes = lanesVersion; ZoneBuilds++;
             double[] oldAct = null;

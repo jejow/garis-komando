@@ -306,7 +306,7 @@ namespace GarisKomando
 
     /// <summary>
     /// A HUD button polled by <see cref="GarisKomandoHud"/> (no EventSystem needed: the project runs the new Input System only and
-    /// has no EventSystem in the level scenes). Left click on release over the same button like Zod (zhud.cpp:338-374);
+    /// has no EventSystem in the level scenes). Left click on release over the same button like Zod;
     /// right click is offered too (production window: right-click an icon = add to queue). Look: the kit's button states
     /// (guide 6): Buttons/btn_s_* (chamfer 5), btn_l_* (chamfer 8) or the command bar's console keycaps key_*; content sinks
     /// 1 u (3 u on keys) while pressed; disabled adds the 5 % hatch.
@@ -652,7 +652,7 @@ namespace GarisKomando
         public static string Weapon(ZObject o)
         {
             if (o == null) return "";
-            if (o.Kind == ZKind.Vehicle && o.Type == "apc") return o.Drivers.Count == 0 ? "NONE" : WeaponOfType(o.CrewWeaponType) + " ×" + o.CrewFirepower;   // apc_v1: the crew's weapon x crew (vapc.cpp:266-342)
+            if (o.Kind == ZKind.Vehicle && o.Type == "apc") return o.Drivers.Count == 0 ? "NONE" : WeaponOfType(o.CrewWeaponType) + " ×" + o.CrewFirepower;   // apc_v1: the crew's weapon x crew
             return WeaponOfType(o.Type);
         }
 
@@ -710,7 +710,7 @@ namespace GarisKomando
             return $"{t / 60}:{t % 60:00}";
         }
 
-        /// <summary>Zod's clock (zhud.cpp:1018-1131): h:mm:ss of game time, h &gt; 9 shows "!".</summary>
+        /// <summary>base clock: h:mm:ss of game time, h &gt; 9 shows "!".</summary>
         public static string Clock(double s)
         {
             int t = (int)Math.Max(0, s); int h = t / 3600, m = t / 60 % 60, sec = t % 60;
@@ -765,7 +765,7 @@ namespace GarisKomando
         public bool Cycle(char kind, ZKind k, Vector2 mp) { if (mCycle == null) return false; mCycle.Invoke(Input, new object[] { kind, k, mp }); return true; }
         public bool SelectAll(Func<ZObject, bool> f) { if (mSelectAll == null) return false; mSelectAll.Invoke(Input, new object[] { f }); return true; }
 
-        /// <summary>PlayerInput.NearHostiles (zplayer.cpp:2726-2744); local copy of the same test when the member drifted.</summary>
+        /// <summary>PlayerInput.NearHostiles; local copy of the same test when the member drifted.</summary>
         public bool NearHostiles(ZObject u)
         {
             if (mNearHostiles != null) return (bool)mNearHostiles.Invoke(Input, new object[] { u });

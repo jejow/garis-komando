@@ -38,7 +38,7 @@ namespace GarisKomando.EditorTools
                         $"fires at once (no DV11 aim-up), aimed from where it will be ({ZWorld.ChargeRocketScatter:0.00} of Zod's scatter), his next rocket {ZWorld.ChargeToughReload:0.00} s later (Zod's cycle 1.442 s); " +
                         "only while that jeep drives at that robot; the light tank and every other vehicle: no charge",
                 measured = measured,
-                toggle = "ZWorld.JeepChargeDeviation: on in the game with the run-over rule DV65 (off in 'Zod exact' and with the run-over option off, View/ZGame.cs); off by default headless, in the parity rows and in the counted checks",
+                toggle = "ZWorld.JeepChargeDeviation: on in the game with the run-over rule DV65 (off in 'Classic mode' and with the run-over option off, View/ZGame.cs); off by default headless, in the parity rows and in the counted checks",
                 status = pass ? DevActive : DevCheck,
             };
         }

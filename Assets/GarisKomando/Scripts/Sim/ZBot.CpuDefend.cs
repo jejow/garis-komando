@@ -5,11 +5,11 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// GarisKomando deviation DV136 "the computer defends its frontier" (version 1.2, items 14 and 14a). The engine's computer only ever attacks:
-    /// every order of its rounds (zbot.cpp:127-414) sends a unit at a foreign flag, an enemy unit or the enemy fort. With DV136, from
+    /// every order of its rounds  sends a unit at a foreign flag, an enemy unit or the enemy fort. With DV136, from
     /// minute 8 of the game, one in four of those orders becomes a DEFEND order: the unit goes to a frontier flag of its own, takes a spot
     /// of its own near it on the side that faces the enemy, holds there for two minutes, firing at what comes into its range, and is then
     /// released with an order of the computer's own kind. Before minute 8 every order is the engine's, as before. Everything is behind ONE
-    /// switch, <see cref="ZWorld.CpuDefendDeviation"/> (View/ZGame.cs sets it at every start, off in 'Zod exact'; the static default is off,
+    /// switch, <see cref="ZWorld.CpuDefendDeviation"/> (View/ZGame.cs sets it at every start, off in 'Classic mode'; the static default is off,
     /// and the counted checks, the parity report, its Deviations block and the computer's own checks hold it off unless they set it
     /// themselves). With the switch off not one line below changes a state: the computer is tick for tick today's.
     /// <para>THE RULE (every number is a constant of ZWorld below).</para>
@@ -72,7 +72,7 @@ namespace GarisKomando.Sim
     /// </summary>
     public sealed partial class ZWorld
     {
-        /// <summary>DV136: the one switch. View/ZGame.cs sets it at every start (off in 'Zod exact'); off by default (headless).</summary>
+        /// <summary>DV136: the one switch. View/ZGame.cs sets it at every start (off in 'Classic mode'); off by default (headless).</summary>
         public static bool CpuDefendDeviation = false;
 
         /// <summary>No defend order before this game time.</summary>

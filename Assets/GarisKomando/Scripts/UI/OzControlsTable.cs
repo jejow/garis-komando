@@ -127,7 +127,7 @@ namespace GarisKomando
         {
             var t = new OzControlsTable(true, sfx);
             Hud.Label(p, "Title", "CONTROLS", 20, OzUi.Ink, 0.16f).At(Pad, HeadY);
-            Hud.Label(p, "Sub", "ZOD KEY MAP + GARIS KOMANDO CAMERA · CLICK A KEY TO CHANGE IT · SAVED AT ONCE", 10, OzUi.Muted, 0.2f, OzStyle.Plain).At(FullW - Pad, HeadY + 6, OzH.R, false, 640);
+            Hud.Label(p, "Sub", "KEYBOARD AND CAMERA · CLICK A KEY TO CHANGE IT · SAVED AT ONCE", 10, OzUi.Muted, 0.2f, OzStyle.Plain).At(FullW - Pad, HeadY + 6, OzH.R, false, 640);
             var rule = Hud.Img(p, "HeadRule", OzUi.A(OzUi.Khaki, 0.18f)); rule.rectTransform.TL(Pad, 64, FullW - 2 * Pad, 1);
             float colW = (FullW - 2 * Pad - ColGap) * 0.5f;
             float end = Mathf.Max(t.Column(p, FullLeft(), Pad, colW, addHot), t.Column(p, FullRight(), Pad + colW + ColGap, colW, addHot));
@@ -145,7 +145,7 @@ namespace GarisKomando
         {
             var t = new OzControlsTable(false, null);
             Hud.Label(p, "Title", "CONTROLS", 16, OzUi.Ink, 0.16f).At(OzLayout.OptX, 15);
-            Hud.Label(p, "Sub", "ZOD KEY MAP + GARIS KOMANDO CAMERA", 9, OzUi.Muted, 0.2f, OzStyle.Plain).At(w - OzLayout.OptX, 18, OzH.R, false, 240);
+            Hud.Label(p, "Sub", "KEYBOARD AND CAMERA", 9, OzUi.Muted, 0.2f, OzStyle.Plain).At(w - OzLayout.OptX, 18, OzH.R, false, 240);
             var rows = Compact();
             float step = Mathf.Min(CRowStep, (h - 38f - CRowsY) / Mathf.Max(1, rows.Length));
             for (int i = 0; i < rows.Length; i++)
@@ -278,7 +278,7 @@ namespace GarisKomando
             if (capture != null) Cancel(false);
             OzBindings.ResetAll();
             sfx?.Invoke("ui_confirm");
-            Say("EVERY KEY BACK TO THE ZOD DEFAULTS · SAVED", OzUi.Go, 3f);
+            Say("DEFAULT KEYS RESTORED · SAVED", OzUi.Go, 3f);
         }
 
         /// <summary>Main menu, every frame while CONTROLS is open (after the menu's Poll: a click that starts a capture has run).</summary>

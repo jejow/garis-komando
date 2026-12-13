@@ -6,12 +6,12 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     ///
-    /// Zod (kept when <see cref="ZWorld.ApcCrewDeviation"/> is off, and in 'Zod exact'): the APC's crew is ONE list of drivers of
-    /// one driver_type (zobject.h:209-213): an owned APC carries its one grunt (zvehicle.cpp:155-168); only a NEUTRAL APC can be
-    /// entered, and then the leader and every minion become drivers (zserver.cpp:1375-1421); it fires the crew robot's weapon with
-    /// damage x crew size (vapc.cpp:266-342); EJECT pops the whole crew out as one squad and the APC turns neutral
-    /// (zserver_events.cpp:631-731); robots never auto-enter an APC (zobject.cpp:1679); the APC is never snipable (no
-    /// can_be_sniped flag in vapc.cpp; SnipeParityTests "crewed apc never snipable").
+    /// Zod (kept when <see cref="ZWorld.ApcCrewDeviation"/> is off, and in 'Classic mode'): the APC's crew is ONE list of drivers of
+    /// one driver_type: an owned APC carries its one grunt; only a NEUTRAL APC can be
+    /// entered, and then the leader and every minion become drivers; it fires the crew robot's weapon with
+    /// damage x crew size; EJECT pops the whole crew out as one squad and the APC turns neutral
+    /// ; robots never auto-enter an APC; the APC is never snipable (no
+    /// can_be_sniped flag in simulation; SnipeParityTests "crewed apc never snipable").
     ///
     /// DV15 (on):
     ///  - Crew = ONE driver (Drivers[0], DriverType) + ONE passenger squad (Passengers = per-robot HP in squad order, PassengerType,
@@ -22,7 +22,7 @@ namespace GarisKomando.Sim
     ///    to fire; merging two squads would give back one oversized squad on exit, which Zod's squads never are (group_amount);
     ///    and it caps the firepower at one squad). The refused order is dropped at validation (CheckWaypoint), and a squad already
     ///    walking there when another one got in first stops next to the APC (its ENTER waypoint ends).
-    ///  - A neutral APC (never crewed, or emptied in 'Zod exact' games) is boarded as in Zod; then the leader becomes the driver and
+    ///  - A neutral APC (never crewed, or emptied in 'Classic mode' games) is boarded as in Zod; then the leader becomes the driver and
     ///    its minions the passengers (a lone robot only drives).
     ///  - Firing (ResetDamageInfo, Zod's VAPC rules): the weapon is the passengers' robot type when passengers are aboard, else the
     ///    driver's; damage x every robot aboard carrying that weapon (the passengers, plus the driver if he is of the same type).
@@ -56,8 +56,8 @@ namespace GarisKomando.Sim
         /// <summary>DV15: robot `r` (a squad leader or one of its minions) may board this APC as a passenger.</summary>
         public bool CanTakePassengers(ZObject r) => r != null && r.IsRobot && !r.Destroyed && CanTakePassengers(r.Owner) && r.EvilMayEnter(this);
 
-        /// <summary>The EXIT command would do something now (HUD button, cursor, right-click): DV15 APC = passengers aboard; Zod rule
-        /// otherwise (APC / ejectable cannon with a crew, vapc.cpp:261, zcannon.cpp:51).</summary>
+        /// <summary>The EXIT command would do something now (HUD button, cursor, right-click): DV15 APC = passengers aboard; base rule
+        /// otherwise (APC / ejectable cannon with a crew).</summary>
         public bool CanEjectCrew()
         {
             if (Destroyed || Owner == Team.Neutral) return false;
@@ -68,7 +68,7 @@ namespace GarisKomando.Sim
         /// <summary>The robot type whose weapon the APC fires (view: sounds, tracers, projectiles). Anything else: DriverType.</summary>
         public string CrewWeaponType => ApcCrewRules && Passengers.Count > 0 ? PassengerType : DriverType;
 
-        /// <summary>Robots aboard firing the APC's weapon (Zod: driver_info.size(), vapc.cpp:341).</summary>
+        /// <summary>Robots aboard firing the APC's weapon (Zod: driver_info.size()).</summary>
         public int CrewFirepower
         {
             get
@@ -97,7 +97,7 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        // ---- DV15 repair station (brepair.cpp:487-512 stores the drivers; the passengers ride along)
+        // ---- DV15 repair station (stores the drivers; the passengers ride along)
         public string RepairPassengerType = "grunt";
         public readonly List<int> RepairPassengers = new List<int>();
         public int RepairPassengerGrenades;
@@ -124,7 +124,7 @@ namespace GarisKomando.Sim
     {
         /// <summary>GarisKomando deviation DV15 (apc_v1): APC = one driver who never leaves + one passenger squad that boards, fires from it
         /// and exits on order (ZApcCrew.cs). OFF = Zod's APC exactly. Static like the other deviations; ZGame sets it at every start
-        /// (PlayerPrefs oz_apc_crew, default on; off in 'Zod exact' oz_zod_exact = 1).</summary>
+        /// (PlayerPrefs oz_apc_crew, default on; off in 'Classic mode').</summary>
         public static bool ApcCrewDeviation = true;
 
         /// <summary>DV15 boarding of an owned APC (RobotEnterObject, before Zod's neutral-only path): the leader and all its minions

@@ -4,10 +4,9 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Zod: only an APC and an ejectable cannon eject (vapc.cpp:261, zcannon.cpp:51; EJECT_VEHICLE zserver_events.cpp:631-731); a tank keeps
-    /// its driver until he is sniped or the tank dies, and an empty vehicle is auto-entered by any idle robot within auto_grab_vehicle_distance
-    /// (zobject.cpp:1603-1853).
-    /// GarisKomando, while <see cref="ZWorld.VehicleExitDeviation"/> is on (View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off):
+    /// The basic exit rule applies to APCs and ejectable cannons. A tank keeps
+    /// its driver until he is sniped or the tank dies, and an empty vehicle is auto-entered by any idle robot within auto_grab_vehicle_distance.
+    /// GarisKomando, while <see cref="ZWorld.VehicleExitDeviation"/> is on (View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off):
     /// <list type="bullet">
     /// <item>The four hatch vehicles (<see cref="IsHatchVehicle"/>: the light tank "light", the medium tank ZMTank.Type, the heavy tank "heavy"
     /// and the MECH ZMTank.Mech = Zod's "medium") take the same EJECT_VEHICLE command a gun takes (ZWorld.Eject, from PlayerInput.EjectUnit),
@@ -60,7 +59,7 @@ namespace GarisKomando.Sim
         public bool CanExitDriver(out string why, out int sx, out int sy)
         {
             sx = sy = -1; why = null;
-            if (!ZWorld.VehicleExitDeviation) { why = "off in 'Zod exact'"; return false; }
+            if (!ZWorld.VehicleExitDeviation) { why = "off in 'Classic mode'"; return false; }
             if (!IsHatchVehicle) { why = "only a tank or the mech"; return false; }
             if (World == null || Destroyed || KillAt >= 0) { why = "destroyed"; return false; }
             if (RamDoomed) { why = "destroyed"; return false; }                                           // 1.5 DV182: rammed by a Mammoth: no way out (Sim/ZObject.MammothRam.cs)
@@ -147,7 +146,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>DV171 EXIT DRIVER for tanks and the mech (Sim/ZObject.VehicleExit.cs). View/ZGame.cs: on at every start, off in 'Zod
-        /// exact'; headless default off (every Zod row, every older counted check and the bot tools as before).</summary>
+        /// exact'; headless default off (every baseline row, every older counted check and the bot tools as before).</summary>
         public static bool VehicleExitDeviation = false;
         /// <summary>DV171 statistics (checks): drivers let out; EXIT orders on a hatch vehicle refused.</summary>
         public int DriverExits, DriverExitsRefused;
@@ -286,7 +285,7 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        /// <summary>DV171, EJECT_VEHICLE on a hatch vehicle (ZWorld.Eject): the gun's eject (zserver_events.cpp:631-731 as ZWorld.Eject does it)
+        /// <summary>DV171, EJECT_VEHICLE on a hatch vehicle (ZWorld.Eject): the gun's eject (as ZWorld.Eject does it)
         /// with the driver on the free spot beside the hull, then the 30 s lock and (fix round 2) DV132's getting-out hold while ZWorld.ExitWalkHoldOn. Refused (false, nothing changed): the switch off, not the
         /// team's own vehicle, a computer team, no free spot, on its factory / repair-bay exit move.</summary>
         internal bool ExitDriver(Team team, ZObject v)

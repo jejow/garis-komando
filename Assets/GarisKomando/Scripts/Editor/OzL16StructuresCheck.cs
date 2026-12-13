@@ -366,7 +366,7 @@ namespace GarisKomando.EditorTools
                 foreach (var id in lp.fireIds) { firesAll++; var f = L16Fires.I.Find(id); if (f != null && f.dead) firesOut++; }
                 crumble += Logged(pyrFrom, "dst_rock_crumble_medium", false); crash += Logged(pyrFrom, "dst_rock_crash_large", false); slide += Logged(pyrFrom, "dst_l16_pyramid_slide", false); coll += Logged(pyrFrom, "dst_l16_pyramid_collapse", false);
             }
-            T.Line(shotDown == 4 && ZWorld.LosDeviation, $"a Tough squad and a heavy tank sent with SendWaypoints(WpMode.Attack) lower each pyramid's hit points: {shotDown} of 4 (line-of-sight rule {(ZWorld.LosDeviation ? "on" : "OFF: switch 'Zod exact' off and run again")}). " + string.Join("; ", shotNotes));
+            T.Line(shotDown == 4 && ZWorld.LosDeviation, $"a Tough squad and a heavy tank sent with SendWaypoints(WpMode.Attack) lower each pyramid's hit points: {shotDown} of 4 (line-of-sight rule {(ZWorld.LosDeviation ? "on" : "OFF: switch 'Classic mode' off and run again")}). " + string.Join("; ", shotNotes));
             T.Note($"hits on a pyramid in the sound log during that fire (dst_rock_chip): {chips}{(chips == 0 ? " = a hit on a pyramid has NO sound: say so in the report" : "")}");
             T.Line(stage1 == 2, $"damaged stage at half the hit points: {stage1} of 2");
             T.Line(stage2 == 2, $"rubble mound when the rules destroy it: {stage2} of 2");

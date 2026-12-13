@@ -72,7 +72,7 @@ namespace GarisKomando.EditorTools
             var sb = new StringBuilder();
             sb.AppendLine("# GarisKomando pathing stress test");
             sb.AppendLine();
-            sb.AppendLine($"Generated {DateTime.Now:yyyy-MM-dd HH:mm} by `GarisKomando/Run Pathing Stress Test` (headless Zod sim, 100 Hz), pathing layer " +
+            sb.AppendLine($"Generated {DateTime.Now:yyyy-MM-dd HH:mm} by `GarisKomando/Run Pathing Stress Test` (headless base sim, 100 Hz), pathing layer " +
                           $"**{(pathing ? "ON" : "OFF (pure Zod)")}**, {(DateTime.Now - t0).TotalSeconds:F0} s wall time. **{res.pass}/{res.total} PASS**.");
             sb.AppendLine();
             sb.AppendLine($"Limits: stuck > {StuckLimit} s (orderly lane / queue waits excepted while traffic within 12 tiles moves, < {OrderlyWaitLimit} s), overlap closer than the spacing - {OverlapTolerance} px " +
@@ -264,7 +264,7 @@ namespace GarisKomando.EditorTools
         }
 
         /// <summary>6 squads (Grunt 3, Tough 2, Pyro 4, Laser 4, Sniper 3, Psycho 3) + 6 vehicles (Jeep, Light, Medium, Heavy,
-        /// APC, Mobile Missile) around an anchor tile, each squad on one pixel like Zod (zserver.cpp:623-657).</summary>
+        /// APC, Mobile Missile) around an anchor tile, each squad on one pixel like Zod.</summary>
         static List<ZObject> Group(ZWorld w, Team team, int ax, int ay)
         {
             var reach = w.Pathing.Reach;
@@ -349,7 +349,7 @@ namespace GarisKomando.EditorTools
                 w.Events.Clear();
                 watch.Tick();
                 OnTick?.Invoke(name, w, units);
-                bool idle = units.All(u => w.Get(u.Id) != u || u.Waypoints.Count == 0);         // (no waypoint = idle: Zod may leave a < 0.1 px/s velocity, zobject.cpp:3646)
+                bool idle = units.All(u => w.Get(u.Id) != u || u.Waypoints.Count == 0);         // (no waypoint = idle: Zod may leave a < 0.1 px/s velocity)
                 if (!idle) idleSince = -1;
                 else if (idleSince < 0) idleSince = w.Time;
                 else if (w.Time - idleSince >= 1.0) break;
@@ -435,7 +435,7 @@ namespace GarisKomando.EditorTools
                                                                               u.Waypoints[0].mode == WpMode.EnterFort || u.Waypoints[0].mode == WpMode.ForceMove);
 
             /// <summary>The unit's box, shrunk by 2 px, lies on a tile its own grid blocks (buildings, rock walls, bridge rails, cliffs,
-            /// water for vehicles). Zod's own move test shrinks by 1 px (zpath_finding.cpp:629-698), so this allows 1 px more.</summary>
+            /// water for vehicles). Zod's own move test shrinks by 1 px, so this allows 1 px more.</summary>
             public static bool OnBlockedTile(ZWorld w, ZObject u)
             {
                 int x0 = u.LocX + 2, y0 = u.LocY + 2, x1 = u.LocX + u.WidthPix - 3, y1 = u.LocY + u.HeightPix - 3;

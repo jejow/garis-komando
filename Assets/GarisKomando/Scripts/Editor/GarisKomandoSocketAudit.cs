@@ -15,7 +15,7 @@ namespace GarisKomando
     /// the open level it reports the offset from the intended socket, sinking / floating against the surface under it (ray
     /// (edit mode: the scene as built) or socket_audit_&lt;level&gt;_play.md (Play: the live views, after UnitView / TowerMounts).
     ///   fort tower pads   4 per fort (Z_fort pad data in TowerMounts): measured pad top + flatness, occupant
-    ///   tower cannons     cannons on Zod's fort turret spots (bfort.cpp:534-548): pad centre + mount height, exact (5 cm),
+    ///   tower cannons     cannons on Zod's fort turret spots: pad centre + mount height, exact (5 cm),
     ///                     rest heading = the tower's outward diagonal (1 deg) (howitzer_towers_v1)
     ///   ground cannons    Zod tile centre (2x2 tiles), base on the lowest ground under the footprint
     ///   flags             map flags on their tile centre; fort flags (Play: OZ_Flags/FortFlag_*) on the fort roof
@@ -328,7 +328,7 @@ namespace GarisKomando
             foreach (var c in t.GetComponentsInChildren<Transform>(true)) if (c.name.EndsWith("TurretYaw")) return c.position;
             return t.position;
         }
-        /// <summary>Zod sim centre of a 2x2 cannon (world).</summary>
+        /// <summary>base simulation centre of a 2x2 cannon (world).</summary>
         static Vector3 SimCentre(Obj c) => new Vector3(c.x * 2 + 2, 0, -(c.y * 2 + 2));
 
         static (float lo, float hi) Footprint(Obj o, System.Func<float, float, float> ground)

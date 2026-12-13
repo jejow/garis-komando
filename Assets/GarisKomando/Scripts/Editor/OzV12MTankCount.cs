@@ -11,7 +11,7 @@ namespace GarisKomando.EditorTools
     /// no scene, no Play mode, nothing saved; only public members of the simulation (the editor menu GarisKomando/Medium Tank/3 and the kit's
     /// off-editor runner call the same Run). Every line is a counted PASS / FAIL:
     ///  1. the rules row: unit.mtank.* of the settings text = the mech's build time, the mech's health x 1.10 (rounded like the other health
-    ///     values), the mech's speed x 0.85 (to the whole number: Z's speeds are whole numbers), the mech's run time, the light tank's gun
+    ///     values), the mech's speed x 0.85 (to the whole number: the base speeds are whole numbers), the mech's run time, the light tank's gun
     ///     field for field; the text has its own row (nothing derived in its place);
     ///  2. a placed medium tank: health, speed, damage, range, blast, shell speed, reload (DV156: the light tank's x ZMTank.ReloadFactor), hit and snipe chances, and the class flags (lid,
     ///     snipable driver, explosives, missile damage) against a placed mech and a placed light tank; its driver-hit damage and snipe chance
@@ -22,7 +22,7 @@ namespace GarisKomando.EditorTools
     ///  5. speed: the medium tank, the mech and the light tank each drive the same 40 tiles on open ground: the medium tank's time = the
     ///     mech's x 12 / 10 (it is 1 / 0.85 = 1.18 at the speed's whole number: about 15 % slower);
     ///  6. the CPU: bot vs bot on level 17 (both forts at level 5), the game's switches + DV145, two seeds of 20 minutes: both CPUs build
-    ///     medium tanks AND mechs, the medium tank share of the two between 30 % and 70 %; with DV145 off (Zod exact) no medium tank at all.
+    ///     medium tanks AND mechs, the medium tank share of the two between 30 % and 70 %; with DV145 off (Classic mode) no medium tank at all.
     /// </summary>
     public static class OzV12MTankCount
     {
@@ -132,7 +132,7 @@ namespace GarisKomando.EditorTools
                     }
                 sb.AppendLine(OzV11Kit.Verdict(bad.Count == 0 && (!on || with == 12), on
                     ? $"DV145 on: {with} of {lists} build lists have the medium tank, each right after the mech (forts and vehicle factories at levels 2-5, the mech's levels; robot factories never){(bad.Count > 0 ? ": " + string.Join("; ", bad) : "")}"
-                    : $"DV145 off ('Zod exact'): no list has it ({lists} lists){(bad.Count > 0 ? ": " + string.Join("; ", bad) : "")}"));
+                    : $"DV145 off ('Classic mode'): no list has it ({lists} lists){(bad.Count > 0 ? ": " + string.Join("; ", bad) : "")}"));
             }
             ZWorld.MTankDeviation = true;
             sb.AppendLine("  vehicle factory level 2 with DV145: " + string.Join(", ", ZBuildLists.For("vehicle_factory", 2)));
@@ -228,7 +228,7 @@ namespace GarisKomando.EditorTools
                     sb.AppendLine("  built: " + all);
                 }
                 else
-                    sb.AppendLine(OzV11Kit.Verdict(Get("Red " + ZMTank.Type) + Get("Blue " + ZMTank.Type) == 0, $"DV145 off ('Zod exact'), level 17, 1 seed: no medium tank built ({all})"));
+                    sb.AppendLine(OzV11Kit.Verdict(Get("Red " + ZMTank.Type) + Get("Blue " + ZMTank.Type) == 0, $"DV145 off ('Classic mode'), level 17, 1 seed: no medium tank built ({all})"));
             }
         }
     }

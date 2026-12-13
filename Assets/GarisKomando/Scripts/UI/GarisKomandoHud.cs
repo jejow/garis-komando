@@ -21,7 +21,7 @@ namespace GarisKomando
     /// map while the rally tool is armed) and a right release over a HUD panel are kept away from PlayerInput by pausing
     /// that component for exactly those frames (it runs later in the frame), so clicking the HUD never deselects units or
     /// fires an order through the panel into the 3D map; while the pause menu or the end screen is up PlayerInput is paused
-    /// entirely. PlayerInput itself is not modified. Only the look changed in the restyle: every Zod rule, hook, key and
+    /// entirely. PlayerInput itself is not modified. Only the look changed in the restyle: every base rule, hook, key and
     /// public member of the staged HUD is kept.
     /// </summary>
     [DefaultExecutionOrder(-45)]
@@ -34,11 +34,11 @@ namespace GarisKomando
 
         [Header("Behaviour")]
         [Tooltip("Pause PlayerInput on frames whose mouse click belongs to the HUD (no PlayerInput edit needed)")] public bool gatePlayerInput = true;
-        [Tooltip("Zod's factory list (B key / B button); Zod starts with it closed")] public bool factoryListOpen;
+        [Tooltip("Open the factory list with B or the B button. The list starts closed.")] public bool factoryListOpen;
         [Tooltip("F10 toggles the HUD (recordings)")] public bool hudVisible = true;
         public int sortingOrder = 100;
         [Tooltip("Mission banner, then the staggered HUD entrance (guide 7.2 / 9.17). PlayerPrefs oz_hud_intro = 0 skips it")] public bool missionIntro = true;
-        [Tooltip("Unit panel health bar on Zod's absolute scale (zhud.cpp:948-1016: bar length = toughness, a Grunt fills ~11 %); off = health / max health (relative)")] public bool absoluteHealthBar = false;
+        [Tooltip("Scale health bars by hit points so tougher units have longer bars. Turn off to show the fraction of health remaining.")] public bool absoluteHealthBar = false;
 
         public Canvas Canvas { get; private set; }
         public RectTransform Root { get; private set; }
@@ -59,7 +59,7 @@ namespace GarisKomando
         public bool Modal => (Pause && Pause.IsOpen) || (EndScreen && EndScreen.IsShown) || Arranging || ArrangeHeld || OzUeHooks.HudModal;   // ARRANGE INTERFACE owns the mouse too, also for the moment it waits for the pause menu to close (GarisKomandoHud.Arrange.cs); 1.2 item 6: the Unit editor's dialogs
 
         /// <summary>Who owns the current left press: nobody (PlayerInput), a HUD panel, the armed rally tool, or an own
-        /// fort / factory (Zod opens its production window on the press and KEEPS the selection, zplayer.cpp:3327-3331; b30: here
+        /// fort / factory (Zod opens its production window on the press and KEEPS the selection; b30: here
         /// the window opens when that press is let go as a click, and a press that travels becomes PlayerInput's box, see Update).</summary>
         public enum Capture { None, Ui, Rally, Building }
         public Capture PressCapture { get; private set; }
@@ -357,7 +357,7 @@ namespace GarisKomando
             SyncLowerPanels();                                                                         // after every Update that can open or close the production window
         }
 
-        /// <summary>Zod's CouldCollectSelectables (zplayer.cpp:3326): an own robot / vehicle / cannon under the pointer wins the
+        /// <summary>Zod's CouldCollectSelectables: an own robot / vehicle / cannon under the pointer wins the
         /// click over the building behind it (same hit test as PlayerInput.CollectClick).</summary>
         bool OwnUnitUnder(Vector2 mp)
         {
@@ -605,7 +605,7 @@ namespace GarisKomando
                 if (TeamColors.Swap && face) face.sprite = TeamColors.SwapHues(face.sprite, SwapTopbarWords);
             }
             else Hud.Plate(top, "md");
-            // strength gauges (Zod unit count bar x/70, zhud.cpp:891-946), inset in the baked gauge housings
+            // strength gauges (Zod unit count bar x/70), inset in the baked gauge housings
             redBar = new HudBar(top, "RedStrength", TeamColors.Key(Team.Red), false, false, "Bars/str_ticks_7"); redBar.Root.Place(OzLayout.TopBarL);
             blueBar = new HudBar(top, "BlueStrength", TeamColors.Key(Team.Blue), false, true, "Bars/str_ticks_7"); blueBar.Root.Place(OzLayout.TopBarR);
             float seg = OzLayout.TopBarL.w / 7f;                                                         // last segment = unit limit hazard
@@ -625,7 +625,7 @@ namespace GarisKomando
             clockSub = Hud.Label(cw, "Sub", "", OzLayout.ClockSubSize, OzUi.AmberLo, 0.24f, OzStyle.Plain).At(cr.w * 0.5f, OzLayout.ClockSubMid, OzH.C, true, cr.w);
             clockW = cr.w; clockH = cr.h;
             Hud.Kit(cw, "Glass", "Panels/well_clock_glass", new OzRect(0, 0, cr.w, cr.h), null, Image.Type.Simple).enabled = OzKit.Available;
-            clockHot = Hotspot(top, "ClockHot", cr, "MISSION TIME|Game time since the start (Zod clock). Stops while paused.|");
+            clockHot = Hotspot(top, "ClockHot", cr, "MISSION TIME|Time elapsed since deployment. Stops while paused.|");
             Hotspot(top, "RedHot", new OzRect(20, 4, 280, 56), TeamColors.Name(Team.Red) + " FORCE|Units on the field (robots count one by one). At 70 the factories pause.|");
             Hotspot(top, "BlueHot", new OzRect(480, 4, 280, 56), TeamColors.Name(Team.Blue) + " FORCE|Units on the field (robots count one by one). At 70 the factories pause.|");
 
@@ -794,7 +794,7 @@ namespace GarisKomando
             uHpLabel = Hud.Label(uStats, "HpLabel", "HEALTH", 9, OzUi.Muted, 0.22f, OzStyle.Plain).At(OzLayout.UnitNameX, OzLayout.UnitHpLabelY);
             uHp = Hud.Label(uStats, "Hp", "", 13, OzUi.Ink).At(OzLayout.UnitHpValueRX, OzLayout.UnitHpValueY, OzH.R, false, 80);
             uHealth = new HudBar(uStats, "Health", "health", true, false, "Bars/hp_ticks_4"); uHealth.Root.Place(OzLayout.UnitHpBar);
-            // on the single selected ejectable unit (zplayer_events.cpp:390-425), which misses easily in 3D. A real EXIT CREW control
+            // on the single selected ejectable unit, which misses easily in 3D. A real EXIT CREW control
             // (tab above the panel + E key) ejects every selected own gun / APC with a crew, through the same PlayerInput.EjectUnit.
             exitBtn = HudButton.Make(unitPanel, "ExitCrew", "EXIT CREW", new Vector2(132, 32), HudButtonKind.Small, 12, 0.16f);
             exitBtn.Rt.Place(new OzRect(330, -38, 132, 32));
@@ -811,7 +811,7 @@ namespace GarisKomando
         OzRect PanelRect() => OzHudLayout.At(OzPanel.Unit, OzLayout.UnitPanelFor(CanvasWidth));                                         // menu_exe_v1: wide / raised (left of the minimap) / above it
         int panelMode = -1;
 
-        /// <summary>The HUD shows a random member of the selection (zplayer.cpp:3018-3027), re-picked when the selection changes.</summary>
+        /// <summary>The HUD shows a random member of the selection, re-picked when the selection changes.</summary>
         public ZObject HudUnit => hudUnit;
 
         int GroupOf(ZObject u)
@@ -863,7 +863,7 @@ namespace GarisKomando
             }
             var u = hudUnit;
             ShuttleCardReset(u);                                                                            // 1.2 item 2: the type chip and the CREW slot of every unit but a shuttle as before (UI/GarisKomandoHud.ShuttleAboard.cs)
-            DriverCardReset(u);                                                                             // 1.5 Discord 10 Nov: the driver's face only on a vehicle's / gun's card (UI/GarisKomandoHud.DriverSlot.cs)
+            DriverCardReset(u);                                                                             // the driver's face only on a vehicle's / gun's card (UI/GarisKomandoHud.DriverSlot.cs)
             VeteranMarks.PortraitStar(unitPanel, u);                                                        // veterancy_v1 DV12: veteran star
             if (u != null) EndCall("a selection");
             if (u == null)
@@ -907,7 +907,7 @@ namespace GarisKomando
             string more = sel.Count > 1 ? $" · +{sel.Count - 1} MORE SELECTED" : "";
             var hu = PanelHealthOf(u);                                                                     // the squad member under the pointer, else the unit itself
             string sub = robot ? (squad > 1 ? $"{(hu != u ? "SQUAD MEMBER" : "SQUAD LEADER")} · {squad} ROBOTS" : "1 ROBOT")
-                       : u.IsShuttle ? ShuttleSub(u, more) : u.Drivers.Count > 0 ? CrewSub(u)                // 1.5 Discord 10 Nov: the driver is named in the stat slot now, this line the crew count (apc_v1 DV15: an APC's passengers as before; UI/GarisKomandoHud.DriverSlot.cs)
+                       : u.IsShuttle ? ShuttleSub(u, more) : u.Drivers.Count > 0 ? CrewSub(u)                // the driver is named in the stat slot now, this line the crew count (apc_v1 DV15: an APC's passengers as before; UI/GarisKomandoHud.DriverSlot.cs)
                        : "EMPTY · ANY ROBOT CAN CAPTURE";
             uSub.Set(sub + more);
             typeIcon.Rt.gameObject.SetActiveFast(!u.IsShuttle); typeWell.gameObject.SetActiveFast(true);       // 1.2 item 2: a shuttle's chip shows who is inside (ShuttleTypeChip)
@@ -915,13 +915,13 @@ namespace GarisKomando
             else ShuttleTypeChip(u);                                                                        // 1.2 item 2: who is aboard, once (round 3)
             uWeapon.Set(UnitInfo.Weapon(u));
             weaponIcon.enabled = !u.IsShuttle; Hud.SetIcon(weaponIcon, UnitInfo.WeaponGlyph(u), OzLayout.UnitWeaponIconSize);   // 1.2 item 2 round 3: the shuttle has no weapon (DV118): "NONE", no rifle glyph
-            bool nades = robot && u.Type != "tough";                                                       // Zod: robots except Tough (zhud.cpp:794-819)
+            bool nades = robot && u.Type != "tough";                                                       // Zod: robots except Tough
             if (nades) { uNadeLabel.Set("GRENADES"); nadeIcon.enabled = true; Hud.SetIcon(nadeIcon, "grenade", 24); nadeIcon.color = OzUi.Amber; uNades.Set(OzText.Tab($"{u.SquadGrenades:00}")); uNades.color = OzUi.Ink; }   // KH: + a hero member's own (Alan's)
             else if (u.IsShuttle) ShuttlePilotSlot(u);                                                     // 1.2 item 2 round 3: the PILOT (stays in / a hero can exit), not who is aboard again (UI/GarisKomandoHud.ShuttleAboard.cs)
-            else if (DriverCardOf(u)) DriverSlot(u);                                                       // 1.5 Discord 10 Nov: DRIVER / GUNNER, the driver's face and name (UI/GarisKomandoHud.DriverSlot.cs)
+            else if (DriverCardOf(u)) DriverSlot(u);                                                       // DRIVER / GUNNER, the driver's face and name (UI/GarisKomandoHud.DriverSlot.cs)
             else if (!robot) { uNadeLabel.Set("CREW"); nadeIcon.enabled = true; Hud.SetIcon(nadeIcon, "robot", 24); nadeIcon.color = OzUi.Ink2; uNades.Set(OzText.Tab($"{u.CrewAboard:00}")); uNades.color = OzUi.Ink;   /* apc_v1 DV15: driver + passengers */ }
             else { uNadeLabel.Set(""); nadeIcon.enabled = false; uNades.Set(""); }
-            // Zod's absolute scale (zhud.cpp:948-1016): green = health / 10000, lost colour up to max health / 10000
+            // Zod's absolute scale: green = health / 10000, lost colour up to max health / 10000
             float hp = hu.MaxHealth > 0 ? hu.Health / (float)hu.MaxHealth : 0;
             uHp.Set(OzText.Tab($"{Mathf.CeilToInt(hp * 100)}%"));
             uHp.color = hp < 0.3f ? (Color)OzUi.Alert : (Color)OzUi.Ink;
@@ -958,8 +958,8 @@ namespace GarisKomando
 
         CanvasGroup statsCg;
 
-        // ui_combat_v1: portrait hit static. Zod flashes a hit unit's sprite (ZObject::DoHitEffect, zobject.cpp:4608-4611; a hit
-        // driver too, DoDriverHitEffect :4718-4721) and the A portrait plays "we're under attack" (zplayer_events.cpp:799-812).
+        // ui_combat_v1: portrait hit static. Zod flashes a hit unit's sprite (ZObject::DoHitEffect; a hit
+        // driver too, DoDriverHitEffect) and the A portrait plays "we're under attack" .
         // GarisKomando's comms screen answers hits on the SHOWN unit, its squad or its driver with a short burst of static (sim health
         // deltas, so bullets, shells, splash, fire and snipes all count; repairs, boarding and deselection do not).
         ZObject hitUnit; readonly List<ZObject> hitWatch = new List<ZObject>(); readonly List<int> hitHp = new List<int>(); int hitDriverHp = -1;
@@ -995,7 +995,7 @@ namespace GarisKomando
         // after that, if its call is still fresh); a squad whose leader dies carries on with its next member (Successor, as the selection
         // follows the squad); a caller that dies (or is lost to the enemy) shows SIGNAL LOST for CallLostSec (2.5 s, the cut crackles)
         // instead of just vanishing. Every end of a shown call writes one Player.log line with its reason and the time it was shown.
-        const string PortraitTip = "COMMS|The selected unit (a random member of the selection, like Zod). Vehicles and guns show their crew at the controls.|";
+        const string PortraitTip = "COMMS|The selected unit (a random member of the selection). Vehicles and guns show their crew at the controls.|";
         const string CallTip = "INCOMING CALL|A unit is calling for help. Click to select it and fly the camera there.|";
         const string LostTip = "SIGNAL LOST|The unit that called for help was lost.|";
         public const float CallShowSec = 14f, CallKeepSec = 5f, CallLostSec = 2.5f;
@@ -1370,7 +1370,7 @@ namespace GarisKomando
             }
         }
 
-        // ================================================================== alert tab (Zod A button, zhud.cpp:563-572)
+        // ================================================================== alert tab (Zod A button)
         RectTransform alertTab; OzText alertA, alertText; RawImage alertHazard; HudButton alertHot; Image alertChip;
         ZObject alertUnit; float alertLast = -100f, alertStart = -100f, alertPing = -100f; bool alertActive;
 
@@ -1482,7 +1482,7 @@ namespace GarisKomando
             var groups = Groups; var sel = input.Selection;
             if (store) { OzSfx.Ui(sel.Count > 0 ? "ui_group_store" : "ui_deselect"); groups[d] = new List<ZObject>(sel); Toast(sel.Count > 0 ? $"GROUP {d} STORED · {sel.Count}" : $"GROUP {d} CLEARED", "chevron", false, null, true); return; }
             if (!groups.TryGetValue(d, out var g)) { OzSfx.Ui("ui_select_empty"); return; }                    // sound_v3
-            g.RemoveAll(o => o.Destroyed || o.Owner != Player);                                         // PlayerInput.cs:97-101 (zplayer.cpp:2705-2724)
+            g.RemoveAll(o => o.Destroyed || o.Owner != Player);                                         // PlayerInput.cs:97-101
             lastRecalled = d; AudioDirector.MouseRecallAt = Time.unscaledTime; if (g.Count == 0) OzSfx.Ui("ui_select_empty");   // sound_v3
             if (g.Count > 0 && g.SequenceEqual(sel)) { if (rts) { var s = Vector3.zero; foreach (var o in g) s += game.CenterWorld(o); rts.FlyTo(s / g.Count); } }
             else { sel.Clear(); sel.AddRange(g); Bridge?.MarkSelected(); }
@@ -1515,7 +1515,7 @@ namespace GarisKomando
                 if (o.Kind == ZKind.Robot) nR++; else if (o.Kind == ZKind.Vehicle) nV++; else if (o.Kind == ZKind.Cannon) nG++;
                 else if (o.IsProducer) nB++;
             }
-            SetInteract(bR, nR > 0); SetInteract(bV, nV > 0); SetInteract(bG, nG > 0); SetInteract(bB, nB > 0);   // greyed like Zod (zplayer.cpp:1457-1568)
+            SetInteract(bR, nR > 0); SetInteract(bV, nV > 0); SetInteract(bG, nG > 0); SetInteract(bB, nB > 0);   // greyed like Zod
             if (bB.Selected != factoryListOpen) { bB.Selected = factoryListOpen; bB.Refresh(); }
             KeyCount(cR, bR, nR, 0); KeyCount(cV, bV, nV, 1); KeyCount(cB, bB, nB, 2); KeyCount(cG, bG, nG, 3);
             var groups = Groups; var sel = input.Selection;
@@ -1562,7 +1562,7 @@ namespace GarisKomando
 
         static void SetInteract(HudButton b, bool on) { if (b.Interactable != on) { b.Interactable = on; b.Refresh(); } }
 
-        // ================================================================== factory list (Zod B list, gwfactory_list.cpp; guide 9.7)
+        // ================================================================== factory list (Zod B list; guide 9.7)
         RectTransform factoryPanel, factoryContent;
         sealed class FactoryRow { public ZObject b; public HudButton btn; public OzText name, unit, time; public HudBar prog, hp; public UnitIcon icon; public Image[] pips; public RawImage paused; }
         readonly List<FactoryRow> factoryRows = new List<FactoryRow>();
@@ -1610,7 +1610,7 @@ namespace GarisKomando
             if (!factoryCg) factoryCg = factoryPanel.GetComponent<CanvasGroup>();
             factoryCg.alpha = k;
             if (OzMotion.Now < nextFactory) return; nextFactory = OzMotion.Now + 0.2f;
-            // Zod order: forts, then robot factories, then vehicle factories (gwfactory_list.cpp:333-367); reused lists, no LINQ garbage
+            // Zod order: forts, then robot factories, then vehicle factories; reused lists, no LINQ garbage
             var list = factoryList; list.Clear();
             foreach (var o in W.Objects) if (o.IsProducer && o.Owner == Player) list.Add(o);
             list.Sort(FactoryOrder);
@@ -1928,7 +1928,7 @@ namespace GarisKomando
             }
         }
 
-        /// <summary>Zod music danger level FORT (zplayer.cpp:1086-1096): an enemy robot / vehicle / cannon within 250 px of one of
+        /// <summary>Zod music danger level FORT: an enemy robot / vehicle / cannon within 250 px of one of
         /// our forts; the alarm repeats every 10 s while it lasts.</summary>
         void CheckFortDanger()
         {

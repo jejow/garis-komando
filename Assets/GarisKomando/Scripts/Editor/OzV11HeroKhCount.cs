@@ -107,7 +107,7 @@ namespace GarisKomando.EditorTools
             sb.AppendLine(OzV11Kit.Verdict(vsTank.alanNades > 0 && vsTank.alanNades <= 5 && vsTank.bradNades == 0 && vsTank.sniperNades > 0 && vsTank.alanLeft == 5 - vsTank.alanNades && vsTank.panel == vsTank.alanLeft,
                 $"staged 30 s against an unarmed crewed light tank: Alan threw {vsTank.alanNades} grenades (left {vsTank.alanLeft}, the panel {vsTank.panel}), Brad {vsTank.bradNades}; the sniper squad threw {vsTank.sniperNades} and fired {vsTank.sniperShots} (the sniper's rule: grenades at vehicles)"));
             sb.AppendLine(OzV11Kit.Verdict(vsGruntsOff.alanNades > 0 && vsGruntsOff.sniperNades > 0,
-                $"the grenade rule off ('Zod exact' DV40 off): against the grunt squad Alan threw {vsGruntsOff.alanNades}, the sniper squad {vsGruntsOff.sniperNades} (both at anything, as Zod)"));
+                $"the grenade rule off ('Classic mode' DV40 off): against the grunt squad Alan threw {vsGruntsOff.alanNades}, the sniper squad {vsGruntsOff.sniperNades} (both at anything, as Zod)"));
             {   // his grenades ride with him through an own troop carrier and come out with him
                 var w = Ground(settings, 65);
                 var brad = Squad(w, true, 10, 10); var alan = brad.Minions.FirstOrDefault();

@@ -21,7 +21,7 @@ namespace GarisKomando.EditorTools
     ///  5 repair on the station's pad (DV62): full health, the gun still lost, no shot after; Zod's repair swap (DV62 off): the fresh
     ///    vehicle has lost it too;
     ///  6 capture: the driver sniped, a red grunt takes the empty mech: still no gun;
-    ///  7 the switch off (and DV146 off, 'Zod exact'): no draw; with no qualifying hit the world is the same with the rule on and off (no
+    ///  7 the switch off (and DV146 off, 'Classic mode'): no draw; with no qualifying hit the world is the same with the rule on and off (no
     ///    extra draw on the rand() stream); the same seed twice gives the same draws and losses;
     ///  8 balance (a report, no verdict): real mechs (6418 HP) fighting real light tanks / Tough squads: how often the gun is lost first.
     /// </summary>
@@ -342,7 +342,7 @@ namespace GarisKomando.EditorTools
                     var off = new Tally(); ZWorld.MechGunLossDeviation = false; RuleWorld(settings, 1000, 40, Fractions, off); ZWorld.MechGunLossDeviation = true;
                     var zod = new Tally(); ZWorld.MechHandGunDeviation = false; RuleWorld(settings, 1000, 40, Fractions, zod); ZWorld.MechHandGunDeviation = true;
                     sb.AppendLine(OzV11Kit.Verdict(off.rolls == 0 && off.lost == 0 && off.heavyUnder > 0, $"the switch off: {off.rolls} draws, {off.lost} guns lost ({off.heavyUnder} blasts that would qualify)"));
-                    sb.AppendLine(OzV11Kit.Verdict(zod.rolls == 0 && zod.lost == 0, $"DV146 off ('Zod exact', no hand gun): {zod.rolls} draws, {zod.lost} guns lost"));
+                    sb.AppendLine(OzV11Kit.Verdict(zod.rolls == 0 && zod.lost == 0, $"DV146 off ('Classic mode', no hand gun): {zod.rolls} draws, {zod.lost} guns lost"));
                     ZWorld.MechGunLossDeviation = false; long h0 = EventHash(settings, 1100, 30); ZWorld.MechGunLossDeviation = true; long h1 = EventHash(settings, 1100, 30);
                     sb.AppendLine(OzV11Kit.Verdict(h0 == h1, $"no qualifying hit (health 30 % or more before every shell): the world is the same with the rule on and off ({h0:X} / {h1:X}): no extra draw"));
                     var a = new Tally(); RuleWorld(settings, 1003, 40, Fractions, a);

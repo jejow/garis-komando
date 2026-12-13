@@ -10,7 +10,7 @@ namespace GarisKomando.EditorTools
     /// The counted rows of the rules' part, headless on the Sim alone, nothing saved:
     /// menu GarisKomando/V1.4/Vehicle Exit Jump: Stop Count (headless), the DV171 row's probe (Quick, Editor/GarisKomandoParity.V14VehicleExit.cs), and
     /// off-project on the editor's Mono (the kit's tools/harness). The counted checks' game switches (OzV11Kit.GameSwitches: DV79 on, as at every
-    /// start) with DV171 on, the DV69 calm start off and, as ZGame sets them at every start that is not 'Zod exact' (fix round 1), DV146 (the
+    /// start) with DV171 on, the DV69 calm start off and, as ZGame sets them at every start that is not 'Classic mode' (fix round 1), DV146 (the
     /// mech's hand gun), DV149 (its loss) and DV87 (a hatch driver fires his own weapon) ON; a plain 64 x 40-tile map, red the player, blue a CPU
     /// that gives no orders of its own; the enemies the vehicles fire at are dummies (they fire nothing, never move, never die).
     /// Every row needs its samples (a row with nothing measured FAILS):
@@ -396,7 +396,7 @@ namespace GarisKomando.EditorTools
             public Hold()
             {
                 ZWorld.VehicleExitDeviation = true; ZWorld.CalmStartDeviation = false;
-                ZWorld.MechHandGunDeviation = true; ZWorld.MechGunLossDeviation = true; ZWorld.DriverFireDeviation = true;   // fix round 1: as ZGame at every start that is not 'Zod exact' (View/ZGame.cs:161-163)
+                ZWorld.MechHandGunDeviation = true; ZWorld.MechGunLossDeviation = true; ZWorld.DriverFireDeviation = true;   // fix round 1: as ZGame at every start that is not 'Classic mode' (View/ZGame.cs:161-163)
             }
             public void Dispose()
             {

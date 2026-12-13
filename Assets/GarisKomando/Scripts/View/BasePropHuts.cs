@@ -10,7 +10,7 @@ namespace GarisKomando
     /// the approach roads; neighbours never share a set), plus a safety net: at scene load every ZodObjects/hut_x_y without its
     /// v2 installation gets it from Resources (e.g. a scene rebuilt by GarisKomando Setup after the bake), and the ground decor
     /// (BasePropDecor: jeep tracks / foot trails toward the nearest road or building, power cables) is built.
-    /// Only the view changes: tile, blocking and health stay Zod's hut (ohut.cpp, ZWorld.SetMapImpassables).
+    /// Only the view changes: tile, blocking and health stay Zod's hut (ZWorld.SetMapImpassables).
     /// </summary>
     public static class BasePropHuts
     {
@@ -182,7 +182,7 @@ namespace GarisKomando
         }
 
         /// <summary>Hides level decor (DEC_*: cacti, boulders, crates) standing inside an installation's frame (the frame overhangs
-        /// the Zod tile; decor never overlaps it). The editor bake does the same and saves it.</summary>
+        /// the baseline tile; decor never overlaps it). The editor bake does the same and saves it.</summary>
         public static int HideDecorOn(Scene s, Vector3 tile, float hx = 1.8f, float hz = 1.6f)
         {
             int hidden = 0;

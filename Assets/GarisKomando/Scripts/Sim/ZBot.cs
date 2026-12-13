@@ -4,35 +4,23 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// The standard CPU player (zbot.cpp, zbot_events.cpp), 1:1, as a client of the Zod server (ZWorld).
-    /// Loop: ProcessAI (zbot.cpp:100-125) once per game second = Stage1AI_3 (orders) then ChooseBuildOrders (production);
-    /// "ignored" bots do nothing (:111-112). Orders: aggression tier from the flag share with neutral counted as an owner
-    /// (GoAllOut_3 :635-691), order delay 4/5/8/12 s from last_order_time = 0 (:10-11, :140), idle units
-    /// (CollectOurUnits_3 :578-633), targets (CollectOurTargets_3 :513-576: foreign flags, every grenade box, enemy forts,
-    /// our repair stations, crane-repairable buildings, empty vehicles and cannons, enemy units only when all-out), a random
-    /// 15-35 % (+1) wave (ReduceUnitsToPercent :176-201), spread over untargeted targets unless that leaves 25 % or less
-    /// (RemoveTargetedFromTargets :203-220), same-region eligibility (MatchTargets_3 :416-511) and mutual-nearest matching by
-    /// top-left distance (GiveOutOrders_3 :222-414, NearestObjectFromList zobject.cpp:3917-3938) with the full-list second
-    /// pass (:161-169). Production: the first of Medium, Light, Jeep, Pyro, Tough, Sniper, Tough, Psycho that the building
-    /// can make at its level, via STOP_BUILDING + START_BUILDING (:20-27, :1372-1432).
+    /// The CPU checks orders and production once per second of game time. An ignored bot receives updates
+    /// but sends no commands. Otherwise, control of flags determines aggression and a 4, 5, 8 or 12 second order interval.
     ///
-    /// It acts ONLY through the player's command layer (ZWorld.SendWaypoints / StopBuilding / StartBuilding, the same calls
-    /// PlayerInput makes) and it decides from what a Zod bot CLIENT knows (<see cref="ClientView"/>, default on):
-    ///  - its own map regions, built from the tile classes at map read before any object exists and never rebuilt
-    ///    (zmap.cpp:700-705 -> zpath_finding.cpp:224-285). ZWorld.Path's regions also contain building/rock footprints,
-    ///    which hides every fort_back, repair station and factory centre (region -2) from the bot.
-    ///  - no rocks, huts or map objects: the bot deletes every map item except flags and grenade boxes on arrival
-    ///    (zbot_events.cpp:96-118), so a unit blasting a rock looks idle.
-    ///  - unit waypoints as last RELAYED to its team (zserver.cpp:1193-1198 KillWP, :1565/:1634 new units, :1841-1868 snipes,
-    ///    zserver_events.cpp:407 SEND_WAYPOINTS; relays go to the owner's team only, zserver.cpp:2367-2385). Waypoints the
-    ///    server inserts on its own (agro, attack-move diversions, dodges, rock blasting, scuffle nudges, idle auto-grabs,
-    ///    rally points) are invisible until the next KillWP, so a unit fighting on its own looks idle and can be re-ordered,
-    ///    exactly like Zod.
-    /// ClientView = false restores the first GarisKomando port (server lists, all objects, ZWorld.Path regions) for A/B checks.
-    /// No other knowledge beyond Zod's bot: it sees the whole map (no fog), like zbot.
+    /// Each wave uses 15-35 % of the idle units plus one. The bot considers enemy or neutral flags, grenade boxes,
+    /// enemy forts, friendly repair stations, damaged buildings, empty vehicles and cannons. In an all-out attack
+    /// it also considers enemy units. It avoids targets already assigned unless a quarter or less would remain.
+    /// It pairs units with their nearest eligible targets in the same region and checks the full list on a second pass.
+    /// Each producer selects the first available unit in <see cref="Preferred"/>.
+    ///
+    /// The bot uses the same command methods as the player. With <see cref="ClientView"/> enabled, the bot
+    /// uses terrain regions computed before buildings and rocks are added. It keeps only flags and grenade boxes
+    /// from the map items. It sees its team's last relayed orders. Automatic detours, dodges and other temporary
+    /// waypoints are hidden until the next update. It can therefore redirect a unit engaged in an automatic action.
+    /// Disable ClientView to compare these decisions against the complete state in ZWorld.
     /// </summary>
-    /// <summary>CPU strength. Normal = the Zod bot exactly (zbot.cpp), the default and the only level used for bot vs bot,
-    /// the parity checks and the balance runs. Easy = GarisKomando-only handicap for a human vs the CPU (not in Zod): the CPU waits
+    /// <summary>CPU strength. Normal = the standard difficulty and the only level used for bot vs bot,
+    /// the parity checks and the balance runs. Easy applies a handicap in single-player games. The CPU waits
     /// <see cref="ZBot.EASY_START_DELAY"/> s before its first order or production change, thinks half as often, re-plans
     /// 2.5x slower, orders at most <see cref="ZBot.EASY_MAX_WAVE"/> units per round and keeps at most
     /// <see cref="ZBot.EASY_MAX_ATTACKERS"/> units on hostile orders (attack, enter the enemy fort) at a time.
@@ -41,40 +29,40 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZBot
     {
-        // ------------------------------------------------------------------ Zod knobs (all hard-coded in zbot.cpp)
-        /// <summary>zbot.cpp:109 next_ai_time = the_time + 1 (game time).</summary>
+        // ------------------------------------------------------------------ CPU timing and target selection
+        /// <summary>Time between decisions in game seconds.</summary>
         public const double AI_INTERVAL = 1.0;
-        /// <summary>zbot.cpp:216-219: "if we removed more than 75 % of targets then nevermind".</summary>
+        /// <summary>Restore the full list when the share of available targets drops to this threshold.</summary>
         public const double TARGETED_UNDO_SHARE = 0.25;
         /// <summary>The sim adds 0.01 s per tick in floating point; without this the 1 s AI tick drifts one tick later each
-        /// second (Zod checks a real clock every 10 ms loop, zbot.cpp:39-57).</summary>
+        /// second.</summary>
         const double TIME_EPS = 1e-6;
-        /// <summary>zbot.cpp:20-27 preferred_build_list, first entry the building can make wins.</summary>
+        /// <summary>Each building selects the first unit it can produce.</summary>
         public static readonly string[] Preferred = { "medium", "light", "jeep", "pyro", "tough", "sniper", "tough", "psycho" };
 
         public readonly Team Team;
         readonly ZWorld W;
         readonly ZRng rng;                                    // the bot runs its own client: its own rand()
-        double nextAiTime = 0, lastOrderTime = 0;             // ZBot::ZBot (zbot.cpp:10-11)
+        double nextAiTime = 0, lastOrderTime = 0;             // ZBot::ZBot
 
-        /// <summary>Zod "Manage Bots: Off" / bots_start_ignored (zbot.cpp:111-112): still receives the game state, gives no
+        /// <summary>An ignored bot still receives the game state, gives no
         /// orders and leaves production alone.</summary>
         public bool Ignored;
-        /// <summary>true = decide from the bot client's knowledge like Zod (see class notes); false = first-port behaviour.</summary>
+        /// <summary>Use the information relayed to the bot. Disable this to use the full simulation state.</summary>
         public bool ClientView = true;
         /// <summary>Also log every order (production changes are always logged).</summary>
         public bool Verbose;
-        /// <summary>Normal (default) = Zod 1:1, every Easy branch below is skipped. Easy = GarisKomando handicap, see ZBotDifficulty.</summary>
+        /// <summary>Normal skips the Easy handicap described in ZBotDifficulty.</summary>
         public ZBotDifficulty Difficulty = ZBotDifficulty.Normal;
 
         // ---- Easy knobs (GarisKomando deviation, listed in the parity report; never read on Normal)
-        /// <summary>Game seconds before the Easy CPU gives its first order or changes production (Zod: 4.01 s / 0.01 s).</summary>
+        /// <summary>Game seconds before the Easy CPU gives its first order or changes production (Normal starts at 4.01 s / 0.01 s).</summary>
         public const double EASY_START_DELAY = 45.0;
-        /// <summary>AI tick every 2 s instead of every 1 s (zbot.cpp:109).</summary>
+        /// <summary>AI tick every 2 s instead of every 1 s.</summary>
         public const double EASY_AI_INTERVAL_SCALE = 2.0;
-        /// <summary>Order delay of the aggression tier x 2.5: 4 / 5 / 8 / 12 s -> 10 / 12.5 / 20 / 30 s (zbot.cpp:140).</summary>
+        /// <summary>Order delay of the aggression tier x 2.5: 4 / 5 / 8 / 12 s -> 10 / 12.5 / 20 / 30 s.</summary>
         public const double EASY_ORDER_DELAY_SCALE = 2.5;
-        /// <summary>At most this many idle units (squad leaders or vehicles) get an order per round (Zod: 15-35 % + 1).</summary>
+        /// <summary>At most this many idle units (squad leaders or vehicles) get an order per round (Normal uses 15-35 % + 1).</summary>
         public const int EASY_MAX_WAVE = 2;
         /// <summary>At most this many units on hostile orders (Attack, EnterFort) at once; extra ones stay idle this round.</summary>
         public const int EASY_MAX_ATTACKERS = 2;
@@ -100,7 +88,7 @@ namespace GarisKomando.Sim
         public double LastPercent { get; private set; } = 0.35;
         public double LastDelay { get; private set; } = 4;
 
-        // ai_list / ai_orig_list (zobject.h:556-558), per bot (each Zod bot has its own client objects)
+        // ai_list / ai_orig_list, per bot (each CPU player has its own client objects)
         readonly Dictionary<ZObject, List<ZObject>> aiList = new Dictionary<ZObject, List<ZObject>>();
         readonly Dictionary<ZObject, List<ZObject>> aiOrig = new Dictionary<ZObject, List<ZObject>>();
 
@@ -113,7 +101,7 @@ namespace GarisKomando.Sim
         }
 
         // ------------------------------------------------------------------ demo switch
-        /// <summary>Zod seeds per team as used by ZGame / GarisKomandoBotMatch (red = seed, blue = seed + 101).</summary>
+        /// <summary>Team seeds as used by ZGame / GarisKomandoBotMatch (red = seed, blue = seed + 101).</summary>
         public static int SeedFor(Team team, int seed) => team == Team.Blue ? seed + 101 : seed;
 
         /// <summary>
@@ -144,7 +132,7 @@ namespace GarisKomando.Sim
         // ------------------------------------------------------------------ loop (called by ZWorld.Tick every server tick)
         public void Tick()
         {
-            if (ClientView) ObserveRelays();                  // the event handler runs every 10 ms loop (zbot.cpp:39-57)
+            if (ClientView) ObserveRelays();                  // the event handler runs every 10 ms loop
             StrikeGroupTick();                                // DV107 enemy strike groups: forming, march, release (ZBot.StrikeGroup.cs); with the switch off it returns at once
             CpuShuttleTick();                                 // DV138 the computer flies its shuttles: one step a second, Normal and Easy (Sim/ZBot.CpuShuttle.cs); with the switch off it returns at once
             CpuRepairTick();                                  // 1.2 item 13 DV137: the computer sends its strongest damaged vehicle to repair and back, once every 5 minutes (ZBot.CpuRepair.cs); with the switch off it returns at once
@@ -169,7 +157,7 @@ namespace GarisKomando.Sim
             bool allOut = GoAllOut_3(out double percent, out double delay);
             LastAllOut = allOut; LastPercent = percent; LastDelay = delay;
             bool easy = Difficulty == ZBotDifficulty.Easy;
-            if (W.Time + TIME_EPS < lastOrderTime + (easy ? delay * EASY_ORDER_DELAY_SCALE * EasySlowScale : delay)) return;   // ordering too fast? (:140); K434: x 1.3 on Easy (Sim/ZBot.EasySlow.cs)
+            if (W.Time + TIME_EPS < lastOrderTime + (easy ? delay * EASY_ORDER_DELAY_SCALE * EasySlowScale : delay)) return;   // Easy applies an additional delay in ZBot.EasySlow.
             Rounds++;
             if (easy) easyAttackers = CountHostileOrders();
             LastRoundOrders.Clear();
@@ -186,7 +174,7 @@ namespace GarisKomando.Sim
             RemoveTargetedFromTargets(targets, targeted);
             MatchTargets_3(units, targets);
             GiveOutOrders_3(units, targets);
-            if (units.Count > 0 && targets.Count != targetsOrig.Count)                      // :161-169
+            if (units.Count > 0 && targets.Count != targetsOrig.Count)                      // Recheck remaining units against all targets.
             {
                 MatchTargets_3(units, targetsOrig);
                 GiveOutOrders_3(units, targetsOrig);
@@ -195,7 +183,7 @@ namespace GarisKomando.Sim
             lastOrderTime = W.Time;
         }
 
-        /// <summary>zbot.cpp:635-691. Returns all_out; neutral counts as a flag owner.</summary>
+        /// <summary>simulation. Returns all_out; neutral counts as a flag owner.</summary>
         public bool GoAllOut_3(out double percent, out double delay)
         {
             percent = 0.35; delay = 4;
@@ -210,7 +198,7 @@ namespace GarisKomando.Sim
             return false;
         }
 
-        /// <summary>zbot.cpp:578-633 over mobile_olist (robots + vehicles, zolists.cpp:70): minions never get orders; a unit
+        /// <summary>simulation over mobile_olist (robots + vehicles): minions never get orders; a unit
         /// whose first (known) waypoint points at an existing object is busy and that object "targeted", except a flag we own
         /// (idle) and a repair station (busy, not recorded); a first waypoint without a target is idle unless it is a dodge.</summary>
         public void CollectOurUnits_3(List<ZObject> units, List<ZObject> targeted)
@@ -246,7 +234,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>zbot.cpp:513-576 over the bot's object list (creation order).</summary>
+        /// <summary>simulation over the bot's object list (creation order).</summary>
         public void CollectOurTargets_3(List<ZObject> targets, bool allOut)
         {
             foreach (var t in W.Objects)
@@ -274,7 +262,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>zbot.cpp:176-201: keep (int)(percent x n) + 1 random idle units unless percent >= 0.95 or n &lt;= 1.</summary>
+        /// <summary>simulation: keep (int)(percent x n) + 1 random idle units unless percent >= 0.95 or n &lt;= 1.</summary>
         public void ReduceUnitsToPercent(List<ZObject> units, double maxPercent)
         {
             if (maxPercent >= 0.95) return;
@@ -292,7 +280,7 @@ namespace GarisKomando.Sim
             units.Clear(); units.AddRange(keep);
         }
 
-        /// <summary>zbot.cpp:203-220</summary>
+        /// <summary>Skip assigned targets while enough alternatives remain.</summary>
         public static void RemoveTargetedFromTargets(List<ZObject> targets, List<ZObject> targeted)
         {
             if (targets.Count == 0) return;
@@ -301,20 +289,20 @@ namespace GarisKomando.Sim
             if (1.0 * targets.Count / orig.Count <= TARGETED_UNDO_SHARE) { targets.Clear(); targets.AddRange(orig); }
         }
 
-        /// <summary>The crane jobs the CPU picks (zbot.cpp: every building its crane may repair). DV74 lets a crane rebuild a ruin in
+        /// <summary>The crane jobs the CPU picks (every building its crane may repair). DV74 lets a crane rebuild a ruin in
         /// any zone; the CPU takes bridges and the ruins of its own or a neutral zone only, as before: a building rebuilt in the other
         /// side's zone would belong to that side.</summary>
         bool CraneJob(ZObject t) => t.CanBeRepairedByCrane(Team) && (t.IsBridge || t.Owner == Team.Neutral || t.Owner == Team);
 
-        /// <summary>Bot target point: building centre, else top-left + 8 (zbot.cpp:437-447).</summary>
+        /// <summary>Bot target point: building centre, else top-left + 8.</summary>
         static void TargetPoint(ZObject t, out int x, out int y)
         {
             if (t.Kind == ZKind.Building) { x = t.CenterX; y = t.CenterY; }
             else { x = t.LocX + 8; y = t.LocY + 8; }
         }
 
-        /// <summary>zbot.cpp:416-511: pair a unit and a target when both points are in the same region and the unit may take
-        /// that target; the link is stored on both sides (AddToAIList, zobject.h:558).</summary>
+        /// <summary>simulation: pair a unit and a target when both points are in the same region and the unit may take
+        /// that target; the link is stored on both sides (AddToAIList).</summary>
         public void MatchTargets_3(List<ZObject> units, List<ZObject> targets)
         {
             foreach (var u in units) AI(u).Clear();
@@ -326,7 +314,7 @@ namespace GarisKomando.Sim
                 foreach (var t in targets)
                 {
                     TargetPoint(t, out int tx, out int ty);
-                    if (!BotPairRegion(u, t, ux, uy, tx, ty)) continue;                  // :449-451; 1.5 DV199 (kit level18_rules): a big tank of the computer asks the live reachability on its own grid (Sim/ZBot.BigTanks.cs)
+                    if (!BotPairRegion(u, t, ux, uy, tx, ty)) continue;                  // 1.5 DV199 (kit level18_rules): a big tank of the computer asks the live reachability on its own grid (Sim/ZBot.BigTanks.cs)
                     bool add = false;
                     switch (t.Kind)
                     {
@@ -352,7 +340,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>zbot.cpp:222-414: pass after pass, a unit gets its nearest candidate target only if it is that target's
+        /// <summary>simulation: pass after pass, a unit gets its nearest candidate target only if it is that target's
         /// nearest candidate unit (distance between top-left corners); an emptied list falls back to the unit's original list.</summary>
         public void GiveOutOrders_3(List<ZObject> units, List<ZObject> targets)
         {
@@ -382,8 +370,8 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>zbot.cpp:279-392: one waypoint replacing the unit's orders; attack aims at the top-left + 8, everything
-        /// else at the centre; attack_to and player_given set; sent as SEND_WAYPOINTS (SendBotDevWaypointList :1434-1451).</summary>
+        /// <summary>simulation: one waypoint replacing the unit's orders; attack aims at the top-left + 8, everything
+        /// else at the centre; attack_to and player_given set; sent as SEND_WAYPOINTS.</summary>
         void Command(ZObject u, ZObject t, bool finisher = false)
         {
             WpMode mode = WpMode.None;
@@ -415,8 +403,8 @@ namespace GarisKomando.Sim
             else { wp.x = t.LocX + 8; wp.y = t.LocY + 8; }
             if (!W.SendWaypoints(Team, u, new[] { wp })) { RejectedOrders++; return; }
             if (ClientView) Relay(u);                                                 // the server relays the list it kept, also when CheckWaypoint
-                                                                                      // dropped ours (zcore.cpp:539-566, zserver_events.cpp:392-407)
-            if (!u.Waypoints.Exists(x => x.mode == wp.mode && x.refId == wp.refId && x.x == wp.x && x.y == wp.y))   // CheckWaypoint (zcore.cpp:196-306)
+                                                                                      // dropped ours
+            if (!u.Waypoints.Exists(x => x.mode == wp.mode && x.refId == wp.refId && x.x == wp.x && x.y == wp.y))   // CheckWaypoint
             { RejectedOrders++; return; }                                             // dropped (attack_to alone is cleared for unarmed units)
             Orders++;
             elbWaitSince.Remove(u.Id);                                                // DV72: any CPU order ends the wait of an Electrobot for company
@@ -427,7 +415,7 @@ namespace GarisKomando.Sim
         }
 
         // ------------------------------------------------------------------ production
-        /// <summary>zbot.cpp:1372-1432: every own building except radar, repair and bridges (= ZObject.IsProducer); first
+        /// <summary>simulation: every own building except radar, repair and bridges (= ZObject.IsProducer); first
         /// preferred unit in its build list at its level; if that differs from the current production: STOP then START.</summary>
         public void ChooseBuildOrders()
         {
@@ -441,7 +429,7 @@ namespace GarisKomando.Sim
                 string zodPick = pick;                                                              // DV145: the pick before DV115 (MTankPick reads it)
                 pick = RobotMixPick(b, HeavyPick(b, pick));                                         // DV115: heavy tanks / missile launchers from 8:00, the robot squads in turn (ZBot.HeavyMix.cs)
                 pick = MechMixPick(b, zodPick, pick);                                               // DV145 the medium tank beside the mech; DV148: mech or medium tank, whichever its team has built fewer of, a coin when even (Sim/ZBot.MechMix.cs; off: DV145's MTankPick)
-                pick = ElectrobotPick(b, pick);                                                     // electrobot_v1 DV46: Zod's pick unless claimed
+                pick = ElectrobotPick(b, pick);                                                     // electrobot_v1 DV46: the default choice unless claimed
                 if (pick == null || b.CurUnit == pick) continue;
                 if (b.Destroyed && ZWorld.RuinNoBuildDeviation) { RuinSkips++; continue; }         // DV155: no orders for a ruin (picked first, so every draw of the pick stays as before; Sim/ZWorld.RuinProduction.cs)
                 W.StopBuilding(Team, b);
@@ -451,13 +439,13 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>GarisKomando deviation DV71 "the CPU builds Lasers sometimes". Zod's preferred list (zbot.cpp:20-27) has no Laser, so a
-        /// producer that can make Lasers (robot factory and fort at build levels 4-5, zbuildlist.cpp) builds only Zod's pick (Pyros,
-        /// Medium tanks). With DV71 such a producer makes a Laser squad in place of Zod's pick on a fixed rhythm of its own built
+        /// <summary>GarisKomando deviation DV71 "the CPU builds Lasers sometimes". The preferred list has no Laser, so a
+        /// producer that can make Lasers (robot factory and fort at build levels 4-5) builds only the default choice (Pyros,
+        /// Medium tanks). With DV71 such a producer makes a Laser squad in place of the default choice on a fixed rhythm of its own built
         /// units (the Electrobot is not counted): a robot factory its 2nd unit and then every <see cref="LASER_EVERY"/>-th; a fort the
         /// first <see cref="LASER_RUN_FORT"/> of every <see cref="LASER_EVERY_FORT"/> units (it shares its time with the Electrobot and
         /// most of the CPU's factories cannot make Lasers at all, so the fort carries more of the mix than a factory). Every other unit
-        /// stays Zod's pick; producers that cannot make Lasers are untouched. A fort claimed for the Electrobot (DV46) first finishes
+        /// stays the default choice; producers that cannot make Lasers are untouched. A fort claimed for the Electrobot (DV46) first finishes
         /// the unit it is building (ZBot.Electrobot.cs), so a started Laser squad is never thrown away. Deterministic: the building's
         /// count of built units, no random draw, the same STOP_BUILDING + START_BUILDING commands. Normal and Easy.
         /// Switch: ZWorld.BotLaserDeviation.</summary>
@@ -465,7 +453,7 @@ namespace GarisKomando.Sim
         /// <summary>DV71 statistics (checks): production changes to a Laser squad.</summary>
         public int LaserPicks { get; private set; }
 
-        /// <summary>DV71: Zod's pick of this producer, or the Laser when its rhythm says so (public for the checks).</summary>
+        /// <summary>DV71: the default choice of this producer, or the Laser when its rhythm says so (public for the checks).</summary>
         public string LaserPick(ZObject b, string zodPick)
         {
             if (!ZWorld.BotLaserDeviation || zodPick == null || !ZBuildLists.InList(b.Type, b.BuildLevel, "laser")) return zodPick;
@@ -492,13 +480,13 @@ namespace GarisKomando.Sim
         /// <summary>The candidate list MatchTargets_3 built for a unit or target (read-only use, for checks).</summary>
         public IReadOnlyList<ZObject> Candidates(ZObject o) => AI(o);
 
-        static double Dist(ZObject a, ZObject b)                                          // DistanceFromObject (zobject.cpp:918-926)
+        static double Dist(ZObject a, ZObject b)                                          // DistanceFromObject
         {
             int dx = a.LocX - b.LocX, dy = a.LocY - b.LocY;
             return Math.Sqrt((double)(dx * dx + dy * dy));
         }
 
-        static ZObject Nearest(ZObject from, List<ZObject> l)                             // zobject.cpp:3917-3938, first wins ties
+        static ZObject Nearest(ZObject from, List<ZObject> l)                             // simulation, first wins ties
         {
             if (l.Count == 0) return null;
             var best = l[0]; double bd = Dist(from, best);
@@ -510,7 +498,7 @@ namespace GarisKomando.Sim
         /// entered a vehicle or a repair station, picked-up grenade boxes.</summary>
         static bool Gone(ZObject o) => o.KillAt >= 0 || (o.Destroyed && o.CanBeDestroyed);
 
-        /// <summary>zbot_events.cpp:96-118: of the map items the bot keeps only flags and grenade boxes.</summary>
+        /// <summary>simulation: of the map items the bot keeps only flags and grenade boxes.</summary>
         public bool VisibleToBot(ZObject o) => !ClientView || o.Kind != ZKind.MapItem || o.Type == "flag" || o.Type == "grenades";
 
         /// <summary>GetObjectFromID on the bot's object list.</summary>
@@ -525,7 +513,7 @@ namespace GarisKomando.Sim
         // ------------------------------------------------------------------ the bot client's map regions
         int rw, rh; int[] robotRegion, vehicleRegion;
 
-        /// <summary>zmap.cpp:2004-2034 tile passability (same class mapping as ZWorld.InitPathfinding: water = robots only,
+        /// <summary>simulation tile passability (same class mapping as ZWorld.InitPathfinding: water = robots only,
         /// impassable and deep water = nobody), flood-filled 4-connected like ZPath_Finding_RegionInfo::BuildRegions.</summary>
         void BuildClientRegions()
         {
@@ -566,7 +554,7 @@ namespace GarisKomando.Sim
             reg[y * rw + x] = cur; q.Add(y * rw + x);
         }
 
-        /// <summary>zpath_finding.cpp:255-285 on the bot's own regions (or ZWorld.Path when ClientView is off).</summary>
+        /// <summary>simulation on the bot's own regions (or ZWorld.Path when ClientView is off).</summary>
         public bool InSameRegion(int sx, int sy, int ex, int ey, bool isRobot)
         {
             if (!ClientView) return W.Path.InSameRegion(sx, sy, ex, ey, isRobot);
@@ -603,7 +591,7 @@ namespace GarisKomando.Sim
         /// (factory exit, repair-station exit); KillWP relays the whole remaining list; a leader or vehicle whose player-given
         /// waypoints changed got a SEND_WAYPOINTS from some client (relayed); a known first waypoint that vanished without
         /// KillWP was cut by a snipe (relayed). Server-side insertions are not relayed. Units of other teams get no relays, so
-        /// a recaptured vehicle keeps the stale list the bot last saw until its next relay (Zod quirk, kept).
+        /// a recaptured vehicle keeps the stale list the bot last saw until its next relay (last known state).
         /// </summary>
         void ObserveRelays()
         {
@@ -637,7 +625,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>Forget deleted objects (delete_object_event, zbot_events.cpp:171-185).</summary>
+        /// <summary>Forget deleted objects (delete_object_event).</summary>
         void Purge()
         {
             List<int> dead = null;

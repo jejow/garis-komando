@@ -33,7 +33,7 @@ namespace GarisKomando.EditorTools
 
         static void Run(int mode)
         {
-            if (!Application.isPlaying) { Debug.LogWarning("[Garis Komando] vehicle colour fill check: start a level in Play first (the normal mode, not 'Zod exact'; L02, camera over open ground)"); return; }
+            if (!Application.isPlaying) { Debug.LogWarning("[Garis Komando] vehicle colour fill check: start a level in Play first (the normal mode, not 'Classic mode'; L02, camera over open ground)"); return; }
             if (OzVehicleColourFillCheck.Running) { Debug.LogWarning("[Garis Komando] vehicle colour fill check: already running"); return; }
             OzVehicleColourFillCheck.Folder = PlayFolder; OzVehicleColourFillCheck.Mode = mode;
             OzVehicleColourFillCheck.Begin();

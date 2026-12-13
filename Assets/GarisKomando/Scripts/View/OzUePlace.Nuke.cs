@@ -4,7 +4,7 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// 1.3 item 2 (View/OzUePlace.cs Preview, View/OzUeNuke.cs): the NUKE extra's drop preview. No model: the strike's ring on the floor at
+    /// 1.3 item 2 (View/OzUePlaceDriver.cs Preview, View/OzUeNuke.cs): the NUKE extra's drop preview. No model: the strike's ring on the floor at
     /// its true size (OzUeNuke.KillRadiusM round the pointer: INK 80 %, solid; a dashed inner ring at half of it; a small cross on the
     /// aim point), its metres on the far side as the range ring's, and the words "NUKE STRIKE: EVERYTHING INSIDE IS DESTROYED". While the
     /// last nuke's 30 s run, the ring and the words turn to the no-room colour and say "NUKE READY IN 12 S" (the drop is refused).

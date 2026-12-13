@@ -32,7 +32,7 @@ namespace GarisKomando.EditorTools
 
         static void Run(int mode)
         {
-            if (!Application.isPlaying) { Debug.LogWarning("[Garis Komando] hatch lid check: start a level in Play first (the normal mode, not 'Zod exact')"); return; }
+            if (!Application.isPlaying) { Debug.LogWarning("[Garis Komando] hatch lid check: start a level in Play first (the normal mode, not 'Classic mode')"); return; }
             if (OzHatchLidCheck.Running) { Debug.LogWarning("[Garis Komando] hatch lid check: already running"); return; }
             OzHatchLidCheck.Folder = PlayFolder; OzHatchLidCheck.Mode = mode;
             OzHatchLidCheck.Begin();

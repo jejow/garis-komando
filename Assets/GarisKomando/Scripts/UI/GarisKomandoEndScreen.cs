@@ -61,7 +61,7 @@ namespace GarisKomando
 
     /// <summary>
     /// VICTORY / DEFEAT / DRAW end screen (guide 9.13 + kit README 4 refinements; mock-ups kit_victory / kit_defeat). Zod has
-    /// none (zserver.cpp:325-367 just ends the game): this replaces RulesView's plain banner. Listens to the sim's game over
+    /// none (just ends the game): this replaces RulesView's plain banner. Listens to the sim's game over
     /// (ZWorld.GameOver / Winner), fades the world through a post volume, then reveals the band, the stencil wordmark stamp
     /// with its glow and sheen, the subtitle, four stat plates with ticking numbers, the forces chart and the buttons, on
     /// unscaled time. Any click / Enter / Esc during the reveal jumps to the final state. Enter = CONTINUE (next level) or

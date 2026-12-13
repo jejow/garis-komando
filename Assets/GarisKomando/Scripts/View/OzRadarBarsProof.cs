@@ -25,7 +25,7 @@ namespace GarisKomando
     /// alpha is checked against the factor apart, within 0.01; the hovered mark = the one whose name chip is on), not only from the numbers the
     /// kit writes. Round 2: "shown" no longer needs alpha over 0.01 (the first frames of a fade in and the last of a fade out draw the bar
     /// between factor 0.004 and 0.01, which failed G1 / L1 on a correct build).
-    ///  P0 the rule acts (human side, DV33's switch on, not 'Zod exact', not the Unit editor) and the player owns no radar (radars he held are
+    ///  P0 the rule acts (human side, DV33's switch on, not 'Classic mode', not the Unit editor) and the player owns no radar (radars he held are
     ///     given to the enemy first, put back at the end); the enemy under the pointer carries grenades (one given if it had none);
     ///  H1 the pointer on the enemy for 1 s: on every frame no bar image of any mark is drawn and the factor is 0 (nothing flickers), its frame
     ///     and name chip as before, its grenade icon drawn (picture 1);

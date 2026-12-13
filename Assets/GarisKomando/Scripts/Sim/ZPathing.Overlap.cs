@@ -8,7 +8,7 @@ namespace GarisKomando.Sim
     /// they go along their paths and may pass through each other. What stays exactly as with the option off:
     /// paths round obstacles, buildings, rocks, trees, water and closed tiles; everything towards ENEMY units (spacing, crushing,
     /// blocking); weapons and hits; units that both STAND keep apart (the push of the layer parts them), so a group does not end as
-    /// one heap. It holds for every team alike (the computer's units among themselves too). Not read in 'Zod exact' and in the parity runs.
+    /// one heap. It holds for every team alike (the computer's units among themselves too). Not read in 'Classic mode' and in the parity runs.
     /// </summary>
     public sealed partial class ZPathing
     {
@@ -20,7 +20,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>FRIENDLY UNITS OVERLAP (off in the rule file; View/ZGame.cs and the Options row set it from oz_overlap, never in
-        /// 'Zod exact').</summary>
+        /// 'Classic mode').</summary>
         public static bool FriendsOverlap = false;
     }
 }

@@ -12,7 +12,7 @@ namespace GarisKomando
     ///    is gone, gets up (faster when it has to walk off). Never in water, never while throwing a grenade, never while dying.
     ///  * Tough: as soon as it stands still with an enemy in range (the UnitAim / weapons_v2 Predict rule) or engages, tough_prepare
     ///    (0.83 s: step, brace, lean into the tube while the tube comes down from its 16 deg carry pitch = Zod's 0.7-1.0 s aim hold,
-    ///    rtough.cpp:211; weapons_v2's DV11 fires the first rocket 0.8 s after the engage) then tough_aim; every rocket plays tough_fire
+    ///    simulation; weapons_v2's DV11 fires the first rocket 0.8 s after the engage) then tough_aim; every rocket plays tough_fire
     ///    (the blast throws the upper body back, the tube climbs, the right foot steps back, recovers) and returns to the aim; 1.6 s after
     ///    the last target (the sim's DV11 carry window) the tube goes back to the carry (bazooka_idle = tough_carry via the override).
     ///    Without DV11 the first rocket is held while the tube still comes down (HoldsFire: UnitAim holds it within its own maxWait, same
@@ -254,7 +254,7 @@ namespace GarisKomando
             st = St.Up; return false;
         }
 
-        /// <summary>The target the sim will engage (the UnitAim.Predict / weapons_v2 rule, zobject.cpp:1603-1853): a Tough standing still
+        /// <summary>The target the sim will engage (the UnitAim.Predict / weapons_v2 rule): a Tough standing still
         /// with an enemy in range starts to prepare up to one passive-engage check (0.5 s) before the sim engages.</summary>
         bool Predict()
         {

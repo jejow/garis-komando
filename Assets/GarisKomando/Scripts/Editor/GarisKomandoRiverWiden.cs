@@ -132,7 +132,7 @@ namespace GarisKomando.EditorTools
             if (!wat) return log.Append("  Environment/WAT_Water not found").ToString();
             float wy = wat.GetComponent<Renderer>().bounds.min.y, bedY = wy - BedDepth, topY = wy + TopAbove, maxY = wy + MaxAbove;
 
-            // channel tiles + the no-go rects from the Zod grid
+            // channel tiles + the no-go rects from the base grid
             var w = ZWorld.Create(Resources.Load<TextAsset>("GarisKomando/default_settings").text, Resources.Load<TextAsset>("GarisKomando/Maps/L02_grid").text, 1);
             bool Wet(int x, int y) { var c = w.Map.ClassAt(x, y); return c == ZClass.Water || c == ZClass.DeepWater; }
             var chan = new List<R>(); var chanTiles = new List<string>();

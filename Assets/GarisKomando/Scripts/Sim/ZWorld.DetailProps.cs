@@ -5,9 +5,9 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// details_v2 prop (L02 wind-pump, signs, palms, cacti, stones, shrubs; L17 traffic lights, road-works signal, bus stop, neon,
-    /// hydrants, street signs) is a sim map item, on the DV39 harbour-wreck pattern (ZWorld.Wrecks.cs) and Zod's own rules for
-    /// destroyable map objects (omapobject.cpp:77):
-    ///  * a neutral map item of type <see cref="DetailPropType"/> with Zod's map-object hit points (map_item.map_item.health x
+    /// hydrants, street signs) is a sim map item, on the DV39 harbour-wreck pattern (ZWorld.Wrecks.cs) and base own rules for
+    /// destroyable map objects:
+    ///  * a neutral map item of type <see cref="DetailPropType"/> with base map-object hit points (map_item.map_item.health x
     ///    MAX_UNIT_HEALTH), attacked by explosives only (AttackedByExplosives from SetClassFlags: Toughs, tanks, cannons, the MLRS,
     ///    grenades; rifles cannot hurt it, exactly like a cactus or a rock) and hurt by missile splash;
     ///  * footprint = the prop's Zod tiles from the placement (ZDetailPropsData, generated from placement_L0x.json, the file the
@@ -18,7 +18,7 @@ namespace GarisKomando.Sim
     ///  * no sight block, no death debris missile (Zod throws one for map_object types only), never a bot or auto target (ZBot
     ///    lists only flags / crates / buildings / units; auto-targeting skips neutrals).
     /// Created in ZWorld.Create right after the harbour wrecks, so every Zod object keeps its id. Static switch like the other
-    /// deviations: ZGame sets it at every start (off in 'Zod exact'); headless matches and the parity suite use the default (on).
+    /// deviations: ZGame sets it at every start (off in 'Classic mode'); headless matches and the parity suite use the default (on).
     /// </summary>
     public sealed partial class ZWorld
     {
@@ -45,7 +45,7 @@ namespace GarisKomando.Sim
                 for (int i = 0; i + 1 < t.Length; i += 2) { x0 = Math.Min(x0, t[i]); y0 = Math.Min(y0, t[i + 1]); x1 = Math.Max(x1, t[i]); y1 = Math.Max(y1, t[i + 1]); }
                 var o = CreateObject("map_item", DetailPropType, x0 * 16, y0 * 16, Team.Neutral);
                 o.WidthPix = (x1 - x0 + 1) * 16; o.HeightPix = (y1 - y0 + 1) * 16; o.SetCords(x0 * 16, y0 * 16);
-                o.MaxHealth = o.Health = (int)(S.map_item_health * ZConst.MAX_UNIT_HEALTH);   // Zod map object HP
+                o.MaxHealth = o.Health = (int)(S.map_item_health * ZConst.MAX_UNIT_HEALTH);   // base map object HP
                 var block = new List<int>();
                 for (int i = 0; i + 1 < t.Length; i += 2)
                     if (!DetailPropKeepsPath(set, k) && Path.TilePassable(t[i], t[i + 1], true) && !TileTakenByProp(t[i], t[i + 1]) && !TileHasObject(t[i], t[i + 1], o)) { block.Add(t[i]); block.Add(t[i + 1]); }

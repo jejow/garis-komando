@@ -242,7 +242,7 @@ namespace GarisKomando
         {
             Application.targetFrameRate = 60;
             if (W == null || hud == null || input == null || overlay == null) { Log("no game (level 16 in Play)"); fails++; Finish(); yield break; }
-            if (!ZWorld.ShuttlePlayableDeviation) { Log("the shuttle rule is off ('Zod exact')"); fails++; Finish(); yield break; }
+            if (!ZWorld.ShuttlePlayableDeviation) { Log("the shuttle rule is off ('Classic mode')"); fails++; Finish(); yield break; }
             me = g.player;
             Log($"1.2 item 2 who-is-aboard proof (round 3), {UnityEngine.SceneManagement.SceneManager.GetActiveScene().name}, {Screen.width}x{Screen.height}, world time {W.Time:F1} s, UI scale {OzText.UiScale:F2}");
             int bots = W.Bots.Count; W.Bots.Clear();

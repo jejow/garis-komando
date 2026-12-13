@@ -6,8 +6,8 @@ namespace GarisKomando
 {
     /// <summary>
     /// Map overlays for the controls: a ring under every selected unit (squad minions get a thin one), the waypoint path of
-    /// each selected unit for 3 s after selecting / ordering (zobject.cpp:1068-1111), and the order marker at the clicked
-    /// point for 3 s (the "-ED" cursor echo, zplayer.cpp:2970-2977). Drawn with GarisKomando/Overlay (no depth write, offset).
+    /// each selected unit for 3 s after selecting / ordering, and the order marker at the clicked
+    /// point for 3 s (the "-ED" cursor echo). Drawn with GarisKomando/Overlay (no depth write, offset).
     /// </summary>
     [DefaultExecutionOrder(205)]                                                                         // K387: after the ships (OzPlayableShuttle 200): a flying shuttle's route starts at the ship of this frame (SelectionOverlay.ShuttleRoute.cs)
     public partial class SelectionOverlay : MonoBehaviour

@@ -522,7 +522,7 @@ namespace GarisKomando
             return need;
         }
 
-        /// <summary>Fort gate: enemy units on an ENTER_FORT order (zobject.cpp:2774-2913) within 4 tiles of the gate exit point
+        /// <summary>Fort gate: enemy units on an ENTER_FORT order  within 4 tiles of the gate exit point
         /// or already in the gate open it (Z: the unit walks in through the gate and the fort goes up).</summary>
         bool UpdateVisitors()
         {

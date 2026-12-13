@@ -68,7 +68,7 @@ namespace GarisKomando.EditorTools
             var on17 = ExitProbe("L17", true); var off17 = ExitProbe("L17", false);
             var on02 = ExitProbe("L02", true); var off02 = ExitProbe("L02", false);
             var bl17 = ExitProbe("L17", true, true); var bl02 = ExitProbe("L02", true, true);
-            bool pref = getInt("oz_exit_lanes", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_exit_lanes", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             bool ok = on17.over == 0 && on02.over == 0 && on17.moved > 0;
             return new Deviation
             {
@@ -79,7 +79,7 @@ namespace GarisKomando.EditorTools
                         $"a new vehicle's exit point is moved out along its exit line until its drawn hull (18 to 23 px behind its centre, by type) clears the building by {ZWorld.VehicleExitClearPx} px (only onto free ground), and its hull keeps the door's heading until that exit move is over; the robot factory's exit line runs through the middle of its door (32 px from its left edge; Zod: 43); a unit on its exit move inside the building that made it sees and fires out through that building (DV23's sight line skips it), and can be fired at",
                 measured = $"headless, 5 grunt squads per fort (one every 3 s, rally 6 tiles out / 5 aside), 45 s: L17 {on17.moved} start vehicles re-parked, longest stand-still with an order {on17.still:F1} s ({on17.over} robots > 2 s) vs Zod spots {off17.still:F1} s ({off17.over} > 2 s); " +
                            $"L02 {on02.moved} re-parked (+ the head start beside the gate), {on02.still:F1} s ({on02.over} > 2 s) vs {off02.still:F1} s ({off02.over} > 2 s); with an empty medium left on each gate: L17 {bl17.still:F1} s ({bl17.over} > 2 s), L02 {bl02.still:F1} s ({bl02.over} > 2 s)",
-                toggle = $"ZWorld.ExitLanesDeviation (PlayerPrefs oz_exit_lanes = {(getInt("oz_exit_lanes", 1) == 1 ? "1 (on, default)" : "0 (off)")}); menu GarisKomando/Deviations/Exit Lanes Kept Clear; off in 'Zod exact' and in every Zod row (static default off)",
+                toggle = $"ZWorld.ExitLanesDeviation (PlayerPrefs oz_exit_lanes = {(getInt("oz_exit_lanes", 1) == 1 ? "1 (on, default)" : "0 (off)")}); menu GarisKomando/Deviations/Exit Lanes Kept Clear; off in 'Classic mode' and in every baseline row (static default off)",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }

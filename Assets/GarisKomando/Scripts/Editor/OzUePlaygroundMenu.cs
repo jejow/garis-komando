@@ -24,7 +24,7 @@ namespace GarisKomando.EditorTools
     ///    settings after the levels; the hologram material's shader is set again if its reference is missing. Refused while playing or
     ///    while an open scene has unsaved changes. Running it again rebuilds the same scene.
     ///  2 Counted Check: the scene's objects and settings, the build settings line, the kit's hook lines in the game's scripts (each once),
-    ///    the game's Discord link (the kit's line in Resources/GarisKomando/Text/gariskomando_links.json), then every module's SelfCheck
+    ///    local sharing controls and every module self-check
     ///    (OzUnitEditor.SelfCheck). "N PASS, M FAIL" in the console.
     /// </summary>
     public static class OzUePlaygroundMenu
@@ -36,9 +36,6 @@ namespace GarisKomando.EditorTools
         public const float MiddayT = OzUnitEditor.DayTime;
         /// <summary>DayNight warmth of the city (L17: cool grey light), the playground's planet.</summary>
         public const float CityWarmth = 0.35f;
-        /// <summary>The invite code the kit writes under the key "discord" of Resources/GarisKomando/Text/gariskomando_links.json (1.2 item 30: the
-        /// non-expiring invite to the GarisKomando channel of the ZZone Discord; the main menu's GARIS KOMANDO DISCORD and the share dialog's OPEN DISCORD).</summary>
-        public const string DiscordInvite = "5r532Qs4HM";
         /// <summary>The unit prefabs a level's ZGame carries (Editor/GarisKomandoSetup.cs BuildLevel, the same names).</summary>
         static readonly string[] PrefabNames =
         {
@@ -220,9 +217,8 @@ namespace GarisKomando.EditorTools
                 if (!texts.TryGetValue(file, out var t)) texts[file] = t = File.Exists(scripts + file) ? File.ReadAllText(scripts + file) : "";
                 fails += L(Count(t, marker) == 1, $"hook in {file}: {marker}");
             }
-            OzLinks.Reload(); string discord = OzLinks.Get(OzLinks.Discord);                                    // the links file read again
-            fails += L(discord.EndsWith("/" + DiscordInvite, StringComparison.Ordinal),
-                       $"the game's Discord link (key discord of the links file): {OzLinks.Site(OzLinks.Discord)} invite {DiscordInvite}, the non-expiring one (GARIS KOMANDO DISCORD, OPEN DISCORD)");
+            OzLinks.Reload();
+            fails += L(OzLinks.Count == 0, "Local project has no external sharing destinations");
             fails += L(OzUeStatics.Names.Count == 0, "no static is held outside Play (the playground holds ZWorld.CalmStartDeviation = false while it runs)");
             fails += OzUnitEditor.SelfCheck(log);
             int pass = log.ToString().Split('\n').Count(l => l.StartsWith("PASS "));

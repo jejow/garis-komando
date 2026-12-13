@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 namespace GarisKomando
 {
     /// <summary>
-    /// Z's mouse and keyboard controls (zplayer.cpp / zplayer_events.cpp, research spec 1.2-1.9, pseudo-code 9.3):
+    /// the base mouse and keyboard controls (/ simulation, research spec 1.2-1.9, pseudo-code 9.3):
     /// left press deselects and starts a box, drag = live box of own leaders/vehicles/cannons, click (moved &lt;= 2 px) picks
     /// ONE random own unit under the pointer (minion -> its leader); right-button RELEASE gives the order (per-unit mode from
     /// the hovered object, attack-move by default, Ctrl forces attack-move, Alt plain move, Shift queues and sends on
@@ -121,7 +121,7 @@ namespace GarisKomando
                 // the last click of a queue: Shift let go just before the right button used to make it a plain order that replaced
                 // the whole queue (the units went straight to the last point). It is the queue's last point: the queue is sent with it.
                 bool queueClick = shift || (rightDownShift && pending.Count > 0);
-                if (!queueClick && TryEject(mp)) { }                                                    // crews_v2: Zod EXIT (zplayer_events.cpp:397-424)
+                if (!queueClick && TryEject(mp)) { }                                                    // crews_v2: Zod EXIT
                 else if (game.GroundPoint(Cam.ScreenPointToRay(mp), out var gp))
                 {
                     var pt = ZGame.WorldToPx(gp);
@@ -192,7 +192,7 @@ namespace GarisKomando
         bool InView(Vector2 p) => p.x >= 0 && p.y >= 0 && p.x <= Screen.width && p.y <= Screen.height;
 
         /// <summary>The pointer travel (px, squared) past which a held left press is the selection box and no longer a click
-        /// (2 px; Zod: more than 1 px, zplayer.cpp:2581).</summary>
+        /// (2 px; Zod: more than 1 px).</summary>
         public const float BoxSqr = 4f;
 
         /// <summary>b30: a left press that went down on an own fort / factory is held back by the HUD, because it may be the click
@@ -465,7 +465,7 @@ namespace GarisKomando
             ExitPickFirst(hits);                                                                          // 1.2 item 2f: a robot walking out beats the ship it leaves (View/PlayerInput.ExitPick.cs)
             var cands = hits.Select(PickHead).Where(o => o != null).Distinct().ToList();
             if (cands.Count == 0) { lastClickType = null; return; }
-            var pick = cands[UnityEngine.Random.Range(0, cands.Count)];                  // Zod picks one at random (zplayer.cpp:2583-2614); view RNG: never the sim's seeded stream (unit_voices_v1 review)
+            var pick = cands[UnityEngine.Random.Range(0, cands.Count)];                  // Zod picks one at random; view RNG: never the sim's seeded stream (unit_voices_v1 review)
             // double-click: every own unit of that type on screen (standard RTS)
             string pickKind = OzHeroSquadView.FaceKey(pick);                                              // KC4b: a hero squad is its own kind here (a grunt's double-click leaves the heroes out, a hero's takes the heroes)
             if (!additive && lastClickType == pickKind && Time.unscaledTime - lastClickTime < 0.35f)
@@ -488,7 +488,7 @@ namespace GarisKomando
             SelectAllAt = SelectTime; if (Selection.Count == 0) AudioDirector.UI("ui_select_empty");   // sound_v3
         }
 
-        /// <summary>R/V/G (zplayer.cpp:1634-1691): first press or &gt; 7 s: the unit nearest to the mouse, else the next id.</summary>
+        /// <summary>R/V/G: first press or &gt; 7 s: the unit nearest to the mouse, else the next id.</summary>
         /// <summary>
         /// Every selected own damaged vehicle that is not already on a repair trip gets UNIT_REPAIR to the
         /// nearest own repair station through SEND_WAYPOINTS (the sim's DV62 brings it back to where it stood). false = no damaged vehicle
@@ -545,7 +545,7 @@ namespace GarisKomando
         void FlyTo(Vector3 p) { if (cam) cam.FlyTo(p); }
 
         // ------------------------------------------------------------------ hover + orders
-        /// <summary>Last object in list order under the pointer that an order can target (zplayer_events.cpp:111-142).</summary>
+        /// <summary>Last object in list order under the pointer that an order can target.</summary>
         ZObject HoverAt(Vector2 mp)
         {
             ZObject h = null, hu = null;
@@ -567,7 +567,7 @@ namespace GarisKomando
                 if (o.IsBridge && !forceBridge && !(craneSel && o.Destroyed)) continue;
                 bool interesting = o.Type == "flag" || o.Type == "grenades" || o.Kind == ZKind.Building || o.Type == "rock" || o.Type == ZWorld.WreckType /* l17_details_v1 DV39 */ ||
                                    o.Type == ZWorld.DetailPropType ||
-                                   o.Type == "hut" || o.Type.StartsWith("map_object", System.StringComparison.Ordinal) /* 1.5 issue 8: ordinal, the same answer for the ASCII type names without the culture lookup a frame per object */ || /* ZF4 / BP3: huts (base props), cacti, boulders, blocks: Zod hovers every object (zplayer_events.cpp:129-141) */
+                                   o.Type == "hut" || o.Type.StartsWith("map_object", System.StringComparison.Ordinal) /* 1.5 issue 8: ordinal, the same answer for the ASCII type names without the culture lookup a frame per object */ || /* ZF4 / BP3: huts (base props), cacti, boulders, blocks: Zod hovers every object  */
                                    ((o.Kind == ZKind.Robot || o.Kind == ZKind.Vehicle || o.Kind == ZKind.Cannon) && (BothSides || o.Owner != game.player)) ||   /* 1.2 item 6: every unit in the playground */
                                    (robotSel && o.Owner == game.player && o.CanTakePassengers(game.player));   // (11): an own APC with room
                 if (interesting && !(far && HoverFar(o, mp)) && ScreenRect(o).Contains(mp)) { if (o.IsUnit && !o.Destroyed) hu = o; else h = o; }   // 1.3 item 39: an object whose pick box cannot reach the pointer is not asked for it
@@ -576,7 +576,7 @@ namespace GarisKomando
             return hu ?? h ?? OzUeHooks.PlatformUnder(mp);                                               // 1.3 the Unit editor: with Ctrl held the ramp platform under the pointer is the target (View/OzUeHooks.cs); null in every level
         }
 
-        /// <summary>Hostile unit within attack radius + agro distance (zplayer.cpp:2726-2744).</summary>
+        /// <summary>Hostile unit within attack radius + agro distance.</summary>
         bool NearHostiles(ZObject u)
         {
             if (u.U == null) return false;
@@ -588,7 +588,7 @@ namespace GarisKomando
             return false;
         }
 
-        /// <summary>The per-unit order table of spec 1.4 (zplayer.cpp:2746-2881).</summary>
+        /// <summary>The per-unit order table of spec 1.4.</summary>
         /// <summary>Checks (OrderCheck): the exact order a right-click on `h` at (x, y) gives `u`, no modifier keys.</summary>
         public ZWaypoint OrderFor(ZObject u, ZObject h, int x, int y) => BuildWaypoint(u, h, x, y, false, false);
 
@@ -602,8 +602,8 @@ namespace GarisKomando
             wp.refId = h.Id;
             if (h.Type == "flag") return wp;                                                // move onto the flag = capture
             bool notOurs = BothSides ? h.Owner != u.Owner : h.Owner != game.player;   // 1.2 item 6: per unit in the playground (red units attack a blue one, blue units move to it)
-            // zplayer.cpp:2746-2881 special rows
-            // orders never divert to fight on the way (Zod's attackTo diversion hijacked them, zobject.cpp:2561/2645)
+            // simulation special rows
+            // orders never divert to fight on the way (Zod's attackTo diversion hijacked them, simulation/2645)
             if (u.CanBeRepaired() && h.CanRepairUnit(u.Owner)) { wp.mode = WpMode.UnitRepair; wp.attackTo = false; wp.x = h.CenterX - 8; wp.y = h.CenterY; return wp; }
             if (u.Type == "crane" && h.CanBeRepairedByCrane(u.Owner) && h.GetCraneCenter(out int kx, out int ky)) { wp.mode = WpMode.CraneRepair; wp.attackTo = false; wp.x = kx; wp.y = ky; return wp; }
             if ((u.Kind == ZKind.Robot || u.Kind == ZKind.Vehicle) && h.CanEnterFort(u.Owner) && FortEnterClick(h, x, y, ctrl)) { wp.mode = WpMode.EnterFort; wp.attackTo = false; return wp; }   // 1.4: Zod's door, the gate zone, the fort's body without Ctrl (View/PlayerInput.FortGate.cs)
@@ -629,8 +629,8 @@ namespace GarisKomando
 
         /// <summary>
         /// (GarisKomandoCursors) was shown, but the right-click on the unit only ever sent a move waypoint. Zod's runclick_event
-        /// (zplayer_events.cpp:397-424): without Shift, ONE selected unit that CanEjectDrivers (APC, ejectable cannon; fort tower
-        /// cannons are not, bfort.cpp:534-548 / zcannon.cpp:51) under the cursor -> EJECT_VEHICLE (the dev waypoints are dropped).</summary>
+        /// : without Shift, ONE selected unit that CanEjectDrivers (APC, ejectable cannon; fort tower
+        /// cannons are not / simulation) under the cursor -> EJECT_VEHICLE (the dev waypoints are dropped).</summary>
         bool TryEject(Vector2 mp)
         {
             if (Selection.Count != 1) return false;
@@ -640,7 +640,7 @@ namespace GarisKomando
             return true;
         }
 
-        /// <summary>The EXIT command (zserver_events.cpp:631-731 via ZWorld.Eject): the crew pops out as a squad of the player, the
+        /// <summary>The EXIT command (via ZWorld.Eject): the crew pops out as a squad of the player, the
         /// vehicle / gun turns neutral; BoardingView shows the gunner / crew getting out. Returns false when refused.</summary>
         /// <summary>sound_v3: unscaled time of the last EXIT order / Shift+click removal / select-all (AudioDirector picks its cue).</summary>
         public static float EjectedAt = -10f, RemovedAt = -10f, SelectAllAt = -10f;
@@ -655,7 +655,7 @@ namespace GarisKomando
             return ok;
         }
 
-        /// <summary>Fort "enter" click area (bfort.cpp:517-532): front local x 64..96, y 32..128; back x 64..96, y 16..80.</summary>
+        /// <summary>Fort "enter" click area: front local x 64..96, y 32..128; back x 64..96, y 16..80.</summary>
         public static bool OnFortDoor(ZObject f, int px, int py)
         {
             int lx = px - f.LocX, ly = py - f.LocY;
@@ -663,7 +663,7 @@ namespace GarisKomando
             return f.Type == "fort_front" ? ly >= 32 && ly <= 128 : ly >= 16 && ly <= 80;
         }
 
-        // ------------------------------------------------------------------ cannon placement (zplayer.cpp:3480-3566)
+        // ------------------------------------------------------------------ cannon placement
         /// <summary>Building whose first stored cannon is being placed (null = not placing). Until the HUD's production window
         /// exists (U6) placement starts with the bound key (default C): the own building under the pointer, else the first own building with stored cannons.</summary>
         public ZObject Placing { get; private set; }
@@ -738,7 +738,7 @@ namespace GarisKomando
         void SelectVoice() { if (W.GameOver) return; if (Selection.Any(o => o.Kind == ZKind.Robot)) CombatAudio.I?.Voice("select", CombatAudio.AlanSelect, 0.85f, 0.8f, true); }
 
         readonly List<ZObject> watched = new List<ZObject>();                                         // 1.3 item 29: the units an order was sent to (OzOrderWatch)
-        /// <summary>zplayer.cpp:2942-3016: send every pending list (Z held: only the unit nearest to its first waypoint).</summary>
+        /// <summary>simulation: send every pending list (Z held: only the unit nearest to its first waypoint).</summary>
         void Flush(bool zHeld, Vector2 mp)
         {
             OzShuttleQueueInput.Prefix(game.World, pending);                                         // K410 (DV125): after a Shift queue a flying shuttle's route still to fly goes in front (View/OzShuttleQueueInput.cs)

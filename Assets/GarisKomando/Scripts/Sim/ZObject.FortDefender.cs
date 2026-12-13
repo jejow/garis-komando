@@ -6,7 +6,7 @@ namespace GarisKomando.Sim
     public enum FortDefenderPhase { Down, Rising, Up, Lowering }
 
     /// <summary>
-    /// Zod's forts have no crew of their own (bfort.cpp); this adds one.
+    /// Zod's forts have no crew of their own; this adds one.
     /// <list type="bullet">
     /// <item><b>Under attack</b> = the fort lost health to an ENEMY shot or blast within the last <see cref="ZWorld.FortDefenderAlarm"/>
     /// s (LastEnemyHit, the same record and the same 4 s window as the "our fort is taking fire" warning, FortAlert.HitWindow).
@@ -674,8 +674,8 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>fort_defender_v1 DV41: a fort under attack sends a grunt up through a roof hatch into the sandbag ring on the attack's
-        /// side (ZObject.FortDefender.cs). OFF = Zod exact (forts have no crew). Static like GrenadeRuleDeviation; ZGame sets it at
-        /// every start (PlayerPrefs oz_fort_defender, oz_zod_exact); the parity report's Zod rows run with it off.</summary>
+        /// side (ZObject.FortDefender.cs). OFF = Classic mode (forts have no crew). Static like GrenadeRuleDeviation; ZGame sets it at
+        /// every start (PlayerPrefs oz_fort_defender, ClassicRulesKey); the parity report's Zod rows run with it off.</summary>
         public static bool FortDefenderDeviation = true;
         /// <summary>
         /// He walks the roof deck (ZObject.FortDefenderDeck) to a spot with a clear line past the
@@ -693,7 +693,7 @@ namespace GarisKomando.Sim
         /// <summary>The extra throw range from the roof (px; 64 px = 8 m: 120 + 64 = 184 px from his spot, and his spots stand up to
         /// 62 px off the fort centre on the side he walks to, so 246 px of the 250 px threat radius).</summary>
         public const int FortDefenderLobBonusPx = 64;
-        /// <summary>250 px = Zod's own "fort in danger" radius (zplayer.cpp:1086-1096, the FORT music level; 31 m); 160 px = 20 m, the
+        /// <summary>250 px = Zod's own "fort in danger" radius (the FORT music level; 31 m); 160 px = 20 m, the
         /// fort's walls and gate apron.</summary>
         public const int FortDefenderThreatPx = 250, FortDefenderNearPx = 160;
         /// <summary>DV41 grenades: his supply when he comes up fresh, one back every FortDefenderNadeRefill s of sim time (at most 3).</summary>
@@ -718,7 +718,7 @@ namespace GarisKomando.Sim
         /// <summary>DV41: a ring change needs the new ring nearer the attack by more than this (px, 3 m): no swaps between the two rings
         /// of one side when shells scatter along the wall between them.</summary>
         public const int FortDefenderSwitchMarginPx = 24;
-        /// <summary>DV41: target check interval (Zod's CheckPassiveEngage, zobject.cpp:1603).</summary>
+        /// <summary>DV41: target check interval (Zod's CheckPassiveEngage).</summary>
         public const double FortDefenderScan = 0.5;
         /// <summary>DV41: a blast whose centre lies outside his sandbag nest (farther than the bags' outer edge, 1.38 m = 11 px, from
         /// him) hurts him by 1 / FortDefenderNestCover of Zod's splash (ZWorld.ProcessMissileDamage); a shell into the nest, rifles,

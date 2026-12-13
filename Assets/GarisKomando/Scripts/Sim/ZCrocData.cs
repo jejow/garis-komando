@@ -11,7 +11,7 @@ namespace GarisKomando.Sim
     /// </summary>
     public static class ZCrocData
     {
-        public const string MapFile = "p02_bb_orig16.map";
+        public const string MapFile = "GK_L16.map";
         public struct Place { public float x, y, heading; public int kind; }
 
         public static Place[] For(string mapFile) => string.Equals(mapFile, MapFile, StringComparison.OrdinalIgnoreCase) ? Places : null;

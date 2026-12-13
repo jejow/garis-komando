@@ -3,8 +3,8 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// Level 7 "Pyro Technics": three lava dragons in the place of Z's volcanic birds (the original's pterodactyls, bird_volcanic_*,
-    /// abird.cpp). They ARE the eagle of the desert (the same soar, thermal circles, swoops, call timer, hit, fall, respawn from the map
+    /// Level 7 "Pyro Technics": three lava dragons in the place of the base volcanic birds (the original's pterodactyls, bird_volcanic_*,
+    /// simulation). They ARE the eagle of the desert (the same soar, thermal circles, swoops, call timer, hit, fall, respawn from the map
     /// edge), with their own model, size, call and hit sounds, embers instead of feathers, and routes over the four lava pits and the
     /// border volcanoes. A swoop skims low over the lava field below its circle. View only, like every critter (no sim object).
     /// Model contract (asset to make): Resources/GarisKomando/Critters/LavaDragon (FBX), the critter clip layout of build_critters.py (24 fps:

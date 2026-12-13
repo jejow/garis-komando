@@ -4,7 +4,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// <list type="bullet">
-    /// <item>Zod's rules never read a direction (zobject.cpp:2102-2213); GarisKomando's view turns a robot onto its target and holds the DRAWN shot until its gun points
+    /// <item>base rules never read a direction; GarisKomando's view turns a robot onto its target and holds the DRAWN shot until its gun points
     /// there (View/UnitAim.cs: robots within <see cref="TolCenti"/> / 100 deg, at <see cref="TurnCentiPerTick"/> x 100 / 100 deg/s). EvilZod's shot (DV161) left the rules
     /// on the tick a target was picked, and his view drew it within 0.1 s whatever way he faced, so a target behind him got the pellets before he had turned.</item>
     /// <item>Now the rules keep his heading, in hundredths of a degree on the map (0 = east, 9000 = south): every tick it turns toward his target (the dash line in a

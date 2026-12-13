@@ -5,7 +5,7 @@ namespace GarisKomando.Sim
     /// <summary>
     /// GarisKomando deviation DV102 (version 1.1, the fort run): robots of a human player ordered into the ENEMY fort through its door run in,
     /// fast, one after the other, without stumbling. Zod walks an ENTER_FORT robot to the gate's exit point and then inside
-    /// (zobject.cpp:2774-2913); DV34 (ZObject.BoardingNB.cs) already lets a robot sprint through every unit, without dodging or turning
+    /// ; DV34 (ZObject.BoardingNB.cs) already lets a robot sprint through every unit, without dodging or turning
     /// off to fight, within FortRushRadius (112 px, 7 tiles, straight distance) of that point and inside the gate. A crowd of several
     /// squads still converged on the one exit pixel under the spacing layer before that ring: its members queued, side-stepped and gave
     /// way to each other on the tiles before it (counted: about five heading reversals per body on the Desert with eight squads).
@@ -22,7 +22,7 @@ namespace GarisKomando.Sim
     /// slower than its path to that point (each stretch weighted by its ground as Zod's search weighs it: road 1 / 1.689, water 1 / 0.7,
     /// the jungle swamp double for robots). So no jog of the tile grid makes it turn back and forth, and it keeps its path round water.
     /// Computer teams keep DV34 alone (their attacks stay as strong as before, like DV35's human-only rule).
-    /// Off (Zod exact, the parity rows): DV34 exactly as before.
+    /// Off (Classic mode, the parity rows): DV34 exactly as before.
     /// </summary>
     public partial class ZObject
     {
@@ -138,7 +138,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV102 the fort run (off in the rule file; View/ZGame.cs turns it on at every start unless 'Zod exact').</summary>
+        /// <summary>DV102 the fort run (off in the rule file; View/ZGame.cs turns it on at every start unless 'Classic mode').</summary>
         public static bool FortRunDeviation = false;
     }
 }

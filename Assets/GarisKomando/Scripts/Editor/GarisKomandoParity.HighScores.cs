@@ -24,7 +24,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = HighScoresDvId, change = "Level high scores and ranks (view only)",
-                zod = "no score, rank or table: the end of a game only counts the teams that still own units (zserver.cpp:325-367) and adds a win or a loss to an online account (zserver.cpp:2885-2925)",
+                zod = "no score, rank or table: the end of a game only counts the teams that still own units  and adds a win or a loss to an online account ",
                 gariskomando = $"OzHighScores: score = victory {g(OzHighScores.VictoryPoints)} + speed ({g(OzHighScores.SpeedMax)} - {OzHighScores.SpeedPerSecond} per second, a victory only) " +
                         $"+ combat {g(OzHighScores.CombatMax)} x kills / (kills + losses) + territory {g(OzHighScores.TerritoryMax)} x zones held / zones; ranks by score, fourteen army ranks: PRIVATE, then {OzHighScores.LadderLine()}; " +
                         $"the {OzHighScores.TableSize} best victories per level and difficulty in a local file ({OzHighScores.FileName} in the game's own data folder); shown on the end screen (score strip with its TOP {OzHighScores.TableSize} table), on the level cards (BEST chip) and in the HIGH SCORES popup of the battlefield screen (every entry: the side it was won with, ZOD red or EVILZOD blue, both sides in the same tables under the same rules; rank, score, time, units killed, lost and built, zones); no sim rule reads it",

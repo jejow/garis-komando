@@ -50,7 +50,7 @@ namespace GarisKomando.EditorTools
                         "(integer maths, the rest carried to the next tick), never above full; inside a vehicle, gun or troop carrier the crew list keeps his hit points (no repair there); a destroyed hero never comes back. " +
                         "Set where the kind's numbers are set (at the start and every time he gets out). View: the unit panel's health label reads SELF-REPAIR for them (green while he repairs, UI/GarisKomandoHud.HeroRegen.cs)",
                 measured = measured,
-                toggle = "ZWorld.HeroBoostDeviation: set at every game start (off in 'Zod exact', where no hero squad exists); headless default off and off in the version 1.1 counted checks (OzV11Kit.GameSwitches), this probe turns it on",
+                toggle = "ZWorld.HeroBoostDeviation: set at every game start (off in 'Classic mode', where no hero squad exists); headless default off and off in the version 1.1 counted checks (OzV11Kit.GameSwitches), this probe turns it on",
                 status = pass ? DevActive : DevCheck,
             });
         }

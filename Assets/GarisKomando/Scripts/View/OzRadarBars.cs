@@ -12,7 +12,7 @@ namespace GarisKomando
     /// warning's own <see cref="OzStrikeWarning.OwnsRadar"/> (a building of type radar, owned by the player's team, not destroyed), asked once per
     /// frame (<see cref="Tick"/>, cached by Time.frameCount), never per bar. A change counts once it held <see cref="OzRadarBarsRule.HoldSec"/> s
     /// of game time (World.Time): a radar flag both sides stand on changes owner every 0.2 s and must not make the bars pulse.</item>
-    /// <item>ONE switch: DV33's (PlayerPrefs oz_radar_dots 0 = the old minimap) turns this off too. Off as well: the Unit editor, 'Zod exact'
+    /// <item>ONE switch: DV33's (PlayerPrefs oz_radar_dots 0 = the old minimap) turns this off too. Off as well: the Unit editor, 'Classic mode'
     /// (read once per match), a match without a human side (ZWorld.IsHumanTeam, the strike warning's own gate). The rule itself, the enemy test,
     /// the hold and the fade: <see cref="OzRadarBarsRule"/> (no engine types).</item>
     /// <item>Who reads it: UI/GarisKomandoUnitOverlay.cs Draw (every small world bar: selected, hovered, a spread squad's members, HEALTH BARS ON EVERY
@@ -61,7 +61,7 @@ namespace GarisKomando
         public static bool NewFrame(int f) { if (f == frame) return false; frame = f; return true; }
 
         /// <summary>Why the rule is off now (null = it acts), from the live switches: DV33's (GarisKomandoMinimap.RadarRule), the Unit editor
-        /// (OzUeHooks.Active or its playground scene), 'Zod exact', the match's human side.</summary>
+        /// (OzUeHooks.Active or its playground scene), 'Classic mode', the match's human side.</summary>
         public static string WhyOffNow(ZWorld w, Team human, bool playgroundScene, bool zodExactPref)
             => OzRadarBarsRule.WhyOff(GarisKomandoMinimap.RadarRule, OzUeHooks.Active || playgroundScene, zodExactPref, w != null && w.IsHumanTeam(human));
 
@@ -75,7 +75,7 @@ namespace GarisKomando
             if (fresh)
             {
                 world = w;
-                zodExact = PlayerPrefs.GetInt("oz_zod_exact", 0) != 0;                                     // read once per match (ZGame reads it at the level start too: 0 = GarisKomando)
+                zodExact = PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) != 0;                                     // read once per match (ZGame reads it at the level start too: 0 = GarisKomando)
                 playground = OzUnitEditor.IsPlayground(SceneManager.GetActiveScene());                     // Scene.name allocates: once per match
             }
             var human = g.player;

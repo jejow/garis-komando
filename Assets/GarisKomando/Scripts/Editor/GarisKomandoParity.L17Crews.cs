@@ -12,7 +12,7 @@ namespace GarisKomando.EditorTools
     /// parked vehicles, ZWorld.L17Crews.cs), measured headless in the same sim as the parity rows (L17 with DV32 parked start, no bots,
     /// no orders, 45 s, once with the switch on and once off; the exit lanes rule DV66 on in both, as in every normal game).
     /// Menu GarisKomando/Deviations/L17 Start Crews (oz_l17_crews; read by ZGame at
-    /// every start: Easy + human vs CPU only, off in 'Zod exact').
+    /// every start: Easy + human vs CPU only, off in 'Classic mode').
     /// </summary>
     public static partial class GarisKomandoParity
     {
@@ -48,7 +48,7 @@ namespace GarisKomando.EditorTools
         static Deviation DevL17Crews(Func<string, int, int> getInt)
         {
             var on = L17CrewsProbe(true); var off = L17CrewsProbe(false);
-            bool pref = getInt("oz_l17_crews", 1) == 1 && getInt("oz_zod_exact", 0) == 0 && getInt("oz_l17_parked", 1) == 1;
+            bool pref = getInt("oz_l17_crews", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0 && getInt("oz_l17_parked", 1) == 1;
             // a crew goes only to a start vehicle still empty when it leaves the door (red's own robots may have taken one meanwhile)
             bool ok = on.sentR > 0 && on.sentR == on.orders * Math.Max(1, ZL17Balance.CrewSquadSize) && on.orders <= on.parkedR && on.sentB == 0 &&
                       off.sentR == 0 && off.sentB == 0 && on.redVeh >= on.parkedR && on.redVeh > off.redVeh && on.first >= 0;
@@ -56,13 +56,13 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV63", change = "L17 EASY start crews: the player's fort sends a grunt driver into each of its parked start vehicles (DV32 follow-up)",
-                zod = "every owned map vehicle starts with one grunt driver inside (zvehicle.cpp:155-168); DV32 parks L17's start vehicles empty, which removes those drivers",
+                zod = "every owned map vehicle starts with one grunt driver inside; DV32 parks L17's start vehicles empty, which removes those drivers",
                 gariskomando = $"on L17 EASY in human vs CPU games, with DV32 on, from {ZL17Balance.CrewFirstSeconds.ToString("0.0", inv)} s the player's (red) fort sends out one {ZL17Balance.CrewType} per parked start vehicle of its side still empty " +
                         $"(Zod's start drivers), one every {ZL17Balance.CrewGapSeconds.ToString("0.0", inv)} s through its door (BuildingCreateUnit: door, roll-out sound, Rachel 'Robot manufactured', HUD toast; the fort's production timer untouched), " +
                         "each walking straight into its own vehicle (nearest the fort first: boarding, capture sound). Reason: the CPU is slow to take the car park while a human goes straight there, " +
                         "so human vs CPU is the target, not the bot-vs-bot share; Medium, Hard, the CPU side and bot matches keep the live L17 start (no crews)",
                 measured = $"L17 headless, no bots, exit lanes kept clear (DV66) as in every normal game, 45 s: on {on.sentR}/{on.sentB} crew robots out of the fort doors (red / blue) for {on.parkedR} red parked vehicles, {on.orders} enter orders, first at {(on.first >= 0 ? on.first.ToString("0.0", inv) + " s" : "never")}, red-owned vehicles {on.redVeh}; off {off.sentR}/{off.sentB} crews, red-owned vehicles {off.redVeh}",
-                toggle = $"PlayerPrefs oz_l17_crews = {(getInt("oz_l17_crews", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/L17 Start Crews; Easy + human vs CPU only; needs oz_l17_parked (DV32) and the exit lanes rule (DV66, oz_exit_lanes); off in 'Zod exact' (oz_zod_exact = 1)",
+                toggle = $"PlayerPrefs oz_l17_crews = {(getInt("oz_l17_crews", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/L17 Start Crews; Easy + human vs CPU only; needs oz_l17_parked (DV32) and the exit lanes rule (DV66, oz_exit_lanes); off in 'Classic mode'",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }

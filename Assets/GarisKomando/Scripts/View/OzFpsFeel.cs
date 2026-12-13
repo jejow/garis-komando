@@ -19,7 +19,7 @@ namespace GarisKomando
     /// rising edge plays the game's own lock blip (ui_target_lock), at most every <see cref="LockBlipGap"/> s.</item>
     /// <item>(2) Shift held while walking: the view's move order carries the sprint mark (PlayerInput.FpsSprint; the rule DV178 in
     /// Sim/ZObject.SprintOrder.cs: x ZWorld.SprintPct / 100 while that order is the unit's first waypoint). Pressing or letting go of Shift
-    /// sends the next order at once (with or without the mark). A gun does not walk; in 'Zod exact' the rule's switch is off and Shift changes
+    /// sends the next order at once (with or without the mark). A gun does not walk; in 'Classic mode' the rule's switch is off and Shift changes
     /// nothing.</item>
     /// <item>(3) In and out: the camera glides between the RTS camera's pose and the eye over <see cref="GlideSeconds"/> s (a cubic ease in and
     /// out; the field of view and the near clip with it), a soft whoosh (ui_band_whoosh) each way. A second Alt+F (or Esc) during the glide

@@ -7,26 +7,19 @@ using UnityEngine.UI;
 namespace GarisKomando
 {
     /// <summary>
-    /// Z's production window (gwproduction.cpp) for an own fort, robot factory or vehicle factory, in the kit's machined
-    /// frame (guide 9.6, Production/prod_frame: header band, amber tab, rivets, baked current-unit well, progress track and
-    /// queue slots; height 326 + 98 x rows).
-    /// Opens like Zod: left-click the building when no own unit is under the pointer (zplayer.cpp:3327-3331), or from the
-    /// factory list, a stored-cannon plate or a "gun manufactured" message; any left press on the map outside it closes it
-    /// (zplayer.cpp:3313-3324); it lives next to its building in map space (gwproduction.cpp:417-445) with a leader line to
-    /// it, clamped inside the view and clear of the HUD clusters. Only one window at a time.
-    /// Shows the building's Zod build list for its tech level (ZBuildLists.For), one row per class like Zod's full picker
-    /// (gwproduction_fus.cpp), the unit in production with its progress bar and time left straight from the Sim
-    /// (ZObject.ProductionProgress / ProductionTimeLeft, i.e. Zod's T = base x (1 - 0.5 flags) x (1 + 1.25 damage),
-    /// zbuilding.cpp:633-667, with the three factors spelled out), and the queue with Zod's rules (zbuilding.cpp:115-189,
-    /// 477-506): new entries go to the FRONT (built next), the last entry repeats forever, max 5, click an entry to remove it.
-    /// Click a unit tile = produce it now (Zod's Cancel, pick, OK in one click: STOP_BUILDING then START_BUILDING, so the new
-    /// unit becomes the repeating one); right-click or Shift+click = ADD_BUILDING_QUEUE. STOP = Zod's Cancel while building.
-    /// PLACE = stored cannon placement (PlayerInput.BeginPlaceCannon). SET RALLY / CLEAR = rally points (GarisKomandoRallyPoints).
+    /// The production window follows the selected fort or factory and stays clear of the HUD.
+    /// Open it from the building, factory list, stored cannons or production messages. A click elsewhere closes it.
+    /// The tech level sets the available units. ZObject.ProductionProgress and ProductionTimeLeft supply the
+    /// progress bar and remaining time. Flag control reduces production time and damage increases it.
+    ///
+    /// Select a unit to start producing it immediately. Right-click or Shift+click places it at the front of
+    /// the queue, which holds up to five entries. Click an entry to remove it. The last entry repeats until stopped.
+    /// PLACE positions a stored cannon. SET RALLY and CLEAR control the rally route.
     /// </summary>
     [DefaultExecutionOrder(10)]
     public partial class GarisKomandoProductionWindow : MonoBehaviour
     {
-        [Tooltip("Zod: the window sits next to its building in map space; off = docked at the left of the screen")] public bool anchorToBuilding = true;
+        [Tooltip("Show the window beside its building. Turn off to dock it on the left of the screen.")] public bool anchorToBuilding = true;
 
         public ZObject Building { get; private set; }
         public bool IsOpen => Building != null;
@@ -138,7 +131,7 @@ namespace GarisKomando
             bRepeat = HudButton.Make(queueRoot, "RepeatToggle", "REPEAT", new Vector2(OzLayout.ProdRepeatBtnW, OzLayout.ProdActionH), HudButtonKind.Small, 12, 0.14f, HudButtonStyle.Normal);
             bRepeat.Rt.Place(new OzRect(OzLayout.ProdRepeatBtnX, OzLayout.ProdQueueSlotY + (OzLayout.ProdQueueSize - OzLayout.ProdActionH) * 0.5f, OzLayout.ProdRepeatBtnW, OzLayout.ProdActionH));
             bRepeat.Priority = 10;
-            bRepeat.Tooltip = "REPEAT|On: when the queue is empty the last unit keeps being built (Zod auto-production). Off: the factory stops after the queue.|";
+            bRepeat.Tooltip = "REPEAT|On: when the queue is empty the last unit keeps being built. Off: the factory stops after the queue.|";
             bRepeat.OnClick = c => ToggleRepeat();
             bRepeat.Rt.gameObject.SetActive(ZWorld.FifoQueueDeviation);
             actionsRoot = Hud.Node("Actions", body); actionsRoot.Place(new OzRect(0, 0, OzLayout.ProdW, OzLayout.ProdActionH));
@@ -149,9 +142,9 @@ namespace GarisKomando
                 b.Rt.Place(new OzRect(OzLayout.ProdActionX0 + OzLayout.ProdActionStep * ai++, 0, OzLayout.ProdActionW, OzLayout.ProdActionH));
                 b.Tooltip = tip; b.Priority = 10; return b;
             }
-            bStop = Btn("Stop", "STOP", "STOP|Stop production and clear the queue (Zod: Cancel).|", HudButtonStyle.Danger);
+            bStop = Btn("Stop", "STOP", "STOP|Stop production and clear the queue.|", HudButtonStyle.Danger);
             bPlace = Btn("Place", "PLACE", "PLACE|Place the stored cannon: then click a free 2x2 spot inside this zone.|" + OzBindings.Cap(OzAction.PlaceCannon), HudButtonStyle.Normal);
-            bRally = Btn("Rally", "SET RALLY", "SET RALLY|Click the map or minimap (Shift+clicks = a route, Esc cancels). Zod way: nothing selected, right-click the map.|" + OzBindings.Cap(OzAction.RepairVehicles), HudButtonStyle.Normal);   // K327: its key, the repair key while a build menu is open (View/OzRallyKey.cs)
+            bRally = Btn("Rally", "SET RALLY", "SET RALLY|Click the map or minimap (Shift+clicks = a route, Esc cancels). With no unit selected, right-click the map.|" + OzBindings.Cap(OzAction.RepairVehicles), HudButtonStyle.Normal);   // K327: its key, the repair key while a build menu is open (View/OzRallyKey.cs)
             bClear = Btn("ClearRally", "CLEAR", "CLEAR RALLY|Remove the rally points: new units stop at the door.|", HudButtonStyle.Normal);
             bStop.OnClick = c => { if (Building != null && W.StopBuilding(hud.Player, Building)) { OzFactoryReminder.ProductionSet(Building); OzSfx.Ui("ui_production_cancel"); AudioDirector.Announce("ann_manufacturing_cancelled"); hud.Toast("PRODUCTION STOPPED", HudStyle.Muted); } };
             bPlace.OnClick = c => { var b = Building; if (b != null && b.StoredCannons.Count > 0) { hud.input.BeginPlaceCannon(b); hud.Toast($"PLACE THE {UnitInfo.Name(b.StoredCannons[0])}: CLICK A SPOT IN THE ZONE", HudStyle.Amber, 3f); Close(); } };
@@ -210,9 +203,9 @@ namespace GarisKomando
             if (hud == null || W == null) return;
             var m = Mouse.current; var kb = Keyboard.current; if (m == null) return;
             var b = Building;
-            if (b != null && (b.Owner != hud.Player || W.Get(b.Id) == null)) { Close(); b = null; }            // captured or gone (gwproduction.cpp:106-111)
+            if (b != null && (b.Owner != hud.Player || W.Get(b.Id) == null)) { Close(); b = null; }            // captured or gone
             if (b != null && kb != null && kb.escapeKey.wasPressedThisFrame && !hud.Rally.Armed && hud.input.Placing == null && !hud.Modal) { Close(); b = null; }
-            // Zod (zplayer.cpp:3313-3331, zplayer_events.cpp:229-232) opens the window on the PRESS on an own fort / factory with no
+            // Zod  opens the window on the PRESS on an own fort / factory with no
             // own unit under the pointer and keeps the selection, so a box-select that began on a building opened the menu instead
             // of the box. b30: the window opens when that press is let go as a CLICK: still on the same building, the pointer
             // never further than GarisKomandoHud.BuildingClickSlopPx from where it went down (a press that travels further is handed to
@@ -305,12 +298,12 @@ namespace GarisKomando
         void Produce(string unit)
         {
             var b = Building; if (b == null) return;
-            // gwproduction.cpp:478-503: OK is hidden in PLACE and only closes the window in PAUSED (destroyed / 70 units)
+            // simulation: OK is hidden in PLACE and only closes the window in PAUSED (destroyed / 70 units)
             var st = State(b, out _);
             if (st == "PLACE") { OzSfx.Ui("ui_error"); hud.Toast("PLACE THE STORED CANNON FIRST", HudStyle.Amber); return; }
             if (st == "PAUSED") { if (!b.Destroyed) AudioDirector.Announce("ann_production_paused"); hud.Toast(b.Destroyed ? "BUILDING DESTROYED: PRODUCTION PAUSED" : "UNIT LIMIT (70): PRODUCTION PAUSED", HudStyle.Danger); return; }
             if (b.Building && b.CurUnit == unit) { OzSfx.Ui("ui_production_pick"); hud.Toast($"{UnitInfo.Name(unit)} IS ALREADY IN PRODUCTION", HudStyle.Muted); return; }
-            if (b.Building) W.StopBuilding(hud.Player, b);                                                 // Zod: Cancel ...
+            if (b.Building) W.StopBuilding(hud.Player, b);                                                 // Cancel ...
             bool started = W.StartBuilding(hud.Player, b, unit);
             if (started) OzFactoryReminder.ProductionSet(b);   // factory reminder (k247, UI/OzFactoryReminder.cs): he set this factory's production himself
             if (started) { OzSfx.Ui("ui_production_ok"); AudioDirector.Announce("ann_starting_manufacture"); } else OzSfx.Ui("ui_error");
@@ -358,7 +351,7 @@ namespace GarisKomando
             if (W.CancelBuildingQueue(hud.Player, b, i, u)) { OzFactoryReminder.ProductionSet(b); OzSfx.Ui("ui_queue_remove"); hud.Toast($"{UnitInfo.Name(u)} REMOVED FROM THE QUEUE", HudStyle.Muted); }
         }
 
-        /// <summary>Zod's window state in Zod's order (zbuilding.cpp:77-83 GetBuildState, then gwproduction.cpp:383-387 SetState):
+        /// <summary>Zod's window state in Zod's order (GetBuildState, then simulation SetState):
         /// PAUSED at the 70-unit cap, else BUILDING / SELECT; stored cannons turn it into PLACE; a destroyed building is
         /// always PAUSED.</summary>
         string State(ZObject b, out Color c)
@@ -447,7 +440,7 @@ namespace GarisKomando
             var pend = hud.Rally.PendingFor(b);
             if (TextDue(b, hover, st, pend != null ? pend.Count : -1, now)) RefreshText(b, st, shown, building, paused, hp, pend);
 
-            SetB(bStop, b.Building && st == "BUILDING");                                                   // Zod: Cancel stops production only in BUILDING
+            SetB(bStop, b.Building && st == "BUILDING");                                                   // Cancel stops production only in BUILDING
             SetB(bPlace, b.StoredCannons.Count > 0);
             SetB(bClear, b.RallyPoints.Count > 0 || pend != null);
             SetB(bRally, true);
@@ -514,7 +507,7 @@ namespace GarisKomando
                 }
             }
 
-            // queue slots: index 0 is built next; the last one repeats (zbuilding.cpp:477-506)
+            // queue slots: index 0 is built next; the last one repeats
             for (int i = 0; i < chips.Count; i++)
             {
                 var c = chips[i]; bool on = i < b.Queue.Count;

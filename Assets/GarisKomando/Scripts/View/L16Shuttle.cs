@@ -35,7 +35,7 @@ namespace GarisKomando
     /// outermost points against the ground under them): the pieces are large and their pivot is at their middle, so the game's
     /// mover (which lands a piece when its pivot reaches the ground) would let a dome half sink 2 m into the ground before it settles.</item>
     /// </list>
-    /// 'Zod exact' (the rule off): the hut of the map stands there again, the ship and its searchlight are not drawn.
+    /// 'Classic mode' (the rule off): the hut of the map stands there again, the ship and its searchlight are not drawn.
     /// View only. Play check: Stage, LastEvent, PiecesThrown, ShownTeam, lights, exhaust, searchlight.
     /// </summary>
     [RequireComponent(typeof(DetailProp))]
@@ -49,12 +49,12 @@ namespace GarisKomando
         public Renderer hull;
         [Tooltip("the lights and the exhaust wisp: components of their own on this same root (a unit version keeps them)")] public OzShuttleLights lights;
         public OzShuttleExhaust exhaust;
-        [Tooltip("the army searchlight beside the ship (an object of its own): broken with the ship, hidden in 'Zod exact'")] public OzFieldSearchlight searchlight;
+        [Tooltip("the army searchlight beside the ship (an object of its own): broken with the ship, hidden in 'Classic mode'")] public OzFieldSearchlight searchlight;
         [Tooltip("the wreck that stays for a while: rear body and rear legs (child RUIN_Wreck, shown by the detail's break)")] public Transform wreck;
         [Tooltip("the wreck pieces that fly: dome halves, engines, front legs (renderers off until the ship is destroyed)")] public Transform[] pieces = new Transform[0];
         [Tooltip("the outermost points of each flying piece, same order as pieces (the piece lands on its lowest point)")] public PieceShape[] pieceShapes = new PieceShape[0];
         public Transform smokeAt, topAt;
-        [Tooltip("the hut of the map this ship replaces (kept in the scene, inactive; shown again in 'Zod exact')")] public GameObject replacedHut;
+        [Tooltip("the hut of the map this ship replaces (kept in the scene, inactive; shown again in 'Classic mode')")] public GameObject replacedHut;
         [Tooltip("plants the menu switched off under the ship (switched on again when the menu runs again)")] public GameObject[] hiddenPlants = new GameObject[0];
         [Header("damage")]
         public float wreckSeconds = 16f;
@@ -104,7 +104,7 @@ namespace GarisKomando
             if (!RuleOff) ApplyTeam(true);
         }
 
-        /// <summary>'Zod exact': the rule is off, the hut of the map is in the rules again: show it and do not draw the ship. Asked
+        /// <summary>'Classic mode': the rule is off, the hut of the map is in the rules again: show it and do not draw the ship. Asked
         /// once, as soon as the game has its rules (at the start, else in the first frames).</summary>
         void KnowRule()
         {
@@ -112,7 +112,7 @@ namespace GarisKomando
             ruleKnown = true;
             if (OzPlayableShuttle.TakeOver(this, g)) return;                              // DV118: the playable shuttle (or the option SHUTTLE off) takes the scene's ship over (View/OzPlayableShuttle.cs)
             if (g.World.L16Shuttle != null)
-            {   // item 174: the hut beside the start camp is out of the rules: its scene object is not drawn (it stands again in 'Zod exact')
+            {   // item 174: the hut beside the start camp is out of the rules: its scene object is not drawn (it stands again in 'Classic mode')
                 if (g.World.L16CampHutRemoved)
                 {
                     var zod = GameObject.Find("ZodObjects"); var ch = zod ? zod.transform.Find("hut_" + ZWorld.L16CampHutTile[0] + "_" + ZWorld.L16CampHutTile[1]) : null;

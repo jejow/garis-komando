@@ -14,7 +14,7 @@ namespace GarisKomando.EditorTools
         [MenuItem("Garis Komando/V1.5/UE Exit Driver Tab: Play Check (the Unit editor open)")]
         static void Run()
         {
-            if (!Application.isPlaying || !OzUnitEditor.Active) { Debug.LogWarning("[Garis Komando] UE exit driver check: open the Unit editor in Play first (main menu, UNIT EDITOR; the normal mode, not 'Zod exact')"); return; }
+            if (!Application.isPlaying || !OzUnitEditor.Active) { Debug.LogWarning("[Garis Komando] UE exit driver check: open the Unit editor in Play first (main menu, UNIT EDITOR; the normal mode, not 'Classic mode')"); return; }
             if (OzUeDriverTabCheck.Running) { Debug.LogWarning("[Garis Komando] UE exit driver check: already running"); return; }
             OzUeDriverTabCheck.Folder = PlayFolder;
             OzUeDriverTabCheck.Begin();

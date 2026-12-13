@@ -22,7 +22,7 @@ namespace GarisKomando.EditorTools
                 measured = OzV11Kit.VerdictCell(report, out pass);
             }
             catch (Exception ex) { measured = "the check threw " + ex.GetType().Name + ": " + ex.Message; pass = false; }
-            bool exact = getInt("oz_zod_exact", 0) != 0, row = getInt("oz_overtake", 0) == 1, on = !exact && row;
+            bool exact = getInt(ZConst.ClassicRulesKey, 0) != 0, row = getInt("oz_overtake", 0) == 1, on = !exact && row;
             var inv = CultureInfo.InvariantCulture;
             list.Add(new Deviation
             {
@@ -37,7 +37,7 @@ namespace GarisKomando.EditorTools
                         $"(2) Never: in or at a bridge, a water crossing, a fort gate or a passage (their queues are untouched); within {ZPathing.PassMinLeft.ToString(inv)} px of the end of the way; under an attack order; on a group order whose clicked point has an enemy unit, gun or building within " +
                         $"{ZPathing.ContactRange.ToString(inv)} px; while an enemy is that near; a unit marked KeepTogether (the mark for units that another rule marches as one body). Why: a player found armies much slower than in the original; counted, jeeps behind a heavy tank arrived about 2 times later than alone (Sim/ZOvertake.cs)",
                 measured = "Garis Komando/V1.1/Count Faster Units Passing (f40): " + measured,
-                toggle = $"ZWorld.OvertakeDeviation: OFF BY DEFAULT; the game turns it on at a match start only when the Options row FAST UNITS PASS SLOW ONES (ADVANCED tab) is on (oz_overtake = {(row ? "1" : "0 (default)")}) and not in 'Zod exact' (oz_zod_exact = {(exact ? "1" : "0")}); the parity report, this block and every counted check turn it off for their own runs, so the other rows run without it",
+                toggle = $"ZWorld.OvertakeDeviation: OFF BY DEFAULT; the game turns it on at a match start only when the Options row FAST UNITS PASS SLOW ONES (ADVANCED tab) is on (oz_overtake = {(row ? "1" : "0 (default)")}) and not in 'Classic mode' (ClassicRulesKey = {(exact ? "1" : "0")}); the parity report, this block and every counted check turn it off for their own runs, so the other rows run without it",
                 status = !pass ? DevCheck : on ? DevActive : DevActive + " (off by pref)",
             });
         }

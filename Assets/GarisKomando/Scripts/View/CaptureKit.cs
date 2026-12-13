@@ -11,7 +11,7 @@ namespace GarisKomando
     /// Video capture kit (plan/04 sec. 6 / 6b, BR17). Off in normal play: active with the command line `-showcase`,
     /// `-demo`, `-cinematic` or `-maptop`, or after Ctrl+Shift+F12 in game (editor and build).
     /// <list type="bullet">
-    /// <item>F8 demo mode: the CPU plays both sides (a red Zod bot is added / removed). `-demo` starts with it on.</item>
+    /// <item>F8 demo mode: the CPU plays both sides (the red CPU controller is toggled). `-demo` starts with it on.</item>
     /// <item>F9 cycles the cinematic camera: orbit (selected unit, else the red fort), low chase behind the selected unit,
     /// low flyover fort to fort along the map, crane-up from the ground to the overview, back to the RTS camera. HUD and
     /// cursor hidden in the cinematic modes; eased, no jumps. `[` / `]` slower / faster. `-cinematic` starts in the flyover.</item>

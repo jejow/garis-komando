@@ -2,8 +2,8 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// GarisKomando deviation DV115 "the CPU builds a mix of units": heavy tanks and mobile missile launchers later in a game, and a mix of
-    /// robot squads from the start. Zod's bot builds the FIRST unit of its preferred list (medium, light, jeep, pyro, tough, sniper,
-    /// tough, psycho; zbot.cpp:20-27, :1372-1432) that a producer can make, so a vehicle factory or fort that can make Medium tanks
+    /// robot squads from the start. the default bot builds the FIRST unit of its preferred list (medium, light, jeep, pyro, tough, sniper,
+    /// tough, psycho) that a producer can make, so a vehicle factory or fort that can make Medium tanks
     /// builds Medium tanks forever (the heavy tank and the missile launcher are not in the list at all), and a robot factory that can
     /// make Pyros builds only Pyros (DV71 adds its Laser squads).
     /// <para>With DV115, after Zod's pick and the Laser rhythm of DV71 (which wins), before the Electrobot claim of DV46:</para>
@@ -22,7 +22,7 @@ namespace GarisKomando.Sim
     /// </list>
     /// <para>Every other pick stays Zod's. Normal and Easy alike; no level is named anywhere. Deterministic: two counters per building,
     /// no random draw, the same STOP_BUILDING + START_BUILDING commands. Switch: <see cref="ZWorld.BotHeavyDeviation"/> (the game turns
-    /// it on at every start, off in 'Zod exact'; headless default off; with it off every pick is today's).</para>
+    /// it on at every start, off in 'Classic mode'; headless default off; with it off every pick is today's).</para>
     /// </summary>
     public sealed partial class ZBot
     {
@@ -78,7 +78,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV115 the CPU builds a mix of units (ZBot.HeavyMix.cs). ZGame turns it on at every start (off in 'Zod exact');
+        /// <summary>DV115 the CPU builds a mix of units (ZBot.HeavyMix.cs). ZGame turns it on at every start (off in 'Classic mode');
         /// headless checks keep Zod's picks unless they switch it on.</summary>
         public static bool BotHeavyDeviation = false;
 

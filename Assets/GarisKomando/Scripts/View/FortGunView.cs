@@ -9,10 +9,10 @@ using UnityEngine.SceneManagement;
 namespace GarisKomando
 {
     /// <summary>
-    /// The big gun on top of every fort (view only, Zod parity untouched).
+    /// The big gun on top of every fort (view only, Baseline checks untouched).
     ///
     /// Z rule (plan/research/zod_buildings_production_territory.md, "Fort guns: forts do not shoot"): a fort never fires. Its
-    /// guns are the ordinary cannons on its 4 turret spots (local px (16,0) (16,48) (112,0) (112,48), bfort.cpp:534-548,
+    /// guns are the ordinary cannons on its 4 turret spots (local px (16,0) (16,48) (112,0) (112,48),
     /// ZWorld.MarkFortTurretCannons ZWorld.cs:160-166 / ZWorld.Rules.cs:305-320). So the central gun of the imported fort is a
     /// view of THOSE cannons: it tracks what they shoot at (their AttackObject), or, while they are idle, the nearest enemy
     /// inside their range, and it fires a heavy shell every time they really fire (their MissileFired / Hitscan events),
@@ -109,7 +109,7 @@ namespace GarisKomando
         [Header("Idle / targeting")]
         [Tooltip("Slow scan around the rest heading when nothing is in range")] public bool idleScan = true;
         public float idleScanAmplitude = 26f, idleScanPeriod = 24f;
-        [Tooltip("Without turret cannons: still track enemies near the fort (never fires; Zod 'fort in danger' 250 px)")] public bool trackWithoutCannons = true;
+        [Tooltip("Track enemies within 250 pixels of the fort even when it has no cannons. The fort cannot fire without a cannon.")] public bool trackWithoutCannons = true;
         public int dangerRadiusPx = 250;
 
         [Header("Sound: AudioDirector event ids")]

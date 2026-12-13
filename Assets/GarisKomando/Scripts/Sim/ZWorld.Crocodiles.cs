@@ -80,7 +80,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         public static bool CrocodileDeviation, CrocHurryDeviation, CrocFleeDeviation, CrocWaterCostDeviation;
-        /// <summary>ZGame, at every start: 'Zod exact' turns all four off; each has its own PlayerPrefs switch.</summary>
+        /// <summary>ZGame, at every start: 'Classic mode' turns all four off; each has its own PlayerPrefs switch.</summary>
         public static void SetCrocodileRules(bool game, bool bite, bool hurry, bool flee, bool waterCost)
         { CrocodileDeviation = game && bite; CrocHurryDeviation = game && bite && hurry; CrocFleeDeviation = game && bite && flee; CrocWaterCostDeviation = game && waterCost; }
 

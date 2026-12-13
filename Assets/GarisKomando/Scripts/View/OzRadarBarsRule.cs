@@ -15,8 +15,8 @@ namespace GarisKomando
     /// (<see cref="Owns"/>). The sim's capture check runs every 0.2 s and gives a contested flag to the first unit of the other team on it
     /// bar would pulse while that lasts. The same truth, only held: never a second count of radars. Game time, so the pause (the sim clock
     /// stops) holds the wait too, and at any game speed the hold is three of the sim's capture checks.</item>
-    /// <item>Off (every bar as before, at once, no hold): DV33's switch off (PlayerPrefs oz_radar_dots 0), the Unit editor, 'Zod exact' (the Zod
-    /// Engine shows an enemy's health on mouse-over with no radar condition: zplayer.cpp:2178-2189, zobject.cpp:555-608, 611-700), a match
+    /// <item>Off (every bar as before, at once, no hold): DV33's switch off (PlayerPrefs oz_radar_dots 0), the Unit editor, 'Classic mode' (the Zod
+    /// Engine shows an enemy's health on mouse-over with no radar condition: simulation), a match
     /// without a human side.</item>
     /// <item>No pop: one shared factor <see cref="K"/> for every enemy bar. Its progress <see cref="P"/> moves toward 1 (bars shown) or 0 (hidden)
     /// by at most dt / FadeSeconds a frame, dt the frame's unscaled time capped at <see cref="MaxStep"/> (a hitch or the first frame after a
@@ -123,7 +123,7 @@ namespace GarisKomando
         {
             if (!radarDotsSwitch) return "DV33's switch is off (PlayerPrefs oz_radar_dots 0: every unit and every bar shown)";
             if (unitEditor) return "the Unit editor";
-            if (zodExact) return "'Zod exact' (standard rules show an enemy's health on mouse-over with no radar)";
+            if (zodExact) return "'Classic mode' (standard rules show an enemy's health on mouse-over with no radar)";
             if (!humanSide) return "no human side (a computer match)";
             return null;
         }

@@ -10,7 +10,7 @@ namespace GarisKomando.Sim
     ///     another unit is refused. Exception: a leader never waits for its own minions (they are pushed aside). Then, in
     ///     order: queue behind a unit going the same way (shortened step, no overtaking weave), crowd arrival (on the last leg
     ///     of a MOVE, touching a standing unit of its own team that is nearer the goal = arrived), ask an idle blocker to step
-    ///     aside (a Zod ScuffleUnits-style MOVE waypoint, zserver.cpp:974-1041), sidestep 45 / 90 deg keep-right, shortened
+    ///     aside (a Zod ScuffleUnits-style MOVE waypoint), sidestep 45 / 90 deg keep-right, shortened
     ///     step, else hold. The step length never grows, so Zod's speeds stay exact.
     ///  2. PushApart (end of tick): pairs still closer than the spacing (a squad created on one pixel, a spawn, Zod's snap to
     ///     a waypoint) are pushed apart at up to 40 px/s: static units (cannons, empty vehicles) never move, a leader is never
@@ -168,7 +168,7 @@ namespace GarisKomando.Sim
         readonly List<(ZObject u, double dx, double dy)> plan = new List<(ZObject, double, double)>();
 
         /// <summary>A walking unit pushes a standing team-mate out of its way (idle, parked, or held in a jam: Zod's own
-        /// ScuffleUnits nudges idle units too, zserver.cpp:974-1041). b gives way sideways off a's line (else ahead of it) by
+        /// ScuffleUnits nudges idle units too). b gives way sideways off a's line (else ahead of it) by
         /// exactly what a's step needs, never more than 3 px a tick; units in b's way give way in turn, three deep. Only a unit
         /// that outranks b pushes (idle units give way to anyone; else vehicle, leader, lower id; robots never push vehicles),
         /// so two units never push each other back and forth; nobody is pushed into a wall, onto water (vehicles), into a lane
@@ -434,7 +434,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>Units standing on one pixel (Zod creates a squad, a factory output or an ejected crew on the same
-        /// coordinates, zserver.cpp:623-657): every unit but the first moves at once to the nearest free spot around the stack
+        /// coordinates): every unit but the first moves at once to the nearest free spot around the stack
         /// (8 directions from its heading, spacing + 1 px, free of walls and units); the view eases robots there.</summary>
         void Unstack()
         {
@@ -521,7 +521,7 @@ namespace GarisKomando.Sim
                 double l = Math.Sqrt(px * px + py * py);
                 if (l < 1e-6) continue;
                 if (l > cap) { px *= cap / l; py *= cap / l; }
-                // axis-only or turned lateral push has a forward part, which would move the unit faster than its Zod speed)
+                // axis-only or turned lateral push has a forward part, which would move the unit faster than its base speed)
                 if (TryNudgeFwd(o, px, py, fhx, fhy) || TryNudgeFwd(o, px, 0, fhx, fhy) || TryNudgeFwd(o, 0, py, fhx, fhy) || TryNudgeTurned(o, px, py, fhx, fhy)) { s.lastPushed = W.Time; if (o.IsMoving) s.reaim = true; }
                 else
                 {

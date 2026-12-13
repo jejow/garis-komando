@@ -2,9 +2,9 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// DV81 "Ctrl to attack an empty vehicle or gun". A vehicle or gun with nobody inside belongs to the null team. Zod's order
-    /// table (zplayer.cpp:2746-2881) gives every selected vehicle and gun an ATTACK order on anything that is not of its team, the
-    /// null team included (:2797-2826), while robots get ENTER (:2837-2843); the cursor shows ENTER as
-    /// soon as one robot is selected (:2235), also when the vehicles of the same selection will attack. So one right-click on an
+    /// table  gives every selected vehicle and gun an ATTACK order on anything that is not of its team, the
+    /// null team included, while robots get ENTER; the cursor shows ENTER as
+    /// soon as one robot is selected, also when the vehicles of the same selection will attack. So one right-click on an
     /// empty gun the player wanted to man could shell it.
     /// <para>With DV81 a right-click on an empty vehicle or gun is an attack order only while Ctrl is held, the same key that
     /// attacks a neutral building. Without Ctrl: robots get the ENTER order as before, vehicles a plain move to the clicked point
@@ -14,7 +14,7 @@ namespace GarisKomando.Sim
     /// them. What units choose by themselves is unchanged (nothing picks the null team: ZObject.CheckPassiveEngage, CheckAttackTo),
     /// and so are the CPU's orders (ZBot.Command: ENTER on an empty vehicle or gun, never ATTACK).</para>
     /// <para>One rule of the simulation belongs to DV81: DropQueuedAttacksOnEmptied. When a crew is shot out, Zod drops only the
-    /// FIRST waypoint of every attacker (zserver.cpp:1849-1870); an attack order that waits further back in a unit's list would
+    /// FIRST waypoint of every attacker; an attack order that waits further back in a unit's list would
     /// later shell the empty vehicle without Ctrl. For human teams those waiting orders are dropped as well; CPU teams keep Zod's
     /// rule, so the CPU's game is the same.</para>
     /// </summary>

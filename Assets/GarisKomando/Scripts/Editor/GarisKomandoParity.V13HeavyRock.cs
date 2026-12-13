@@ -24,12 +24,12 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV164", change = "A heavy tank (1.5: also a Mammoth or a Bizon) standing idle clears a rock it clips: it turns its gun and shoots that rock until it is gone, then stands idle again",
-                zod = "a rock is blasted only when a path runs into it (zobject.cpp:3716-3747); a unit standing by one leaves it alone",
+                zod = "a rock is blasted only when a path runs into it; a unit standing by one leaves it alone",
                 gariskomando = "Sim/ZObject.HeavyRock.cs: a crewed heavy tank, Mammoth or Bizon (1.5 r14_r16, Sim/ZObject.BigRock.cs: what clips from their bigger models: " + ZWorld.BigRockText + "), no other unit, after " + ZWorld.HeavyRockIdleSeconds.ToString("0.0", System.Globalization.CultureInfo.InvariantCulture) + " s standing idle with no enemy in its agro reach, " +
                         "at a rock whose foot lies within the reach of its barrels from the turret ring (they sweep all round when idle) + the rock's own radius, whole pixels, at the drawn vehicle size. " +
                         "It never moves. An order, a target, an agro win at once. The shot, its sound, the rock's damage and break are the game's; the shell is aimed at the rock's foot and hurts that rock alone. Both teams and the computer. No random draw of its own",
                 measured = measured,
-                toggle = "ZWorld.HeavyRockDeviation: on in a game, off in 'Zod exact' (View/ZGame.cs); off by default headless, in the parity rows and in the counted checks",
+                toggle = "ZWorld.HeavyRockDeviation: on in a game, off in 'Classic mode' (View/ZGame.cs); off by default headless, in the parity rows and in the counted checks",
                 status = pass ? DevActive : DevCheck,
             };
         }

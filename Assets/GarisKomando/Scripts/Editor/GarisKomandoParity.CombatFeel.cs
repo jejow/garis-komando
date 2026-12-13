@@ -12,7 +12,7 @@ namespace GarisKomando.EditorTools
 {
     /// <summary>
     /// The Deviations rows DV51 (no shot while knocked down) and DV52 (Tough / missile cannon rockets a bit slower;
-    /// Sim/ZObject.CombatFeel.cs), measured headless in the same sim as the parity rows (both switches off in every Zod row).
+    /// Sim/ZObject.CombatFeel.cs), measured headless in the same sim as the parity rows (both switches off in every baseline row).
     /// Menus: GarisKomando/Deviations/Knock Hold (oz_knock_hold), GarisKomando/Deviations/Rocket Speed (oz_rocket_speed).
     /// </summary>
     public static partial class GarisKomandoParity
@@ -98,15 +98,15 @@ namespace GarisKomando.EditorTools
             bool ok = on.knockAt >= 0 && len >= ZWorld.KnockBaseSec - tick && len <= ZWorld.KnockBaseSec + ZWorld.KnockSpreadSec + tick && on.inWindow == 0
                       && on.firstAfter >= on.knockUntil - tick && on.held > 0 && off.knockAt < 0 && off.inWindow >= 1
                       && far.knocks == 0 && nade.knocks == 0 && on2.knockUntil == on.knockUntil && on2.firstAfter == on.firstAfter && chanceOk;
-            bool pref = getInt("oz_knock_hold", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_knock_hold", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             string S(double s) => s < 0 ? "never" : s.ToString("0.00", CultureInfo.InvariantCulture) + " s";
             return new Deviation
             {
                 id = "DV51", change = "No shot while knocked down: a robot blown off its feet by a heavy blast gets up before it fires again",
-                zod = "no blast reaction: a robot hit by splash keeps firing on its cooldown (zobject.cpp:2102-2213; zserver.cpp:1080-1110 only removes health)",
+                zod = "no blast reaction: a robot hit by splash keeps firing on its cooldown (only removes health)",
                 gariskomando = $"only a strong DIRECT hit can knock a robot down: a rocket / tank / cannon / howitzer / MLRS / missile cannon / fort gun blast centred on it (inside {ZWorld.KnockDirectFrac:0.00} of the radius, or the shell aimed at it inside {ZWorld.KnockTargetFrac:0.00}; never a grenade or turret debris, never the fort defender), then a hashed roll: {ZWorld.KnockChanceHowitzer:0%} for the howitzer and the fort's gun, {ZWorld.KnockChance:0%} for all others, and never twice in a row (a robot that was knocked down skips the roll on its next such hit); every other hit is a view-only flinch that does not stop it or its attack timer. A knocked robot is down for {ZWorld.KnockBaseSec:0.0}-{ZWorld.KnockBaseSec + ZWorld.KnockSpreadSec:0.0} s (hashed from the robot and the blast, no rand() draw; already down = no refresh; at most {ZWorld.KnockMaxDown} down at once): its attack waits (no cooldown used), then it aims and fires as usual (a Tough prepares its bazooka again, DV11). The view (DV19) plays the fall / lie / get-up to end on that time. All robot types, the Electrobot too",
-                measured = $"L02 test map, an unkillable Tough firing at a grunt, a heavy-tank shell 8 px away after its 2nd rocket: down {S(on.knockAt)} -> {S(on.knockUntil)} ({S(len)}), rockets inside {on.inWindow}, first rocket after it at {S(on.firstAfter)} (+{S(on.firstAfter - on.knockUntil)}: the DV11 prepare), {on.held} attack ticks held; Zod exact: rockets inside the same window {off.inWindow} (cycle {S(off.cycle)}); (roll forced to 1 for this window test) shell 50 px away (outside {ZWorld.KnockDirectFrac:0.00} x 60 px): {far.knocks} knockdowns of the Tough; grenade 8 px away: {nade.knocks}; two runs identical {on2.knockUntil == on.knockUntil && on2.firstAfter == on.firstAfter}; 120 direct heavy-tank shells on a grunt: {tank.knocks} knockdowns / {tank.rolls} rolls ({pT:0%}), {tank.skips} skipped (never twice), most in a row {tank.maxRow}; 120 direct howitzer shells: {how.knocks} / {how.rolls} ({pH:0%}), {how.skips} skipped, most in a row {how.maxRow}",
-                toggle = $"ZWorld.KnockHoldDeviation (PlayerPrefs oz_knock_hold = {(getInt("oz_knock_hold", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Knock Hold; off in 'Zod exact' oz_zod_exact 1 and in every Zod row)",
+                measured = $"L02 test map, an unkillable Tough firing at a grunt, a heavy-tank shell 8 px away after its 2nd rocket: down {S(on.knockAt)} -> {S(on.knockUntil)} ({S(len)}), rockets inside {on.inWindow}, first rocket after it at {S(on.firstAfter)} (+{S(on.firstAfter - on.knockUntil)}: the DV11 prepare), {on.held} attack ticks held; Classic mode: rockets inside the same window {off.inWindow} (cycle {S(off.cycle)}); (roll forced to 1 for this window test) shell 50 px away (outside {ZWorld.KnockDirectFrac:0.00} x 60 px): {far.knocks} knockdowns of the Tough; grenade 8 px away: {nade.knocks}; two runs identical {on2.knockUntil == on.knockUntil && on2.firstAfter == on.firstAfter}; 120 direct heavy-tank shells on a grunt: {tank.knocks} knockdowns / {tank.rolls} rolls ({pT:0%}), {tank.skips} skipped (never twice), most in a row {tank.maxRow}; 120 direct howitzer shells: {how.knocks} / {how.rolls} ({pH:0%}), {how.skips} skipped, most in a row {how.maxRow}",
+                toggle = $"ZWorld.KnockHoldDeviation (PlayerPrefs oz_knock_hold = {(getInt("oz_knock_hold", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Knock Hold; off in 'Classic mode' and in every baseline row)",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }
@@ -146,15 +146,15 @@ namespace GarisKomando.EditorTools
             int wt = (int)Math.Round(zt * ZWorld.RocketSpeedFactor), wc = (int)Math.Round(zc * ZWorld.RocketSpeedFactor);
             bool ok = on.tough == wt && on.mc == wc && on.mlrs == zl && on.mech == zm && on.apcTough == wt && off.tough == zt && off.mc == zc && off.apcTough == zt
                       && on.flight > 0 && Math.Abs(on.flight - on.dist / wt) < 1e-4 && off.flight > 0 && Math.Abs(off.flight - off.dist / zt) < 1e-4;
-            bool pref = getInt("oz_rocket_speed", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_rocket_speed", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             string F(double v) => v.ToString("0.000", CultureInfo.InvariantCulture);
             return new Deviation
             {
                 id = "DV52", change = "Tough and missile cannon rockets a bit slower",
-                zod = $"attack_missile_speed (default_settings.txt, the live numbers = Zod's): tough {zt}, missile_cannon {zc}, missile_launcher {zl}, medium {zm} px/s; flight = distance / speed (zobject.cpp:2173)",
+                zod = $"attack_missile_speed (default_settings.txt, the live numbers = Zod's): tough {zt}, missile_cannon {zc}, missile_launcher {zl}, medium {zm} px/s; flight = distance / speed ",
                 gariskomando = $"x{ZWorld.RocketSpeedFactor:0.00}: the Tough's bazooka {wt} px/s (also an APC's Tough crew) and the missile cannon {wc} px/s; MLRS and the mech's rockets keep Zod's; lead, scatter, damage, splash and the target's dodge use the slower speed like any Zod missile. View (not in this row): the Tough, MLRS and missile cannon rockets ease out of the tube (60 % speed, smooth ramp) and land on the sim's blast (GarisKomandoFxPlayer.RocketEasing)",
-                measured = $"speeds on: tough {on.tough}, missile_cannon {on.mc}, missile_launcher {on.mlrs}, medium {on.mech}, APC with a Tough crew {on.apcTough} (off: {off.tough} / {off.mc} / {off.mlrs} / {off.mech} / {off.apcTough}); a Tough rocket over {F(on.dist)} px flies {F(on.flight)} s ({F(on.dist / Math.Max(1e-9, on.flight))} px/s), Zod exact {F(off.flight)} s over {F(off.dist)} px",
-                toggle = $"ZWorld.RocketSpeedDeviation (PlayerPrefs oz_rocket_speed = {(getInt("oz_rocket_speed", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Rocket Speed; off in 'Zod exact' oz_zod_exact 1, in every Zod row and in DV5's stat table)",
+                measured = $"speeds on: tough {on.tough}, missile_cannon {on.mc}, missile_launcher {on.mlrs}, medium {on.mech}, APC with a Tough crew {on.apcTough} (off: {off.tough} / {off.mc} / {off.mlrs} / {off.mech} / {off.apcTough}); a Tough rocket over {F(on.dist)} px flies {F(on.flight)} s ({F(on.dist / Math.Max(1e-9, on.flight))} px/s), Classic mode {F(off.flight)} s over {F(off.dist)} px",
+                toggle = $"ZWorld.RocketSpeedDeviation (PlayerPrefs oz_rocket_speed = {(getInt("oz_rocket_speed", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Rocket Speed; off in 'Classic mode', in every baseline row and in DV5's stat table)",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }

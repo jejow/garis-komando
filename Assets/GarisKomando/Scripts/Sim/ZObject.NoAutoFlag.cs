@@ -6,7 +6,7 @@ namespace GarisKomando.Sim
     /// GarisKomando deviation DV130 "under fire, no flag run of its own" (K438, item 439: a player's robot under fire never leaves a fight by
     /// itself to capture a flag; a flag the player clicked is always obeyed).
     /// <para>What sent a player's robot to a flag by itself, and why a fight did not stop it:
-    /// (1) the idle grab (ZObject.cs CheckPassiveEngageCore, Zod's zobject.cpp:1603-1853): an idle squad leader with no enemy in its agro
+    /// (1) the idle grab (ZObject.cs CheckPassiveEngageCore, Zod's simulation): an idle squad leader with no enemy in its agro
     /// range (attack range + 40 px) that it sees and has not found unreachable walks, running (DV54), to a flag that is not its team's
     /// within 220 px, and its squad follows it. A shooter that out-ranges it (a howitzer, a fort gun), one it cannot see, one it found it
     /// cannot reach, or a fight of the squad's other robot did not stop it;
@@ -33,12 +33,12 @@ namespace GarisKomando.Sim
     /// <para>Not changed: a flag, a move or any order the player gave (his waypoints are never touched); empty vehicles, guns and crates
     /// taken by themselves; vehicles; the computer's teams (computer against computer: every tick as before).</para>
     /// Deterministic: sim time and object order only, no random draw of its own. Switch <see cref="ZWorld.NoAutoFlagUnderFireDeviation"/>:
-    /// View/ZGame.cs sets it at every start (off in 'Zod exact'); off in headless worlds and in the counted checks unless they set it
+    /// View/ZGame.cs sets it at every start (off in 'Classic mode'); off in headless worlds and in the counted checks unless they set it
     /// (Editor/OzV11Kit.cs GameSwitches). Off = the game as before, tick for tick.
     /// </summary>
     public sealed partial class ZWorld
     {
-        /// <summary>DV130 switch (see ZObject.NoAutoFlag.cs). View/ZGame.cs sets it at every start (off in 'Zod exact'); headless default off.</summary>
+        /// <summary>DV130 switch (see ZObject.NoAutoFlag.cs). View/ZGame.cs sets it at every start (off in 'Classic mode'); headless default off.</summary>
         public static bool NoAutoFlagUnderFireDeviation = false;
         /// <summary>DV130: a hit keeps a squad "under fire" this many seconds (the span of the "our fort is taking fire" warning): while an enemy
         /// it would go and fight is near, its flag runs of its own wait until this long after the last hit (and nobody aims at it).</summary>

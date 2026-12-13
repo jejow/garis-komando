@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace GarisKomando.EditorTools
 {
-    /// <summary>1.5 kit bridge_health_r3: the parity row DV207 "bridges as weak as in Z" (Sim/ZWorld.BridgeHealth.cs, the hook in
+    /// <summary>1.5 kit bridge_health_r3: the parity row DV207 "adjusted bridge durability" (Sim/ZWorld.BridgeHealth.cs, the hook in
     /// Sim/ZWorld.cs CreateObject) and the menu of its counted check (OzV15BridgeHealthCount).</summary>
     public static partial class GarisKomandoParity
     {
@@ -17,17 +17,17 @@ namespace GarisKomando.EditorTools
             try
             {
                 string report; using (OzV11Kit.GameSwitches()) report = OzV15BridgeHealthCount.Quick(SettingsText, MapText);
-                measured = OzV11Kit.VerdictCell(report, out pass) + " (the whole check: menu GarisKomando/Checks/V1.5/Bridge health as in Z (no Play))";
+                measured = OzV11Kit.VerdictCell(report, out pass) + " (the whole check: menu GarisKomando/Checks/V1.5/Bridge durability (no Play))";
             }
             catch (Exception ex) { measured = "the probe threw " + ex.GetType().Name + ": " + ex.Message; pass = false; }
             list.Add(new Deviation
             {
-                id = "DV207", change = "Bridges as weak as in Z: every bridge (short or long, every level) has 46546 hit points instead of Zod's 83333, so the Mobile Missile launcher brings one down with Z's 6 missiles (Zod: 10-11) and every other weapon in the same share fewer shots (counted: Tough squad 54 -> 32 rockets, light tank 43-44 -> 25-26 shells, heavy tank 36 -> 20 shots, howitzer 22-23 -> 13 shells)",
-                zod = "bridge_building_health 2000 / 240 x MAX_UNIT_HEALTH = 83333 hit points (zsettings.cpp:261, zobject.cpp:150-153), Z's 2000; Zod cut the MLRS missile from Z's 360 / 240 to 62 / 74 (zsettings.cpp), so a bridge took 10-11 missiles in Zod against 5.6 in Z",
-                gariskomando = "Sim/ZWorld.BridgeHealth.cs: BridgeHitPoints = 83333 x (62 / 74) / (360 / 240) = 46546 (Z's share of a bridge per MLRS missile with Zod's missile); ZWorld.CreateObject gives it to every bridge_vert / bridge_horz as its maximum. " +
+                id = "DV207", change = "Bridge durability: every bridge (short or long, every level) has 46546 hit points instead of Zod's 83333, so the Mobile Missile launcher brings one down with the base 6 missiles (Zod: 10-11) and every other weapon in the same share fewer shots (counted: Tough squad 54 -> 32 rockets, light tank 43-44 -> 25-26 shells, heavy tank 36 -> 20 shots, howitzer 22-23 -> 13 shells)",
+                zod = "Base bridges have 83333 HP and withstand about ten missiles.",
+                gariskomando = "Sim/ZWorld.BridgeHealth.cs: BridgeHitPoints = 83333 x (62 / 74) / (360 / 240) = 46546 (adjusted damage fraction); ZWorld.CreateObject gives it to every bridge_vert / bridge_horz as its maximum. " +
                         "Damage, blasts, the damaged look below half, the start-destroyed bridges (L17, L18), the death blasts, the auto repair time and the crane's repair unchanged; a returned bridge comes back at its full (new) health",
                 measured = measured,
-                toggle = "ZWorld.BridgeHealthDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; the parity report's Zod rows and probes hold it off; off in every counted check unless the check sets it)",
+                toggle = "ZWorld.BridgeHealthDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off; off in every counted check unless the check sets it)",
                 status = !pass ? DevCheck : DevActive,
             });
         }
@@ -56,7 +56,7 @@ namespace GarisKomando.EditorTools
 
     public static class OzV15BridgeHealthMenu
     {
-        [MenuItem("Garis Komando/Checks/V1.5/Bridge health as in Z (no Play)")]
+        [MenuItem("Garis Komando/Checks/V1.5/Bridge durability (no Play)")]
         static void Count()
         {
             string r; using (OzV11Kit.GameSwitches()) r = OzV15BridgeHealthCount.Run(OzV11Kit.SettingsText, OzV11Kit.MapText);

@@ -5,7 +5,7 @@ using System.Linq;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// The Zod server (zserver.cpp) for one map: objects in creation order, the ~100 Hz loop (ScuffleUnits, delete killed
+    /// The base server  for one map: objects in creation order, the ~100 Hz loop (ScuffleUnits, delete killed
     /// objects, ProcessServer, path results, side effects, ProcessMissiles), death processing with debris missiles,
     /// drivers/sniping, entering and ejecting, squads, and the command layer shared by the player and the bot.
     /// Pure C#: runs headless for the parity tests and inside ZGame for the 3D view.
@@ -46,7 +46,7 @@ namespace GarisKomando.Sim
             w.Pathing = new ZPathing(w);
             w.InitClearance();                                                      // los_clearance_v1: building mesh table (DV22 / DV23)
             w.InitPathfinding();
-            w.Path.RebuildRegions();                                                // zmap.cpp:700-705: regions from the tile classes at map load, never rebuilt
+            w.Path.RebuildRegions();                                                // simulation: regions from the tile classes at map load, never rebuilt
             w.BuildZones();
             w.PlanFortDoorGuns();                                                   // DV73 (Hard): each fort's door-tower spot (ZWorld.FortDoorGun.cs)
             foreach (var o in w.Map.objects) w.CreateFromMap(o);
@@ -82,7 +82,7 @@ namespace GarisKomando.Sim
         public void Emit(ZEventType t, ZObject a, ZObject b = null, int x = 0, int y = 0, float value = 0, int radius = 0, bool flag = false, bool flag2 = false) =>
             Events.Add(new ZEvent { type = t, objId = a?.Id ?? -1, otherId = b?.Id ?? -1, x = x, y = y, value = value, radius = radius, flag = flag, flag2 = flag2, end = Time + value });
 
-        /// <summary>zmap.cpp:2004-2034 InitPathfinding from the tile classes, then vehicle wide weights.</summary>
+        /// <summary>simulation InitPathfinding from the tile classes, then vehicle wide weights.</summary>
         void InitPathfinding()
         {
             Path.Reset(Map.width, Map.height);
@@ -98,12 +98,12 @@ namespace GarisKomando.Sim
             BigTankGridsInit();   // 1.5 DV192 / DV193 (kit sim_notes11): lava open in the Bizon's grid, its 2x2 weights (Sim/ZBigTanks.Ground.cs)
         }
 
-        // ------------------------------------------------------------------ object creation (zserver.cpp:623-833)
+        // ------------------------------------------------------------------ object creation
         static Team ParseOwner(string o) => o == "red" ? Team.Red : o == "blue" ? Team.Blue : Team.Neutral;
 
         /// <summary>
         /// driver) on both sides, so they no longer race to the fort flags at 0 s (the west one sits against a rock wall: blocked
-        /// vehicles blasted the rocks); robots collect them. Cannons keep their crews. Off = Zod (crewed, zvehicle.cpp:155-168).</summary>
+        /// vehicles blasted the rocks); robots collect them. Cannons keep their crews. Off = Zod (crewed).</summary>
         public bool ParkedStart;
 
         void CreateFromMap(ZMapData.Obj o)
@@ -115,7 +115,7 @@ namespace GarisKomando.Sim
             else { string ty = L18BigTankTypeAt(o, FortDoorGunTypeAt(o)); L18BigTankMade(CreateObject(o.Category, ty, o.x * 16, o.y * 16, L18BigTankOwner(o, ty, owner), o.extra_links, o.health_percent, o), o); }   // DV73: the door tower's cannon; 1.5 DV198 (kit level18_rules): level 18's Mammoth and Bizon in the start set (ZWorld.L18Rules.cs)
         }
 
-        /// <summary>zserver.cpp:623-657: leader + (amount - 1) minions at exactly the same coordinates.</summary>
+        /// <summary>simulation: leader + (amount - 1) minions at exactly the same coordinates.</summary>
         public ZObject CreateRobotGroup(string type, int x, int y, Team owner, int amount = -1, int healthPercent = 100, ZMapData.Obj src = null)
         {
             if (amount < 0) amount = S.Unit(type)?.group_amount ?? 1;
@@ -195,7 +195,7 @@ namespace GarisKomando.Sim
                 case "vehicle": o.Kind = ZKind.Vehicle; w = h = 2; break;
                 case "cannon": o.Kind = ZKind.Cannon; w = h = 2; break;
                 case "building": o.Kind = ZKind.Building; (w, h) = BuildingSize(type, extraLinks); break;
-                default: o.Kind = ZKind.MapItem; if (type == "rock") { w = 1; h = 3; } break;   // orock.cpp:48-49
+                default: o.Kind = ZKind.MapItem; if (type == "rock") { w = 1; h = 3; } break;   // simulation
             }
             if (o.Kind == ZKind.MapItem && type != "flag") o.Owner = Team.Neutral;           // items force NULL_TEAM
             o.WidthPix = w * 16; o.HeightPix = h * 16;
@@ -213,14 +213,14 @@ namespace GarisKomando.Sim
             else o.MaxHealth = BridgeMaxHealth(type, (int)(ItemOrBuildingHealth(type) * ZConst.MAX_UNIT_HEALTH));   // 1.5 DV207 (kit bridge_health_r3): a bridge has 46546 hit points instead of Zod's 83333 (Sim/ZWorld.BridgeHealth.cs); every other type Zod's
             SetClassFlags(o);
             o.SetCords(x, y);
-            o.ZoneIndex = GetZoneIndex(x, y);                                        // connected_zone from the top-left (zserver.cpp:802)
-            if (o.Kind == ZKind.Building && src != null && src.blevel >= 0 && src.blevel < 6) o.Level = src.blevel;   // zserver.cpp:915-919
+            o.ZoneIndex = GetZoneIndex(x, y);                                        // connected_zone from the top-left
+            if (o.Kind == ZKind.Building && src != null && src.blevel >= 0 && src.blevel < 6) o.Level = src.blevel;   // simulation
             o.InitRealMoveSpeed(Map);
             o.SetLastProcessTime(Time);
             Objects.Add(o); byId[o.Id] = o; objAdds++;                                // objAdds: 1.3 item 25, UnitObjects rebuilt (Sim/ZWorld.PerfRules.cs)
             SetMapImpassables(o);
             OnCreatedLosClearance(o);                                                // los_clearance_v1: DV22 mesh tiles, DV23 sight blockers
-            // initial drivers (zvehicle.cpp:155-168, zcannon.cpp:57-70): an owned vehicle/cannon carries one full-health grunt
+            // initial drivers: an owned vehicle/cannon carries one full-health grunt
             if ((o.Kind == ZKind.Vehicle || o.Kind == ZKind.Cannon) && owner != Team.Neutral)
             { o.DriverType = ZBigTanks.FirstDriver(type); o.Drivers.Add(S.Unit(o.DriverType).MaxHealth); }   // 1.5 DV180 / DV181: a big tank starts with a psycho (Sim/ZBigTanks.cs); every other one Zod's grunt
             o.ResetDamageInfo();
@@ -232,7 +232,7 @@ namespace GarisKomando.Sim
             return o;
         }
 
-        /// <summary>Constructor flags per class (rgrunt.cpp ... cmissilecannon.cpp, zbuilding.cpp:17-19, orock.cpp:52 ...).</summary>
+        /// <summary>Constructor flags per class (... simulation...).</summary>
         static void SetClassFlags(ZObject o)
         {
             switch (o.Type)
@@ -256,7 +256,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>Cannons on a fort's 4 turret spots are not ejectable, hence never snipable (bfort.cpp:534-548).</summary>
+        /// <summary>Cannons on a fort's 4 turret spots are not ejectable, hence never snipable.</summary>
         void MarkFortTurretCannons()
         {
             foreach (var f in Objects.Where(o => o.Type == "fort_front" || o.Type == "fort_back").ToList())
@@ -270,12 +270,12 @@ namespace GarisKomando.Sim
             int links = extraLinks < 100 ? extraLinks : 0;          // L17 carries junk extra_links on some objects
             switch (type)
             {
-                case "fort_front": return (10, 12);                  // bfort.cpp:144-145
-                case "fort_back": return (10, 11);                   // bfort.cpp:163-164
+                case "fort_front": return (10, 12);                  // simulation
+                case "fort_back": return (10, 11);                   // simulation
                 case "robot_factory": case "vehicle_factory": return (4, 5);
                 case "repair": return (5, 4);
                 case "radar": return (4, 3);
-                case "bridge_vert": return (4, 5 + links);           // bbridge.cpp:431-438
+                case "bridge_vert": return (4, 5 + links);           // simulation
                 case "bridge_horz": return (5 + links, 4);
             }
             return (1, 1);
@@ -300,8 +300,8 @@ namespace GarisKomando.Sim
             return type.StartsWith("map_object") ? S.map_item_health : 0;
         }
 
-        /// <summary>Per-type SetMapImpassables: bfort.cpp:550-620, brobot/bvehicle/brepair/bradar, bbridge.cpp:168-190,
-        /// orock.cpp:678-686 (bottom tile of the 1x3 sprite), ohut.cpp:247, omapobject.cpp:77 (destroyable barriers).</summary>
+        /// <summary>Per-type SetMapImpassables: simulation, brobot/bvehicle/brepair/bradar,
+        /// simulation (bottom tile of the 1x3 sprite) (destroyable barriers).</summary>
         void SetMapImpassables(ZObject o, bool set = true)
         {
             int tx = o.LocX / 16, ty = o.LocY / 16, w = o.WidthPix / 16, h = o.HeightPix / 16;
@@ -345,7 +345,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>bbridge.cpp:196-232: a destroyed bridge also blocks its centre.</summary>
+        /// <summary>simulation: a destroyed bridge also blocks its centre.</summary>
         void SetBridgeCentre(ZObject o, bool impassable)
         {
             int tx = o.LocX / 16, ty = o.LocY / 16, w = o.WidthPix / 16, h = o.HeightPix / 16;
@@ -353,7 +353,7 @@ namespace GarisKomando.Sim
             if (o.Type == "bridge_horz") for (int i = tx; i < tx + w; i++) { Path.SetImpassable(i, ty + 1, impassable); Path.SetImpassable(i, ty + 2, impassable); }
         }
 
-        // ------------------------------------------------------------------ server loop (zserver.cpp:924-1041, 1132-1330)
+        // ------------------------------------------------------------------ server loop
         public void Tick(double dt)
         {
             ZRuleProf.TickBegin(); TickIndex++;                                                            // electrobot_v1 DV45: the stun / tesla clock (ZObject.Electro.cs)
@@ -420,7 +420,7 @@ namespace GarisKomando.Sim
         internal void AddMissile(ZMissile m) { newMissiles.Add(m); NoteIncoming(m); }   // DV150: a shell aimed at a medium tank is noted on it (Sim/ZObject.MTankHurry.cs)
         public void AddMissileForTest(ZMissile m) => newMissiles.Add(m);
 
-        /// <summary>zserver.cpp:974-1041, every 1 s: idle same-team units whose centres are within 6 px get a random nudge.</summary>
+        /// <summary>simulation, every 1 s: idle same-team units whose centres are within 6 px get a random nudge.</summary>
         void ScuffleUnits()
         {
             if (Time < nextScuffleTime) return;
@@ -443,7 +443,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        // ------------------------------------------------------------------ missiles (zserver.cpp:1043-1112)
+        // ------------------------------------------------------------------ missiles
         void ProcessMissiles()
         {
             for (int i = 0; i < missiles.Count;)
@@ -492,20 +492,20 @@ namespace GarisKomando.Sim
             }
         }
 
-        public bool EngageBarrierBetween(int x1, int y1, int x2, int y2)          // zmap.cpp:2266-2295
+        public bool EngageBarrierBetween(int x1, int y1, int x2, int y2)          // simulation
         {
             foreach (var (x, y) in ZPathFinder.Bresenham(x1 >> 4, y1 >> 4, x2 >> 4, y2 >> 4, Map.width, Map.height)) if (Path.HasDestroyableBarrier(x, y)) return true;
             foreach (var (x, y) in ZPathFinder.Bresenham(x2 >> 4, y2 >> 4, x1 >> 4, y1 >> 4, Map.width, Map.height)) if (Path.HasDestroyableBarrier(x, y)) return true;
             return false;
         }
 
-        // ------------------------------------------------------------------ health, death (zserver.cpp:1731-1907)
-        /// <summary>SetHealth crossed to 0: destroyed impassables + ProcessKillObject (zobject.cpp:2215-2231).</summary>
+        // ------------------------------------------------------------------ health, death
+        /// <summary>SetHealth crossed to 0: destroyed impassables + ProcessKillObject.</summary>
         internal void OnKilled(ZObject o)
         {
             if (o.Type == "bridge_vert" || o.Type == "bridge_horz") SetBridgeCentre(o, true);
             if (o.IsBridge && Time > 0) Pathing?.BridgeGone(o);                     // boarding_nb_v1 DV36: vehicles bound over it re-plan now
-            if (o.IsProducer) o.StopBuildingProduction();                          // production stops, queue cleared (zbuilding.cpp:275-287)
+            if (o.IsProducer) o.StopBuildingProduction();                          // production stops, queue cleared
             if (o.Kind == ZKind.Building && o.Type != "fort_front" && o.Type != "fort_back")
             {
                 o.DoAutoRepair = true;
@@ -526,27 +526,27 @@ namespace GarisKomando.Sim
             Emit(ZEventType.Revived, o);
         }
 
-        /// <summary>zobject.cpp:4235-4257: instant full health, idle, same owner; cancelled for good in a zone with a destroyed fort.</summary>
+        /// <summary>simulation: instant full health, idle, same owner; cancelled for good in a zone with a destroyed fort.</summary>
         /// <summary>GarisKomando: seconds a bridge destroyed in play stays down before it rebuilds itself (0 = Zod's 600-660 s).</summary>
         public double BridgeRepairSeconds = 120;
 
-        /// <summary>GarisKomando deviation DC2 (listed in the parity report): driver sniping happens in real fights. Zod's rules are
-        /// kept: who can snipe and who can be sniped, the tank lid (zvehicle.cpp:178-240), the hit and snipe rolls
-        /// (zobject.cpp:2187-2199) and the 1081 HP driver pool. Changed: the HP a driver hit removes, at least
+        /// <summary>GarisKomando deviation DC2 (listed in the parity report): driver sniping happens in real fights. base rules are
+        /// kept: who can snipe and who can be sniped, the tank lid, the hit and snipe rolls
+        ///  and the 1081 HP driver pool. Changed: the HP a driver hit removes, at least
         /// DriverHitFloor[target type] (a 3-grunt squad empties a jeep in ~15 s, an open-lid light / medium / heavy tank in
         /// ~30 / 45 / 60 s by the floor alone), times SniperDriverFactor for snipers (the fastest driver killers); and for the
         /// attacker / target pairs of OpenSeatPair (open seats: a jeep, a crewed gatling, a light tank with its lid open) the
-        /// pair's own driver-hit HP and snipe chance (DriverHitDamage, SnipeChanceOn). OFF = Zod exact: the parity
-        /// report, the bot checks, SnipeParityTests' Zod cases and the 'Zod exact' mode (PlayerPrefs oz_zod_exact).
+        /// pair's own driver-hit HP and snipe chance (DriverHitDamage, SnipeChanceOn). OFF = Classic mode: the parity
+        /// report, the bot checks, SnipeParityTests' Zod cases and Classic mode.
         /// Static on purpose: one switch for every world; ZGame sets it at every start.</summary>
         public static bool SnipeDeviation = true;
-        /// <summary>GarisKomando deviation DV7: the fort's big gun is a real howitzer of the fort (ZObject.FortGun.cs). OFF = Zod exact
+        /// <summary>GarisKomando deviation DV7: the fort's big gun is a real howitzer of the fort (ZObject.FortGun.cs). OFF = Classic mode
         /// (forts have no weapon). Static like SnipeDeviation; ZGame sets it at every start (PlayerPrefs oz_fortgun_sim).</summary>
         public static bool FortGunDeviation = true;
         public static readonly Dictionary<string, int> DriverHitFloor = new Dictionary<string, int> { ["jeep"] = 57, ["light"] = 29, ["medium"] = 19, [ZMTank.Type] = 29, ["heavy"] = 15, [ZBigTanks.Mammoth] = 15, [ZBigTanks.Bizon] = 15 };   // 1.5 DV180 / DV181: their drivers as the heavy's   // DV145: the medium tank's driver like the light tank's
         public const int SniperDriverFactor = 3;
 
-        /// <summary>HP one driver hit removes: Zod = the attacker's normal damage (zobject.cpp:2192); with the deviation at least
+        /// <summary>HP one driver hit removes: Zod = the attacker's normal damage; with the deviation at least
         /// the pair's own value when the attacker and target types are listed in OpenSeatPair, else at least the target's
         /// floor; x3 for snipers. Everything in neither table (gun, howitzer, missile cannon ...) keeps Zod's damage.</summary>
         public int DriverHitDamage(ZObject attacker, ZObject target)
@@ -567,7 +567,7 @@ namespace GarisKomando.Sim
         /// light tank while its lid is open). hit = the HP one driver hit removes at least; it takes the place of the target's
         /// DriverHitFloor for that pair and may be lower than it (0 = keep the floor). chance = the snipe chance of that attacker
         /// on that target when it is higher than Zod's attack_snipe_chance (0 = Zod's: grunt / psycho 0.3, jeep / gatling 0.4,
-        /// zsettings.cpp:28, :42, :113, :212). The driver pool is 1081 HP, so hit decides how many driver hits empty the seat.
+        /// simulation). The driver pool is 1081 HP, so hit decides how many driver hits empty the seat.
         /// The values are set on counted fights of one attacker (a full squad for robots) against one healthy crewed target
         /// that fires back, 40 fights per pair (Editor menu GarisKomando/Deviations/Count Driver Snipes). Pairs not listed keep the
         /// floor and Zod's chance. A sniper pair would also be multiplied by SniperDriverFactor.</summary>
@@ -588,11 +588,11 @@ namespace GarisKomando.Sim
                 [("gatling", ZMTank.Type)] = (155, 0.62),
             };
 
-        /// <summary>The attacker's snipe threshold against target: Zod = its attack_snipe_chance (zobject.cpp:2190); with the
+        /// <summary>The attacker's snipe threshold against target: Zod = its attack_snipe_chance; with the
         /// deviation the chance of the pair in OpenSeatPair when that is higher.</summary>
         public static double SnipeChanceOn(ZObject attacker, ZObject target)
         {
-            double sc = SmallArmsCrewRoll(attacker, attacker.SnipeChance);       // 1.5 DV212 part 2 (kit small_arms_balance_r8, OFF): a small arm's crew roll at least Z95's 60/128 (Sim/ZObject.SmallArms.cs)
+            double sc = SmallArmsCrewRoll(attacker, attacker.SnipeChance);       // 1.5 DV212 part 2 (kit small_arms_balance_r8, OFF): a small arm's crew roll at least 60/128 (Sim/ZObject.SmallArms.cs)
             if (!SnipeDeviation || target == null) return sc;
             if (OpenSeatPair.TryGetValue((attacker.Type, target.Type), out var pair) && pair.chance > sc) sc = pair.chance;
             return sc;
@@ -603,7 +603,7 @@ namespace GarisKomando.Sim
             if (HasDestroyedFortInZone(o)) return;
             bool ruin = RuinRevives(o);                                             // DV155: a rebuilt factory starts with nothing in progress and an empty queue (only a ruin: a crane's DV61 mend of a standing one keeps its build; Sim/ZWorld.RuinProduction.cs)
             o.SetHealth(o.MaxHealth); o.HasProcessedDeath = false;
-            if (ruin) RuinRevived(o);                                               // DV155: the owner's alternative only (RuinReviveDefault): Zod's default unit from now
+            if (ruin) RuinRevived(o);                                               // DV155: the owner's alternative only (RuinReviveDefault): base default unit from now
         }
 
         public void UpdateObjectHealth(ZObject o, int attackerId = -1)
@@ -629,7 +629,7 @@ namespace GarisKomando.Sim
             if (o.CanBeDestroyed) o.KillAt = Time;                                  // LIFE_AFTER_DEATH_TIME = 0
         }
 
-        /// <summary>ServerFireTurrentMissile per class (vlight.cpp:261-278, cgatling.cpp:279-296, omapobject.cpp:107-125, ogrenades.cpp:56-77).</summary>
+        /// <summary>ServerFireTurrentMissile per class.</summary>
         IEnumerable<ZMissile> DeathDebris(ZObject o)
         {
             int mh = S.max_turrent_horizontal_distance, mv = S.max_turrent_vertical_distance;
@@ -654,7 +654,7 @@ namespace GarisKomando.Sim
                 }
         }
 
-        /// <summary>zserver.cpp:1639-1673: every robot and vehicle on a destroyed bridge dies.</summary>
+        /// <summary>simulation: every robot and vehicle on a destroyed bridge dies.</summary>
         void CheckDestroyedBridge(ZObject b)
         {
             if (b.Type != "bridge_vert" && b.Type != "bridge_horz") return;
@@ -662,7 +662,7 @@ namespace GarisKomando.Sim
                 if (!o.Destroyed && !o.ShuttleAirborne && (o.Kind == ZKind.Robot || o.Kind == ZKind.Vehicle) && o.IntersectsObject(b)) { o.SetHealth(0); UpdateObjectHealth(o); }
         }
 
-        /// <summary>zserver.cpp:1675-1729: a destroyed fort eliminates its team (units die, buildings become rubble, its flags go neutral).</summary>
+        /// <summary>simulation: a destroyed fort eliminates its team (units die, buildings become rubble, its flags go neutral).</summary>
         void CheckDestroyedFort(ZObject f)
         {
             if (!f.IsFort) return;
@@ -670,7 +670,7 @@ namespace GarisKomando.Sim
             EliminateTeam(f, team);
         }
 
-        /// <summary>zserver.cpp:1925-1965: a team with no robot, vehicle or cannon left loses its forts.</summary>
+        /// <summary>simulation: a team with no robot, vehicle or cannon left loses its forts.</summary>
         void CheckNoUnitsDestroyFort(Team team)
         {
             if (team == Team.Neutral) return;
@@ -679,7 +679,7 @@ namespace GarisKomando.Sim
             { f.SetHealth(0); UpdateObjectHealth(f); }
         }
 
-        /// <summary>zserver.cpp:1808-1874 after a driver hit.</summary>
+        /// <summary>simulation after a driver hit.</summary>
         void UpdateObjectDriverHealth(ZObject v, ZObject by = null)
         {
             if (v.Drivers.Count > 0 && v.Drivers[0] > 0) { Emit(ZEventType.DriverHit, v, by, v.CenterX, v.CenterY, v.Drivers[0]); return; }   // value = driver HP left
@@ -706,7 +706,7 @@ namespace GarisKomando.Sim
             Emit(ZEventType.OwnerChanged, o, null, 0, 0, (float)t);
         }
 
-        /// <summary>zserver.cpp:1375-1421</summary>
+        /// <summary>simulation</summary>
         void RobotEnterObject(ZObject r, ZObject v)
         {
             var heroIn = HeroBoarding(r, v);                                        // DV108: who of a hero squad gets in (Sim/ZHeroSquad.cs); null for every plain squad
@@ -727,7 +727,7 @@ namespace GarisKomando.Sim
             ResetObjectTeam(v, r.Owner);
         }
 
-        /// <summary>zserver.cpp:2065-2190: group hand-over, barriers released, everybody forgets the object.</summary>
+        /// <summary>simulation: group hand-over, barriers released, everybody forgets the object.</summary>
         void DeleteObject(ZObject o)
         {
             RemoveObjectFromGroup(o);
@@ -750,7 +750,7 @@ namespace GarisKomando.Sim
             o.Minions.Clear();
         }
 
-        // ------------------------------------------------------------------ commands (zcore.cpp:196-306, 498-568; zserver_events.cpp)
+        // ------------------------------------------------------------------ commands
         bool CheckWaypointCore(ZObject o, ref ZWaypoint wp)                              // 1.3 item 29: CheckWaypoint (ZWorld.OrderFallback.cs) calls it and notes a refusal for the order watch
         {
             if (!o.CanAttack()) wp.attackTo = false;
@@ -831,7 +831,7 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        /// <summary>EJECT_VEHICLE (zserver_events.cpp:631-731): the crew pops out as a squad, the vehicle turns neutral.
+        /// <summary>EJECT_VEHICLE: the crew pops out as a squad, the vehicle turns neutral.
         /// Each robot keeps its stored health (quirk 11.4 fixed to the intent).</summary>
         public bool Eject(Team team, ZObject v)
         {

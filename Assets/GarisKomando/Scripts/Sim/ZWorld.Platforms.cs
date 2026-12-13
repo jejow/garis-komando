@@ -307,7 +307,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>UpdateObjectHealth hook: a platform destroyed: every robot, vehicle and gun whose centre is on it dies the same tick (the
-        /// bridge rule, zserver.cpp:1639-1673: SetHealth(0) + UpdateObjectHealth; LastMissileHit makes the death a blast's, so robots are
+        /// bridge rule, simulation: SetHealth(0) + UpdateObjectHealth; LastMissileHit makes the death a blast's, so robots are
         /// thrown). A flying shuttle stays out. The closed tiles open again. Centre test, not the box: a unit passing the ramp's foot lives.</summary>
         void PlatformFell(ZObject o)
         {

@@ -68,7 +68,7 @@ namespace GarisKomando.EditorTools
                 Box(model, "Fuse", gp + new Vector3(0, 0.12f, 0), new Vector3(0.06f, 0.06f, 0.06f), metal);
                 Box(model, "Lever", gp + new Vector3(0.05f, 0.07f, 0), new Vector3(0.025f, 0.1f, 0.05f), metal);
             }
-            // scale the crate to Z's 1-tile pickup (a bit oversized, toy-like) and add the glow
+            // scale the crate to the base 1-tile pickup (a bit oversized, toy-like) and add the glow
             model.localScale = Vector3.one * 1.5f;                                                     // reads at the default RTS zoom
             if (!root.GetComponent<GarisKomando.PickupGlow>()) root.AddComponent<GarisKomando.PickupGlow>();
             foreach (var r in root.GetComponentsInChildren<Renderer>()) { r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On; r.receiveShadows = true; }

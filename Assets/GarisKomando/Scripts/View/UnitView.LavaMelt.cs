@@ -4,7 +4,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// DV152, level 7 "Pyro Technics": a robot killed by lava (ZObject.LavaKilled) melts into it. Built on Zod's own melt (UnitView Death.Melt:
-    /// the body flattens over the 17 frames x 0.16 s of erobotdeath.cpp), with what lava adds: the knees give (the death_side clip, slowed),
+    /// the body flattens over the 17 frames x 0.16 s of simulation), with what lava adds: the knees give (the death_side clip, slowed),
     /// dies to a dark crust as the lava closes over it. Little fire puffs and one light at the start, a last puff when it is gone.
     /// Kid-friendly: glow, sag and sinking only; no parts, no gore. Its sounds: the fire death cry (AudioDirector, the Death event's fire
     /// flag) and the lava melt gloop (View/OzLava.cs, LavaStep / Death). View only; the sim removed the robot on its death tick.

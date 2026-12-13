@@ -15,12 +15,10 @@ namespace GarisKomando
     ///   highlighted (an amber bar and wash; a click picks, a double click loads), the toggle "Also load its units" (off at every open; only
     ///   for a file that saved a field: the field is cleared and built again with the file's units, flags, obstacles and crates), OPEN
     ///   FOLDER (put a friend's file in it) | LOAD (the main button, ENTER). The close box, Esc or a click on the dim closes it.
-    ///  SHARE YOUR STATS (SHARE in the top bar saves first): "Your file is ready. Send it to friends yourself; GarisKomando sends nothing."
-    ///   DISCORD (the game's Discord link, key "discord" of Resources/GarisKomando/Text/gariskomando_links.json, through OzLinks.Open as the main menu's
-    ///   GARIS KOMANDO DISCORD), COPY FILE PATH (the path as OzUeFiles.Shown writes it: the user's folder as %USERPROFILE%) | OPEN FOLDER (the main
-    ///   button, ENTER). Each keeps the window open; the close box, Esc or a click on the dim closes it.
-    /// Nothing is sent: the only outside calls hand the folder to the system's file browser and the Discord link to the browser. While a
-    /// window is open the HUD is modal (OzUeHooks.SetModal): only its buttons react (Priority 100), the field takes no input, the wheel
+    ///  SHARE YOUR STATS (SHARE in the top bar saves first): "Your file is ready. Copy its path or open the folder."
+    ///   COPY FILE PATH puts the displayed path on the clipboard. OPEN FOLDER opens the file browser.
+    ///   Enter opens the folder. Esc, the close button or a click on the dim background closes the window.
+    /// While a window is open the HUD is modal (OzUeHooks.SetModal): only its buttons react (Priority 100), the field takes no input, the wheel
     /// does not zoom, of the keys only Esc (it closes the window first: OzUeKeys.EscDialog) and Enter (the main button) work. Sounds:
     /// ui_panel_open / ui_panel_close, the HUD's click on every button, row and the toggle (ui_disabled on one that cannot be used),
     /// ui_confirm when a file is loaded or the path copied, ui_error when that fails, the click for Enter.
@@ -32,24 +30,22 @@ namespace GarisKomando
         internal const float RowH = OzUeWinPlan.RowH;
         internal const int VisibleRows = OzUeWinPlan.MaxRows;
         internal const string ShareTitle = "SHARE YOUR STATS";
-        internal const string ShareLine = "Your file is ready. Send it to friends yourself; GarisKomando sends nothing.";
+        internal const string ShareLine = "Your file is ready. Copy its path or open the folder.";
         internal const string LoadTitle = "LOAD A FILE";
-        internal const string DiscordLabel = "DISCORD", CopyLabel = "COPY FILE PATH", FolderLabel = "OPEN FOLDER", LoadLabel = "LOAD";
+        internal const string CopyLabel = "COPY FILE PATH", FolderLabel = "OPEN FOLDER", LoadLabel = "LOAD";
         internal const string WithUnitsLabel = "Also load its units";
         internal const string Empty = "No files yet. Press SAVE, or put a friend's file in the folder.";
-        internal const string DiscordTip = "DISCORD|Opens the GarisKomando channel of the Discord in your browser|";
-        internal const string CopyTip = "COPY FILE PATH|Copies where your file is, to paste it in a chat|";
+        internal const string CopyTip = "COPY FILE PATH|Copy the location of your saved file|";
         internal const string ShareFolderTip = "OPEN FOLDER|Shows your file on this computer|ENTER";
         internal const string LoadFolderTip = "OPEN FOLDER|Put a friend's file in this folder to load it|";
         internal const string LoadTip = "LOAD|Your Custom stats become the picked file's|ENTER";
         internal const string UnitsTip = "ALSO LOAD ITS UNITS|Clears the field, then places the units, flags and obstacles saved in the file|";
-        internal const string DiscordFrom = "unit_editor_share";                                                // OzLinks.Open's "from" (its log line, OzLinks.LastFrom)
 
         readonly object owner = new object();
         Mode mode; int openFrame = -1;
         readonly RectTransform dim;
         readonly OzUeWindow share, load;
-        internal readonly HudButton discord, copy, folder, loadBtn, loadFolder;
+        internal readonly HudButton copy, folder, loadBtn, loadFolder;
         /// <summary>LOAD's toggle "Also load its units".</summary>
         internal readonly OzUeCheck withUnits;
         readonly CanvasGroup unitsFade;
@@ -96,11 +92,10 @@ namespace GarisKomando
             // ---------------------------------------------------------------- SHARE YOUR STATS
             share = new OzUeWindow(dim, "OzUe_Share", ShareTitle, OzUi.Amber, true, () => Close(true));
             share.SetLine(ShareLine);
-            discord = share.Button("OpenDiscord", DiscordLabel, HudButtonStyle.Normal, null, DiscordTip, OpenDiscord);
             copy = share.Button("CopyPath", CopyLabel, HudButtonStyle.Normal, null, CopyTip, CopyPath);
             folder = share.Button("OpenFolder", FolderLabel, HudButtonStyle.Primary, OzUePlan.KeyEnter, ShareFolderTip, OpenFolder);
-            sharePlan = OzUeWinPlan.Plan(ShareTitle, ShareLine, 0, false, true, new[] { DiscordLabel, CopyLabel, FolderLabel }, new[] { null, null, OzUePlan.KeyEnter }, 2, 2, OzUeShell.TextW);
-            share.Apply(sharePlan, new[] { discord, copy, folder });
+            sharePlan = OzUeWinPlan.Plan(ShareTitle, ShareLine, 0, false, true, new[] { CopyLabel, FolderLabel }, new[] { null, OzUePlan.KeyEnter }, 1, 1, OzUeShell.TextW);
+            share.Apply(sharePlan, new[] { copy, folder });
 
             // ---------------------------------------------------------------- LOAD A FILE
             load = new OzUeWindow(dim, "OzUe_Load", LoadTitle, OzUi.Amber, true, () => Close(true));
@@ -238,8 +233,6 @@ namespace GarisKomando
             OzUeFiles.OpenFolder();
         }
 
-        /// <summary>DISCORD: the game's own link helper opens the Discord link in the browser (the HUD plays the click).</summary>
-        void OpenDiscord() { OzLinks.Open(OzLinks.Discord, DiscordFrom); }
 
         void ToggleUnits()
         {
@@ -354,13 +347,14 @@ namespace GarisKomando
             {
                 ok &= OzUeWinPlan.WinOk(d, 1920f, 1080f, out string why);
                 sb.Append(name).Append(' ').Append(OzUeWinPlan.Describe(d)).Append(why != null ? " (" + why + ")" : "").Append("; ");
+                ok &= bs.Length == d.buttons.Length;
                 for (int i = 0; i < bs.Length && i < d.buttons.Length; i++)
                 {
                     var r = d.buttons[i]; var a = bs[i].Rt;
                     ok &= Mathf.Abs(a.anchoredPosition.x - r.x) < 0.01f && Mathf.Abs(-a.anchoredPosition.y - r.y) < 0.01f && Mathf.Abs(a.sizeDelta.x - r.w) < 0.01f && Mathf.Abs(a.sizeDelta.y - r.h) < 0.01f;
                 }
             }
-            One(ShareTitle, sharePlan, new[] { discord, copy, folder });
+            One(ShareTitle, sharePlan, new[] { copy, folder });
             One(LoadTitle, loadPlan, new[] { loadFolder, loadBtn });
             text = sb.ToString().TrimEnd(' ', ';');
             return ok;

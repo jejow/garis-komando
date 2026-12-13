@@ -18,7 +18,7 @@ namespace GarisKomando.EditorTools
                         "an automatic chase of one out of reach is an ATTACK (Zod's planner, DV28 / DV23: the nearest spot in range with a clear shot), not an AGRO; an attack on one with no shot spot is remembered like an unreachable goal for 6 s; the squad help call on one also reaches a unit that is only stepping aside (a shell's sidestep, a nudge): its chase goes in behind the step. " +
                         "Ranges, damage, rates, rolls and the player's own orders unchanged. Deterministic: no random draw",
                 measured = "counted headless: menu GarisKomando/V1.3/Tower guns: every unit in range fires, counted (headless, DV153) (levels 2 / 7 / 16 / 17, every weapon; idle in range, attack order, under fire, attack-move; shooters staged so no shell kills them)",
-                toggle = "ZWorld.TowerAnswerDeviation (code switch; ZGame: on, off in 'Zod exact'; headless default off)",
+                toggle = "ZWorld.TowerAnswerDeviation (code switch; ZGame: on, off in 'Classic mode'; headless default off)",
                 status = DevActive,
             });
         }

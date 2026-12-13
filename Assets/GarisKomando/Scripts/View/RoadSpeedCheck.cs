@@ -10,7 +10,7 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// the deck of the (51,58) bridge (Zod: the deck tiles are road palette tiles, walk speed 1.689, zmap.cpp:598-615). Per zone it sums the sim
+    /// the deck of the (51,58) bridge (Zod: the deck tiles are road palette tiles, walk speed 1.689). Per zone it sums the sim
     /// distance over sim time (px/s) and over real time (m/s), the drawn body's distance over real time (m/s), and what drives the look:
     /// the robot's walk clip rate (Animator.speed, UnitView.strideSpeed) or the vehicle's wheel / track travel rate (VehicleMotion.travel).
     /// Red test units (unkillable, unarmed, the CPU bots cleared as FortDefenderShow does), each on an empty stretch, one after the other; the
@@ -116,7 +116,7 @@ namespace GarisKomando
             sb.AppendLine($"# GP53 road and bridge speeds in Play ({System.DateTime.Now:yyyy-MM-dd HH:mm}, L02, full look)\n");
             sb.AppendLine($"Game speed {g.gameSpeed}, Application.targetFrameRate {Application.targetFrameRate}, vSync {QualitySettings.vSyncCount}, screen {Screen.width}x{Screen.height}, GPU {SystemInfo.graphicsDeviceName}. " +
                           $"Bridge {(bridge == null ? "NOT FOUND" : $"#{bridge.Id} {bridge.Type} tiles ({bridge.LocX >> 4},{bridge.LocY >> 4}) {bridge.WidthPix >> 4}x{bridge.HeightPix >> 4}, deck tiles = class Road (Zod tileinfo is_road, 0 mismatches over both maps)")}. " +
-                          "Zod: speed = move_speed x GetTileWalkSpeed (road 1.689, zmap.cpp:598-615; zobject.cpp speed offset). Sums over frames whose start and end tile are in the zone while the unit moves.\n");
+                          "Zod: speed = move_speed x GetTileWalkSpeed (road 1.689 speed offset). Sums over frames whose start and end tile are in the zone while the unit moves.\n");
             sb.AppendLine("| unit | zone | frames | sim px/s | Zod px/s | sim / Zod | real-clock m/s | drawn m/s | look driver | look / drawn |");
             sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|");
             // routes (tiles): road + deck = the N-S road over the (51,58) bridge, cols 52-53, rows 47 -> 64; sand = rows 55-57, x 40 -> 50: open

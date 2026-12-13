@@ -5,7 +5,7 @@ namespace GarisKomando
     /// <summary>
     /// The SHUTTLE box of the battlefield screen (rule DV118; K347). It took the place of the OPTIONS row SHUTTLE: the level's own
     /// parked shuttle is an extra chosen when a level starts, like the extra vehicles of HEAD START.
-    ///  * Offered for levels 16 and 17 (K444), on EASY and MEDIUM (and only while the shuttle rule is on, not in 'Zod exact'). Both have the
+    ///  * Offered for levels 16 and 17 (K444), on EASY and MEDIUM (and only while the shuttle rule is on, not in 'Classic mode'). Both have the
     ///    SHUTTLE slot in the deploy bar's row (<see cref="HasSlot"/>); on HARD the slot stays, locked (<see cref="LockedRow"/>), and
     ///    the level starts without the box's shuttle; level 2 has no slot and no shuttle of its own, as before.
     ///  * ON by default, saved at once in <see cref="Pref"/> and remembered like HEAD START (oz_headstart).
@@ -56,14 +56,14 @@ namespace GarisKomando
             set { PlayerPrefs.SetInt(Pref, value ? 1 : 0); PlayerPrefs.Save(); }
         }
 
-        /// <summary>The box is shown for this level and difficulty (zodExact: the 'Zod exact' rules, no playable shuttle).</summary>
+        /// <summary>The box is shown for this level and difficulty (zodExact: the 'Classic mode' rules, no playable shuttle).</summary>
         public static bool Offered(string level, GameDifficulty d, bool zodExact) => BoxLevel(level) && GarisKomandoDifficulty.Rules(d) != GameDifficulty.Hard && !zodExact;   // K444: levels 16 and 17
-        public static bool Offered(string level, GameDifficulty d) => Offered(level, d, PlayerPrefs.GetInt("oz_zod_exact", 0) == 1);
+        public static bool Offered(string level, GameDifficulty d) => Offered(level, d, PlayerPrefs.GetInt(global::GarisKomando.Sim.ZConst.ClassicRulesKey, 0) == 1);
 
-        /// <summary>The deploy bar has the SHUTTLE slot for this level (levels 16 and 17, not 'Zod exact'): offered on EASY / MEDIUM, locked
+        /// <summary>The deploy bar has the SHUTTLE slot for this level (levels 16 and 17, not 'Classic mode'): offered on EASY / MEDIUM, locked
         /// on HARD. Without it (level 2) the bar shows DIFFICULTY and HEAD START only.</summary>
         public static bool HasSlot(string level, bool zodExact) => BoxLevel(level) && !zodExact;
-        public static bool HasSlot(string level) => HasSlot(level, PlayerPrefs.GetInt("oz_zod_exact", 0) == 1);
+        public static bool HasSlot(string level) => HasSlot(level, PlayerPrefs.GetInt(global::GarisKomando.Sim.ZConst.ClassicRulesKey, 0) == 1);
 
         /// <summary>ZWorld.ShuttleOn for a level start, the box given: level 16 = the box on EASY / MEDIUM, off on HARD; any other level: on.</summary>
         public static bool Rule(string level, GameDifficulty d, bool box) => level != Level || (GarisKomandoDifficulty.Rules(d) != GameDifficulty.Hard && box);

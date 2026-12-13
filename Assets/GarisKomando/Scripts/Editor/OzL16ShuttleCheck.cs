@@ -271,7 +271,7 @@ namespace GarisKomando.EditorTools
         static bool Ready(out string why)
         {
             why = !Application.isPlaying ? "enter Play on level 16 first" : !ZGame.I || ZGame.I.World == null || ZGame.I.level != "L16" ? "this is not a running level 16"
-                : !L16Shuttle.I ? "the shuttle is not in the scene (menu 14, save, Play again)" : L16Shuttle.I.RuleOff ? "the rule is off ('Zod exact'): switch it on and start again"
+                : !L16Shuttle.I ? "the shuttle is not in the scene (menu 14, save, Play again)" : L16Shuttle.I.RuleOff ? "the rule is off ('Classic mode'): switch it on and start again"
                 : !L16Shuttle.I.lights || !L16Shuttle.I.exhaust ? "the ship in the scene is the first version's (menu 14 of round 2, save, Play again)" : null;
             if (why != null) Debug.LogWarning("[Garis Komando L16] " + why);
             return why == null;

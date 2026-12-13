@@ -160,12 +160,12 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV113", change = "Ctrl: Pyros burn buildings and bridges (the player's attack order with Ctrl held)",
-                zod = "a building or bridge takes explosives only (SetClassFlags, zbuilding.cpp:17-19; CanAttackObject, zobject.cpp:4767-4777): a Pyro without grenades can never attack one, the order is refused",
+                zod = "a building or bridge takes explosives only (SetClassFlags; CanAttackObject): a Pyro without grenades can never attack one, the order is refused",
                 gariskomando = "Sim/ZObject.PyroForceBurn.cs: an attack order the player gives with Ctrl held (ZWaypoint.forceFire, View/PlayerInput.cs) on a standing building or bridge not of his team is valid for the Pyros of a human team; " +
                         "they flame it with their own weapon, unchanged, until it falls or another order comes. The Ctrl ATTACK cursor shows it (UI/GarisKomandoCursors.cs). Unchanged: without Ctrl, other units, " +
                         "map items, CPU teams (no mark; the rule asks for a human team); units never pick a building by themselves. View: the Pyro's existing stream, sticky fire, burning ground, smoke, light and sounds",
                 measured = measured,
-                toggle = "ZWorld.PyroForceBurnDeviation: on in the game, off in 'Zod exact' (View/ZGame.cs); the other rows never give the Ctrl mark",
+                toggle = "ZWorld.PyroForceBurnDeviation: on in the game, off in 'Classic mode' (View/ZGame.cs); the other rows never give the Ctrl mark",
                 status = pass ? DevActive : DevCheck,
             };
         }

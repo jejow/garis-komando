@@ -6,8 +6,8 @@ namespace GarisKomando.Sim
     /// Fighting shooting so easier to snipe.
     /// <para>Before: the MAMMOTH (DV180) and the BIZON (DV181) are lid tanks like the heavy tank, so their driver is up in the open hatch (and
     /// can be sniped, ZObject.CanBeSniped) only while Zod's lid is open: it opens 4 times in 5 when the tank takes a NEW target that can snipe
-    /// (ZObject.SignalLidShouldOpen, zvehicle.cpp:198-207: never for a tank, a Tough, a gun or a building), it closes 0-1.4 s after the tank lets
-    /// go of its target (SignalLidShouldClose, zvehicle.cpp:209-240), a close still pending when the next target is taken is not called off (so
+    /// (ZObject.SignalLidShouldOpen, simulation: never for a tank, a Tough, a gun or a building), it closes 0-1.4 s after the tank lets
+    /// go of its target (SignalLidShouldClose), a close still pending when the next target is taken is not called off (so
     /// the lid shuts during that fight), and while the tank drives to a target out of its range it has no target at all (lid shut). In the
     /// scripted fights of the kit's counted check the driver was up only part of the fighting time (the kit's README has the numbers).</para>
     /// <para>DV211, for the Mammoth and the Bizon only, an owned and crewed one: while it fights the lid is held open, so its driver is up
@@ -24,7 +24,7 @@ namespace GarisKomando.Sim
     /// rolls, the driver's pool, DC2's floors, the sniper factor, DV12's veteran factor), his own weapon while up (DV87 part A: the psycho's gun,
     /// its range, damage and cycle), no driver up on a bridge or in a door lane (DV87 part B, kit b1: he goes down there and comes up again past
     /// it), Zod's lid roll (drawn as before), every other vehicle, the hull, the guns, speeds and health.</para>
-    /// <para>Switch <see cref="ZWorld.BigTankUpDeviation"/>: View/ZGame.cs on at every level start, off in 'Zod exact'; headless default off;
+    /// <para>Switch <see cref="ZWorld.BigTankUpDeviation"/>: View/ZGame.cs on at every level start, off in 'Classic mode'; headless default off;
     /// off in every counted check unless the check sets it (Editor/OzV11Kit.cs); the parity report's Zod rows and probes hold it off; its row
     /// DV211 (Editor/GarisKomandoParity.V15BigTankUp.cs). Deterministic: sim time and sim state only (the tick's time and index, the target, the first
     /// order, whole-pixel distances), no random draw of its own, no frame time, no view state. The view shows the driver whenever the lid is
@@ -32,7 +32,7 @@ namespace GarisKomando.Sim
     /// </summary>
     public sealed partial class ZWorld
     {
-        /// <summary>DV211 switch (static like the others). View/ZGame.cs sets it at every level start (off in 'Zod exact').</summary>
+        /// <summary>DV211 switch (static like the others). View/ZGame.cs sets it at every level start (off in 'Classic mode').</summary>
         public static bool BigTankUpDeviation = false;
 
         /// <summary>DV211: seconds the driver stays up after the big tank last fought (a target, or an attack / agro order on a target in its

@@ -197,7 +197,7 @@ namespace GarisKomando
             int heldBefore = HeldOff(g);
 
             bool on = f.SetForced(true, out var refused);
-            Row("P2", on && OzFogOfWar.Wanted, on ? "the fog switched on for this match (as the testing panel's FOG ON)" : "refused: " + refused + " (start a level as a human, not the Unit editor, 'Zod exact' off)");
+            Row("P2", on && OzFogOfWar.Wanted, on ? "the fog switched on for this match (as the testing panel's FOG ON)" : "refused: " + refused + " (start a level as a human, not the Unit editor, 'Classic mode' off)");
             if (!on) { End("oz_v14_fog_of_war_play.txt"); yield break; }
 
             float t0 = Time.realtimeSinceStartup;

@@ -25,7 +25,7 @@ namespace GarisKomando.Sim
 
     /// <summary>
     /// GarisKomando deviation DV118 (level 16, a new unit that Zod does not have): the robots' shuttle beside the red fort is the player's
-    /// transport. One switch, <see cref="ZWorld.ShuttlePlayableDeviation"/> (the game: on, off in 'Zod exact'; headless default off,
+    /// transport. One switch, <see cref="ZWorld.ShuttlePlayableDeviation"/> (the game: on, off in 'Classic mode'; headless default off,
     /// so every older counted check keeps its numbers), and the GAMEPLAY option SHUTTLE (<see cref="ZWorld.ShuttleOn"/>: off = no
     /// shuttle on level 16 at all, read when a level starts).
     ///  * The unit: a vehicle of type <see cref="ZWorld.ShuttleType"/>, created at map load in the place of the decoration of DV95
@@ -299,7 +299,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         public const string ShuttleType = "shuttle";
-        /// <summary>DV118 switch (off = DV95's decoration as before). The game sets it at every start (off in 'Zod exact'); headless default off.</summary>
+        /// <summary>DV118 switch (off = DV95's decoration as before). The game sets it at every start (off in 'Classic mode'); headless default off.</summary>
         public static bool ShuttlePlayableDeviation;
         /// <summary>The GAMEPLAY option SHUTTLE (oz_shuttle, default on). Off: no shuttle on level 16 at all (neither the playable one nor
         /// the decoration; the huts of DV95 stay out of the rules, nothing is closed in its place). Read when a level starts.</summary>
@@ -358,7 +358,7 @@ namespace GarisKomando.Sim
         /// <summary>The testing panel (P, drag and drop): one more full playable shuttle for `team`, standing on the nearest free 6 x 6 m pad
         /// (ShuttlePadFree) within 6 tiles of the dropped point (px), facing headingDeg. The same unit as level 16's (CreatePlayableShuttle:
         /// its pilot, the light tank's hit points x 1.2 (DV131), the next free id); the CPU never uses it (a CPU team's one just stands there). null + why:
-        /// the shuttle rule off ('Zod exact'), no free pad near ("no room"). The neutral team: an EMPTY shuttle, no pilot (K256f: only an
+        /// the shuttle rule off ('Classic mode'), no free pad near ("no room"). The neutral team: an EMPTY shuttle, no pilot (K256f: only an
         /// order puts a squad in, its leader becomes the pilot, Sim/ZWorld.ShuttleEmpty.cs).</summary>
         public ZObject SpawnShuttle(int px, int py, Team team, float headingDeg, out string why)
         {

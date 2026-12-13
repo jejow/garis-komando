@@ -7,7 +7,7 @@ namespace GarisKomando.Sim
     /// The Unit editor's BOX (Sim/ZWorld.UeBoxes.cs) is attacked from the attacker's weapon range, never from
     /// contact.
     /// <para>THE CAUSE (measured, kit_tools/harness): a box is a destroyable barrier, and Zod plans the path of a unit with explosives (every tank, a
-    /// Tough, a squad with grenades) THROUGH destroyable barriers and blasts the one it bumps into (DoAttackImpassableAtCoords, zobject.cpp:3716-3747):
+    /// Tough, a squad with grenades) THROUGH destroyable barriers and blasts the one it bumps into (DoAttackImpassableAtCoords):
     /// the attack waypoint is inserted at the moment of contact, so the tank stands touching the box and fires point blank. The Unit editor's plain
     /// right-click on a box is a MOVE to the ground point under the pointer (OzUeHooks.PlainObstacleClick: the box's own footprint when the pointer is
     /// on its low side): the path runs into the box, and the Bizon, the Mammoth, the heavy, medium and light tank all drove up to 15 px (the sim box

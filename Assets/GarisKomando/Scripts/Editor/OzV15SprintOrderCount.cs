@@ -17,7 +17,7 @@ namespace GarisKomando.EditorTools
     ///  S  speed: a grunt, a light tank, a jeep, a heavy tank: with the mark the speed at tick 100 is the plain speed x SprintPct / 100 (to double
     ///     rounding) and the unit went 1.35 .. 1.6 x as far; sprint ticks counted
     ///  N  no change without the mark: the plain walk with the switch ON is byte-identical to the switch OFF (trace, fingerprint, random number)
-    ///  O  the switch off: a walk WITH the mark is byte-identical to the plain walk (the rule does nothing in 'Zod exact')
+    ///  O  the switch off: a walk WITH the mark is byte-identical to the plain walk (the rule does nothing in 'Classic mode')
     ///  E  the mark ends with its order: a plain order sent at tick 150: from tick 170 the speed has the plain bits again
     ///  Q  a squad: a grunt squad (3) with the mark: every member went at least 1.3 x as far as without
     ///  R  the same sprint walk twice: the same trace (deterministic)

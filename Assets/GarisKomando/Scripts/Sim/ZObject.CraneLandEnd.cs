@@ -5,8 +5,8 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// destroyed bridge, it drove to the bridge's middle over the water; it only needs to come to the side, close enough, and repair).
-    /// <para>Zod (zobject.cpp:2915-3091, ProcessCraneRepairWP): the crane paths to the NEAREST crane entrance by straight distance (a bridge
-    /// has two, 2 tiles past each end on its axis, bbridge.cpp:454-481), drives from there straight to the bridge's centre (over the river
+    /// <para>Zod (ProcessCraneRepairWP): the crane paths to the NEAREST crane entrance by straight distance (a bridge
+    /// has two, 2 tiles past each end on its axis), drives from there straight to the bridge's centre (over the river
     /// when the deck is down), straight back out to the entrance, and the bridge is repaired on the next tick.</para>
     /// <para>DV206, bridges only (other buildings unchanged): (1) the stop is the nearest REACHABLE land end: of the two entrances (and,
     /// when one is blocked, up to 2 more tiles out along the axis) the crane takes the one it can drive to whose 2 x 2 box lies on dry ground
@@ -15,7 +15,7 @@ namespace GarisKomando.Sim
     /// 40 s at most), and the bridge is repaired at the same moment of the job as in Zod (the next tick after the job's end). The damaged
     /// bridge that still stands is mended from the same stop (DV61's 4 s, unchanged). A crane order to a bridge with no reachable dry stop
     /// is Zod's (the nearest entrance; the pathing layer gives such an order up as before).</para>
-    /// <para>Switch <see cref="ZWorld.CraneLandEndDeviation"/>: View/ZGame.cs turns it on at every level start, off in 'Zod exact'; static
+    /// <para>Switch <see cref="ZWorld.CraneLandEndDeviation"/>: View/ZGame.cs turns it on at every level start, off in 'Classic mode'; static
     /// default off (headless worlds, the parity report's Zod rows and probes, every older counted check). Positions and times are ints and
     /// doubles from the map and the crane's own speed: no float, no random draw, no frame time. Parity row: Editor/GarisKomandoParity.V15CraneLandEnd.cs,
     /// counted check Editor/OzV15CraneLandEndCount.cs (menu GarisKomando/Checks/V1.5/Crane repairs a bridge from its land end (no Play)).</para>

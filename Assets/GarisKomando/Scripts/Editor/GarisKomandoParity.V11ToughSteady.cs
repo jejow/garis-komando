@@ -524,12 +524,12 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV123", change = "Toughs stand and fire: no walk past an enemy in range, no walk back, fewer small steps after a kill",
-                zod = "a walking robot neither fires nor takes a new target (zobject.cpp:1615); an agro walk returns to where it began when its target leaves the leash (zobject.cpp:2233-2328); grunts step aside from rockets",
+                zod = "a walking robot neither fires nor takes a new target; an agro walk returns to where it began when its target leaves the leash; grunts step aside from rockets",
                 gariskomando = "Sim/ZObject.ToughSteady.cs: DV120's steady rule (Sim/ZObject.SniperSteady.cs) for a Tough on foot: it stops for any enemy unit it can hit one tile inside its range, an agro walk never turns back, " +
                         $"while its squad holds a target or fired in the last {ZWorld.ToughHoldSecs:0.0#} s and an enemy stands within {ZWorld.SniperEdgeBand} px outside its range it keeps its spot, a firing Tough is not pushed by its own robots; " +
                         "DV11's 0.8 s first-rocket aim is unchanged (it comes when the drawn tube has to come back onto a target). The player's own orders are never held (DV16)",
                 measured = measured,
-                toggle = "ZWorld.ToughSteadyDeviation: View/ZGame.cs sets it at every start (off in 'Zod exact'); off in headless worlds and in the version 1.1 counted checks unless they set it",
+                toggle = "ZWorld.ToughSteadyDeviation: View/ZGame.cs sets it at every start (off in 'Classic mode'); off in headless worlds and in the version 1.1 counted checks unless they set it",
                 status = pass ? DevActive : DevCheck,
             };
         }

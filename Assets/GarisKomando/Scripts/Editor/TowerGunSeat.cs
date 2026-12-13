@@ -43,7 +43,7 @@ namespace GarisKomando.EditorTools
         }
 
         /// <summary>The scene's tower cannons: named type_x_y by GarisKomandoSetup (= ZGame.BindViews' key), on a Zod fort turret spot
-        /// (bfort.cpp:534-548), pad by TowerMounts.PadForSpot exactly as TowerMounts.Resolve does in Play.</summary>
+        /// , pad by TowerMounts.PadForSpot exactly as TowerMounts.Resolve does in Play.</summary>
         static List<Gun> TowerGuns(Transform zroot, List<Fort> forts)
         {
             var l = new List<Gun>();

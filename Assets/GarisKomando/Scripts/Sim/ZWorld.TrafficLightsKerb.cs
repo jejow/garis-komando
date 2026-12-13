@@ -10,7 +10,7 @@ namespace GarisKomando.Sim
     /// with the drawn pole, C01 from tile (41, 98) to (43, 98), C02 from (68, 98) to (66, 98). Nothing else: the same hit points, the same rules
     /// (explosives only, no sight block); they block no tile, as at their old tiles (not passable at load), so every path stays as it was.
     /// Level 18's lights are view only (no map item).</para>
-    /// <para>Switch <see cref="TrafficLightsKerbDeviation"/>: View/ZGame.cs turns it on at every level start, off in 'Zod exact' (oz_zod_exact = 1,
+    /// <para>Switch <see cref="TrafficLightsKerbDeviation"/>: View/ZGame.cs turns it on at every level start, off in 'Classic mode',
     /// where DV67 has no props at all); static default off, so headless worlds and every older counted check keep the two items where they were.
     /// Read once, when the world adds its detail props. Data only: no float, no random draw. Parity row: Editor/GarisKomandoParity.V15TrafficLights.cs.</para>
     /// </summary>

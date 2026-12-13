@@ -20,7 +20,7 @@ namespace GarisKomando.Sim
     /// cooldown back, as for an ordered dash. EvilDashStart carries flag = true for an auto dash (the view's log); every other number of the event is the same.
     /// Asked every <see cref="ZEvilZod.RetryTicks"/> while the cheap conditions hold. Determinism: sim ticks, integer px (squared distances in longs), object order
     /// (the first of two at the same distance), no random draw, no float. Switch <see cref="ZWorld.EvilAutoDashDeviation"/>: on by default (the game never sets it;
-    /// it does something only where an EvilZod stands, and DV161 has him only outside 'Zod exact'); off = DV161 round 2's dash on orders only, bit for bit.
+    /// it does something only where an EvilZod stands, and DV161 has him only outside 'Classic mode'); off = DV161 round 2's dash on orders only, bit for bit.
     /// </summary>
     public static class ZEvilAutoDash
     {

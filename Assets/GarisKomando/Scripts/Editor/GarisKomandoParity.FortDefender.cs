@@ -136,7 +136,7 @@ namespace GarisKomando.EditorTools
         }
 
         /// <summary>
-        /// (zserver.cpp:1091-1098: float mag, float / int ratio = float, then 1.0 - ratio and the product in double; x86-64 SSE, IEEE
+        /// (float mag, float / int ratio = float, then 1.0 - ratio and the product in double; x86-64 SSE, IEEE
         /// single): 30 px -> (int)(1000 x (1 - 0.6f)) = 399, 6 px -> 880. The DV41 nest (a design value of this deviation, 1/4 through
         /// the sandbags) makes 399 / 4 = 99 outside it. A literal, never the sim's own formula, so a rounding change in the sim shows up
         /// here (round 1 computed the expectation with the sim's formula and could not catch the 400 the editor's JIT produced).</summary>
@@ -152,11 +152,11 @@ namespace GarisKomando.EditorTools
                       && r.enemiesTargeted && r.killedAfter > 0 && Math.Abs(r.respawnAfter - ZWorld.FortDefenderRespawn) <= 0.021
                       && Math.Abs(r.goneAfterCalm - ZWorld.FortDefenderCalm - ZWorld.FortDefenderLower) <= 0.05 && r.maxAlive == 1 && r.offSpawns == 0
                       && ZWorld.FortDefenderNestCover == 4 && r.blastOutside == DefenderBlastOutside && r.blastInside == ZodSplash1000r50at6;
-            bool pref = getInt("oz_fort_defender", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_fort_defender", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             return new Deviation
             {
                 id = "DV41", change = "Fort defender: a fort under attack sends one grunt up through a roof hatch into the sandbag nest on the attack's side; he shoots back until the attack ends",
-                zod = "forts have no crew or weapon of their own (bfort.cpp); their only guns are the cannons on the 4 turret spots",
+                zod = "forts have no crew or weapon of their own; their only guns are the cannons on the 4 turret spots",
                 gariskomando = $"under attack = an enemy hit on the fort within {ZWorld.FortDefenderAlarm:0} s (the fort warning's window): a grunt of the fort's team comes up through the hatch in the centre of the flower-shaped sandbag nest nearest the attacker ({ZWorld.FortDefenderPop:0.0} s lid + climb, then he fires); Zod grunt stats ({g.Damage} HP at {g.attack_damage_chance * 100:0} % every {g.attack_speed} s, {g.attack_radius} px, {g.MaxHealth} HP, DV23 line of sight from the roof), no driver sniping; " +
                         $"target = the fort's last attacker in range, else the nearest enemy unit in range; targetable and killable like any robot, his sandbag nest takes 3/4 of a blast bursting outside it ({ZWorld.FortDefenderNestPx} px); never selectable or ordered, never leaves the roof or captures, not counted in the unit cap, the no-units rule or the game end, never ordered by the CPU; " +
                         $"one at a time; killed: the next one {ZWorld.FortDefenderRespawn:0} s later; no hit for {ZWorld.FortDefenderCalm:0} s and nobody in range: he goes down ({ZWorld.FortDefenderLower:0.0} s) keeping his health; " + (ZWorld.FortDefenderWalkDeviation
@@ -164,7 +164,7 @@ namespace GarisKomando.EditorTools
                             : $"the attack moves to another nest's side for {ZWorld.FortDefenderSwitchHold:0} s: down and up there ({ZWorld.FortDefenderTransit:0} s through the fort)"),
                 measured = $"L02 red fort, a heavy tank shelling it from the east: first hit {NbS(r.firstHit)}, defender created {(r.created - r.firstHit) * 1000:0} ms later on ring {r.ring} ({(r.eastRing ? "east" : "NOT east")}), firing {r.up - r.created:0.00} s after; 20 s at a dummy 10 m off: {r.shots} shots, {r.hits} hits, {r.damagePerHit} HP per hit, every {r.gapMin:0.00}-{r.gapMax:0.00} s; " +
                            $"selectable {r.selectable}, ordered {r.ordered}, unit count {r.unitCountDelta:+0;-0;+0}; a 1000 HP / 50 px blast 30 px off takes {r.blastOutside} HP (expected {DefenderBlastOutside} = Zod {ZodSplash1000r50at30} / {ZWorld.FortDefenderNestCover}), one 6 px off (in his nest) {r.blastInside} (Zod {ZodSplash1000r50at6}, in full); a blue grunt squad targeted him {r.enemiesTargeted} and killed him after {NbS(r.killedAfter)}; next one {NbS(r.respawnAfter)} after the kill; gone {NbS(r.goneAfterCalm)} after the last hit; at most {r.maxAlive} at a time; DV41 off: {r.offSpawns} sent up",
-                toggle = $"PlayerPrefs oz_fort_defender = {(getInt("oz_fort_defender", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Fort Defender; off in 'Zod exact' (oz_zod_exact = 1) and in the parity report's Zod rows; bot-vs-bot balance: fort_defender_v1 README",
+                toggle = $"PlayerPrefs oz_fort_defender = {(getInt("oz_fort_defender", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Fort Defender; off in 'Classic mode' and in the parity report's Zod rows; bot-vs-bot balance: fort_defender_v1 README",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }

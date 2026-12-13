@@ -43,7 +43,7 @@ namespace GarisKomando.EditorTools
                         $"several ships in the air (own and enemy alike) keep their middles at least {ZWorld.ShuttleAirSepM:0} m apart, each giving way by a smooth step aside or a slower cruise (never a hard push, never a back-and-forth), " +
                         $"and never share a landing spot (a second ship takes the nearest free spot at least {ZWorld.ShuttleClaimM:0} m from the others, or holds over a spot until the ship leaving it has gone); a take-off waits while another ship is up within {ZWorld.ShuttleLiftAirM:0} m",
                 measured = measured,
-                toggle = "ZWorld.ShuttlePlayableDeviation (code switch; ZGame: on, off in Zod exact; headless default off, this probe turns it on) and the option SHUTTLE (oz_shuttle, ZWorld.ShuttleOn, default on); " +
+                toggle = "ZWorld.ShuttlePlayableDeviation (code switch; ZGame: on, off in Classic mode; headless default off, this probe turns it on) and the option SHUTTLE (oz_shuttle, ZWorld.ShuttleOn, default on); " +
                          "K256g: the option SHUTTLE ORDERS (oz_shuttle_orders, the player's input only: LANDABLE SPOTS ONLY = no order to a place where it can never land, the default; ANYWHERE = as before); " +
                          "K338: the air traffic of several ships, ZWorld.ShuttleTrafficOn (code switch, on; with one shuttle in the match nothing of it runs); " +
                          "K422: the quicker boarding / unloading waits, ZWorld.ShuttleQuickRamp (code switch, on; off = the ramp up only after the last one sat, the squad out only with the ramp fully down, with the new times)",

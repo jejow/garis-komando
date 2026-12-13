@@ -363,7 +363,7 @@ namespace GarisKomando.EditorTools
             sb.AppendLine(OzV11Kit.Verdict(on.gap > 0 && Math.Abs(on.gap - before.gap) < 1e-9 && Math.Abs(on.flight - before.flight) < 1e-6,
                 $"the throw is unchanged: {F(on.gap, "0.000")} s between throws (1.2: {F(before.gap, "0.000")} s), flight {F(on.flight, "0.00")} s at 100 px (1.2: {F(before.flight, "0.00")} s)"));
             sb.AppendLine(OzV11Kit.Verdict(zod.damage == zd && zod.area == zd && zod.radius == zr,
-                $"DV104 off ('Zod exact', oz_grenade_boost = 0): Zod's grenade, {zod.damage} / {zod.area} HP, {zod.radius} px, at any DV160 step"));
+                $"DV104 off ('Classic mode', oz_grenade_boost = 0): Zod's grenade, {zod.damage} / {zod.area} HP, {zod.radius} px, at any DV160 step"));
             Landings(sb, zd, zr);
         }
 

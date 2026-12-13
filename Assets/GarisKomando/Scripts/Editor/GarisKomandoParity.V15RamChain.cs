@@ -25,13 +25,13 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV195", change = "the rammed stay still, the big tanks ram on: a vehicle or gun the Mammoth rammed or the Bizon crushed never moves again; the Mammoth and the Bizon ram the next enemy close in front without a stop",
-                zod = "Z has no ram or crush (DV182 / DV183 are GarisKomando's); DV182 held the rammed vehicle but took its orders and let the spacing push move it, and stood RamCoolTicks (" + ZObject.RamCoolTicks + " ticks) after every hit",
+                zod = "The base game has no ram or crush (DV182 / DV183 are GarisKomando's); DV182 held the rammed vehicle but took its orders and let the spacing push move it, and stood RamCoolTicks (" + ZObject.RamCoolTicks + " ticks) after every hit",
                 gariskomando = "from the contact until it is destroyed the doomed vehicle or gun refuses every order, is a fixed obstacle for the pathing layer (never pushed, stepped aside or shoved) and may overlap the big tank that doomed it; "
                         + "a ram / crush that ends with a hit rams the next enemy that DV182's start rules accept right then (enemy crewed vehicle or, for the Bizon, ground gun; within +/- " + ZObject.RamStartArcDeg + " deg and " + ZObject.RamStartGapPx
                         + " px; the way clear, its own doomed victims no obstacle; never in water or lava (DV192), never a friendly) in the same tick: no stop, the boost building up again from its speed over " + ZObject.RamRampTicks
                         + " ticks; a drive held by that next target ends at once; nothing fits: the order goes on, the next look " + ZObject.RamLookTicks + " ticks on (not " + ZObject.RamCoolTicks + "); whole numbers, no random draw",
                 measured = measured,
-                toggle = "ZWorld.RamChainDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; acts with DV182 / DV183; the parity report's Zod rows and probes hold it off)",
+                toggle = "ZWorld.RamChainDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; acts with DV182 / DV183; the parity report's Zod rows and probes hold it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

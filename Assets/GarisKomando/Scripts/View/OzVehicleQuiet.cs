@@ -11,7 +11,7 @@ namespace GarisKomando
     /// the rules fire no new shot from then on (counted: Editor/OzV14VehicleExitStopCount.cs). The view, though, went on drawing for up to 1.5 s:
     /// shots the rules fired just before were still held by UnitAim until the turret was on target (up to 1.5 s for a shell) and the turret kept
     /// turning onto them and onto the target it had predicted; the mech's hand gun played out its armed burst (WeaponsV2Logic.MgArmHold 0.4 s +
-    /// the burst's clip); the hitscan fire clocks drew on (CombatView.StepFireClocks, Zod's client fire sprite clock). Now, from the frame the view
+    /// the burst's clip); the hitscan fire clocks drew on (CombatView.StepFireClocks, base client fire sprite clock). Now, from the frame the view
     /// first sees the vehicle empty (nobody inside: neutral or no driver; <see cref="EmptiedFrame"/>):
     /// <list type="bullet">
     /// <item>its turret, gun and torso stop where they are: no aim, no idle scan, no spin, the traverse loop off (View/UnitAim.Quiet.cs); the shots

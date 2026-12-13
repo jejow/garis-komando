@@ -197,7 +197,7 @@ namespace GarisKomando.EditorTools
             ("healed / repaired themselves", hero =>
             {
                 var w = W(Ground(), 116); var s = Squad(w, hero, 10, 20); s.Health = s.MaxHealth / 2;
-                return new Cell(!s.CanBeRepaired(), s.CanBeRepaired() ? "can be repaired" : "no: robots are never healed or repaired in Z (vehicles only)");
+                return new Cell(!s.CanBeRepaired(), s.CanBeRepaired() ? "can be repaired" : "no: robots are never healed or repaired in the base game (vehicles only)");
             }, "the same rule for both"),
             ("kills credited (rank, high score)", hero =>
             {
@@ -314,7 +314,7 @@ namespace GarisKomando.EditorTools
             ("crocodiles (Level 16 river)", "a robot in the water can be taken", "by the code the same: a crocodile takes any robot on the water (ZWorld.Crocodiles CrocPreyOk: Kind == Robot); Play: wade them into the croc river once"),
             ("the end screen / high score", "the team's face is its most numerous robot kind", "their kills and losses count as the team's; if they are the most numerous kind the face is ALAN & BRAD"),
             ("saving / loading", "-", "n/a: the game has no save or load"),
-            ("the 'Zod exact' setting", "-", "off = no hero squad on the map (rule check row 'level 16 extra squad ... switch off: no hero')"),
+            ("the 'Classic mode' setting", "-", "off = no hero squad on the map (rule check row 'level 16 extra squad ... switch off: no hero')"),
         };
 
         public static string Table(string settings)

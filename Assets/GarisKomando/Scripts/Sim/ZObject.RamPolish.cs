@@ -23,7 +23,7 @@ namespace GarisKomando.Sim
     /// (the view's flight is 72 % of the flip). Robots beside the band, in front of the target or in a building are untouched.</item>
     /// </list>
     /// Deterministic: whole numbers only (px, x 1024 headings, ticks), object order, no random draw. Switch <see cref="ZWorld.RamPolishDeviation"/>:
-    /// View/ZGame.cs on at every start (off in 'Zod exact'), headless default off; off: not one field of any unit changes.
+    /// View/ZGame.cs on at every start (off in 'Classic mode'), headless default off; off: not one field of any unit changes.
     /// </summary>
     public partial class ZObject
     {
@@ -234,7 +234,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV188 the ram polish (Sim/ZObject.RamPolish.cs). ZGame turns it on at every start (off in 'Zod exact'); headless default off.</summary>
+        /// <summary>DV188 the ram polish (Sim/ZObject.RamPolish.cs). ZGame turns it on at every start (off in 'Classic mode'); headless default off.</summary>
         public static bool RamPolishDeviation = false;
 
         public static IDisposable RamPolishOff() => new RamPolishOffHold();

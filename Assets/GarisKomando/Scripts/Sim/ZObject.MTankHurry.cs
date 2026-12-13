@@ -8,7 +8,7 @@ namespace GarisKomando.Sim
     /// <para>Rule, the medium tank only: while it fights or sidesteps (its first waypoint Dodge, Attack or Agro, never a plain Move) and is
     /// under fire (a shell aimed at it launched, or an enemy hit on it, within MTankHurrySec s), it drives MTankHurryMul (x1.10) as fast,
     /// MTankHurryFarMul (x1.15) when that shell came from beyond its own range; Zod's 1.8 run still wins while it runs. Sim time only, no
-    /// random number. Light, heavy, mech, jeep: untouched. ZWorld.MTankHurryDeviation: ZGame turns it on with DV145 (off in 'Zod exact');
+    /// random number. Light, heavy, mech, jeep: untouched. ZWorld.MTankHurryDeviation: ZGame turns it on with DV145 (off in 'Classic mode');
     /// headless off.</para>
     /// </summary>
     public partial class ZObject
@@ -37,7 +37,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV150 switch (code switch; ZGame: with DV145, off in 'Zod exact'; headless default off).</summary>
+        /// <summary>DV150 switch (code switch; ZGame: with DV145, off in 'Classic mode'; headless default off).</summary>
         public static bool MTankHurryDeviation = false;
         public static double MTankHurryMul = 1.10, MTankHurryFarMul = 1.15, MTankHurrySec = 3.0;
 

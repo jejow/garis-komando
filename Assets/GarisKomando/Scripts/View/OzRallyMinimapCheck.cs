@@ -261,7 +261,7 @@ namespace GarisKomando
             else ok++;
         }
 
-        /// <summary>A screen point on the ground of the map, outside the HUD, and its Zod pixel (the n-th of a few candidates that work).</summary>
+        /// <summary>A screen point on the ground of the map, outside the HUD, and its base pixel (the n-th of a few candidates that work).</summary>
         bool Ground(out Vector2 screen, out Vector2Int px, int n = 0)
         {
             var cam = hud.rts ? hud.rts.GetComponent<Camera>() : Camera.main;
@@ -283,7 +283,7 @@ namespace GarisKomando
             return Rect.MinMaxRect(c[0].x, c[0].y, c[2].x, c[2].y);
         }
 
-        /// <summary>The screen point of the minimap picture over Zod pixel p (GarisKomandoMinimap.ScreenToPx the other way round).</summary>
+        /// <summary>The screen point of the minimap picture over base pixel p (GarisKomandoMinimap.ScreenToPx the other way round).</summary>
         Vector2 Mini(Vector2Int p)
         {
             var r = MiniRect();

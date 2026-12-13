@@ -85,7 +85,7 @@ namespace GarisKomando
             float speed0 = g.gameSpeed; g.gameSpeed = 1f;
             var made = new List<ZObject>(); var used = new HashSet<int>();
             Line($"{lv}: {rocks.Count} rocks, the rule {(ZWorld.HeavyRockDeviation ? "on" : "OFF")}, drawn size {ZWorld.HeavyRockDrawnPct} %, reach {ZWorld.HeavyRockReachPx(ZWorld.HeavyRockDrawnPct)} px");
-            V(ZWorld.HeavyRockDeviation, "the rule is on (it is off in 'Zod exact')");
+            V(ZWorld.HeavyRockDeviation, "the rule is on (it is off in 'Classic mode')");
             while (w.CalmStart(team)) yield return null;
 
             // ---- A: it clears the rock it clips

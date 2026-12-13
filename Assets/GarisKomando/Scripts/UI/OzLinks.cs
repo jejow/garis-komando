@@ -40,17 +40,16 @@ namespace GarisKomando
         /// <summary>Read the file again (after it changed).</summary>
         public static void Reload() { map = null; }
 
-        /// <summary>The address under a key; an empty text (and one warning) when the file has no such key.</summary>
+        /// <summary>Optional destinations are absent in the local edition.</summary>
         public static string Get(string key)
         {
             Load();
             string url;
             if (key != null && map.TryGetValue(key, out url)) return url;
-            Debug.LogWarning("[Garis Komando Links] no address under the key '" + key + "'");
             return "";
         }
 
-        /// <summary>The site of an address as a link row shows it ("discord.gg").</summary>
+        /// <summary>The host name displayed next to a configured link.</summary>
         public static string Site(string key)
         {
             string u = Get(key); int a = u.IndexOf("://"); if (a >= 0) u = u.Substring(a + 3);

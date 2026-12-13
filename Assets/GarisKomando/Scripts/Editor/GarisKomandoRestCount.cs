@@ -10,7 +10,7 @@ namespace GarisKomando.EditorTools
     /// <summary>
     /// Counted idle-rest check (DV75, part of the driver-sniping deviation DC2): an Editor menu, headless sim on a flat map, no
     /// scene, no Play mode; the set-up of GarisKomandoSnipeCount (vehicles stand and fire, no duel manoeuvres).
-    /// Part 1, state checks (OK / FAIL lines): no rest in Zod exact; which types rest after the calm time and which of them can be
+    /// Part 1, state checks (OK / FAIL lines): no rest in Classic mode; which types rest after the calm time and which of them can be
     /// sniped; an order ends the rest on the next tick; a hit ends it IdleRestHitWakeSeconds later; a veteran crew never rests.
     /// Part 2, share: hits on a target that cannot die and does not shoot, and the driver hits among them, once with the crew
     /// resting (kept resting) and once with the lid held open and no rest. The ratio of the two shares is the rest factor in use.
@@ -82,7 +82,7 @@ namespace GarisKomando.EditorTools
             ZWorld.SnipeDeviation = false;
             var w = NewWorld(1); var t = Place(w, "light", CX, CY, Team.Blue);
             Run(w, restBy + 30);
-            Line(sb, !t.Resting && w.RestsStarted == 0, $"Zod exact: no rest after {w.Time:0} s of calm (resting {t.Resting}, rests begun {w.RestsStarted}, can be sniped {t.CanBeSniped()})");
+            Line(sb, !t.Resting && w.RestsStarted == 0, $"Classic mode: no rest after {w.Time:0} s of calm (resting {t.Resting}, rests begun {w.RestsStarted}, can be sniped {t.CanBeSniped()})");
             ZWorld.SnipeDeviation = true;
             foreach (var type in new[] { "light", "medium", "heavy", "crane", "missile_launcher", "jeep", "apc" })
             {

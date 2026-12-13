@@ -83,7 +83,7 @@ namespace GarisKomando
             PlayerPrefs.DeleteKey(HeardPref); PlayerPrefs.DeleteKey(HeardPref + "_red"); PlayerPrefs.DeleteKey(HeardPref + "_blue"); PlayerPrefs.Save();
         }
         public const string Eyebrow = "SELECT FACTION", Title = "CHOOSE YOUR GENERAL";
-        public const string LockedChip = "NOT IN 'ZOD EXACT'", LockedLine = "THE BLUE SIDE IS OFF IN 'ZOD EXACT'";
+        public const string LockedChip = "NOT IN 'CLASSIC MODE'", LockedLine = "THE BLUE SIDE IS OFF IN 'CLASSIC MODE'";
         /// <summary>The level selection's tag line: the side picked on the faction screen.</summary>
         public static string SideName(bool blue) => General[blue ? Blue : Red];
 

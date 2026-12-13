@@ -122,7 +122,7 @@ namespace GarisKomando.EditorTools
                         // Bizon IS the map's right bottom neutral crane entry (its tile and id; that crane gone, the other three stay, one or more in each half), far from both
                         // forts in the south (red's) half, not on a lane, bridge, flag, repair spot, container footprint or night post; both sides' robots reach it, it drives to both gates
                         var c0 = At(w0, sb2.tx, sb2.ty);
-                        var left = w0.Objects.Where(o => o.Kind == ZKind.Vehicle && o.Type == "crane" && o.Source != null && o.CenterY / 16 >= 59 && o != c0).ToList();   // the other bottom crane(s) in Z's file
+                        var left = w0.Objects.Where(o => o.Kind == ZKind.Vehicle && o.Type == "crane" && o.Source != null && o.CenterY / 16 >= 59 && o != c0).ToList();   // the other bottom crane(s) in the base file
                         bool right = c0 != null && left.Count > 0 && left.All(o => o.CenterX < c0.CenterX);
                         int cranesOn = w.Objects.Count(o => o.Kind == ZKind.Vehicle && o.Type == "crane"), cranesOff = w0.Objects.Count(o => o.Kind == ZKind.Vehicle && o.Type == "crane");
                         int north = w.Objects.Count(o => o.Kind == ZKind.Vehicle && o.Type == "crane" && o.Owner == Team.Neutral && o.CenterY / 16 < 59), south = cranesOn - north;
@@ -230,7 +230,7 @@ namespace GarisKomando.EditorTools
                         ZWorld.L18StartShuttle = false; var wn = L18(); ZWorld.L18StartShuttle = true;
                         Check(wn.L18FortShuttle == null && !wn.Objects.Any(o => o.IsShuttle), $"DV200 {team}: the box off (or HARD / MAYHEM): no shuttle on level 18");
                         bool st; using (ZWorld.L18RulesOff()) { ZWorld.L18StartShuttle = true; st = L18().Objects.Any(o => o.IsShuttle); }
-                        Check(!st, $"DV200 {team}: the row off ('Zod exact'): no shuttle");
+                        Check(!st, $"DV200 {team}: the row off ('Classic mode'): no shuttle");
                     }
                 }
                 if (all || part == "cranes" || part == "DV198")

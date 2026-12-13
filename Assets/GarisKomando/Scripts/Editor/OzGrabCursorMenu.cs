@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace GarisKomando.EditorTools
 {
-    /// <summary>The 1.2 item 17 menu (the grenade crate's cursor is Z's hand-grab cursor, the flag keeps its flag-capture cursor,
+    /// <summary>The 1.2 item 17 menu (the grenade crate's cursor is hand cursor-grab cursor, the flag keeps its flag-capture cursor,
     /// UI/GarisKomandoCursors.cs): the Play proof View/OzGrabCursorProof.cs on any level (a new crate beside our fort, grunts / a Tough squad /
     /// grunts holding grenades, a flag; hover, right-click, the cursor row). Its output folder: OzGrabCursorProof.Folder() (built at run
     /// time from the project's place).</summary>

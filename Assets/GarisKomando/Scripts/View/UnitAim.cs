@@ -7,13 +7,13 @@ namespace GarisKomando
     /// <summary>
     /// One per unit view, added by UnitView.Bind.
     ///
-    /// Zod has no turn-before-fire delay: the server fires on its cooldown only (zobject.cpp:2102-2213 never reads a
-    /// direction) and the client SNAPS the turret / robot direction to the target (zvehicle.cpp:140-153 SetAttackObject,
-    /// vlight.cpp:119-126, cgatling.cpp:193-197 + 246-258, zcannon.cpp:30-43, zrobot.cpp:139-143). So the sim stays 1:1
+    /// Zod has no turn-before-fire delay: the server fires on its cooldown only (never reads a
+    /// direction) and the client SNAPS the turret / robot direction to the target (SetAttackObject,
+    /// simulation + 246-258). So the sim stays 1:1
     /// and the view does the work:
     ///  * pre-aim: the gun tracks the sim's AttackObject, the target of an Attack / Agro waypoint, or the exact unit the
     ///    sim's next passive check will engage (first enemy in World.Objects order within attack range, like
-    ///    CheckPassiveEngage, zobject.cpp:1603-1853), so the barrel is already on target when the first shot comes;
+    ///    CheckPassiveEngage), so the barrel is already on target when the first shot comes;
     ///  * a shot that arrives while the gun is still off target is HELD (UnitAim.HoldShot from CombatView) and replayed
     ///    through CombatView.Replay the moment the muzzle is aligned (or after a short cap), so every tracer, flash,
     ///    rocket and shell leaves the real muzzle toward the target; missiles fly the remaining flight time so the sim's
@@ -25,7 +25,7 @@ namespace GarisKomando
     ///    elevation, 3 iterations) and WeaponHold (order 80) lays the rifle / bazooka exactly along TryAimDirection (yaw +
     ///    pitch, ballistic for rockets); without WeaponHold the solve points the weapon muzzle itself; moving robots that
     ///    are shooting walk forward with a torso twist, or strafe / back-pedal when the target is behind (Locomotion);
-    ///  * idle turrets step around like Zod's (45 deg per second, APC 0.2 s: vlight.cpp:119-134, cgatling.cpp:229-236).
+    ///  * idle turrets step around like Zod's (45 deg per second, APC 0.2 s: simulation).
     /// Runs in LateUpdate after UnitView (60) placed the unit and after the Animator wrote the pose.
     /// </summary>
     [DefaultExecutionOrder(62)]
@@ -579,7 +579,7 @@ namespace GarisKomando
                 {
                     float dx = t.CenterX - obj.CenterX, dy = t.CenterY - obj.CenterY;
                     ballistic = true; g = ProjectileGravity(wtype, IsRocket(wtype));
-                    T = Mathf.Max(0.05f, Mathf.Sqrt(dx * dx + dy * dy) / obj.MissileSpeed);         // zdamagemissile.h CalcExplodeTime
+                    T = Mathf.Max(0.05f, Mathf.Sqrt(dx * dx + dy * dy) / obj.MissileSpeed);         // simulation CalcExplodeTime
                 }
             }
             else p = AimPointOf(t);
@@ -587,7 +587,7 @@ namespace GarisKomando
         }
 
         /// <summary>The object the sim will engage: an Attack / Agro waypoint target, else what CheckPassiveEngage picks next
-        /// (zobject.cpp:1603-1853: first enemy unit in object order within attack range; moving robots never auto-engage).</summary>
+        /// (first enemy unit in object order within attack range; moving robots never auto-engage).</summary>
         ZObject Predict()
         {
             var o = obj; var w = game.World;

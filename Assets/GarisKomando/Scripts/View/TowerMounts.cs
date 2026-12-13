@@ -8,7 +8,7 @@ using Object = UnityEngine.Object;
 namespace GarisKomando
 {
     /// <summary>
-    /// (fort-local px (16,0) (112,0) (16,48) (112,48), bfort.cpp:534-548; ZWorld.MarkFortTurretCannons / PlaceCannon). The sim
+    /// (fort-local px (16,0) (112,0) (16,48) (112,48); ZWorld.MarkFortTurretCannons / PlaceCannon). The sim
     /// keeps the Zod spot; the VIEW seats each such cannon exactly on the centre of its tower pad of the imported fort (Z_fort,
     /// fort_front and fort_back), on a short gunmetal ring mount, so it reads as mounted. Before this the scene placement
     /// (GarisKomandoSetup.FortRoofY: cap centroid - 0.35 m) was 0.35 m off-centre and 0.35 m sunk, and at run time UnitView put every
@@ -18,7 +18,7 @@ namespace GarisKomando
     /// -x, column 7 = +x, row 0 / row 3 = the two z sides; works for fort_front's 180 deg turn).
     ///
     /// Static helpers (UnitView, BoardingView, the socket audit) + a component on the ZGame object that builds the ring
-    /// mounts (one per pad, every fort, OZ_TowerMounts root, hidden with the fort). View only, Zod parity untouched.
+    /// mounts (one per pad, every fort, OZ_TowerMounts root, hidden with the fort). View only, Baseline checks untouched.
     ///
     /// the tower top is an octagonal plate (1.82 m across, top 9.24) at x +-6.986 (not +-6.92: 6.6 cm off), a groove, a flat ledge
     /// ring at 9.00 from r 1.2 to r 1.6-1.8, then the dome. crews_v2's 1.0 m disc covered only the plate, so the 2.1 m square gun base
@@ -78,7 +78,7 @@ namespace GarisKomando
         }
         static int enabledState = -1;
 
-        /// <summary>Zod fort turret spot test (bfort.cpp:534-548): the cannon's top-left pixel relative to the fort's.</summary>
+        /// <summary>Zod fort turret spot test: the cannon's top-left pixel relative to the fort's.</summary>
         public static bool IsTurretSpot(int fortLocX, int fortLocY, int cannonLocX, int cannonLocY)
         {
             int lx = cannonLocX - fortLocX, ly = cannonLocY - fortLocY;
@@ -144,7 +144,7 @@ namespace GarisKomando
         /// pointer into a GROUND tile (ZGame.GroundPoint), but a tower pad stands 9.2 m up and 3.7 m from Zod's turret spot: pointing at a
         /// pad gave a tile behind / beside the tower (inside the fort: not placeable), and even the spot's own tile was off by one (the
         /// ghost's top-left was the tile under the pointer, the pad is the centre of a 2x2 spot). This finds the Zod turret spot
-        /// (bfort.cpp:534-548 local px (16,0) (112,0) (16,48) (112,48)) whose pad the pointer ray passes over: the ray meets the pad-top
+        /// (local px (16,0) (112,0) (16,48) (112,48)) whose pad the pointer ray passes over: the ray meets the pad-top
         /// plane within the pad radius + PickSlack m. Returns the spot's top-left tile, the seat (UnitView's tower seating: pad centre on
         /// the mount, the gun's base plate centred, x CannonScale) and the rest heading for a cannon of `type`.</summary>
         public static bool TurretSpotUnderRay(ZGame g, Ray ray, string type, out Vector2Int tile, out Vector3 seat, out float yawDeg)
@@ -172,7 +172,7 @@ namespace GarisKomando
             }
             return found;
         }
-        /// <summary>NB28: the four Zod turret spots (fort-local px, bfort.cpp:534-548) and the pick slack (m) round a pad.</summary>
+        /// <summary>NB28: the four Zod turret spots (fort-local px) and the pick slack (m) round a pad.</summary>
         public static readonly (int lx, int ly)[] TurretSpots = { (16, 0), (112, 0), (16, 48), (112, 48) };
         public const float PickSlack = 1.2f;
         /// <summary>Rest heading of a tower gun (deg, world, atan2(x, z)). howitzer_towers_v1: the tower's exact outward diagonal, fort

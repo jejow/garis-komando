@@ -42,7 +42,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV108", change = "Hero squads placed by the level data: ALAN & BRAD",
-                zod = "every squad of the map is a squad of one robot type with that type's numbers (zserver.cpp:623-657); no named squads",
+                zod = "every squad of the map is a squad of one robot type with that type's numbers; no named squads",
                 gariskomando = $"Sim/ZHeroSquad.cs: an entry of the level data's own list \"heroes\" (\"squad\": \"{ZHeroSquads.AlanBrad}\") places {k.Name} as an EXTRA squad on top of the map's units " +
                         $"(nothing replaced): two grunts, Brad the leader (he walks in front, Alan in the V slot behind him), each with {k.HealthMul} x a grunt's hit points, the strong shot " +
                         $"({k.DamageMul} x a grunt's hit on any target), {k.CycleMul:0.00} x a grunt's pause between shots (chosen by counted fights), every other grunt rule: they board " +
@@ -52,7 +52,7 @@ namespace GarisKomando.EditorTools
                         "Part 2 (1.3 row 80): ALAN & BRAD are the red side's heroes: a level started as BLUE (PLAY AS BLUE) places no hero squad and no start camp; the Unit editor offers them under RED only (and EvilZod under BLUE only, row 79). " +
                         "View: View/OzHeroSquadView.cs, View/OzHeroCampfire.cs (the real Alan and Brad on the grunt's animations, their own gun sounds, picture and name everywhere a unit's name shows; KH2: their torso and face turn to the target, their own lying legs on the start loungers, their feet held still through the drink and the other antics whose clips keep the feet still)",
                 measured = measured,
-                toggle = "ZWorld.HeroSquadDeviation: set at every game start (off in 'Zod exact': no heroes, no campfire, the map alone); headless default off, this probe turns it on. " +
+                toggle = "ZWorld.HeroSquadDeviation: set at every game start (off in 'Classic mode': no heroes, no campfire, the map alone); headless default off, this probe turns it on. " +
                          "Part 2: ZWorld.HeroSquadsOffAsBlue, set at every game start, on only in a PLAY AS BLUE match; headless default off, this probe counts both",
                 status = pass ? DevActive : DevCheck,
             });

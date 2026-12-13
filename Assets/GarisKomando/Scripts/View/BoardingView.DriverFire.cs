@@ -25,7 +25,7 @@ namespace GarisKomando
     /// How often a shot is SEEN (every shot counts in the sim): grunt, laser, tough, electrobot every shot; the psycho on the
     /// runner's own burst clock; the pyro's jet is re-cued at most every <see cref="DriverRapidGap"/>; the sniper on the on-foot
     /// aimed cadence (WeaponsV2Logic.SniperCadence, 1.05 to 1.6 s between cracks). A killing shot always shows.
-    /// The figure kicks back on each shot. With the rule off ('Zod exact') nothing arrives here and the commander fires as a
+    /// The figure kicks back on each shot. With the rule off ('Classic mode') nothing arrives here and the commander fires as a
     /// picture with the tank's own shots as in 1.0.
     /// The APC's lone driver and the crane's driver need nothing from this file: their shots are their vehicle's own Hitscan /
     /// MissileFired events and leave the figure's muzzle through UnitView.MuzzlePos (UnitView.CraneHatch.cs).

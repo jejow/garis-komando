@@ -126,7 +126,7 @@ namespace GarisKomando
             me = g.player;
             yield return WaitFor(() => GarisKomandoHud.ControlAt > 0f && Time.unscaledTime >= GarisKomandoHud.ControlAt + 1f, 40f);
             Log($"SHUTTLE VIEW JETS CHECK level {g.level}, shuttle rule {ZWorld.ShuttlePlayableDeviation}, hold switch {OzShuttleJets.EyeHold}, glide {OzFpsFeel.GlideOn}, graphics level {OzQuality.Level}");
-            if (!ZWorld.ShuttlePlayableDeviation) { Check("the shuttle rule is on ('Zod exact' is off): no shuttle without it", false); Finish(); yield break; }
+            if (!ZWorld.ShuttlePlayableDeviation) { Check("the shuttle rule is on ('Classic mode' is off): no shuttle without it", false); Finish(); yield break; }
             W.Bots.Clear();
             if (OzFpsView.On && OzFpsView.I) { OzFpsView.I.Leave("the check starts"); yield return WaitFor(() => !OzFpsView.On, 3f); }
             yield return Frames(3);

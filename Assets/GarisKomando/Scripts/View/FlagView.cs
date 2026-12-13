@@ -11,14 +11,14 @@ namespace GarisKomando
     /// ZWorld.Rules.cs CheckFlagCaptures / AwardZone).
     /// <list type="bullet">
     /// <item>Every zone flag and both fort flags are waving cloth (GarisKomando/FlagCloth: GPU vertex wave from the pole to the fly
-    /// end, wind from the Atmosphere's global _FogWind, per-flag phase, two-sided soft light) in the owner's colour (Z's brick
+    /// end, wind from the Atmosphere's global _FogWind, per-flag phase, two-sided soft light) in the owner's colour (the base brick
     /// red / royal blue / warm grey-white), on a pole with a brass finial. The cloth flies across the view, to the side of the pole nearer the wind (all flags
     /// agree; 1.3, FlagView.Face.cs; it flew downwind before).</item>
     /// <item>
     /// out from the flag in ~1 s, and each linked building flashes in the team colour when the sweep reaches it.</item>
     /// <item>Fort flags wave too (the static flag baked into the imported fort mesh is cut out at run time, the cloth flag
-    /// stands in its roof socket) and dip toward half-mast while the fort is in danger (Zod's rule: an enemy unit within
-    /// 250 px of the fort centre, zmusic_engine.cpp:213-313, or the fort took damage), rising again 3 s after it is calm.</item>
+    /// stands in its roof socket) and dip toward half-mast while the fort is in danger (base rule: an enemy unit within
+    /// 250 px of the fort centre, or the fort took damage), rising again 3 s after it is calm.</item>
     /// <item><see cref="Sound"/>
     /// staged AudioDirector subscribes by reflection and sets <see cref="BuiltInSounds"/> = false (README: its OnFlagSoundObj
     /// Resources/GarisKomando/Sfx through CombatAudio.</item>
@@ -86,7 +86,7 @@ namespace GarisKomando
         public float sweepTime = 1.0f;
         public float captureRingRadius = 1.6f;
         public float pulseRadius = 7.5f;
-        [Range(0, 0.3f), Tooltip("Faint zone tint kept after the sweep (0 = none: Z's team colour stays subtle)")] public float groundTintHold = 0f;
+        [Range(0, 0.3f), Tooltip("Faint zone tint kept after the sweep (0 = none: the base team colour stays subtle)")] public float groundTintHold = 0f;
         [Range(0, 3)] public float fxGlow = 0.45f;
         [Range(0, 80)] public int confettiCount = 34;
         [Tooltip("Minimum gap between announcer lines (s)")] public float voiceGap = 1.6f;
@@ -165,7 +165,7 @@ namespace GarisKomando
         // ZoneMarkers band alpha (ZoneMarkers.cs:18 Alpha = 0.5, neutral x0.55 at :54)
         const float LineAlpha = 0.5f, NeutralLineK = 0.55f;
         // Zod: "fort in danger" = an enemy non-building, non-item object within 250 px of the fort centre, checked every
-        // 0.25 s; the danger level changes 3 s later (zmusic_engine.cpp:213-313); the warning repeats every 10 s (zplayer.cpp:1087-1096)
+        // 0.25 s; the danger level changes 3 s later; the warning repeats every 10 s
         const int FortDangerPx = 250; const float FortCheck = 0.25f, FortLevelDelay = 3f, FortRepeat = 10f;
         // Cloth energy (vertex alpha) 0..1 boosts the flutter; GarisKomando/FlagCloth adds the capture glow only above 0.3, so the old
         // cloth dropping and the fort flag flinching / dipping flutter harder without glowing (team colour stays subtle).
@@ -288,7 +288,7 @@ namespace GarisKomando
                 else fortCutLog = "off";
             }
             else
-            {   // no readable imported fort mesh: Zod's flag sprite spot (bfort.cpp:316-334, local px 85,29) on top of the model
+            {   // no readable imported fort mesh: Zod's flag sprite spot (local px 85,29) on top of the model
                 var rs = go.GetComponentsInChildren<Renderer>(true); if (rs.Length == 0) return false;
                 var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
                 basePos = ZGame.PxToWorld(o.LocX + 85, o.LocY + 29); basePos.y = b.max.y - 0.4f;
@@ -744,7 +744,7 @@ namespace GarisKomando
             RaiseSound(SndRaise, basePos + Vector3.up * f.hoistTop, false, 0.72f, f.to, f.from, f.obj.Id, AudioDirector.Has(SndRaise) ? null : ClipRaise);
             if (gained) RaiseSound(SndGained, basePos, true, 0.55f, f.to, f.from, f.obj.Id, ClipGained);                 // RulesView.cs:52 2D .55
             if (lost && f.to != Team.Neutral) RaiseSound(SndZoneLost, basePos, true, 0.6f, f.to, f.from, f.obj.Id, null);   // new sd_zone_lost_sweep
-            // (elimination awards every flag of the dead team to neutral at once, zserver.cpp:1675-1729: no 2D spam then)
+            // (elimination awards every flag of the dead team to neutral at once, simulation: no 2D spam then)
 
             ZoneFx zf = null;
             if (f.zone != null && fx)
@@ -898,8 +898,8 @@ namespace GarisKomando
             f.y = f.hoistTop - ease * fortDipDepth * (f.hoistTop - f.hoistLow) + tug * ease;
             f.energy = Mathf.MoveTowards(f.energy, FlutterOnly * ease, dt * 1.2f);           // nervous flutter while dipped, never a glow
 
-            // Zod's warning for the player's own fort: after 3 s of danger, then every 10 s (zplayer.cpp:1087-1096)
-            // Zod: after 3 s of danger, then every 10 s (zplayer.cpp:1087-1096)
+            // Zod's warning for the player's own fort: after 3 s of danger, then every 10 s
+            // Zod: after 3 s of danger, then every 10 s
             if (o.Owner == game.player && (f.nearEnemy || FortAlert.HitRecently))                        // combat_nb_v1 NB31: FortAlert decides (real hits only)
             {
                 if (f.nearSince < 0) f.nearSince = now;

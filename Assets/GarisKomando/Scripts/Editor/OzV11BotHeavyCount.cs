@@ -25,7 +25,7 @@ namespace GarisKomando.EditorTools
         static readonly string[] VehicleOrder = { "jeep", "light", "medium", "heavy", "missile_launcher", "apc", "crane" };
         static readonly string[] RobotOrder = { "grunt", "psycho", "sniper", "tough", "pyro", "laser", ZElectro.Type };
 
-        /// <summary>Zod's own pick (zbot.cpp:20-27), written out here.</summary>
+        /// <summary>Zod's own pick, written out here.</summary>
         static string Zod(ZObject b)
         {
             foreach (var p in new[] { "medium", "light", "jeep", "pyro", "tough", "sniper", "tough", "psycho" })

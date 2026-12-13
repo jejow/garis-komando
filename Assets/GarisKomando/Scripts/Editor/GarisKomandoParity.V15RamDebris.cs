@@ -23,12 +23,12 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV186", change = "a vehicle or gun destroyed by a Mammoth's ram or a Bizon's crush: its turret debris lands next to its wreck, not up to 37 m away",
-                zod = "vlight.cpp:261-278 / cgatling.cpp:279-296: the turret debris lands at a random point up to max_turrent_horizontal_distance (300 px) away on each axis (Z has no ram or crush)",
+                zod = "simulation / simulation: the turret debris lands at a random point up to max_turrent_horizontal_distance (300 px) away on each axis (The base game has no ram or crush)",
                 gariskomando = "a ram's victim: " + ZWorld.RamDebrisAheadPx + " px beyond its centre along the ram (the side it is flipped to) +- " + ZWorld.RamDebrisSpreadPx + " px; a crush's: "
                         + ZWorld.CrushDebrisBackPx + " px behind its centre +- " + ZWorld.CrushDebrisSpreadPx + " px; Zod's own two random numbers scaled down (nothing drawn more or less); "
                         + "damage, radius and time Zod's; every other death as Zod's",
                 measured = measured,
-                toggle = "ZWorld.RamDebrisDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; acts only on DV182 / DV183 victims; the parity report's Zod rows and probes hold it off)",
+                toggle = "ZWorld.RamDebrisDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; acts only on DV182 / DV183 victims; the parity report's Zod rows and probes hold it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

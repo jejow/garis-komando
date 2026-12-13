@@ -7,14 +7,14 @@ using UnityEngine.UI;
 namespace GarisKomando
 {
     /// <summary>
-    /// Live minimap from the Zod tile grid (zmini_map.cpp) in the kit's tactical-map frame (guide 9.5, Minimap/mm_frame:
+    /// Live minimap from the map tile grid  in the kit's tactical-map frame (guide 9.5, Minimap/mm_frame:
     /// header band, amber tab, compass ticks, RED / BLUE zone legend, recessed 300 x 300 well with the screen overlay).
-    /// Terrain classes are coloured like Z's own level palettes, every zone tinted with its owner's colour (Zod: team colour x 0.4)
+    /// Terrain classes are coloured like the level palettes, every zone tinted with its owner's colour (Zod: team colour x 0.4)
     /// with a border line. On top, crisp kit markers: buildings (owner colour), flags,
     /// every robot / vehicle / cannon (team colour, INK ring on selected own units), the camera frustum (Zod's yellow outline,
     /// now a 1.5 u amber polyline), rally routes of your factories and pings (under attack, new unit, orders).
     /// Left click / drag = fly the camera there; right click = order the selected units to that point with no target
-    /// (zplayer.cpp:2752-2780: attack-move unless near hostiles, Ctrl / Alt / Shift / Z like the map), or set rally points
+    /// (attack-move unless near hostiles, Ctrl / Alt / Shift / Z like the map), or set rally points
     /// when a production window is open and nothing is selected. With the rally tool armed, a left click sets the rally point.
     /// 1.4 rally_minimap (UI/OzRallyMinimap.cs): with the rally tool armed (SET RALLY: the menu closes) a left click, or a right click with nothing
     /// selected, sets the rally point as on the map (Shift = a route); the armed factory's route is drawn in full, with a ghost mark under the pointer.
@@ -24,7 +24,7 @@ namespace GarisKomando
     {
         [Tooltip("Largest map image edge in HUD canvas units (the kit well is 300 x 300)")] public float maxSide = 300f;
         [Tooltip("Object layer refreshes per second")] public float refreshHz = 10f;
-        [Tooltip("Zone tint strength (Zod fills zones with team colour x 0.4)")] [Range(0, 1)] public float zoneTint = 0.3f;
+        [Tooltip("Strength of the team colour in each zone.")] [Range(0, 1)] public float zoneTint = 0.3f;
 
         public Vector2 PanelSize { get; private set; }
         public RectTransform MapRect { get; private set; }
@@ -83,7 +83,7 @@ namespace GarisKomando
             string lvl = game.level == "L17" ? "L17 · CAR PARK" : OzCity.IsBridgeGame(game.level) ? OzCity.BridgeGameLabel : game.level == "L16" ? "L16 · JUNGLE" : game.level == "L02" ? "L02 · DESERT" : OzVolcanic.Is(game.level) ? OzVolcanic.OperationLabel : game.level;
             Hud.Label(panel, "Level", lvl, 10, OzUi.Muted, 0.16f, OzStyle.Plain).At(OzLayout.MinimapTitleX, OzLayout.MinimapLevelY, OzH.L, false, 200);
 
-            // well: the map fitted keeping its aspect (zmini_map.cpp:24-59), letterbox bands hatched with coordinate ticks
+            // well: the map fitted keeping its aspect, letterbox bands hatched with coordinate ticks
             var well = OzLayout.MinimapWell;
             var wr = Hud.Node("Well", panel).Place(well);
             if (!OzKit.Available) Hud.Img(wr, "Bed", OzUi.A(OzUi.GM950, 0.92f)).rectTransform.Fill();
@@ -260,7 +260,7 @@ namespace GarisKomando
                     im.rectTransform.anchoredPosition = p + new Vector2(-2f, 0f); im.rectTransform.sizeDelta = new Vector2(8, 9);
                 }
             }
-            // Zod the radar has no effect, bradar.cpp: a view-only rule, listed in the parity report). Buildings, flags and zones
+            // Zod the radar has no effect a view-only rule, listed in the parity report). Buildings, flags and zones
             // stay (map knowledge); enemy robots, vehicles and cannons need an intact radar of ours.
             bool radar = !RadarRule;
             if (!radar) foreach (var b in W.Objects) if (b.Kind == ZKind.Building && b.Type == "radar" && !b.Destroyed && b.Owner == hud.Player) { radar = true; break; }
@@ -327,7 +327,7 @@ namespace GarisKomando
         }
 
         // ------------------------------------------------------------------ coordinates
-        /// <summary>Screen pixel over the map image to Zod pixels.</summary>
+        /// <summary>Screen pixel over the map image to map pixels.</summary>
         public bool ScreenToPx(Vector2 screen, out Vector2Int px)
         {
             px = default;
@@ -339,7 +339,7 @@ namespace GarisKomando
             return true;
         }
 
-        /// <summary>Zod pixels to the map image's local position (origin bottom-left).</summary>
+        /// <summary>map pixels to the map image's local position (origin bottom-left).</summary>
         public Vector2 PxToLocal(float px, float py)
         {
             var r = MapRect.rect;
@@ -360,7 +360,7 @@ namespace GarisKomando
             bool over = !modal && hud.hudVisible && GarisKomandoHud.Contains(MapRect, mp);                     // 1.5 N16: the hidden map takes no press (the testing overlay over it, UI/OzCheatSpawner.HudHide.cs)
             bool shift = kb != null && kb.shiftKey.isPressed;
 
-            // left: fly (Zod: press flies, drag follows, zplayer_events.cpp:149-162, 255-257) or the armed rally tool
+            // left: fly (Zod: press flies, drag follows) or the armed rally tool
             if (m.leftButton.wasPressedThisFrame && over && hud.PressCapture == GarisKomandoHud.Capture.Ui && hud.HotButton == null)
             {
                 if (OzRallyMinimap.LeftPress(hud.Rally && hud.Rally.Armed) == OzRallyMinimap.Press.Rally) rallyPress = true;   // 1.4 rally_minimap: the same rule, counted (Editor/OzV14RallyMinimapCount.cs)
@@ -395,7 +395,7 @@ namespace GarisKomando
             hud.rts.FlyTo(ZGame.PxToWorld(px.x, px.y));
         }
 
-        /// <summary>zplayer.cpp:2746-2780 over the minimap: MOVE to the point, no hovered object, attack_to unless the unit is
+        /// <summary>simulation over the minimap: MOVE to the point, no hovered object, attack_to unless the unit is
         /// already near hostiles, Ctrl forces attack-move, Alt plain move; added to PlayerInput's own pending lists so Shift
         /// chains and Z-nearest work across map and minimap clicks.</summary>
         void Order(Vector2Int px, Keyboard kb, Vector2 mp)

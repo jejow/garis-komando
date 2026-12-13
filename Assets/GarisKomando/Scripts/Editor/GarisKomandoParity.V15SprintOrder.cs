@@ -28,7 +28,7 @@ namespace GarisKomando.EditorTools
                         + "the plain speed is back on the first step of any other waypoint; a squad's members carry the mark with the leader's waypoints. No order of the game's "
                         + "controls, no computer player and no menu sets the mark, so every match runs exactly as before.",
                 measured = measured,
-                toggle = "ZWorld.SprintOrderDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off); ZWorld.SprintPct (150)",
+                toggle = "ZWorld.SprintOrderDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off); ZWorld.SprintPct (150)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

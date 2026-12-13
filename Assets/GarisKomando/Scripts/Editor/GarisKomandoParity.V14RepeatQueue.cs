@@ -18,13 +18,13 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV169", change = "REPEAT QUEUE: a factory's or fort's whole production queue loops when its player switches it on in the build menu",
-                zod = "the queue is built once and the last entry repeats forever (zbuilding.cpp:146-168, 477-506; GarisKomando DV21: in order, the last unit repeats only with REPEAT on)",
+                zod = "the queue is built once and the last entry repeats forever (GarisKomando DV21: in order, the last unit repeats only with REPEAT on)",
                 gariskomando = "a per-building switch, off by default (= DV21 exactly). On: every unit the building finishes goes back to the END of its queue, so the unit in production and "
                         + $"the queue behind it (up to {ZObject.MAX_QUEUE_ITEMS}) loop in order; REPEAT does not matter while it is on (a list of one loops too). A queue entry the player removes "
                         + "leaves the loop; STOP clears production and queue as before; an entry the building can no longer build is skipped and dropped; at the unit cap the loop "
                         + "waits as production always does; a captured building starts with it off. The computer never switches it on (it never queues).",
                 measured = measured,
-                toggle = "ZWorld.RepeatQueueDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off) and each building's own "
+                toggle = "ZWorld.RepeatQueueDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off) and each building's own "
                          + "ZObject.RepeatQueue (the build menu's REPEAT switch: ALL)",
                 status = !pass ? DevCheck : DevActive,
             });

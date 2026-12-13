@@ -26,7 +26,7 @@ namespace GarisKomando.Sim
     /// middle (the Mammoth 3.91 m, the Bizon 4.29 m) or of its barrels, whichever is bigger. Whole pixels at the drawn size
     /// (<see cref="ZWorld.HeavyRockDrawnPct"/>), whole-number sums, the object list's order (the nearest rock, the first of equals), no random draw of
     /// its own: deterministic. The heavy tank's own test is untouched (it never comes here). Switch: <see cref="ZWorld.HeavyRockDeviation"/> (DV164's own:
-    /// on in a game, off in 'Zod exact', off by default headless, in the parity rows and in every counted check): with it off nothing of this runs.</para>
+    /// on in a game, off in 'Classic mode', off by default headless, in the parity rows and in every counted check): with it off nothing of this runs.</para>
     /// </summary>
     public partial class ZObject
     {

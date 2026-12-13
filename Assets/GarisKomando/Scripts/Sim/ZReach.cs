@@ -4,9 +4,9 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// Exact A* reachability for the pathing layer. Zod decides "reachable" with 4-connected single-tile regions built from
-    /// the terrain at map load (zpath_finding.cpp:159-285), so a target behind buildings, rock walls, a destroyed bridge or a
+    /// the terrain at map load, so a target behind buildings, rock walls, a destroyed bridge or a
     /// gap too narrow for a 2x2 vehicle still looks reachable and the unit drives straight into the obstacle and stops
-    /// (Find_Path returns the bare end point, zpath_finding_astar.cpp). Here the components are the connected sets of the A*
+    /// (Find_Path returns the bare end point). Here the components are the connected sets of the A*
     /// graph itself: nodes = footprint tiles TileOk accepts (1 tile for robots, 2x2 for vehicles), edges = the 8 A* moves with
     /// Zod's own corner rules (<see cref="ZPathFinder.StepOk"/>), on the current grids (with / without destroyable rocks),
     /// rebuilt lazily whenever the pathfinder's passability changes (rock destroyed, bridge destroyed or repaired).
@@ -65,7 +65,7 @@ namespace GarisKomando.Sim
             Rebuilds++;
         }
 
-        /// <summary>Footprint tile of a unit, like Find_Path's start (loc + 8, zobject.cpp:2719).</summary>
+        /// <summary>Footprint tile of a unit, like Find_Path's start (loc + 8).</summary>
         public static (int tx, int ty) FootTile(int locX, int locY) => ((locX + 8) >> 4, (locY + 8) >> 4);
         /// <summary>Footprint tile a unit would occupy with its centre on (x, y).</summary>
         public static (int tx, int ty) FootTileAt(int x, int y, bool robot) => robot ? (x >> 4, y >> 4) : ((x - 8) >> 4, (y - 8) >> 4);

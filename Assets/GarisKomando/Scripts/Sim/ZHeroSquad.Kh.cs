@@ -14,7 +14,7 @@ namespace GarisKomando.Sim
     /// grenade crates: as before. Switch <see cref="ZWorld.HeroOrderedBoardingDeviation"/>.</item>
     /// <item><b>Alan's grenades.</b> Alan starts with <see cref="ZHeroGrenades.Start"/> grenades of his own (Brad none). He throws them by
     /// the sniper's grenade rule (DV40: every robot type except the grunt uses its gun against robots and throws grenades only at
-    /// vehicles, guns and buildings; with that rule off, as in 'Zod exact', at anything, as a sniper does then): the throw itself is
+    /// vehicles, guns and buildings; with that rule off, as in 'Classic mode', at anything, as a sniper does then): the throw itself is
     /// the game's own (ProcessAttackDamage: damage, radius, scatter, the grenade cooldown). His own grenades are spent first, then the
     /// squad's pool (a crate Brad picked up). They are his: a hero's own grenades ride with him through a crew list
     /// (<see cref="ZHeroSeat.Grenades"/>) and come out with him, like his hit points. The unit panel shows the squad's count

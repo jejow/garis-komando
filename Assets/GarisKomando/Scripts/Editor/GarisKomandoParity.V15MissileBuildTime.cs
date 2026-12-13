@@ -27,7 +27,7 @@ namespace GarisKomando.EditorTools
                         + $"{OzV15MissileBuildTimeCount.Mmss(ZMissileBuildTime.BuildTime(OzV15MissileBuildTimeCount.ZodHowitzer))}), set once in ZSettings.Parse, so the factory's countdown, the production window and the computer's estimates read it; "
                         + "every modifier on top as before (flags, damage, MAYHEM's x 0.9 for the computer, DV175); every other unit unchanged",
                 measured = measured,
-                toggle = "ZWorld.MissileTurretBuildTimeDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; the parity report's Zod rows and probes hold it off; the Unit editor's Classic set reads Zod's)",
+                toggle = "ZWorld.MissileTurretBuildTimeDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off; the Unit editor's Classic set reads Zod's)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

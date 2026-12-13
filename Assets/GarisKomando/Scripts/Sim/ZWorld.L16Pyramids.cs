@@ -26,14 +26,14 @@ namespace GarisKomando.Sim
     /// The drawn pyramid (View/L16Pyramid.cs on a DetailProp) is bound by its uid, reads these hit points for the damaged stage at
     /// half and collapses on the death event. Created right after the detail props, so every object before it keeps its id.
     /// Level 16 only (the map file is tested): levels 2 and 17 never see it. No random draw, no clock: positions only.
-    /// Switch like the other deviations: ZGame sets it at every start (off in 'Zod exact'); headless default on.
+    /// Switch like the other deviations: ZGame sets it at every start (off in 'Classic mode'); headless default on.
     /// </summary>
     public sealed partial class ZWorld
     {
         /// <summary>DV89 switch (off = the pyramids are scenery on closed tiles: nothing to target, nothing breaks; every closed
         /// tile of the level is a cliff for direct fire, the low pieces' tiles included).</summary>
         public static bool L16PyramidsDeviation = true;
-        public const string L16MapFile = "p02_bb_orig16.map";
+        public const string L16MapFile = "GK_L16.map";
         /// <summary>Hit points of the big and of the small pyramid (a map object has 1666). Set so that ONE heavy tank with the attack
         /// order needs 35 to 45 s for the big one and 18 to 25 s for the small one: a heavy tank's two shells of a 4.09 s cycle take
         /// about 1870 points each off a pyramid (counted: 1839 and 1891 a hit) (2500 at the middle of its square, less with the shot's scatter of 16 px).</summary>

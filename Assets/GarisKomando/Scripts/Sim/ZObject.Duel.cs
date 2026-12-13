@@ -8,10 +8,10 @@ namespace GarisKomando.Sim
     /// <summary>
     ///
     /// What Zod already does (kept exactly): vehicles keep their target and fire while they move (only robots disengage on a
-    /// movement step, zobject.cpp:3519-3520; CheckPassiveEngage skips only MOVING ROBOTS, :1615), so a tank on a MOVE order
-    /// shoots whatever enemy unit is in range on the way; the missile's target dodges (DodgeMissile, :3657-3714, fired from
+    /// movement step; CheckPassiveEngage skips only MOVING ROBOTS, :1615), so a tank on a MOVE order
+    /// shoots whatever enemy unit is in range on the way; the missile's target dodges (DodgeMissile, fired from
     /// :2183) and a vehicle keeps shooting while it dodges. What Zod does NOT do: an ATTACK / AGRO waypoint whose target is in
-    /// range stops dead (StopMove + Engage, :2356-2362 and :2296-2302) and stands until the target dies or leaves range.
+    /// range stops dead (StopMove + Engage) and stands until the target dies or leaves range.
     ///
     /// DV9 replaces only that standing phase, only for jeep / light / medium (mech) / heavy, only against a vehicle or cannon
     /// target, only inside an ATTACK or AGRO waypoint (never on a player / bot MOVE order, never for robots, APC, crane or
@@ -24,8 +24,8 @@ namespace GarisKomando.Sim
     /// edge), no bridge / lane keep-clear area, the end point still inside attack range with a clear line of fire, not onto
     /// another unit, AGRO within Zod's agro leash. No valid heading = Zod's stop and fire. Deterministic: sim time, pixel
     /// grid, and only the world's own seeded ZWorld.DuelRng (Zod's rand() stream ZWorld.Rng is never drawn, so with the
-    /// switch off every roll is Zod's). Switch: ZWorld.DuelDeviation (PlayerPrefs oz_duel_sim, default on; off in 'Zod exact'
-    /// oz_zod_exact = 1 and in the parity rows). Listed as DV9 in the parity report's Deviations.
+    /// switch off every roll is Zod's). Switch: ZWorld.DuelDeviation (PlayerPrefs oz_duel_sim, default on; off in 'Classic mode'
+    /// ClassicRulesKey = 1 and in the parity rows). Listed as DV9 in the parity report's Deviations.
     /// </summary>
     public static class ZDuel
     {
@@ -323,8 +323,8 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>GarisKomando deviation DV9 (vehicle duel manoeuvres, ZObject.Duel.cs). OFF = Zod exact (the attacker stops and fires).
-        /// Static like SnipeDeviation / FortGunDeviation; ZGame sets it at every start (PlayerPrefs oz_duel_sim, oz_zod_exact).</summary>
+        /// <summary>GarisKomando deviation DV9 (vehicle duel manoeuvres, ZObject.Duel.cs). OFF = Classic mode (the attacker stops and fires).
+        /// Static like SnipeDeviation / FortGunDeviation; ZGame sets it at every start (PlayerPrefs oz_duel_sim, ClassicRulesKey).</summary>
         public static bool DuelDeviation = true;
         /// <summary>The duel layer's own seeded stream (ZWorld.Create: from the world seed), so Zod's rand() stream (Rng) is never
         /// drawn by it.</summary>

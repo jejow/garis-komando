@@ -10,10 +10,10 @@ namespace GarisKomando.EditorTools
 {
     /// <summary>
     /// weapons_v2, deviation DV11 (ZObject.ToughPrepare.cs): the Tough's first rocket from the carry waits ZWorld.ToughPrepareSeconds
-    /// (0.1 s zrobot.cpp:360 + 0.7 s rtough.cpp:211). Measured headless in the same sim the parity rows use:
+    /// (0.1 s simulation + 0.7 s simulation). Measured headless in the same sim the parity rows use:
     ///  * DevToughPrepare: the Deviations block row (fresh engage, the 1.442 s cycle, a re-engage inside the carry window, a new
-    ///    engagement after the tube went back to the carry), once with DV11 and once Zod exact.
-    ///  * ToughPrepareAimRow: the aim parity report's extra row (its Zod rows run Zod exact, like the parity report's).
+    ///    engagement after the tube went back to the carry), once with DV11 and once Classic mode.
+    ///  * ToughPrepareAimRow: the aim parity report's extra row (its Zod rows run Classic mode, like the parity report's).
     ///  * Menu GarisKomando/Deviations/Tough Prepare Time (oz_tough_prepare): the editor toggle, read by ZGame at every start.
     /// Compiles in the headless parity harness too (GARISKOMANDO_HARNESS: no UnityEditor, no Row).
     /// </summary>
@@ -80,7 +80,7 @@ namespace GarisKomando.EditorTools
         static Deviation DevToughPrepare(Func<string, int, int> getInt)
         {
             var on = ToughPrepareProbe(true); var off = ToughPrepareProbe(false);
-            bool pref = getInt("oz_tough_prepare", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_tough_prepare", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             double tick = ZConst.TICK + 1e-6, P = ZWorld.ToughPrepareSeconds;
             bool ok = on.first >= 0 && Math.Abs(on.first - P) <= tick && off.first >= 0 && off.first <= tick
                       && Math.Abs(on.cycle - off.cycle) <= tick && on.reengage >= 0 && on.reengage <= on.reengageCycleLeft + tick
@@ -89,10 +89,10 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV11", change = "Tough prepare time: the first bazooka rocket of an engagement from the carry waits for the aim",
-                zod = "the server fires the first rocket on the engage tick (zobject.cpp:2102-2213, no delay); the client shows the aim sprite 0.1 s after SetAttackObject (zrobot.cpp:360) and holds the aim 0.7-1.0 s before every LATER rocket (rtough.cpp:211)",
+                zod = "the server fires the first rocket on the engage tick (no delay); the client shows the aim sprite 0.1 s after SetAttackObject  and holds the aim 0.7-1.0 s before every LATER rocket ",
                 gariskomando = $"a Tough with no target for ZWorld.ToughCarrySeconds = {ZWorld.ToughCarrySeconds:0.0#} s (the bazooka is back in the carry) fires its first rocket ZWorld.ToughPrepareSeconds = {P:0.0#} s (0.1 + 0.7) after engaging; re-engages inside that window, the 1.442 s cycle, damage, splash, speed, lead, scatter, dodge and grenade throws are Zod's; no rand() draw",
-                measured = $"L02 test map, tough vs a grunt 5 tiles away: engage -> first rocket {S(on.first)} (Zod exact {S(off.first)}); cycle {S(on.cycle)} (Zod exact {S(off.cycle)}); new target 1.3 s after the last rocket (inside the carry window): rocket {S(on.reengage)} after the engage (Zod's cycle had {S(on.reengageCycleLeft)} left: no prepare); new target after 3 s without one: {S(on.fresh2)} (Zod exact {S(off.fresh2)})",
-                toggle = $"PlayerPrefs oz_tough_prepare = {(getInt("oz_tough_prepare", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Tough Prepare Time; off in 'Zod exact' (oz_zod_exact = 1) and in the parity report's and the aim parity check's Zod rows",
+                measured = $"L02 test map, tough vs a grunt 5 tiles away: engage -> first rocket {S(on.first)} (Classic mode {S(off.first)}); cycle {S(on.cycle)} (Classic mode {S(off.cycle)}); new target 1.3 s after the last rocket (inside the carry window): rocket {S(on.reengage)} after the engage (Zod's cycle had {S(on.reengageCycleLeft)} left: no prepare); new target after 3 s without one: {S(on.fresh2)} (Classic mode {S(off.fresh2)})",
+                toggle = $"PlayerPrefs oz_tough_prepare = {(getInt("oz_tough_prepare", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Tough Prepare Time; off in 'Classic mode' and in the parity report's and the aim parity check's Zod rows",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }
@@ -106,10 +106,10 @@ namespace GarisKomando.EditorTools
             rows.Add(new Row
             {
                 test = "tough (GarisKomando deviation DV11 on): first rocket after engaging from the carry",
-                expected = $"{ZWorld.ToughPrepareSeconds:0.00} s (0.1 s zrobot.cpp:360 + 0.7 s rtough.cpp:211); later rockets on Zod's 1.442 s cycle",
+                expected = $"{ZWorld.ToughPrepareSeconds:0.00} s (0.1 s simulation + 0.7 s simulation); later rockets on Zod's 1.442 s cycle",
                 measured = on.first < 0 ? "never fired" : $"{on.first * 1000:F0} ms, cycle {on.cycle:0.000} s, new engagement after 3 s {on.fresh2 * 1000:F0} ms",
                 pass = on.first >= 0 && Math.Abs(on.first - ZWorld.ToughPrepareSeconds) <= tick && Math.Abs(on.cycle - 1.442) <= tick && Math.Abs(on.fresh2 - ZWorld.ToughPrepareSeconds) <= tick,
-                note = "weapons_v2: the view raises + settles the bazooka in 0.6 s, so the rocket leaves a steady tube at Zod's speed"
+                note = "weapons_v2: the view raises + settles the bazooka in 0.6 s, so the rocket leaves a steady tube at base speed"
             });
         }
 
@@ -121,7 +121,7 @@ namespace GarisKomando.EditorTools
             bool on = PlayerPrefs.GetInt("oz_tough_prepare", 1) != 1;
             PlayerPrefs.SetInt("oz_tough_prepare", on ? 1 : 0); PlayerPrefs.Save();
             Debug.Log($"GarisKomando Tough prepare time (deviation DV11) from the next Play: {(on ? $"ON: the first rocket from the carry waits {ZWorld.ToughPrepareSeconds:0.0} s" : "OFF: Zod fires on the engage tick (the view raises the tube while the rocket flies)")}" +
-                      (PlayerPrefs.GetInt("oz_zod_exact", 0) == 1 ? " (still off while 'Zod exact' oz_zod_exact = 1)" : ""));
+                      (PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 1 ? " (still off while 'Classic mode' is on)" : ""));
         }
 
         [MenuItem(ToughPrepareMenu, true)]

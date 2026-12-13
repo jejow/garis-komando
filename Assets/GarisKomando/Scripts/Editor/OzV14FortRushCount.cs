@@ -16,7 +16,7 @@ namespace GarisKomando.EditorTools
     ///  A  a quiet fort (the start units off the map, no fort gun, no roof defender): an idle squad of the player 3 tiles out runs in at once and
     ///     the fort falls; the edge of the reach to the side; one tile past the reach, nothing; a move order of the player (away, and one that ends
     ///     at the gate); an attack order of the player that ends at the gate; HOLD POSITION; a closed gate; a CPU squad at the player's gate;
-    ///     PLAY AS BLUE at the red fort; the switch off ('Zod exact'); a computer match; a vehicle;
+    ///     PLAY AS BLUE at the red fort; the switch off ('Classic mode'); a computer match; a vehicle;
     ///  R  the real level 2 blue fort with its guns, its fort gun, its roof defender and its own units standing: a squad 3 tiles out gets in;
     ///  L  levels 2, 7, 16 and 17: an idle squad 3 tiles out of the blue fort (red player) and of the red fort (blue player) gets in;
     ///  D  the same scene twice = the same ticks and events.
@@ -222,7 +222,7 @@ namespace GarisKomando.EditorTools
                     {
                         var s = New(set, l02, Team.Red, true); s.Squad("grunt", Team.Red, 48);
                         s.Run(QuietSeconds);
-                        Check(s.orderTicks.Count == 0 && !s.Fell, $"A11 the switch off ('Zod exact'): A1's squad stands {QuietSeconds:0} s, the fort stands (Zod's rule)");
+                        Check(s.orderTicks.Count == 0 && !s.Fell, $"A11 the switch off ('Classic mode'): A1's squad stands {QuietSeconds:0} s, the fort stands (base rule)");
                     }
                     finally { ZWorld.FortAutoRushDeviation = true; }
                 }
@@ -365,7 +365,7 @@ namespace GarisKomando.EditorTools
                     ZWorld.FortAutoRushDeviation = false;
                     var z = New(settings, l02, Team.Red, true); z.Squad("grunt", Team.Red, 48);
                     z.Run(10);
-                    Check(z.orderTicks.Count == 0 && !z.Fell, "the switch off: nothing in 10 s (Zod's rule)");
+                    Check(z.orderTicks.Count == 0 && !z.Fell, "the switch off: nothing in 10 s (base rule)");
                 }
             }
             catch (Exception ex) { Check(false, "the probe threw " + ex.GetType().Name + ": " + ex.Message); }

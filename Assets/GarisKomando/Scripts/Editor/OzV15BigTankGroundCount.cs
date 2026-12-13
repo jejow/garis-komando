@@ -172,7 +172,7 @@ namespace GarisKomando.EditorTools
                 sb.AppendLine(OzV11Kit.Verdict(pass, $"{lv} {what} ({c.where}): the Bizon from ({c.sx},{c.sy}) to ({c.ex},{c.ey}) on a move order: arrived {r.arrived} in {r.ticks} ticks, {r.wetTicks} ticks on wet tiles ({r.wade} at the x {ZWorld.BizonWadePace} pace), way {r.path:0} px for {r.straight:0} px straight, stops {r.stops}"));
             }
             if (!full0) return;
-            // the heavy tank, the same order: never on a wet tile (Zod's grid); DV192 off: the Bizon neither
+            // the heavy tank, the same order: never on a wet tile (base grid); DV192 off: the Bizon neither
             var wh = LevelWorld(settings, map, lv);
             var hv = U(wh, "heavy", c.sx, c.sy, Team.Red, false);
             var rh = Drive(wh, hv, c.ex, c.ey, 8000);
@@ -350,7 +350,7 @@ namespace GarisKomando.EditorTools
                 string f1 = Scene(), f2 = Scene();
                 sb.AppendLine(OzV11Kit.Verdict(f1 == f2, $"the same L07 lava scene twice (one Bizon driven out of the pool, one standing in it, 15 s): the same fingerprint {Fnv(f1):x16} / {Fnv(f2):x16}"));
             }
-            {   // 6 DV192 off ('Zod exact'): no heat for a Bizon placed in the lava
+            {   // 6 DV192 off ('Classic mode'): no heat for a Bizon placed in the lava
                 Set("BizonAmphibDeviation", false);
                 try
                 {

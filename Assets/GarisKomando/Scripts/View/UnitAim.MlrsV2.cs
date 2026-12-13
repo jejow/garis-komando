@@ -9,7 +9,7 @@ namespace GarisKomando
     /// measured clear of the hull, the fenders, the red block, the hinge brackets and the antennas. Everything else of the slew (turn and
     /// pitch speeds, easing, tolerance, kick) is v1's, and k81b's steady solve (no jitter on target switches) serves both: its minimum range
     /// (4 m) is past v2's muzzle reach x 1.25 (2.9 m). Below its stop the launcher still fires (UnitAim.GunError: a barrel at its stop fires,
-    /// as in Z); the rockets fly their arc from the tube mouth.
+    /// under base rules); the rockets fly their arc from the tube mouth.
     /// </summary>
     public partial class UnitAim
     {

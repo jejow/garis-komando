@@ -12,7 +12,7 @@ namespace GarisKomando
     //   [fort] BREAK INTO THE RED FORT                (blue: the red fort glyph and words)
     //   13 FLAGS · CAPTURE FOR TERRITORY               (both sides alike)
     //  * The card's width counts the longer name, so nothing moves when the side or the level changes.
-    //  * Not offered in 'Zod exact' (the name hidden there; the faction screen locks the EvilZod poster).
+    //  * Not offered in 'Classic mode' (the name hidden there; the faction screen locks the EvilZod poster).
     //  * While the side is blue, the SHUTTLE block of levels 16 and 17 is locked ("NOT AS BLUE" / "RED SIDE ONLY"): the start shuttles are
     //    the red fort's.
     //  * TogglePlayBlue stays as the older proofs' hook (it swaps the side, as a pick on the faction screen does).
@@ -71,7 +71,7 @@ namespace GarisKomando
         }
 
         /// <summary>The name as the side stands: GENERAL ZOD in red text, GENERAL EVILZOD in blue; hidden where the blue side is not offered
-        /// ('Zod exact': always red).</summary>
+        /// ('Classic mode': always red).</summary>
         void ShowPlayBlue()
         {
             bool offered = OzPlayBlue.Offered(), on = OzPlayBlue.Box;

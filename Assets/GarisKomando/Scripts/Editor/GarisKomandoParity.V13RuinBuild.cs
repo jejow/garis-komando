@@ -13,8 +13,8 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV155", change = "A destroyed factory builds nothing, and is rebuilt empty",
-                zod = "SetBuildingProduction has no destroyed check (zbuilding.cpp:115-144) and the computer re-sends its pick to every building of its team (zbot.cpp:1372-1432), " +
-                      "so a destroyed factory's build clock ran on and its unit came out the moment it was rebuilt 600-660 s later (zobject.cpp:4235-4257)",
+                zod = "SetBuildingProduction has no destroyed check  and the computer re-sends its pick to every building of its team, " +
+                      "so a destroyed factory's build clock ran on and its unit came out the moment it was rebuilt 600-660 s later ",
                 gariskomando = "a destroyed building takes no production or queue entry; the computer sends it no orders (its pick is still made: same draws); a rebuilt factory starts " +
                         $"with nothing in progress and an empty queue. Zod's rebuild time is kept{(ZWorld.FactoryAutoRebuild ? "" : " (switched off here: only a crane rebuilds a factory)")}",
                 measured = "counted headless (Editor/OzRuinBuildCount.cs): rule on 0 units out of a ruin and 0 in the 2 s after its rebuild; rule off reproduces the instant unit",

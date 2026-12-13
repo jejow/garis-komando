@@ -10,7 +10,7 @@ namespace GarisKomando.EditorTools
     /// <summary>
     /// Version 1.3 item 12, level 7 "Pyro Technics": the counted checks of the TODO. Headless simulation (ZWorld.Create + Tick): no scene,
     /// no Play mode, nothing saved; only public members of the simulation and of OzLavaPops.
-    ///   M  compare size, tiles, zones and objects with p02_bb_orig07.map if present in the project root.
+    ///   M  compare size, tiles, zones and objects with GK_L07.map if present in the project root.
     ///      The built-in checks always cover the map dimensions, 332 lava tiles all of class Impassable, start units of both sides
     ///   R  a red squad (grunt, psycho, tough) ordered onto the deepest lava tile: every member walks in, loses LavaBiteHp after each
     ///      whole second inside, its heat is HP lost / (lost + left) after every bite, it melts at the 12th bite = 12.0 s after it stepped
@@ -30,14 +30,14 @@ namespace GarisKomando.EditorTools
     /// </summary>
     public static class OzL07LavaCount
     {
-        public const string Level = "L07", MapFile = "p02_bb_orig07.map";
+        public const string Level = "L07", MapFile = "GK_L07.map";
         public const double CpuSeconds = 900, SameSeconds = 300, OutAfterBite = 5, CoolTol = 0.05;
         public const int PopMinutes = 30, PopQuietMin = 4, PopMeanMin = 25, PopMeanMax = 70;
         public const double PopSwing = 3.0, PopCvMin = 0.30, PopGapCvMin = 1.2;
         static readonly string[] SquadTypes = { "grunt", "psycho", "tough" };
         static readonly string[] VehicleTypes = { "jeep", "light", "medium", "heavy", "apc", "missile_launcher", "crane" };
 
-        // ------------------------------------------------------------------ the facts of p02_bb_orig07.map (decoded 29 Oct 2026)
+        // ------------------------------------------------------------------ the facts of GK_L07.map (decoded 29 Oct 2026)
         const int MapW = 84, MapH = 110, Zones = 10, Flags = 8, Rocks = 877, Grenades = 12, Huts = 12, Guns = 6, LavaTiles = 332, HotTiles = 22;
 
         public static string Run(string settings, Func<string, string> mapText, bool cpuMatch = true, string zodMapPath = null)

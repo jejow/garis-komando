@@ -4,14 +4,14 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// GarisKomando deviation DV145 "the MEDIUM TANK" (1.2 owner item 139): a new tracked vehicle, not in Z. Z had a light, a medium and a heavy
+    /// GarisKomando deviation DV145 "the MEDIUM TANK" (1.2 owner item 139): a new tracked vehicle, not in the base game. The base game had a light, a medium and a heavy
     /// tank; in GarisKomando Zod's "medium" type is drawn and played as the walking MECH, so the new tank has its own type id <see cref="Type"/>
     /// ("mtank", never the mech's "medium"). Its rules, from the live numbers of default_settings.txt (unit.mtank.* there; when a settings
     /// text has no unit.mtank row, <see cref="FillIfMissing"/> derives the same numbers from the mech's and the light tank's rows):
     ///  - build time = the mech's (unit.medium.build_time);
     ///  - health = <see cref="HealthRow"/>, a number of its own: 0.743244 = 7432 HP (the mech's Zod health x <see cref="HealthFactor"/> 1.10,
     ///    fixed when this unit was added; it does not follow the mech: DV147 lowers the mech's health, never this one);
-    ///  - move speed = the mech's x <see cref="SpeedFactor"/> (0.85), to the nearest whole number (Z's move_speed is an integer: 12 x 0.85 =
+    ///  - move speed = the mech's x <see cref="SpeedFactor"/> (0.85), to the nearest whole number (the base move_speed is an integer: 12 x 0.85 =
     ///    10.2 -> 10, 16.7 % slower; "15 % more driving time" = 12 / 1.15 = 10.4 gives 10 too); its run time = the mech's;
     ///  - the light tank's gun: range, damage, blast, shell speed, hit and snipe chances (one shell per shot); its RELOAD is its own,
     ///    DV156 (1.3 owner item 14): the light tank's x <see cref="ReloadFactor"/> (1.15),
@@ -19,8 +19,8 @@ namespace GarisKomando.Sim
     ///  - the same tech level as the mech: every build list that has the mech lists the medium tank right after it (ZBuildLists.MTank.cs);
     ///  - a lid tank like the light tank (hatch, driver snipes, explosives, turret debris, crush and boarding rules by the class flags);
     ///  - the CPU builds it beside the mech, about one each (ZBot.MTankPick).
-    /// Switch: <see cref="ZWorld.MTankDeviation"/> (ZGame: on, off in 'Zod exact'; headless default off: every Zod row and every older
-    /// counted check reads Zod's build lists). With it off the type still exists in the rules (a placed one fights), but no producer lists it.
+    /// Switch: <see cref="ZWorld.MTankDeviation"/> (ZGame: on, off in 'Classic mode'; headless default off: every baseline row and every older
+    /// counted check reads base build lists). With it off the type still exists in the rules (a placed one fights), but no producer lists it.
     /// </summary>
     public static class ZMTank
     {
@@ -90,10 +90,10 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>DV145 the medium tank in the build lists (right after the mech, ZBuildLists.MTank.cs) and in the CPU's production
-        /// (ZBot.MTankPick). ZGame turns it on at every start (off in 'Zod exact'); headless checks keep Zod's lists unless they switch it on.</summary>
+        /// (ZBot.MTankPick). ZGame turns it on at every start (off in 'Classic mode'); headless checks keep Zod's lists unless they switch it on.</summary>
         public static bool MTankDeviation = false;
 
-        /// <summary>The parity report and the older counted checks: Zod's build lists while this lives (a Play session leaves the switch on).</summary>
+        /// <summary>The parity report and the older counted checks: base build lists while this lives (a Play session leaves the switch on).</summary>
         public static IDisposable MTankOff() => new MTankOffHold();
         sealed class MTankOffHold : IDisposable
         {

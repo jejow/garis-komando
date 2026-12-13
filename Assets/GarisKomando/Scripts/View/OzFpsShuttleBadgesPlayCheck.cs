@@ -254,7 +254,7 @@ namespace GarisKomando
             var urp = GraphicsSettings.currentRenderPipeline as UnityEngine.Rendering.Universal.UniversalRenderPipelineAsset;
             Log($"FPS SHUTTLE + BADGES CHECK level {g.level}, GPU Resident Drawer {(urp ? urp.gpuResidentDrawerMode.ToString() : "?")}, veteran rule {ZWorld.VeteranDeviation}, chevrons {VeteranMarks.Chevrons}, shuttle rule {ZWorld.ShuttlePlayableDeviation}");
             bool vet0 = ZWorld.VeteranDeviation;
-            if (!vet0) { ZWorld.VeteranDeviation = true; Log("INFO the veteran rule was off ('Zod exact'?): on for this run, put back after"); }
+            if (!vet0) { ZWorld.VeteranDeviation = true; Log("INFO the veteran rule was off ('Classic mode'?): on for this run, put back after"); }
             Devices(true);
             if (OzFpsView.On && OzFpsView.I) OzFpsView.I.Leave("the check starts");
             yield return Frames(3);
@@ -361,7 +361,7 @@ namespace GarisKomando
         // ---- S: the shuttle
         IEnumerator ShuttleRows()
         {
-            if (!ZWorld.ShuttlePlayableDeviation) { Log("INFO S: the shuttle rule is off ('Zod exact'): no shuttle rows"); yield break; }
+            if (!ZWorld.ShuttlePlayableDeviation) { Log("INFO S: the shuttle rule is off ('Classic mode'): no shuttle rows"); yield break; }
             Clean();
             ZObject s = null;
             var c = rts.focus; int cx = Mathf.RoundToInt(c.x * 8f), cy = Mathf.RoundToInt(-c.z * 8f);

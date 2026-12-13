@@ -5,10 +5,10 @@ namespace GarisKomando.Sim
     /// when I have multiple units selected"). Two causes found in the order path, both fixed here:
     /// <list type="number">
     /// <item>Rule DV158 (number left open), ATTACK ORDERS A UNIT CANNOT CARRY OUT. The right-click order table (View/PlayerInput.cs
-    /// BuildWaypoint, zplayer.cpp:2746-2881) gives EVERY selected unit an ATTACK on the object under the pointer when it is not the
+    /// BuildWaypoint) gives EVERY selected unit an ATTACK on the object under the pointer when it is not the
     /// player's: an enemy unit or building, or a neutral map object (rock, hut, cactus / boulder, wreck, the DV67 palms, signs and
     /// traffic lights, a tree that can be felled). The server then drops the waypoint for each unit that cannot attack that object
-    /// (zcore.cpp:234-243: CanAttackObject; ZWorld.CheckWaypoint) after it has cleared the unit's list (zcore.cpp:548), so the unit
+    /// (CanAttackObject; ZWorld.CheckWaypoint) after it has cleared the unit's list, so the unit
     /// stops where it is. A robot without grenades can attack no building and no map object (AttackedByExplosives), a jeep neither,
     /// an APC without passengers or a crane nothing at all. The robots that kept another order (the tanks did) still answered with
     /// the order line. In GarisKomando the pointer meets such objects far more often than on Zod's small sprites: their pick boxes are
@@ -22,17 +22,17 @@ namespace GarisKomando.Sim
     /// (ZPathState.ClearPending: give-up, crowd arrival, re-path, retarget, back-off, re-aim). A unit parked for such an action
     /// (PathHoldForGiveUp: no path answer; OnBlocked: stopped for its re-path) whose NEW first waypoint is the same as the old one
     /// (Zod compares the waypoint field by field, ZObject.ProcessServer) never restarted it: it stood with its order until the stuck
-    /// guard re-pathed it about 1 s later (ZStuckGuard.cs Escalate). Such a unit now restarts the waypoint like a new Zod waypoint
+    /// guard re-pathed it about 1 s later (ZStuckGuard.cs Escalate). Such a unit now restarts the waypoint like a new waypoint
     /// (ZObject.OrderClearPending). Units without a deferred action, walking units and kept stage waypoints are untouched.</item>
     /// </list>
-    /// The refusals left (Zod's rules: a gun ordered to move, an order with no target left) are noted on the unit
+    /// The refusals left (base rules: a gun ordered to move, an order with no target left) are noted on the unit
     /// (ZObject.OrderRefusedWhy) so the order watch (View/OzOrderWatch.cs) and the counted check (Editor/OzV13GroupOrderCount.cs)
     /// can name the reason. Sim only, fixed tick, no clock, no random number.
     /// </summary>
     public sealed partial class ZWorld
     {
         /// <summary>DV158 switch: a human player's unit that cannot attack the clicked object walks to the clicked point (on in the game,
-        /// View/ZGame.cs; off in 'Zod exact' and in every headless check that does not set it itself: Zod's refusal, the unit stops).</summary>
+        /// View/ZGame.cs; off in 'Classic mode' and in every headless check that does not set it itself: Zod's refusal, the unit stops).</summary>
         public static bool OrderMoveFallbackDeviation = false;
         /// <summary>A/B switch of the counted check only (the game never sets it): off = the old ClearPending without the restart.</summary>
         public static bool OrderPendingRestart = true;

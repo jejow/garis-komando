@@ -17,15 +17,15 @@ namespace GarisKomando.Sim
     /// (the follow's walk on beside him cannot start, StepBlocked), leaves the follow for its own path to the order's goal, the
     /// path every minion walks in Zod (CloneMinionWayPoints gives each minion the leader's waypoint, each path-finds to it). It is the
     /// follow's existing exit (FollowStep: own Zod path through the DV44 path budget, ZFormation.ReenterDelay before it may re-join), so it
-    /// walks at its own Zod speed and turns like any robot on its path. It re-joins the follow by the usual rules once it is within
+    /// walks at its own base speed and turns like any robot on its path. It re-joins the follow by the usual rules once it is within
     /// AheadReach - AheadHysteresis px of its leader or behind him. Within AheadReach and with a free step nothing changes: the follow's
     /// side-step out of the leader's line, the walk on beside it and the short wait while he passes stay as they are.</para>
     /// Both teams' squads. Sim only: fixed tick, positions and object order, no random number, no clock. Switch off (headless default,
-    /// 'Zod exact', every counted check that does not set it): FollowTarget returns exactly as before.
+    /// 'Classic mode', every counted check that does not set it): FollowTarget returns exactly as before.
     /// </summary>
     public sealed partial class ZWorld
     {
-        /// <summary>DV166 switch (on in the game, View/ZGame.cs; off in 'Zod exact' and in every headless check that does not set it itself).</summary>
+        /// <summary>DV166 switch (on in the game, View/ZGame.cs; off in 'Classic mode' and in every headless check that does not set it itself).</summary>
         public static bool AheadWalkDeviation = false;
         /// <summary>Statistics (checks, all worlds): squad members DV166 sent on their own path.</summary>
         public static int AheadWalks;

@@ -1,4 +1,4 @@
-// version 1.3, owner item 3, part 2 (29 Oct 2026, a player on Discord: units
+// Check target selection when a fort tower sits inside blocked terrain.
 // The counted check of DV153 (Sim/ZObject.TowerAnswer.cs), headless: the simulation only (no scene, no
 // Play mode, nothing saved). Levels 2, 7, 16 and 17 as shipped (their robots and vehicles taken out; forts, tower guns, buildings, rocks and every
 // other cannon kept), per level the enemy tower gun of each side nearest the map's middle, and per weapon (the 13 robot and vehicle types, the

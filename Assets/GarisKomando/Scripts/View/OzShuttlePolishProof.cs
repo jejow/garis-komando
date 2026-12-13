@@ -268,7 +268,7 @@ namespace GarisKomando
                 yield return S15();
                 Finish(); yield break;
             }
-            if (W == null || W.PlayableShuttle == null || !OzPlayableShuttle.I) { Log("no playable shuttle (level 16 in Play, the option SHUTTLE on, not 'Zod exact')"); fails++; Finish(); yield break; }
+            if (W == null || W.PlayableShuttle == null || !OzPlayableShuttle.I) { Log("no playable shuttle (level 16 in Play, the option SHUTTLE on, not 'Classic mode')"); fails++; Finish(); yield break; }
             s = W.PlayableShuttle; ship = OzPlayableShuttle.I; me = s.Owner; them = me == Team.Red ? Team.Blue : Team.Red;
             Log($"K256b shuttle polish proof {mode}, {UnityEngine.SceneManagement.SceneManager.GetActiveScene().name}, {Screen.width}x{Screen.height}, quality {OzQuality.Name}");
             int bots = W.Bots.Count; W.Bots.Clear();

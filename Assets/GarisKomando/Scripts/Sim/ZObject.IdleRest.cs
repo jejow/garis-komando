@@ -5,10 +5,10 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// Idle rest, deviation DV75. It is part of the driver-sniping deviation DC2 and uses its switch (ZWorld.SnipeDeviation): in
-    /// 'Zod exact' nothing in this file ever sets a state.
-    /// Zod: a tank's lid opens only when the tank engages a target that can snipe (4 of 5 times, zvehicle.cpp:198-207), closes
-    /// 0-1.4 s after it lets go of it (zvehicle.cpp:209-240), and a tank can be sniped only while the lid is open
-    /// (zvehicle.cpp:178-186). A hit is a driver hit when one roll passes attack_snipe_chance (zobject.cpp:2187-2199).
+    /// 'Classic mode' nothing in this file ever sets a state.
+    /// Zod: a tank's lid opens only when the tank engages a target that can snipe (4 of 5 times), closes
+    /// 0-1.4 s after it lets go of it, and a tank can be sniped only while the lid is open.
+    /// A hit is a driver hit when one roll passes attack_snipe_chance.
     /// GarisKomando adds: a crewed vehicle with a roof hatch (ZWorld.IdleRestTypes) that has been calm for ZWorld.IdleRestSeconds, plus its
     /// own 0..IdleRestSpreadSeconds so a parked row does not open in one frame, rests: Resting is true, the view opens the hatch and
     /// shows the driver head and shoulders out. Calm = no waypoint, not moving, no target, not stunned, no health and no driver
@@ -63,7 +63,7 @@ namespace GarisKomando.Sim
         void RestEnd(double calmFrom) { Resting = false; RestingSince = -1; restWakeAt = -1; restCalmSince = calmFrom; }
 
         /// <summary>DV75: the snipe threshold sc of a hit on t, raised while t's crew rests (x RestSnipeFactor, capped at RestSnipeCap;
-        /// a threshold already above the cap is kept). Zod exact: sc.</summary>
+        /// a threshold already above the cap is kept). Classic mode: sc.</summary>
         internal static double RestSnipeChance(ZObject t, double sc) =>
             ZWorld.SnipeDeviation && t != null && t.Resting ? Math.Max(sc, Math.Min(ZWorld.RestSnipeCap, sc * ZWorld.RestSnipeFactor)) : sc;
     }
@@ -83,7 +83,7 @@ namespace GarisKomando.Sim
         /// crew was woken). Counted: with 0.1-0.2 the first two volleys of an ambush find the hatch open.</summary>
         public static double IdleRestHitWakeSeconds = 0.2;
         /// <summary>DV75: the snipe threshold of a hit on a resting driver is x RestSnipeFactor, at most RestSnipeCap (Zod: one
-        /// attack_snipe_chance per attacker against every target, zobject.cpp:2190).</summary>
+        /// attack_snipe_chance per attacker against every target).</summary>
         public static double RestSnipeFactor = 1.5, RestSnipeCap = 0.9;
         /// <summary>DV75 statistics (checks): rests begun in this world.</summary>
         public int RestsStarted;

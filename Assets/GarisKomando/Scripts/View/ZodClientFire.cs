@@ -1,8 +1,8 @@
 namespace GarisKomando
 {
     /// <summary>
-    /// The Zod client's fire-animation clock (rgrunt.cpp:151-176, rsniper.cpp:151-175, rpsycho.cpp:151-172, rpyro.cpp:151-217,
-    /// rlaser.cpp:151-217, vjeep.cpp:229-264, cgatling.cpp:185-223). While a unit attacks, the client steps its fire sprite on
+    /// The base client's fire-animation clock (
+    /// simulation). While a unit attacks, the client steps its fire sprite on
     /// its own random timer and draws a bullet (EBullet / EFlame / ELaser) and plays the fire sound only on the fire frame.
     /// It does not follow the server's damage rolls: a Z grunt shows one bullet a second for two damage rolls a second.
     /// Damage stays on the sim; this only decides when a shot is drawn and heard. Pure C#, measured by the parity suite.
@@ -15,12 +15,12 @@ namespace GarisKomando
         {
             switch (type)
             {
-                case "grunt": return Kind.Rifle;                                      // rgrunt.cpp:151-176
-                case "sniper": return Kind.Sniper;                                    // rsniper.cpp:151-175
-                case "psycho": case "jeep": case "gatling": return Kind.Toggle;      // rpsycho.cpp:151-172, vjeep.cpp:229-264, cgatling.cpp:185-223
-                case "pyro": return Kind.Pyro;                                        // rpyro.cpp:151-217
-                case "laser": return Kind.Laser;                                      // rlaser.cpp:151-217
-                default: return Kind.PerRoll;                                         // APC crew: one bullet per roll (vapc.cpp:134-152)
+                case "grunt": return Kind.Rifle;                                      // simulation
+                case "sniper": return Kind.Sniper;                                    // simulation
+                case "psycho": case "jeep": case "gatling": return Kind.Toggle;      // simulation, simulation
+                case "pyro": return Kind.Pyro;                                        // simulation
+                case "laser": return Kind.Laser;                                      // simulation
+                default: return Kind.PerRoll;                                         // APC crew: one bullet per roll
             }
         }
 
@@ -58,12 +58,12 @@ namespace GarisKomando
         public ZodClientFire(Kind kind, int seed) { this.kind = kind; rng = new System.Random(seed); }
 
         /// <summary>1.4 laser_beam_speed: true while a laser's clock is in Zod's charge step (fire sprite n01, 0.05-0.08 s), the step just
-        /// before the fire frame (rlaser.cpp:151-166). Read only: the clock's steps and shots are as before.</summary>
+        /// before the fire frame. Read only: the clock's steps and shots are as before.</summary>
         public bool Charging => kind == Kind.Laser && action == 1;
         /// <summary>1.4 laser_beam_speed: the sim time of the clock's next step (in the charge step: the release).</summary>
         public double NextStep => next;
 
-        /// <summary>A new attack: the fire sprite starts over (Zod resets action_i to 0, zrobot.cpp:96,161).</summary>
+        /// <summary>A new attack: the fire sprite starts over (Zod resets action_i to 0).</summary>
         public void Reset(double now) { action = 0; next = now; }
 
         /// <summary>Steps the clock up to sim time `now` and returns how many visible shots fell due (normally 0 or 1).

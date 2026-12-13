@@ -23,7 +23,7 @@ namespace GarisKomando.Sim
     /// <item>He never steps aside for a shell, is never headshot, knocked down, run over or charged by a jeep, and never takes grenades.</item>
     /// </list>
     /// Determinism: sim ticks only (ZWorld.TickIndex), integer steps on the line, no random draw anywhere in this file; events are appended to
-    /// ZEventType, old numbers stand. Switch <see cref="ZWorld.EvilZodDeviation"/>: View/ZGame.cs sets it at every start, off in 'Zod exact' and
+    /// ZEventType, old numbers stand. Switch <see cref="ZWorld.EvilZodDeviation"/>: View/ZGame.cs sets it at every start, off in 'Classic mode' and
     /// in every headless check that does not set it itself.
     /// </summary>
     public static class ZEvilZod
@@ -357,7 +357,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV161 switch: EvilZod exists (Sim/ZEvilZod.cs). View/ZGame.cs sets it at every start, off in 'Zod exact'; off by default in every
+        /// <summary>DV161 switch: EvilZod exists (Sim/ZEvilZod.cs). View/ZGame.cs sets it at every start, off in 'Classic mode'; off by default in every
         /// headless world. Off: the flag stays false and neither panel offers him.</summary>
         public static bool EvilZodDeviation = false;
         /// <summary>DV161 statistics of this world (checks): dashes started, shots fired.</summary>

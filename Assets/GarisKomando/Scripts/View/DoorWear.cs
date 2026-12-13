@@ -11,7 +11,7 @@ namespace GarisKomando
     /// fort and factory doors. Each door gets a small patch (about 2-4 m) of soft robot boot prints and a few scuffs in front of its
     /// DRAWN door (FactoryView.DoorOnGround; Zod's footprint edge if a building has no rig), walking out along Zod's creation point ->
     /// exit, densest at the threshold and fading into the ground. Never long lines or paths between buildings (WL1: BasePropDecor
-    /// stays off), never on water or roads (the Zod tile classes), hidden under the building itself by the depth test, faint on hard
+    /// stays off), never on water or roads (the baseline tile classes), hidden under the building itself by the depth test, faint on hard
     /// ground (TrackSurface.MarkStrength). Drawn with TrackMarks' own GarisKomando/TrackMark
     /// look (multiplies the lit ground, ZTest Always + the camera depth texture with a 10 cm tolerance: never z-fights, never paints a
     /// unit standing on it), each print's corners on the RENDERED terrain + 2 cm, so it conforms. View only, never the sim; one static

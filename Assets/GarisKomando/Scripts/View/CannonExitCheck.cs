@@ -12,9 +12,9 @@ namespace GarisKomando
     /// <summary>
     /// crews_v2 proof that the gunner comes out on EXIT: in Play, for the gun, gatling,
     /// howitzer and missile cannon, a crewed cannon of the player is placed on free ground near the player's fort (as the
-    /// fort's store would, zserver_events.cpp:557-598: a Grunt driver), the camera flies to it, its gunner mans it, then the
+    /// fort's store would, simulation: a Grunt driver), the camera flies to it, its gunner mans it, then the
     /// exact player command runs: PlayerInput.EjectUnit (the right-click on the single selected ejectable unit,
-    /// zplayer_events.cpp:397-424 -> EJECT_VEHICLE -> ZWorld.Eject = zserver_events.cpp:631-731). It checks the sim (Ejected
+    /// simulation -> EJECT_VEHICLE -> ZWorld.Eject = simulation). It checks the sim (Ejected
     /// event, gun neutral and empty, a new Grunt squad of the player), the view (BoardingView ran the exit: the seated gunner
     /// got up and walked to the new robot, whose own view is visible at the end) and that a fort tower cannon refuses (not
     /// Started by GarisKomando/Checks/Cannon exit (4 types) in Play. The placed test guns are removed afterwards.
@@ -43,7 +43,7 @@ namespace GarisKomando
             G = ZGame.I; W = G.World; input = FindFirstObjectByType<PlayerInput>(); rts = FindFirstObjectByType<RtsCamera>();
             var me = G.player;
             md.AppendLine($"# Cannon exit check {G.level} ({System.DateTime.Now:yyyy-MM-dd HH:mm})").AppendLine()
-              .AppendLine("Player command = PlayerInput.EjectUnit (right-click on the single selected ejectable cannon, zplayer_events.cpp:397-424).").AppendLine()
+              .AppendLine("Player command = PlayerInput.EjectUnit (right-click on the single selected ejectable cannon).").AppendLine()
               .AppendLine("| gun | sim: Ejected, neutral, empty | new squad (player) | view: exit ghost ran | robot visible at the end | result |")
               .AppendLine("|---|---|---|---|---|---|");
             if (!input) { md.AppendLine("no PlayerInput in the scene"); Write(); yield break; }

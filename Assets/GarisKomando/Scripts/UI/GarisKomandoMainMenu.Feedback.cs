@@ -22,6 +22,7 @@ namespace GarisKomando
         /// <summary>The line + button at y in a scroll content (cw wide, view = its masked scroll view); returns the height used.</summary>
         float FeedbackBlock(RectTransform content, RectTransform view, float y, float cw, Side s, string from)
         {
+            if (string.IsNullOrEmpty(OzFeedback.Url)) return 0f;
             float y0 = y;
             var t = Hud.Label(content, "FeedbackLine", FeedbackLineRich, OzMenuLayout.SidePanelBody, OzUi.Ink2, 0.01f, OzStyle.Plain).Body(40f, y, cw - 80f);
             float lh = Mathf.Max(10f, t.preferredHeight + 4f);
@@ -35,7 +36,8 @@ namespace GarisKomando
             AddHot(hot, View.Main, () => OzFeedback.Open(f), null, b, "ui_click", s);
             feedbackHots.Add(new FeedbackHot { hot = hot, view = view, btn = b, from = from });
             y += bh + 12f;
-            // the GarisKomando Discord: the same button, the address from the one links file, opened outside the game
+            if (string.IsNullOrEmpty(OzLinks.Get(OzLinks.Discord))) return y - y0;
+            // Community link: the same button, the address from the one links file, opened outside the game
             var b2 = HudButton.Make(content, "DiscordBtn", OzLinks.DiscordButton + "  ↗", new Vector2(bw, bh), HudButtonKind.Small, 12, 0.14f);
             b2.Rt.Place(new OzRect((cw - bw) * 0.5f, y, bw, bh));
             var hot2 = Hud.Node("DiscordHot", content).Place(new OzRect((cw - bw) * 0.5f, y, bw, bh));

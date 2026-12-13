@@ -14,11 +14,11 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV151", change = "The medium tank's aim is slightly less sure until it becomes a veteran",
-                zod = "Z's shells scatter +-16 px for every unit (rand()%32 - 16 per axis, zobject.cpp:2155); GarisKomando's DV12 veterans 3/4 of it",
+                zod = "the base shells scatter +-16 px for every unit (rand()%32 - 16 per axis); GarisKomando's DV12 veterans 3/4 of it",
                 gariskomando = $"the medium tank only: while it is not a veteran its shells scatter x{ZWorld.MTankGreenScatter:0.00}; " +
                         "a veteran medium tank exactly as before (DV12). The same random draws (only their size changes); light, heavy, mech and every other unit untouched",
                 measured = "counted headless (Editor/OzV12MTankAimCount.cs Run11Report): see W/RESULTS_V12.md, run 11 item 1 (run 10 item 1e: x2.40, too much)",
-                toggle = "ZWorld.MTankAimDeviation (code switch; ZGame: with DV145, off in 'Zod exact'; headless default off)",
+                toggle = "ZWorld.MTankAimDeviation (code switch; ZGame: with DV145, off in 'Classic mode'; headless default off)",
                 status = DevActive,
             });
         }

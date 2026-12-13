@@ -6,7 +6,7 @@ namespace GarisKomando.Sim
     /// <summary>
     /// Version 1.1: faster units pass slower ones (the switch: ZWorld.OvertakeDeviation; the Options row FAST UNITS PASS SLOW ONES,
     /// OFF by default; off = the rules exactly as before, tick for tick).
-    /// <para>Why. In the original engine units have no collision and drive through each other, so every unit of a mixed group
+    /// <para>Why. Without collision checks, units drive through each other, so every unit of a mixed group
     /// travels at its own speed. GarisKomando's spacing layer (ZSeparation.cs) keeps units apart, and its gate made a unit QUEUE behind any
     /// unit going its way: a column moved at the pace of its slowest vehicle in front (counted: jeeps behind a medium tank arrived
     /// 1.45 times later than alone, behind a heavy tank about 2 times, behind a Mobile Missile 2.5 to 2.8 times).</para>
@@ -41,7 +41,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>Faster units pass slower ones (Sim/ZOvertake.cs). Static like every rule switch: the game sets it at every match
-        /// start (View/ZGame.cs: on unless 'Zod exact' or the Options row is off). Default OFF; a Play session in the editor leaves
+        /// start (View/ZGame.cs: on unless 'Classic mode' or the Options row is off). Default OFF; a Play session in the editor leaves
         /// it as the game set it, so the counted checks (Editor/OzV11Kit.cs GameSwitches) and the parity report (Editor/GarisKomandoParity.cs,
         /// Editor/GarisKomandoParity.Deviations.cs) turn it off themselves: they run without it unless a check sets it. A future online
         /// match must send it with the match settings.</summary>
@@ -90,7 +90,7 @@ namespace GarisKomando.Sim
         public bool Overtaking => World != null && PO.passId >= 0 && World.Time - PO.passNow < 0.25;
         /// <summary>Checks / the view: after a pass that failed the unit stands right now, until it can fall in behind the slow one.</summary>
         public bool FallingIn => World != null && PO.fallId >= 0 && PO.lineOn && World.Time < PO.fallUntil;
-        /// <summary>What Zod's ProcessMove makes of this unit's speed on a tile of the given walk speed (zobject.cpp:3360-3393).</summary>
+        /// <summary>What Zod's ProcessMove makes of this unit's speed on a tile of the given walk speed.</summary>
         internal double SpeedOnTile(double tile) => MoveSpeed * tile * DamagedSpeed() * RunSpeed();
         /// <summary>The unit drops the point it is walking to and heads for the next point of its path (the point a way back onto its
         /// line was, when a new pass begins on that way).</summary>

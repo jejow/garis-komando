@@ -7,9 +7,9 @@ using UnityEngine.SceneManagement;
 namespace GarisKomando
 {
     /// <summary>
-    /// rattlesnakes and desert hares, the hut animals of Z (Zod ahutanimal.cpp: 3-5 critters per hut come out, walk tile to
+    /// rattlesnakes and desert hares, the hut animals of the base game (Zod simulation 3-5 critters per hut come out, walk tile to
     /// tile preferring to go straight on, stop and look around, stay within 7 tiles of home, go home again).
-    ///   * Rabbits live in 3 burrows (2 each, near Z's huts where the sand allows): they pop out, sit, nibble, twitch their
+    ///   * Rabbits live in 3 burrows (2 each, near the base huts where the sand allows): they pop out, sit, nibble, twitch their
     ///     ears, look around, hop about within 12 m of home; a robot within 7 m or a vehicle within 12 m, a shot passing or a
     ///     blast makes them sit up, thump and flee in quick zigzag hops (home if home is not towards the threat, else away).
     ///     A trip home gets enough hops for the distance and they only go down the burrow within 0.6 m of it; the drawn body

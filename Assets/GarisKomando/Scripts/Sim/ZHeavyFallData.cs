@@ -13,7 +13,7 @@ namespace GarisKomando.Sim
         /// <summary>L16: 243 plants; Quarter = the foot's x, y in quarter pixels (pairs, in the order of Names).</summary>
         public static readonly Feet L16 = new Feet
         {
-            MapFile = "p02_bb_orig16.map",
+            MapFile = "GK_L16.map",
             Names = new[] {
                 "PLT_Tree_group_kapok_106", "PLT_Tree_group_round_140", "PLT_Tree_group_round_139", "PLT_Tree_group_kapok_107", "PLT_Tree_group_kapok_104", "PLT_Tree_group_bank_moss_118",
                 "SWP_Mangrove_15", "PLT_Tree_group_kapok_103", "PLT_Tree_group_kapok_105", "PLT_Tree_group_bank_moss_119", "PLT_Tree_group_round_141", "SWP_Mangrove_16",
@@ -121,7 +121,7 @@ namespace GarisKomando.Sim
         /// <summary>L02: 19 plants; Quarter = the foot's x, y in quarter pixels (pairs, in the order of Names).</summary>
         public static readonly Feet L02 = new Feet
         {
-            MapFile = "p02_bb_orig02.map",
+            MapFile = "GK_L02.map",
             Names = new[] {
                 "SD1_Wbridge_1_PalmA", "SD1_Mid_w_b_1_CactusB", "SD1_Mid_e_b_2_CactusA", "SD1_S_mouth_b_3_CactusB", "SD1_N_spring_1_PalmA", "SD1_RedX_1_PalmA",
                 "map_object7#217", "map_object8#218", "map_object6#233", "map_object6#234", "map_object6#235", "map_object7#236",

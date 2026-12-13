@@ -23,7 +23,7 @@ namespace GarisKomando.EditorTools
     ///  C  at the unit cap the loop waits, nothing is skipped, and goes on in order once there is room;
     ///  K  a captured factory has REPEAT QUEUE off and its queue no longer turns;
     ///  B  the computer: a CPU match never has a building with REPEAT QUEUE on; another team's command is refused;
-    ///  X  the rule off ('Zod exact'), or without DV21's queue: the command is refused and nothing loops;
+    ///  X  the rule off ('Classic mode'), or without DV21's queue: the command is refused and nothing loops;
     ///  D  the same scene twice = the same ticks and events.
     /// </summary>
     public static class OzV14RepeatQueueCount
@@ -90,7 +90,7 @@ namespace GarisKomando.EditorTools
         static void G(string set, string map)
         {
             var s = New(set, map);
-            Check(ZWorld.RepeatQueueDeviation && ZWorld.FifoQueueDeviation, $"G1 the check runs with the game's switches: DV169 {ZWorld.RepeatQueueDeviation}, DV21 {ZWorld.FifoQueueDeviation} (View/ZGame.cs sets DV169 at every start but 'Zod exact')");
+            Check(ZWorld.RepeatQueueDeviation && ZWorld.FifoQueueDeviation, $"G1 the check runs with the game's switches: DV169 {ZWorld.RepeatQueueDeviation}, DV21 {ZWorld.FifoQueueDeviation} (View/ZGame.cs sets DV169 at every start but 'Classic mode')");
             Check(s.w.Objects.Where(o => o.IsProducer).All(o => !o.RepeatQueue) && s.b.RepeatProduction,
                   $"G2 every producer of the level starts with REPEAT QUEUE off ({s.w.Objects.Count(o => o.IsProducer)} producers) and REPEAT on as before; the queue holds {ZObject.MAX_QUEUE_ITEMS}");
         }
@@ -252,7 +252,7 @@ namespace GarisKomando.EditorTools
                 bool refused = !s.w.SetBuildingRepeatQueue(Me, s.b, true);
                 s.b.RepeatQueue = true;                                                                   // even forced on, the rule is off
                 s.RunBuilt(4, 700);
-                Check(refused && s.Order() == "grunt,jeep,jeep,jeep" && s.w.RepeatQueueTurns == 0, $"X1 the rule off ('Zod exact'): the command refused; a building forced on builds today's {s.Order()}");
+                Check(refused && s.Order() == "grunt,jeep,jeep,jeep" && s.w.RepeatQueueTurns == 0, $"X1 the rule off ('Classic mode'): the command refused; a building forced on builds today's {s.Order()}");
             }
             finally { ZWorld.RepeatQueueDeviation = was; }
             bool fifo = ZWorld.FifoQueueDeviation;

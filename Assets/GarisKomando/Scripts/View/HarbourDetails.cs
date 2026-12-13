@@ -768,7 +768,7 @@ namespace GarisKomando
             {
                 ZObject sim = null;
                 if (st[i].x >= 0)
-                {   // a harbour wreck is drawn only for its sim object: without it (DV39 off, 'Zod exact', or the sim hooks missing)
+                {   // a harbour wreck is drawn only for its sim object: without it (DV39 off, 'Classic mode', or the sim hooks missing)
                     // robots would wade through the model, so it is not built at all
                     foreach (var o in game.World.Wrecks) if (o.LocX == st[i].x * 16 && o.LocY == st[i].y * 16) { sim = o; break; }
                     if (sim == null) { Debug.Log($"[Garis Komando] HarbourDetails: harbour wreck {HarbourDetailsData.WreckIds[i]} has no sim object (DV39 off or the sim hooks not applied): not shown"); continue; }

@@ -68,7 +68,7 @@ namespace GarisKomando.EditorTools
             EditorSceneManager.SaveOpenScenes(); AssetDatabase.SaveAssets();
             if (EditorSceneManager.GetActiveScene().name != "L02_Desert") EditorSceneManager.OpenScene("Assets/GarisKomando/Scenes/L02_Desert.unity");
             PlayerPrefs.SetInt("oz_testmode", 0); PlayerPrefs.SetInt("oz_botmatch", 0); PlayerPrefs.SetInt("oz_difficulty", 1);
-            PlayerPrefs.SetInt("oz_headstart", 1); PlayerPrefs.SetInt("oz_zod_exact", 0); PlayerPrefs.SetInt("oz_music", 0); PlayerPrefs.Save();   // music goes in during the edit (DC16)
+            PlayerPrefs.SetInt("oz_headstart", 1); PlayerPrefs.SetInt(global::GarisKomando.Sim.ZConst.ClassicRulesKey, 0); PlayerPrefs.SetInt("oz_music", 0); PlayerPrefs.Save();   // music goes in during the edit (DC16)
             var g = Object.FindFirstObjectByType<ZGame>(); if (g) { g.player = Team.Red; g.blueBot = true; g.redBot = false; g.gameSpeed = 1f; EditorUtility.SetDirty(g); }
             var cam = Object.FindFirstObjectByType<RtsCamera>(); if (cam) { cam.edgePx = 6f; cam.height = 70f; EditorUtility.SetDirty(cam); }
             EditorSceneManager.MarkSceneDirty(EditorSceneManager.GetActiveScene()); EditorSceneManager.SaveOpenScenes();

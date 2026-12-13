@@ -47,7 +47,7 @@ namespace GarisKomando.EditorTools
     ///     an enemy jeep ordered onto his spot: on it while he is held, no knock, no squash, the control knocked;
     ///  U  the jeep, an empty APC and an APC with passengers, the crane, the missile launcher, the shuttle and every gun: EXIT with the rule's
     ///     switch on and off gives the same answer and the same state 5 s later (the guns keep DV58's 1500-tick lock and JustLeftCannon);
-    ///  R  refused, nothing changed: a CPU team's tank, an empty tank, the switch off ('Zod exact': and the same state as with no EXIT at all),
+    ///  R  refused, nothing changed: a CPU team's tank, an empty tank, the switch off ('Classic mode': and the same state as with no EXIT at all),
     ///     a tank boxed in by hulls, by rocks, a tank on its factory exit move; fix round 1: a tank in a corridor two tiles wide between
     ///     one-tile walls, with and without tanks nose to tail (refused: a wall on every side of the hull; or the driver inside the corridor:
     ///     never behind a wall), a wall along the east flank (fix round 3: taken, the driver on the west side, the side with room) and one tile
@@ -681,7 +681,7 @@ namespace GarisKomando.EditorTools
                 }
                 Check(bad.Count == 0, $"K3 {Name(type)}: the hull destroyed {phases.Length - 1} times while its driver is held (+0 .. +{hold - 1} ticks) and once one tick before the EXIT: "
                       + $"{good} of {phases.Length} as the rules say (the EXIT refused before; else free in the next tick, no exception, his hit points 6 s later the control's: the same scene "
-                      + $"with DV132 off, i.e. what any robot standing there takes: Zod's turret debris, one neutral 40 px / 40 HP blast 3-4 s later, vlight.cpp:261-278; HP held / control: {string.Join(", ", hps)}){(bad.Count > 0 ? "; WRONG: " + string.Join(" | ", bad) : "")}");
+                      + $"with DV132 off, i.e. what any robot standing there takes: Zod's turret debris, one neutral 40 px / 40 HP blast 3-4 s later; HP held / control: {string.Join(", ", hps)}){(bad.Count > 0 ? "; WRONG: " + string.Join(" | ", bad) : "")}");
             }
             // K3b, fix round 5 (review: K3 proved no damage at all, the debris never came near him): the same phases with the hull's turret debris
             // (Zod's one neutral 40 px / 40 HP blast 3-4 s after the hull's death, ZWorld.DeathDebris) put 6 px from him: he is hurt, exactly as
@@ -936,7 +936,7 @@ namespace GarisKomando.EditorTools
                 bool a = s.w.Eject(Me, v), b = s.w.Eject(Team.Neutral, v); var ev = s.Take();
                 Check(!a && !b && ev.Count == 0 && v.Owner == Team.Neutral && v.DriverOutLockUntilTick == -1, $"R2 an empty heavy tank: EXIT refused ({a}, {b}), no event, no lock");
             }
-            {   // the switch off ('Zod exact'): refused, and the match is the one with no EXIT at all
+            {   // the switch off ('Classic mode'): refused, and the match is the one with no EXIT at all
                 ulong Off(bool eject, out bool ok, out string why)
                 {
                     using (Rule(false))
@@ -950,7 +950,7 @@ namespace GarisKomando.EditorTools
                     }
                 }
                 ulong h1 = Off(true, out var ok1, out var why1), h0 = Off(false, out _, out _);
-                Check(!ok1 && h1 == h0 && why1 == "off in 'Zod exact'", $"R3 the rule's switch off ('Zod exact'): the mech's EXIT refused ({why1}); 5 s later the state is the one with no EXIT given ({h1:X16} / {h0:X16})");
+                Check(!ok1 && h1 == h0 && why1 == "off in 'Classic mode'", $"R3 the rule's switch off ('Classic mode'): the mech's EXIT refused ({why1}); 5 s later the state is the one with no EXIT given ({h1:X16} / {h0:X16})");
             }
             {   // boxed in by hulls
                 var s = New(set);

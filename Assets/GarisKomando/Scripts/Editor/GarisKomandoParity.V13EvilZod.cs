@@ -28,7 +28,7 @@ namespace GarisKomando.EditorTools
                         + $"inside the dash range (the ordered dash's line and landing rules; never with a player order running, holding position, or guarding the fort as its last defense). "
                         + $"Heals {ZEvilZod.HealPctPerMin} % a minute, a veteran {ZEvilZod.VeteranHealPctPerMin} %. No vehicle, gun or APC; his own crewed shuttle as a passenger. No dodge, headshot, run-over or knockdown.",
                 measured = measured,
-                toggle = "ZWorld.EvilZodDeviation: View/ZGame.cs sets it at every start, off in 'Zod exact' (oz_zod_exact = 1); the 1.4 auto dash: ZWorld.EvilAutoDashDeviation (on, the game never sets it)",
+                toggle = "ZWorld.EvilZodDeviation: View/ZGame.cs sets it at every start, off in 'Classic mode'; the 1.4 auto dash: ZWorld.EvilAutoDashDeviation (on, the game never sets it)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

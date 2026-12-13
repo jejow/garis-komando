@@ -19,11 +19,11 @@ namespace GarisKomando.EditorTools
     /// typed in by hand, so the list cannot drift from the build. Not counted in the PASS total.
     ///   DV1 bridge auto-repair (ZWorld.BridgeRepairSeconds), DV2 driver snipe chance (the project rules targets, measured as time to
     ///   snipe), DV3 L02 head start (ZGame.HeadStartTypes, pref oz_headstart), DV4 Easy CPU (ZBot EASY_*), DV5 balance tweaks
-    ///   (every unit stat against the Zod literals of GarisKomandoParity.Zod.cs + any public static knob of an GarisKomando.Sim type whose name
+    ///   (every unit stat against the base literals of GarisKomandoParity.Zod.cs + any public static knob of a GarisKomando.Sim type whose name
     ///   contains "Balance"), DV6 the sim-side pathing / spacing layer (GarisKomando.Sim.ZPathing, when imported).
     /// A change that is planned but not in this build says NOT IN BUILD; a change whose measurement disagrees with its own code
     /// says CHECK. Menus: GarisKomando/Deviations/Write Deviations Block (refreshes only this block of parity_report.md, a few seconds),
-    /// GarisKomando/Deviations/Head Start On L02 (oz_headstart) and GarisKomando/Deviations/Zod Exact Driver Sniping (oz_zod_exact), the
+    /// GarisKomando/Deviations/Head Start On L02 (oz_headstart) and GarisKomando/Deviations/base Exact Driver Sniping (ClassicRulesKey), the
     /// editor toggles until the main menu (UI1) has them.
     /// </summary>
     public static partial class GarisKomandoParity
@@ -58,7 +58,7 @@ namespace GarisKomando.EditorTools
             using var customStatsHold = ZWorld.CustomStatsOff();                                // DV142: nor with a Custom level's rows (a Play session may leave the switch on); the DV142 probe sets it itself
             using var apcSnipeHold = ZWorld.ApcSnipeOff();                                      // DV143: nor with the APC's lone driver snipable while up (a Play session leaves the switch on); the DV143 probe sets the switch itself
             using var sideShuttlesHold = ZWorld.SideShuttlesOff();                              // DV144: nor with the box's ship for both sides and the second car-park ship (a Play session leaves the switch on); the DV144 probe sets the switch itself
-            using var mtankHold = ZWorld.MTankOff();                                            // DV145: Zod's build lists, no medium tank (a Play session leaves the switch on); the DV145 probe sets it itself
+            using var mtankHold = ZWorld.MTankOff();                                            // DV145: base build lists, no medium tank (a Play session leaves the switch on); the DV145 probe sets it itself
             using var handGunHold = ZWorld.HandGunOff();                                        // DV146: nor with the mech's hand gun (a Play session leaves the switch on); the DV146 probe sets it itself
             using var mechHpHold = ZWorld.MechHpOff(); using var mechMixHold = ZWorld.MechMixOff();   // DV147 / DV148: nor with the mech's lower health or the computer's coin (a Play session leaves them on); their probe sets them itself
             using var gunLossHold = ZWorld.GunLossOff();                                        // DV149: nor with the mech's hand gun knocked off (a Play session leaves the switch on); the DV149 probe sets it itself
@@ -229,7 +229,7 @@ namespace GarisKomando.EditorTools
             AddL07DragonDeviation(list);                                            // DV163 level 7: a dragon that happens to pass close may burn a robot, robots shoot back (GarisKomandoParity.L07Dragons.cs)
             AddL07LavaDeviation(list);                                              // DV152 level 7 lava: in only on the player's order, it melts a robot that stays (GarisKomandoParity.L07Lava.cs)
             AddLowPitsDeviation(list);                                              // 1.5 DV205 (kit pits_no_block_r3): low pits, ravines, gorges and moats never block sight or shots (GarisKomandoParity.V15LowPits.cs)
-            AddBridgeHealthDeviation(list);                                         // 1.5 DV207 (kit bridge_health_r3): bridges as weak as in Z, 46546 hit points (GarisKomandoParity.V15BridgeHealth.cs)
+            AddBridgeHealthDeviation(list);                                         // 1.5 DV207 (kit bridge_health_r3): adjusted bridge durability, 46546 hit points (GarisKomandoParity.V15BridgeHealth.cs)
             AddTrafficLightsKerbDeviation(list);                                    // 1.5 DV209 (kit traffic_lights_53): level 17's smaller traffic lights at the kerb (GarisKomandoParity.V15TrafficLights.cs)
             AddTowerDrawnReachDeviation(list);                                      // 1.5 DV208 (kit tower_reach_dv208): the reach to a fort tower gun is measured to its drawn tower (GarisKomandoParity.V15TowerDrawnReach.cs)
             AddBridgeAimDeviation(list);                                            // 1.5 DV210 (kit bridge_aim_further_r6): a shot at a bridge lands on its deck a few metres in (GarisKomandoParity.V15BridgeAim.cs)
@@ -321,13 +321,13 @@ namespace GarisKomando.EditorTools
                 sb.AppendLine($"| {d.id} | {Cell(d.change)} | {Cell(d.zod)} | {Cell(d.gariskomando)} | {Cell(d.measured)} | {Cell(d.toggle)} | {(d.status.StartsWith(DevActive, StringComparison.Ordinal) ? d.status : "**" + d.status + "**")} |");
             sb.AppendLine();
             sb.AppendLine("weapons_v2 (presentation only, not a deviation: damage per roll, hit chance, range, cooldowns and the sim's rocket blast times stay Zod's): " +
-                          "the psycho draws machine-gun bursts of about 11 tracer rounds/s over its 10 rolls/s (Zod's client: one bullet per 0.17 s); the sniper draws an " +
-                          "aimed shot every 1.05-1.6 s (Zod's client: 0.78 s) with a crack tracer at Zod's 37.5 m/s, its killing roll at once, and kneels / lies prone " +
-                          "on long shots; the laser draws a double tap of dashes per client shot at 1.2 x Zod's speed after a short green charge glow on the gun (Zod's fire sprite n01, on Zod's own client clock). Every other drawn round (bolt, tracer, crack, jeep / gatling bullet) flies at Zod's 37.5 m/s x game speed, and a robot killed by one is thrown when it arrives (BlastWave.BulletDelay), never before. The Tough's prepare time is a SIM change: DV11 above (with DV11 " +
+                          "the psycho draws machine-gun bursts of about 11 tracer rounds/s over its 10 rolls/s (base client: one bullet per 0.17 s); the sniper draws an " +
+                          "aimed shot every 1.05-1.6 s (base client: 0.78 s) with a crack tracer at Zod's 37.5 m/s, its killing roll at once, and kneels / lies prone " +
+                          "on long shots; the laser draws a double tap of dashes per client shot at 1.2 x base speed after a short green charge glow on the gun (Zod's fire sprite n01, on base own client clock). Every other drawn round (bolt, tracer, crack, jeep / gatling bullet) flies at Zod's 37.5 m/s x game speed, and a robot killed by one is thrown when it arrives (BlastWave.BulletDelay), never before. The Tough's prepare time is a SIM change: DV11 above (with DV11 " +
                           "off the view only holds the first rocket while the tube rises, at most 0.6 x its flight, and it lands on the sim's blast).");
             sb.AppendLine();
             sb.AppendLine("pyro_fire_v2 (presentation only, not a deviation: the Pyro's damage per roll, hit chance, 15 m range and cadence stay Zod's): " +
-                          "the flame is drawn as the legacy M12's continuous flamethrower stream while a Pyro fires (Zod's client: one flame bullet per " +
+                          "the flame is drawn as the legacy M12's continuous flamethrower stream while a Pyro fires (base client: one flame bullet per " +
                           "fire frame, ~4.6 a second, at 37.5 m/s; the stream uses the same speed and ends on the target), and the robot, vehicle or " +
                           "cannon it hits burns for 5 s with sticky fire, charred paint and a burning patch of ground: visual only, Zod's Pyro deals no " +
                           "burn damage (and, as in Zod, never attacks buildings or map items: explosive-only targets); decor and other sides' " +
@@ -335,8 +335,8 @@ namespace GarisKomando.EditorTools
             sb.AppendLine();
             sb.AppendLine("Not deviations (presentation only; the sim and its numbers are untouched): the 3D camera controls (WASD / arrows / edge / minimap, " +
                           "eased wheel zoom 35-200 m; the start height of 70 m is Zod's 800x600 framing), view-side unit spacing, legacy M12 visuals drawn on " +
-                          "Zod's client fire clock at Zod's 37.5 m/s bullet speed, 3D positional audio. The pause menu's GAME SPEED (25-400 %) is Zod's own " +
-                          "options menu (gmm_options.h:8-11); every level starts at 1x (row \"normal play game speed\").");
+                          "base client fire clock at Zod's 37.5 m/s bullet speed, 3D positional audio. The pause menu's GAME SPEED (25-400 %) is Zod's own " +
+                          "options menu; every level starts at 1x (row \"normal play game speed\").");
         }
 
         static string DeviationSummary(List<Deviation> devs)
@@ -374,9 +374,9 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV1", change = "Bridge auto-repair",
-                zod = $"a destroyed bridge auto-repairs after building_auto_repair_time {zodMin} s + 0-{zodMax - zodMin} s (default_settings.txt, zobject.cpp:4235-4257); a crane repairs it sooner",
+                zod = $"a destroyed bridge auto-repairs after building_auto_repair_time {zodMin} s + 0-{zodMax - zodMin} s (default_settings.txt); a crane repairs it sooner",
                 gariskomando = secs > 0 ? $"a bridge destroyed in play is impassable for ZWorld.BridgeRepairSeconds = {secs:0} s of game time, then rebuilds itself (countdown badge); the crane still repairs sooner; bridges that START destroyed (L17) keep Zod's {zodMin}-{zodMax} s; Zod's random roll is still drawn"
-                                 : "BridgeRepairSeconds = 0: Zod's rule",
+                                 : "BridgeRepairSeconds = 0: base rule",
                 measured = measured,
                 toggle = "fixed GarisKomando rule (ZWorld.BridgeRepairSeconds, 0 = Zod)",
                 status = secs <= 0 ? DevNotInBuild : ok ? DevActive : DevCheck,
@@ -400,7 +400,7 @@ namespace GarisKomando.EditorTools
 
         /// <summary>Seconds until a full squad of `attacker` (5 tiles away, auto-engaging) snipes the driver of a crewed enemy
         /// `vehicle`. Hull and squad are unkillable, so only the driver decides; the vehicle keeps its gun. openLid holds a
-        /// tank's lid open every tick, otherwise the lid follows Zod's rule (it opens when the tank engages a snipe-capable unit).
+        /// tank's lid open every tick, otherwise the lid follows base rule (it opens when the tank engages a snipe-capable unit).
         /// A trial with no snipe within SnipeMaxT is extrapolated from the driver damage dealt.</summary>
         static (double mean, int sniped, bool extrapolated) SnipeTime(string attacker, string vehicle, bool openLid)
         {
@@ -410,7 +410,7 @@ namespace GarisKomando.EditorTools
                 var w = Legacy(40 + k);
                 var lead = w.CreateRobotGroup(attacker, 56 * 16, 14 * 16, Team.Red);
                 foreach (var r in new[] { lead }.Concat(lead.Minions)) r.MaxHealth = r.Health = 1000000000;
-                var v = w.CreateObject("vehicle", vehicle, 61 * 16, 14 * 16, Team.Blue);        // owned = crewed by a full-health grunt (zvehicle.cpp:155-168)
+                var v = w.CreateObject("vehicle", vehicle, 61 * 16, 14 * 16, Team.Blue);        // owned = crewed by a full-health grunt
                 v.MaxHealth = v.Health = 1000000000; v.MoveSpeed = 0;
                 int pool0 = v.Drivers.Count > 0 ? v.Drivers[0] : 0;
                 double t0 = w.Time, when = -1;
@@ -429,7 +429,7 @@ namespace GarisKomando.EditorTools
         }
 
         static string Duel(string attacker, string vehicle, bool openLid, (double mean, int sniped, bool extrapolated) r) =>
-            $"{attacker} squad on {vehicle}{(vehicle != "jeep" ? (openLid ? " (lid open)" : " (lid by Zod's rule)") : "")} " +
+            $"{attacker} squad on {vehicle}{(vehicle != "jeep" ? (openLid ? " (lid open)" : " (lid by base rule)") : "")} " +
             $"{(r.extrapolated || double.IsInfinity(r.mean) ? "~" : "")}{Sec(r.mean)} ({r.sniped}/{SnipeTrials})";
 
         /// <summary>Zod's expected time for a full squad on a lid-less vehicle: driver pool (a full grunt) / driver damage per second.</summary>
@@ -482,20 +482,20 @@ namespace GarisKomando.EditorTools
             finally { if (sw != null) sw.SetValue(null, saved); }
             double zodGrunt = ZodSnipeEstimate("grunt"), zodSniper = ZodSnipeEstimate("sniper");
             bool onTarget = ratios.All(x => x >= 0.5 && x <= 2.0), zodRate = onJeep >= 0.6 * zodGrunt;
-            bool exactMode = getInt("oz_zod_exact", 0) == 1;
+            bool exactMode = getInt(ZConst.ClassicRulesKey, 0) == 1;
             string status = sw == null ? (zodRate ? DevNotInBuild + " (Zod rate)" : onTarget ? DevActive : DevActive + " (off target)")
                           : zodRate ? DevCheck + " (switch on, Zod rate)" : onTarget ? DevActive : DevActive + " (off target)";
-            if (exactMode && !status.StartsWith(DevNotInBuild, StringComparison.Ordinal)) status += " (Zod exact mode selected)";
+            if (exactMode && !status.StartsWith(DevNotInBuild, StringComparison.Ordinal)) status += " (Classic mode mode selected)";
             return new Deviation
             {
                 id = "DV2", change = "Driver snipe chance",
-                zod = $"a hit that passes attack_snipe_chance (grunt / psycho 0.30, sniper 0.80, laser 0.60, jeep / gatling 0.40) goes into the driver pool of one full grunt ({Zod("grunt").hp} HP) (zobject.cpp:2187-2199, 334-359); tanks only while their lid is open. " +
+                zod = $"a hit that passes attack_snipe_chance (grunt / psycho 0.30, sniper 0.80, laser 0.60, jeep / gatling 0.40) goes into the driver pool of one full grunt ({Zod("grunt").hp} HP) ; tanks only while their lid is open. " +
                       $"Estimate on a jeep: grunt squad {Sec(zodGrunt)}, sniper squad {Sec(zodSniper)}; the jeep's hull dies first" +
-                      (zod.Count > 0 ? ". Measured Zod exact: " + string.Join("; ", zod) : ""),
+                      (zod.Count > 0 ? ". Measured Classic mode: " + string.Join("; ", zod) : ""),
                 gariskomando = "driver hits raised so snipes happen in real fights (the project rules, DC2): a grunt squad empties a jeep in ~15 s, an open-lid medium / heavy tank in ~45 / 60 s, snipers fastest (driver-hit floors jeep 57, light 29, medium 19, heavy 15); open seats (a jeep, a crewed gatling, a light tank with its lid open), per attacker on target the HP of one driver hit and, where raised, the snipe chance: " + OpenSeatPairText() + "; every other pair keeps the floor and Zod's chance; Zod's who-can-snipe rules, lid rule (shut in 1 of 5 engagements), hit roll and the driver pool are kept" +
                         (sw == null ? " (switch not in this build)" : ""),
                 measured = "GarisKomando: " + string.Join("; ", gariskomando) + $" (hull and squad unkillable, {SnipeTrials} seeds each, ~ = extrapolated from the driver damage dealt in {SnipeMaxT:0} s)",
-                toggle = $"PlayerPrefs oz_zod_exact = {(exactMode ? "1 (Zod exact)" : "0 (GarisKomando, default)")}; the parity rows run Zod exact; " + SimKnobs(new[] { "snipe", "driverhit" }, "no snipe knob in this build"),
+                toggle = $"PlayerPrefs ClassicRulesKey = {(exactMode ? "1 (Classic mode)" : "0 (GarisKomando, default)")}; the parity rows run Classic mode; " + SimKnobs(new[] { "snipe", "driverhit" }, "no snipe knob in this build"),
                 status = status,
             };
         }
@@ -512,8 +512,8 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV3", change = "Extra starting vehicles (head start, all four maps)",
-                zod = $"the L02 map gives neither side a vehicle ({before} red vehicles at start; 126/126 start objects = the Zod map files); L07, L16 and L17 = the map's own start units",
-                gariskomando = $"a switch on all four maps and every difficulty (level select HEAD START, off by default), human vs CPU only: L02 +{string.Join(", ", ZGame.HeadStartTypes)} , crewed, parked by the player's fort; L07 +{string.Join(", ", ZGame.HeadStartL07Types)}, crewed, parked by the fort (the map starts each side with one light tank); L16 +{string.Join(", ", ZGame.HeadStartL16Types)}, crewed, parked by the fort (the map starts each side with a heavy and a medium tank and nothing fast); L17 +{string.Join(", ", ZGame.EasyL17Types)}, parked EMPTY by the fort like the other L17 start vehicles (DV32: robots collect them; crewed only with DV32 off / Zod exact) (ZWorld.AddHeadStart); never in bot vs bot, bot matches or the parity suite",
+                zod = $"the L02 map gives neither side a vehicle ({before} red vehicles at start; 126/126 start objects = the base map files); L07, L16 and L17 = the map's own start units",
+                gariskomando = $"a switch on all four maps and every difficulty (level select HEAD START, off by default), human vs CPU only: L02 +{string.Join(", ", ZGame.HeadStartTypes)} , crewed, parked by the player's fort; L07 +{string.Join(", ", ZGame.HeadStartL07Types)}, crewed, parked by the fort (the map starts each side with one light tank); L16 +{string.Join(", ", ZGame.HeadStartL16Types)}, crewed, parked by the fort (the map starts each side with a heavy and a medium tank and nothing fast); L17 +{string.Join(", ", ZGame.EasyL17Types)}, parked EMPTY by the fort like the other L17 start vehicles (DV32: robots collect them; crewed only with DV32 off / Classic mode) (ZWorld.AddHeadStart); never in bot vs bot, bot matches or the parity suite",
                 measured = $"L02 red vehicles {before} -> {before + made.Count} ({string.Join(", ", made.Select(v => v.Type))}), crewed {(crewed ? "yes" : "NO")}",
                 toggle = $"PlayerPrefs {ZGame.HeadStartPref} = {(on ? "1 (on)" : "0 (off, default)")}; level select HEAD START (key H) on every difficulty; menu GarisKomando/Deviations/Head Start On L02",
                 status = !ok ? DevCheck : on ? DevActive : DevActive + " (off by pref)",
@@ -522,7 +522,7 @@ namespace GarisKomando.EditorTools
 
         static Deviation DevRunOver(Func<string, int, int> getInt)
         {
-            bool on = getInt("oz_run_over", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool on = getInt("oz_run_over", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             return new Deviation
             {
                 id = "DV65", change = "Run-over: moving enemy vehicles knock down and squash robots",
@@ -530,7 +530,7 @@ namespace GarisKomando.EditorTools
                 gariskomando = $"a MOVING crewed vehicle whose hull touches an ENEMY robot knocks him down away from the impact (DV51 hold, {ZWorld.RunOverHurtFrac * 100:0} % of his max health, never below 1 HP; a glancing side hit throws him sideways and he gets up hurt, {ZWorld.RunOverGlanceFrac * 100:0} %); " +
                         $"if it drives on over him (centre under the inner hull, >= {ZWorld.RunOverSquashDelay:0.0} s after the hit) he is squashed: instant death, the crew gets the kill, the view flattens his own mesh (pancake, oil splat, springs, crush sound). Never the own team (no friendly fire); the CPU obeys the same rule (ZWorld.RunOverTick, ZPathing.PairExempt)",
                 measured = "Play proof enemy squads driven through by a jeep and a tank are squashed, a friendly squad 0 hurt",
-                toggle = $"ZWorld.RunOverDeviation (PlayerPrefs oz_run_over = {(getInt("oz_run_over", 1) == 1 ? "1 (on, default)" : "0 (off)")}); off in 'Zod exact' oz_zod_exact 1 and in every Zod row",
+                toggle = $"ZWorld.RunOverDeviation (PlayerPrefs oz_run_over = {(getInt("oz_run_over", 1) == 1 ? "1 (on, default)" : "0 (off)")}); off in 'Classic mode' and in every baseline row",
                 status = on ? DevActive : DevActive + " (off by pref)",
             };
         }
@@ -570,7 +570,7 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV4", change = "Difficulty Easy / Medium / Hard (Hard = Zod's CPU, build lists and start units + DV73)",
-                zod = "one CPU: the Zod bot (zbot.cpp); GarisKomando's Normal is that bot 1:1 (same order hash)",
+                zod = "one CPU: the default bot; GarisKomando's Normal is that bot 1:1 (same order hash)",
                 gariskomando = $"HARD = the standard CPU, base build lists and the map's start units, plus one missile cannon on each fort (DV73); see DV71 / DV72 for the CPU's Lasers and its Electrobot. MEDIUM = standard CPU, the human's factories/fort read their build list 2 levels up, L02 head start (toggle). EASY = every unit unlocked for the human (build list level 5), L02 head start always, and the Easy CPU: waits {ZBot.EASY_START_DELAY:0} s before its first order or production change, thinks every {ZBot.AI_INTERVAL * ZBot.EASY_AI_INTERVAL_SCALE:0.#} s, order delays x{ZBot.EASY_ORDER_DELAY_SCALE}, at most {ZBot.EASY_MAX_WAVE} units per wave and {ZBot.EASY_MAX_ATTACKERS} on hostile orders; human vs CPU only (bot vs bot is always Normal)",
                 measured = $"L02 Blue CPU, first order / first production change: Zod {F(nOrder)} / {F(nBuild)}; Easy {F(eOrder)} / {F(eBuild)}. Red fort build list: {unlocks}; build times unchanged",
                 toggle = $"PlayerPrefs {GarisKomandoDifficulty.Key} = {dn}; menu GarisKomando/Difficulty; main menu DIFFICULTY [EASY | MEDIUM | HARD | MAYHEM] (options + level select, key C); 1.4 MAYHEM = {GarisKomandoDifficulty.Key} 0 (Hard) + {GarisKomandoDifficulty.MayhemKey} 1: the rules and the CPU play Hard, the fog of war is on, and the CPU builds every item in 90 % of the player's time (DV175)",
@@ -602,10 +602,10 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV5", change = "Balance tweaks (bot vs bot about 50/50 on both maps, DC3)",
-                zod = "default_settings.txt + zbot.cpp as shipped (17 units: the literals in GarisKomandoParity.Zod.cs)",
+                zod = "default_settings.txt + simulation as shipped (17 units: the literals in GarisKomandoParity.Zod.cs)",
                 gariskomando = any ? "listed here as found in the live code: unit stats that differ from Zod, and the public knobs of GarisKomando.Sim *Balance* types"
                             : "none yet: the fix is the smallest listed tweak after 8+8 seeded bot matches per map (bot tuning first)",
-                measured = diffs.Count > 0 ? "unit stats that differ from Zod: " + string.Join(", ", diffs) : "all 17 units = Zod literals (move, range, interval, damage, hit, snipe, HP, missile, splash, squad size)",
+                measured = diffs.Count > 0 ? "unit stats that differ from Zod: " + string.Join(", ", diffs) : "all 17 units = base literals (move, range, interval, damage, hit, snipe, HP, missile, splash, squad size)",
                 toggle = knobs ?? "-",
                 status = any ? DevActive : DevNotInBuild,
             };
@@ -652,16 +652,16 @@ namespace GarisKomando.EditorTools
                 probeLog += $"{label}: {(v2 >= 1000 ? "PROBE STARTS INSIDE THE ENVELOPE" : $"{n2} shot(s), {v2} outside the envelope")}; ";
             }
             ZWorld.FortGunDeviation = saved;
-            bool on = getInt("oz_fortgun_sim", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool on = getInt("oz_fortgun_sim", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             bool ok = shots >= 1 && first > 0 && (g.Destroyed || g.Health < hp0) && violations == 0;
             return new Deviation
             {
                 id = "DV7", change = "Fort gun (the big gun on the fort roof is a real weapon)",
-                zod = "forts have no weapon of their own (bfort.cpp); their guns are the cannons on the 4 turret spots",
+                zod = "forts have no weapon of their own; their guns are the cannons on the 4 turret spots",
                 gariskomando = $"each owned fort fires the Zod HOWITZER's shell from its centre: radius {ZObject.FortGunRange(u)} px (howitzer {u.attack_radius} + {ZObject.FortGunRangeBonusPx}: our own addition), damage {u.Damage}, splash {u.attack_damage_radius + ZObject.FortGunSplashBonusPx} px (howitzer {u.attack_damage_radius} + {ZObject.FortGunSplashBonusPx}), shell {u.attack_missile_speed} px/s, every {u.attack_speed:0.##} s; nearest enemy unit, {ZObject.FortGunLay} s lay on a new target; committed {ZObject.FortGunCommitLead:0.#} s before each shot (no aim-then-abort): it then fires at that target, or at its last spot inside the envelope when it died or left; min range {ZObject.FortGunMinEdgePx} px from the fort's walls (never shells units hugging the fort or its gate: 16 px scatter + 40 px splash stay off the walls), no fire into the rear arc +-{ZObject.FortGunRearDeg} deg (the fort flag stands behind the turret); no crew (no snipe / capture), not targetable, stops only when the fort dies",
                 measured = $"L02 blue fort (no turret cannon) vs a red grunt 162 px away: first shot at {(first < 0 ? "none" : first.ToString("F2") + " s")}, {shots} shot(s) in 12 s, grunt {(g.Destroyed ? "killed" : $"hp {g.Health}/{hp0}")}; " +
                            $"envelope probes, 12 s each, only the fort armed: {probeLog}(0 outside required)",
-                toggle = $"PlayerPrefs oz_fortgun_sim = {(on ? "1 (on, default)" : "0 (off)")}; off in 'Zod exact' (oz_zod_exact = 1) and in this parity report's measurements",
+                toggle = $"PlayerPrefs oz_fortgun_sim = {(on ? "1 (on, default)" : "0 (off)")}; off in 'Classic mode' and in this parity report's measurements",
                 status = !ok ? DevCheck : on ? DevActive : DevActive + " (off by pref)",
             };
         }
@@ -669,12 +669,12 @@ namespace GarisKomando.EditorTools
         static Deviation DevOrders() => new Deviation
         {
             id = "DV16", change = "A human player's direct order (enter, attack, grenade pickup, repair, fort entry) always wins over automatic behaviour",
-            zod = "attack-to diversions hijack enter / pickup orders (zobject.cpp:3285-3339 via :2561/:2645), missile dodges interrupt any order (:3657-3714), " +
-                  "a path that ends next to the target silently drops the order (:2516/:2633)",
+            zod = "attack-to diversions hijack enter / pickup orders, missile dodges interrupt any order, " +
+                  "a path that ends next to the target silently drops the order",
             gariskomando = "enter / pickup / repair / fort orders from the player are never attack-moves (PlayerInput.BuildWaypoint) and aim at the object's centre; no dodge " +
                     "during them; a new order drops the old target at once and clears the pathing layer's pending actions; stuck / watchdog re-path instead of " +
                     "dropping; a minion that gave up rejoins the squad's order; the leader never queues behind its own minion; a path ending short walks on to the centre; " +
-                    "no teammate auto-grabs a vehicle another squad was ordered into; an enemy squad member is a valid click target. CPU orders keep Zod's rules",
+                    "no teammate auto-grabs a vehicle another squad was ordered into; an enemy squad member is a valid click target. CPU orders keep base rules",
             measured = "Play: GarisKomando.OrderCheck (work/records/order_check.md): enter / attack / pickup under fire + EXIT CREW by real mouse click",
             toggle = $"ZWorld.OrderPriorityDeviation = {(ZWorld.OrderPriorityDeviation ? "true (default)" : "false")} (code switch)",
             status = ZWorld.OrderPriorityDeviation ? DevActive : DevCheck,
@@ -683,9 +683,9 @@ namespace GarisKomando.EditorTools
         static Deviation DevQueue() => new Deviation
         {
             id = "DV21", change = "Production queue is first in, first out (up to 5) with a REPEAT toggle per factory / fort",
-            zod = "a queued unit goes to the FRONT (built next, LIFO) and the last entry repeats forever (zbuilding.cpp:146-168, 477-506)",
+            zod = "a queued unit goes to the FRONT (built next, LIFO) and the last entry repeats forever ",
             gariskomando = "click a unit tile while building = add it to the END of the queue; right-click a tile = remove its last queued copy; click a queue chip = remove it; " +
-                    "REPEAT on (default, Zod's auto-production) keeps building the last unit when the queue is empty, REPEAT off = the factory goes idle; " +
+                    "REPEAT on (default, base auto-production) keeps building the last unit when the queue is empty, REPEAT off = the factory goes idle; " +
                     "a captured factory starts with REPEAT on. The CPU only starts production (never queues), so its behaviour is unchanged",
             measured = "Rules suite row 'DV21 FIFO' (queue jeep,crane,gatling; output grunt,jeep,crane,gatling x3; idle after REPEAT off) + Play proof with 4 queued units",
             toggle = $"ZWorld.FifoQueueDeviation = {(ZWorld.FifoQueueDeviation ? "true (default)" : "false")} (code switch)",
@@ -702,18 +702,18 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV10", change = "The game stops after the win (production, CPU and player orders; the winners stand and cheer)",
-                zod = "ProcessEndGame (zserver.cpp:277-300) only sets game_on = false (the end check); objects, factories and bots keep running until the map resets 10 s later",
+                zod = "ProcessEndGame  only sets game_on = false (the end check); objects, factories and bots keep running until the map resets 10 s later",
                 gariskomando = "at the game over every factory / fort stops (queue cleared), the CPU bots stop, every unit halts and disengages (no idle auto-grab of vehicles, flags, crates), no production can start, PlayerInput takes no orders; routine and combat voice lines stay muted (GarisKomandoVictory.MutesVoice); post-game only",
                 measured = on.overAt < 0 ? "no game over reached (CHECK)"
-                    : $"L02, red units marching on the blue fort, the blue fort killed at 3 s: game over at {on.overAt:F2} s; 2 s later {on.moving} red unit(s) moving (Zod rule: {zod.moving}); "
-                      + $"in the 90 s after it {on.built} unit(s) built (Zod rule: {zod.built}), {on.producing} building(s) still producing (Zod rule: {zod.producing})",
+                    : $"L02, red units marching on the blue fort, the blue fort killed at 3 s: game over at {on.overAt:F2} s; 2 s later {on.moving} red unit(s) moving (base rule: {zod.moving}); "
+                      + $"in the 90 s after it {on.built} unit(s) built (base rule: {zod.built}), {on.producing} building(s) still producing (base rule: {zod.producing})",
                 toggle = $"ZWorld.EndFreezeDeviation = {(saved ? "true (default)" : "false")} (code switch; nothing before the game over depends on it)",
                 status = ok ? DevActive : DevCheck,
             };
         }
 
         /// <summary>L02 with a CPU bot on blue, red human: the first sim time a red / blue unit takes an automatic capture waypoint
-        /// (a flag, an empty vehicle / cannon, a crate), with the hold and Zod exact (the same seed).</summary>
+        /// (a flag, an empty vehicle / cannon, a crate), with the hold and Classic mode (the same seed).</summary>
         static Deviation DevStartHold(Func<string, int, int> getInt)
         {
             bool saved = ZWorld.CalmStartDeviation;
@@ -724,9 +724,9 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV69", change = "Calm start: the player's units start nothing by themselves for the first 20 s of play (orders work at once; the CPU is not held)",
-                zod = "idle units walk to flags, empty vehicles and crates in range from the first passive check (zobject.cpp CheckPassiveEngage)",
+                zod = "idle units walk to flags, empty vehicles and crates in range from the first passive check (CheckPassiveEngage)",
                 gariskomando = $"on a human team, until {ZWorld.CalmStartSec:F0} s of sim time (the sim starts when the briefing hands over the camera), no idle unit takes a flag / vehicle / cannon / crate waypoint or walks off after an enemy (idle agro, squad help calls); units in range still shoot from where they stand; factory units made meanwhile wait too; explicit orders are not held; CPU teams unchanged",
-                measured = $"L02, CPU blue: first red auto-capture {T(on.red)} (Zod rule: {T(zod.red)}), first blue {T(on.blue)} (Zod rule: {T(zod.blue)})",
+                measured = $"L02, CPU blue: first red auto-capture {T(on.red)} (base rule: {T(zod.red)}), first blue {T(on.blue)} (base rule: {T(zod.blue)})",
                 toggle = $"ZWorld.CalmStartDeviation = {(saved ? "true (default)" : "false")} (code switch)",
                 status = ok ? DevActive : DevCheck,
             };
@@ -752,10 +752,10 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV71", change = "The CPU builds Lasers sometimes",
-                zod = "the bot builds the first of medium, light, jeep, pyro, tough, sniper, tough, psycho its producer can make (zbot.cpp:20-27, :1372-1432): never a Laser",
+                zod = "the bot builds the first of medium, light, jeep, pyro, tough, sniper, tough, psycho its producer can make: never a Laser",
                 gariskomando = $"a CPU producer that can make Lasers builds a Laser squad in place of Zod's pick: a robot factory its 2nd unit and then every {ZBot.LASER_EVERY}rd, a fort the first {ZBot.LASER_RUN_FORT} of every {ZBot.LASER_EVERY_FORT} units (its Electrobots not counted); a fort claimed for the Electrobot (DV46) finishes the unit it is building first; a counter per building, no random draw",
                 measured = seq,
-                toggle = "ZWorld.BotLaserDeviation (code switch; ZGame: on, off in Zod exact; headless default off)",
+                toggle = "ZWorld.BotLaserDeviation (code switch; ZGame: on, off in Classic mode; headless default off)",
                 status = ok ? DevActive : DevCheck,
             };
         }
@@ -781,10 +781,10 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV72", change = "The CPU's Electrobot leaves with another unit of his team",
-                zod = "no Electrobot in Z; the bot pairs every idle unit with its own nearest target, one unit per target (zbot.cpp:222-414), so a squad of one walks alone",
+                zod = "no Electrobot in the base game; the bot pairs every idle unit with its own nearest target, one unit per target, so a squad of one walks alone",
                 gariskomando = $"Normal CPU: the idle Electrobot is left out of the wave and takes the target (flag, fort, attack) of the nearest unit ordered in the same round within {ZBot.ELB_JOIN_PX} px; else the nearest idle armed unit that near gets its order now and he goes with it; alone only after {ZBot.ELB_WAIT:F0} s without company",
                 measured = $"L02, CPU blue, an Electrobot at the blue fort door: escorted {escorted}, alone {alone}; {line}",
-                toggle = "ZWorld.ElectrobotEscortDeviation (code switch; ZGame: on with the CPU Electrobot, off in Zod exact; headless default off)",
+                toggle = "ZWorld.ElectrobotEscortDeviation (code switch; ZGame: on with the CPU Electrobot, off in Classic mode; headless default off)",
                 status = escorted == 1 && alone == 0 ? DevActive : DevCheck,
             };
         }
@@ -811,10 +811,10 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV73", change = "Hard: every fort starts with a missile cannon on the east tower of its door row",
-                zod = "a fort's tower guns are the map's own cannons on its 4 turret spots (bfort.cpp:534-548); no difficulty levels",
+                zod = "a fort's tower guns are the map's own cannons on its 4 turret spots; no difficulty levels",
                 gariskomando = "HARD, human vs CPU: one missile cannon (Zod's unit, not ejectable) on the east tower of the door row of each owned fort (the front, where its units come out; the right tower in the game camera); a map cannon on that spot is created as the missile cannon instead. Easy, Medium, bot matches: the map's cannons",
                 measured = string.Join(" | ", got),
-                toggle = "ZWorld.FortDoorGunDeviation (code switch; ZGame: on for Hard in human vs CPU, off in Zod exact; headless default off)",
+                toggle = "ZWorld.FortDoorGunDeviation (code switch; ZGame: on for Hard in human vs CPU, off in Classic mode; headless default off)",
                 status = ok ? DevActive : DevCheck,
             };
         }
@@ -852,18 +852,18 @@ namespace GarisKomando.EditorTools
                 bool sent = w.SendWaypoints(Team.Red, crane, order) && crane.Waypoints.Count == 1;
                 double t0 = w.Time, tr = -1;
                 Until(w, 90, e => { if (e.type == ZEventType.Revived && e.objId == b.Id) { tr = w.Time; return true; } return false; });
-                got = $"L02, a {b.Type} in a zone blue holds, destroyed: red crane may rebuild it {ruin} (Zod rule {zodRuin}), blue crane {own} (Zod {zodOwn}); a destroyed bridge {br} (Zod {zodBr}); a destroyed fort {fortRuin}; the same building only damaged, red crane {damaged}; " +
-                      $"red crane order accepted {sent} (Zod rule {zodOrder}), " + (tr < 0 ? "not rebuilt in 90 s" : $"rebuilt after {tr - t0:F1} s, {b.Health}/{b.MaxHealth}, owner {b.Owner}");
+                got = $"L02, a {b.Type} in a zone blue holds, destroyed: red crane may rebuild it {ruin} (base rule {zodRuin}), blue crane {own} (Zod {zodOwn}); a destroyed bridge {br} (Zod {zodBr}); a destroyed fort {fortRuin}; the same building only damaged, red crane {damaged}; " +
+                      $"red crane order accepted {sent} (base rule {zodOrder}), " + (tr < 0 ? "not rebuilt in 90 s" : $"rebuilt after {tr - t0:F1} s, {b.Health}/{b.MaxHealth}, owner {b.Owner}");
                 ok = ruin && own && br && !fortRuin && !damaged && !zodRuin && zodOwn && !zodOrder && sent && tr > 0 && b.Health == b.MaxHealth && b.Owner == Team.Blue;
             }
             finally { ZWorld.CraneAnyRuinDeviation = was; ZWorld.EndFreezeDeviation = ef; ZWorld.FortGunDeviation = fg; }
             return new Deviation
             {
                 id = "DV74", change = "A crane rebuilds any destroyed building or bridge, whoever owns the zone",
-                zod = "a crane may rebuild a destroyed building only when its owner is neutral or the crane's team (zobject.cpp:4494-4504; cursor zplayer.cpp:2219); a fort never",
+                zod = "a crane may rebuild a destroyed building only when its owner is neutral or the crane's team (cursor simulation); a fort never",
                 gariskomando = "every destroyed building that is not a fort and every destroyed bridge is a crane target for every team (repair cursor, order); the rebuilt building belongs to its zone's owner as before; forts are never rebuilt; mending a damaged standing building stays own / neutral. The CPU's cranes follow the same rule but only pick bridges and ruins of an own or neutral zone",
                 measured = got,
-                toggle = "ZWorld.CraneAnyRuinDeviation (code switch; ZGame: on, off in Zod exact; headless default off)",
+                toggle = "ZWorld.CraneAnyRuinDeviation (code switch; ZGame: on, off in Classic mode; headless default off)",
                 status = ok ? DevActive : DevCheck,
             };
         }
@@ -917,10 +917,10 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV77", change = "A vehicle fires out of its repair bay on its whole way in and out",
-                zod = "no line of sight rule: a vehicle on its way into the repair station fires at anything in range; while it is repaired it is not in the world (deleted, a fresh copy 5 s later, brepair.cpp:487-563)",
+                zod = "no line of sight rule: a vehicle on its way into the repair station fires at anything in range; while it is repaired it is not in the world (deleted, a fresh copy 5 s later)",
                 gariskomando = "a direct shot needs a clear line (DV23) and the station's own walls stood in it; DV62 left the station out of that line only while the vehicle stood on the pad or drove off it. Now the station is left out from the moment the vehicle drives in until it is out again (drive in, on the pad, drive off): it picks targets in range and fires the whole time, exactly as it would standing outside. The repair itself, its 5 s and the heal ticks are untouched (ZSight.ExemptOf)",
                 measured = got,
-                toggle = "ZWorld.RepairBayFireDeviation (code switch; ZGame: on, off in Zod exact; headless default off; needs DV62 and DV23)",
+                toggle = "ZWorld.RepairBayFireDeviation (code switch; ZGame: on, off in Classic mode; headless default off; needs DV62 and DV23)",
                 status = ok ? DevActive : DevCheck,
             };
         }
@@ -961,18 +961,18 @@ namespace GarisKomando.EditorTools
             {
                 ZWorld.RiflePairDeviation = false; var off = RiflePairProbe("grunt"); var offPsycho = RiflePairProbe("psycho");
                 ZWorld.RiflePairDeviation = true; var on = RiflePairProbe("grunt"); var onPsycho = RiflePairProbe("psycho");
-                got = $"L02 open ground, two fresh grunt squads without grenades standing {RiflePairProbePx} px apart, {RiflePairFights} seeds: one squad dead after {on[0]:F1} s with {on[1]:F0} hits landed (Zod rule {off[0]:F1} s, {off[1]:F0} hits" +
-                      (off[2] > 0 ? $", {off[2]:0} not over at {RiflePairProbeMaxT:0} s" : "") + $"); control, a grunt squad against a psycho squad: {onPsycho[0]:F2} s, {onPsycho[1]:F0} hits (Zod rule {offPsycho[0]:F2} s, {offPsycho[1]:F0} hits)";
+                got = $"L02 open ground, two fresh grunt squads without grenades standing {RiflePairProbePx} px apart, {RiflePairFights} seeds: one squad dead after {on[0]:F1} s with {on[1]:F0} hits landed (base rule {off[0]:F1} s, {off[1]:F0} hits" +
+                      (off[2] > 0 ? $", {off[2]:0} not over at {RiflePairProbeMaxT:0} s" : "") + $"); control, a grunt squad against a psycho squad: {onPsycho[0]:F2} s, {onPsycho[1]:F0} hits (base rule {offPsycho[0]:F2} s, {offPsycho[1]:F0} hits)";
                 ok = pair > zodDmg && on[2] == 0 && on[0] >= 6 && on[0] <= 14 && off[0] > 4 * on[0] && Math.Abs(onPsycho[0] - offPsycho[0]) < 1e-9 && Math.Abs(onPsycho[1] - offPsycho[1]) < 1e-9;
             }
             finally { ZWorld.RiflePairDeviation = was; }
             return new Deviation
             {
                 id = "DV78", change = "Rifle pairs: a grunt's rifle hit on a grunt removes more, so a grunt mirror fight ends",
-                zod = $"a bullet that hits removes the attacker's attack_damage whatever the target is (zobject.cpp:2187-2199): a grunt's rifle takes {zodDmg} of a grunt's {hp} HP ({Math.Ceiling((double)hp / zodDmg):0} hits), so two grunt squads without grenades fire at each other for about two minutes",
+                zod = $"a bullet that hits removes the attacker's attack_damage whatever the target is: a grunt's rifle takes {zodDmg} of a grunt's {hp} HP ({Math.Ceiling((double)hp / zodDmg):0} hits), so two grunt squads without grenades fire at each other for about two minutes",
                 gariskomando = $"for the pairs of ZWorld.RiflePair a robot's bullet that hits a robot removes the pair's own value: grunt on grunt {pair} HP ({Math.Ceiling((double)hp / Math.Max(1, pair)):0} hits fell a grunt). Only that hit's damage changes: Zod's hit roll, cooldown, range and target choice are kept; grenades are thrown as before while a squad has any; a grunt's rifle on every other robot, vehicle, cannon and driver, every other weapon on a grunt, and the fort's roof defender (DV41, both ways) keep Zod's damage (Sim/ZObject.RiflePair.cs)",
                 measured = got,
-                toggle = "ZWorld.RiflePairDeviation (code switch; ZGame: on, off in Zod exact; headless default off); values ZWorld.RiflePair; counted fights: menu GarisKomando/Deviations/Count Grunt Mirror Fights",
+                toggle = "ZWorld.RiflePairDeviation (code switch; ZGame: on, off in Classic mode; headless default off); values ZWorld.RiflePair; counted fights: menu GarisKomando/Deviations/Count Grunt Mirror Fights",
                 status = ok ? DevActive : DevCheck,
             };
         }
@@ -980,7 +980,7 @@ namespace GarisKomando.EditorTools
         // ------------------------------------------------------------------ DV79 unmanned stop: a vehicle with nobody inside never moves
         /// <summary>L02 without the map's units, one red vehicle per world on open ground (tile 47,30), ordered 11 tiles down (patrol: on a
         /// patrol over the same stretch). At loseAt s its driver is removed in one step with no shooter (ZObject.DamageDriverHealth: the
-        /// server pass of zserver.cpp:1808-1874 does not run for it). Returns: 1 = it was moving at that step; the largest change of its
+        /// server pass of simulation does not run for it). Returns: 1 = it was moving at that step; the largest change of its
         /// position in the 6 s after it (hundredths of a px, rounded up); 1 = an order, a speed, a target or a patrol was left at the end;
         /// and with reenter: 1 = a red grunt got in afterwards and the vehicle drove at least 16 px on a new order within 3 s.</summary>
         static int[] UnmannedProbe(string type, double loseAt, bool patrol, bool reenter)
@@ -1050,12 +1050,12 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV79", change = "Unmanned stop: a vehicle with nobody inside stops in the step it loses its driver and never moves, turns or fires",
-                zod = "the hit that kills the driver clears the drivers and sets the null team; 'disengage, clear waypoints, and stop movement' are 'done at the server level' (zobject.cpp:334-359): ZServer::UpdateObjectDriverHealth after every object has run (zserver.cpp:1808-1874), and only while the shooter still has an attack object (zserver.cpp:1212); an ejected vehicle is cleared in the eject handler (zserver_events.cpp:631-731)",
-                gariskomando = "the step that removes the last driver also stops the vehicle (speed zero; waypoints, path, patrol / hold record, queued pathing actions and a heavy tank's loaded second barrel dropped; its target goes in the same tick, in Zod's server pass or its own tick). While nobody is inside, its tick ends before the patrol, waypoint and fire steps, " +
+                zod = "the hit that kills the driver clears the drivers and sets the null team; 'disengage, clear waypoints, and stop movement' are 'done at the server level' : ZServer::UpdateObjectDriverHealth after every object has run, and only while the shooter still has an attack object; an ejected vehicle is cleared in the eject handler ",
+                gariskomando = "the step that removes the last driver also stops the vehicle (speed zero; waypoints, path, patrol / hold record, queued pathing actions and a heavy tank's loaded second barrel dropped; its target goes in the same tick, in base server pass or its own tick). While nobody is inside, its tick ends before the patrol, waypoint and fire steps, " +
                         "so a move handed to it afterwards (the next patrol leg of DV68, the bridge queue's drive-off of DV8) is dropped and never driven, and the bridge queue lets go of it at once: it stands on a deck like any parked hull. It can be entered as before and is a normal vehicle from the tick a robot is inside. " +
                         "View: the drawn vehicle stands where it is drawn from that frame (no catch-up drive, no pivot onto its sim spot), wheels and tracks stop (Sim/ZObject.Unmanned.cs, View/VehicleSlip.cs Hold)",
                 measured = got,
-                toggle = "ZWorld.UnmannedStopDeviation (code switch; ZGame: on at every start, Zod exact included; headless default off)",
+                toggle = "ZWorld.UnmannedStopDeviation (code switch; ZGame: on at every start, Classic mode included; headless default off)",
                 status = ok ? DevActive : DevCheck,
             };
         }
@@ -1111,12 +1111,12 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV76", change = "Vehicles first: a vehicle on an order is never held by robots of its own team",
-                zod = "no unit collision: units pass through each other, only idle units are nudged apart (ScuffleUnits, zserver.cpp:974-1041), so a vehicle is never held up by its own infantry",
+                zod = "no unit collision: units pass through each other, only idle units are nudged apart (ScuffleUnits), so a vehicle is never held up by its own infantry",
                 gariskomando = $"under the spacing layer (DV6) a vehicle inside a crowd of its own robots side-stepped, queued and stood. Now the robots of its team in the strip ahead of it ({ZPathing.YieldAheadPx:0} px) step aside at Zod's running speed (x1.8), " +
                         "and the vehicle never waits for them: a robot that has no room, or is not out of the way in time, is driven through at full speed, pushed out sideways where there is room and never hurt (the run-over rule DV65 stays for enemies only). " +
                         "A standing vehicle is not moved by robots of its own team either, and in a one-lane gap they are no lane traffic for it. Enemy units, other vehicles, buildings and terrain block as before; bridge decks keep their queue (DV8) (Sim/ZYield.cs)",
                 measured = got,
-                toggle = "ZPathing.VehicleFirst (code switch; ZGame: on at every start, off in Zod exact)",
+                toggle = "ZPathing.VehicleFirst (code switch; ZGame: on at every start, off in Classic mode)",
                 status = ok ? DevActive : DevCheck,
             };
         }
@@ -1149,7 +1149,7 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV70", change = "CPU idle sweep: every 7 min the CPU sends squads it forgot by its factories / fort to attack the enemy fort",
-                zod = "zbot.cpp only orders units its own plan picks; units it never picks stand by the factory until attacked",
+                zod = "simulation only orders units its own plan picks; units it never picks stand by the factory until attacked",
                 gariskomando = $"at 7:00, 14:00, 21:00 ... each CPU team's squads / vehicles with no order or target, not fighting, guarding or defending, moved < 3 m in the last {ZWorld.IdleSweepStillSec:F0} s and within 20 m of its factory / fort are counted; with {ZWorld.IdleSweepMinCount}+ of them each gets one attack-move to the enemy fort; human teams never",
                 measured = $"L02, CPU blue, 3 idle blue grunt squads by the blue fort: {log}; {ordered} of 3 had the order at the check, the farthest walked {moved:F0} m by 140 s (probe check moved to 2:00; the game checks at 7:00, 14:00, ...)",
                 toggle = $"ZWorld.IdleSweepDeviation = {(ZWorld.IdleSweepDeviation ? "true (default)" : "false")} (code switch)",
@@ -1161,7 +1161,7 @@ namespace GarisKomando.EditorTools
         /// rests and on one that stood as long with the rest held off (GarisKomandoRestCount.Probe: headless, flat map).</summary>
         static Deviation DevIdleRest(Func<string, int, int> getInt)
         {
-            bool exactMode = getInt("oz_zod_exact", 0) == 1;
+            bool exactMode = getInt(ZConst.ClassicRulesKey, 0) == 1;
             string measured = "not measured in this build"; bool ok = true;
 #if !GARISKOMANDO_HARNESS
             var (rest, fresh, n) = GarisKomandoRestCount.Probe("psycho", "light", 20);
@@ -1171,11 +1171,11 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV75", change = "Idle rest: the crew of a long-idle tank opens the hatch and rests in it; a resting driver is easier to snipe",
-                zod = "no such rule: the lid opens only when the tank engages a target that can snipe (4 of 5 times, zvehicle.cpp:198-207) and closes 0-1.4 s after it lets go (zvehicle.cpp:209-240); a tank can be sniped only while the lid is open (zvehicle.cpp:178-186); one attack_snipe_chance per hit (zobject.cpp:2190)",
+                zod = "no such rule: the lid opens only when the tank engages a target that can snipe (4 of 5 times) and closes 0-1.4 s after it lets go; a tank can be sniped only while the lid is open; one attack_snipe_chance per hit ",
                 gariskomando = $"a crewed light / medium / heavy tank with no order, no move, no target and no hit for {ZWorld.IdleRestSeconds:0} s (each vehicle adds its own 0-{ZWorld.IdleRestSpreadSeconds:0} s) opens its hatch and the driver rests head and shoulders out; while he rests he can be sniped and the snipe chance of that hit is x{ZWorld.RestSnipeFactor:0.0} (at most {ZWorld.RestSnipeCap:0.0}); an order shuts the hatch at once, an enemy in sight {ZWorld.IdleRestWakeSeconds:0.0} s later, a hit {ZWorld.IdleRestHitWakeSeconds:0.0} s later; the crane shows its resting driver only (never sniped, as in Zod); veteran crews never rest; both teams, CPU vehicles included",
                 measured = measured,
-                toggle = $"the DC2 switch: PlayerPrefs oz_zod_exact = {(exactMode ? "1 (Zod exact: no rest)" : "0 (GarisKomando, default)")}; values ZWorld.IdleRestSeconds / IdleRestWakeSeconds / IdleRestHitWakeSeconds / RestSnipeFactor (code)",
-                status = (ok ? DevActive : DevCheck) + (exactMode ? " (Zod exact mode selected)" : ""),
+                toggle = $"the DC2 switch: PlayerPrefs ClassicRulesKey = {(exactMode ? "1 (Classic mode: no rest)" : "0 (GarisKomando, default)")}; values ZWorld.IdleRestSeconds / IdleRestWakeSeconds / IdleRestHitWakeSeconds / RestSnipeFactor (code)",
+                status = (ok ? DevActive : DevCheck) + (exactMode ? " (Classic mode mode selected)" : ""),
             };
         }
 
@@ -1229,7 +1229,7 @@ namespace GarisKomando.EditorTools
 
         // ------------------------------------------------------------------ DV9 vehicle duel manoeuvres (vehicle_combat_v1)
         /// <summary>Heavy vs heavy on L02 open ground (tile 49,38), attack orders both ways, every other unit removed: once with DV9
-        /// (share of shots fired on the move, manoeuvres and their commit times) and once Zod exact (the same seed).</summary>
+        /// (share of shots fired on the move, manoeuvres and their commit times) and once Classic mode (the same seed).</summary>
         static (int shots, int moving, int mans, double minCommit, int shortEnds, int dodges, double end, string winner) DuelProbe(bool on)
         {
             bool saved = ZWorld.DuelDeviation; ZWorld.DuelDeviation = on;
@@ -1282,16 +1282,16 @@ namespace GarisKomando.EditorTools
         static Deviation DevDuel(Func<string, int, int> getInt)
         {
             var on = DuelProbe(true); var off = DuelProbe(false);
-            bool pref = getInt("oz_duel_sim", 1) == 1 && getInt("oz_zod_exact", 0) == 0;
+            bool pref = getInt("oz_duel_sim", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
             string P(int a, int b) => b == 0 ? "-" : $"{100.0 * a / b:0}%";
             bool ok = on.mans > 0 && on.shots > 0 && on.moving * 10 >= on.shots * 8 && on.minCommit >= ZDuel.CommitMin - 1e-6;
             return new Deviation
             {
                 id = "DV9", change = "Vehicle duels: tanks, mech and jeep manoeuvre while they fire at a vehicle / cannon in range",
-                zod = "vehicles already fire on the move and keep firing while they dodge (only robots disengage, zobject.cpp:3519-3520, :1615); the missile's target dodges (DodgeMissile :3657-3714, kept); but an ATTACK / AGRO waypoint whose target is in range stops dead and stands (StopMove + Engage, :2356-2362, :2296-2302)",
+                zod = "vehicles already fire on the move and keep firing while they dodge (only robots disengage); the missile's target dodges (DodgeMissile); but an ATTACK / AGRO waypoint whose target is in range stops dead and stands (StopMove + Engage)",
                 gariskomando = $"jeep / light / medium / heavy vs a vehicle or cannon, ATTACK or AGRO only (never a MOVE order, robots, APC, crane, Mobile Missile): committed manoeuvres of {ZDuel.CommitMin:0.#}-{ZDuel.CommitMax:0.#} s (arc at attack radius - {ZDuel.Margin("heavy")} px (heavy) / {ZDuel.Margin("jeep")} px (jeep, light), flank dash, short reverse, spiral in), steered every {ZDuel.AimInterval} s along swept, passable, lane-free, in-range headings; Zod's own movement, speeds, damage, cooldown, lead and scatter; own seeded stream (ZWorld.DuelRng)",
-                measured = $"L02 heavy vs heavy, seed 1: DV9 {P(on.moving, on.shots)} of {on.shots} shots fired on the move, {on.mans} manoeuvres, shortest completed commit {on.minCommit:0.00} s, {on.shortEnds} cut short, {on.dodges} Zod dodges, {on.winner} won at {on.end:0.0} s; Zod exact {P(off.moving, off.shots)} of {off.shots} shots on the move (dodges only), {off.dodges} dodges, {off.winner} won at {off.end:0.0} s",
-                toggle = $"PlayerPrefs oz_duel_sim = {(getInt("oz_duel_sim", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Vehicle Duel Manoeuvres; off in 'Zod exact' (oz_zod_exact = 1) and in this parity report's measurements",
+                measured = $"L02 heavy vs heavy, seed 1: DV9 {P(on.moving, on.shots)} of {on.shots} shots fired on the move, {on.mans} manoeuvres, shortest completed commit {on.minCommit:0.00} s, {on.shortEnds} cut short, {on.dodges} Zod dodges, {on.winner} won at {on.end:0.0} s; Classic mode {P(off.moving, off.shots)} of {off.shots} shots on the move (dodges only), {off.dodges} dodges, {off.winner} won at {off.end:0.0} s",
+                toggle = $"PlayerPrefs oz_duel_sim = {(getInt("oz_duel_sim", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Vehicle Duel Manoeuvres; off in 'Classic mode' and in this parity report's measurements",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }
@@ -1340,7 +1340,7 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV8", change = "Bridge queue (one lane per deck, robots wade)",
-                zod = "no rule: units drive through each other on a deck (research 7.4, bbridge.cpp:168-190: 2-tile deck between impassable rails); robots follow Zod's A* (road 1/(1.689+0.5), water 1/0.7 weights), which prefers bridge roads",
+                zod = "no rule: units drive through each other on a deck (research 7.4, simulation: 2-tile deck between impassable rails); robots follow Zod's A* (road 1/(1.689+0.5), water 1/0.7 weights), which prefers bridge roads",
                 gariskomando = $"a deck is one lane: one direction at a time; units ask for it 5.5 tiles out; behind traffic going their own way (nobody waiting at the other end) vehicles wait in line at the bridge (no bay trip away and back), else they wait in bays BESIDE the road (3.5+ tiles off the approach, never further back than needed), longest wait first, up to {ZPathing.MaxConvoy} per turn while the other end has waited < {ZPathing.ConvoyGrace:0} s; " +
                         $"robots never queue: over a busy deck they wade unless it is clearly faster (x{ZPathing.RobotBridgeAdvantage} + 3 tiles, time-weighted A*), a robot refused at a deck wades at once, wading keeps right; squads cross the deck single file and re-form; queued {ZPathing.VehicleReplanAfter:0} s = another way if not slower, {ZPathing.BridgeGiveUpAfter:0} s = nearest reachable spot; speeds and Zod's paths otherwise unchanged; last resort: a unit in a dead jam (no 2 px in {ZPathing.GhostAfter:0} s, off decks) passes through for {ZPathing.GhostTime} s",
                 measured = $"L02 bridge (51,58): jeep N->S {F(jeepT)}, heavy S->N {F(heavyT)}, both on the deck together {together} ticks; grunt squad (3) off-axis N->S {F(squadT)}, {waded}/{robots.Count} robots waded" +
@@ -1368,7 +1368,7 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV6", change = "Sim-side pathing layer (nobody stuck, no overlap, DC5)",
-                zod = "a squad stands stacked on one pixel (zserver.cpp:623-657), units may overlap, no stuck recovery",
+                zod = "a squad stands stacked on one pixel, units may overlap, no stuck recovery",
                 gariskomando = type == null ? "not imported: spacing is view-side only (UnitView separation)" : "GarisKomando.Sim.ZPathing: sim-side spacing, stuck guard, chokepoint queueing, unreachable orders resolved to the nearest reachable tile; vehicles and robots of one team: DV76",
                 measured = type == null ? "GarisKomando.Sim.ZPathing not in this build" : state,
                 toggle = type == null ? "-" : "ZPathing.Enabled (per world) / ZPathing.DefaultEnabled",
@@ -1446,7 +1446,7 @@ namespace GarisKomando.EditorTools
             bool on = PlayerPrefs.GetInt("oz_duel_sim", 1) != 1;
             PlayerPrefs.SetInt("oz_duel_sim", on ? 1 : 0); PlayerPrefs.Save();
             Debug.Log($"GarisKomando vehicle duels (deviation DV9) from the next Play: {(on ? "ON: tanks, mech and jeep manoeuvre and fire against vehicles / cannons in range" : "OFF: Zod's attacker stops and fires")}" +
-                      (PlayerPrefs.GetInt("oz_zod_exact", 0) == 1 ? " (still off while 'Zod exact' oz_zod_exact = 1)" : ""));
+                      (PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 1 ? " (still off while 'Classic mode' is on)" : ""));
         }
 
         [MenuItem(DuelMenu, true)]
@@ -1459,25 +1459,25 @@ namespace GarisKomando.EditorTools
         {
             bool on = PlayerPrefs.GetInt(ZGame.HeadStartPref, 1) != 1;
             PlayerPrefs.SetInt(ZGame.HeadStartPref, on ? 1 : 0); PlayerPrefs.Save();
-            Debug.Log($"GarisKomando head start (deviation DV3): {(on ? "ON: the player gets " + string.Join(", ", ZGame.HeadStartTypes) + " on L02 from the next Play" : "OFF: L02 starts with the Zod map's units only")}");
+            Debug.Log($"GarisKomando head start (deviation DV3): {(on ? "ON: the player gets " + string.Join(", ", ZGame.HeadStartTypes) + " on L02 from the next Play" : "OFF: L02 starts with the base map's units only")}");
         }
 
         [MenuItem(HeadStartMenu, true)]
         static bool ToggleHeadStartCheck() { Menu.SetChecked(HeadStartMenu, PlayerPrefs.GetInt(ZGame.HeadStartPref, 1) == 1); return true; }
 
-        /// <summary>The snipe package's "Zod exact" switch (its README step 6): PlayerPrefs oz_zod_exact, read by ZGame at every start.</summary>
-        const string ZodExactMenu = "GarisKomando/Deviations/Zod Exact Driver Sniping (oz_zod_exact)";
+        /// <summary>The snipe package's "Classic mode" switch (its README step 6): PlayerPrefs ClassicRulesKey, read by ZGame at every start.</summary>
+        const string ZodExactMenu = "GarisKomando/Deviations/base Exact Driver Sniping (ClassicRulesKey)";
 
         [MenuItem(ZodExactMenu)]
         static void ToggleZodExact()
         {
-            bool exact = PlayerPrefs.GetInt("oz_zod_exact", 0) != 1;
-            PlayerPrefs.SetInt("oz_zod_exact", exact ? 1 : 0); PlayerPrefs.Save();
-            Debug.Log($"GarisKomando driver sniping (deviation DV2) from the next Play: {(exact ? "Zod exact (driver hits = the attacker's damage)" : "GarisKomando (driver-hit floor, snipers x3, open-seat snipe chance)")}");
+            bool exact = PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) != 1;
+            PlayerPrefs.SetInt(ZConst.ClassicRulesKey, exact ? 1 : 0); PlayerPrefs.Save();
+            Debug.Log($"GarisKomando driver sniping (deviation DV2) from the next Play: {(exact ? "Classic mode (driver hits = the attacker's damage)" : "GarisKomando (driver-hit floor, snipers x3, open-seat snipe chance)")}");
         }
 
         [MenuItem(ZodExactMenu, true)]
-        static bool ToggleZodExactCheck() { Menu.SetChecked(ZodExactMenu, PlayerPrefs.GetInt("oz_zod_exact", 0) == 1); return true; }
+        static bool ToggleZodExactCheck() { Menu.SetChecked(ZodExactMenu, PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 1); return true; }
 #endif
     }
 }

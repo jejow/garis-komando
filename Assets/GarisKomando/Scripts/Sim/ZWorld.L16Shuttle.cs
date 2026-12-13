@@ -30,7 +30,7 @@ namespace GarisKomando.Sim
     /// The army searchlight the view puts beside the ship (View/OzFieldSearchlight.cs) is NOT in the rules: it closes no tile and
     /// has no map item (a small prop of the view, as the level's lamp posts are); <see cref="L16ShuttleSearchlightTile"/> only
     /// names the tile it stands on, for the checks (open ground, no road, no exit lane).
-    /// No random draw, no clock. Switch like the other deviations: the game sets it at every start (off in 'Zod exact': the hut
+    /// No random draw, no clock. Switch like the other deviations: the game sets it at every start (off in 'Classic mode': the hut
     /// stands there again and the view hides the ship); headless default on.
     /// </summary>
     public sealed partial class ZWorld

@@ -54,7 +54,7 @@ namespace GarisKomando.EditorTools
             if (EditorApplication.isPlaying || EditorApplication.isCompiling) { Debug.LogWarning("[Garis Komando Soak] stop Play / wait for the compile first"); return "busy"; }
             if (Array.IndexOf(PlayerSettings.GetScriptingDefineSymbols(UnityEditor.Build.NamedBuildTarget.Standalone).Split(';'), "OZ_RELEASE") >= 0)
             { Debug.LogError("[Garis Komando Soak] OZ_RELEASE is in the project's Standalone scripting defines: the soak runner would be compiled out. Remove it (the release build adds it by itself)"); return "OZ_RELEASE define"; }
-            if (Process.GetProcessesByName("GarisKomando").Length > 0 && !EditorUtility.DisplayDialog("GarisKomando soak", "An GarisKomando.exe is running. One heavy job at a time: close it first?", "Build anyway", "Cancel")) return "cancelled";
+            if (Process.GetProcessesByName("GarisKomando").Length > 0 && !EditorUtility.DisplayDialog("GarisKomando soak", "A GarisKomando.exe is running. One heavy job at a time: close it first?", "Build anyway", "Cancel")) return "cancelled";
             UnityEditor.SceneManagement.EditorSceneManager.SaveOpenScenes(); AssetDatabase.SaveAssets();
             string dir = Path.Combine(Root, "builds", "soak_" + DateTime.Now.ToString("yyyyMMdd_HHmm"));
             if (Directory.Exists(dir)) dir += "_" + DateTime.Now.ToString("ss");

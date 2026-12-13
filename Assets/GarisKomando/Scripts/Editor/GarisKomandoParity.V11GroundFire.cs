@@ -163,12 +163,12 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV117", change = "Burning ground hurts an enemy who stays in it: a little every second, never nothing",
-                zod = "the Pyro's flame hits its target only (rpyro.cpp, zobject.cpp:2187-2199); there is no burning ground in the rules",
+                zod = "the Pyro's flame hits its target only; there is no burning ground in the rules",
                 gariskomando = "Sim/ZWorld.GroundFire.cs: every Pyro shot (hit or miss, also a hatch driver's) lights a patch at what it aims at (28 px, burns 7 s after its last shot, never on water, never moves); " +
                         "a robot on foot or a crewed vehicle of the OTHER team standing in one loses 16 HP (robot) / 8 HP (vehicle) after each whole second inside; never the patch's own team, guns, buildings, " +
                         "map items or roof defenders; no random draw. View: unchanged (the drawn patches are lit at the same shots)",
                 measured = measured,
-                toggle = "ZWorld.GroundFireDeviation: on in the game, off in 'Zod exact' (View/ZGame.cs); off by default headless, in the parity rows and in the counted checks",
+                toggle = "ZWorld.GroundFireDeviation: on in the game, off in 'Classic mode' (View/ZGame.cs); off by default headless, in the parity rows and in the counted checks",
                 status = pass ? DevActive : DevCheck,
             };
         }

@@ -8,12 +8,12 @@ using Object = UnityEngine.Object;
 namespace GarisKomando
 {
     /// <summary>
-    /// dotted circle in the owner's colour (ZObject::RenderAttackRadius, zobject.cpp:702-777, called for the whole selection in
-    /// zplayer.cpp:2167-2171): 10 dots per quadrant (PI/20 apart) at attack_radius + 3 px round the unit centre, 2 x 2 px,
-    /// crawling PI/20 rad per second of game time (zobject.cpp:1032-1045), and a dot that falls inside another selected unit's
-    /// radius is not drawn (WithinAttackRadiusOf, zobject.cpp:877-885), so a group draws one outline.
+    /// dotted circle in the owner's colour (ZObject::RenderAttackRadius, called for the whole selection in
+    /// simulation): 10 dots per quadrant (PI/20 apart) at attack_radius + 3 px round the unit centre, 2 x 2 px,
+    /// crawling PI/20 rad per second of game time, and a dot that falls inside another selected unit's
+    /// radius is not drawn (WithinAttackRadiusOf), so a group draws one outline.
     /// unit type for a group (units of one type standing together share one ring at their middle, a type spread over the map
-    /// gets one ring per cluster); radius = the sim's own AttackRadius (so an APC uses its crew's, zobject.cpp:182 / vapc.cpp);
+    /// gets one ring per cluster); radius = the sim's own AttackRadius (so an APC uses its crew's / simulation);
     /// dots lie ON the ground (each dot's height is sampled from ZGame.GroundY: terrain, bridge decks), lifted 12 cm and drawn
     /// with GarisKomando/Overlay (depth-tested so units cover them, polygon offset, no depth write): no z-fighting, no clipping into
     /// slopes. One pooled dynamic mesh per ring (13-vertex feathered dots), no allocations per frame, nothing when idle.
@@ -35,18 +35,18 @@ namespace GarisKomando
         public float holdTime = 1.5f, fadeTime = 0.55f, dropFade = 0.2f;
 
         [Header("Dots")]
-        [Tooltip("Zod: 40 dots on every ring (zobject.cpp:712-713); GarisKomando keeps ~this spacing (m) so a big ring does not read sparse")] public float dotSpacing = 1.25f;
+        [Tooltip("Approximate spacing between dots on the ring, in metres.")] public float dotSpacing = 1.25f;
         public int minDots = 40, maxDots = 160;
         [Tooltip("dot size (m) at 40 m camera distance; grows with the camera distance within zoomScale")] public float dotLength = 0.46f, dotWidth = 0.2f;
         public Vector2 zoomScale = new Vector2(0.8f, 2.6f);
         [Tooltip("above the sampled ground (m): clear of the terrain, still under the units' feet")] public float lift = 0.12f;
         [Tooltip("HDR gain of the dot colour (bloom)")] public float glow = 1.7f;
         [Range(0f, 1f)] public float alpha = 0.95f;
-        [Tooltip("Zod crawl: PI/20 rad = 9 deg per second (zobject.cpp:1040)")] public float crawlDegPerSec = 9f;
+        [Tooltip("Rotation speed in degrees per second. The default is 9.")] public float crawlDegPerSec = 9f;
 
         [Header("Grouping")]
         [Tooltip("units of one type (and range) closer than this (m) to a ring's middle share it")] public float mergeDistance = 5f;
-        [Tooltip("Zod WithinAttackRadiusOf: dots inside another ring of the SAME type are hidden (one outline per group); rings of other types stay whole so every type's range reads")]
+        [Tooltip("Hide dots inside overlapping rings of the same type. Different types keep separate outlines.")]
         public bool unionSameType = true;
 
         const int V = 13, T = 18;                                      // feathered dot: centre + 6 inner + 6 outer, 18 triangles
@@ -179,7 +179,7 @@ namespace GarisKomando
             rings.Clear();
             foreach (var o in sel)
             {
-                if (o == null || o.Destroyed || o.AttackRadius <= 0) continue;                                // zobject.cpp:716: no radius, no ring (crane, empty APC)
+                if (o == null || o.Destroyed || o.AttackRadius <= 0) continue;                                // simulation: no radius, no ring (crane, empty APC)
                 // a gun (own or not) gets this very ring, as every unit: one ring for all (the gun being placed: Placement)
                 var p = game.Views.TryGetValue(o.Id, out var v) && v ? v.transform.position : game.CenterWorld(o, false); p.y = 0f;
                 Ring best = null; float bd = mergeDistance * mergeDistance;
@@ -203,7 +203,7 @@ namespace GarisKomando
         void Begin(Ring n, string type, Team team, int radiusPx, float now)
         {
             n.type = type; n.team = team; n.radiusPx = radiusPx;
-            n.radius = (radiusPx + 3) / 8f;                                                                    // zobject.cpp:739-740 (attack_radius + 3) px, 8 px = 1 m
+            n.radius = (radiusPx + 3) / 8f;                                                                    // simulation (attack_radius + 3) px, 8 px = 1 m
             n.units.Clear();
             n.t0 = now; n.dropAt = -1f; n.hR = -1f; n.live = false;
             n.held = false;                                                                                    // 1.4 range_rings_option: a pooled ring starts unheld
@@ -326,7 +326,7 @@ namespace GarisKomando
             r.mesh.RecalculateBounds();
         }
 
-        /// <summary>Zod WithinAttackRadiusOf (zobject.cpp:877-885), limited to rings of the same type and team.</summary>
+        /// <summary>Zod WithinAttackRadiusOf, limited to rings of the same type and team.</summary>
         bool Covered(Ring self, Vector3 p)
         {
             foreach (var o in rings)

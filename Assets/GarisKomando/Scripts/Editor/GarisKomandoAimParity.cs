@@ -9,9 +9,9 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// combatview parity row: Zod has no turn-before-fire. zobject.cpp:2102-2213 (ProcessAttackDamage) never reads a
-    /// direction; the turret / robot direction is a client-side snap (zvehicle.cpp:140-153, vlight.cpp:119-126,
-    /// cgatling.cpp:193-197, zcannon.cpp:30-43, zrobot.cpp:139-143). So the GarisKomando sim must fire on the very tick it engages
+    /// combatview parity row: Zod has no turn-before-fire. simulation (ProcessAttackDamage) never reads a
+    /// direction; the turret / robot direction is a client-side snap (
+    /// simulation). So the GarisKomando sim must fire on the very tick it engages
     /// (cooldown permitting) for every weapon, and the view (UnitAim) pre-aims and holds only the visual shot. This check
     /// runs the headless sim for every armed unit type against a target placed BEHIND it and writes
     /// </summary>
@@ -21,8 +21,8 @@ namespace GarisKomando.EditorTools
         public static string RunAim()
         {
             var rows = new List<Row>();
-            bool toughPrep = ZWorld.ToughPrepareDeviation; ZWorld.ToughPrepareDeviation = false;   // weapons_v2 DV11: the Zod rows run Zod exact
-            bool heavyPair = ZWorld.HeavyPairDeviation; ZWorld.HeavyPairDeviation = false;         // vehicles_nb_v1 DV30: the Zod rows run Zod exact
+            bool toughPrep = ZWorld.ToughPrepareDeviation; ZWorld.ToughPrepareDeviation = false;   // weapons_v2 DV11: the Zod rows run Classic mode
+            bool heavyPair = ZWorld.HeavyPairDeviation; ZWorld.HeavyPairDeviation = false;         // vehicles_nb_v1 DV30: the Zod rows run Classic mode
             bool cfKnock = ZWorld.KnockHoldDeviation, cfRocket = ZWorld.RocketSpeedDeviation; ZWorld.KnockHoldDeviation = ZWorld.RocketSpeedDeviation = false;
             bool fom = ZWorld.FireOnMoveDeviation; ZWorld.FireOnMoveDeviation = false;
             try { AimTests(rows); } finally { ZWorld.ToughPrepareDeviation = toughPrep; ZWorld.HeavyPairDeviation = heavyPair; ZWorld.KnockHoldDeviation = cfKnock; ZWorld.RocketSpeedDeviation = cfRocket; ZWorld.FireOnMoveDeviation = fom; }

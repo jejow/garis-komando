@@ -66,14 +66,14 @@ namespace GarisKomando.EditorTools
         const string WrecksMenu = "GarisKomando/Deviations/L17 Harbour Wrecks Block Tiles (oz_l17_wrecks)";
 
         /// <summary>DV39: the L17 harbour wrecks are sim objects whose tiles robots path round until they are destroyed.
-        /// PlayerPrefs oz_l17_wrecks (1 = on, default); off in 'Zod exact' (oz_zod_exact = 1). Takes effect at the next Play.</summary>
+        /// PlayerPrefs oz_l17_wrecks (1 = on, default); off in 'Classic mode'. Takes effect at the next Play.</summary>
         [MenuItem(WrecksMenu)]
         static void ToggleWrecks()
         {
             bool on = PlayerPrefs.GetInt("oz_l17_wrecks", 1) != 1;
             PlayerPrefs.SetInt("oz_l17_wrecks", on ? 1 : 0); PlayerPrefs.Save();
             Debug.Log($"GarisKomando L17 harbour wrecks (deviation DV39) from the next Play: {(on ? "ON: 3 wrecks in the harbour block their tiles until destroyed" : "OFF: Zod's open harbour, no harbour wreck drawn")}" +
-                      (PlayerPrefs.GetInt("oz_zod_exact", 0) == 1 ? " (still off while 'Zod exact' oz_zod_exact = 1)" : ""));
+                      (PlayerPrefs.GetInt(global::GarisKomando.Sim.ZConst.ClassicRulesKey, 0) == 1 ? " (still off while 'Classic mode' is on)" : ""));
         }
 
         [MenuItem(WrecksMenu, true)]

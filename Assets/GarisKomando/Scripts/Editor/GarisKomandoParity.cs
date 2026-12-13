@@ -10,7 +10,7 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// Z parity suite (plan/04 section 5b), movement part: runs the Zod simulation headless on the real maps and measures
+    /// Z parity suite (plan/04 section 5b), movement part: runs the baseline simulation headless on the real maps and measures
     /// </summary>
     public static partial class GarisKomandoParity
     {
@@ -24,7 +24,7 @@ namespace GarisKomando.EditorTools
         public static string Run()
         {
             var rows = new List<Row>();
-            bool snipeDeviation = ZWorld.SnipeDeviation; ZWorld.SnipeDeviation = false;   // DC2: the parity report measures Zod exact
+            bool snipeDeviation = ZWorld.SnipeDeviation; ZWorld.SnipeDeviation = false;   // DC2: the parity report measures Classic mode
             bool fortGun = ZWorld.FortGunDeviation; ZWorld.FortGunDeviation = false;     // DV7: forts have no weapon in Zod
             bool duelDev = ZWorld.DuelDeviation; ZWorld.DuelDeviation = false;           // DV9: Zod's attacker stops to fire
             bool vetDev = ZWorld.VeteranDeviation; ZWorld.VeteranDeviation = false;       // veterancy_v1 DV12: Zod has no ranks
@@ -34,8 +34,8 @@ namespace GarisKomando.EditorTools
             bool nbMortar = ZWorld.FortMortarDeviation, nbReach = ZWorld.BuildingReachDeviation, nbExposed = ZWorld.ExposedDriverDeviation,
                  nbApproach = ZWorld.ApproachDeviation, nbChip = ZWorld.ArmourChipDeviation;   // combat_nb_v1 DV25-DV29: the Zod rows measure Zod
             ZWorld.FortMortarDeviation = ZWorld.BuildingReachDeviation = ZWorld.ExposedDriverDeviation = ZWorld.ApproachDeviation = ZWorld.ArmourChipDeviation = false;
-            bool heavyPair = ZWorld.HeavyPairDeviation, craneGun = ZWorld.CraneGunDeviation; ZWorld.HeavyPairDeviation = false; ZWorld.CraneGunDeviation = false;   // vehicles_nb_v1 DV30 / DV31: Zod exact
-            bool bnRush = ZWorld.FortRushDeviation, bnBoard = ZWorld.BoardNearestDeviation, bnParked = ZWorld.ParkedPathDeviation, bnCarPark = ZWorld.CarParkBotDeviation;   // boarding_nb_v1 DV34-DV37: Zod exact
+            bool heavyPair = ZWorld.HeavyPairDeviation, craneGun = ZWorld.CraneGunDeviation; ZWorld.HeavyPairDeviation = false; ZWorld.CraneGunDeviation = false;   // vehicles_nb_v1 DV30 / DV31: Classic mode
+            bool bnRush = ZWorld.FortRushDeviation, bnBoard = ZWorld.BoardNearestDeviation, bnParked = ZWorld.ParkedPathDeviation, bnCarPark = ZWorld.CarParkBotDeviation;   // boarding_nb_v1 DV34-DV37: Classic mode
             ZWorld.FortRushDeviation = ZWorld.BoardNearestDeviation = ZWorld.ParkedPathDeviation = ZWorld.CarParkBotDeviation = false;
             bool fdDefender = ZWorld.FortDefenderDeviation; ZWorld.FortDefenderDeviation = false;   // fort_defender_v1 DV41: forts have no crew in Zod
             bool pcCommit = ZWorld.PathV3Deviation; ZWorld.PathV3Deviation = false;       // pathing_v3 DV44 + DV47: the Zod rows measure Zod movement
@@ -56,24 +56,24 @@ namespace GarisKomando.EditorTools
             bool ramFirst = ZWorld.BigTankRamFirstDeviation; ZWorld.BigTankRamFirstDeviation = false;   // 1.5 DV189 (kit ram_first)
             bool shuttleNearest = ZWorld.ShuttleNearestLandingDeviation; ZWorld.ShuttleNearestLandingDeviation = false;   // 1.5 DV190 (kit shuttle_nearest_landing)
             using var missileBuildTimeHold = ZWorld.MissileTurretBuildTimeOff();                     // 1.5 DV191 (kit missile_build_time): Zod's 182 s missile cannon in the Zod rows and the probes (a Play session leaves the switch on)
-            using var ramChainHold = ZWorld.RamChainOff();   // 1.5 DV195 (kit ram_chain_n24_n25): Zod's rules in the Zod rows and the probes
-            using var ramFightHold = ZWorld.RamFightOff();   // 1.5 DV196 (kit mammoth_ram_fight_n26c): Zod's rules in the Zod rows and the probes
-            using var l18RulesHold = ZWorld.L18RulesOff(); using var botBigHold = ZWorld.BotBigTanksOff();   // 1.5 DV197-DV200 (kit level18_rules): Zod's rules in the Zod rows and the probes
-            using var marchGrabHold = ZWorld.MarchGrabOff();   // 1.5 DV203 (kit march_grab_r3): Zod's rules in the Zod rows and the probes
-            using var craneLandEndHold = ZWorld.CraneLandEndOff();   // 1.5 DV206 (kit crane_deck_sound_r3): Zod's rules (the drive to the bridge's centre) in the Zod rows and the probes
-            using var fortGunAnswerHold = ZWorld.FortGunAnswerOff();   // 1.5 DV204 (kit fort_gun_target_r3): Zod's rules in the Zod rows and the probes
-            using var towerDrawnReachHold = ZWorld.TowerDrawnReachOff();   // 1.5 DV208 (kit tower_reach_dv208): Zod's rules in the Zod rows and the probes
+            using var ramChainHold = ZWorld.RamChainOff();   // 1.5 DV195 (kit ram_chain_n24_n25): base rules in the Zod rows and the probes
+            using var ramFightHold = ZWorld.RamFightOff();   // 1.5 DV196 (kit mammoth_ram_fight_n26c): base rules in the Zod rows and the probes
+            using var l18RulesHold = ZWorld.L18RulesOff(); using var botBigHold = ZWorld.BotBigTanksOff();   // 1.5 DV197-DV200 (kit level18_rules): base rules in the Zod rows and the probes
+            using var marchGrabHold = ZWorld.MarchGrabOff();   // 1.5 DV203 (kit march_grab_r3): base rules in the Zod rows and the probes
+            using var craneLandEndHold = ZWorld.CraneLandEndOff();   // 1.5 DV206 (kit crane_deck_sound_r3): base rules (the drive to the bridge's centre) in the Zod rows and the probes
+            using var fortGunAnswerHold = ZWorld.FortGunAnswerOff();   // 1.5 DV204 (kit fort_gun_target_r3): base rules in the Zod rows and the probes
+            using var towerDrawnReachHold = ZWorld.TowerDrawnReachOff();   // 1.5 DV208 (kit tower_reach_dv208): base rules in the Zod rows and the probes
             using var bridgeHealthHold = ZWorld.BridgeHealthOff();   // 1.5 DV207 (kit bridge_health_r3): Zod's 83333 bridge hit points in the Zod rows and the probes
             using var bridgeDeckAimHold = ZWorld.BridgeDeckAimOff();   // 1.5 DV210 (kit bridge_aim_further_r6): DV26's aim at a bridge (its nearest point) in the Zod rows and the probes
             using var bigTankUpHold = ZWorld.BigTankUpOff();   // 1.5 DV211 (kit bizon_mammoth_driver_up_r7): Zod's lid for the Mammoth and the Bizon in the Zod rows and the probes
             using var smallArmsHold = ZWorld.SmallArmsOff();   // 1.5 DV212 (kit small_arms_balance_r8): Zod's bullet damage in the Zod rows and the probes
-            using var l18ContainersHold = ZWorld.L18ContainersOff();   // 1.5 DV201 (kit level18_containers): Zod's rules in the Zod rows and the probes
-            using var lowPitsHold = ZWorld.LowPitsOff();   // 1.5 DV205 (kit pits_no_block_r3): Zod's rules (every impassable tile but lava a sight wall, as DV23 had it) in the Zod rows and the probes
+            using var l18ContainersHold = ZWorld.L18ContainersOff();   // 1.5 DV201 (kit level18_containers): base rules in the Zod rows and the probes
+            using var lowPitsHold = ZWorld.LowPitsOff();   // 1.5 DV205 (kit pits_no_block_r3): base rules (every impassable tile but lava a sight wall, as DV23 had it) in the Zod rows and the probes
             using var bigTankGroundHold = ZWorld.BigTankGroundOff();   // 1.5 DV192 / DV193 (kit sim_notes11): Zod's ground for every tank in the Zod rows and the probes
             bool rpPad = ZWorld.RepairInPlaceDeviation; ZWorld.RepairInPlaceDeviation = false;
             bool flagStepOff = ZWorld.FlagStepOffDeviation; ZWorld.FlagStepOffDeviation = false;   // 1.5 DV184: the Zod rows park a vehicle on the flag it took
             bool runOver = ZWorld.RunOverDeviation; ZWorld.RunOverDeviation = false;
-            bool unmannedStop = ZWorld.UnmannedStopDeviation; ZWorld.UnmannedStopDeviation = false;   // DV79: the Zod rows measure Zod's server-level stop alone (a Play session leaves the switch on)
+            bool unmannedStop = ZWorld.UnmannedStopDeviation; ZWorld.UnmannedStopDeviation = false;   // DV79: the Zod rows measure base server-level stop alone (a Play session leaves the switch on)
             bool driverFire = ZWorld.DriverFireDeviation; ZWorld.DriverFireDeviation = false;         // DV87: no hatch driver fires in the Zod rows (a Play session leaves the switch on); put back after the Deviations block
             using var strikeGroupsHold = ZWorld.StrikeGroupsOff();                                    // DV107: no strike groups in the Zod rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
             using var cpuShuttleHold = ZWorld.CpuShuttleOff();                                        // DV138: the computer flies no shuttle in the Zod rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
@@ -84,7 +84,7 @@ namespace GarisKomando.EditorTools
             using var bigCrashHold = ZWorld.ShuttleBigCrashOff();                                     // 1.3 item 7 DV154: the 1.2 rough landing (no big crash, no hit points lost) in the Zod rows and the probes (a Play session leaves the switch on)
             using var mtankAimHold = ZWorld.MTankAimOff();                                            // DV151: Zod's scatter for the medium tank (a Play session leaves the switch on)
             using var mtankHurryHold = ZWorld.MTankHurryOff();                                        // DV150: no medium tank hurry (a Play session leaves the switch on)
-            using var mtankHold = ZWorld.MTankOff();                                                  // DV145: Zod's build lists, no medium tank (a Play session leaves the switch on)
+            using var mtankHold = ZWorld.MTankOff();                                                  // DV145: base build lists, no medium tank (a Play session leaves the switch on)
             using var handGunHold = ZWorld.HandGunOff();                                              // DV146: no mech hand gun in the Zod rows (a Play session leaves the switch on)
             using var mechHpHold = ZWorld.MechHpOff(); using var mechMixHold = ZWorld.MechMixOff();   // DV147 / DV148: Zod's mech (6756 HP) and DV145's own computer rule in the Zod rows (a Play session leaves the switches on)
             using var gatlingBuffHold = ZWorld.GatlingBuffOff();                                     // DV170: Zod's gatling (120 px, 39 HP a hit) in the Zod rows and the probes (a Play session leaves the switch on)
@@ -168,7 +168,7 @@ namespace GarisKomando.EditorTools
             int pass = rows.Count(r => r.pass), fail = rows.Count - pass;
             sb.AppendLine("# GarisKomando Z-parity report");
             sb.AppendLine();
-            sb.AppendLine($"Generated {DateTime.Now:yyyy-MM-dd HH:mm} by `GarisKomando/Run Parity Report` (headless Zod sim, 100 Hz ticks). " +
+            sb.AppendLine($"Generated {DateTime.Now:yyyy-MM-dd HH:mm} by `GarisKomando/Run Parity Report` (headless base sim, 100 Hz ticks). " +
                           $"**{pass}/{rows.Count} PASS, {fail} FAIL**. Speeds in Zod px/s (16 px = 1 tile = 2 m); tolerance 2 %.");
             sb.AppendLine();
             // "| FAIL |" while the cells said **FAIL**), and the failing rows listed up front so nobody has to count them.
@@ -419,7 +419,7 @@ namespace GarisKomando.EditorTools
                 rows.Add(new Row { test = "splash: 1666 HP r40 at centre / at R/2 / own team / neutral debris 40 HP", expected = "1666 / 833 / 0 / 40",
                                    measured = $"{full} / {half} / {own} / {debris}", pass = full == 1666 && half == 833 && own == 0 && debris == 40 });
             }
-            // H0 round 2: splash rounding at awkward distances = Zod's float maths (zserver.cpp:1091-1098: float mag, float / int ratio,
+            // H0 round 2: splash rounding at awkward distances = Zod's float maths (float mag, float / int ratio,
             // then double). Fixed literals from IEEE single precision (x86-64 Zod); a double-precision ratio gives 400 / 679 / 99 / 800 / 400.
             {
                 var w = Legacy(9);
@@ -435,7 +435,7 @@ namespace GarisKomando.EditorTools
                 var zod = new[] { 399, 680, 100, 799, 399 };
                 rows.Add(new Row { test = "splash rounding like Zod's float maths: 1000 HP r50 at 30 / 16 / 45 / 10 px / (18,24)", expected = string.Join(" / ", zod),
                                    measured = string.Join(" / ", got), pass = got.SequenceEqual(zod),
-                                   note = "Zod: float mag / int radius = float, then 1.0 - ratio in double (zserver.cpp:1098); 18 of 50 distances differ by 1 HP if the ratio stays double" });
+                                   note = "Zod: float mag / int radius = float, then 1.0 - ratio in double; 18 of 50 distances differ by 1 HP if the ratio stays double" });
             }
             // tank lid opens ~80 % of engagements against snipe-capable units
             {
@@ -563,7 +563,7 @@ namespace GarisKomando.EditorTools
                 double expected = 14 * 1.8;
                 rows.Add(new Row { test = "running to a flag: speed x run_unit_speed, stamina drains", expected = $"{expected:F2} px/s, stamina < {stamina0:F2}",
                                    measured = $"{v:F2} px/s, stamina {g.Stamina:F2}", pass = Math.Abs(v - expected) <= expected * 0.02 && g.Stamina < stamina0,
-                                   note = $"seed {seed}; 1 in 5 attempts do not run (zobject.cpp:2095)" });
+                                   note = $"seed {seed}; 1 in 5 attempts do not run " });
                 return;
             }
             rows.Add(new Row { test = "running to a flag", expected = "runs", measured = "never ran in 10 seeds", pass = false });

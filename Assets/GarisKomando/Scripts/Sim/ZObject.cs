@@ -4,12 +4,10 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// A Zod object (zobject.cpp). Position = top-left pixel `loc` plus the sub-pixel carry `xover/yover`; every range test
-    /// uses the centre. Ported: movement (ProcessMoveWP/ProcessMove/SetVelocity/ReachedTarget :2696-3650), squads,
-    /// running, and combat: CheckPassiveEngage (:1603-1853), ProcessAttackDamage (:2102-2213, hitscan + snipe, missiles
-    /// with EstimateMissileTarget lead :1855-1983 and scatter, grenades from the leader's pool), Agro/Attack/Enter/Pickup/
-    /// Dodge waypoints (:2233-2694), CheckAttackTo attack-move (:3285-3339), DodgeMissile (:3657-3714), tank lids
-    /// (zvehicle.cpp:178-240), drivers (:334-359), explosive-only targets and destroyable barriers.
+    /// Positions use the top-left pixel plus fractional offsets. Range checks use the centre of the object.
+    /// The simulation handles group movement, orders, automatic targeting and evasion. Missile targeting
+    /// accounts for motion and scatter. Squad members share the leader's grenades. Vehicle checks include
+    /// the hatch and driver state. Some objects can only take explosive damage.
     /// </summary>
     public partial class ZObject
     {
@@ -29,9 +27,9 @@ namespace GarisKomando.Sim
         public double RealMoveSpeed;
 
         public int Health, MaxHealth;
-        public bool Destroyed => MaxHealth > 0 && Health <= 0;                     // zobject.cpp:283-286
+        public bool Destroyed => MaxHealth > 0 && Health <= 0;                     // simulation
 
-        // ---- weapon (zobject.cpp:179-190; APC from its crew, vapc.cpp:266-342)
+        // ---- weapon (APC from its crew)
         public int Damage, AttackRadius, DamageRadius, MissileSpeed;
         public double DamageChance, SnipeChance, AttackSpeed;
         public bool CanSnipe, CanBeSnipedFlag, HasLid, DamageIsMissile, HasExplosivesFlag;
@@ -44,13 +42,13 @@ namespace GarisKomando.Sim
         public int Grenades;
         public double LastFireHit = -100, LastMissileHit = -100;
 
-        // ---- drivers (zobject.h:209-213)
+        // ---- drivers
         public string DriverType = "grunt";
         public readonly List<int> Drivers = new List<int>();
         public bool Ejectable = true, JustLeftCannon;
         /// <summary>View/event only (no gameplay effect): the team that lost its driver in the last snipe. The sim sets the
-        /// owner to neutral inside DamageDriverHealth (zobject.cpp:346-350) before the Sniped event, while Zod's client still
-        /// had the old owner when it spawned the flying body (zplayer_events.cpp:1133).</summary>
+        /// owner to neutral inside DamageDriverHealth  before the Sniped event, while base client still
+        /// had the old owner when it spawned the flying body.</summary>
         public Team SnipedFrom = Team.Neutral;
 
         // ---- life cycle
@@ -62,7 +60,7 @@ namespace GarisKomando.Sim
         public readonly List<ZWaypoint> Waypoints = new List<ZWaypoint>();
         ZWaypoint lastWp = ZWaypoint.Cleared;
 
-        enum Stage { None, Attack, Return, GotoEntrance, EnterBuilding, ExitBuilding, Wait, Repairing, RepairLeave }   // + DV62 repair pad stages (ZObject.RepairBay.cs)   // agro + crane/repair/fort stages (zobject.h)
+        enum Stage { None, Attack, Return, GotoEntrance, EnterBuilding, ExitBuilding, Wait, Repairing, RepairLeave }   // + DV62 repair pad stages (ZObject.RepairBay.cs)   // agro + crane/repair/fort stages
         struct CurWp
         {
             public int x, y, sx, sy, adx, ady, pathFindingId; public bool gotPfResponse;
@@ -90,7 +88,7 @@ namespace GarisKomando.Sim
         public bool IsUnit => Kind == ZKind.Robot || Kind == ZKind.Vehicle || Kind == ZKind.Cannon;
         public bool IsMobile => Kind == ZKind.Robot || Kind == ZKind.Vehicle;
         public bool CanMove => (Kind == ZKind.Robot || Kind == ZKind.Vehicle) && MoveSpeed > 0;
-        public bool Selectable => ((Kind == ZKind.Robot && !IsMinion) || Kind == ZKind.Vehicle || Kind == ZKind.Cannon) && !IsFortDefender;   // zobject.cpp:888-894; fort_defender_v1 DV41: never the roof defender
+        public bool Selectable => ((Kind == ZKind.Robot && !IsMinion) || Kind == ZKind.Vehicle || Kind == ZKind.Cannon) && !IsFortDefender;   // simulation; fort_defender_v1 DV41: never the roof defender
         public bool IsMoving => !IsZ(Dx) || !IsZ(Dy);
         public double PosX => LocX + XOver;    // continuous top-left, for rendering
         public double PosY => LocY + YOver;
@@ -107,18 +105,18 @@ namespace GarisKomando.Sim
             World?.NbMoved(this);                                                      // 1.4 speed-up 5 (Sim/ZWorld.NeighbourGrid.cs): the neighbour grid follows the move
         }
 
-        public void InitRealMoveSpeed(ZMapData map) => RealMoveSpeed = MoveSpeed * map.TileWalkSpeed(CenterX, CenterY);   // :234-241
+        public void InitRealMoveSpeed(ZMapData map) => RealMoveSpeed = MoveSpeed * map.TileWalkSpeed(CenterX, CenterY);
 
         public bool Contains(int px, int py) => px >= LocX && py >= LocY && px < LocX + WidthPix && py < LocY + HeightPix;
-        /// <summary>UnderCursor (zobject.cpp:896-906): inclusive edges.</summary>
+        /// <summary>UnderCursor: inclusive edges.</summary>
         public bool UnderCursor(int px, int py) => px >= LocX && py >= LocY && px <= LocX + WidthPix && py <= LocY + HeightPix;
         public bool IntersectsObject(ZObject o) =>
             LocX < o.LocX + o.WidthPix && o.LocX < LocX + WidthPix && LocY < o.LocY + o.HeightPix && o.LocY < LocY + HeightPix;
 
         // ------------------------------------------------------------------ capabilities
-        public bool CanAttack() => Damage != 0 && !Destroyed;                                            // :4506-4509
-        public bool HasExplosives() => HasExplosivesFlag || Grenades > 0 || (Leader != null && Leader.Grenades > 0);   // :4511-4519
-        public bool CanAttackObject(ZObject o)                                                          // :4767-4777
+        public bool CanAttack() => Damage != 0 && !Destroyed;
+        public bool HasExplosives() => HasExplosivesFlag || Grenades > 0 || (Leader != null && Leader.Grenades > 0);
+        public bool CanAttackObject(ZObject o)
         {
             if (o == null || !CanAttack() || o.Destroyed || Owner == o.Owner) return false;
             if (RamFireBarred(o)) return false;   // 1.5 DV188 (kit ram_polish): Sim/ZObject.RamPolish.cs: no fire at the ram / crush target, none from a doomed vehicle
@@ -126,27 +124,27 @@ namespace GarisKomando.Sim
             if (!HasExplosives() && o.AttackedByExplosives && !PyroBurnsNow(o)) return false;   // DV113: a Pyro on the player's Ctrl order burns a building or bridge (ZObject.PyroForceBurn.cs)
             return true;
         }
-        public bool CanBeEntered() => Owner == Team.Neutral && !Destroyed && (Kind == ZKind.Vehicle || Kind == ZKind.Cannon) && !IsShuttle && !RamDoomed;   // :4723-4730; DV118 (K256f): never a shuttle: nobody walks into an empty one by himself, only an order puts a squad in (CanTakePassengers, Sim/ZWorld.ShuttleEmpty.cs)
-        public bool CanPickupGrenades() => Kind == ZKind.Robot && Type != "tough" && Type != ZElectro.Type && !IsEvilZod && Grenades <= 0;   // zrobot.h:16, rtough.h:20; electrobot_v1 DV45: his zap, never grenades
-        public bool CanEjectDrivers() => (Kind == ZKind.Vehicle && Type == "apc") || (Kind == ZKind.Cannon && Ejectable);   // vapc.cpp:261, zcannon.cpp:51
+        public bool CanBeEntered() => Owner == Team.Neutral && !Destroyed && (Kind == ZKind.Vehicle || Kind == ZKind.Cannon) && !IsShuttle && !RamDoomed;   // DV118 (K256f): never a shuttle: nobody walks into an empty one by himself, only an order puts a squad in (CanTakePassengers, Sim/ZWorld.ShuttleEmpty.cs)
+        public bool CanPickupGrenades() => Kind == ZKind.Robot && Type != "tough" && Type != ZElectro.Type && !IsEvilZod && Grenades <= 0;   // Electro units use their own attack and never take grenades.
+        public bool CanEjectDrivers() => (Kind == ZKind.Vehicle && Type == "apc") || (Kind == ZKind.Cannon && Ejectable);   // simulation, simulation
         public bool CanBeSniped()
         {
-            if (Kind == ZKind.Cannon) return CanBeSnipedFlag && Drivers.Count > 0 && Ejectable;           // zcannon.cpp:46-49
+            if (Kind == ZKind.Cannon) return CanBeSnipedFlag && Drivers.Count > 0 && Ejectable;           // simulation
             if (CraneDriverExposed) return true;                                                           // DV141: the crane's driver up in the cab hatch (DV31) can be sniped, never while the crane works (Sim/ZObject.CraneSnipe.cs; Zod: never)
             if (ApcDriverExposed) return true;                                                             // DV143: the APC's lone driver up in the roof hatch (DV87 part C) can be sniped (Sim/ZObject.ApcSnipe.cs; Zod: never)
-            if (Kind == ZKind.Vehicle) return HasLid ? CanBeSnipedFlag && (LidOpen || Resting) && Drivers.Count > 0 : CanBeSnipedFlag && Drivers.Count > 0;   // DV75 idle rest (DC2): + the crew resting in the open hatch (Zod: the lid only, zvehicle.cpp:178-186)
+            if (Kind == ZKind.Vehicle) return HasLid ? CanBeSnipedFlag && (LidOpen || Resting) && Drivers.Count > 0 : CanBeSnipedFlag && Drivers.Count > 0;   // DV75 idle rest (DC2): + the crew resting in the open hatch (Zod: the lid only)
             return false;                                                                                  // robots never
         }
         public bool CausesImpassAtCoord(int x, int y)
         {
             int tx = LocX / 16, ty = LocY / 16;
-            if (Type == "rock") ty += 2;                                                                   // orock.cpp:675
+            if (Type == "rock") ty += 2;                                                                   // simulation
             if (Type == ZWorld.WreckType) return ZWorld.WreckCausesImpassAt(this, x, y);                // l17_details_v1 DV39: any tile of a wreck's footprint
             if (Type == ZWorld.DetailPropType) return ZWorld.DetailPropCausesImpassAt(this, x, y);
             return (x >> 4) == tx && (y >> 4) == ty;
         }
 
-        /// <summary>APC weapon from its crew (vapc.cpp:266-342): crew robot's stats, damage x crew size, Tough = missiles.</summary>
+        /// <summary>APC weapon from its crew: crew robot's stats, damage x crew size, Tough = missiles.</summary>
         public void ResetDamageInfo()
         {
             if (!(Kind == ZKind.Vehicle && Type == "apc")) return;
@@ -158,7 +156,7 @@ namespace GarisKomando.Sim
             AttackRadius = u.attack_radius; Damage = u.Damage; DamageChance = ZWorld.HitChanceOf(crew, u); AttackSpeed = ZWorld.ReloadOf(crew, u);   // 1.2: a sniper crew gets the sniper balance (Sim/ZWorld.SniperBalance.cs)
             DamageRadius = u.attack_damage_radius; MissileSpeed = ZWorld.RocketSpeed(crew, u.attack_missile_speed);   // DV52: a Tough crew's rockets like the Tough's
             if (crew == "tough") { HasExplosivesFlag = true; DamageIsMissile = true; }
-            Damage *= CrewFirepower;                                                       // Zod: x driver_info.size() (vapc.cpp:341); DV15: x robots aboard with that weapon
+            Damage *= CrewFirepower;                                                       // Zod: x driver_info.size() ; DV15: x robots aboard with that weapon
         }
 
         // ------------------------------------------------------------------ server tick
@@ -168,10 +166,10 @@ namespace GarisKomando.Sim
             lastProcessTime = time;
             UpdatedWaypoints = UpdatedVelocity = UpdatedAttackObjectHealth = UpdatedAttackObjectDriverHealth = false;
             EnteredTargetId = DeleteGrenadeBoxId = DestroyFortId = EnteredRepairId = -1;
-            if (DoAutoRepair && time >= NextAutoRepairTime) { DoAutoRepair = false; World.AutoRepair(this); }   // :4235-4257
+            if (DoAutoRepair && time >= NextAutoRepairTime) { DoAutoRepair = false; World.AutoRepair(this); }
             ProcessRunStamina(dt);
             if (Destroyed) return;
-            if (Kind == ZKind.Building) { ProcessBuilding(time); return; }                                    // BuildUnit / RepairUnit (:1456-1462)
+            if (Kind == ZKind.Building) { ProcessBuilding(time); return; }                                    // BuildUnit / RepairUnit
             if (IsFortDefender) { FortDefenderManStep(time); return; }                                        // fort_defender_v1 DV41: no orders, no pathing, fires from his ring
             if (IsShuttle && ShuttleStep(time, dt)) return;                                               // DV118: the playable shuttle flies by its own plan, no weapon (Sim/ZWorld.Shuttle.cs)
             RestStep(time);                                                                                    // DV75 idle rest (DC2): a long-idle crew rests in the open hatch (ZObject.IdleRest.cs)
@@ -241,8 +239,8 @@ namespace GarisKomando.Sim
                 int wtx = wp.x, wty = wp.y; World.LavaOwnSpot(this, wp, ref wtx, ref wty);
                 SetTarget(wtx, wty);
                 if (stoppable) StartPath(); else SetVelocity();
-                foreach (var f in World.Flags)                                             // run for flags (:2729-2747)
-                    if (Dist(f.LocX, f.LocY, wp.x, wp.y) <= 32) { CaptureRun(wp.x, wp.y); break; }   // DV54: a capture runs (ZObject.AiCombat.cs)   // parity P9: Zod DistanceFromCoords measures from the flag's loc (top-left), zobject.cpp:908-916
+                foreach (var f in World.Flags)                                             // run for flags
+                    if (Dist(f.LocX, f.LocY, wp.x, wp.y) <= 32) { CaptureRun(wp.x, wp.y); break; }   // DV54: a capture runs (ZObject.AiCombat.cs)   // parity P9: Zod DistanceFromCoords measures from the flag's loc (top-left), simulation
             }
             if (CheckAttackTo(wp)) return;
             if (stoppable && GrabOnTheWay(wp)) return;                                  // DV84: a flag / an empty vehicle right beside the way of a plain move (ZObject.GrabCertain.cs)
@@ -273,7 +271,7 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        /// <summary>zobject.cpp:4779-4799 (called by the world one tick after the request, like the path thread)</summary>
+        /// <summary>simulation (called by the world one tick after the request, like the path thread)</summary>
         internal void PostPathFindingResult(int id, List<(int x, int y)> pts)
         {
             if (id != cur.pathFindingId || id == 0) return;
@@ -296,7 +294,6 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        /// <summary>zobject.cpp:3716-3747</summary>
         bool DoAttackImpassableAtCoords(int x, int y)
         {
             if (!HasExplosives()) return false;
@@ -404,7 +401,7 @@ namespace GarisKomando.Sim
             lastWp = ZWaypoint.Cleared;
         }
 
-        /// <summary>zobject.cpp:3354-3384: a force move, or a crane / repair / fort entry past its approach stage, can't be overwritten.</summary>
+        /// <summary>simulation: a force move, or a crane / repair / fort entry past its approach stage, can't be overwritten.</summary>
         public bool CanOverwriteWP()
         {
             if (Waypoints.Count == 0) return true;
@@ -419,7 +416,7 @@ namespace GarisKomando.Sim
         }
 
         // ------------------------------------------------------------------ waypoints: combat
-        /// <summary>zobject.cpp:3285-3339 attack-move: a random enemy unit within agro range gets an ATTACK waypoint in front.</summary>
+        /// <summary>simulation attack-move: a random enemy unit within agro range gets an ATTACK waypoint in front.</summary>
         bool CheckAttackTo(ZWaypoint wp)
         {
             if (!wp.attackTo || !CanOverwriteWP()) return false;
@@ -435,7 +432,6 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        /// <summary>zobject.cpp:2233-2328</summary>
         void ProcessAgroWP(double dt, bool isNew)
         {
             var wp = Waypoints[0];
@@ -464,7 +460,6 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>zobject.cpp:2330-2479</summary>
         void ProcessAttackWP(double dt, bool isNew)
         {
             var wp = Waypoints[0];
@@ -505,7 +500,7 @@ namespace GarisKomando.Sim
 
         void ClearCur() { var k = cur; cur = default; cur.agroX = k.agroX; cur.agroY = k.agroY; }
 
-        /// <summary>zobject.cpp:1985-2040 (called on the target): where the attacker should walk to.</summary>
+        /// <summary>simulation (called on the target): where the attacker should walk to.</summary>
         public bool NearestAttackLoc(int sx, int sy, out int ex, out int ey, int aaRadius, bool isRobot)
         {
             var pf = World.Path;
@@ -527,7 +522,6 @@ namespace GarisKomando.Sim
             return false;
         }
 
-        /// <summary>zobject.cpp:2481-2557</summary>
         void ProcessPickupWP(double dt, bool isNew)
         {
             var wp = Waypoints[0];
@@ -558,7 +552,6 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        /// <summary>zobject.cpp:2584-2667</summary>
         void ProcessEnterWP(double dt, bool isNew)
         {
             var wp = Waypoints[0];
@@ -576,7 +569,7 @@ namespace GarisKomando.Sim
             if (!NextPathPoint() && !RetryDirect(t)) KillWP();
         }
 
-        /// <summary>zobject.cpp:2669-2694: straight line, no path-finding, tries to run.</summary>
+        /// <summary>simulation: straight line, no path-finding, tries to run.</summary>
         void ProcessDodgeWP(double dt, bool isNew)
         {
             var wp = Waypoints[0];
@@ -625,7 +618,7 @@ namespace GarisKomando.Sim
             return false;
         }
 
-        /// <summary>zobject.cpp:3657-3714 (called on the missile's target)</summary>
+        /// <summary>simulation (called on the missile's target)</summary>
         public bool DodgeMissile(int tx, int ty, double timeTillExplode)
         {
             if (Stunned) return false;                                                 // electrobot_v1 DV45: stunned, before any rand() draw
@@ -646,8 +639,8 @@ namespace GarisKomando.Sim
             if (mDist <= 0) mDist = 1;
             int moveDist = fDist + World.Rng.Next(mDist);
             int k = World.Rng.Next(1000); if (k == 0) k = 1000;                          // quirk 11.3 kept, minus the divide by zero
-            double theta = (2 * 3.14159) * (1000.0 / k);                                // Zod's PI is 3.14159 (constants.h:46); vehicle_combat_v1 parity
-            int nx = (int)(CenterX + (moveDist * Math.Cos(theta))), ny = (int)(CenterY + (moveDist * Math.Sin(theta)));   // int nx = center_x + (move_dist * cos(theta)): Zod truncates the SUM (zobject.cpp:3680-3681)
+            double theta = (2 * 3.14159) * (1000.0 / k);                                // Zod's PI is 3.14159; vehicle_combat_v1 parity
+            int nx = (int)(CenterX + (moveDist * Math.Cos(theta))), ny = (int)(CenterY + (moveDist * Math.Sin(theta)));   // int nx = center_x + (move_dist * cos(theta)): Zod truncates the SUM
             if (Waypoints.Count > 0 && Waypoints[0].mode == WpMode.Dodge) { var w = Waypoints[0]; w.x = nx; w.y = ny; Waypoints[0] = w; }
             else Waypoints.Insert(0, new ZWaypoint { mode = WpMode.Dodge, refId = -1, x = nx, y = ny });
             return true;
@@ -674,7 +667,7 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        void SignalLidShouldOpen() { if (!HasLid) return; if (World.Rng.Next(5) == 0) return; if (HatchShutSpot(World.Time, true)) { if (ZWorld.HatchesHeld < int.MaxValue) ZWorld.HatchesHeld++; return; } LidOpen = true; }   // quirk 11.10: 80 %; a pending close is NOT cancelled (zvehicle.cpp:198-207); DV87: the roll is drawn all the same, but no lid opens on a bridge or in a door lane (ZObject.DriverFire.cs)
+        void SignalLidShouldOpen() { if (!HasLid) return; if (World.Rng.Next(5) == 0) return; if (HatchShutSpot(World.Time, true)) { if (ZWorld.HatchesHeld < int.MaxValue) ZWorld.HatchesHeld++; return; } LidOpen = true; }   // quirk 11.10: 80 %; a pending close is NOT cancelled; DV87: the roll is drawn all the same, but no lid opens on a bridge or in a door lane (ZObject.DriverFire.cs)
         void SignalLidShouldClose()
         {
             if (!HasLid) return;
@@ -682,7 +675,7 @@ namespace GarisKomando.Sim
         }
         void ProcessServerLid(double time) { if (doCloseLid && time >= nextCloseLidTime) { doCloseLid = false; LidOpen = false; } }
 
-        /// <summary>zobject.cpp:1603-1853, every 0.5 s</summary>
+        /// <summary>simulation, every 0.5 s</summary>
         void CheckPassiveEngage(double time, bool engageOnly = false) { if (time < nextPassiveCheck) return; int rp = ZRuleProf.Enter(ZRuleProf.Targets); CheckPassiveEngageCore(time, engageOnly); ZRuleProf.Exit(rp); }   // b109: rule tick timer per part, log only (Sim/ZRuleProf.cs)
         void CheckPassiveEngageCore(double time, bool engageOnly)                      // electrobot_v1 DV45: engageOnly = stunned (no new waypoint)
         {
@@ -751,7 +744,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>
-        /// Zod only picks a crate up in PICKUP_GRENADES_WP (zobject.cpp:2481-2557, ordered or idle auto-grab);
+        /// Zod only picks a crate up in PICKUP_GRENADES_WP (ordered or idle auto-grab);
         /// here a moving squad leader without grenades also takes a crate it walks across. Same pickup as the waypoint.</summary>
         void CheckWalkOverCrate()
         {
@@ -775,7 +768,6 @@ namespace GarisKomando.Sim
         double DistanceFrom(ZObject o) => Dist(CenterX, CenterY, o.CenterX, o.CenterY);
 
         // ------------------------------------------------------------------ firing
-        /// <summary>zobject.cpp:2102-2213</summary>
         void ProcessAttackDamage(double time, bool playerGiven)
         {
             HeavyPairStep(time);                                                                      // vehicles_nb_v1 DV30: the heavy's second barrel (ZObject.VehiclesNb.cs)
@@ -841,7 +833,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>zobject.cpp:1855-1983 intercept of a moving target (straight missile at missile_speed from the centre).</summary>
+        /// <summary>simulation intercept of a moving target (straight missile at missile_speed from the centre).</summary>
         bool EstimateMissileTarget(ZObject target, int missileSpeed, out int tx, out int ty)
         {
             tx = ty = 0;
@@ -871,7 +863,6 @@ namespace GarisKomando.Sim
         }
 
         // ------------------------------------------------------------------ damage
-        /// <summary>zobject.cpp:309-381</summary>
         public void SetHealth(int h)
         {
             bool was = Destroyed;
@@ -883,19 +874,19 @@ namespace GarisKomando.Sim
         {
             if (Health <= 0) return Health;
             SetHealth(Health - amount);
-            if (Kind == ZKind.Building) RecalcBuildTime();                                                 // every hit (:361-381)
+            if (Kind == ZKind.Building) RecalcBuildTime();                                                 // every hit
             return Health;
         }
         public int DamageDriverHealth(int amount)
         {
             if (Drivers.Count == 0 || Drivers[0] <= 0) return 0;
             Drivers[0] -= amount;
-            if (Drivers[0] <= 0) { SnipedFrom = Owner; Drivers.Clear(); ResetDamageInfo(); Owner = Team.Neutral; UnmannedStop(false, true); }   // DV79 unmanned stop: it stops in this very step; its target stays for this tick's server pass, which books what it hit itself and then drops it (ZObject.Unmanned.cs; Zod: at the server level, zobject.cpp:354-355)
+            if (Drivers[0] <= 0) { SnipedFrom = Owner; Drivers.Clear(); ResetDamageInfo(); Owner = Team.Neutral; UnmannedStop(false, true); }   // DV79 unmanned stop: it stops in this very step; its target stays for this tick's server pass, which books what it hit itself and then drops it (ZObject.Unmanned.cs; Zod: at the server level)
             return 1;
         }
 
         // ------------------------------------------------------------------ speed factors, running
-        public bool ShowDamaged => Kind == ZKind.Vehicle && MaxHealth > 0 && (double)Health / MaxHealth < 0.4;               // zvehicle.cpp:71-83
+        public bool ShowDamaged => Kind == ZKind.Vehicle && MaxHealth > 0 && (double)Health / MaxHealth < 0.4;               // simulation
         public bool ShowPartiallyDamaged { get { if (Kind != ZKind.Vehicle || MaxHealth <= 0) return false; double p = (double)Health / MaxHealth; return p > 0.4 && p < 0.7; } }
         double DamagedSpeed() => ShowPartiallyDamaged ? World.S.partially_damaged_unit_speed : ShowDamaged ? World.S.damaged_unit_speed : 1.0;
 
@@ -920,7 +911,7 @@ namespace GarisKomando.Sim
 
         public void AttemptStartRun(int x, int y)
         {
-            if (!Within(CenterX, CenterY, x, y, (int)(MoveSpeed * Stamina))) return;   // CanReachTargetRunning; parity P9: points_within_distance takes an int (common.cpp:156, zobject.cpp:2058-2065)
+            if (!Within(CenterX, CenterY, x, y, (int)(MoveSpeed * Stamina))) return;   // CanReachTargetRunning; parity P9: points_within_distance takes an int
             AttemptStartRun();
         }
         public void AttemptStartRun()
@@ -946,7 +937,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>ZObject::RemoveObject (zobject.cpp:4051-4068): forget a deleted object.</summary>
+        /// <summary>ZObject::RemoveObject: forget a deleted object.</summary>
         internal void ForgetObject(ZObject o)
         {
             if (AttackObject == o) Disengage();
@@ -955,7 +946,7 @@ namespace GarisKomando.Sim
         public override string ToString() => $"{Type}#{Id} {Owner} @({CenterX},{CenterY})";
     }
 
-    /// <summary>damage_missile (zdamagemissile.h): only a timer and a point; it never collides on the way.</summary>
+    /// <summary>damage_missile: only a timer and a point; it never collides on the way.</summary>
     public sealed class ZMissile
     {
         public int x, y, damage, radius, attackerId = -1, targetId = -1;

@@ -60,7 +60,7 @@ namespace GarisKomando
     /// (OFF: ZWorld.SetBuildingRepeat false, then SetBuildingRepeatQueue false; LAST: SetBuildingRepeat true, then SetBuildingRepeatQueue
     /// false; ALL: SetBuildingRepeatQueue true), with the toggles' sounds (ui_toggle_on / ui_toggle_off, ui_error when refused), a toast and
     /// the factory reminder's note. No rule changes, no new DV; the computer never sees it.
-    /// The REPEAT QUEUE rule (DV169) off: ALL shows the disabled face and its tooltip says why. 'Zod exact' (oz_zod_exact = 1 when the menu was
+    /// The REPEAT QUEUE rule (DV169) off: ALL shows the disabled face and its tooltip says why. 'Classic mode' when the menu was
     /// built) or no DV21: no switch; the QUEUE row is exactly 1.3's (the repeat glyph at 311 / 30, REPEAT ON / OFF 98 x 32 at 340, the hint
     /// right-aligned at 438, the slot tags as 1.3). The 1.4 toggles (REPEAT 105 x 24, REPEAT QUEUE 133 x 24) and the loose glyph at 305 are gone.
     /// The bottom row (both modes, a layout change like the STOP move): SET RALLY 15..223, the clear-rally X 32 x 32 at 229..261 (the same
@@ -73,7 +73,7 @@ namespace GarisKomando
     public partial class GarisKomandoProductionWindow
     {
         public const string RepeatOffTip = "REPEAT OFF|When the list runs out, the factory goes idle.|";
-        public const string RepeatLastTip = "REPEAT LAST|When the list runs out, the last unit keeps being built (Zod auto-production).|";
+        public const string RepeatLastTip = "REPEAT LAST|When the list runs out, the last unit keeps being built.|";
         public const string RepeatAllTip = "REPEAT ALL|When the list runs out, it starts again: every finished unit goes back to the end of the list, so the whole list "
                                            + "loops. With one unit it is the same as LAST.|";
         public const string RepeatAllOffTip = "REPEAT ALL|When the list runs out, it would start again, but looping the whole list is switched off in this game.|";
@@ -99,7 +99,7 @@ namespace GarisKomando
         partial void StopMoveBuild();
         partial void StopMoveLayout(bool kit);
 
-        /// <summary>The switch is wanted: DV21 on (REPEAT exists), not 'Zod exact', not a proof picture of the 1.3 row.</summary>
+        /// <summary>The switch is wanted: DV21 on (REPEAT exists), not 'Classic mode', not a proof picture of the 1.3 row.</summary>
         bool SwitchWanted => ZWorld.FifoQueueDeviation && !zodExactRow && !proofClassic && !proofZod;
 
         /// <summary>The lit tile: REPEAT QUEUE (with its rule) ? ALL : REPEAT ? LAST : OFF.</summary>
@@ -108,7 +108,7 @@ namespace GarisKomando
         /// <summary>Build, once, after DressButtons: the caption, the three tiles, the marks, the clear-rally X, then the STOP move and the places.</summary>
         void RepeatSwitchBuild()
         {
-            zodExactRow = PlayerPrefs.GetInt("oz_zod_exact", 0) == 1;                                      // as ZGame read it at this start
+            zodExactRow = PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 1;                                      // as ZGame read it at this start
             rsCaption = Hud.Label(queueRoot, "RepeatCaption", "REPEAT", 9, OzUi.Muted, 0.24f, OzStyle.Plain).At(OzRepeatSwitchLayout.CaptionX, 0);
             float g = OzRepeatSwitchLayout.GlyphSize;
             for (int i = 0; i < 3; i++)
@@ -148,7 +148,7 @@ namespace GarisKomando
             RepeatSwitchLayout(SwitchWanted);
         }
 
-        /// <summary>The QUEUE row: on = the switch (1.4), off = 1.3's row ('Zod exact', the check's pictures of the 1.3 row).</summary>
+        /// <summary>The QUEUE row: on = the switch (1.4), off = 1.3's row ('Classic mode', the check's pictures of the 1.3 row).</summary>
         void RepeatSwitchLayout(bool on)
         {
             rsShown = on; rsLayoutSet = true;
@@ -347,7 +347,7 @@ namespace GarisKomando
             RepeatSwitchLayout(SwitchWanted);
         }
 
-        /// <summary>Show the 'Zod exact' row as the game shows it with the kit in (1.3's QUEUE row, the kit's bottom row, STOP beside the bar).</summary>
+        /// <summary>Show the 'Classic mode' row as the game shows it with the kit in (1.3's QUEUE row, the kit's bottom row, STOP beside the bar).</summary>
         public void ProofZodExact(bool on) { proofZod = on; RepeatSwitchLayout(SwitchWanted); }
 
         /// <summary>The code behind both clicks of tile `mode` (0 OFF, 1 LAST, 2 ALL), called directly: only for its second guard (ALL while

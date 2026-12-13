@@ -116,7 +116,7 @@ namespace GarisKomando.EditorTools
         {
             if (EditorApplication.isPlayingOrWillChangePlaymode) { Debug.LogWarning($"{Tag} the count runs in edit mode: stop Play first"); return; }
             Begin("Count (no Play): the four difficulties, the saved choice, HARD for the rules, the fog on only in MAYHEM, the scores, OPTIONS, the widths");
-            var keep = new Prefs(GarisKomandoDifficulty.Key, GarisKomandoDifficulty.MayhemKey, "oz_zod_exact", OzFogOfWarOption.Pref, OzFogLookOption.Pref);
+            var keep = new Prefs(GarisKomandoDifficulty.Key, GarisKomandoDifficulty.MayhemKey, ZConst.ClassicRulesKey, OzFogOfWarOption.Pref, OzFogLookOption.Pref);
             Say("  the player's settings before the count: " + keep.Text);
             try { CountRows(); }
             catch (Exception e) { Row("X", false, "the count stopped: " + e); }
@@ -176,9 +176,9 @@ namespace GarisKomando.EditorTools
                     {
                         bool a = OzShuttleStart.Offered(lv, X, zx) == OzShuttleStart.Offered(lv, H, zx) && OzShuttleStart.Rule(lv, X, box) == OzShuttleStart.Rule(lv, H, box)
                                  && OzShuttleStart.L17Start(lv, X, box) == OzShuttleStart.L17Start(lv, H, box);
-                        sameBox &= a; if (!a) shuttle.Append($" {lv} box {box} zod exact {zx}");
+                        sameBox &= a; if (!a) shuttle.Append($" {lv} box {box} Classic mode {zx}");
                     }
-            Row("C3a", same && sameBox, $"MAYHEM = HARD for the rules: Rules {GarisKomandoDifficulty.Label(GarisKomandoDifficulty.Rules(X))}, the CPU {GarisKomandoDifficulty.Bot(GarisKomandoDifficulty.Rules(X))}, tech bonus {GarisKomandoDifficulty.TechBonus(X)}, head start as HARD, the SHUTTLE box (Offered, Rule, L17Start; 4 levels x box x 'Zod exact') as HARD{(sameBox ? "" : ": DIFFERENT" + shuttle)}");
+            Row("C3a", same && sameBox, $"MAYHEM = HARD for the rules: Rules {GarisKomandoDifficulty.Label(GarisKomandoDifficulty.Rules(X))}, the CPU {GarisKomandoDifficulty.Bot(GarisKomandoDifficulty.Rules(X))}, tech bonus {GarisKomandoDifficulty.TechBonus(X)}, head start as HARD, the SHUTTLE box (Offered, Rule, L17Start; 4 levels x box x 'Classic mode') as HARD{(sameBox ? "" : ": DIFFERENT" + shuttle)}");
             string zc = Code(zg);
             bool start = zc.Contains("mayhem = blueBot != redBot && (gameDifficulty == GameDifficulty.Mayhem || (PlayerPrefs.HasKey(GarisKomandoDifficulty.Key) && GarisKomandoDifficulty.MayhemChosen)); if (gameDifficulty == GameDifficulty.Mayhem) { gameDifficulty = GameDifficulty.Hard;");
             bool dv73 = zc.Contains("gameDifficulty == GameDifficulty.Hard && !(blueBot && redBot);");
@@ -290,7 +290,7 @@ namespace GarisKomando.EditorTools
             string Why(GameDifficulty d, bool may, bool human, int force, bool zodExact, bool oldPref)
             {
                 g.gameDifficulty = d; g.mayhem = may; g.blueBot = true; g.redBot = !human; fForce.SetValue(fog, force);
-                PlayerPrefs.SetInt("oz_zod_exact", zodExact ? 1 : 0); PlayerPrefs.SetInt(OzFogOfWarOption.Pref, oldPref ? 1 : 0);
+                PlayerPrefs.SetInt(ZConst.ClassicRulesKey, zodExact ? 1 : 0); PlayerPrefs.SetInt(OzFogOfWarOption.Pref, oldPref ? 1 : 0);
                 return (string)whyOff.Invoke(fog, null);
             }
             var H = GameDifficulty.Hard;
@@ -302,8 +302,8 @@ namespace GarisKomando.EditorTools
                 ("EASY", Why(GameDifficulty.Easy, false, true, 0, false, false), false),
                 ("HARD with the old OPTIONS FOG OF WAR ON saved (oz_fog_of_war 1)", Why(H, false, true, 0, false, true), false),
                 ("EASY with a stale MAYHEM flag (a live change)", Why(GameDifficulty.Easy, true, true, 0, false, false), false),
-                ("MAYHEM in 'Zod exact'", Why(H, true, true, 0, true, false), true),
-                ("HARD in 'Zod exact'", Why(H, false, true, 0, true, false), false),
+                ("MAYHEM in 'Classic mode'", Why(H, true, true, 0, true, false), true),
+                ("HARD in 'Classic mode'", Why(H, false, true, 0, true, false), false),
                 ("MAYHEM, a computer match (both CPUs)", Why(H, true, false, 0, false, false), false),
                 ("MAYHEM, the testing panel's FOG OFF", Why(H, true, true, -1, false, false), false),
                 ("HARD, the testing panel's FOG ON (Alt+P, for us)", Why(H, false, true, 1, false, false), true),
@@ -457,13 +457,13 @@ namespace GarisKomando.EditorTools
             dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", FramesDir)); Directory.CreateDirectory(dir);
             var menu = Menu();
             if (!menu) { Row("P0", false, "no main menu: open the MainMenu scene, press Play, wait for the title screen, then run this again"); End(PlayLog); yield break; }
-            var keep = new Prefs(GarisKomandoDifficulty.Key, GarisKomandoDifficulty.MayhemKey, "oz_zod_exact", "oz_botmatch", "oz_testmode", GarisKomandoDifficulty.HeadStartPref);
+            var keep = new Prefs(GarisKomandoDifficulty.Key, GarisKomandoDifficulty.MayhemKey, ZConst.ClassicRulesKey, "oz_botmatch", "oz_testmode", GarisKomandoDifficulty.HeadStartPref);
             bool boxWas = OzPlayBlue.Box;
             Say("  the player's settings before the proof: " + keep.Text + $", PLAY AS BLUE {(boxWas ? "on" : "off")}; frames go to {dir}");
             string tablePath = Path.Combine(Application.temporaryCachePath, "oz_mayhem_play_scores.json"); bool staged = false;
             try
             {
-                PlayerPrefs.SetInt("oz_zod_exact", 0); PlayerPrefs.SetInt("oz_botmatch", 0); PlayerPrefs.SetInt("oz_testmode", 0); OzPlayBlue.Box = false;
+                PlayerPrefs.SetInt(ZConst.ClassicRulesKey, 0); PlayerPrefs.SetInt("oz_botmatch", 0); PlayerPrefs.SetInt("oz_testmode", 0); OzPlayBlue.Box = false;
                 GarisKomandoDifficulty.Choice = GameDifficulty.Mayhem;
 
                 // ---- P1 OPTIONS (main menu): MAIN has four buttons, ADVANCED no FOG row

@@ -302,7 +302,7 @@ namespace GarisKomando.EditorTools
                     Group($"M5 gatling vs {t} squad (the squad does not fire)", "gatling", 1, t, Size(t), true, modes: new[] { "stand:100" });
                 }
             }
-            if (On("P2"))                                                                                 // DV212 part 2 (the owner's Z idea): driver first or hull first, small arms on a jeep / light tank that does not fire
+            if (On("P2"))                                                                                 // DV212 part 2 (alternate rules): driver first or hull first, small arms on a jeep / light tank that does not fire
                 foreach (var (sh, n) in new[] { ("grunt", 1), ("grunt", 3), ("psycho", 3), ("jeep", 1), ("gatling", 1) })
                 {
                     Group($"P2 {sh} x{n} vs jeep (jeep does not fire): its driver sniped or its hull first", sh, n, "jeep", 1, true, false, false, 1800, "stand:100");
@@ -354,7 +354,7 @@ namespace GarisKomando.EditorTools
             return r;
         }
 
-        /// <summary>The switches View/ZGame.cs turns on at a level start with the default OPTIONS (no 'Zod exact'), as the 1.5 kits' harnesses
+        /// <summary>The switches View/ZGame.cs turns on at a level start with the default OPTIONS (no 'Classic mode'), as the 1.5 kits' harnesses
         /// list them (kit_tools/harness/game_switches.txt), DV211 included; CalmStartDeviation too. DV212 itself is held by each row (off, then on).
         /// Set inside the caller's OzV11Kit.GameSwitches(), which puts every switch back.</summary>
         public static readonly string[] GameSwitchNames =
@@ -482,10 +482,10 @@ namespace GarisKomando.EditorTools
             }
             sb.AppendLine(OzV11Kit.Verdict(fastOk, "the fights shorter with DV212 on (mean s from the first shot to the wipe, standing 100 px): " + string.Join(", ", fl)));
             // 5 part 2 off, the hold puts the switches back
-            bool w0 = ZWorld.SmallArmsDeviation, z0 = ZWorld.SmallArmsZ95Deviation; bool inside;
-            using (ZWorld.SmallArmsOn()) inside = ZWorld.SmallArmsDeviation && !ZWorld.SmallArmsZ95Deviation;
-            bool p2Ok = inside && !ZWorld.SmallArmsZ95Deviation && ZWorld.SmallArmsDeviation == w0 && ZWorld.SmallArmsZ95Deviation == z0;
-            sb.AppendLine(OzV11Kit.Verdict(p2Ok, $"part 2 (SmallArmsZ95Deviation, the owner's Z idea) OFF here and in the game (View/ZGame.cs sets it off); the holds put both switches back (DV212 now {ZWorld.SmallArmsDeviation})"));
+            bool w0 = ZWorld.SmallArmsDeviation, z0 = ZWorld.SmallArmsAlternateDeviation; bool inside;
+            using (ZWorld.SmallArmsOn()) inside = ZWorld.SmallArmsDeviation && !ZWorld.SmallArmsAlternateDeviation;
+            bool p2Ok = inside && !ZWorld.SmallArmsAlternateDeviation && ZWorld.SmallArmsDeviation == w0 && ZWorld.SmallArmsAlternateDeviation == z0;
+            sb.AppendLine(OzV11Kit.Verdict(p2Ok, $"part 2 (SmallArmsAlternateDeviation, alternate rules) OFF here and in the game (View/ZGame.cs sets it off); the holds put both switches back (DV212 now {ZWorld.SmallArmsDeviation})"));
             // 6 deterministic
             Fight d1, d2;
             using (ZWorld.SmallArmsOn()) { d1 = Run(settings, 3, "psycho", 3, "grunt", 3, "order", 0, false); d2 = Run(settings, 3, "psycho", 3, "grunt", 3, "order", 0, false); }

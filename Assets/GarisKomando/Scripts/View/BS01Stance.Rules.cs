@@ -10,7 +10,7 @@ namespace GarisKomando
     /// the rules put it down, up when they stand it up (faster while the sim walks it), the aim loop and the fire clip (OnFire) in
     /// between, as DriveSniper played them. The rules already keep it out of water, up for a throw or a knockdown, one stance a fight
     /// (a throw the view starts on the very tick the rules stand it up for it is drawn standing at once).
-    /// The view's own stance rules (BS01Stance.Steady.cs / SniperStanceGate) are used when the rules do not decide ('Zod exact').
+    /// The view's own stance rules (BS01Stance.Steady.cs / SniperStanceGate) are used when the rules do not decide ('Classic mode').
     /// Play check counters: drawn lie-downs and get-ups; times the drawn stance (once it is down or up) differed from the rules' cover
     /// stance for more than a second (<see cref="RuleMismatches"/>; expected 0). K248b's own counters (SniperStanceGate, SteadyCounts)
     /// go on counting the drawn lie-downs and get-ups, so its report menu reads the same as before.

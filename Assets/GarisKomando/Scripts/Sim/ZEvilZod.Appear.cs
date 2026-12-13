@@ -29,7 +29,7 @@ namespace GarisKomando.Sim
     /// </list>
     /// Determinism: sim ticks only (TickIndex, the zones' owners of the rules), integer px, object order, no random draw; the retry flag comes in at the level
     /// start. Off: <see cref="ZWorld.EvilLastDefenseTeam"/> stays Neutral and AddEvilRetryHelp is not called (every bot match, headless check, the Unit editor,
-    /// 'Zod exact'): no line of this file changes a world, bit for bit.
+    /// 'Classic mode'): no line of this file changes a world, bit for bit.
     /// </summary>
     public static class ZEvilAppear
     {

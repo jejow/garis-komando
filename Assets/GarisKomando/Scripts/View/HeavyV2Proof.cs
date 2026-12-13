@@ -306,7 +306,7 @@ namespace GarisKomando
             if (done) yield break;
 
             // hatch: the lid opens, the commander comes out, the driver can be sniped. Both lids shut first, long enough for a close the
-            // fire phase scheduled (at most 1.4 s of sim time, zvehicle.cpp:198-240) to land; then both open in the same frame and only the
+            // fire phase scheduled (at most 1.4 s of sim time) to land; then both open in the same frame and only the
             // sim keeps or shuts them (never opened again by this proof); the angle is read from the rest BoardingView turns the hinge from
             // k81d: the fire phase can make a crew a VETERAN (DV12: ZWorld.VeteranKills kills; on L02 the level's own blue grunts stand two
             // tiles off red_v1), and a veteran crew stays buttoned up (BoardingView.ShowHatchDriver: no commander, the drawn lid shut, v1 and

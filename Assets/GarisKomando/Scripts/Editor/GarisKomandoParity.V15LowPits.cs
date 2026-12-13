@@ -23,12 +23,12 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV205", change = "Low pits never block sight or shots: impassable tiles that are LOWER ground (pits, ravines, gorges, moats, holes) stay impassable but are no wall for direct fire or the units' eyes; cliffs, raised rock, mountains and city blocks still are",
-                zod = "no line of sight at all: range and the destroyable barriers between two tiles (EngageBarrierBetween, zmap.cpp:2266-2295); GarisKomando's DV23 made every Impassable tile but lava (DV152) a wall for direct fire",
+                zod = "no line of sight at all: range and the destroyable barriers between two tiles (EngageBarrierBetween); GarisKomando's DV23 made every Impassable tile but lava (DV152) a wall for direct fire",
                 gariskomando = "Sim/ZWorld.LowPits.cs: per level the low impassable tiles (data made off Unity from each level's own drawn ground, the same rule for every level and biome: a tile 4 or more tiles in from the map's edge lying wholly 0.5 m or more under the playable ground (a pond's or lake's bed), or every tile of a pit, ravine, gorge or moat that walls in ground at least 0.5 m lower, its crest at most 7 m over its bank and not part of the map's edge ring); " +
                         "Sim/ZSight.cs leaves them out of the sight walls: direct fire, auto-targeting, agro, the attack planner's shot spots and the view's aim see across them. Level 16: its two gorges, the zone 9 ravine by the west gun, the north-east lake bed and the swamp holes (645 tiles); levels 2, 17, 18: only the bank faces under the bridges (open already, bridge rule); level 7: none (lava is DV152). " +
                         "Movement, paths and the computer's ways unchanged (the tiles stay Impassable); a rock, hut or building standing on one still blocks while it stands",
                 measured = measured,
-                toggle = "ZWorld.LowPitsDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; the parity report's Zod rows and probes hold it off; off in every counted check unless the check sets it)",
+                toggle = "ZWorld.LowPitsDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off; off in every counted check unless the check sets it)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

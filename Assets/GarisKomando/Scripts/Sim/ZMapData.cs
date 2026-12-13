@@ -4,8 +4,8 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// The decoded original Zod map (Resources/GarisKomando/Maps/Lxx_grid.json, written from p02_bb_origNN.map): tile classes,
-    /// palette tiles, zones and the object list with Zod's own tile coordinates (object loc = tile * 16, zserver.cpp:831-833).
+    /// The campaign map (Resources/GarisKomando/Maps/Lxx_grid.json, written from GK_LNN.map): tile classes,
+    /// palette tiles, zones and the object list with grid coordinates (object loc = tile * 16).
     /// </summary>
     [Serializable]
     public sealed class ZMapData
@@ -27,7 +27,7 @@ namespace GarisKomando.Sim
         public int[] classes, tiles;
         public List<Zone> zones;
         public List<Obj> objects;
-        /// <summary>DV108 (Sim/ZHeroSquad.cs): extra hero squads placed on top of <see cref="objects"/> while the switch is on (Zod's maps: none).</summary>
+        /// <summary>DV108 (Sim/ZHeroSquad.cs): extra hero squads placed on top of <see cref="objects"/> while the switch is on (base maps: none).</summary>
         public List<Obj> heroes;
         /// <summary>DV152 (Sim/ZWorld.Lava.cs), level 7 only: per tile, row by row, 0 = no lava, 1 = lava crust, 2 = hot lava pool (the
         /// volcanic tileset's lava tiles, written by the level 7 import tool). Every lava tile keeps class Impassable as in Zod; only the
@@ -48,7 +48,7 @@ namespace GarisKomando.Sim
         public ZClass ClassAt(int tx, int ty) =>
             tx < 0 || ty < 0 || tx >= width || ty >= height ? ZClass.Impassable : (ZClass)classes[ty * width + tx];
 
-        /// <summary>zmap.cpp:598-615 GetTileWalkSpeed at a pixel: impassable 0, road 1.689, water 0.7, else 1. DV152: a lava tile (an
+        /// <summary>simulation GetTileWalkSpeed at a pixel: impassable 0, road 1.689, water 0.7, else 1. DV152: a lava tile (an
         /// Impassable tile in Zod) walks at <see cref="ZWorld.LavaWalkSpeed"/> while the lava rule is on (only a robot the player sent in
         /// is ever there).</summary>
         public double TileWalkSpeed(int px, int py)

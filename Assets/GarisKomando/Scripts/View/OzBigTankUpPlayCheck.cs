@@ -92,8 +92,8 @@ namespace GarisKomando
             md.AppendLine($"# Big tanks: driver up while they fight, Play check ({System.DateTime.Now:yyyy-MM-dd HH:mm}), level {G.level}, run {mode}").AppendLine();
             try
             {
-                if (!ZWorld.MammothDeviation || !ZWorld.BizonDeviation) { md.AppendLine("DV180 / DV181 off ('Zod exact'?): nothing to check"); yield break; }
-                if (Mode == 0 && !ZWorld.BigTankUpDeviation) Row("switch", false, "DV211 is OFF in a NORMAL run (the game turns it on at every start; 'Zod exact'?)");
+                if (!ZWorld.MammothDeviation || !ZWorld.BizonDeviation) { md.AppendLine("DV180 / DV181 off ('Classic mode'?): nothing to check"); yield break; }
+                if (Mode == 0 && !ZWorld.BigTankUpDeviation) Row("switch", false, "DV211 is OFF in a NORMAL run (the game turns it on at every start; 'Classic mode'?)");
                 if (Mode == 1) ZWorld.BigTankUpDeviation = false;
                 G.gameSpeed = 1f;
                 ZWorld.AfterTickHook = Tick;

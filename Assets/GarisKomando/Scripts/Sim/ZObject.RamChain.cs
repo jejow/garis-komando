@@ -4,7 +4,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// DV182 the Mammoth's ram, DV183 the Bizon's crush, DV185, DV187, DV188 and DV192 / DV193 (kit sim_notes11), whose rules it leaves as they are).
-    /// Z has no ram; every number is GarisKomando's.
+    /// The base game has no ram; every number is GarisKomando's.
     /// <para>
     /// doomed: RamDoomBy set) until it is destroyed: (1) every order to it is refused (ZWorld.SendWaypoints: a player's, the computer's, a
     /// patrol, a stop, a hold), before this an order was taken and wiped again at its next tick, so between two ticks it had a fresh order;
@@ -25,7 +25,7 @@ namespace GarisKomando.Sim
     /// obstacle for the way check (they are destroyed within CrushFallbackTicks). Nothing fits: DV182 as before (the order behind it goes
     /// on), except that the next look is RamLookTicks away instead of RamCoolTicks (no 3 s pause after a hit).</para>
     /// <para>Deterministic: whole numbers only in every decision (DV182's pick, arc and way tests), object order, no random draw, no clock. Switch
-    /// <see cref="ZWorld.RamChainDeviation"/>: View/ZGame.cs on at every start (off in 'Zod exact'); headless default off; the parity report's
+    /// <see cref="ZWorld.RamChainDeviation"/>: View/ZGame.cs on at every start (off in 'Classic mode'); headless default off; the parity report's
     /// Zod rows and probes and every older counted check hold it off. Off: every hook returns at its first test, not one field changes.</para>
     /// </summary>
     public partial class ZObject
@@ -130,7 +130,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV195 (Sim/ZObject.RamChain.cs). ZGame turns it on at every start (off in 'Zod exact'); headless default off.</summary>
+        /// <summary>DV195 (Sim/ZObject.RamChain.cs). ZGame turns it on at every start (off in 'Classic mode'); headless default off.</summary>
         public static bool RamChainDeviation = false;
 
         /// <summary>The parity report's Zod rows and probes and the older counted checks: off while this lives.</summary>

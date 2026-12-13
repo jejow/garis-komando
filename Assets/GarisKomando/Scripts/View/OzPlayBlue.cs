@@ -7,7 +7,7 @@ namespace GarisKomando
     /// <summary>
     /// 1.2 item 11, EXPERIMENTAL PLAY AS BLUE: the human commands the BLUE team from the blue fort, the CPU commands RED. The map is not
     /// mirrored or rotated: the camera simply starts over the blue fort. Default OFF; the battlefield screen's box remembers it (<see cref="Pref"/>),
-    /// like HEAD START and SHUTTLE (UI/GarisKomandoMainMenu.PlayBlue.cs draws it in the OBJECTIVE card). Not offered in 'Zod exact'.
+    /// like HEAD START and SHUTTLE (UI/GarisKomandoMainMenu.PlayBlue.cs draws it in the OBJECTIVE card). Not offered in 'Classic mode'.
     /// How a level becomes a blue level:
     ///  * The player's own DEPLOY arms the mode for the level it loads (<see cref="Arm"/>; the box on and offered); the main menu disarms it
     ///    when it loads (<see cref="Disarm"/>), so RESTART / NEXT keep the side and the menu starts clean. A level opened any other way (the
@@ -53,9 +53,9 @@ namespace GarisKomando
             get => PlayerPrefs.GetInt(Pref, 0) == 1;
             set { PlayerPrefs.SetInt(Pref, value ? 1 : 0); PlayerPrefs.Save(); }
         }
-        /// <summary>The box is offered (not in 'Zod exact': there the human is red, as in Z).</summary>
+        /// <summary>The box is offered (not in 'Classic mode': there the human is red, under base rules).</summary>
         public static bool Offered(bool zodExact) => !zodExact;
-        public static bool Offered() => Offered(PlayerPrefs.GetInt("oz_zod_exact", 0) == 1);
+        public static bool Offered() => Offered(PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 1);
         /// <summary>The box is on and offered: what the battlefield screen shows and what DEPLOY arms.</summary>
         public static bool BoxOn => Box && Offered();
 
@@ -73,7 +73,7 @@ namespace GarisKomando
         public static void Arm(string level, bool byPlayer)
         {
             Active = byPlayer && BoxOn; ActiveLevel = Active ? level : "";
-            Debug.Log($"[Garis Komando Menu] side for {level}: {(Active ? "BLUE (PLAY AS BLUE, experimental): the CPU commands red" : "RED (the CPU commands blue)")} ({Pref} {(Box ? 1 : 0)}{(Offered() ? "" : ", not offered in 'Zod exact'")}{(byPlayer || !BoxOn ? "" : "; not the player's own DEPLOY (a proof or a test): red")})");
+            Debug.Log($"[Garis Komando Menu] side for {level}: {(Active ? "BLUE (PLAY AS BLUE, experimental): the CPU commands red" : "RED (the CPU commands blue)")} ({Pref} {(Box ? 1 : 0)}{(Offered() ? "" : ", not offered in 'Classic mode'")}{(byPlayer || !BoxOn ? "" : "; not the player's own DEPLOY (a proof or a test): red")})");
         }
 
         /// <summary>A test start of a dev exe only (View/CaptureKit.cs, -ozblue): the next level is blue, whatever the box says.</summary>
@@ -90,7 +90,7 @@ namespace GarisKomando
         public static bool NoStoryIn(string sceneName) => Active && sceneName != MenuScene;
 
         /// <summary>ZGame.Awake, before the world is built: the sides of this match. Box off (or a bot match): nothing changes (the scene's
-        /// red human and blue CPU, Z's sides). Box on: the human blue, the CPU red; the level component places the camera.</summary>
+        /// red human and blue CPU, the base sides). Box on: the human blue, the CPU red; the level component places the camera.</summary>
         public static OzSideSetup Sides(ZGame g, bool demo)
         {
             if (!Active || !g) return OzSides.For(false, demo);

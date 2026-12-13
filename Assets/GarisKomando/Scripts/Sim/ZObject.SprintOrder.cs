@@ -4,7 +4,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// 1.5 rule DV178 SPRINT ORDER (kit fps_feel). Zod: a unit moves at its own speed (move_speed x its tile x its damage x Zod's run), whoever
-    /// gives the order. GarisKomando, while <see cref="ZWorld.SprintOrderDeviation"/> is on (View/ZGame.cs: on at every start, off in 'Zod exact';
+    /// gives the order. GarisKomando, while <see cref="ZWorld.SprintOrderDeviation"/> is on (View/ZGame.cs: on at every start, off in 'Classic mode';
     /// headless default off): a MOVE waypoint carrying the sprint mark (<see cref="ZWaypoint.sprint"/>) moves the unit x
     /// <see cref="ZWorld.SprintPct"/> / 100 while it is the unit's first waypoint (ProcessMoveCore, after every other factor of RealMoveSpeed;
     /// the velocity re-scaled the way a tile change re-scales it). The speed is worked out again from move_speed at every step, so the plain
@@ -30,8 +30,8 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV178 SPRINT ORDER (Sim/ZObject.SprintOrder.cs). View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off
-        /// (every Zod row, every older counted check and the bot tools as before).</summary>
+        /// <summary>DV178 SPRINT ORDER (Sim/ZObject.SprintOrder.cs). View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off
+        /// (every baseline row, every older counted check and the bot tools as before).</summary>
         public static bool SprintOrderDeviation = false;
         /// <summary>DV178: a sprint move's speed in percent of the unit's own (150 = x 1.5, the usual run of a first-person game; Zod's own robot run
         /// is x 1.8 with stamina).</summary>

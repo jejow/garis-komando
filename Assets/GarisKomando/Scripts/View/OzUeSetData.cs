@@ -1,6 +1,6 @@
 // The Classic set uses the base simulation with optional adjustments disabled.
-// Retro supplies alternate stat values and notes. Both use the existing JSON keys
-// so saved profiles and the data imported by Unity remain compatible.
+// Retro supplies alternate stat values and notes. Only the bundled table uses
+// these field names. Saved profiles keep their existing schema.
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -15,7 +15,7 @@ namespace GarisKomando
         public string format;
         public int version;
         public string[] stats;          // the keys of the Retro value arrays, in their order (build, squad, hp, ...)
-        public string[] zod_fields;     // the rule-table fields of the Classic rows, in their order (group_amount, move_speed, ...)
+        public string[] classic_fields;     // the rule-table fields of the Classic rows, in their order (group_amount, move_speed, ...)
         public UeSetUnit[] units;
     }
 
@@ -23,15 +23,15 @@ namespace GarisKomando
     public sealed class UeSetUnit
     {
         public string id;
-        public double[] zod_row;        // the base simulation's rule-table row of this unit; empty = not in Classic
-        public string[] wiki;           // one text per stat key: a number, "na", "noroll" or "" (not listed); empty = not in Retro
+        public double[] classic_row;        // the base simulation's rule-table row of this unit; empty = not in Classic
+        public string[] retro;           // one text per stat key: a number, "na", "noroll" or "" (not listed); empty = not in Retro
         public UeSetNote[] notes;
     }
 
     [Serializable]
     public sealed class UeSetNote
     {
-        public string stat, wiki, play, diff;
+        public string stat, retro, play, diff;
     }
 
     /// <summary>One value's notes: the alternate values, how GarisKomando plays it, the kind of difference.</summary>
@@ -60,7 +60,7 @@ namespace GarisKomando
             UeSetFile f = null;
             try { f = string.IsNullOrEmpty(json) ? null : UnityEngine.JsonUtility.FromJson<UeSetFile>(json); }
             catch (Exception e) { s.error = "not readable: " + e.Message; }
-            if (f == null || f.format != Format || f.stats == null || f.zod_fields == null || f.units == null)
+            if (f == null || f.format != Format || f.stats == null || f.classic_fields == null || f.units == null)
             {
                 if (s.error == null) s.error = "not a stats sets file";
                 f = null;
@@ -71,13 +71,13 @@ namespace GarisKomando
             if (f != null)
                 foreach (var u in f.units)
                 {
-                    if (u == null || u.zod_row == null || u.zod_row.Length == 0 || u.zod_row.Length != f.zod_fields.Length || !OzUeLiveStats.Known(u.id)) continue;
+                    if (u == null || u.classic_row == null || u.classic_row.Length == 0 || u.classic_row.Length != f.classic_fields.Length || !OzUeLiveStats.Known(u.id)) continue;
                     inZod.Add(u.id);
-                    for (int i = 0; i < f.zod_fields.Length; i++)
-                        sb.Append("unit.").Append(u.id).Append('.').Append(f.zod_fields[i]).Append('=').Append(u.zod_row[i].ToString("R", CultureInfo.InvariantCulture)).Append('\n');
+                    for (int i = 0; i < f.classic_fields.Length; i++)
+                        sb.Append("unit.").Append(u.id).Append('.').Append(f.classic_fields[i]).Append('=').Append(u.classic_row[i].ToString("R", CultureInfo.InvariantCulture)).Append('\n');
                 }
             s.zodSettings = sb.ToString();
-            var zs = ZMissileBuildTime.ParseZod(s.zodSettings);                      // DV147 / DV170 / 1.5 DV191: the Classic set reads Zod's mech, Zod's gatling and Zod's missile cannon build time whatever the switches (Sim/ZMechHp.cs, Sim/ZGatlingBuff.cs, Sim/ZMissileBuildTime.cs)
+            var zs = ZMissileBuildTime.ParseZod(s.zodSettings);                      // DV147 / DV170 / 1.5 DV191: Classic uses fixed build times for the mech, gatling and missile cannon.
             var zr = UeRules.ZodRules();
             // ---- Retro: value texts by the file's stat keys
             var keys = new UeStat[f != null ? f.stats.Length : 0];
@@ -94,12 +94,12 @@ namespace GarisKomando
                     s.zod[id] = c;
                 }
                 else s.zod[id] = NotInSet();
-                s.wiki[id] = WikiCells(u != null ? u.wiki : null, keys, known, s);
+                s.wiki[id] = WikiCells(u != null ? u.retro : null, keys, known, s);
                 var n = new Dictionary<UeStat, UeNote>();
                 if (u != null && u.notes != null)
                     foreach (var x in u.notes)
                         if (x != null && OzUeLiveStats.TryKey(x.stat, out var st))
-                            n[st] = new UeNote { wiki = Empty(x.wiki), play = Empty(x.play), diff = Empty(x.diff) };
+                            n[st] = new UeNote { wiki = Empty(x.retro), play = Empty(x.play), diff = Empty(x.diff) };
                 s.notes[id] = n;
             }
             return s;

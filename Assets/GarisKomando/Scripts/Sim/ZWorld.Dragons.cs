@@ -88,7 +88,7 @@ namespace GarisKomando.Sim
     ///              The Electrobot's lightning never misses and needs his 0.35 s windup, on his 4 s cycle; only while his real gun is charged, and it stays charged: a real enemy gets his bolt as if no dragon were there.
     ///              DragonShipChancePerMille and after its own shorter map gap, DragonShipCoolMap from the last pass of any kind (robots keep DragonCoolMap from it too). A dragon never takes
     ///              a shuttle under DragonShipFloorPerMille of its MaxHealth, so no dragon ever destroys one, on camera or off (the rules do not see the camera); at that floor it is no target.
-    /// Deterministic: sim time, object order, hashes. With no order not one line runs (DragonTick's first line). Headless default off; the game turns it on (off in 'Zod exact').
+    /// Deterministic: sim time, object order, hashes. With no order not one line runs (DragonTick's first line). Headless default off; the game turns it on (off in 'Classic mode').
     /// Maps without lava refuse every order (Map.HasLava), and only level 7 has dragons to ask.
     /// </summary>
     public sealed partial class ZWorld

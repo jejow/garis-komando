@@ -22,7 +22,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV176", change = "nobody keeps shooting a vehicle that was just emptied (EXIT DRIVER or its crew shot out): every unit of every team drops it as its target and every attack order on it in that tick",
-                zod = "a crew SHOT OUT (zserver.cpp:1849-1870): units whose target it is disengage and the FIRST waypoint of every unit is dropped when it attacks it; an attack queued further back "
+                zod = "a crew SHOT OUT: units whose target it is disengage and the FIRST waypoint of every unit is dropped when it attacks it; an attack queued further back "
                       + "stays and is carried out later on the empty vehicle (DV81 drops those for human teams only); EXIT DRIVER is GarisKomando's (DV171): before DV176 it left every other unit's "
                       + "target and attack orders on the emptied tank or mech, so an enemy jeep or squad went on shelling the empty hull",
                 gariskomando = "in the tick a vehicle is emptied, by EXIT DRIVER or by its crew shot out, every unit of every team (the computer's too) whose target it is disengages and every attack / "
@@ -33,7 +33,7 @@ namespace GarisKomando.EditorTools
                         + "world's own object order only (deterministic). Since kit u2_followups also: a fort gun / mortar committed to it and a heavy tank's "
                         + "loaded second barrel at it drop it in that tick, and the other two emptying paths do the same (a hero pilot's shuttle EXIT, a gun's EJECT)",
                 measured = measured,
-                toggle = "ZWorld.EmptiedTargetsDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; the parity report's Zod rows switch it off)",
+                toggle = "ZWorld.EmptiedTargetsDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows switch it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

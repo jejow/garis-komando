@@ -1338,7 +1338,7 @@ namespace GarisKomando
                     break;
             }
             EzKillOther(killer, o);                                                                 // DV161: his kill line when he is not the human's side (Voice/AudioDirector.EvilZod.cs)
-            // Alan kill logic (zplayer_events.cpp:927-959): our killer = the A unit or within 100 px of it
+            // Alan kill logic: our killer = the A unit or within 100 px of it
             if (killer != null && killer.Owner == Player && o.Owner != Player && o.Owner != Team.Neutral && o.IsUnit)
             {
                 float now = Time.time;
@@ -2041,7 +2041,7 @@ namespace GarisKomando
             return false;
         }
 
-        // ---- Alan alert rules (zplayer_events.cpp:802-818, zhud.cpp:574-592) + base under attack + low health
+        // ---- Alan alert rules  + base under attack + low health
         float lastHurt = -100f, nextPushCheck, nextLosingCheck, nextHealthCheck;
         readonly HashSet<int> lowHealth = new HashSet<int>();
         void UnderAttack(ZObject attacker, ZObject victim, bool hit)
@@ -2081,7 +2081,7 @@ namespace GarisKomando
         float nextFortAnn, lastLosing = -100f, lastPush = -100f; int fortAnnSeen;
         /// <summary>
         /// One gate for Rachel's losing lines
-        /// (ann_youre_losing; Zod repeats them every 8 s, zplayer.cpp:1137) and Alan's push lines (vo_push). Deviation (audio only).</summary>
+        /// (ann_youre_losing; Zod repeats them every 8 s) and Alan's push lines (vo_push). Deviation (audio only).</summary>
         public const float StatusLineGap = 60f;
         /// <summary>
         /// No losing line (ann_youre_losing) and no push line (vo_push: "Let's finish 'em off!") before 7 min of sim time.</summary>
@@ -2276,7 +2276,7 @@ namespace GarisKomando
         /// <summary>NB35: a call for help from group `id` went out now (UpdateDistress; probes may call it to stage one).</summary>
         public static void NoteHelpCall(int id) { HelpCallId = id; HelpCallAt = Time.unscaledTime; HelpCallCount++; }
 
-        //      constants.h:21): "Unit limit reached." + "Production on hold." when the player's team hits the cap while producing,
+        //      simulation): "Unit limit reached." + "Production on hold." when the player's team hits the cap while producing,
         //      "Production resumed." when it drops below again. A state must hold 1.5 s and cap lines are >= 15 s apart, so a unit
         //      dying at the cap and the next one rolling out never flip-flop the announcer.
         float nextCapCheck, capSince, capLineAt = -100f; bool capOn, capSaid;
@@ -2306,7 +2306,7 @@ namespace GarisKomando
         }
 
         void LosingCheck()
-        {   // zplayer.cpp:1098-1141: weakest enemy has > 1.7x our units AND > 1.7x our flag fraction; then 8 s pause
+        {   // simulation: weakest enemy has > 1.7x our units AND > 1.7x our flag fraction; then 8 s pause
             if (Time.time - lastLosing < 8f || Time.time - lastStatusLine < StatusLineGap || gameOver) return;
             if (W.Time < StatusLineEarliest) { StatusGated++; return; }
             var units = new Dictionary<Team, int>(); var flags = new Dictionary<Team, int>();
@@ -2434,8 +2434,8 @@ namespace GarisKomando
             else if (!ElectroVoices.Select(u)) Say(ClassicSelectEvent(u.Type));  // electrobot_v1: his own lines + running gag when unit_voices_v1 does not own them; the shared pool of the unit's voice
         }
 
-        //      -> the portrait refuses ("No way!", "Forget it!", "Get outta here!"; zobject.cpp:417-426) instead of acknowledging.
-        //      zunitrating.cpp:57-128, the UCR_WILL_DIE rows (attacker -> victim types); every other pair is even or a win.
+        //      -> the portrait refuses ("No way!", "Forget it!", "Get outta here!") instead of acknowledging.
+        //      simulation, the UCR_WILL_DIE rows (attacker -> victim types); every other pair is even or a win.
         static readonly Dictionary<string, HashSet<string>> WillDie = new Dictionary<string, HashSet<string>>
         {
             ["grunt"] = new HashSet<string> { "psycho", "sniper", "tough", "pyro", "laser", "electrobot", "gatling", "gun", "howitzer", "missile_cannon", "jeep", "light", "medium", ZMTank.Type, "heavy", "missile_launcher", OzBigTanks.Mammoth, OzBigTanks.Bizon },   // DV145 the medium tank (Sim/ZMTank.cs)
@@ -2607,7 +2607,7 @@ namespace GarisKomando
             }
         }
 
-        // ---- Zod zplayer.cpp:1144-1194: one shared factory loop while an owned producing factory / fort is on screen (FactoryViews'
+        // ---- Zod simulation: one shared factory loop while an owned producing factory / fort is on screen (FactoryViews'
         //      hum events take over while it runs); the radar loop + ping likewise
         float nextBld, nextPing;
         void UpdateBuildingLoops()
@@ -2855,7 +2855,7 @@ namespace GarisKomando
         }
 
         // ============================================================================================================================
-        // Music: Zod danger levels (zmusic_engine.cpp) -> CALM / ATTACKING / FORT with debounce + hold, crossfades, stings.
+        // Music: Zod danger levels  -> CALM / ATTACKING / FORT with debounce + hold, crossfades, stings.
         // DC16: PlayerPrefs oz_music (MusicEnabled) switches all of it (and the Music-bus stings) off for the takes.
         // ============================================================================================================================
         enum Danger { Calm, Attacking, Fort }

@@ -112,7 +112,7 @@ namespace GarisKomando
             sb.AppendLine("# weapons_v2 check (staged robot weapon show)");
             sb.AppendLine();
             sb.AppendLine($"{System.DateTime.Now:yyyy-MM-dd HH:mm}, level {game.level}, {Duration:F0} s, game speed {game.gameSpeed:F2}. Red grunt / psycho / tough / laser squads and a sniper squad " +
-                          $"8 tiles out, blue punching bags + a blue grunt squad; Zod's passive engage only. Tough prepare DV11: {(ZWorld.ToughPrepareDeviation ? $"ON ({ZWorld.ToughPrepareSeconds:0.0} s)" : "off (Zod exact)")}.");
+                          $"8 tiles out, blue punching bags + a blue grunt squad; Zod's passive engage only. Tough prepare DV11: {(ZWorld.ToughPrepareDeviation ? $"ON ({ZWorld.ToughPrepareSeconds:0.0} s)" : "off (Classic mode)")}.");
             var missing = new List<string>(); int miss = WeaponsV2.MissingClips(au, missing);
             bool channels = System.Array.Exists(GarisKomandoFxCatalog.Channels, c => c.name == "wv2_laser");
             sb.AppendLine($"Clips missing in CombatAudio: **{(miss < 0 ? "no CombatAudio" : miss.ToString())}** {(missing.Count > 0 ? "(" + string.Join(", ", missing) + ")" : "")}; " +

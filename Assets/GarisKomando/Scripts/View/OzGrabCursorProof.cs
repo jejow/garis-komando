@@ -9,7 +9,7 @@ using UnityEngine.InputSystem.LowLevel;
 namespace GarisKomando
 {
     /// <summary>
-    /// 1.2 item 17 Play proof (UI/GarisKomandoCursors.cs: a grenade crate a selected robot can pick up shows Z's hand-grab cursor "pickup"; a flag
+    /// 1.2 item 17 Play proof (UI/GarisKomandoCursors.cs: a grenade crate a selected robot can pick up shows hand cursor-grab cursor "pickup"; a flag
     /// keeps the flag-capture cursor "grab"), any level in Play (menu GarisKomando/V1.2/Cursors: 17 Grenade Hand Cursor Proof, Editor/OzGrabCursorMenu.cs).
     /// Set-up: the CPU teams removed, morning (day clock 0.10, held), the normal RTS camera at 70 m over a grenade crate (the level's own one
     /// nearest our fort, else a new one beside it). The game's pointer is moved and clicked by queued input events inside the game only

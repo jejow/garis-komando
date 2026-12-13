@@ -13,7 +13,7 @@ namespace GarisKomando
     /// Pure view-side decor: no Zod object, no sim change, units never target them.
     ///   L02 desert: three eagles soar in slow thermal circles high over the cliffs and the open desert (glide, a few flaps now
     ///   and then, bank into the turn, a bird-shaped soft shadow on the ground) and now and then swoop down over the sand
-    ///   (after a worm that is out, which dives in time); five sandworm holes on Z's streaked dune tiles / open sand: a rumble
+    ///   (after a worm that is out, which dives in time); five sandworm holes on the base streaked dune tiles / open sand: a rumble
     ///   and dust trickle, the worm bursts out of a sand mound, sways, looks around (at nearby units too), dives back, again
     ///   at random intervals; it never comes up next to a unit and dives when one gets close.
     ///   L17 car park: five seagulls circle over the harbour and canal, land on the quay edges, look around, stretch, call,
@@ -60,7 +60,7 @@ namespace GarisKomando
         [Tooltip("same behaviour every run")] public int seed = 1996;
 
         // ------------------------------------------------------------------ sound event ids (README_IMPORT.md)
-        /// <summary>Distant eagle cry. Zod plays CROW_SND for its desert birds (abird.cpp), so the bible's crow event is used.</summary>
+        /// <summary>Distant eagle cry. Zod plays CROW_SND for its desert birds, so the bible's crow event is used.</summary>
         public const string SndEagleCry = "amb_l02_crow";
         public const string SndGullCall = "amb_l17_gulls";                    // bible event (existing)
         public const string SndWormRumble = "amb_l02_worm_rumble";            // NEW: low rumble + trickle before the worm bursts out
@@ -77,7 +77,7 @@ namespace GarisKomando
             ClipWorm = { "critter_worm" }, ClipWormDive = { "critter_worm_dive" }, ClipSplat = { "critter_splat" };
 
         // GarisKomando frame: tile (tx, ty) centre = (tx*2+1, -(ty*2+1)); y from ZGame.GroundY at run time.
-        /// <summary>L02 worm holes: Z's streaked dune tiles (tileset 0-4, 20-24, 40-44) and open sand, >= 6 m from roads,
+        /// <summary>L02 worm holes: the base streaked dune tiles (tileset 0-4, 20-24, 40-44) and open sand, >= 6 m from roads,
         /// water, cliffs and every Zod object, >= 6 m from the level dressing; W1 sits on the quiet east sand below the rock
         /// walls (>= 40 m from any building, 21 m from a flag), not next to the NE robot factory.</summary>
         static readonly Vector2[] L02WormSpots = { new Vector2(95f, -63f), new Vector2(115f, -103f), new Vector2(99f, -35f), new Vector2(49f, -73f), new Vector2(81f, -113f) };
@@ -240,7 +240,7 @@ namespace GarisKomando
             BuildShared();
             if (level == "L02") { if (eagles) SpawnEagles(); if (worms) SpawnWorms(); }
             else if (OzCity.Is(level)) { if (gulls) SpawnGulls(); }
-            else if (level == "L07") { if (dragons) SpawnDragons(); }                                       // level 7: lava dragons in the place of Z's volcanic pterodactyls (AmbientLife.Dragons.cs)
+            else if (level == "L07") { if (dragons) SpawnDragons(); }                                       // level 7: lava dragons in the place of the base volcanic pterodactyls (AmbientLife.Dragons.cs)
             FxManager.Exploded += OnExplosion; subscribed = true;
             int e = 0, g = 0; foreach (var b in birds) if (b.eagle) e++; else g++;
             Debug.Log($"[Garis Komando] AmbientLife {level}: {e} eagles, {wormList.Count} sandworm holes, {g} seagulls (water y {waterY:F2}, walk mask {walkMask})");
@@ -684,7 +684,7 @@ namespace GarisKomando
                     break;
                 case BS.Gone: b.respawn -= dt; if (b.respawn <= 0f) Respawn(b); break;
             }
-            // Zod abird.cpp: a call every 15 + rand(0-5) s, 1 in 3 of them heard; birds keep quiet at night
+            // Zod simulation a call every 15 + rand(0-5) s, 1 in 3 of them heard; birds keep quiet at night
             if (b.Alive)
             {
                 b.callT -= dt;

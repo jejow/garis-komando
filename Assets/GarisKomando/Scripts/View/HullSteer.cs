@@ -4,7 +4,7 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// View-only hull yaw for vehicles; the Zod sim, its positions and its Dx/Dy stay untouched.
+    /// View-only hull yaw for vehicles; the base sim, its positions and its Dx/Dy stay untouched.
     /// <list type="bullet">
     /// <item>The hull follows the PATH, never the raw per-tick velocity: the heading is the direction to a carrot
     /// <see cref="LookaheadPx"/> ahead along the sim's own remaining path (current target + A* points), low-pass filtered.

@@ -29,7 +29,7 @@ namespace GarisKomando
     ///     within 0.7 s, at least 0.2 s from start to full, at most 0.2 in a frame), the lock blip once, the copy's emission up; the dummy gone:
     ///     back the same way to exactly its own emission
     ///  S  Shift: a light tank and a grunt squad: W 1 s, then W + Shift 1 s: the sim speed x 1.3 or more; Shift pressed sends a new order within
-    ///     3 frames; the squad keeps together (members within 4 m of the leader); with the rule's switch off ('Zod exact') Shift changes nothing
+    ///     3 frames; the squad keeps together (members within 4 m of the leader); with the rule's switch off ('Classic mode') Shift changes nothing
     /// No PASS without its samples; errors and exceptions logged during the run fail it. Report: <see cref="Folder"/>/report_feel.txt. Test only:
     /// the units it made are taken out again.
     /// </summary>
@@ -460,7 +460,7 @@ namespace GarisKomando
             Check($"S {type}: W {v0:0.0} px/s, W + Shift {v1:0.0} px/s (x {(v0 > 0f ? v1 / v0 : 0f):0.00}, 1.3 or more), the order at once ({quick}){(vehicle ? "" : $", the squad together (members {spread:0.0} m from the leader, 4 or less)")}",
                   v0 > 0f && v1 >= 1.3f * v0 && quick && (vehicle || spread <= 4f));
             if (!vehicle)
-            {   // 'Zod exact': the rule's switch off, Shift changes nothing
+            {   // 'Classic mode': the rule's switch off, Shift changes nothing
                 bool was = ZWorld.SprintOrderDeviation; ZWorld.SprintOrderDeviation = false;
                 Keys(Fwd); yield return Real(0.5f);
                 a = P(); ta = Time.unscaledTime; yield return Real(0.5f);

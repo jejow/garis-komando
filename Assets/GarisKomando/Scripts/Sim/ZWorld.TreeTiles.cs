@@ -13,10 +13,10 @@ namespace GarisKomando.Sim
     ///    1666 points); a rock takes one or two;
     ///  * its tile is a destroyable barrier like a rock's (ZPathFinder.SetImpassable(x, y, true, destroyable: true)): robots and
     ///    vehicles path round it on their normal grids; units with explosives plan through it and blast it when they reach it
-    ///    (DoAttackImpassableAtCoords, zobject.cpp:3716-3747), which is also all the CPU ever does to a rock; it blocks
+    ///    (DoAttackImpassableAtCoords), which is also all the CPU ever does to a rock; it blocks
     ///    EngageBarrierBetween like a rock, and the view keeps drawn units off it (ZClearance.ViewTile);
     ///  * destroyed: the Death event, KillAt, DeleteObject -> SetMapImpassables(o, false) opens the tile as a rock's opens: on ground
-    ///    only the passable flags change (the path weights of the map load stay, orock.cpp:678-686); a swamp tile gets its water rule
+    ///    only the passable flags change (the path weights of the map load stay); a swamp tile gets its water rule
     ///    back (robots only), as the harbour wrecks do.
     /// The level data no longer closes these tiles: they carry the class of the map file again (ground or swamp), so the regions of
     /// the map load contain them as they contain a rock's tile, and an opened tile is ordinary ground for every other rule. With no
@@ -38,7 +38,7 @@ namespace GarisKomando.Sim
         public int TreeTilesClosed { get; private set; }
         readonly HashSet<int> treeTileIds = new HashSet<int>();
 
-        /// <summary>Hit points of a tree (625 with Zod's settings).</summary>
+        /// <summary>Hit points of a tree (625 with base settings).</summary>
         public int TreeHealth => (int)(S.rock_item_health * TreeHealthOfRock * ZConst.MAX_UNIT_HEALTH);
         /// <summary>Is this object one of the trees (standing or destroyed)?</summary>
         public bool IsTreeTile(ZObject o) => o != null && treeTileIds.Contains(o.Id);

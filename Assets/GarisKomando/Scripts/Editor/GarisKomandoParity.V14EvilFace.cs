@@ -22,8 +22,8 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV174", change = "EvilZod turns onto his target before he fires (his shot waits for his turn)",
-                zod = "no unit's shot reads a direction: the server fires on its cooldown (zobject.cpp:2102-2213) and the client snaps the robot's sprite to the target "
-                      + "(zrobot.cpp:139-143); EvilZod is GarisKomando's own hero (DV161), so Zod has no row for him",
+                zod = "no unit's shot reads a direction: the server fires on its cooldown  and the client snaps the robot's sprite to the target "
+                      + "; EvilZod is GarisKomando's own hero (DV161), so Zod has no row for him",
                 gariskomando = $"the rules keep EvilZod's heading (whole hundredths of a degree) and turn it {ZEvilFace.TurnCentiPerTick / 100.0:0.0} deg a tick = "
                         + $"{ZEvilFace.TurnCentiPerTick} deg/s toward his dash line, his attack target, else the way he walks (the robots' body turn of the view, View/UnitAim.cs); "
                         + $"his shot, ready and in range, waits until that heading is within {ZEvilFace.TolCenti / 100} deg of the target (the robots' aim tolerance of the view), "
@@ -36,7 +36,7 @@ namespace GarisKomando.EditorTools
                         + "the ramp walk out of a vehicle (ExitWalkHold skips his step), a new EvilZod object after a shuttle ride (south again), the view's early turn to a "
                         + "target about to come in range (UnitAim.Predict).",
                 measured = measured,
-                toggle = "ZWorld.EvilFaceFireDeviation (code switch, on; the game never sets it: without an EvilZod nothing runs, and DV161 has him only outside 'Zod exact'); "
+                toggle = "ZWorld.EvilFaceFireDeviation (code switch, on; the game never sets it: without an EvilZod nothing runs, and DV161 has him only outside 'Classic mode'); "
                          + "OzEvilZodFx.FaceTolDeg / FaceWaitMax (view)",
                 status = !pass ? DevCheck : DevActive,
             });

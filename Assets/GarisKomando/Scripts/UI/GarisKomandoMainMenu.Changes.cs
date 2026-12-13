@@ -24,7 +24,7 @@ namespace GarisKomando
     // ============================================================================================================================
     public partial class GarisKomandoMainMenu
     {
-        [Serializable] public sealed class ChangesEntry { public string title, in_z, now, why; }
+        [Serializable] public sealed class ChangesEntry { public string title, previous, now, why; }
         [Serializable] public sealed class ChangesSection { public string heading; public ChangesEntry[] entries; }
         [Serializable] public sealed class ChangesDoc { public string title, intro; public ChangesSection[] sections; }
 
@@ -168,7 +168,7 @@ namespace GarisKomando
             var edge = Hud.Img(cuContent, "CardEdge" + id, OzUi.A(OzUi.Khaki, 0.22f)).rectTransform;
             float y0 = y; y += 16f;
             y += CuBlock("Title" + id, "<b>" + Esc(e.title ?? "") + "</b>", CuTitleSize, OzUi.Ink, CuCardPad, y, cw - 2 * CuCardPad) + 9f;
-            y += CuRow(id + "Z", "BASE", OzUi.Muted, Esc(e.in_z ?? ""), OzUi.Ink2, false, y, cw) + 6f;
+            y += CuRow(id + "Z", "BASE", OzUi.Muted, Esc(e.previous ?? ""), OzUi.Ink2, false, y, cw) + 6f;
             y += CuRow(id + "N", "NOW", OzUi.Ink, Esc(e.now ?? ""), OzUi.Ink, false, y, cw);
             y += 17f;
             bg.TL(0, y0, cw, y - y0); edge.TL(0, y0, 3f, y - y0);

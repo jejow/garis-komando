@@ -284,7 +284,7 @@ namespace GarisKomando
             }
         }
 
-        /// <summary>parity P5: Zod's client bullet / flame / laser effects move 300 px/s = 37.5 m/s of game time (ebullet.cpp:7,
+        /// <summary>parity P5: base client bullet / flame / laser effects move 300 px/s = 37.5 m/s of game time (
         /// </summary>
         public static float ShotSpeed(float gameSpeed) => CombatView.ZodBulletMps * Mathf.Max(0.25f, gameSpeed);
 
@@ -304,7 +304,7 @@ namespace GarisKomando
             switch (w)
             {
                 case FxWeapon.Bolt: if (!OzHeroSquadView.PlayShot(e.objId, from, au)) au.PlayPitched("bolt", from, GainBolt, type == "grunt" ? 0.2f : 0.3f, e.objId, 1f, BankBolt); break;   // v3_bolt, rate +-3.5 %; DV108: a hero's own three sounds
-                case FxWeapon.Sniper: au.PlayPitched("sniper", from, GainSniper, 0f, e.objId, 0f, BankSniper); break;                    // authored rate (:1487)
+                case FxWeapon.Sniper: au.PlayPitched("sniper", from, GainSniper, 0f, e.objId, 0f, BankSniper); break;                    // authored rate
                 case FxWeapon.MachineGun: au.PlayPitched("burst", from, GainDefault, 0.32f, e.objId, 1f, BankRifleBurst); break;
                 default: au.PlayPitched("rifle", from, GainDefault, 0.2f, e.objId, 1f, BankRifleSingle); break;
             }

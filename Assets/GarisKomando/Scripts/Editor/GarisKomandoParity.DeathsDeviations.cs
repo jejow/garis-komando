@@ -12,7 +12,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV17", change = "Light vehicles flip on death (view only)",
-                zod = "jeep / APC / crane leave a wasted sprite for 5-7 s, then sparks (EDeath, edeath.cpp:22, DoSparks)",
+                zod = "jeep / APC / crane leave a wasted sprite for 5-7 s, then sparks (EDeath, DoSparks)",
                 gariskomando = "one in three (seeded per unit) is kicked up spinning with the legacy destruction launch (up 6.5-8.5 m/s, spin (sin a 4.3, 1.4 cos a, -cos a 4.3), restitution .12, damping .28 / .95), crashes with a clang, dust and a scorch, then burns like the others",
                 measured = "Play: GarisKomando/Deaths/Test: kill vehicles + cannons (outcome mode 'always') + slow-motion frame dump",
                 toggle = $"WreckFx.Flips = {WreckFx.Flips}",
@@ -40,7 +40,7 @@ namespace GarisKomando.EditorTools
                 list.Add(new Deviation
                 {
                     id = "DV20", change = "Robot death mix",
-                    zod = "missile -> body flies (ERobotTurrent), flame -> melt, every other kill -> one of 4 pop deaths (zrobot.cpp:369-378)",
+                    zod = "missile -> body flies (ERobotTurrent), flame -> melt, every other kill -> one of 4 pop deaths ",
                     gariskomando = $"pop shares: bullets {RobotDeathRule.ShareBullet:0.00}, laser {RobotDeathRule.ShareLaser:0.00}, splash {RobotDeathRule.ShareSplash:0.00}, flame {RobotDeathRule.ShareFlame:0.00}; the rest ragdoll / melt",
                     measured = "Play: GarisKomando/Deaths/Trace deaths",
                     toggle = "RobotDeathRule.Mix (GarisKomando/Deaths menu)",

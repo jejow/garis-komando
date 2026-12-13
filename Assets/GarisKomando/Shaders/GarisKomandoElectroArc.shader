@@ -9,7 +9,7 @@
 //    TEXCOORD1 = (core fraction, core gain, glow gain, seed); TEXCOORD2.x = mode (0 ribbon, 1 round glow, 2 ring band, 3 textured,
 //    4 soft aura ribbon: a wide Gaussian across with a faint bead, 5 ground disc: brightest at the centre, uv.y -1 centre .. 1 rim).
 //  * additive (One One), no depth write, a short soft-depth fade where an arc meets a hull or the ground (no hard seam lines), URP fog
-//    like GarisKomando/PyroFlame (an additive FX loses what the fog hides). Our own shader, no third-party code.
+//    like GarisKomando/PyroFlame (an additive FX loses what the fog hides).
 Shader "GarisKomando/ElectroArc"
 {
     Properties

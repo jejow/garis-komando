@@ -24,7 +24,7 @@ namespace GarisKomando.EditorTools
     ///     4 m from every ship's outline, off every ramp lane, its box overlapping nothing.
     ///  C  red's own game: every red start the same object for object as with the rule off (type, team, place, size, hit points, the head
     ///     start's places), the one new object being level 17's empty ship in the blue side's car park.
-    ///  D  the rule off: blue starts as before for every other object; 'Zod exact' (DV118 off): no shuttle on any level.
+    ///  D  the rule off: blue starts as before for every other object; 'Classic mode' (DV118 off): no shuttle on any level.
     ///  E  short matches with the ships (blue and red, levels 16 / 17, the computer's shuttle plan on): no exception, the same game twice.
     ///  F  the head start's own rule holds whatever options are on: with DV66 off (oz_exit_lanes 0, its 2-tile parking ring gone) every
     ///     head start vehicle of levels 16 / 17, both sides, still keeps 4 m from every ship's outline and off its ramp lane.
@@ -323,7 +323,7 @@ namespace GarisKomando.EditorTools
 
         static void PartD(string settings, Func<string, string> map, IList<(int x, int y, int r)> props)
         {
-            sb.AppendLine("D  the rule off; 'Zod exact'");
+            sb.AppendLine("D  the rule off; 'Classic mode'");
             bool ok = true; var why = new StringBuilder();
             foreach (var lv in Levels)
             {
@@ -345,7 +345,7 @@ namespace GarisKomando.EditorTools
                     int sh = w.Objects.Count(o => o.IsShuttle);
                     if (sh != 0) { zok = false; zwhy.Append($" {lv} {(blue ? "blue" : "red")}: {sh};"); }
                 }
-            V(zok, "'Zod exact' (DV118, DV134, DV144 off): no shuttle on any level for either side" + zwhy);
+            V(zok, "'Classic mode' (DV118, DV134, DV144 off): no shuttle on any level for either side" + zwhy);
         }
 
         static bool noExitLanes;

@@ -13,7 +13,7 @@ namespace GarisKomando.EditorTools
     /// the off-editor harness runs the same code). The rule switch is set by name, so the same file runs on the rules without the kit too
     /// (its "off" rows must then be the same). Every switch is put back afterwards.
     /// <list type="bullet">
-    /// <item>R rules: when the crane can be sniped (driver inside, up, back in, resting, empty, 'Zod exact'), the HP of one driver hit on it
+    /// <item>R rules: when the crane can be sniped (driver inside, up, back in, resting, empty, 'Classic mode'), the HP of one driver hit on it
     /// per attacker, every other target's driver hit unchanged.</item>
     /// <item>F fights: one attacker unit (a full squad for robots) against one crewed blue crane that stands and fires back (DV31), everything
     /// mortal, the switches of a game in Play; 40 fights per attacker, the rule off (the game before) and on. 80 px apart (inside both

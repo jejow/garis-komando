@@ -525,7 +525,7 @@ namespace GarisKomando
             }
             if (slow.Length > 0) sb.AppendLine("\nEvery gap of the slow shooters (attack_speed 1 s or more):\n").Append(slow);
             sb.AppendLine("\n## Drawn rounds (the speed each round / flame was drawn at: WeaponsV2Runner.DrawnMps, LegacyMatch.Shot, GarisKomandoPyroFire)\n\n| weapon | rounds | mean m/s | max m/s | Zod m/s |\n|---|---|---|---|---|");
-            foreach (var kv in run.DrawnMps) sb.AppendLine($"| {kv.Key} | {kv.Value.y:0} | {kv.Value.x / Mathf.Max(1f, kv.Value.y):0.00} | {kv.Value.z:0.00} | {CombatView.ZodBulletMps * g.gameSpeed:0.00} (300 px/s: ebullet.cpp:7, elaser.cpp:9, eflame.cpp:10) |");
+            foreach (var kv in run.DrawnMps) sb.AppendLine($"| {kv.Key} | {kv.Value.y:0} | {kv.Value.x / Mathf.Max(1f, kv.Value.y):0.00} | {kv.Value.z:0.00} | {CombatView.ZodBulletMps * g.gameSpeed:0.00} (300 px/s: simulation) |");
             sb.AppendLine("\n## Shell and rocket flights (real clock MissileFired -> MissileExploded)\n\nClean = no frame over 30 ms between the fire and the blast. The sim flight is what the view draws the shell / rocket for; Zod = distance / attack_missile_speed.\n\n" +
                           "| shooter | flights (clean) | mean real s, clean | mean sim flight s | mean Zod s | real / sim, clean | real / sim, all | sim / Zod |\n|---|---|---|---|---|---|---|---|");
             foreach (var grp in flights.GroupBy(f => f.type))

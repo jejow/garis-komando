@@ -70,7 +70,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV88", change = "Level 16: the trees that close a tile can be destroyed like rocks",
-                zod = "no such objects: the trees of the tile art block nothing and nothing can destroy them; the only barriers that can be destroyed are rocks, huts and map objects (orock.cpp:678-686, omapobject.cpp:77)",
+                zod = "no such objects: the trees of the tile art block nothing and nothing can destroy them; the only barriers that can be destroyed are rocks, huts and map objects ",
                 gariskomando = "ZWorld.TreeTiles.cs: every tall tree, mangrove or vine of the dressed level that stands on a tile units could enter is a neutral map item (the list ZTreeTilesData is generated from the scenery list " +
                         $"that closed these tiles in the level data before; the same kind of object as the Desert palms, DV67) with {ZWorld.TreeHealthOfRock:0.##} of a rock's hit points ({hp} against {rockHp}): attacked by explosives only and hurt by " +
                         "missile splash, like a rock; its tile is a barrier that can be destroyed, like a rock's (units with explosives plan through it and blast it when they reach it, which is all the CPU ever does to it; fire lines across it are blocked); " +

@@ -23,11 +23,11 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV204", change = "Fort guns are answered on the way: the range to an enemy fort tower gun is measured to its tower's body (every attacker); an enemy tower gun in reach, or shooting at a unit (or its side, the unit in its reach), is its first target, also on a move",
-                zod = "range is measured centre to centre (points_within_distance, zobject.cpp:4760-4765); a unit fires at the first enemy in its range (CheckPassiveEngage, zobject.cpp:1603-1853) and keeps that target while it stays in range; an attack-move picks at random among the enemies within range + 40 px (CheckAttackTo, quirk 11.11); a plain move never turns off its way",
+                zod = "range is measured centre to centre (points_within_distance); a unit fires at the first enemy in its range (CheckPassiveEngage) and keeps that target while it stays in range; an attack-move picks at random among the enemies within range + 40 px (CheckAttackTo, quirk 11.11); a plain move never turns off its way",
                 gariskomando = "range at an enemy fort tower gun (every weapon of every attacker: vehicles, robots, guns) = to the tower's body, a disc of ZWorld.FortTowerBodyPx (24 px, 3 m) round the gun's centre, as DV26 measures buildings to their walls; a unit with a tower gun's body in its reach fires at it before any target it picks itself (not over a named target); every half second: the nearest enemy fort tower gun (missile cannon, howitzer, gun, gatling on a tower spot) whose target is this unit, or a unit of its side while this unit is in the gun's reach, and that this unit can damage: an idle unit, a unit on a move (plain or attack-move, not a sprint), an automatic chase or an attack picked on the way gets an ATTACK on the gun in front of it (Zod's planner to a spot in range with a clear shot; the calm-move rule does not end it), then its order goes on; " +
                         "a unit holding position, stunned or on an order of its own kind fires at the gun first when it is in range. Both sides; ranges, damage and the guns' own choice unchanged (Sim/ZObject.FortGunAnswer.cs)",
                 measured = measured,
-                toggle = "ZWorld.FortGunAnswerDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; the parity report's Zod rows and probes hold it off)",
+                toggle = "ZWorld.FortGunAnswerDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

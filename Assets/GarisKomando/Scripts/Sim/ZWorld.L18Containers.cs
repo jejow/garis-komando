@@ -4,12 +4,12 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// GarisKomando 1.5 deviation DV201 "level 18's shipping containers in the water" (kit level18_containers). Z has no such object. Each of the
+    /// GarisKomando 1.5 deviation DV201 "level 18's shipping containers in the water" (kit level18_containers). The base game has no such object. Each of the
     /// half-sunk, tilted rusty containers in level 18's water is a destructible map item made EXACTLY as the game's other destructible objects
-    /// in water, the Car Park's harbour wrecks (DV39, Sim/ZWorld.Wrecks.cs), on Zod's own rules for destroyable map barriers (rocks, huts, map
-    /// objects: orock.cpp:678-686, ohut.cpp:247, omapobject.cpp:77):
+    /// in water, the Car Park's harbour wrecks (DV39, Sim/ZWorld.Wrecks.cs), on base own rules for destroyable map barriers (rocks, huts, map
+    /// objects: simulation):
     /// <list type="bullet">
-    /// <item>a neutral map item of <see cref="WreckType"/> with Zod's map-object hit points (map_item.map_item.health x MAX_UNIT_HEALTH = 1667),
+    /// <item>a neutral map item of <see cref="WreckType"/> with base map-object hit points (map_item.map_item.health x MAX_UNIT_HEALTH = 1667),
     /// attacked by explosives only (Toughs, tanks, cannons, the MLRS, grenades; rifles cannot hurt it) and hurt by any missile splash;</item>
     /// <item>its whole footprint (<see cref="L18ContainerTiles"/>: 3 x 1 or 1 x 3 shallow-water tiles; 2 x 3 for the west one of the leaning pair) is a
     /// destroyable impassable: robots and the amphibious Bizon path round it, units with explosives blast it when it is in their way, it bars a
@@ -26,7 +26,7 @@ namespace GarisKomando.Sim
     /// stumps, DV197); the Bizon's river crossing the same. Made at map load AFTER every other object (ZWorld.Create's last object step), so
     /// every older object keeps its id; deterministic (fixed data of this file, object order, no random draw, no clock). Nothing here reads a
     /// level id: the map file is tested (<see cref="L18Map"/>). Switch <see cref="L18ContainersDeviation"/>: the game sets it at every start
-    /// (View/ZGame.cs, off in 'Zod exact'); headless default off, so every older check, bot line and parity row keeps its numbers.
+    /// (View/ZGame.cs, off in 'Classic mode'); headless default off, so every older check, bot line and parity row keeps its numbers.
     /// </summary>
     public sealed partial class ZWorld
     {
@@ -63,7 +63,7 @@ namespace GarisKomando.Sim
                 o.WidthPix = w * 16; o.HeightPix = h * 16; o.SetCords(tx * 16, ty * 16);
                 o.IsDestroyableImpass = true;                                                 // SetClassFlags gave AttackedByExplosives (a map item)
                 o.VehicleWreck = false;                                                       // a steel container, not a car wreck: never crushed (DV193)
-                o.MaxHealth = o.Health = (int)(S.map_item_health * ZConst.MAX_UNIT_HEALTH);   // Zod map object HP (1667)
+                o.MaxHealth = o.Health = (int)(S.map_item_health * ZConst.MAX_UNIT_HEALTH);   // base map object HP (1667)
                 SetMapImpassables(o);                                                         // the whole footprint, destroyable (WreckImpassables)
                 L18Containers.Add(o);
             }

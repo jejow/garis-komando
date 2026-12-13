@@ -13,10 +13,10 @@ namespace GarisKomando.Sim
     /// cap); the fort defender (DV41) is never knocked. Deterministic: sim time only, object order. All robot types, the Electrobot too.</para>
     /// <para>
     /// Zod's speeds are already the live numbers (tough 150, missile_cannon
-    /// 128, MLRS 70 px/s, default_settings.txt), so the slower rockets are a deviation: RocketSpeedFactor x the Zod speed for
+    /// 128, MLRS 70 px/s, default_settings.txt), so the slower rockets are a deviation: RocketSpeedFactor x the base speed for
     /// the Tough's bazooka (also an APC's Tough crew) and the missile cannon; MLRS and the mech's rockets keep Zod's. The lead
     /// (EstimateMissileTarget), scatter, damage, splash and the target's dodge use the slower speed like any Zod missile.</para>
-    /// OFF = Zod exact (the parity report's Zod rows, 'Zod exact' oz_zod_exact 1, PlayerPrefs oz_knock_hold / oz_rocket_speed 0).
+    /// OFF = Classic mode (the parity report's Zod rows, 'Classic mode', PlayerPrefs oz_knock_hold / oz_rocket_speed 0).
     /// </summary>
     public partial class ZObject
     {

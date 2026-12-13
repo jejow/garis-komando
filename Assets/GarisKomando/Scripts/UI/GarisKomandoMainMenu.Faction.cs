@@ -19,7 +19,7 @@ namespace GarisKomando
     //  * Hover tip (item 81): "TIP: Wise choice!" / "TIP: You chose... poorly." under the poster pointed at (or focused).
     //  * The pick (click, ENTER, the gamepad's A; a finger: the first tap shows the tip, the second picks): the stamp sound, the poster pops,
     //    Zod says the joke (item 78b) on his voice bus with its words on the plate, then the level selection of that side opens.
-    //    'Zod exact' (the box was not offered there either): the EvilZod poster is locked (ui_disabled).
+    //    'Classic mode' (the box was not offered there either): the EvilZod poster is locked (ui_disabled).
     //  * Keys: LEFT / RIGHT (A / D) focus a poster, ENTER picks, ESC / BACK to the main menu; the level selection's BACK and ESC come back
     //    here. A gamepad and a finger drive the same pointer and keys (OzTouch).
     // Hooks in GarisKomandoMainMenu.cs: View.Faction, PLAY, Build, ApplyView, Update, Keys, TickViews, GoSelect / GoMain from here, the level
@@ -172,14 +172,14 @@ namespace GarisKomando
             if (!fcRoot) return;
             fcRoot.gameObject.SetActive(true);
             fcPicked = -1; fcTap = -1; fcHover = -1; fcPickLen = 0f;
-            fcFocus = OzPlayBlue.Offered() ? OzFaction.Chosen : OzFaction.Red;                               // 'Zod exact': the focus starts on the poster that can be picked
+            fcFocus = OzPlayBlue.Offered() ? OzFaction.Chosen : OzFaction.Red;                               // 'Classic mode': the focus starts on the poster that can be picked
             for (int i = 0; i < 2; i++) if (fc[i] != null) { fc[i].focusK = fc[i].dimK = fc[i].tipK = 0f; fc[i].follow = fc[i].followVel = Vector2.zero; fc[i].hover = fc[i].hoverVel = 0f; }
             fcMood = fcMoodVel = 0f;
             fcRig = OzFactionPosters.Open(transform);
             OpenFactionDeck();                                                                                 // k75a3: the VS sign's, the cards' and the live prints' pictures and fonts
             if (bgLevel >= 0 && previews[bgLevel].VideoOk) previews[bgLevel].Player.isLooping = true;      // no loop-end alternation off the main menu
             FactionOpens++;
-            Debug.Log($"[Garis Komando Menu] faction screen ({from}): the side picked last {OzFaction.General[OzFaction.Chosen]}{(OzPlayBlue.Offered() ? "" : "; 'Zod exact': the blue side locked")}");
+            Debug.Log($"[Garis Komando Menu] faction screen ({from}): the side picked last {OzFaction.General[OzFaction.Chosen]}{(OzPlayBlue.Offered() ? "" : "; 'Classic mode': the blue side locked")}");
         }
 
         /// <summary>After a pick: the level selection of that side.</summary>

@@ -4,7 +4,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// GarisKomando 1.5 deviation DV185 "the RAM DUEL" (kit big_tanks_fx, on DV182 the Mammoth's ram and DV183 the Bizon's crush, which share one
-    /// Z has neither; every number is GarisKomando's.
+    /// The base game has neither; every number is GarisKomando's.
     /// <para>MUTUAL RAMS (Mammoth vs Bizon, Mammoth vs Mammoth, Bizon vs Bizon, enemies trying to ram each other): ONE clean result. When a tank
     /// would start a ram (or a crush) on a tank that is already ramming IT, the duel is decided at once: the ram that started FIRST wins (its
     /// start tick); started in the same tick: the LOWER object id wins. The loser's ram is cancelled that very tick (its waypoint goes, its order
@@ -16,7 +16,7 @@ namespace GarisKomando.Sim
     /// crushed: the crushed target is destroyed the next tick (it was under its front: it never lives on under a dead Bizon for the rest of the
     /// 3 s fallback), and the Bizon's crush state is cleared.</para>
     /// <para>Deterministic: tick counts and object ids only, no random draw, no clock. Switch <see cref="ZWorld.RamDuelDeviation"/>: View/ZGame.cs
-    /// on at every start (off in 'Zod exact'); headless default off; the parity report and the counted checks hold it off; it only acts while
+    /// on at every start (off in 'Classic mode'); headless default off; the parity report and the counted checks hold it off; it only acts while
     /// DV182 or DV183 is on. Off: DV182 / DV183 exactly as before (the first to reach contact in object order wins).</para>
     /// </summary>
     public partial class ZObject
@@ -69,7 +69,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV185 the RAM DUEL (Sim/ZObject.RamDuel.cs). ZGame turns it on at every start (off in 'Zod exact'); headless default off.</summary>
+        /// <summary>DV185 the RAM DUEL (Sim/ZObject.RamDuel.cs). ZGame turns it on at every start (off in 'Classic mode'); headless default off.</summary>
         public static bool RamDuelDeviation = false;
 
         /// <summary>The parity report and the older counted checks: off while this lives.</summary>

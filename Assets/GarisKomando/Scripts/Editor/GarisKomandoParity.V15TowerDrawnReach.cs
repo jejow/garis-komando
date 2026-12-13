@@ -24,12 +24,12 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV208", change = "The reach between a unit and a fort tower gun is measured to where its tower is drawn, ONE distance both ways (every attacker and the tower gun itself, every fort, both sides)",
-                zod = "a fort's tower guns stand on its four turret spots, fort-local px (16,0) (112,0) (16,48) (112,48) (bfort.cpp:534-548), and range is measured centre to centre (points_within_distance, zobject.cpp:4760-4765)",
+                zod = "a fort's tower guns stand on its four turret spots, fort-local px (16,0) (112,0) (16,48) (112,48) , and range is measured centre to centre (points_within_distance)",
                 gariskomando = "the view draws each tower gun on its corner tower of the fort model, 56 px east / west and 27-30 px (north row) or 74-77 px (south row) south of its rule spot; a weapon's range at a fort tower gun is measured to that drawn tower (DV204's 24 px body round it) when it is nearer than the rule centre, else to the rule centre as before; " +
                         "round 6 (kit tower_reach_fair_r6): the tower gun's own range at a unit is measured by the SAME distance (from its drawn tower when that is nearer), so it answers every unit that hits it from inside its own reach, and a weapon with a shorter table range never outreaches it through DV204's body; " +
                         "the gun's spot, aim and damage unchanged (Sim/ZObject.TowerDrawnReach.cs)",
                 measured = measured,
-                toggle = "ZWorld.TowerDrawnReachDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; the parity report's Zod rows and probes hold it off)",
+                toggle = "ZWorld.TowerDrawnReachDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

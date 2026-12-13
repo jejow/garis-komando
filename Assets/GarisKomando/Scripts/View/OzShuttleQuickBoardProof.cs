@@ -242,7 +242,7 @@ namespace GarisKomando
         {
             Application.targetFrameRate = 60;
             if (W == null || input == null || bv == null) { Log("no game (level 16 in Play)"); fails++; Finish(); yield break; }
-            if (!ZWorld.ShuttlePlayableDeviation || !ZWorld.ShuttleOn) { Log("no playable shuttle (level 16, the option SHUTTLE on, not 'Zod exact')"); fails++; Finish(); yield break; }
+            if (!ZWorld.ShuttlePlayableDeviation || !ZWorld.ShuttleOn) { Log("no playable shuttle (level 16, the option SHUTTLE on, not 'Classic mode')"); fails++; Finish(); yield break; }
             me = g.player;
             int bots = W.Bots.Count; W.Bots.Clear(); HoldFire();
             dn = FindFirstObjectByType<DayNight>(); if (dn) { dn.timeOfDay = 0.10f; dn.Apply(0.10f); dn.running = false; }

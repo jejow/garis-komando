@@ -9,7 +9,7 @@ namespace GarisKomando
     /// 1-(1-p)^4, base 13.5, cap flatten lerp(1, .45, min(4p, 1)), cap spin .2 rad/s, stem after .15 s at half the rise with
     /// radius .3 x cap, opacity (cap .96 / stem .9) x (1 - smoothstep(.68, 1, p))), scaled x1.4 for our 20 m fort.
     /// Around it: a white flash, the big ground shockwave, a large scorch, heavy shake, the fort charring with Zod's
-    /// 12-17 side explosions and debris (bfort.cpp:419-481). Visual only: Zod's fort death deals no extra damage.
+    /// 12-17 side explosions and debris. Visual only: Zod's fort death deals no extra damage.
     /// <para>
     /// per-pixel TEMPERATURE (GarisKomando/Nuke v3: white-hot centre -> hot -> orange -> deep orange -> ember -> smoke) at an HDR gain
     /// that stays 2-4x above the bloom threshold for the whole mushroom (Gain(t): 7 at the blast, ~3 while it rises, 1.9 at
@@ -256,7 +256,7 @@ namespace GarisKomando
             StartCoroutine(Rumble(at));
             StartCoroutine(Skirt(at));
             yield return null;
-            // Zod fort death (bfort.cpp:419-481): 12-17 side explosions in the fort box, debris flying out for 3-5 s
+            // Zod fort death: 12-17 side explosions in the fort box, debris flying out for 3-5 s
             int n = 12 + Random.Range(0, 6);
             for (int i = 0; i < n && fx; i++)
             {

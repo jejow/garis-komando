@@ -293,7 +293,7 @@ namespace GarisKomando
         IEnumerator All()
         {
             Application.targetFrameRate = 60;
-            if (!Bind()) { Log("no playable shuttle (level 16 in Play, the option SHUTTLE on, not 'Zod exact')"); fails++; Finish(); yield break; }
+            if (!Bind()) { Log("no playable shuttle (level 16 in Play, the option SHUTTLE on, not 'Classic mode')"); fails++; Finish(); yield break; }
             T0 = Time.unscaledTime; flushedTo = T0;
             yield return WaitFor(() => OzShuttleBreakup.PlanDone, 30f);                                    // the break-up plan is cut one step a frame from the level's start
             Log($"K256e break-up proof {mode}, {UnityEngine.SceneManagement.SceneManager.GetActiveScene().name}, {Screen.width}x{Screen.height}, quality {OzQuality.Name}; break-up plan: {OzShuttleBreakup.LastPlan}");

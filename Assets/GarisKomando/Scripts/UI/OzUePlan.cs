@@ -303,7 +303,7 @@ namespace GarisKomando
 
         // ================================================================ the help card's stats words (UI/OzUeHelpCard.cs)
         /// <summary>One line under the keys (12 u, the card's full width): which stats the levels use.</summary>
-        public const string HelpStats = "Levels play GarisKomando, or your saved Custom stats if picked on the level screen.";
+        public const string HelpStats = "Choose default or saved Custom stats on the level screen.";
         public const float HelpStatsSize = 12f;
         public const string HelpEsc = "Close, else main menu";
 

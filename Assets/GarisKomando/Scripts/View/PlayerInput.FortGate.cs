@@ -6,9 +6,9 @@ using UnityEngine.InputSystem;
 namespace GarisKomando
 {
     /// <summary>
-    /// only, no rule changes: the ENTER_FORT order itself is Zod's (PlayerInput.BuildWaypoint, zobject.cpp:2774-2913).
+    /// only, no rule changes: the ENTER_FORT order itself is Zod's (PlayerInput.BuildWaypoint).
     /// <para>Before: a right-click gave ENTER_FORT only when the pointer was over the fort's picture AND the ground point under it lay on
-    /// Zod's small door rectangle (bfort.cpp:517-532, <see cref="OnFortDoor"/>: 2 x 6 tiles of the gate tunnel). At the RTS camera
+    /// Zod's small door rectangle (<see cref="OnFortDoor"/>: 2 x 6 tiles of the gate tunnel). At the RTS camera
     /// that ground point lies behind the walls for most of the door's picture, so most clicks on the door were attacks on the fort,
     /// and the ground in front of the gate was a plain move.</para>
     /// <para>Now, with a robot or a vehicle of the player selected (who may enter: the same units as before), a plain right-click

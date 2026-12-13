@@ -58,7 +58,7 @@ namespace GarisKomando
 
         internal static bool Chance(uint h, uint n) => Force == 1 || (Force == 0 && h % n == 0u);
 
-        /// <summary>Zod EDeath::DoSparks (edeath.cpp): when a wreck has burnt 5-7 s, 40-70 sparks fly out (1.5-1.7 s, up to 180 px
+        /// <summary>Zod EDeath::DoSparks: when a wreck has burnt 5-7 s, 40-70 sparks fly out (1.5-1.7 s, up to 180 px
         /// sideways, rising): a spark fountain. Also ECannonDeath (the wasted gun, 2-4 s) and map objects (20-40).</summary>
         public static void SparkFountain(Vector3 at, int count, float spread, uint seed)
         {
@@ -106,9 +106,9 @@ namespace GarisKomando
         Rigidbody wreckBody; Vector3 fadeFrom;
 
         /// <summary>A vehicle or cannon died (replaces the flat Charred = 1 black clone). Zod first: tanks throw their turret at once
-        /// (vlight.cpp:261-278, ETurrentMissile to the sim's debris point, 3-4 s); a cannon stays a burning "wasted" gun for 2-4 s
-        /// (ecannondeath.cpp:28-29), then sparks and its turret / barrel flies for the rest of Zod's 7-10 s; a vehicle wreck burns
-        /// 5-7 s (edeath.cpp:22, 3-5 little fires + big smoke) and ends in a spark fountain (EDeath::DoSparks, 40-70 sparks).
+        /// (ETurrentMissile to the sim's debris point, 3-4 s); a cannon stays a burning "wasted" gun for 2-4 s
+        /// , then sparks and its turret / barrel flies for the rest of Zod's 7-10 s; a vehicle wreck burns
+        /// 5-7 s (little fires + big smoke) and ends in a spark fountain (EDeath::DoSparks, 40-70 sparks).
         /// GarisKomando on top (DV17 / DV18, seeded per unit, never every time): a light vehicle flips up spinning (1 in 3); a vehicle
         /// explodes into its parts at once (1 in 3 of the rest) or cooks off into parts when it has burnt out (1 in 3); a cannon's
         /// base falls apart when its barrel flies (1 in 2). What stays is a partly burnt wreck that smoulders and then fades (sinks),

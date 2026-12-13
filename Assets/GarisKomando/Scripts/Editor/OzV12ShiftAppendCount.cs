@@ -152,7 +152,7 @@ namespace GarisKomando.EditorTools
             sb.AppendLine(OzV11Kit.Verdict(directOk, "P8 the prefix leaves alone a plain queue, a squad member, a queue with the rule off and a destroyed unit (G above)"));
             sb.AppendLine(OzV11Kit.Verdict(!exception, "P9 no exception"));
             sb.AppendLine(OzV11Kit.Verdict(same, "P10 deterministic: every row run twice, the same lines"));
-            sb.AppendLine(OzV11Kit.Verdict(ZWorld.ShiftAppendDeviation, "P11 the rule's switch is on outside the runs (put back by the check; the game sets it at every start, off in 'Zod exact')"));
+            sb.AppendLine(OzV11Kit.Verdict(ZWorld.ShiftAppendDeviation, "P11 the rule's switch is on outside the runs (put back by the check; the game sets it at every start, off in 'Classic mode')"));
             return sb.ToString();
         }
 

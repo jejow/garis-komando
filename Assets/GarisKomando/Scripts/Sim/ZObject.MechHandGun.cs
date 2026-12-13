@@ -28,7 +28,7 @@ namespace GarisKomando.Sim
     /// Each shot: <see cref="ZEventType.MechHandGun"/> (objId = the mech, otherId = the robot, x / y = its centre, value = HP removed,
     /// flag = hit, flag2 = killed); a hit books the kill and the squad's help call as every direct hit. Deterministic: sim time and the
     /// world's Zod rand() stream only (one hit roll per shot, as the Psycho's), no frame time, no view state.
-    /// Switch: <see cref="ZWorld.MechHandGunDeviation"/> (the game turns it on at every start, off in 'Zod exact'; headless default off).
+    /// Switch: <see cref="ZWorld.MechHandGunDeviation"/> (the game turns it on at every start, off in 'Classic mode'; headless default off).
     /// View: View/MechHandGunView.cs (the arm aims within the arc, the Psycho's tracers, muzzle flash, burst sound, casings).
     /// </summary>
     public partial class ZObject
@@ -134,7 +134,7 @@ namespace GarisKomando.Sim
             HandGunArmStep(time);                                                                             // the arm turns first (ZObject.MechHandGunAim.cs)
             if (Destroyed || Owner == Team.Neutral || Drivers.Count == 0 || !HandGunWindow(time)) { hgTarget = null; return; }
             if (hgWindowSeen != hgRocketAt) { hgWindowSeen = hgRocketAt; hgNextScan = 0; }                 // a new window: look for a robot at once
-            if (time < hgNextShot) return;                                                                    // the Psycho's own cooldown test (zobject.cpp:2113)
+            if (time < hgNextShot) return;                                                                    // the Psycho's own cooldown test
             var u = World.S.Unit(ZWorld.HandGunType);
             if (u == null) return;
             double cycle = ZWorld.ReloadOf(ZWorld.HandGunType, u);
@@ -148,7 +148,7 @@ namespace GarisKomando.Sim
                 if (!HandGunValid(t, radius, lx, ly))
                 {
                     t = null;
-                    if (time >= hgNextScan) { hgNextScan = time + 0.5; t = HandGunNearest(radius, lx, ly); }  // Zod's passive check interval (zobject.cpp:1603)
+                    if (time >= hgNextScan) { hgNextScan = time + 0.5; t = HandGunNearest(radius, lx, ly); }  // Zod's passive check interval
                 }
             }
             hgTarget = t;
@@ -156,7 +156,7 @@ namespace GarisKomando.Sim
             if (!HandGunAimed(time, t, lx, ly)) return;                                                       // no shot before the arm is on it (ZObject.MechHandGunAim.cs)
             hgNextShot = time + cycle; HandGunLastShot = time;
             HandGunShots++; if (ZWorld.HandGunShotsFired < int.MaxValue) ZWorld.HandGunShotsFired++;
-            if (CoverMiss(t, World.Rng.Roll(), ZWorld.HitChanceOf(ZWorld.HandGunType, u)))                  // Zod's hit roll (zobject.cpp:2187), DV122
+            if (CoverMiss(t, World.Rng.Roll(), ZWorld.HitChanceOf(ZWorld.HandGunType, u)))                  // Zod's hit roll, DV122
             {
                 World.Emit(ZEventType.MechHandGun, this, t, t.CenterX, t.CenterY, 0, 0, false, false);
                 return;
@@ -173,7 +173,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV146 the mech's hand gun (ZObject.MechHandGun.cs). The game turns it on at every start (off in 'Zod exact'); headless default off.</summary>
+        /// <summary>DV146 the mech's hand gun (ZObject.MechHandGun.cs). The game turns it on at every start (off in 'Classic mode'); headless default off.</summary>
         public static bool MechHandGunDeviation = false;
         /// <summary>DV146: the unit type that carries it (the mech = Zod's medium tank) and the robot type whose row of the rule table it fires.</summary>
         public const string HandGunCarrier = "medium", HandGunType = "psycho";

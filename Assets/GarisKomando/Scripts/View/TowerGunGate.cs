@@ -10,7 +10,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// centre, all 8 towers, both levels, under 5 cm, in the gate). In the running level, for both forts, all 4 turret spots
-    /// (bfort.cpp:534-548) and all 4 cannon types (gun, gatling, howitzer, missile cannon): a cannon is created on the spot
+    ///  and all 4 cannon types (gun, gatling, howitzer, missile cannon): a cannon is created on the spot
     /// (ZWorld.CreateObject + ZGame.SpawnUnitView, like CrewSeatCheck; the map's own tower cannon is hidden meanwhile), UnitView seats
     /// it, and after 3 frames the drawn transforms are measured against the pad (TowerMounts.PadWorld = the measured plate centre):
     ///   turn axis (…TurretYaw) and base-plate centre (TowerGunSeat.BaseCentre logic: the base part's own geometry) within 5 cm,

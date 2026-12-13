@@ -9,10 +9,10 @@ namespace GarisKomando.Sim
     /// throws him sideways) and hurts him (RunOverHurtFrac = 25 % of his max health head-on, RunOverGlanceFrac = 10 % on a glancing hit, never below 1 HP). Only if the vehicle then drives on over
     /// him (his centre under the inner hull, at least RunOverSquashDelay s after the hit) is he squashed: instant death, the vehicle's crew
     /// gets the kill (veterancy), the view flattens his own mesh into a pancake (UnitView.Squash). A glancing hit leaves him beside the
-    /// path: he gets up hurt. Own-team robots are never hit (they step aside / are pushed as before: no friendly fire, Z's rule); the
+    /// path: he gets up hurt. Own-team robots are never hit (they step aside / are pushed as before: no friendly fire, the base rule); the
     /// CPU obeys the same rule (it is the sim). The moving vehicle and an enemy robot are exempt from the spacing gate (ZPathing.PairExempt),
     /// so the vehicle drives into him instead of queueing behind him. Deterministic: sim positions, sim time, object order, no rand().</para>
-    /// OFF = Zod exact (oz_zod_exact 1, PlayerPrefs oz_run_over 0, every Zod parity row).
+    /// OFF = Classic mode (ClassicRulesKey 1, PlayerPrefs oz_run_over 0, every baseline check).
     /// </summary>
     public partial class ZObject
     {

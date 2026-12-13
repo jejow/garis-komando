@@ -23,11 +23,11 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV203", change = "March grabs: one robot of a walking squad takes a flag or an empty gun on the way, the rest walk on (human teams)",
-                zod = "only an idle unit looks for a flag or an empty vehicle / gun (auto_grab_flag_distance / auto_grab_vehicle_distance 220 px, zobject.cpp:1603-1853, zsettings.cpp:276-277); only the squad leader looks and the whole squad follows it; a walking squad takes nothing",
+                zod = "only an idle unit looks for a flag or an empty vehicle / gun (auto_grab_flag_distance / auto_grab_vehicle_distance 220 px); only the squad leader looks and the whole squad follows it; a walking squad takes nothing",
                 gariskomando = $"on the player's plain move a robot squad looks every half second: a flag that is not its team's within {220} px of any member, or an empty gun within {ZWorld.MarchGrabGunPx} px; the ONE member nearest it leaves the squad (DV98's split), runs (DV54) and takes the flag, then walks the squad's remaining order to the same place, or mans the gun; the others walk on. " +
                         "One robot per target and order; DV84's one-vehicle-per-order mark unchanged; DV130 under fire; not on a bridge approach or a retreat; the computer unchanged (Sim/ZObject.MarchGrab.cs)",
                 measured = measured,
-                toggle = "ZWorld.MarchGrabDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; the parity report's Zod rows and probes hold it off)",
+                toggle = "ZWorld.MarchGrabDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

@@ -41,7 +41,7 @@ namespace GarisKomando.EditorTools
                 measured = string.Join("; ", parts);
             }
             catch (Exception ex) { measured = "the probe threw " + ex.GetType().Name + ": " + ex.Message; pass = false; }
-            bool exact = getInt("oz_zod_exact", 0) != 0;
+            bool exact = getInt(ZConst.ClassicRulesKey, 0) != 0;
             list.Add(new Deviation
             {
                 id = "DV109", change = "Calm follow: a unit behind a slower one going its way eases to its pace at a steady gap",
@@ -52,7 +52,7 @@ namespace GarisKomando.EditorTools
                         $"changing by at most {ZPathing.FollowAccel} px/s per second up and {ZPathing.FollowBrake} down; only its step gets shorter (heading, path and order untouched); not counted as pressed by its team; a unit ahead that stands {ZPathing.FollowStill} s is let go to the gate's own rules; " +
                         "with the option FAST UNITS PASS SLOW ONES on, a unit the passing rule may take goes round as that rule says. Before: full speed to the spacing, then the step cut at once, again and again (stop and go), pressed against the slower unit's back",
                 measured = measured,
-                toggle = "ZWorld.CalmFollowDeviation: View/ZGame.cs sets it at every level start (on unless 'Zod exact'); off in the parity rows and every counted check unless they set it",
+                toggle = "ZWorld.CalmFollowDeviation: View/ZGame.cs sets it at every level start (on unless 'Classic mode'); off in the parity rows and every counted check unless they set it",
                 status = !pass ? DevCheck : !exact ? DevActive : DevActive + " (off by pref)",
             });
         }

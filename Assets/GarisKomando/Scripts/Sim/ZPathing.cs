@@ -5,9 +5,9 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// Zod has no unit-unit collision (research 7.4: units overlap freely, squads stack on one pixel),
-    /// kills an order at the first wall (zobject.cpp:3470-3484), lets minions clip walls and freeze on impassable tiles with
-    /// speed 0 (research 11.9), and sends a unit straight at a target its A* cannot reach (zpath_finding.cpp:810-900,
-    /// zpath_finding_astar.cpp). This layer keeps every Zod speed, path and rule and adds, in the sim, on the pixel grid,
+    /// kills an order at the first wall, lets minions clip walls and freeze on impassable tiles with
+    /// speed 0 (research 11.9), and sends a unit straight at a target its A* cannot reach (
+    /// simulation). This layer keeps every base speed, path and rule and adds, in the sim, on the pixel grid,
     /// deterministic (object order, no RNG):
     ///  - ZSeparation.cs: the movement gate (never step closer than the minimum spacing to another unit; a leader is never
     ///    blocked by its own minions), walking units pushing standing team-mates aside (a chain up to three deep, never
@@ -92,12 +92,12 @@ namespace GarisKomando.Sim
         /// <summary>Minimum centre distance of two units (robots 12 px = 1.5 m, robot-vehicle 22 px, vehicles 32 px).</summary>
         public static int MinSpacing(ZObject a, ZObject b) => Radius(a) + Radius(b);
         /// <summary>The unit really walks: a velocity AND a waypoint. Zod's SetVelocity keeps a velocity component under 0.1 px/s
-        /// when it stops a unit (the `fabs(dx - old_dx) &lt; 0.1` hysteresis, zobject.cpp:3646-3647), so an idle unit can keep
+        /// when it stops a unit (the `fabs(dx - old_dx) &lt; 0.1` hysteresis), so an idle unit can keep
         /// such a "ghost walker" blocked a squad mate's regroup for 120 s and counted as lane traffic.</summary>
         public static bool Moving(ZObject o) => o.IsMoving && o.Waypoints.Count > 0;
         public static bool SameSquad(ZObject a, ZObject b) => a.Leader == b || b.Leader == a || (a.Leader != null && a.Leader == b.Leader);
         /// <summary>Spacing the movement gate keeps: squad members 14 px, everyone else the minimum + 1 px (Zod snaps a unit onto
-        /// its waypoint pixel and drops the sub-pixel carry, up to 1 px, zobject.cpp:3395-3420).</summary>
+        /// its waypoint pixel and drops the sub-pixel carry, up to 1 px).</summary>
         static int GateSpacing(ZObject a, ZObject b) => SameSquad(a, b) ? Math.Max((int)Math.Round(SquadSpacing * ZFormation.BodyScale(a.Type)), MinSpacing(a, b) + 1) : MinSpacing(a, b) + 1;
         /// <summary>Pairs allowed to overlap: a robot boarding its vehicle / cannon, Zod's scripted building moves, and the members
         /// of a squad just built, while they all still walk out of the factory door (Zod creates them on one pixel).</summary>
@@ -117,7 +117,7 @@ namespace GarisKomando.Sim
         static bool Boards(ZObject a, ZObject b) => a.Waypoints.Count > 0 && a.Waypoints[0].mode == WpMode.Enter && a.Waypoints[0].refId == b.Id && !b.IsShuttle;   // DV118: the shuttle is boarded at its ramp foot, outside the spacing
         static double CX(ZObject o) => o.LocX + o.XOver + o.WidthPix * 0.5;
         static double CY(ZObject o) => o.LocY + o.YOver + o.HeightPix * 0.5;
-        /// <summary>The unit plans through destroyable rocks (Zod: it blasts them on the way, zobject.cpp:3716-3747), unless it
+        /// <summary>The unit plans through destroyable rocks (Zod: it blasts them on the way), unless it
         /// recently stood at one it could not attack (unarmed, no driver): then rocks are walls for its paths.</summary>
         static bool NoRocks(ZObject o) => o.HasExplosives() && !(o.World != null && o.World.Time < o.PS.rocksSolidUntil);
 
@@ -243,7 +243,7 @@ namespace GarisKomando.Sim
             if (s.reissue) { s.reissue = false; s.rebase = true; o.PathReissue(); Log(o, "re-path"); }
             if (s.reaim) { s.reaim = false; o.PathReaim(); }
             if (o.RealMoveSpeed <= 0 && o.MoveSpeed > 0) o.RealMoveSpeed = o.MoveSpeed * s.lastTileSpeed;   // research 11.9
-            // Zod's SetVelocity hysteresis (zobject.cpp:3646-3647) leaves a stopped unit (typically a minion whose leader just
+            // Zod's SetVelocity hysteresis  leaves a stopped unit (typically a minion whose leader just
             // arrived) with a velocity part under 0.1 px/s: IsMoving stays true while it never moves, so the robot never engages
             // passively (ZObject.CheckPassiveEngage returns while IsMoving) and the view turns / walks it in place. The
             // separation pushes make such near-axis headings common, so the layer clears the leftover on idle units.

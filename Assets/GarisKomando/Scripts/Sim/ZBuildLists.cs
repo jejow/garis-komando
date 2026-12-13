@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// zbuildlist.cpp:22-236: which units each producing building may build at each blevel (0..5). Entry 0 is the default
+    /// simulation: which units each producing building may build at each blevel (0..5). Entry 0 is the default
     /// production. FORT_BACK uses the FORT_FRONT list. Level only gates the list; it never changes the build time.
     /// </summary>
     public static partial class ZBuildLists   // DV145: + Sim/ZMTank.cs (the medium tank after the mech)

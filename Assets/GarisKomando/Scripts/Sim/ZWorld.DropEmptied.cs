@@ -2,7 +2,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// Nobody keeps shooting a vehicle that was just emptied.
-    /// <para>Zod: when a crew is SHOT OUT (zserver.cpp:1849-1870, ZWorld.UpdateObjectDriverHealth) every unit whose target is the vehicle
+    /// <para>Zod: when a crew is SHOT OUT (ZWorld.UpdateObjectDriverHealth) every unit whose target is the vehicle
     /// disengages and every unit drops its FIRST waypoint when that is an attack on it; an attack that waits further back in a unit's list stays
     /// (DV81 drops those for human teams only). EXIT DRIVER (DV171, ZWorld.ExitDriver) is not Zod's: it emptied the vehicle and dropped its own
     /// order and target, but not the others' attack on it: an enemy jeep or squad whose target or attack order was the tank went on shooting the
@@ -20,7 +20,7 @@ namespace GarisKomando.Sim
     /// </summary>
     public sealed partial class ZWorld
     {
-        /// <summary>DV176 switch (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off, as DV171 / DV173: kit
+        /// <summary>DV176 switch (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off, as DV171 / DV173: kit
         /// u2_followups). Off = as before: EXIT DRIVER leaves the others' targets and orders on the emptied vehicle, a shot-out crew keeps Zod's
         /// clean-up (with DV81's human queued orders).</summary>
         public static bool EmptiedTargetsDeviation = false;

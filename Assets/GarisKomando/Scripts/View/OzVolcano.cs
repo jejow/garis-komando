@@ -2,7 +2,7 @@
 // nothing lands where units walk, nothing hurts anyone. It exists only on a map with lava: OzLava.Lv4Boot adds it.
 //
 // Which: Resources/GarisKomando/Lava/L07_eruptors.json (tools/make_eruptors.py, from the terrain lane's placing): the small brown cones in the lakes, volcano_4_z on the top
-// band, two spatter vents on Z's hot tiles. Each row finds its model under L07_Rim by name and place at boot; with no model (L07_Lab) it still erupts from its point.
+// band, two spatter vents on the base hot tiles. Each row finds its model under L07_Rim by name and place at boot; with no model (L07_Lab) it still erupts from its point.
 //
 // How one big eruption is built, layer by layer, at the 70 m game camera (about 20 px a metre):
 //   rumble    2.5 s: crater heat eases up (property block on _EmissionMapColor where the emission map has a crater, a soft halo in every mouth), smoke thickens and darkens, grit rolls off the rim, the lake bubbles x 3 round the cone

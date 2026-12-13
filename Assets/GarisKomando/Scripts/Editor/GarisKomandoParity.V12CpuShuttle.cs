@@ -22,11 +22,11 @@ namespace GarisKomando.EditorTools
             }
             catch (Exception ex) { measured = "the probe threw " + ex.GetType().Name + ": " + ex.Message; pass = false; }
             finally { ZWorld.CpuShuttleDeviation = was; }
-            bool on = getInt("oz_zod_exact", 0) == 0;
+            bool on = getInt(ZConst.ClassicRulesKey, 0) == 0;
             list.Add(new Deviation
             {
                 id = "DV138", change = "The computer flies its shuttles: it takes empty ones, flies a squad to a territory nobody defends, lands, lets it out to capture the flag, then waits at least two minutes",
-                zod = "no shuttle in Zod (DV118 is an GarisKomando unit); before: the computer never used one (its order rounds left every shuttle out, its orders to one were refused, only a human team's squad could board one)",
+                zod = "no shuttle in Zod (DV118 is a GarisKomando unit); before: the computer never used one (its order rounds left every shuttle out, its orders to one were refused, only a human team's squad could board one)",
                 gariskomando = $"each computer player runs one shuttle plan beside its order rounds, one step a second (Normal and Easy): an EMPTY ship nobody of the other side defends is taken by its nearest idle squad (the player's ENTER order; " +
                         $"the leader becomes the pilot); its crewed ship, at a home spot by its fort, takes an idle squad aboard; when the cooldown is over it flies to the flag of a NEUTRAL or ENEMY territory with NO DEFENCE (none of the other side's robots or vehicles " +
                         $"within {ZWorld.CpuShuttleSafeUnitPx} px, no manned gun or fort whose reach + 32 px gets there, at the flag and at the landing spot 3 to {ZWorld.CpuShuttleSpotMaxTiles} tiles from it, in its territory; never a fort's territory; the way kept " +
@@ -34,7 +34,7 @@ namespace GarisKomando.EditorTools
                         $"(defended now: the next target, or home); over a spot it cannot land on: the next spot. The next run takes off no sooner than {ZWorld.CpuShuttleCooldownSec:F0} s after a run ended (the first from {ZWorld.CpuShuttleFirstSec:F0} s; the Easy computer 1.3 x). " +
                         "In the air the ship strafes under fire as every ship; the idle sweep (DV70) leaves it alone; another side's ship never speaks to the player (its sounds stay). Deterministic: game time, the object list's order, ids on ties; no random draw",
                 measured = measured,
-                toggle = $"ZWorld.CpuShuttleDeviation: the game sets it at every start, off in 'Zod exact' (oz_zod_exact = {(on ? "0" : "1")}); headless default off; off in every counted check (OzV11Kit.GameSwitches) and in the parity report",
+                toggle = $"ZWorld.CpuShuttleDeviation: the game sets it at every start, off in 'Classic mode' (ClassicRulesKey = {(on ? "0" : "1")}); headless default off; off in every counted check (OzV11Kit.GameSwitches) and in the parity report",
                 status = !pass ? DevCheck : on ? DevActive : DevActive + " (off by pref)",
             });
         }

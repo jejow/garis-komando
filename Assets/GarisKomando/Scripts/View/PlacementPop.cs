@@ -42,7 +42,7 @@ namespace GarisKomando
         public const string PlacedClip = "atom-turret-placed", PopClip = "atom-pop";
         public const string PlacedKey = "placed", PopKey = "snipe_pop";
         /// <summary>
-        /// (:69698); GarisKomando: .5 so the pop reads over the snipe ricochet + death it plays with.</summary>
+        /// Gain of 0.5 keeps the pop audible alongside the ricochet and death sounds.</summary>
         public const float PlacedGain = 0.6f, SnipePopGain = 0.5f;
 
         [Header("Placement dust ring (m12_dust)")]

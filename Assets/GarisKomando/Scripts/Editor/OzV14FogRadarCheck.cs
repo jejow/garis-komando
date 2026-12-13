@@ -182,7 +182,7 @@ namespace GarisKomando
             s.g = ZGame.I; s.f = OzFogOfWar.I;
             if (!s.g || s.g.World == null || !s.f) { s.why = "no level running (ZGame / OzFogOfWar missing): start L02 as a human"; yield break; }
             s.W = s.g.World; s.me = s.g.player; s.foe = s.me == Team.Red ? Team.Blue : Team.Red; s.wasWanted = OzFogOfWar.Wanted;
-            if (!s.f.SetForced(true, out var refused)) { s.why = $"the fog could not be switched on: {refused} (a level as a human, not the Unit editor, 'Zod exact' off)"; yield break; }
+            if (!s.f.SetForced(true, out var refused)) { s.why = $"the fog could not be switched on: {refused} (a level as a human, not the Unit editor, 'Classic mode' off)"; yield break; }
             float t0 = Time.realtimeSinceStartup;
             while (s.f.GateWhy() != null && Time.realtimeSinceStartup - t0 < 90f) yield return null;
             if (s.f.GateWhy() != null) { s.why = $"still {s.f.GateWhy()} after 90 s (skip the briefing with SPACE and run again)"; yield break; }

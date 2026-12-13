@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 namespace GarisKomando
 {
     /// <summary>
-    /// 1.2 item 6 (the unit editor, View/OzUePlace.cs): the drop preview's see-through models. Every part of a preview model (a robot's
+    /// 1.2 item 6 (the unit editor, View/OzUePlaceDriver.cs): the drop preview's see-through models. Every part of a preview model (a robot's
     /// body, its bolt-on kit and helmet, its weapon; a vehicle's or a gun's hull, turret, wheels and barrels) is drawn with ONE material of
     /// its team: GarisKomando/UeGhost (Resources/GarisKomando/UnitEditor/OzUeGhost.shader) in the team's ring colour as the player sees it (red #FF7A5E,
     /// blue #7FA4FF, neutral #CFCDBF; the YOUR TEAM COLOUR option swaps red and blue) at UnitAlpha (an empty vehicle or gun NeutralAlpha),

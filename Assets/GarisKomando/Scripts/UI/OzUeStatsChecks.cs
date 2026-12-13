@@ -67,7 +67,7 @@ namespace GarisKomando
                     else if (c[i].HasNumber && !(id == "crane" && !r.craneGun)) bad++;
                 }
             }
-            Check(bad == 0, "every editable value has an GarisKomando number and every value nothing can edit is n/a or no roll (" + bad + " wrong)");
+            Check(bad == 0, "every editable value has a GarisKomando number and every value nothing can edit is n/a or no roll (" + bad + " wrong)");
             Check(fixedNoRule == 0, "every value fixed by a rule names the rule (" + fixedN + " fixed, " + editable + " editable)");
             var sh = OzUeSets.Shipped;
             Check(sh != null && sh.error == null, "the shipped Classic / Retro sets load (Resources/" + OzUeSetData.ResourcePath + ".json)" + (sh != null && sh.error != null ? ": " + sh.error : ""));
@@ -108,6 +108,13 @@ namespace GarisKomando
                     if (!p.HasNumber || !OzUeSets.SameShown(st, OzUeLiveStats.Clamp(id, st, c.value), p.value)) { zd++; if (zd <= 5) log.Append("     Classic ").Append(id).Append(' ').Append(OzUeLiveStats.Def(st).key).Append(": set ").Append(c.value).Append(", in play ").Append(p.value).Append('\n'); }
                 }
             Check(zd == 0, "Classic in use: the playground uses its " + zn + " editable values (" + zd + " differ)");
+            Check(OzUeSets.FileKey(UeSet.Classic) == "classic" && OzUeSets.FileKey(UeSet.Retro) == "retro"
+                  && OzUeSets.FileKey(UeSet.GarisKomando) == "gariskomando", "saved profiles use the current preset names");
+            foreach (var source in OzUeSets.Sources)
+                Check(OzUeSets.ReadBaseKey(OzUeSets.FileKey(source), UeSet.Custom) == source, "restore the saved base for " + OzUeSets.Name(source));
+            Check(OzUeSets.ReadBaseKey("zod", UeSet.GarisKomando) == UeSet.Classic
+                  && OzUeSets.ReadBaseKey("wiki", UeSet.GarisKomando) == UeSet.Retro
+                  && OzUeSets.ReadBaseKey("unknown", UeSet.Retro) == UeSet.Retro, "load earlier preset names without changing unrelated settings");
             var tree = OzUeSets.CustomToTree() as Dictionary<string, object>;
             bool tok = tree != null && tree.ContainsKey("name") && tree.ContainsKey("based_on") && tree.ContainsKey("changed") && tree["fields"] is Dictionary<string, object> f && f.Count == 13 && tree["units"] is Dictionary<string, object> u && u.Count >= 19;
             Check(tok, "the Custom values give the saved file's keys (name, based_on, changed, 13 fields, the units)");

@@ -13,16 +13,16 @@ namespace GarisKomando.EditorTools
     /// Checks the baseline constants against elapsed time
     /// measured on a real-time clock through ZGame.Advance (the game's own sim clock) at the scenes' serialized gameSpeed,
     /// so a leftover 2x/4x, a per-frame/per-tick unit mix-up or a wrong px-to-metre scale fails here even when the
-    /// sim-time rows above pass. Also checks the camera framing, the Zod client shot cadence and the projectile flight.
+    /// sim-time rows above pass. Also checks the camera framing, the base client shot cadence and the projectile flight.
     /// </summary>
     public static partial class GarisKomandoParity
     {
         const double ZodPxPerMetre = 8.0;                    // 1 tile = 16 px = 2 m (GarisKomando world scale)
-        const double ZodBulletPxPerS = 300.0;                // ebullet.cpp:7, eflame.cpp:10, elaser.cpp:9
-        const double ZodTilesAcross = (800 - 100) / 16.0;    // zplayer.cpp:156 800x600, constants.h:17 HUD_WIDTH 100 -> 43.75 tiles
+        const double ZodBulletPxPerS = 300.0;                // simulation, simulation
+        const double ZodTilesAcross = (800 - 100) / 16.0;    // simulation 800x600 HUD_WIDTH 100 -> 43.75 tiles
 
-        /// <summary>Zod default_settings.txt after CensorSettings (zsettings.cpp:332-390) and the x10000 int truncation
-        /// (zobject.cpp:183,189). move px/s, range px, interval s, damage and health int, missile px/s, splash px.</summary>
+        /// <summary>Zod default_settings.txt after CensorSettings  and the x10000 int truncation
+        /// . move px/s, range px, interval s, damage and health int, missile px/s, splash px.</summary>
         static readonly (string type, string cat, int move, int radius, double interval, int dmg, double chance, double snipe, int hp, int missile, int splash)[] ZodUnits =
         {
             ("grunt", "robot", 14, 120, 0.500, 11, 0.70, 0.30, 1081, 0, 0),
@@ -49,12 +49,12 @@ namespace GarisKomando.EditorTools
 
         static void ZodReferenceTests(List<Row> rows)
         {
-            // ---- 1. every unit the sim creates carries Zod's numbers (literals above, not GarisKomando's own parse)
+            // ---- 1. every unit the sim creates carries base numbers (literals above, not GarisKomando's own parse)
             foreach (var z in ZodUnits)
             {
                 var w = Legacy(1);
                 var o = w.CreateObject(z.cat, z.type, 40 * 16, 40 * 16, Team.Red);
-                bool armed = z.type != "apc" && z.type != "crane";                              // APC fires with its crew (vapc.cpp)
+                bool armed = z.type != "apc" && z.type != "crane";                              // APC fires with its crew
                 bool ok = o.MoveSpeed == z.move && o.MaxHealth == z.hp &&
                           (!armed || (o.AttackRadius == z.radius && Math.Abs(o.AttackSpeed - z.interval) < 1e-6 && o.Damage == z.dmg &&
                                       Math.Abs(o.DamageChance - z.chance) < 1e-6 && Math.Abs(o.SnipeChance - z.snipe) < 1e-6 &&
@@ -74,7 +74,7 @@ namespace GarisKomando.EditorTools
             bool demo = PlayerPrefs.GetInt("oz_botmatch", 0) == 1;
             float start = ZGame.StartSpeed(l02, demo, PlayerPrefs.GetFloat("oz_demo_speed", 1f));
             float demoStart = ZGame.StartSpeed(l02, true, PlayerPrefs.GetFloat("oz_demo_speed", 1f));
-            rows.Add(new Row { test = "normal play game speed (scenes, bot demo flag, demo speed pref)", expected = "1 / 1 / 1 (Zod game_speed 1.0, ztime.cpp:12)",
+            rows.Add(new Row { test = "normal play game speed (scenes, bot demo flag, demo speed pref)", expected = "1 / 1 / 1 (Zod game_speed 1.0)",
                                measured = $"L02 {l02} L17 {l17} / next Play {start} (demo flag {demo}) / demo {demoStart}",
                                pass = l02 == 1f && l17 == 1f && start == 1f && demoStart == 1f });
 
@@ -83,7 +83,7 @@ namespace GarisKomando.EditorTools
                                                       ("jeep", ZClass.Road, 60), ("heavy", ZClass.Ground, 60), ("missile_launcher", ZClass.Ground, 30) })
             {
                 var z = Zod(type);
-                double factor = cls == ZClass.Road ? 1.689 : cls == ZClass.Water ? 0.7 : 1.0;   // constants.h:23-24
+                double factor = cls == ZClass.Road ? 1.689 : cls == ZClass.Water ? 0.7 : 1.0;   // simulation
                 double expected = z.move * factor / ZodPxPerMetre;
                 double measured = RealClockSpeed(type, z.cat, cls, fps, start);
                 rows.Add(new Row { test = $"REAL-clock {type} on {cls.ToString().ToLower()} at {fps} fps", expected = $"{expected:F3} m/s ({z.move} px/s x {factor} / 8)",
@@ -91,7 +91,7 @@ namespace GarisKomando.EditorTools
                                    note = "ZGame.Advance with the start game speed; metres per real second" });
             }
 
-            // ---- 4. fire interval per REAL second (Zod: attack_speed seconds, zobject.cpp:188,2108; + up to one loop)
+            // ---- 4. fire interval per REAL second (Zod: attack_speed seconds; + up to one loop)
             foreach (var type in new[] { "grunt", "psycho", "light", "heavy" })
             {
                 var z = Zod(type);
@@ -114,14 +114,14 @@ namespace GarisKomando.EditorTools
                                    note = $"on-screen motion {ZodTilesAcross / Math.Max(0.1, across):F2}x Zod" });
             }
 
-            // ---- 6. visible shots on the Zod client clock (not one per damage roll), hitscan effect speed
+            // ---- 6. visible shots on the base client clock (not one per damage roll), hitscan effect speed
             foreach (var (type, zodPeriod) in new[] { ("grunt", 0.998), ("sniper", 0.778), ("psycho", 0.170), ("jeep", 0.170), ("gatling", 0.170), ("pyro", 0.215), ("laser", 0.529) })
             {
                 var clock = new ZodClientFire(ZodClientFire.KindOf(type), 5);
                 clock.Reset(0); int shots = 0; double t = 0, first = -1, last = 0;
                 for (int i = 0; i < 200000 && shots < 4000; i++) { t += 0.01; int n = clock.Advance(t); if (n > 0) { shots += n; if (first < 0) first = t; last = t; } }
                 double period = (last - first) / Math.Max(1, shots - 1);
-                rows.Add(new Row { test = $"{type} visible shot every (Zod client fire clock)", expected = $"{zodPeriod:F3} s", measured = $"{period:F3} s over {shots} shots",
+                rows.Add(new Row { test = $"{type} visible shot every (base client fire clock)", expected = $"{zodPeriod:F3} s", measured = $"{period:F3} s over {shots} shots",
                                    pass = Math.Abs(period - zodPeriod) <= zodPeriod * 0.03,
                                    note = $"damage roll every {Zod(type).interval:F3} s: {period / Zod(type).interval:F2} rolls per drawn shot" });
             }
@@ -184,7 +184,7 @@ namespace GarisKomando.EditorTools
         /// <summary>Mean REAL seconds between damage rolls (Hitscan or MissileFired events) against a frozen dummy about 6 tiles
         /// away, through ZGame.Advance at 60 fps; for missiles also the real flight the view gives the first one
         /// (GarisKomandoFxPlayer.RealFlight of the event delay) and Zod's flight for the same shot: distance from the attacker's
-        /// centre to the aim point / attack_missile_speed (zobject.cpp:2173, zdamagemissile.h:23-33) at game_speed 1.</summary>
+        /// centre to the aim point / attack_missile_speed  at game_speed 1.</summary>
         static (double interval, double flight, double zodFlight) RealClockFire(string type, string cat, float gameSpeed, int zodMissileSpeed)
         {
             var w = Legacy(7);

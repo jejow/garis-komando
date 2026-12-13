@@ -14,7 +14,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV50", change = "Dramatic fort-attack music (view only)",
-                zod = "FORT music when ONE enemy unit (cannons included) is within 250 px of our fort (zmusic_engine.cpp:258-263); a new danger level needs 3 s (:291-301, 15 s once the fort is destroyed) and FORT holds at least 3 s (:367). " +
+                zod = "FORT music when ONE enemy unit (cannons included) is within 250 px of our fort; a new danger level needs 3 s (15 s once the fort is destroyed) and FORT holds at least 3 s. " +
                       "GarisKomando before music_v3: after a close push line (vo_push) every ATTACKING state also played the fort music (AudioDirector finalPush); the music stopped at the game over",
                 gariskomando = $"the dramatic music when EITHER fort is really attacked: a BIG attack (>= {c.minUnits} engaged hostile mobile units worth >= {f(c.hotScore)}, >= {f(c.hotScoreUnderFire)} while the fort takes hits) " +
                         $"or the fort UNDER FIRE (the fort building hit by the other side within {f(c.hitWindow)} s, the same record as the 'fort under attack' line, and >= {f(c.fireScore)} engaged from any number of units or >= {c.fireUnits} engaged units: one tank or missile launcher, a Tough squad, a squad with grenades; never a lone robot or jeep), " +
@@ -28,7 +28,7 @@ namespace GarisKomando.EditorTools
                         "the announcement and the ambience; for the music FORT selects the battle playlist (the finalPush fort music is gone)",
                 measured = "headless: the music v3 folder harness (MusicCoreScenarios: 26 timelines + 2 x 200 random 40 min matches; the state-machine reviewer's timelines); bot-vs-bot calibration on the live Sim (reports/botcal_L02.txt, botcal_L17.txt); " +
                            "music_drama (5 Nov): MusicCoreScenarios 31 timelines + MusicFortReaderScenarios on L02 / L17 worlds, the end sting over the drama with ffmpeg ebur128; Play: GarisKomando > Music v3 > Status / Force",
-                toggle = "AudioDirector.musicV3 (off = music_v2 with Zod's rule)",
+                toggle = "AudioDirector.musicV3 (off = music_v2 with base rule)",
                 status = DevActive,
             });
         }

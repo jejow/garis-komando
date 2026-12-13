@@ -28,7 +28,7 @@ namespace GarisKomando.Sim
     ///    bay keeps 7.8 m from the nearest vehicle, 7.7 m from the robot factory south of it, 3.0 m from the nearest drawn prop (a mooring
     ///    bollard) and its ramp lane 1.4 m from the nearest bollard; the fort pocket keeps 7.2 m from the nearest vehicle, 10.1 m from the
     ///    nearest building, no unit's path crosses it, a 25 m walk from the gate.
-    /// Switches: <see cref="L17ShuttlesDeviation"/> (the game: on, off in 'Zod exact'; headless default off, so every older check keeps its
+    /// Switches: <see cref="L17ShuttlesDeviation"/> (the game: on, off in 'Classic mode'; headless default off, so every older check keeps its
     /// numbers) and <see cref="L17StartShuttle"/> (the box's answer at the level start). Needs DV118 on (ShuttlePlayableDeviation) and
     /// the shuttle rule on (ShuttleOn: always on level 17). Levels 2 and 16 never see any of it (the map file is tested).
     /// </summary>

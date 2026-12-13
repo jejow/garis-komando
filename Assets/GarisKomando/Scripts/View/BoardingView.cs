@@ -8,8 +8,8 @@ using Object = UnityEngine.Object;
 namespace GarisKomando
 {
     /// <summary>
-    /// Boarding animations, view side only: the Zod sim decides WHEN a robot enters or leaves (zserver.cpp:1375-1421
-    /// RobotEnterObject, zserver_events.cpp:631-731 exit_vehicle_event); this component only shows HOW (crew timing and boarding
+    /// Boarding animations, view side only: the base simulation decides WHEN a robot enters or leaves (1375-1421
+    /// RobotEnterObject exit_vehicle_event); this component only shows HOW (crew timing and boarding
     /// anchors as in our earlier projects):
     ///   roof hatch (light / heavy / missile_launcher; medium from its bounds): walk to *_Board_Approach, step to
     ///     *_Board_LadderBottom, climb_ladder to *_Board_LadderTop, the *_HatchHinge swings open, walk to *_Board_HatchTop,
@@ -25,8 +25,8 @@ namespace GarisKomando
     /// Robots walk round the hull corners instead of through it (up to <see cref="detourTime"/> longer), vault up a flank
     /// (never over the barrel), hop onto a raised turret hatch, keep their chest / shoulder team band and follow ZGame's
     /// game speed (4x bot match, pause).
-    /// Extras from Zod: the tank lid (ZObject.LidOpen, zvehicle.cpp:198-240) opens the hatch and the commander pops out
-    /// (only then can a tank be sniped); a sniped driver's body is thrown out (ERobotTurrent, zplayer_events.cpp:1117-1134).
+    /// Extras from Zod: the tank lid (ZObject.LidOpen) opens the hatch and the commander pops out
+    /// (only then can a tank be sniped); a sniped driver's body is thrown out (ERobotTurrent).
     /// Reads World.Events in Update (after ZGame ticks, before CombatView clears them in LateUpdate) and poses everything in
     /// LateUpdate after UnitView (order 60), so anchors follow the moving, tilting, recoiling vehicles.
     /// </summary>
@@ -65,7 +65,7 @@ namespace GarisKomando
         /// <summary>crews_v2 counters for CannonExitCheck: exit animations started / played to the end (not aborted).</summary>
         public int ExitsStarted, ExitsDone;
 
-        [Header("Budgets, seconds (Zod boards / ejects in one tick: the view never blocks the sim)")]
+        [Header("Animation durations in seconds (gameplay updates in one tick)")]
         public float roofEnter = 1.3f;
         public float roofExit = 1.1f, seatEnter = 0.8f, seatExit = 0.7f, cannonEnter = 0.7f, cannonExit = 0.6f, doorEnter = 0.9f, doorExit = 0.8f;
         [Tooltip("once the sim makes the vehicle (or an ejected robot) act, whatever is left is squeezed into this")]
@@ -84,16 +84,16 @@ namespace GarisKomando
 
         [Header("Crew visibility")]
         [Tooltip("Jeep driver and cannon gunners stay visible while crewed")] public bool showSeatedCrew = true;
-        [Tooltip("Zod tank lid: the commander pops out of the hatch while the lid is open")] public bool showLidCommander = true;
+        [Tooltip("Show the commander while the hatch is open.")] public bool showLidCommander = true;
         [Tooltip("where the hatch rim cuts the commander, 0 = hips, 1 = shoulder joints (the driver visible from the chest up with his weapon)")]
         [Range(0f, 1.2f)] public float commanderCut = 0.5f;
-        [Tooltip("Zod ZVehicle::ProcessLid (zvehicle.cpp:243-264, 0.2 s steps): lid frames 0 -> 2 = 0.4 s, then the robot shows; closing hides the robot first, then the lid 2 -> 0 = 0.4 s")]
+        [Tooltip("The hatch opens or closes in two steps. The driver appears after opening and disappears before closing.")]
         public float lidOpenTime = 0.4f;
         public float lidCloseTime = 0.4f, commanderRiseTime = 0.2f, commanderSinkTime = 0.15f;
         [Tooltip("the popped-out commander fires his own weapon with each shot the vehicle shows (view only, the sim's shot is the vehicle's)")] public bool commanderFires = true;
         [Tooltip("after the vehicle's shot (s)")] public float commanderShotDelay = 0.07f;
         [Tooltip("his shot sound under the vehicle's own")] public float commanderShotGain = 0.55f;
-        [Tooltip("Zod ERobotTurrent: a sniped driver's body is thrown out")] public bool bodyOnSnipe = true;
+        [Tooltip("Show the driver falling out after a snipe.")] public bool bodyOnSnipe = true;
         [Tooltip("jeep crew sits behind the gun (GunnerSeat, seated_gunner) instead of at the wheel")] public bool jeepGunnerSeat;
         [Tooltip("hatch clunks and a seat / door clank once the crew is in (clips already in Resources/GarisKomando/Sfx; CombatView plays the capture and engine start)")] public bool sounds = true;
 
@@ -303,7 +303,7 @@ namespace GarisKomando
             var r = RigOf(View(vehicleId)); if (r == null) return;
             var robot = game.World.GetAny(robotId);
             StartEnter(r, robotId, robot, 0f);
-            // Zod: an APC takes the whole squad wherever it stands (zserver.cpp:1399-1411); they are KillAt == 0 like the leader
+            // Zod: an APC takes the whole squad wherever it stands; they are KillAt == 0 like the leader
             if ((r.obj.Type != "apc" && !r.obj.IsShuttle) || robot == null) return;   // DV118: the shuttle takes the whole squad up its ramp too
             int k = 1;
             foreach (var kv in game.Views)
@@ -370,7 +370,7 @@ namespace GarisKomando
                 r.standGunner = r.mode == Mode.Cannon && ms.hasSeat && ms.stand;
             }
             // crews_v1: the gunner fits the gun (tower cannons are drawn at 0.72 of the prefab) and turns with a split imported turret;
-            // a cannon first seen after the start was placed at run time (fort store, zserver_events.cpp:557-598): its crew mans it
+            // a cannon first seen after the start was placed at run time (fort store): its crew mans it
             if (o.Kind == ZKind.Cannon) { r.crewScale *= ScaleRatio(v, o); r.bornLive = game.World.Time > 2.0; }
             if (r.mode == Mode.Cannon && r.gen != null && r.gen.hasSeat && r.turret) CarrySeat(r, o);
             if (r.hinge) PickHingeSign(r);
@@ -1462,9 +1462,9 @@ namespace GarisKomando
             }
             else if (r.lid && showLidCommander)
             {
-                // ui_combat_v1: Zod ZVehicle::ProcessLid (zvehicle.cpp:243-264, 0.2 s steps of game time): the lid opens first (frames
+                // ui_combat_v1: Zod ZVehicle::ProcessLid (0.2 s steps of game time): the lid opens first (frames
                 // 0 -> 2), the robot shows once it is fully open (show_robot); on closing the robot drops at once and the lid follows.
-                // The sim's LidOpen (zvehicle.cpp:198-240) is also the only time a light / medium / heavy tank can be sniped (:178-186).
+                // The sim's LidOpen is also the only time a light / medium / heavy tank can be sniped.
                 float ldt = dt * SimRate;
                 bool up = crewed && ShowHatchDriver(r.obj) && r.boarding == 0;
                 if (r.crew && !r.crew.activeSelf && r.crewKey != null && r.crewKey != CrewKey(r)) { Destroy(r.crew); r.crew = null; }   // recaptured: the new driver's BS-01 and team
@@ -1552,7 +1552,7 @@ namespace GarisKomando
         /// writes sim state; the deterministic sim is untouched). Extra view guards (e.g. veteran crews stay buttoned up) go here.</summary>
         bool ShowHatchDriver(ZObject v) => v != null && (v.LidOpen || v.CraneGunUp || v.Resting || v.ApcDriverUp) && (!VeteranMarks.ButtonedUp(v) || v.BigTankUpHeld);   // vehicles_nb_v1 NB24: + the crane's driver while he shoots back (DV31); veterancy_v1 DV12: veterans stay inside; DV87: + the APC's lone driver while it fights   // 1.5 DV211 (kit bizon_mammoth_driver_up_r7): a veteran driver of a Mammoth / Bizon is up while it fights like any other (Sim/ZObject.BigTankUp.cs)
 
-        /// <summary>ui_combat_v1 hatch commander (Zod ZVehicle::RenderLid, zvehicle.cpp:268-330: the "tank_fire" robot sprite over
+        /// <summary>ui_combat_v1 hatch commander (Zod ZVehicle::RenderLid, simulation: the "tank_fire" robot sprite over
         /// and shoulders (commanderCut); he faces and aims at the vehicle's target while engaged (else along the barrel), kicks back
         /// on each of his shots and jolts when the driver is hit.</summary>
         void PlaceCommander(Rig r, float dt)
@@ -1975,7 +1975,7 @@ namespace GarisKomando
             t.localScale = Vector3.one * (s / Mathf.Max(1e-4f, ps));
         }
 
-        /// <summary>A gun placed at run time (Zod: placed with a Grunt driver in the same tick, zserver_events.cpp:557-598): the
+        /// <summary>A gun placed at run time (Zod: placed with a Grunt driver in the same tick): the
         /// view shows the crew man it instead of popping in: from 2 m behind the gun he walks up and sits (the cannon boarding
         /// path), on a tower he climbs up through the roof. Squeezed into catchUp as soon as the gun fires, like every boarding.</summary>
         void StartMan(Rig r)

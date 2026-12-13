@@ -6,12 +6,12 @@ namespace GarisKomando
 {
     /// <summary>
     /// Renders one sim unit: continuous sim position on the terrain, heading from the velocity, robot animation
-    /// (idle / walking / run_forward / shooting / grenade_throw) at Zod's speed ratio (SpeedOffsetPercent), owner colour,
-    /// turret / cannon aim at the attack target, and Zod's client deaths (zrobot.cpp:369-378): blown through the air after a
+    /// (idle / walking / run_forward / shooting / grenade_throw) at base speed ratio (SpeedOffsetPercent), owner colour,
+    /// turret / cannon aim at the attack target, and base client deaths: blown through the air after a
     /// missile hit, melted after a flame hit, else a death animation; vehicles and cannons leave a burnt wreck that sinks.
     /// slew to their target, jeeps lean into turns, weave and bounce, moving vehicles kick up dust. A tank's turret flies
     /// off on death and lands exactly where Zod's turret debris missile explodes. Units keep a little space: a view-side
-    /// separation pushes overlapping units apart (Zod's sim lets them overlap; the sim positions stay untouched).
+    /// separation pushes overlapping units apart (base sim lets them overlap; the sim positions stay untouched).
     /// </summary>
     [DefaultExecutionOrder(60)]   // after CombatView, so a death seen this frame animates instead of vanishing
     public partial class UnitView : MonoBehaviour                                                  // deaths_mech_v1: + UnitView.Deaths.cs
@@ -69,7 +69,7 @@ namespace GarisKomando
         BS01Stance stance;                                                                        // robot_models_v2: sniper kneel / prone, tough prepare / aim / fire, psycho burst shake
         /// <summary>robot_models_v2: UnitAim holds a rocket while the Tough's tough_prepare still lowers the tube onto the target.</summary>
         public bool StanceHoldsFire => (stance && stance.HoldsFire) || ToughAimEase.HoldsFire(this);   // K324: also while a Tough's drawn tube still turns onto its aim (View/ToughAimEase.cs)
-        // crews_v1: a cannon on one of Zod's 4 fort turret spots (bfort.cpp:534-548) is drawn exactly on its tower pad, on the ring
+        // crews_v1: a cannon on one of Zod's 4 fort turret spots  is drawn exactly on its tower pad, on the ring
         // mount (TowerMounts), never on the terrain under its sim centre (that was 3.7 m off the pad and inside the fort)
         int towerState, towerPad = -1, towerTries; Transform towerFort; Vector3 towerAxis;
         /// <summary>crews_v1: this cannon stands on a fort tower pad (BoardingView, SelectionOverlay, CombatView read it).</summary>
@@ -141,7 +141,7 @@ namespace GarisKomando
                 }
             }
             maxSep = o.Kind == ZKind.Robot ? 3.2f : 3.0f;                                                    // enough to walk clear of a cannon; long trucks need 3 m
-            // (zserver.cpp:623-657) and only spreads it by walking; a minion born on its leader starts at its formation slot
+            //  and only spreads it by walking; a minion born on its leader starts at its formation slot
             // (view only, eases back as the sim's own 14 px spacing takes over), so the squad never reads as one blob
             if (o.IsMinion && o.Leader != null && Mathf.Abs(o.LocX - o.Leader.LocX) + Mathf.Abs(o.LocY - o.Leader.LocY) <= 4)
             {
@@ -261,7 +261,7 @@ namespace GarisKomando
             OzDeathTrace.Died(this, fire, missile, blast);
             if (Obj.Kind == ZKind.Robot)
             {
-                // deaths_mech_v1: Zod's client rule (zrobot.cpp:369-378): a splash hit in the last 1.5 s -> the body flies (ragdoll +
+                // deaths_mech_v1: base client rule: a splash hit in the last 1.5 s -> the body flies (ragdoll +
                 // Zod's 3.5-4.4 s flight, RagdollFlight), a flame -> melt, every other kill -> one of four pop deaths (RobotPopDeath);
                 // picked deterministically from the robot and killer ids (RobotDeathRule), on the blast / kill frame
                 var killer = killerId >= 0 ? game.World.GetAny(killerId) : null;
@@ -312,7 +312,7 @@ namespace GarisKomando
         }
 
         /// <summary>Classic Z: the turret is blown up into the air, spinning, and crashes down. It lands where and when the
-        /// sim's turret debris missile explodes (vlight.cpp:261-278: 40 HP r40, 3-4 s later, random spot nearby).</summary>
+        /// sim's turret debris missile explodes (40 HP r40, 3-4 s later, random spot nearby).</summary>
         void TossTurret()
         {
             ZMissile m = null;
@@ -476,7 +476,7 @@ namespace GarisKomando
             if (Obj.Destroyed) return;
             if (towerState == 0 && Obj.Kind == ZKind.Cannon) ResolveTower();                          // crews_v1
             SetOwner(CaptureHold.Shown(Obj));                                                          // boarding_nb_v1 NB17: grey until the robot sits inside
-            var p = game.CenterWorldSmooth(Obj);                                                        // parity P4: Zod client SmoothMove, no tick judder
+            var p = game.CenterWorldSmooth(Obj);                                                        // parity P4: base client SmoothMove, no tick judder
             // GarisKomando pathing (Sim/ZPathing.cs): a unit held in a queue / at a lane keeps Zod's heading (Dx/Dy) but stands: no walk
             // cycle, dust, bounce or turning in place. With the layer on the squad keeps 14 px (1.75 m) in the sim: no view slots.
             bool moving = Obj.IsMoving && !Obj.PathHeld;
@@ -513,7 +513,7 @@ namespace GarisKomando
                 else
                 {   // parity P4 ("cap view smoothing at sim speed"): the spring keeps a 1.15x margin (a plain 1.0x maxSpeed settles a few %
                     // BELOW the sim speed, so the view would fall further behind the longer a unit walks) and each frame's step is
-                    // clamped to ViewSpeedCap x max(own Zod speed, current sim speed) x gameSpeed (dt is real time; at 2x / 4x the sim
+                    // clamped to ViewSpeedCap x max(own base speed, current sim speed) x gameSpeed (dt is real time; at 2x / 4x the sim
                     // covers 2x / 4x per real second): the drawn robot never outruns the sim and never falls behind into a 6 m snap
                     float cap = Mathf.Max(Obj.MoveSpeed / 8f, simSpeed) * Mathf.Max(0.25f, game.gameSpeed); var prev = disp;
                     disp = Vector3.SmoothDamp(disp, p, ref dispVel, 0.16f, cap * 1.15f, dt);
@@ -776,7 +776,7 @@ namespace GarisKomando
         public static float ViewSpeedCap = 1f;
 
         /// <summary>parity P6: the standing `shooting` loop (Robot/shooting.anim 0.2 s, BS-01 Humanoid clip 5 frames) slowed so one
-        /// loop lasts one Zod client fire cycle (grunt 0.998 s, sniper 0.778, laser 0.529; psycho / pyro stay 1x). The walking
+        /// loop lasts one base client fire cycle (grunt 0.998 s, sniper 0.778, laser 0.529; psycho / pyro stay 1x). The walking
         /// branch (take2 legs gait) keeps its stride speed. Off = the old 1x kick loop.</summary>
         public static bool ZodShootCadence = true;
         float shootRate = -1f;

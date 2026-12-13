@@ -13,7 +13,7 @@ namespace GarisKomando
     /// never moves or resizes when the tab changes), EXTRAS (the neutral FLAG and the holo OBSTACLE), PIN. A tile: drag it onto the field
     /// (P4's OzUePlace.BeginDrag), click it to place by clicking the field (OzUePlace.ToggleArm), right-click it to see its stats
     /// (OzUePick.InspectType), its "i" corner opens the unit card (OzUeStats.OpenCard). Under NEUTRAL the robots, the heroes and the
-    /// shuttle are OFF (robots are never neutral in Z). PIN off: the dock slides away 1.2 s after the mouse leaves it and comes back at
+    /// shuttle are OFF (robots are never neutral). PIN off: the dock slides away 1.2 s after the mouse leaves it and comes back at
     /// the bottom edge or its rail. Closed: the rail "UNITS P".
     /// </summary>
     public sealed class OzUeDock

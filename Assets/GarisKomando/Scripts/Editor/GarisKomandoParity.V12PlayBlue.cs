@@ -24,13 +24,13 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV140",
                 change = "PLAY AS BLUE (GENERAL EVILZOD): the player may command the blue team from the blue fort while the CPU commands red (picked on the faction screen before the level selection; GENERAL ZOD, red, is the default)",
-                zod = "every client picks a team; the single player game of Z is always red against the blue CPU (GarisKomando before 1.2: always red)",
+                zod = "every client picks a team; the single player game of the base game is always red against the blue CPU (GarisKomando before 1.2: always red)",
                 gariskomando = "the box armed at DEPLOY: ZGame's player = blue, the CPU drives red with the same difficulty rule (the chosen one against the human), blue gets the build-list bonus and HEAD START "
                         + "at the blue fort; the map is not mirrored, the camera starts over the blue fort; everything that follows the player follows blue (selection, orders, HUD, minimap, "
                         + "announcer, end screen); the colour option and red's story scenes (Commander Zod's briefing, flyover and end scenes, the level 16 lounger ending) are off; the SHUTTLE "
                         + "box's ship stands by the blue fort on levels 16 / 17 (DV144); its victories enter the high scores as red ones do, each row tagged EVILZOD. The rules of the simulation are the same for both teams (nothing changes there)",
                 measured = measured,
-                toggle = "the faction screen before the level selection: GENERAL ZOD = red, GENERAL EVILZOD = blue (oz_play_blue, default red), read at DEPLOY; the blue side not offered in 'Zod exact'; never in a bot match or a level opened without DEPLOY",
+                toggle = "the faction screen before the level selection: GENERAL ZOD = red, GENERAL EVILZOD = blue (oz_play_blue, default red), read at DEPLOY; the blue side not offered in 'Classic mode'; never in a bot match or a level opened without DEPLOY",
                 status = pass ? DevActive : DevCheck,
             });
         }

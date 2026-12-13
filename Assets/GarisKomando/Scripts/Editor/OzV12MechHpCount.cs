@@ -19,7 +19,7 @@ namespace GarisKomando.EditorTools
     ///  4 the computer: CPU vs CPU on each level (the game's switches, Normal), DV145's old rule and DV148: mechs and medium tanks per team,
     ///    the medium tank share (35-65 % with DV148), the longest run of one type in a team's build order (at most 6 with DV148), every
     ///    team that built 4 or more of them built both; the same seed twice gives the
-    ///    same build order (deterministic); with the medium tank off ('Zod exact') no medium tank at all.
+    ///    same build order (deterministic); with the medium tank off ('Classic mode') no medium tank at all.
     /// Level 2 (Desert) is left out of part 4: the computer's producers there are tech level 0-1 and the mech needs level 2, so it builds
     /// neither (the player's producers start two levels higher on Medium; the computer's do not).
     /// </summary>
@@ -30,7 +30,7 @@ namespace GarisKomando.EditorTools
         /// <summary>The report's line before part 4 (the parity rows split the report there: DV147 above, DV148 below).</summary>
         public const string CpuHeading = "## the computer (DV148)";
 
-        /// <summary>The switches View/ZGame.cs turns on in a normal game (no 'Zod exact', the default options, CPU vs CPU); each is set only
+        /// <summary>The switches View/ZGame.cs turns on in a normal game (no 'Classic mode', the default options, CPU vs CPU); each is set only
         /// when the simulation has it. The ones a CPU-vs-CPU game leaves off (Easy crews, Hard door guns, Custom stats, the armour chip
         /// option) are not in the list.</summary>
         public static readonly string[] PlaySwitches =
@@ -94,7 +94,7 @@ namespace GarisKomando.EditorTools
             var on = ZSettings.Parse(settings);
             var m0 = off.Unit(ZMechHp.Type); var m1 = on.Unit(ZMechHp.Type);
             sb.AppendLine(OzV11Kit.Verdict(m0 != null && m0.MaxHealth == ZodMechHp && Math.Abs(m0.health - 0.675676) < 1e-9,
-                $"DV147 off ('Zod exact', the parity's Zod rows): the mech {m0?.MaxHealth} HP (health {N(m0?.health ?? 0)}) = Zod's {ZodMechHp}"));
+                $"DV147 off ('Classic mode', the parity's Zod rows): the mech {m0?.MaxHealth} HP (health {N(m0?.health ?? 0)}) = Zod's {ZodMechHp}"));
             sb.AppendLine(OzV11Kit.Verdict(m1 != null && m1.MaxHealth == MechHp && Math.Abs(m1.health - ZMechHp.Health(m0.health)) < 1e-12 && ZMechHp.Applied == applied0 + 1,
                 $"DV147 on (the game): the mech {m1?.MaxHealth} HP (health {N(m1?.health ?? 0)} = {N(m0?.health ?? 0)} x {N(ZMechHp.Factor)} rounded to six places; {ZodMechHp} x 0.95 = {ZodMechHp * 0.95:0.0}), " +
                 $"{100.0 * (1 - (double)(m1?.MaxHealth ?? 0) / ZodMechHp):0.00} % less"));
@@ -198,7 +198,7 @@ namespace GarisKomando.EditorTools
             sb.AppendLine(OzV11Kit.Verdict(or == 7000 && m.MaxHealth == 7000, $"a Custom mech value of the player's (7000 HP) stays his: row {or} HP, a mech made from it {m.MaxHealth} HP (not x 0.95 again)"));
             ZWorld.MechHpDeviation = false;
             var ozOff = OzUeLiveStats.Table(ZSettings.Parse(settings), UeRules.FromGame());
-            sb.AppendLine(OzV11Kit.Verdict(ozOff[ZMechHp.Type][(int)UeStat.Health].value == ZodMechHp, $"with DV147 off ('Zod exact') its GarisKomando set shows the mech at {ozOff[ZMechHp.Type][(int)UeStat.Health].value} HP"));
+            sb.AppendLine(OzV11Kit.Verdict(ozOff[ZMechHp.Type][(int)UeStat.Health].value == ZodMechHp, $"with DV147 off ('Classic mode') its GarisKomando set shows the mech at {ozOff[ZMechHp.Type][(int)UeStat.Health].value} HP"));
         }
 
         // ------------------------------------------------------------------ 4. the computer
@@ -280,7 +280,7 @@ namespace GarisKomando.EditorTools
             var z = Play(settings, map(lv0), seeds[0], seconds, true, false);
             int zt = (z.built.TryGetValue("Red " + ZMTank.Type, out int z1) ? z1 : 0) + (z.built.TryGetValue("Blue " + ZMTank.Type, out int z2) ? z2 : 0);
             int zm = (z.built.TryGetValue("Red " + ZMTank.Mech, out int z3) ? z3 : 0) + (z.built.TryGetValue("Blue " + ZMTank.Mech, out int z4) ? z4 : 0);
-            sb.AppendLine(OzV11Kit.Verdict(zt == 0 && zm > 0, $"the medium tank off ('Zod exact' lists), DV148 on: {lv0} seed {seeds[0]}: no medium tank ({zm} mechs), DV148 draws nothing ({z.draws})"));
+            sb.AppendLine(OzV11Kit.Verdict(zt == 0 && zm > 0, $"the medium tank off ('Classic mode' lists), DV148 on: {lv0} seed {seeds[0]}: no medium tank ({zm} mechs), DV148 draws nothing ({z.draws})"));
         }
 
 #if UNITY_EDITOR

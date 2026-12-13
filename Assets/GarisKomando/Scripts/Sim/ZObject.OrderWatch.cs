@@ -6,12 +6,12 @@ namespace GarisKomando.Sim
     /// Version 1.3 item 29 (units that answer an order but do not move; Sim/ZWorld.OrderFallback.cs has the causes): the unit side.
     /// <list type="bullet">
     /// <item>OrderClearPending, SendWaypoints' clean start of a new order: Zod's ClearPending of the pathing layer, and when an action of
-    /// the old order was still waiting (the unit stands for it) the first waypoint restarts like a new Zod waypoint (SetTarget + path
+    /// the old order was still waiting (the unit stands for it) the first waypoint restarts like a new waypoint (SetTarget + path
     /// from where it stands), also when the new waypoint is the same as the old one.</item>
     /// <item>The refusal note: why SEND_WAYPOINTS dropped a waypoint (Zod's CheckWaypoint rules, unchanged), with the sim time.</item>
     /// <item>OrderStandWhy: why a unit has not got under way since an order (read only, for View/OzOrderWatch.cs and the counted
     /// check Editor/OzV13GroupOrderCount.cs). A reason the player can see (fighting in range, a gun, stunned, waiting in a queue, at
-    /// its spot already, the order refused by Zod's rules) or "silent": it has its order and stands, or its order ended without a step
+    /// its spot already, the order refused by base rules) or "silent": it has its order and stands, or its order ended without a step
     /// and without a reason.</item>
     /// </list>
     /// No rule here: nothing reads the notes inside the simulation, and OrderClearPending only acts on a unit the layer had stopped.

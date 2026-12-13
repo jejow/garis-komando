@@ -23,7 +23,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV184", change = "A VEHICLE that captured a flag and then stands on it with no further order rolls once a short way off it, to the nearest free spot beside the flag",
-                zod = "zserver.cpp CheckFlagCaptures / oflag.cpp: the first enemy unit whose box touches the flag takes its zone; the vehicle's MOVE simply ends where it was sent "
+                zod = "simulation CheckFlagCaptures / simulation the first enemy unit whose box touches the flag takes its zone; the vehicle's MOVE simply ends where it was sent "
                       + "and it parks on top of the flag until it gets another order",
                 gariskomando = $"a vehicle (any team, the computer's too; never a robot, a gun or the shuttle) that captured a flag, came to rest on it and has no order rolls off "
                         + $"{ZObject.FlagOffSettleTicks} ticks (0.5 s) later, once, by the pathing layer's own step-aside MOVE: the box moved in one of 8 directions just far enough to clear the flag "
@@ -32,7 +32,7 @@ namespace GarisKomando.EditorTools
                         + "attack or any non-move order, a move past the flag, patrol, hold, a group move, an explicit STOP where it stands) or any order follows it, or it waits more than "
                         + $"{ZObject.FlagOffWaitTicks / 100} s (a fight on the flag). The capture rule, zones and flags are unchanged; flags never block movement. Deterministic: integers and the object order",
                 measured = measured,
-                toggle = "ZWorld.FlagStepOffDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off: Zod parks on the flag)",
+                toggle = "ZWorld.FlagStepOffDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off: Zod parks on the flag)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

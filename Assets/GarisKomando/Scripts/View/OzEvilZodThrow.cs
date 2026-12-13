@@ -6,7 +6,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// View only. A robot EvilZod kills with a close shot is thrown back, away from him, the way the nuke's wave throws robots (GarisKomandoEnding.Release:
-    /// UnitView.Die with the blast flag, thrown from a point on the blast's side), instead of the pop into parts Zod's rule gives every bullet kill.
+    /// UnitView.Die with the blast flag, thrown from a point on the blast's side), instead of the pop into parts base rule gives every bullet kill.
     /// <list type="bullet">
     /// <item>Close: the shot was fired from inside <see cref="ThrowBandPx"/> = ZEvilZod.FullBandPx (64 px, 8 m centre to centre), the band where his shot is at its full number and kills
     /// any robot in one; and the dash shot, which always takes the full number. Every farther kill of his, and every other killer: today's death, untouched.</item>

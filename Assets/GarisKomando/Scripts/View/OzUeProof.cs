@@ -31,12 +31,11 @@ namespace GarisKomando
     ///  7 SAMPLE FIGHT for 3 game minutes at x4: no CPU commander (World.Bots 0), no game end; one side alone: no game end.
     ///  8 SAVE writes the file (FolderOverride = the proof's folder) with no window, the toast SAVED and the file's name; LOAD reads it back
     ///    (values equal); LOAD with its toggle "Also load its units" builds the field again (counts equal); SHARE saves and shows its window;
-    ///    its DISCORD opens the game's Discord link (key discord, from unit_editor_share; the links' proof switch: logged, not handed to the
-    ///    browser) with the click sound and the window stays open; COPY FILE PATH copies the path, OPEN FOLDER is counted (not opened), Esc
+    ///    COPY FILE PATH copies the path, OPEN FOLDER is counted without opening a folder, Esc
     ///    closes it and the folder holds nothing new; the IL of the editor's code calls no network API.
     ///  9 every visible control of the panels clicked once: each answers with a sound (the sound log).
     /// 10 pictures at 1920 x 1080, 1366 x 768 and 2560 x 1600 (list, inspector, the picked unit, balance, table, card, help, the 10 backgrounds,
-    ///    share, share with OPEN DISCORD hovered (its tooltip), LOAD picker, paused, neutral, flag captured, obstacle hit and destroyed, turned camera, drop preview x5 with every
+    ///    share, share with COPY FILE PATH hovered (its tooltip), LOAD picker, paused, neutral, flag captured, obstacle hit and destroyed, turned camera, drop preview x5 with every
     ///    model counted, hover card),
     ///    0 console errors in the whole run, the statics restored. tools/p4_review_page.py puts each picture beside its prototype shot.
     /// The player's editor settings (set in use, Custom values, team, count, speed, sound, floor style and options) are put back.
@@ -675,17 +674,8 @@ namespace GarisKomando
             Check(shell.Dialogs.ShareOpen && OzUeDialogs.ShareOpens == shares + 1 && OzUeToast.Last == OzUePlan.SavedToast, "8 a real click on SHARE saves (the toast \"" + OzUeToast.Last + "  " + OzUeToast.LastSub
                   + "\") and shows the SHARE window");
             yield return Shot("share");
-            // DISCORD (1.2 item 30): a real click; the links' proof switch logs the address instead of handing it to the browser
-            bool noOpen0 = OzLinks.ProofNoOpen; OzLinks.ProofNoOpen = true;
-            int opened0 = OzLinks.Opened, snd0 = OzSoundLog.Count; float tDiscord = Time.unscaledTime;
-            yield return Click(Centre(shell.Dialogs.discord.Rt)); yield return 3;
-            OzLinks.ProofNoOpen = noOpen0;
-            bool discordSound = OzSoundLog.Since(tDiscord).Count > 0 || OzSoundLog.Count != snd0;
-            string discordUrl = OzLinks.Get(OzLinks.Discord);
-            Check(OzLinks.Opened == opened0 + 1 && OzLinks.LastKey == OzLinks.Discord && OzLinks.LastFrom == OzUeDialogs.DiscordFrom && !string.IsNullOrEmpty(discordUrl)
-                  && OzLinks.LastOpened == discordUrl && shell.Dialogs.ShareOpen && discordSound,
-                  "8 a real click on DISCORD opens the game's Discord link (key " + OzLinks.LastKey + ", from " + OzLinks.LastFrom + ", " + OzLinks.Site(OzLinks.Discord)
-                  + "; proof: logged, not handed to the browser) with the click sound (" + discordSound + "); the window stays open (" + shell.Dialogs.ShareOpen + ")");
+            Check(shell.Dialogs.copy != null && shell.Dialogs.folder != null && shell.Dialogs.ShareOpen,
+                  "8 SHARE offers local file actions");
             // COPY FILE PATH and OPEN FOLDER (the proof's switch: counted, not handed to the file browser), then Esc closes it; the player's
             // clipboard is put back
             string clip0 = GUIUtility.systemCopyBuffer; int copies = OzUeDialogs.Copies, folders = OzUeDialogs.FolderOpens; bool noFolder0 = OzUeDialogs.ProofNoFolder;
@@ -814,8 +804,8 @@ namespace GarisKomando
             OzUeBackdrop.SetStyle(style);
             if (popover) yield return Tap(Key.Escape);
             shell.Dialogs.OpenShare(OzUnitEditor.CanvasSize); yield return 0.3f; yield return Shot("share");
-            var tipBack = lastPos; Move(Centre(shell.Dialogs.discord.Rt)); yield return 0.9f;                  // OPEN DISCORD hovered: its tooltip (0.35 s)
-            yield return Shot("share_discord"); Move(tipBack); yield return 2;
+            var tipBack = lastPos; Move(Centre(shell.Dialogs.copy.Rt)); yield return 0.9f;
+            yield return Shot("share_copy"); Move(tipBack); yield return 2;
             shell.Dialogs.Close(false);
             shell.Dialogs.OpenLoad(OzUnitEditor.CanvasSize); yield return 0.3f; yield return Shot("load_picker"); shell.Dialogs.Close(false);
             OzUeControls.SetPlaying(false); yield return 0.3f; yield return Shot("paused"); OzUeControls.SetPlaying(true);

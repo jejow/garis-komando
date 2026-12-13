@@ -227,7 +227,7 @@ namespace GarisKomando
         {
             T0 = Time.unscaledTime; Application.targetFrameRate = 60; dayLit0 = OzShuttleNightLights.DayLitFrames;
             take = OzSoundTake.Begin(System.IO.Path.Combine(dir, "sound_take_night.txt"));                    // K256e: the whole take, no line cap
-            if (W == null || W.PlayableShuttle == null || !OzPlayableShuttle.I) { Log("no playable shuttle (level 16 in Play, the option SHUTTLE on, not 'Zod exact')"); fails++; Finish(); yield break; }
+            if (W == null || W.PlayableShuttle == null || !OzPlayableShuttle.I) { Log("no playable shuttle (level 16 in Play, the option SHUTTLE on, not 'Classic mode')"); fails++; Finish(); yield break; }
             s = W.PlayableShuttle; ship = OzPlayableShuttle.I; me = s.Owner; them = me == Team.Red ? Team.Blue : Team.Red;
             night = ship.Searchlights != null ? ship.Searchlights.Night : null;
             Log($"K256d shuttle night lights proof, {UnityEngine.SceneManagement.SceneManager.GetActiveScene().name}, {Screen.width}x{Screen.height}, quality {OzQuality.Name}, CALM MODE {calm0}");

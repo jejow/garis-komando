@@ -25,12 +25,12 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV196", change = "the Mammoth fights on while it rams: from its ram's start until the vehicle it rammed is destroyed its gun takes the next enemy in range at once and fires at it at its normal rate; none in range: the fire held, the turret held where it is (no swing aside)",
-                zod = "Z has no ram (DV182 / DV188 are GarisKomando's); DV188 dropped the rammed target and took the next one only at the ram's start and then in Zod's 0.5 s passive look, and the view swung the idle turret " + UnitAim.RamClearTurnDeg + " deg aside with the barrels on their top stop",
+                zod = "The base game has no ram (DV182 / DV188 are GarisKomando's); DV188 dropped the rammed target and took the next one only at the ram's start and then in Zod's 0.5 s passive look, and the view swung the idle turret " + UnitAim.RamClearTurnDeg + " deg aside with the barrels on their top stop",
                 gariskomando = "a crewed Mammoth in a ram (its ram running, a chained ram, or a vehicle it doomed not yet destroyed) looks at its gun's target every " + ZObject.RamLookTicks
                         + " ticks: a live enemy in range it may fire at is kept, else the next one in range is engaged at once with Zod's own passive pick (an exposed driver first, else the first in range; DV188 leaves the rammed out); engage only (no waypoint, no chase, no random draw); "
                         + "its own reload; none in range: no target, the fire held; the view (View/UnitAim.RamFight.cs) aims at that target or holds the turret, the barrels lifted only as far as the rammed hull needs (never inside it, DV185); after the ram the normal targeting",
                 measured = measured,
-                toggle = "ZWorld.RamFightDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; acts with DV182 / DV188; the parity report's Zod rows and probes hold it off); view switch UnitAim.RamFightViewOn",
+                toggle = "ZWorld.RamFightDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; acts with DV182 / DV188; the parity report's Zod rows and probes hold it off); view switch UnitAim.RamFightViewOn",
                 status = !pass ? DevCheck : DevActive,
             });
         }

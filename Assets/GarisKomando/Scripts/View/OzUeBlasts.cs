@@ -240,7 +240,7 @@ namespace GarisKomando
         }
     }
 
-    /// <summary>The tiles' drop preview (View/OzUePlace.cs Preview): no model, the damage ring on the floor at its true size, a cross on
+    /// <summary>The tiles' drop preview (View/OzUePlaceDriver.cs Preview): no model, the damage ring on the floor at its true size, a cross on
     /// the aim point, its metres and the explosion's name; the no-room colour and words while MaxLive explosions run.</summary>
     internal sealed partial class OzUePlaceDriver
     {

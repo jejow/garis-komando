@@ -2,7 +2,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// GarisKomando deviation DV57 "fire on the move".
-    /// <para>Zod: a robot never attacks while it moves: ProcessMove calls Disengage() on every step (zobject.cpp:3519 "robots don't
+    /// <para>Zod: a robot never attacks while it moves: ProcessMove calls Disengage() on every step ("robots don't
     /// attack while moving") and CheckPassiveEngage skips a moving robot, so a walking squad ignores the enemy it passes.</para>
     /// <para>DV57: a walking GRUNT, PSYCHO or LASER robot (leaders and squad members; any walk but a fort rush or a repair trip) keeps
     /// its target while it steps and picks one up in range on the passive check (every 0.5 s, engage only: no agro / grab waypoint, the
@@ -12,7 +12,7 @@ namespace GarisKomando.Sim
     /// view's stances). The view already aims the upper body over the walking legs (UnitAim.AdjustBodyYaw: torso twist up to 80 deg,
     /// beyond that the body faces the target and strafes / back-pedals; UnitView up_shooting layer) and plays the shot's FX + sound
     /// from the Hitscan event like any shot. Deterministic: sim time, object order, the one Zod roll per shot.</para>
-    /// OFF = Zod exact (PlayerPrefs oz_fire_on_move 0, 'Zod exact' oz_zod_exact 1, every parity Zod row).
+    /// OFF = Classic mode (PlayerPrefs oz_fire_on_move 0, 'Classic mode', every parity Zod row).
     /// </summary>
     public partial class ZObject
     {

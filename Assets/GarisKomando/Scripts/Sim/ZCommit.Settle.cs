@@ -83,7 +83,7 @@ namespace GarisKomando.Sim
             o.PC.easing = true; return true;
         }
 
-        /// <summary>PlanDisplace: a standing team-mate moved out of a walker's way moves at most its own Zod speed this tick (x DV24's
+        /// <summary>PlanDisplace: a standing team-mate moved out of a walker's way moves at most its own base speed this tick (x DV24's
         /// catch-up on dry ground, never faster in water); one that arrived on the walker's own group order is not moved at all, nor one
         /// in the way of a unit leaving a building (it steps aside to a free spot instead: TryShove - no nudge every second).</summary>
         double DisplaceAmount(ZObject root, ZObject b, double m)

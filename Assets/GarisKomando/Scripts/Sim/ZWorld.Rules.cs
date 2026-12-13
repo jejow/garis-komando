@@ -4,23 +4,23 @@ using System.Linq;
 
 namespace GarisKomando.Sim
 {
-    /// <summary>Zone rectangle in pixels (zmap.h:97-103, built in zmap.cpp:1676-1771; owner starts NULL).</summary>
+    /// <summary>Zone rectangle in pixels (built in simulation; owner starts NULL).</summary>
     public sealed class ZZone
     {
         public int Id, X, Y, W, H;
         public Team Owner = Team.Neutral;
         public ZObject Flag;                                   // null = fort zone (no flag)
-        public bool Contains(int px, int py) => X <= px && px <= X + W && Y <= py && py <= Y + H;   // inclusive (zmap.cpp:1656-1669)
+        public bool Contains(int px, int py) => X <= px && px <= X + W && Y <= py && py <= Y + H;   // inclusive
     }
 
     /// <summary>
-    /// The rules of Z (zserver.cpp, zcore.cpp, zbuilding.cpp, oflag.cpp): zones and flags (touch = capture, checked every
+    /// The rules of the base game: zones and flags (touch = capture, checked every
     /// 0.2 s), production with the flag-fraction build time, unit cap 70, cannon storage (4 per zone) and placement, the
     /// repair station, crane repairs, fort entry, team elimination, and the 1 s game-end check.
     /// </summary>
     public sealed partial class ZWorld
     {
-        public const int MAX_UNITS_PER_TEAM = 70;              // constants.h:21
+        public const int MAX_UNITS_PER_TEAM = 70;              // simulation
         /// <summary>GarisKomando override: robots also pick up grenade crates they walk over (Zod: pickup order / idle auto-grab only).</summary>
         public bool WalkOverGrenadePickup = true;
         public readonly List<ZZone> Zones = new List<ZZone>();
@@ -29,7 +29,7 @@ namespace GarisKomando.Sim
         /// <summary>
         /// at the game over every factory and fort stops producing (queues cleared), the CPU bots stop, every unit still on the map
         /// stops and disengages (so the winners stand and cheer), and PlayerInput takes no more orders. Zod keeps processing objects
-        /// after ProcessEndGame (zserver.cpp:277-300: game_on only gates the end check) until the map resets 10 s later. Post-game
+        /// after ProcessEndGame (game_on only gates the end check) until the map resets 10 s later. Post-game
         /// only: nothing before the game over changes (parity rows and bot matches end at the game over).</summary>
         public static bool EndFreezeDeviation = true;
         /// <summary>
@@ -39,7 +39,7 @@ namespace GarisKomando.Sim
 
         public ZZone ZoneOf(ZObject o) => o != null && o.ZoneIndex >= 0 && o.ZoneIndex < Zones.Count ? Zones[o.ZoneIndex] : null;
 
-        /// <summary>zmap.cpp:1656-1669 GetZone: the FIRST zone in list order containing the point (inclusive edges).</summary>
+        /// <summary>simulation GetZone: the FIRST zone in list order containing the point (inclusive edges).</summary>
         public int GetZoneIndex(int px, int py)
         {
             for (int i = 0; i < Zones.Count; i++) if (Zones[i].Contains(px, py)) return i;
@@ -57,7 +57,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>zserver.cpp:551-606: in object order, forts claim their zone and its buildings, flags link their zone's
+        /// <summary>simulation: in object order, forts claim their zone and its buildings, flags link their zone's
         /// buildings and give them the flag's owner; then default productions and the flag fractions.</summary>
         void InitRules()
         {
@@ -81,7 +81,7 @@ namespace GarisKomando.Sim
             nextFlagCheck = Time; nextEndCheck = Time;
         }
 
-        /// <summary>ResetObjectTeam for rules: bridges ignore owners (bbridge.cpp:449-452).</summary>
+        /// <summary>ResetObjectTeam for rules: bridges ignore owners.</summary>
         void SetOwnerZod(ZObject o, Team t, bool emit = true)
         {
             if (o.IsBridge) return;
@@ -93,7 +93,7 @@ namespace GarisKomando.Sim
             if (emit) Emit(ZEventType.OwnerChanged, o, null, 0, 0, (float)t);
         }
 
-        // ------------------------------------------------------------------ flags + zones (zserver.cpp:1967-2063, 2600-2632)
+        // ------------------------------------------------------------------ flags + zones
         public double TeamFlagFraction(Team t)
         {
             if (Flags.Count == 0) return 0;
@@ -124,7 +124,7 @@ namespace GarisKomando.Sim
                 }
         }
 
-        /// <summary>zserver.cpp:2009-2063: flag, linked buildings (default production if idle) and zone switch team;
+        /// <summary>simulation: flag, linked buildings (default production if idle) and zone switch team;
         /// units inside are untouched; build times re-scale to the new flag fractions.</summary>
         public void AwardZone(ZObject flag, Team team, ZObject conqueror = null)
         {
@@ -144,16 +144,16 @@ namespace GarisKomando.Sim
             ResetZoneOwnagePercentages();
         }
 
-        // ------------------------------------------------------------------ production output (zserver.cpp:1573-1637)
+        // ------------------------------------------------------------------ production output
         public int UnitCount(Team t)
         {
             int n = 0;
-            foreach (var o in Objects) if (o.Owner == t && o.IsUnit && !o.IsFortDefender) n++;            // zcore.cpp:712-747; fort_defender_v1 DV41: not a unit of the cap
+            foreach (var o in Objects) if (o.Owner == t && o.IsUnit && !o.IsFortDefender) n++;            // simulation; fort_defender_v1 DV41: not a unit of the cap
             return n;
         }
         public bool UnitLimitReached(Team t) => t != Team.Neutral && UnitCount(t) >= MAX_UNITS_PER_TEAM;
 
-        /// <summary>zbuilding.cpp:429-452: stored cannons of every building in the zone + every cannon object in the zone (any team).</summary>
+        /// <summary>simulation: stored cannons of every building in the zone + every cannon object in the zone (any team).</summary>
         public int CannonsInZone(ZObject b)
         {
             int n = b.StoredCannons.Count;
@@ -200,7 +200,7 @@ namespace GarisKomando.Sim
             return u;
         }
 
-        /// <summary>zserver.cpp:1496-1571: the fresh vehicle leaves the station and resumes its orders.</summary>
+        /// <summary>simulation: the fresh vehicle leaves the station and resumes its orders.</summary>
         void BuildingRepairUnit(ZObject st)
         {
             if (!st.GetRepairCenter(out int x, out int y)) return;
@@ -219,7 +219,7 @@ namespace GarisKomando.Sim
             Emit(ZEventType.RepairOut, u, st);
         }
 
-        /// <summary>zserver.cpp:1350-1373</summary>
+        /// <summary>simulation</summary>
         void UnitEnterRepairBuilding(ZObject u, ZObject st)
         {
             if (u == null || st == null) return;
@@ -228,7 +228,7 @@ namespace GarisKomando.Sim
             Emit(ZEventType.RepairIn, u, st);
         }
 
-        /// <summary>Side effects of the rules for one object (zserver.cpp:1217-1280, same order).</summary>
+        /// <summary>Side effects of the rules for one object (same order).</summary>
         void RulesSideEffects(ZObject o)
         {
             if (o.DestroyFortId >= 0)
@@ -248,7 +248,7 @@ namespace GarisKomando.Sim
             if (o.EnteredRepairId >= 0) UnitEnterRepairBuilding(o, Get(o.EnteredRepairId));
         }
 
-        // ------------------------------------------------------------------ elimination + game end (zserver.cpp:277-367, 1675-1729)
+        // ------------------------------------------------------------------ elimination + game end
         void EliminateTeam(ZObject fort, Team team)
         {
             Events.Add(new ZEvent { type = ZEventType.TeamEliminated, objId = fort.Id, x = fort.CenterX, y = fort.CenterY, value = (float)team });
@@ -303,7 +303,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>zobject.cpp:4215-4232 HasDestroyedFortInZone. Zod tests `oid == FORT_FRONT || oid == FORT_FRONT`, so only a
+        /// <summary>simulation HasDestroyedFortInZone. Zod tests `oid == FORT_FRONT || oid == FORT_FRONT`, so only a
         /// destroyed FORT_FRONT blocks the auto-repair of its zone's buildings (kept 1:1; after an elimination the game is over anyway).</summary>
         bool HasDestroyedFortInZone(ZObject b)
         {
@@ -312,7 +312,7 @@ namespace GarisKomando.Sim
             return false;
         }
 
-        // ------------------------------------------------------------------ commands (zserver_events.cpp: START/STOP/QUEUE/CANCEL/PLACE)
+        // ------------------------------------------------------------------ commands (START/STOP/QUEUE/CANCEL/PLACE)
         static bool Owns(Team team, ZObject b) => b != null && team != Team.Neutral && b.Owner == team && b.Kind == ZKind.Building;
 
         public bool StartBuilding(Team team, ZObject b, string unit)
@@ -346,11 +346,11 @@ namespace GarisKomando.Sim
         {
             if (!Owns(team, b) || !b.IsProducer) return false;
             b.RallyPoints.Clear();
-            foreach (var p in pts) b.RallyPoints.Add(new ZWaypoint { mode = WpMode.Move, refId = -1, x = p.x, y = p.y, attackTo = p.attackTo });   // MOVE only (zcore.cpp:189-194)
+            foreach (var p in pts) b.RallyPoints.Add(new ZWaypoint { mode = WpMode.Move, refId = -1, x = p.x, y = p.y, attackTo = p.attackTo });   // MOVE only
             return true;
         }
 
-        /// <summary>zcore.cpp:637-676: 2x2 tiles inside the zone shrunk by 16 px, overlapping nothing but robots/vehicles
+        /// <summary>simulation: 2x2 tiles inside the zone shrunk by 16 px, overlapping nothing but robots/vehicles
         /// (fort turret spots may overlap their fort); no terrain check, no distance limit.</summary>
         public bool CannonPlacable(ZObject b, int tx, int ty)
         {
@@ -367,24 +367,24 @@ namespace GarisKomando.Sim
             return true;
         }
         static bool WithinSelection(ZObject o, int l, int r, int t, int btm) =>
-            !(l >= o.LocX + o.WidthPix || r <= o.LocX || t >= o.LocY + o.HeightPix || btm <= o.LocY);   // zobject.cpp:940-951
+            !(l >= o.LocX + o.WidthPix || r <= o.LocX || t >= o.LocY + o.HeightPix || btm <= o.LocY);   // simulation
         static bool CannonNotPlacable(ZObject o, int l, int r, int t, int btm)
         {
-            if (o.IsFort)                                                                                   // bfort.cpp:534-548
+            if (o.IsFort)                                                                                   // simulation
             {
                 int lx = l - o.LocX, ly = t - o.LocY;
                 if ((lx == 16 || lx == 112) && (ly == 0 || ly == 48)) return false;
             }
             return WithinSelection(o, l, r, t, btm);
         }
-        bool AreaIsFortTurret(int tx, int ty)                                                               // zcore.cpp:678-699
+        bool AreaIsFortTurret(int tx, int ty)                                                               // simulation
         {
             int x = tx * 16, y = ty * 16;
             foreach (var o in Objects) if (o.IsFort && WithinSelection(o, x, x + 32, y, y + 32) && !CannonNotPlacable(o, x, x + 32, y, y + 32)) return true;
             return false;
         }
 
-        /// <summary>place_cannon_event (zserver_events.cpp:557-598): the first stored cannon, with a Grunt driver; the unit
+        /// <summary>place_cannon_event: the first stored cannon, with a Grunt driver; the unit
         /// cap does not apply; on a fort turret spot it becomes non-ejectable.</summary>
         public ZObject PlaceCannon(Team team, ZObject b, int tx, int ty, int index = 0)
         {

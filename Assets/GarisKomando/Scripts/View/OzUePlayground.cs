@@ -85,7 +85,7 @@ namespace GarisKomando
         public static bool Offered(string id, out string why)
         {
             why = null;
-            bool on = id == ZEvilZod.Type ? ZWorld.EvilZodDeviation : id == ZElectro.Type ? ZWorld.ElectrobotDeviation : id == Heroes ? ZWorld.HeroSquadDeviation : id == ZWorld.ShuttleType ? ZWorld.ShuttlePlayableDeviation : id == ZMTank.Type ? ZWorld.MTankDeviation : id == OzBigTanks.Mammoth ? ZWorld.MammothDeviation : id == OzBigTanks.Bizon ? ZWorld.BizonDeviation /* 1.5 DV180 / DV181 */ : KindOf(id) != UeKind.None;   // DV145: off in 'Zod exact' like the other GarisKomando-only units
+            bool on = id == ZEvilZod.Type ? ZWorld.EvilZodDeviation : id == ZElectro.Type ? ZWorld.ElectrobotDeviation : id == Heroes ? ZWorld.HeroSquadDeviation : id == ZWorld.ShuttleType ? ZWorld.ShuttlePlayableDeviation : id == ZMTank.Type ? ZWorld.MTankDeviation : id == OzBigTanks.Mammoth ? ZWorld.MammothDeviation : id == OzBigTanks.Bizon ? ZWorld.BizonDeviation /* 1.5 DV180 / DV181 */ : KindOf(id) != UeKind.None;   // DV145: off in 'Classic mode' like the other GarisKomando-only units
             if (!on) why = KindOf(id) == UeKind.None ? "Not a unit of the game." : "Off while the game plays the classic rules.";
             return on;
         }

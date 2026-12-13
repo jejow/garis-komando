@@ -27,7 +27,7 @@ namespace GarisKomando.Sim
     /// </list>
     /// Set where the kind's numbers are set (ZWorld.MakeHero: at the start and every time a member gets out of a crew list), in
     /// ZObject.HeroHit and in ZObject.HeroGrenade; the self-repair runs once a tick (ZWorld.Tick, before the flag captures). Switch
-    /// <see cref="ZWorld.HeroBoostDeviation"/>: set at every game start (off in 'Zod exact', where no hero squad exists); off by default so
+    /// <see cref="ZWorld.HeroBoostDeviation"/>: set at every game start (off in 'Classic mode', where no hero squad exists); off by default so
     /// every headless world and the older counted checks keep the numbers before DV112. No random draw; the game clock only.
     /// </summary>
     public sealed class ZHeroBoostRow
@@ -85,7 +85,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>DV112 switch: hero squads stronger (hit points, range, strong shot) and their self-repair. The game sets it at every start
-        /// (off in 'Zod exact'); off by default so every headless world keeps the numbers before DV112.</summary>
+        /// (off in 'Classic mode'); off by default so every headless world keeps the numbers before DV112.</summary>
         public static bool HeroBoostDeviation = false;
         /// <summary>DV112 statistics (checks): hit points given back by the self-repair in this world.</summary>
         public long HeroRegenHp { get; private set; }

@@ -5,7 +5,7 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// The level data's cannons on a fort's four turret spots (fort tiles (1,0) (7,0) (1,3) (7,3), bfort.cpp:534-548) and the scene:
+    /// The level data's cannons on a fort's four turret spots (fort tiles (1,0) (7,0) (1,3) (7,3)) and the scene:
     /// a cannon of the level data that has no object in the level's scene gets its view at the start, the same way the Hard door-tower
     /// cannons get theirs (ZGame, DV73): SpawnUnitView, seated on its tower pad by UnitView. A cannon object of the scene that stands on
     /// a turret spot where the level data no longer has a cannon of its type (the entry moved to another tower or changed its type) is

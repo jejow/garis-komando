@@ -3,18 +3,18 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// (ZGame sets them at every start from PlayerPrefs; both off in 'Zod exact' oz_zod_exact = 1 and in every parity Zod row). Pure sim:
+    /// (ZGame sets them at every start from PlayerPrefs; both off in 'Classic mode' and in every parity Zod row). Pure sim:
     /// sim ticks (ZWorld.TickIndex), the pixel grid, fixed object order, no rand() draw, so with both off the sim is the previous build bit
     /// for bit.
     /// <list type="bullet">
     /// <item>
     /// Zod blocks only the ejected crew from cannons (just_left_cannon, until its next order);
-    /// any other idle robot within auto_grab_vehicle_distance walks straight back in (zobject.cpp:1603-1853). With DV58 a cannon whose
+    /// any other idle robot within auto_grab_vehicle_distance walks straight back in. With DV58 a cannon whose
     /// crew a HUMAN player ejected (EJECT_VEHICLE, ZWorld.Eject) is locked for EjectLockTicks (15 s of sim time): no unit of any team
     /// auto-enters it (the idle auto-grab, DV55's closest-grabber pick, an auto ENTER waypoint already on its way); a player click or a
-    /// CPU bot order (SEND_WAYPOINTS ENTER, playerGiven) still enters at once. The CPU never ejects (zbot.cpp has no EJECT_VEHICLE).</item>
+    /// CPU bot order (SEND_WAYPOINTS ENTER, playerGiven) still enters at once. The CPU never ejects (has no EJECT_VEHICLE).</item>
     /// <item>
-    /// Zod ends an ENTER waypoint the moment its target can no longer be entered (zobject.cpp:2584-2667:
+    /// Zod ends an ENTER waypoint the moment its target can no longer be entered (
     /// KillWP), so a squad sent after a vehicle that another squad got into first, or that was destroyed or captured, freezes wherever it
     /// stands mid-path. With DV59 a human player's ENTER order on such a target turns into a plain MOVE to the free spot next to the
     /// target on the squad's side (the target's last spot when it is gone): the squad walks on in formation and stops there; the first

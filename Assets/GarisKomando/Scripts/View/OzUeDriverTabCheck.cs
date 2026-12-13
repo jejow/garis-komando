@@ -15,7 +15,7 @@ namespace GarisKomando
     /// <summary>
     /// Version 1.5 kits ue_exit_button + ue_exit_placement: the Play check of the Unit editor's EXIT DRIVER button, now in the picked-unit
     /// card of the STATS box under REMOVE (UI/OzUeDriverTab.cs, UI/OzUeInspector.ExitDriver.cs, UI/OzUeExitColumn.cs), run from the menu
-    /// GarisKomando/V1.5/UE Exit Driver Tab (Editor/OzV15UeDriverTabMenu.cs) while the Unit editor is open in Play (normal mode, not 'Zod exact').
+    /// GarisKomando/V1.5/UE Exit Driver Tab (Editor/OzV15UeDriverTabMenu.cs) while the Unit editor is open in Play (normal mode, not 'Classic mode').
     /// It drops its own units on free ground at the view's centre, picks them by code (PlayerInput.Selection, as a click does), hovers and
     /// clicks the button with real mouse events, presses the bound EXIT CREW key with a real key event, steps UI SCALE through every preset,
     /// then puts back the scale, the box, its tab and the table and removes everything it made.
@@ -80,7 +80,7 @@ namespace GarisKomando
                 int onBar = PlayBarTabs();
                 Log("0 the button is built in the picked-unit card (the STATS box's inspector head), nothing on the play bar", built && inHead && onBar == 0 && ZWorld.VehicleExitDeviation,
                     $"button {(built ? "built under " + Path(tab.Button.Rt) : "MISSING")}; in the card's head {inHead}; EXIT DRIVER nodes under the play bar {onBar}; "
-                    + $"EXIT DRIVER (DV171) {(ZWorld.VehicleExitDeviation ? "on" : "OFF ('Zod exact': run in the normal mode)")}; builds {OzUeDriverTab.Builds}");
+                    + $"EXIT DRIVER (DV171) {(ZWorld.VehicleExitDeviation ? "on" : "OFF ('Classic mode': run in the normal mode)")}; builds {OzUeDriverTab.Builds}");
                 if (!built || !ZWorld.VehicleExitDeviation) yield break;
                 OzUeControls.SetPlaying(true); OzUeControls.SetSpeed(1f); OzUeControls.SetSound(true);
                 startMaxId = W.Objects.Count > 0 ? W.Objects.Max(o => o.Id) : 0;

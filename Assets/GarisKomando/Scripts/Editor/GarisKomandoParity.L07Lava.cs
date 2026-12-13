@@ -36,7 +36,7 @@ namespace GarisKomando.EditorTools
                         "with no order and no target it walks to the closest shore after 5 s; a new order ends a lava walk. View: the lava sheet, pops, glow lights, " +
                         "the robot's red glow from its heat, the lava melt death, their sounds, the robot's line at the order. Also on every map: a lava tile never blocks direct-fire sight (DV23)",
                 measured = measured,
-                toggle = "ZWorld.LavaDeviation: OPTIONS 'LAVA BURNS ROBOTS' (oz_lava_burns, default on), off in 'Zod exact' (View/ZGame.cs); off by default headless, in the parity rows and in the counted checks",
+                toggle = "ZWorld.LavaDeviation: OPTIONS 'LAVA BURNS ROBOTS' (oz_lava_burns, default on), off in 'Classic mode' (View/ZGame.cs); off by default headless, in the parity rows and in the counted checks",
                 status = pass ? DevActive : DevCheck,
             };
         }

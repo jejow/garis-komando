@@ -20,7 +20,7 @@ namespace GarisKomando
     /// starts in a development player (Debug.isDebugBuild) started with -ozsoak &lt;minutes&gt; (GameBoot.DevArg). Never in the editor.
     ///  - DRIVE: main menu -> L02 -> menu -> L17 -> menu, 3 cycles (-ozsoakcycles n). Each level is entered through the menu's own DEPLOY
     ///    path (level select + loading screen, by reflection; a direct LoadSceneAsync if the menu changed) and left through OzScenes.MainMenu
-    ///    (the pause menu's QUIT TO MAIN MENU). In the level both sides play on Zod bots (the -ozautopilot way: a bot on the player's
+    ///    (the pause menu's QUIT TO MAIN MENU). In the level the CPU controls both sides (the -ozautopilot way: a bot on the player's
     ///    side, Zod's briefing and flyby stay live), the day / night clock runs one full day per level visit and a night storm is forced
     ///    at 45 % of the visit (OzWeather.Force). The time per level visit adapts so the whole run ends near &lt;minutes&gt;.
     ///  - LOG (next to the exe, soak_&lt;stamp&gt;\ or -ozsoakdir): soak.csv one row a second (frame time avg / p95 / p99 / worst, CPU / GPU
@@ -202,7 +202,7 @@ namespace GarisKomando
         }
 
         void Bots(ZGame g)
-        {   // both sides on Zod bots without the demo pref: the briefing, the flyby and the transmissions stay as in a real match
+        {   // CPU controls both sides without the demo pref: the briefing, the flyby and the transmissions stay as in a real match
             foreach (var t in new[] { Team.Red, Team.Blue })
             {
                 bool has = false; foreach (var b in g.World.Bots) if (b.Team == t) has = true;

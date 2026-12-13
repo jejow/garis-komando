@@ -1,4 +1,4 @@
-// 1.3 item 23: the main menu on slower computers (a player on Discord, 29 Oct 2026:
+// Measure menu performance on slower computers.
 // (attached by itself to the GarisKomandoMainMenu object; it goes with the scene):
 //  * THE MEASUREMENT LINE in Player.log, every 10 s while the menu shows, plus one header line with the machine and one summary when
 //    the menu is left: frames a second, the worst frame, the 1 % low, frames over 25 / 50 ms, the processor's (main / render thread) and

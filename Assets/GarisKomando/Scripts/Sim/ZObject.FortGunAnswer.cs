@@ -26,7 +26,7 @@ namespace GarisKomando.Sim
     /// </list>
     /// <para>Not changed: ranges, damage, reloads, rolls, the guns' own choice, the fort's own gun and roof defender (not tower guns), ground guns,
     /// any other target. Both sides, every level. Deterministic: sim time, object order (nearest gun by whole-pixel squared distance, ties the lower
-    /// id), no random draw. Switch <see cref="ZWorld.FortGunAnswerDeviation"/>: View/ZGame.cs turns it on at every start, off in 'Zod exact' (Zod
+    /// id), no random draw. Switch <see cref="ZWorld.FortGunAnswerDeviation"/>: View/ZGame.cs turns it on at every start, off in 'Classic mode' (Zod
     /// has no such rule); static default off, so headless worlds, the parity's Zod rows and every older counted check keep the rules as they
     /// were.</para>
     /// </summary>
@@ -36,7 +36,7 @@ namespace GarisKomando.Sim
         /// A weapon's range at an enemy fort TOWER gun (<see cref="IsTowerGun"/>) is
         /// measured to the tower's body, a disc of <see cref="ZWorld.FortTowerBodyPx"/> round the gun's centre (the tower drum under the gun
         /// reaches 3 m = 24 px out to the fort's outer wall: TowerMounts.PadLocal +-6.99 / -6.56 m in a 20 x 19.8 m fort), not to the gun's
-        /// centre (Zod: points_within_distance centre to centre, zobject.cpp:4760-4765), as DV26 measures a building's range to its walls.
+        /// centre (Zod: points_within_distance centre to centre), as DV26 measures a building's range to its walls.
         /// Added in <see cref="HighRange"/>, so every reader of a range at one target gets it the same: WithinAttackRadius (when it fires),
         /// ApproachPlan's "already in reach", the duel's bands, the sniper's and the Electrobot's steady rules, the CPU's "really fighting",
         /// the second weapons (the mech's hand gun, the hatch driver, the crane rifle). Every attacker: vehicles, robots, guns. Not changed:
@@ -138,7 +138,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV204 switch (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off).</summary>
+        /// <summary>DV204 switch (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off).</summary>
         public static bool FortGunAnswerDeviation = false;
         /// <summary>DV204: how far (px, square half side) a unit looks for a fort tower gun on it: the longest tower gun's reach (howitzer
         /// 200 px, 220 from the tower) and a margin.</summary>

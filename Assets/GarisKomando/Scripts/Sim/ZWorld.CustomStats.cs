@@ -27,7 +27,7 @@ namespace GarisKomando.Sim
     /// Deterministic: the rows are set once, before the world is built, from the saved text (parsed with the invariant culture, whole
     /// numbers in the int fields); nothing is read during the match; no random draw, no clock. The same text gives the same match on
     /// every computer and on REPLAY (the level start keeps the text the DEPLOY read).
-    /// Switch <see cref="CustomStatsDeviation"/>, static like the others: View/ZGame.cs sets it at every level start (off in 'Zod exact',
+    /// Switch <see cref="CustomStatsDeviation"/>, static like the others: View/ZGame.cs sets it at every level start (off in 'Classic mode',
     /// off unless the player picked CUSTOM and his DEPLOY armed it); off by default, so headless worlds, the parity rows and the tests
     /// are unchanged. Off, or no rows given: nothing happens (GARIS KOMANDO = the game's own numbers, tick for tick).
     /// </summary>

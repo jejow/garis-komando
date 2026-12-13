@@ -62,7 +62,7 @@ namespace GarisKomando.EditorTools
         static int zodDamageNow = 1666, zodRadiusNow = 30;
         static string Tag(bool rule) => rule ? "rule on " : "rule off";
 
-        /// <summary>What one blast takes from one object: ZWorld.cs ProcessMissileDamage (zserver.cpp:1082-1098).</summary>
+        /// <summary>What one blast takes from one object: ZWorld.cs ProcessMissileDamage.</summary>
         public static int Splash(int damage, int radius, int bx, int by, ZObject o)
         {
             int dx = bx - o.CenterX, dy = by - o.CenterY;
@@ -403,7 +403,7 @@ namespace GarisKomando.EditorTools
                 for (int i = 0; i < (walked ? 4000 : 1000); i++) { w.Tick(ZConst.TICK); w.Events.Clear(); }
                 var sq = OzV11Kit.Squad(s).ToList();
                 for (int a = 0; a < sq.Count; a++) for (int b = a + 1; b < sq.Count; b++) { pairSum += OzV11Kit.Dist(sq[a], sq[b]); pairs++; }
-                for (int dx = -j; dx < j; dx++) for (int dy = -j; dy < j; dy++)                 // every scatter offset of a throw aimed at the leader (zobject.cpp:2131-2132)
+                for (int dx = -j; dx < j; dx++) for (int dy = -j; dy < j; dy++)                 // every scatter offset of a throw aimed at the leader
                     foreach (var m in sq) { int k = Splash(damage, radius, s.CenterX + dx, s.CenterY + dy, m); exact += k; if (k > 0) within++; if (k >= m.MaxHealth) kills++; }
                 runs++;
             }

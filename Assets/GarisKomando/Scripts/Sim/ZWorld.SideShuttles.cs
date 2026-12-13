@@ -32,7 +32,7 @@ namespace GarisKomando.Sim
     ///  * The places were chosen by numbers (the kit's measure of every tile and heading round each fort: the landing rule, every vehicle,
     ///    gun, building, flag, item, drawn prop, plant crown, exit lane and gate face, the walk from the fort's gate to the ramp foot, the
     ///    ground under the four leg pads: the drawn ship follows the ground on its pads only up to an 8 degree slope).
-    /// Switch: <see cref="SideShuttlesDeviation"/> (the game: on, off in 'Zod exact'; headless default off, so every older check keeps its
+    /// Switch: <see cref="SideShuttlesDeviation"/> (the game: on, off in 'Classic mode'; headless default off, so every older check keeps its
     /// numbers). Needs DV118 on (ShuttlePlayableDeviation) and the shuttle rule on (ShuttleOn); the car-park ship also DV134's switch.
     /// </summary>
     public sealed partial class ZWorld

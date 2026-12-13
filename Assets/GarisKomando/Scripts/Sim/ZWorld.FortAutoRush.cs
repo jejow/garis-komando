@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// game by walking into the enemy fort). In Zod a fort falls only to an ENTER_FORT order (zobject.cpp:2774-2913): a robot left
+    /// game by walking into the enemy fort). In Zod a fort falls only to an ENTER_FORT order: a robot left
     /// standing right in front of the enemy gate stands there for ever. With DV168 a HUMAN player's robot that stands near an enemy
     /// fort's gate without an order of the player gets the very order the player's right-click on the gate gives (ENTER_FORT,
     /// through ZWorld.SendWaypoints like the player's input) and runs in: DV34 / DV102 do the run, the fort falls as with any
@@ -36,12 +36,12 @@ namespace GarisKomando.Sim
     /// Deterministic: sim ticks, integer px, object order, no random draw, no float. Called at the start of every tick (ZWorld.Tick),
     /// where a player's order from the input lands too. Switch <see cref="FortAutoRushDeviation"/>: off in the rule file (headless
     /// worlds, the parity's Zod rows and every older counted check keep the rules as they were); View/ZGame.cs turns it on at every
-    /// start unless 'Zod exact'.
+    /// start unless 'Classic mode'.
     /// </summary>
     public sealed partial class ZWorld
     {
         /// <summary>DV168 the run into the enemy fort from near its gate (off in the rule file; View/ZGame.cs turns it on at every start
-        /// unless 'Zod exact').</summary>
+        /// unless 'Classic mode').</summary>
         public static bool FortAutoRushDeviation = false;
         /// <summary>DV168: px from the gate's exit point within which an idle robot of a human team runs in (4 tiles).</summary>
         public const int FortAutoRushPx = 64;

@@ -356,7 +356,7 @@ namespace GarisKomando
             }
         }
 
-        /// <summary>Fort: ammunition cooking off in the ruin for a few seconds after the blast (Z's side explosions, later ones).</summary>
+        /// <summary>Fort: ammunition cooking off in the ruin for a few seconds after the blast (the base side explosions, later ones).</summary>
         IEnumerator CookOff(Bounds b)
         {
             yield return new WaitForSeconds(2.2f);

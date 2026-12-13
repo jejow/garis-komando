@@ -9,7 +9,7 @@ namespace GarisKomando
     /// <summary>
     /// Version 1.4 FOG OF WAR on the testing panel (UI/OzCheatSpawner.cs, Alt+P; that file is not changed): a small plate under its EMPTY ·
     /// NEUTRAL row, shown and hidden with the panel. Buttons: FOG ON / FOG OFF (this match only; the OPTIONS row is not changed; refused in the
-    /// Unit editor, in 'Zod exact' and in a computer match), the styles CLOUD SEA, CLOUD BANKS, MIST LAYERS (session only; the OPTIONS row
+    /// Unit editor, in 'Classic mode' and in a computer match), the styles CLOUD SEA, CLOUD BANKS, MIST LAYERS (session only; the OPTIONS row
     /// FOG LOOK is not changed), PLANET (AUTO, DESERT, JUNGLE, CITY, VOLCANO: every palette on one map, session only) and COVER AGAIN (the
     /// map covered, the units' sight opening again: to show the reveal), and (1.4, 5 Nov) COLOUR (TODAY, LAND, AIR, DUSK) and COVER (100,
     /// 85, 70, 55 %: the deep fog's see-through), session only. The plate blocks the mouse like the panel's own columns.

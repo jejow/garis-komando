@@ -158,7 +158,7 @@ namespace GarisKomando
             soundPath = System.IO.Path.Combine(dir, "rules_proof_sounds.txt");
             try { System.IO.File.WriteAllText(soundPath, "the whole take's sound log (written out every 2 s), seconds from the proof's start\n"); } catch { }
             soundFlushedTo = T0 - 0.001f; nextFlush = T0 + 2f;
-            if (W == null || W.PlayableShuttle == null) { Log("no playable shuttle (level 16 in Play, the option SHUTTLE on, not 'Zod exact')"); fails++; Finish(); yield break; }
+            if (W == null || W.PlayableShuttle == null) { Log("no playable shuttle (level 16 in Play, the option SHUTTLE on, not 'Classic mode')"); fails++; Finish(); yield break; }
             s = W.PlayableShuttle; ship = OzPlayableShuttle.Of(s); me = s.Owner; them = me == Team.Red ? Team.Blue : Team.Red;
             if (!ship) { Log("the shuttle has no view"); fails++; Finish(); yield break; }
             Log($"K256e shuttle rules proof, {UnityEngine.SceneManagement.SceneManager.GetActiveScene().name}, {Screen.width}x{Screen.height}, world time {W.Time:F1} s");

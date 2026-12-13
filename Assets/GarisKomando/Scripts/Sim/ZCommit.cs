@@ -6,18 +6,18 @@ namespace GarisKomando.Sim
     /// <summary>
     /// Sim-side, deterministic (fixed
     /// tick, object / id order, no RNG, no clock). Zod's speeds, ranges, walkable tiles and water / bridge rules are untouched:
-    /// every unit's step is at most its own Zod speed x the DV24 catch-up (minions on dry ground only, never in water); the
+    /// every unit's step is at most its own base speed x the DV24 catch-up (minions on dry ground only, never in water); the
     /// changes are about where the pathing layer (DV6 / DV24, GarisKomando's own) steers, waits and pushes, and when path searches run.
     /// Pathing v3 (ZPathV3.cs): every rule below applies only to units outside the bridge / bottleneck ZONES (in a zone the live layer
     /// runs); ZWorld.PathV3Deviation = false restores the pathing layer exactly as before (bit for bit).
     ///  1. Squads follow their leader (ZCommit.Follow.cs): a minion on its leader's MOVE makes no path search of its own; it
     ///     keeps its DV24 V slot measured ALONG the leader's walked trail, or walks single file on the trail where the V does not
-    ///     fit, at a pace from its own Zod speed (DV24 catch-up on dry ground) with hysteresis on every switch.
+    ///     fit, at a pace from its own base speed (DV24 catch-up on dry ground) with hysteresis on every switch.
     ///  2. Path requests are budgeted per tick by their measured work (ZPathFinder.Work: Zod A* open-list scans and closed-list
     ///     walks; the layer's own searches: heap pops), at most SearchCap requests start per 10 ms tick; the rest wait first come
     ///     first served (orders arrive leader first, id order), standing like a unit waiting for its path answer. A request that
     ///     starts runs whole (with its clean-up searches: wall clip, bridge and parked-unit re-plans), so one tick does at most
-    ///     WorkBudget + one request's work. (Zod itself starts one path thread per request, zpath_finding.cpp:885, and the threads
+    ///     WorkBudget + one request's work. (Zod itself starts one path thread per request, and the threads
     ///     run concurrently; GarisKomando runs them in the sim tick, so a group order is spread over ticks instead.) The budget is in
     ///     ticks and work units, never frame time: deterministic.
     ///  3. Arrival (ZCommit.Settle.cs): a unit whose MOVE ended settles; separation pushes have a dead-band (small overlaps are

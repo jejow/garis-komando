@@ -198,7 +198,7 @@ namespace GarisKomando
                 g = ZGame.I ? ZGame.I : FindFirstObjectByType<ZGame>(); W = g ? g.World : null; hud = GarisKomandoHud.I; input = FindFirstObjectByType<PlayerInput>();
                 cursors = FindFirstObjectByType<GarisKomandoCursors>();
                 if (!g || W == null || !hud || !input) { Report = Tag + " FAIL: no level playing (ZGame, GarisKomandoHud, PlayerInput)"; Debug.LogWarning(Report); yield break; }
-                if (!ZWorld.VehicleExitDeviation) { Report = Tag + " FAIL: EXIT DRIVER is off in this session ('Zod exact'): start a level in the normal mode"; Debug.LogWarning(Report); yield break; }
+                if (!ZWorld.VehicleExitDeviation) { Report = Tag + " FAIL: EXIT DRIVER is off in this session ('Classic mode'): start a level in the normal mode"; Debug.LogWarning(Report); yield break; }
                 me = hud.Player; foe = me == Team.Red ? Team.Blue : Team.Red; speed = g.gameSpeed; startMaxId = W.Objects.Count > 0 ? W.Objects.Max(o => o.Id) : 0;
                 if (!string.IsNullOrEmpty(Folder)) Directory.CreateDirectory(Folder);
                 StartCoroutine(Peace());                                                                          // vehicle_exit_jump2: the level's own enemies never shoot the scenes

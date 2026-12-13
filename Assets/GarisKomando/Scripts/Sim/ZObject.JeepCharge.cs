@@ -63,7 +63,7 @@ namespace GarisKomando.Sim
     /// that drives at him come (World.Rng, once when it begins to drive at him; nowhere else). The step aside it does not take draws none;
     /// the driver shot uses the roll the game draws for every such hit anyway, the rocket the scatter Zod draws anyway. Switch
     /// <see cref="ZWorld.JeepChargeDeviation"/>: off by default headless (parity rows, counted checks); View/ZGame.cs sets it with the
-    /// run-over rule (off in 'Zod exact' and with the run-over option off). Off: not a field of any unit changes, every match is the
+    /// run-over rule (off in 'Classic mode' and with the run-over option off). Off: not a field of any unit changes, every match is the
     /// game as it was, unit for unit.</para>
     /// </summary>
     public partial class ZObject
@@ -503,7 +503,7 @@ namespace GarisKomando.Sim
             if (!ZWorld.JeepChargeDeviation || Kind != ZKind.Robot || Type != "tough") return false;
             var t = AttackObject;
             if (t == null || t.Kind != ZKind.Vehicle || t.Type != "jeep" || !t.ChargingAt(this)) { ctHoldJeep = -1; return false; }
-            if (Grenades > 0 || (Leader != null && Leader.Grenades > 0)) return false;                          // a grenade throw: as before (zobject.cpp:2118)
+            if (Grenades > 0 || (Leader != null && Leader.Grenades > 0)) return false;                          // a grenade throw: as before
             if (ZWorld.ChargeToughHoldPx > 0)
             {
                 if (ctHoldJeep != t.Id)
@@ -583,7 +583,7 @@ namespace GarisKomando.Sim
         /// <summary>DV121 (fair chances, the Tough a jeep drives at stands his ground): his first rocket at it waits until it is within
         /// ChargeToughHoldPx + a drawn 0..ChargeToughHoldSpreadPx px (centre to centre; 30-50 px = about 2 to 3 tiles: one draw when it
         /// begins to drive at him), with no DV11 aim-up (ChargeToughNoAimUp: he has been aiming at it); his next rocket at it
-        /// ChargeToughReload s after one (1.0 = Zod's longest aim hold, rtough.cpp:211, instead of the 1.442 s cycle). From 2.5 tiles a
+        /// ChargeToughReload s after one (1.0 = Zod's longest aim hold, instead of the 1.442 s cycle). From 2.5 tiles a
         /// jeep reaches him in about 1.0 s after his rocket: fired farther out, his second rocket destroys it; let closer, the jeep's hull
         /// knocks him over first. Counted (SPEC section 10b): the jeep wins 97 of 200 fights (48.5 %) at every start distance from 40 to
         /// 100 px. ChargeToughReloadSpread: the decision sweep's other lever (a drawn reload), 0 in the game (no draw).</summary>

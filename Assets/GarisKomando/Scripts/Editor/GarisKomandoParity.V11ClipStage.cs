@@ -197,15 +197,15 @@ namespace GarisKomando.EditorTools
         /// kit's headless fights (the kit's out/census.txt, out/fights.txt).</summary>
         public static readonly Dictionary<string, int[]> ToughKnown = new Dictionary<string, int[]>(StringComparer.OrdinalIgnoreCase)
         {
-            { "p02_bb_orig02.map", new[] { 9, 63 } },                             // Level 2: the open sand and road in the south-west (the sniper stage's; at 8,63 beside it the second Tough sometimes never fires: the first one's rockets end the fight)
-            { "p02_bb_orig17.map", new[] { 36, 49, 65, 76, 77, 11 } },           // Level 17: the middle west, the south, the north-east
+            { "GK_L02.map", new[] { 9, 63 } },                             // Level 2: the open sand and road in the south-west (the sniper stage's; at 8,63 beside it the second Tough sometimes never fires: the first one's rockets end the fight)
+            { "GK_L17.map", new[] { 36, 49, 65, 76, 77, 11 } },           // Level 17: the middle west, the south, the north-east
         };
 
         /// <summary>The sniper stage's known places on maps K248c's list (OzSniperStagePlace.Known) does not cover, proven as the Tough
         /// stage's (the same layout).</summary>
         public static readonly Dictionary<string, int[]> SniperMoreKnown = new Dictionary<string, int[]>(StringComparer.OrdinalIgnoreCase)
         {
-            { "p02_bb_orig17.map", new[] { 36, 49, 65, 76, 77, 11 } },           // Level 17: the middle west, the south, the north-east
+            { "GK_L17.map", new[] { 36, 49, 65, 76, 77, 11 } },           // Level 17: the middle west, the south, the north-east
         };
 
         /// <summary>The jeep stage's known places (the jeep's tile; the Tough <see cref="JeepToughPx"/> px east of it), per map file, proven
@@ -213,8 +213,8 @@ namespace GarisKomando.EditorTools
         /// or the Tough's second rocket destroys it), nothing else joined, nobody walked off.</summary>
         public static readonly Dictionary<string, int[]> JeepKnown = new Dictionary<string, int[]>(StringComparer.OrdinalIgnoreCase)
         {
-            { "p02_bb_orig02.map", new[] { 11, 62, 24, 75, 27, 78 } },           // Level 2: the south-west sand (the road on its east end), the sand west of the canal in the south, the south road
-            { "p02_bb_orig17.map", new[] { 45, 50, 66, 78, 20, 75 } },           // Level 17: the middle, the south, the west
+            { "GK_L02.map", new[] { 11, 62, 24, 75, 27, 78 } },           // Level 2: the south-west sand (the road on its east end), the sand west of the canal in the south, the south road
+            { "GK_L17.map", new[] { 45, 50, 66, 78, 20, 75 } },           // Level 17: the middle, the south, the west
         };
 
         /// <summary>The jeep stage's layout: the Tough this many px east of the jeep (6 tiles, mid range: the jeep's gun reaches 120 px).</summary>

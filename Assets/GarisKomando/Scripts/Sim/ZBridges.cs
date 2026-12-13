@@ -57,7 +57,7 @@ namespace GarisKomando.Sim
     }
 
     /// <summary>
-    /// A Zod bridge deck is 2 tiles between impassable rails (bbridge.cpp:168-190): one vehicle wide.
+    /// A Zod bridge deck is 2 tiles between impassable rails: one vehicle wide.
     /// Zod lets units drive through each other (research 7.4), so it never needed a rule; with sim-side spacing two columns
     /// meeting on a deck jam. Deliberate GarisKomando change (parity report DV8); speeds and Zod's paths are untouched:
     ///  - One direction at a time. A vehicle whose path runs over a deck within RequestLook px and that would not be let on
@@ -196,7 +196,7 @@ namespace GarisKomando.Sim
         // ------------------------------------------------------------------ lanes -> crossings (BeginTick, after EnsureLanes)
         void EnsureBridges()
         {
-            using var gridKindHold = W.Path.Kind(ZPathFinder.GridZod);   // 1.5 DV192 / DV193 (kit sim_notes11): the bridge lanes are shared: Zod's grids
+            using var gridKindHold = W.Path.Kind(ZPathFinder.GridZod);   // 1.5 DV192 / DV193 (kit sim_notes11): the bridge lanes are shared: base grids
             if (bridgesVersion == W.Path.Version) return;
             bridgesVersion = W.Path.Version;
             var old = new List<ZBridgeLane>(bridges);

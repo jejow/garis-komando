@@ -200,7 +200,7 @@ namespace GarisKomando
         public static float LightGain = 2f;
         /// <summary>Old GarisKomando FxManager strength (CombatView.Strength = .2 + .02 r_px) to M12 s (= r_px / 32): 1.25 at r 40.</summary>
         public const float LegacyToM12 = 1.25f;
-        /// <summary>Zod pixels per metre (ZGame.PxToWorld: x = px / 8).</summary>
+        /// <summary>map pixels per metre (ZGame.PxToWorld: x = px / 8).</summary>
         public const float PxPerMetre = 8f;
         /// <summary></summary>
         public const float HeavySoundRadiusM = 5.6f;

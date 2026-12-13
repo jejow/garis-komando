@@ -23,14 +23,14 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV185", change = "the RAM DUEL: two enemy big tanks trying to ram each other (Mammoth / Bizon, any pair) get one clean result; a rammer that is rammed stops at once",
-                zod = "Z has no ram, no crush and no big tanks (DV180-DV183 are GarisKomando's)",
+                zod = "The base game has no ram, no crush and no big tanks (DV180-DV183 are GarisKomando's)",
                 gariskomando = "a tank never starts a ram on a tank already ramming it unless it wins the duel: the ram that started first wins, the same tick the lower object id; "
                         + "the loser's ram is cancelled that tick (its order goes on); so never both destroyed by the pair, never both stuck, never a flip and a crush on one pair. "
                         + "A Mammoth rammed or crushed mid-ram stops at once (its target untouched unless already hit); a Bizon rammed or crushed while rolling over a vehicle it crushed: "
                         + "that vehicle is destroyed the next tick (the Bizon's kill), not up to " + ZObject.CrushFallbackTicks + " ticks later. Tick counts and object ids only, no random draw (deterministic). "
                         + "The turret turn rates of the two tanks (Mammoth = heavy x 0.8, Bizon = the medium tank's) are the drawn turret's: the rules have no turret, as Zod's",
                 measured = measured,
-                toggle = "ZWorld.RamDuelDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; acts only with DV182 or DV183 on; the parity report's Zod rows and probes hold it off)",
+                toggle = "ZWorld.RamDuelDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; acts only with DV182 or DV183 on; the parity report's Zod rows and probes hold it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

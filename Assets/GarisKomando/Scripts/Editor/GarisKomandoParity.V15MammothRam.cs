@@ -23,7 +23,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV182", change = "the MAMMOTH RAM: a Mammoth rams an enemy vehicle close in front of its hull by itself (a short boost), the rammed vehicle flips over and is destroyed",
-                zod = "Z has no ram and no Mammoth (DV180 is GarisKomando's); vehicles never hurt vehicles by contact",
+                zod = "The base game has no ram and no Mammoth (DV180 is GarisKomando's); vehicles never hurt vehicles by contact",
                 gariskomando = $"a crewed Mammoth sees an enemy crewed vehicle inside +/- {ZObject.RamStartArcDeg} deg of its hull's heading and at most {ZObject.RamStartGapPx} px from hull to hull, "
                         + $"the way drivable (dry free tiles, no bridge deck or one-lane chokepoint, no other unit but enemy robots): it drives straight at it, ACCELERATING from its speed (0 standing, x 1.00 moving) to x {ZObject.RamBoostPct / 100.0:0.00} over {ZObject.RamRampTicks} ticks in whole-percent steps, then holding; "
                         + $"front contact holds the target {ZObject.RamFlipTicks} ticks ({ZObject.RamFlipTicks * ZConst.TICK:0.00} s, the flip), then destroys it with its crew (the Mammoth's kill). "
@@ -31,7 +31,7 @@ namespace GarisKomando.EditorTools
                         + $"the way closes, {ZObject.RamMaxTicks} ticks pass, or a new order comes; then its order goes on from there. {ZObject.RamCoolTicks} ticks after a hit before the next. "
                         + "Robots are run over as before (DV65). Whole numbers, sim ticks and object order only, no random draw (deterministic)",
                 measured = measured,
-                toggle = "ZWorld.MammothRamDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; needs DV180's switch; the parity report's Zod rows and probes hold it off)",
+                toggle = "ZWorld.MammothRamDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; needs DV180's switch; the parity report's Zod rows and probes hold it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

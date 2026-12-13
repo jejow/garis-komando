@@ -7,7 +7,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// Version 1.2 item 62: the pacing of the no-way answer. Zod: a unit sent alone to attack a unit it cannot beat answers with a
-    /// no-way line instead of its acknowledgement, and still goes (zplayer.cpp DevWayPointsNoWay, zobject.cpp PlayAcknowledgeAnim).
+    /// no-way line instead of its acknowledgement, and still goes (DevWayPointsNoWay PlayAcknowledgeAnim).
     /// Here: at most one no-way answer per <see cref="Gap"/> s (an order inside that gap gets its normal answer); the line is never the
     /// one said last while the pool has another; it never starts over another voice: it waits until the voices have been quiet for
     /// <see cref="After"/> s, at most <see cref="Wait"/> s after the order. A line that could not start in time is dropped and the gap

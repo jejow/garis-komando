@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// GarisKomando 1.5 deviations DV180 "the MAMMOTH" and DV181 "the BIZON": two big tracked tanks, not in Z, placed only by the Unit editor (like
+    /// GarisKomando 1.5 deviations DV180 "the MAMMOTH" and DV181 "the BIZON": two big tracked tanks, not in the base game, placed only by the Unit editor (like
     /// EvilZod, DV161): no level, no factory, no build list and no computer build ever makes them. Each has its own type id
     /// (<see cref="Mammoth"/>, <see cref="Bizon"/>: no "heavy", "medium" or "light" token, so no picture or list keyed by those words takes them).
     /// Their rows are filled in code (<see cref="Fill"/>, ZSettings.Parse) from the rows of the parsed text, so default_settings.txt does not change:
@@ -22,7 +22,7 @@ namespace GarisKomando.Sim
     /// PSYCHO driver (<see cref="DefaultDriver"/>), not Zod's grunt; spacing radius <see cref="MammothRadiusPx"/> / <see cref="BizonRadiusPx"/> px
     /// (x1.2 / x1.3 of the heavy's 20 px: the drawn tanks are 1.2 / 1.3 times the heavy tank v2).</item>
     /// </list>
-    /// Switches: <see cref="ZWorld.MammothDeviation"/>, <see cref="ZWorld.BizonDeviation"/> (View/ZGame.cs: on at every start, off in 'Zod exact';
+    /// Switches: <see cref="ZWorld.MammothDeviation"/>, <see cref="ZWorld.BizonDeviation"/> (View/ZGame.cs: on at every start, off in 'Classic mode';
     /// headless default off; the parity report and the counted checks hold them off). With a switch off the type still has its row, but the
     /// Unit editor does not offer it and its own rules (the psycho driver, the twin barrels, the Bizon's course) are Zod's (a grunt, one shell, the
     /// step aside). Deterministic: doubles and whole numbers only, no random draw of its own, no clock.
@@ -137,7 +137,7 @@ namespace GarisKomando.Sim
         /// <summary>Statistics (the counted check): rows filled.</summary>
         public static int Filled;
 
-        /// <summary>ZWorld.CreateObject: the robot an owned vehicle starts with. Zod: a grunt (zvehicle.cpp:155-168); a big tank with its switch on: a psycho.</summary>
+        /// <summary>ZWorld.CreateObject: the robot an owned vehicle starts with. Zod: a grunt; a big tank with its switch on: a psycho.</summary>
         public static string FirstDriver(string type) => Is(type) && On(type) ? DefaultDriver : "grunt";
 
         /// <summary>ZPathing.VehicleRadiusOf.</summary>
@@ -174,9 +174,9 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV180 the MAMMOTH (Sim/ZBigTanks.cs). ZGame turns it on at every start (off in 'Zod exact'); headless default off.</summary>
+        /// <summary>DV180 the MAMMOTH (Sim/ZBigTanks.cs). ZGame turns it on at every start (off in 'Classic mode'); headless default off.</summary>
         public static bool MammothDeviation = false;
-        /// <summary>DV181 the BIZON (Sim/ZBigTanks.cs). ZGame turns it on at every start (off in 'Zod exact'); headless default off.</summary>
+        /// <summary>DV181 the BIZON (Sim/ZBigTanks.cs). ZGame turns it on at every start (off in 'Classic mode'); headless default off.</summary>
         public static bool BizonDeviation = false;
 
         /// <summary>The parity report and the older counted checks: both off while this lives (a Play session leaves them on).</summary>

@@ -35,7 +35,7 @@ namespace GarisKomando.EditorTools
 
         static void Kill(ZWorld w, ZObject o) { o.SetHealth(0); w.UpdateObjectHealth(o); }
 
-        /// <summary>The rules suite measures Zod's rules: the end freeze (DV10: no production after a win; these worlds have no units, so
+        /// <summary>The rules suite measures base rules: the end freeze (DV10: no production after a win; these worlds have no units, so
         /// Zod's no-units rule ends them at once) and the fort gun (DV7: shot the fort-entry grunt) are off while it runs.</summary>
         static void RulesTests(List<Row> rows)
         {
@@ -96,7 +96,7 @@ namespace GarisKomando.EditorTools
                 rows.Add(new Row { test = "build times of all 17 units", expected = "research 3.3 table", measured = bad.Count == 0 ? "all 17 match" : string.Join(", ", bad), pass = bad.Count == 0 });
             }
 
-            // ---- queue: LIFO insert, endless repeat of the last item, max 5 (research 3.4); Zod's rule measured with DV21 off
+            // ---- queue: LIFO insert, endless repeat of the last item, max 5 (research 3.4); base rule measured with DV21 off
             bool fifoSaved = ZWorld.FifoQueueDeviation; ZWorld.FifoQueueDeviation = false;
             try {
             {
@@ -285,7 +285,7 @@ namespace GarisKomando.EditorTools
                 rows.Add(new Row { test = "buildings take explosive attacks only", expected = "Grunt can't target a factory, Tough can", measured = attackBuilding ? "as expected" : "wrong", pass = attackBuilding });
             }
 
-            // ---- no units left -> the team's fort is destroyed (zserver.cpp:1925-1965)
+            // ---- no units left -> the team's fort is destroyed
             {
                 var w = RulesWorld("L02", 11);
                 var lone = w.CreateRobotGroup("grunt", 20 * 16, 22 * 16, Team.Blue, 1);

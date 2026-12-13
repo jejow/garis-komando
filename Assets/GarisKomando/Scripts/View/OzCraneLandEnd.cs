@@ -59,7 +59,7 @@ namespace GarisKomando
         }
 
         /// <summary>RulesView's fallback weld bursts (the arm out of reach): none on a bridge the orange stream works on (DV206: the crane stands
-        /// at the land end, the bursts would spark in the middle of the gap over the water); in 'Zod exact' (the crane on the deck) as before.</summary>
+        /// at the land end, the bursts would spark in the middle of the gap over the water); in 'Classic mode' (the crane on the deck) as before.</summary>
         public static bool Streams(int buildingId) => On && Stream && ZWorld.CraneLandEndDeviation && ((host && host.Streaming(buildingId)) || OzCraneRepairLook.Streams(buildingId));   // 1.5 kit crane_repair_look_r6 (A8): the new stream counts too
 
         public static string Status() => $"crane land end {(On ? "on" : "off")} (DV206 {(ZWorld.CraneLandEndDeviation ? "ON" : "off")}): jobs {Jobs} (bridges {BridgeJobs}), "

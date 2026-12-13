@@ -19,7 +19,7 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV80", change = "Gun ground: a stored gun cannot be placed on water or on impassable ground",
-                zod = "no terrain check: CannonPlacable tests the zone and the objects in the way and ends on an empty \"is it all over good terrain?\" step (zcore.cpp:637-676), so a gun can be placed in a river or on impassable ground",
+                zod = "no terrain check: CannonPlacable tests the zone and the objects in the way and ends on an empty \"is it all over good terrain?\" step, so a gun can be placed in a river or on impassable ground",
                 gariskomando = "the four tiles of the 2x2 spot must be plain ground or road; a fort tower spot is exempt; one rule for the player's click, the marked area and the tests (ZWorld.GunGroundOk, the last step of ZWorld.CannonPlacable)",
                 measured = measured,
                 toggle = $"ZWorld.GunGroundRule = {(ZWorld.GunGroundRule ? "true (GarisKomando, default)" : "false (Zod: no terrain check)")} (code)",

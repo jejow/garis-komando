@@ -147,7 +147,7 @@ namespace GarisKomando
         {
             Application.targetFrameRate = 60;
             if (W == null || hud == null) { Log("no game (a level in Play)"); fails++; Finish(); yield break; }
-            if (!ZWorld.ShuttlePlayableDeviation) { Log("the shuttle rule is off ('Zod exact')"); fails++; Finish(); yield break; }
+            if (!ZWorld.ShuttlePlayableDeviation) { Log("the shuttle rule is off ('Classic mode')"); fails++; Finish(); yield break; }
             Log($"K338 air traffic proof, {UnityEngine.SceneManagement.SceneManager.GetActiveScene().name}, {Screen.width}x{Screen.height}, world time {W.Time:F1} s; traffic on {ZWorld.ShuttleTrafficOn}, look on {OzPlayableShuttle.TrafficLook}");
             int bots = W.Bots.Count; W.Bots.Clear();
             dn = FindFirstObjectByType<DayNight>(); if (dn) { dn.timeOfDay = 0.10f; dn.Apply(0.10f); dn.running = false; }

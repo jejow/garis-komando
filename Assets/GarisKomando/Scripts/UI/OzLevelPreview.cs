@@ -33,7 +33,7 @@ namespace GarisKomando
     }
 
     /// <summary>
-    /// Card facts and the minimap inset, read from the level's own Zod map (Resources/GarisKomando/Maps/&lt;id&gt;_grid): zone,
+    /// Card facts and the minimap inset, read from the level's own base map (Resources/GarisKomando/Maps/&lt;id&gt;_grid): zone,
     /// flag and fort counts, map size, and a small tactical map at the start ownership (terrain palette and zone tint of
     /// GarisKomandoMinimap, forts / buildings as footprints, flags as dots). Built once per level; any failure keeps the fallback chips.
     /// </summary>

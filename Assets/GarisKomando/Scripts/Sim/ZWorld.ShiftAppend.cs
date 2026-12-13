@@ -11,7 +11,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>DV135: a Shift queue goes after the units' current order (on). Off = Zod: the queue replaces the order. View/ZGame.cs sets it
-        /// at every start (off in 'Zod exact'); read only by View/OzShiftAppend.cs (the queue, the Shift preview).</summary>
+        /// at every start (off in 'Classic mode'); read only by View/OzShiftAppend.cs (the queue, the Shift preview).</summary>
         public static bool ShiftAppendDeviation = true;
     }
 }

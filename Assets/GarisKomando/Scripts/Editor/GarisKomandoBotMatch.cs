@@ -98,7 +98,7 @@ namespace GarisKomando.EditorTools
             var sb = new StringBuilder();
             sb.AppendLine($"# GarisKomando bot vs bot, {lv}, seed {seed}");
             sb.AppendLine();
-            sb.AppendLine($"Headless Zod sim (100 Hz), both teams driven by the zbot.cpp port. Generated {DateTime.Now:yyyy-MM-dd HH:mm}.");
+            sb.AppendLine($"Headless simulation (100 Hz), both teams driven by the CPU controller. Generated {DateTime.Now:yyyy-MM-dd HH:mm}.");
             sb.AppendLine();
             sb.AppendLine(exception != null ? $"**EXCEPTION at {Clock(w.Time)}:** `{exception.Split('\n')[0]}`" :
                           end >= 0 ? $"**Winner: {winner}** at {Clock(end)} ({end:F0} s game time; {end / 4 / 60:F1} min at 4x)." : $"**No winner** within {maxSeconds:F0} s.");
@@ -106,7 +106,7 @@ namespace GarisKomando.EditorTools
             sb.AppendLine();
             sb.AppendLine("## Eliminations"); sb.AppendLine(elim.Count > 0 ? string.Join("\n", elim) : "- none"); sb.AppendLine();
             sb.AppendLine("## Zone captures"); sb.AppendLine("| Time | Zone | Owner change | Flag share red / blue |"); sb.AppendLine("|---|---|---|---|"); foreach (var c in caps) sb.AppendLine(c); sb.AppendLine();
-            sb.AppendLine("## Production (elapsed vs Zod formula at completion)"); sb.AppendLine("| Time | Team | Building | Unit | Elapsed | Formula | Check |"); sb.AppendLine("|---|---|---|---|---|---|---|"); foreach (var b in built) sb.AppendLine(b); sb.AppendLine();
+            sb.AppendLine("## Production (elapsed vs base formula at completion)"); sb.AppendLine("| Time | Team | Building | Unit | Elapsed | Formula | Check |"); sb.AppendLine("|---|---|---|---|---|---|---|"); foreach (var b in built) sb.AppendLine(b); sb.AppendLine();
             sb.AppendLine("## Units built per team"); foreach (var kv in perTeamBuilt) sb.AppendLine($"- {kv.Key}: {string.Join(", ", kv.Value.Select(x => x.Key + " " + x.Value))}"); sb.AppendLine();
             sb.AppendLine("## Per minute"); sb.AppendLine("| Time | Red units | Blue units | Red flags | Blue flags | Bot orders red / blue |"); sb.AppendLine("|---|---|---|---|---|---|"); foreach (var m in mins) sb.AppendLine(m); sb.AppendLine();
             sb.AppendLine("## Bot production decisions"); foreach (var l in red.Log.Concat(blue.Log).Take(60)) sb.AppendLine("- " + l);

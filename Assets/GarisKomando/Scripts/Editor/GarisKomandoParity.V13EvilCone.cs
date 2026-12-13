@@ -24,7 +24,7 @@ namespace GarisKomando.EditorTools
                         + "in his range and line of fire, at most " + ZEvilCone.PastPx + " px farther than the target; each takes the shot's damage at its own distance (any robot within "
                         + ZEvilZod.FullBandPx + " px dies), the kill is his. Vehicles, guns and buildings as before.",
                 measured = measured,
-                toggle = "ZWorld.EvilConeDeviation (on; the game never sets it): nothing happens without an EvilZod, so 'Zod exact' (no DV161) and every level and bot match are as before",
+                toggle = "ZWorld.EvilConeDeviation (on; the game never sets it): nothing happens without an EvilZod, so 'Classic mode' (no DV161) and every level and bot match are as before",
                 status = !pass ? DevCheck : DevActive,
             });
         }

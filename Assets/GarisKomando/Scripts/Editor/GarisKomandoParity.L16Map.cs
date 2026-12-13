@@ -28,7 +28,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = L16MapDvId, change = "Level 16: stream steps closed to vehicles; standing trees close their tiles until they are destroyed (DV88)",
-                zod = "the map file's own tile classes: every ground tile carries vehicles and robots, the jungle streams and rock steps are drawn tiles without a rule, trees and ruins of the tile art block nothing (zmap.cpp Read, the planet's tileinfo)",
+                zod = "the map file's own tile classes: every ground tile carries vehicles and robots, the jungle streams and rock steps are drawn tiles without a rule, trees and ruins of the tile art block nothing (Read, the planet's tileinfo)",
                 gariskomando = "the level data of level 16 changes tile classes at the eight rock steps of the two streams (and, DV119, the swamp channel west of the gatling island): they are shallow water (robots only), so vehicles ford the streams elsewhere (no rule code: the converter writes the classes); " +
                         "the tile under a standing tree or mangrove of the dressed level is closed as well, each accepted only if closing it cuts nothing off (never a road tile, never at a building, flag, gun, start unit, bridge or step; robots and 2 x 2 vehicles keep every place they reached): " +
                         "since DV88 by a map object of the rules that can be destroyed, which opens the tile again, no longer by a class of the level data",

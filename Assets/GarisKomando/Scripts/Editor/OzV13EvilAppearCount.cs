@@ -187,7 +187,7 @@ namespace GarisKomando.EditorTools
             }
             {
                 bool was = ZWorld.EvilZodDeviation; ZWorld.EvilZodDeviation = false;
-                try { var w = Level(set, map, "L02", 2, false, true); Check(w.AddEvilRetryHelp(Team.Blue) == null && !Evils(w).Any(), "A5 DV161 off ('Zod exact'): no retry help"); }
+                try { var w = Level(set, map, "L02", 2, false, true); Check(w.AddEvilRetryHelp(Team.Blue) == null && !Evils(w).Any(), "A5 DV161 off ('Classic mode'): no retry help"); }
                 finally { ZWorld.EvilZodDeviation = was; }
             }
             {
@@ -466,7 +466,7 @@ namespace GarisKomando.EditorTools
             // DV161 off: nothing
             {
                 bool was = ZWorld.EvilZodDeviation; ZWorld.EvilZodDeviation = false;
-                try { var r = Stage(set, map, "L02", 1, 30000, Out + 200); Check(r.ez == null && !Evils(r.w).Any(), "L13 DV161 off ('Zod exact'): nobody"); }
+                try { var r = Stage(set, map, "L02", 1, 30000, Out + 200); Check(r.ez == null && !Evils(r.w).Any(), "L13 DV161 off ('Classic mode'): nobody"); }
                 finally { ZWorld.EvilZodDeviation = was; }
             }
         }

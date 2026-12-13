@@ -4,9 +4,9 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// GarisKomando 1.5, level 18 "Bridge Game" (kit level18_rules): three rule rows of this level only. Z has none of them; every number is GarisKomando's.
+    /// GarisKomando 1.5, level 18 "Bridge Game" (kit level18_rules): three rule rows of this level only. The base game has none of them; every number is GarisKomando's.
     /// Each is made at map load, deterministic (fixed data of this file, whole numbers, object order, no random draw, no clock), and each has
-    /// its own switch (the game: on, off in 'Zod exact'; headless default off, so every older check, bot line and parity row keeps its numbers).
+    /// its own switch (the game: on, off in 'Classic mode'; headless default off, so every older check, bot line and parity row keeps its numbers).
     /// Nothing here reads a level id: the map file is tested (<see cref="L18MapFile"/>), so levels 2, 7, 16 and 17 never see any of it.
     /// <list type="bullet">
     /// <item>DV197 "the two river stumps" (<see cref="L18StumpsDeviation"/>): the two half-sunk skyscraper stumps in the two river pools block
@@ -23,7 +23,7 @@ namespace GarisKomando.Sim
     /// owner's picture of 13 Nov: that crane is gone, red keeps its own crewed medium) (<see cref="L18BigTankSpots"/>), through the same
     /// creation path (ZWorld.CreateFromMap: the map entry's place, the same id, every later object's id unchanged). <see cref="L18BigTanksEmpty"/>
     /// may take them (DV180 / DV181: a psycho takes the seat when a robot boards), and the replaced tank's own driver (Zod makes an owned start
-    /// vehicle crewed by a grunt, zvehicle.cpp:155-168) stands beside it as one robot of his side (<see cref="L18BigTankDrivers"/>, made after
+    /// vehicle crewed by a grunt) stands beside it as one robot of his side (<see cref="L18BigTankDrivers"/>, made after
     /// every other start object). False = the one-constant variant: each is its side's own crewed start tank (a psycho driver), no robot beside
     /// it. Only while the big tank's own switch (ZWorld.MammothDeviation / BizonDeviation) is on as well; else the map's own tank.</item>
     /// <item>DV200 "the optional shuttle on level 18" (<see cref="L18ShuttleDeviation"/>, owner addition 6): the battlefield screen's SHUTTLE
@@ -43,7 +43,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>The decoded level 18 map file (Resources/GarisKomando/Maps/L18_grid.json "file").</summary>
-        public const string L18MapFile = "p02_bb_orig18.map";
+        public const string L18MapFile = "GK_L18.map";
         /// <summary>This world plays level 18's map.</summary>
         public bool L18Map => Map != null && string.Equals(Map.file, L18MapFile, StringComparison.OrdinalIgnoreCase);
 
@@ -115,12 +115,12 @@ namespace GarisKomando.Sim
         public static readonly (int tx, int ty, string from, string to, int dtx, int dty, string side)[] L18BigTankSpots =
         {
             (8, 20, "medium", ZBigTanks.Mammoth, 74, 33, ""), // blue's medium tank (map entry moved (70, 36) -> (53, 30) by kit blue_start_v2, (53, 30) -> (8, 20) by kit blue_start_v3, owner additions 43, 48: blue keeps its own crewed heavy tank at (53, 35)): the EMPTY Mammoth FAR from both forts in the top-left (north-west) of the map, west of the north-west road; its replaced driver stands by the BLUE FORT (tile 74, 33, the fort's east side), not beside it, so the far tank is really empty
-            (83, 110, "crane", ZBigTanks.Bizon, 51, 88, "red"),   // bizon_far_r3 (the owner's picture of 13 Nov): the map's RIGHT bottom NEUTRAL crane (Z's file; the left one is (33, 109)) = the EMPTY Bizon FAR from both forts in the bottom-right half, on that crane's spot and turn; that crane is gone; red keeps its own crewed medium tank at (53, 88) (map entry moved from (56, 80) by level18_rules), red's grunt stays on (51, 88) by the red fort
+            (83, 110, "crane", ZBigTanks.Bizon, 51, 88, "red"),   // bizon_far_r3 (the owner's picture of 13 Nov): the map's RIGHT bottom NEUTRAL crane (the base file; the left one is (33, 109)) = the EMPTY Bizon FAR from both forts in the bottom-right half, on that crane's spot and turn; that crane is gone; red keeps its own crewed medium tank at (53, 88) (map entry moved from (56, 80) by level18_rules), red's grunt stays on (51, 88) by the red fort
         };
         /// <summary>
         /// kits/level18/owner_notes/owner_20261113_bizon_red_box_and_road_gaps_yellow.webp): a big tank made from map entry (tx, ty) is placed on
         /// tile (mtx, mty) instead, facing (fx, fy) (Zod px; the scene's model is turned the same way by menu GarisKomando/L18 Bridge Game/31). The map
-        /// entry, its id and Zod's file stay; DV198 off ('Zod exact'): nothing moves. Done in <see cref="AddL18BigTankDrivers"/>, AFTER DV66's
+        /// entry, its id and base file stay; DV198 off ('Classic mode'): nothing moves. Done in <see cref="AddL18BigTankDrivers"/>, AFTER DV66's
         /// exit-lane parking: the owner's spot is ON the bottom road in front of the robot factory (77, 103), and he wants it exactly there.</summary>
         public static readonly (int tx, int ty, int mtx, int mty, float fx, float fy)[] L18BigTankMoves =
         {
@@ -249,7 +249,7 @@ namespace GarisKomando.Sim
         /// <summary>
         /// Level 18's HEAD START (View/ZGame.HeadStartL18Types, the player only, never the computer) is two jeeps and a
         /// light tank, crewed, as on levels 7 and 16 (neither level 16 nor level 17 gives a crane at the start). No side starts with a crane: the
-        /// cranes are found EMPTY further away (the map's neutral cranes far from the forts: four in Z's file, three while DV198 is on, one or more in each half: the right bottom one
+        /// cranes are found EMPTY further away (the map's neutral cranes far from the forts: four in the base file, three while DV198 is on, one or more in each half: the right bottom one
         /// (83, 110) is the EMPTY Bizon's spot, bizon_far_r3). Read by the counted check.</summary>
         public static readonly string[] L18HeadStartTypes = { "jeep", "jeep", "light" };
         /// <summary>The shuttle made at map load (null: another level, HARD, the box off, a switch off).</summary>

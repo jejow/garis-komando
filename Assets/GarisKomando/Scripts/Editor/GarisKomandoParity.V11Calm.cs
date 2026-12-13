@@ -40,7 +40,7 @@ namespace GarisKomando.EditorTools
                 measured = OzV11Kit.VerdictCell(report, out pass);
             }
             catch (Exception ex) { measured = "the check threw " + ex.GetType().Name + ": " + ex.Message; pass = false; }
-            bool exact = getInt("oz_zod_exact", 0) != 0, on = !exact;
+            bool exact = getInt(ZConst.ClassicRulesKey, 0) != 0, on = !exact;
             var inv = CultureInfo.InvariantCulture;
             string S(double v) => v.ToString(inv);
             list.Add(new Deviation
@@ -62,7 +62,7 @@ namespace GarisKomando.EditorTools
                         "Why: units zigzagged and made needless turns, a lone vehicle before a bridge most of all; under fire a unit got one small move after the other; robots stepped aside instead of firing (Sim/ZCalm.cs, Sim/ZObject.Calm.cs). " +
                         "The option FRIENDLY UNITS OVERLAP (Options, GAME tab, oz_overlap, default OFF) switches the same-team part of the spacing layer off: with it ON two units of one team of which one moves pass through each other as in Zod (no spacing, queue, side-step, push or step aside between them); paths round obstacles, everything towards enemies and units that both stand keep apart as before (Sim/ZPathing.Overlap.cs)",
                 measured = "Garis Komando/V1.1/Count Calm Movement (b49): " + measured,
-                toggle = $"ZWorld.CalmMoveDeviation: the game turns it on at every start unless 'Zod exact' (oz_zod_exact = {(exact ? "1" : "0")}); no Options row; the parity report, this block and every counted check turn it off for their own runs, so the other rows run without it. ZWorld.FriendsOverlap: the Options row FRIENDLY UNITS OVERLAP (oz_overlap = {getInt("oz_overlap", 0)}), never in 'Zod exact'",
+                toggle = $"ZWorld.CalmMoveDeviation: the game turns it on at every start unless 'Classic mode' (ClassicRulesKey = {(exact ? "1" : "0")}); no Options row; the parity report, this block and every counted check turn it off for their own runs, so the other rows run without it. ZWorld.FriendsOverlap: the Options row FRIENDLY UNITS OVERLAP (oz_overlap = {getInt("oz_overlap", 0)}), never in 'Classic mode'",
                 status = !pass ? DevCheck : on ? DevActive : DevActive + " (off by pref)",
             });
         }

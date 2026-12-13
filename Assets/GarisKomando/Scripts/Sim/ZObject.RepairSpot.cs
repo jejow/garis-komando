@@ -21,7 +21,7 @@ namespace GarisKomando.Sim
     ///    squeezing by, pushes the waiting one off it. Then either the wait never ended (it ends only on the spot's own pixel, and the
     ///    stuck guard leaves a waiting vehicle alone: it stood there for good with the bay free, the next one behind it), or, when the
     ///    movement layer had made the pushed place its target, it drove in from 1 px beside the doorway line: a sideways step that small
-    ///    is lost in the movement's 0.1 velocity hysteresis (zobject.cpp:3646-3647), so the vehicle never "reached" the pad and drove on
+    ///    is lost in the movement's 0.1 velocity hysteresis, so the vehicle never "reached" the pad and drove on
     ///    through the station and off the map. Seen at every station with one R press for several vehicles. Now, once the bay is free, a
     ///    vehicle that does not stand exactly on its waiting spot (worked out again as the trip's start does) takes up its repair
     ///    waypoint again (the path back to the spot; the way back stays, see above) and drives in from the spot itself. The human's

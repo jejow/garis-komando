@@ -28,19 +28,19 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV192", change = "the BIZON is amphibious: it drives through water (river, swamp, harbour) and lava",
-                zod = "no tank enters a water tile (zpath_finding.cpp: a water tile is impassable in the vehicle grids); lava tiles are impassable for everyone; Zod has no Bizon",
-                gariskomando = $"the Bizon (DV181) has its own grids (water and lava tiles open unless an object blocks them, its own regions and ZReach components); on a water / lava tile it drives at x {ZWorld.BizonWadePace} of its pace, it fires as on land; lava slowly burns it (N12b: MaxHealth / {ZWorld.BizonLavaDieTicks} a tick, its own heat damage with no attacker: held in lava it is destroyed after {ZWorld.BizonLavaDieTicks / 100} s, off the lava the burn stops at once, water and land never; its path weighs a lava tile {ZPathFinder.AmphibLavaSide / 100} x a dry one, so it crosses lava only where the way round is long), it never starts a ram / crush while it or its target stands in water or lava; every other unit reads Zod's grids (the shared lanes, zones and bridges are built on them): no other unit's path changes",
+                zod = "no tank enters a water tile (a water tile is impassable in the vehicle grids); lava tiles are impassable for everyone; Zod has no Bizon",
+                gariskomando = $"the Bizon (DV181) has its own grids (water and lava tiles open unless an object blocks them, its own regions and ZReach components); on a water / lava tile it drives at x {ZWorld.BizonWadePace} of its pace, it fires as on land; lava slowly burns it (N12b: MaxHealth / {ZWorld.BizonLavaDieTicks} a tick, its own heat damage with no attacker: held in lava it is destroyed after {ZWorld.BizonLavaDieTicks / 100} s, off the lava the burn stops at once, water and land never; its path weighs a lava tile {ZPathFinder.AmphibLavaSide / 100} x a dry one, so it crosses lava only where the way round is long), it never starts a ram / crush while it or its target stands in water or lava; every other unit reads base grids (the shared lanes, zones and bridges are built on them): no other unit's path changes",
                 measured = m192,
-                toggle = "ZWorld.BizonAmphibDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; the parity report's Zod rows and probes hold it off; needs DV181)",
+                toggle = "ZWorld.BizonAmphibDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off; needs DV181)",
                 status = !p192 ? DevCheck : DevActive,
             });
             list.Add(new Deviation
             {
                 id = "DV193", change = "the HEAVY TANK, the BIZON and the MAMMOTH crush vehicle wrecks instead of stopping at or going round them",
-                zod = "Zod has no wreck object (DV39's harbour car wrecks are GarisKomando's): a destroyable barrier is gone round or blasted (zobject.cpp:3716-3747)",
+                zod = "Zod has no wreck object (DV39's harbour car wrecks are GarisKomando's): a destroyable barrier is gone round or blasted ",
                 gariskomando = "for the heavy tank (v1 / v2), the Bizon and the Mammoth a vehicle wreck's tiles are open ground (their own grids; a wreck in water only for the Bizon); the tick their box touches it the wreck is crushed: destroyed by the game's death path with the tank as the attacker (no kill credit, no debris shell, no random draw), its tiles open; every other unit as before; never the Unit editor's holo obstacle, a rock, a hut or a prop",
                 measured = m193,
-                toggle = "ZWorld.BigTankWreckDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off; the parity report's Zod rows and probes hold it off)",
+                toggle = "ZWorld.BigTankWreckDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off)",
                 status = !p193 ? DevCheck : DevActive,
             });
         }

@@ -5,10 +5,10 @@ using UnityEngine.InputSystem;
 namespace GarisKomando
 {
     /// <summary>
-    /// Z's cursor set, redrawn by the UI kit (guide 9.10, Cursors/cur_&lt;name&gt;_&lt;32|48|64&gt;_&lt;0..3&gt;): hardware cursors,
-    /// 32 px below 1300 px screen height, 48 px up to 2000 (2560 x 1600), 64 px above; 4 frames x 0.2 s like Zod
-    /// (cursor.cpp:204-216). The cursor follows Zod's decision tree (zplayer.cpp:2207-2294) from PlayerInput's own hover
-    /// object and the current selection: arrow, move (Zod PLACE, the pulsing star), attack, grab (flags), pickup (grenades: Z's hand), enter, exit, repair, nono,
+    /// The cursor set, redrawn by the UI kit (guide 9.10, Cursors/cur_&lt;name&gt;_&lt;32|48|64&gt;_&lt;0..3&gt;): hardware cursors,
+    /// 32 px below 1300 px screen height, 48 px up to 2000 (2560 x 1600), 64 px above; four frames of 0.2 s each.
+    /// The cursor depends on PlayerInput's current hover
+    /// object and the current selection: arrow, move (pulsing star), attack, grab (flags), pickup (grenades: hand cursor), enter, exit, repair, nono,
     /// cannon, place (cannon placement). OrderMark = the "-ED" version of the cursor shown when the last order was given
     /// (PLACED, ATTACKED, GRABBED ...), drawn by GarisKomandoUnitOverlay at the order point. Never changes what an order does.
     /// PlayerPrefs oz_kit_cursor = 0 keeps the OS cursor. ui_quality_v1: drawn by OzSoftCursor (crisp, 256 px sources, sized to the
@@ -19,7 +19,7 @@ namespace GarisKomando
     {
         public string Current { get; private set; } = "arrow";
         public string OrderMark { get; private set; } = "placed";
-        /// <summary>1.2 item 17: the cursor over a grenade crate a selected robot can pick up = Z's grab hand (Kit/Cursors/cur_pickup_*,
+        /// <summary>1.2 item 17: the cursor over a grenade crate a selected robot can pick up = grab hand (Kit/Cursors/cur_pickup_*,
         /// HD/cur_pickup_256_*; order mark Kit/Cursors/mark_pickedup), no longer the flag-capture cursor "grab" (the flag between brackets,
         /// kept for flags).</summary>
         public const string GrenadeCursor = "pickup";
@@ -98,7 +98,7 @@ namespace GarisKomando
                     if (!door && ZWorld.PyroBurnCursor(h, sel, me, ctrlHeld)) return "attack";   // DV113: Ctrl over a building or bridge with a Pyro selected = ATTACK (it burns it), where explosives-only showed NO (Sim/ZObject.PyroForceBurn.cs)
                     if (canMove)
                     {
-                        if (h.Type == "grenades" && pickup) return GrenadeCursor;                       // 1.2 item 17: Z's hand-grab cursor to pick up grenades (was the flag-capture cursor)
+                        if (h.Type == "grenades" && pickup) return GrenadeCursor;                       // 1.2 item 17: hand cursor-grab cursor to pick up grenades (was the flag-capture cursor)
                         if (h.Type == "flag") return "grab";
                         if (h.Owner == Team.Neutral && (h.Kind == ZKind.Vehicle || h.Kind == ZKind.Cannon) && takers) return "enter";
                         if (door) return "enter";                                                       // 1.4: the order there is ENTER_FORT (Zod's door showed the move star)

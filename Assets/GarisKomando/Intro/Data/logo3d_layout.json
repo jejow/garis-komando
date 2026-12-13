@@ -1,16 +1,16 @@
 {
- "what": "GARISKOMANDO_Logo3D.fbx layout in Unity units (metres), local to the FBX root GARISKOMANDO_Logo3D_Root (identity rotation). +X = right as seen from the front camera, +Y = up, the front face is the plane z = 0 and faces -Z, the back is +Z.",
- "letters_height_m": 2.0,
- "letters_width_m": 8.1639,
+ "what": "GARIS KOMANDO plaque in metres. Positive X points right in the Unity view. Front faces negative Z.",
+ "letters_height_m": 1.27,
+ "letters_width_m": 7.1,
  "letter_depth_m": 0.24,
  "back_plate_m": 0.05,
  "total_depth_m": 0.29,
- "front_bevel_m": 0.03,
- "plate_lip_m": 0.035,
- "base_rail_height_m": 0.14,
+ "front_bevel_m": 0.0046,
+ "plate_lip_m": 0.022,
+ "base_rail_height_m": 0.0,
  "root_pivot": "bottom-front edge, centre: (0, 0, 0) = the floor line under the front face (place the root on the floor, y = 0)",
  "hinge": {
-  "node": "GARISKOMANDO_Logo3D_Hinge",
+  "node": "GKCMD_Logo3D_Hinge",
   "local_in_root": [
    0.0,
    0.0,
@@ -22,19 +22,18 @@
  "holes": [
   {
    "id": 1,
-   "letter": "O",
    "shot_at_s": 4.2,
-   "plug": "GARISKOMANDO_Logo3D_HolePlug_1",
-   "insert": "GARISKOMANDO_Logo3D_BulletHole_1",
+   "plug": "GKCMD_Logo3D_HolePlug_1",
+   "insert": "GKCMD_Logo3D_BulletHole_1",
    "unity_local_in_root": [
-    -3.8715,
-    0.999,
-    0.0
+    -3.84,
+    1.01,
+    0.238
    ],
    "unity_local_in_hinge": [
-    -3.8715,
-    0.999,
-    -0.29
+    -3.84,
+    1.01,
+    -0.052
    ],
    "outward_normal_in_root": [
     0,
@@ -46,29 +45,29 @@
    "bright_lip_radius_m": 0.1462,
    "petals": 8,
    "uv_in_2d_logo_rect_top_left": [
-    0.0989,
-    0.498
+    0.0336,
+    0.5037
    ],
    "timeline_uv_was": [
     0.15,
     0.4
-   ]
+   ],
+   "panel": "plate"
   },
   {
    "id": 2,
-   "letter": "N",
    "shot_at_s": 4.5,
-   "plug": "GARISKOMANDO_Logo3D_HolePlug_2",
-   "insert": "GARISKOMANDO_Logo3D_BulletHole_2",
+   "plug": "GKCMD_Logo3D_HolePlug_2",
+   "insert": "GKCMD_Logo3D_BulletHole_2",
    "unity_local_in_root": [
-    1.1443,
-    0.7329,
-    0.0
+    3.84,
+    1.01,
+    0.238
    ],
    "unity_local_in_hinge": [
-    1.1443,
-    0.7329,
-    -0.29
+    3.84,
+    1.01,
+    -0.052
    ],
    "outward_normal_in_root": [
     0,
@@ -80,29 +79,29 @@
    "bright_lip_radius_m": 0.1391,
    "petals": 7,
    "uv_in_2d_logo_rect_top_left": [
-    0.6179,
-    0.5738
+    0.9664,
+    0.5037
    ],
    "timeline_uv_was": [
     0.64,
     0.64
-   ]
+   ],
+   "panel": "plate"
   },
   {
    "id": 3,
-   "letter": "E",
    "shot_at_s": 4.7700000000000005,
-   "plug": "GARISKOMANDO_Logo3D_HolePlug_3",
-   "insert": "GARISKOMANDO_Logo3D_BulletHole_3",
+   "plug": "GKCMD_Logo3D_HolePlug_3",
+   "insert": "GKCMD_Logo3D_BulletHole_3",
    "unity_local_in_root": [
-    -0.3562,
-    1.4238,
-    0.0
+    0.0,
+    1.846,
+    0.238
    ],
    "unity_local_in_hinge": [
-    -0.3562,
-    1.4238,
-    -0.29
+    0.0,
+    1.846,
+    -0.052
    ],
    "outward_normal_in_root": [
     0,
@@ -114,13 +113,14 @@
    "bright_lip_radius_m": 0.1408,
    "petals": 9,
    "uv_in_2d_logo_rect_top_left": [
-    0.4626,
-    0.377
+    0.5,
+    0.0929
    ],
    "timeline_uv_was": [
     0.462,
     0.3
-   ]
+   ],
+   "panel": "plate"
   }
  ],
  "timing_from_intro_timeline": {

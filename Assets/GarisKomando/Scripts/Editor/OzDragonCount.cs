@@ -153,7 +153,7 @@ namespace GarisKomando.EditorTools
                     RunPass(w); w.DragonProofForce = false;
                     int veh = w.DragonOrder(Dip(0, v));
                     V(veh == ZWorld.WhyTarget, $"C a vehicle as target: {ZWorld.DragonWhyName[veh]}");
-                    using (ZWorld.DragonOff()) V(w.DragonOrder(Dip(0, r)) == ZWorld.WhyOff, "C rule off ('Zod exact', headless): refused");
+                    using (ZWorld.DragonOff()) V(w.DragonOrder(Dip(0, r)) == ZWorld.WhyOff, "C rule off ('Classic mode', headless): refused");
                     w.DragonProofForce = true; w.DragonOrder(Dip(0, r)); RunPass(w); w.DragonProofForce = false;
                     // the cooldowns: the first order the chance lets through sets both
                     var w2 = Quiet(settings, json, 10); var (x2, y2) = Open(w2); var r2 = Robot(w2, "grunt", x2, y2);

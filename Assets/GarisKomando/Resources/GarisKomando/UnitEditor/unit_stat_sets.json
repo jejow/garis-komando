@@ -16,7 +16,7 @@
   "speed",
   "run"
  ],
- "zod_fields": [
+ "classic_fields": [
   "group_amount",
   "move_speed",
   "attack_radius",
@@ -33,7 +33,7 @@
  "units": [
   {
    "id": "grunt",
-   "zod_row": [
+   "classic_row": [
     3,
     14,
     120,
@@ -47,7 +47,7 @@
     0.108108,
     11.142857
    ],
-   "wiki": [
+   "retro": [
     "69",
     "3",
     "1062",
@@ -65,67 +65,67 @@
    "notes": [
     {
      "stat": "build",
-     "wiki": "0.22 (relative, Mobile Missile = 1.0)",
+     "retro": "0.22 (relative, Mobile Missile = 1.0)",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "squad",
-     "wiki": "3",
+     "retro": "3",
      "play": "",
      "diff": "same"
     },
     {
      "stat": "hp",
-     "wiki": "22",
+     "retro": "22",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "dmg",
-     "wiki": "4 (vs. robot)",
+     "retro": "4 (vs. robot)",
      "play": "11 HP on everything but a grunt; 125 HP on a grunt (9 hits fell a grunt)",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "dmgGrunt",
-     "wiki": "",
+     "retro": "",
      "play": "125 HP when a grunt rifle hits a grunt (9 hits fell a grunt); Classic 11 HP",
      "diff": ""
     },
     {
      "stat": "reload",
-     "wiki": "1.1 s",
+     "retro": "1.1 s",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "hit",
-     "wiki": "",
+     "retro": "",
      "play": "70 % standing; 42 % while walking (Classic never fires on the move); veteran 77 %",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "range",
-     "wiki": "7 tiles",
+     "retro": "7 tiles",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "snipe",
-     "wiki": "Low",
+     "retro": "Low",
      "play": "30 %; x2 from behind (max 90 %); driver hit at least 57/29/19/15 HP on jeep/light/medium/heavy, 68 HP on a gatling, 145 HP on an open light tank; none on bridges / in doors",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "speed",
-     "wiki": "6",
+     "retro": "6",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "run",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     }
@@ -133,7 +133,7 @@
   },
   {
    "id": "psycho",
-   "zod_row": [
+   "classic_row": [
     3,
     12,
     120,
@@ -147,7 +147,7 @@
     0.175676,
     13
    ],
-   "wiki": [
+   "retro": [
     "98",
     "3",
     "1689",
@@ -165,61 +165,61 @@
    "notes": [
     {
      "stat": "build",
-     "wiki": "0.31 (relative, Mobile Missile = 1.0)",
+     "retro": "0.31 (relative, Mobile Missile = 1.0)",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "squad",
-     "wiki": "3",
+     "retro": "3",
      "play": "",
      "diff": "same"
     },
     {
      "stat": "hp",
-     "wiki": "35",
+     "retro": "35",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "dmg",
-     "wiki": "2 (vs. robot)",
+     "retro": "2 (vs. robot)",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "reload",
-     "wiki": "1200 rounds a minute",
+     "retro": "1200 rounds a minute",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "hit",
-     "wiki": "",
+     "retro": "",
      "play": "65 % standing; 39 % while walking; veteran 72 %",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "range",
-     "wiki": "7 tiles",
+     "retro": "7 tiles",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "snipe",
-     "wiki": "Low",
+     "retro": "Low",
      "play": "30 %; 50 % on an open light tank (55 HP per driver hit); 34 HP on a gatling; x2 from behind",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "speed",
-     "wiki": "6",
+     "retro": "6",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "run",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     }
@@ -227,7 +227,7 @@
   },
   {
    "id": "sniper",
-   "zod_row": [
+   "classic_row": [
     3,
     14,
     144,
@@ -241,7 +241,7 @@
     0.175676,
     13.371429
    ],
-   "wiki": [
+   "retro": [
     "148",
     "3",
     "1689",
@@ -259,61 +259,61 @@
    "notes": [
     {
      "stat": "build",
-     "wiki": "0.47 (relative, Mobile Missile = 1.0)",
+     "retro": "0.47 (relative, Mobile Missile = 1.0)",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "squad",
-     "wiki": "3",
+     "retro": "3",
      "play": "",
      "diff": "same"
     },
     {
      "stat": "hp",
-     "wiki": "35",
+     "retro": "35",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "dmg",
-     "wiki": "7.5 (vs. robot); 4.5 (vs. armor)",
+     "retro": "7.5 (vs. robot); 4.5 (vs. armor)",
      "play": "70 HP; 8 % of hits on a robot on foot destroy it at once (headshot)",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "reload",
-     "wiki": "1.1 s",
+     "retro": "1.1 s",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "hit",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "range",
-     "wiki": "8.5 tiles",
+     "retro": "8.5 tiles",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "snipe",
-     "wiki": "Very high",
+     "retro": "Very high",
      "play": "80 %; driver hits x3 (210 HP, 6 hits empty a seat); picks exposed drivers first, x2 from behind (max 90 %)",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "speed",
-     "wiki": "8",
+     "retro": "8",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "run",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     }
@@ -321,7 +321,7 @@
   },
   {
    "id": "tough",
-   "zod_row": [
+   "classic_row": [
     2,
     12,
     120,
@@ -335,7 +335,7 @@
     0.337838,
     6.5
    ],
-   "wiki": [
+   "retro": [
     "120",
     "2",
     "3378",
@@ -353,67 +353,67 @@
    "notes": [
     {
      "stat": "build",
-     "wiki": "0.38 (relative, Mobile Missile = 1.0)",
+     "retro": "0.38 (relative, Mobile Missile = 1.0)",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "squad",
-     "wiki": "2 (Z95 3)",
+     "retro": "2",
      "play": "",
      "diff": "same"
     },
     {
      "stat": "hp",
-     "wiki": "70",
+     "retro": "70",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "dmg",
-     "wiki": "27 (explosive)",
+     "retro": "27 (explosive)",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "reload",
-     "wiki": "1.5 s",
+     "retro": "1.5 s",
      "play": "1.442 s; first rocket of a fight waits 0.8 s to aim (Classic 0 s)",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "hit",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "range",
-     "wiki": "7 tiles",
+     "retro": "7 tiles",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "blast",
-     "wiki": "'explosive' (no number)",
+     "retro": "'explosive' (no number)",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "shell",
-     "wiki": "",
+     "retro": "",
      "play": "132 px/s (16.5 m/s), x0.88: easier to dodge",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "speed",
-     "wiki": "5 (Z95 6)",
+     "retro": "5",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "run",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     }
@@ -421,7 +421,7 @@
   },
   {
    "id": "pyro",
-   "zod_row": [
+   "classic_row": [
     4,
     12,
     120,
@@ -435,7 +435,7 @@
     0.27027,
     13
    ],
-   "wiki": [
+   "retro": [
     "161",
     "4",
     "2702",
@@ -453,55 +453,55 @@
    "notes": [
     {
      "stat": "build",
-     "wiki": "0.51 (relative, Mobile Missile = 1.0)",
+     "retro": "0.51 (relative, Mobile Missile = 1.0)",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "squad",
-     "wiki": "4",
+     "retro": "4",
      "play": "",
      "diff": "same"
     },
     {
      "stat": "hp",
-     "wiki": "56",
+     "retro": "56",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "dmg",
-     "wiki": "13",
+     "retro": "13",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "reload",
-     "wiki": "240 rounds a minute",
+     "retro": "240 rounds a minute",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "hit",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "range",
-     "wiki": "7 tiles",
+     "retro": "7 tiles",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "speed",
-     "wiki": "6",
+     "retro": "6",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "run",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     }
@@ -509,7 +509,7 @@
   },
   {
    "id": "laser",
-   "zod_row": [
+   "classic_row": [
     4,
     14,
     136,
@@ -523,7 +523,7 @@
     0.202703,
     12.628571
    ],
-   "wiki": [
+   "retro": [
     "179",
     "4",
     "2075",
@@ -541,61 +541,61 @@
    "notes": [
     {
      "stat": "build",
-     "wiki": "0.57 (relative, Mobile Missile = 1.0)",
+     "retro": "0.57 (relative, Mobile Missile = 1.0)",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "squad",
-     "wiki": "4",
+     "retro": "4",
      "play": "",
      "diff": "same"
     },
     {
      "stat": "hp",
-     "wiki": "43",
+     "retro": "43",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "dmg",
-     "wiki": "12 (vs. robot)",
+     "retro": "12 (vs. robot)",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "reload",
-     "wiki": "1.3 s",
+     "retro": "1.3 s",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "hit",
-     "wiki": "",
+     "retro": "",
      "play": "70 % standing; 42 % while walking; veteran 77 %",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "range",
-     "wiki": "8 tiles",
+     "retro": "8 tiles",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "snipe",
-     "wiki": "High",
+     "retro": "High",
      "play": "60 %; x2 from behind (max 90 %)",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "speed",
-     "wiki": "8",
+     "retro": "8",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "run",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     }
@@ -603,42 +603,42 @@
   },
   {
    "id": "electrobot",
-   "zod_row": [],
-   "wiki": [],
+   "classic_row": [],
+   "retro": [],
    "notes": [
     {
      "stat": "build",
-     "wiki": "",
+     "retro": "",
      "play": "179 s, forts only (TECH VII)",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "hp",
-     "wiki": "",
+     "retro": "",
      "play": "3378 HP (= Tough)",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "dmg",
-     "wiki": "",
+     "retro": "",
      "play": "1666 HP bolt, 100 % with line of sight",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "reload",
-     "wiki": "",
+     "retro": "",
      "play": "4.00 s (0.35 s charge + 3.65 s)",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "range",
-     "wiki": "",
+     "retro": "",
      "play": "144 px = 18 m",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "speed",
-     "wiki": "",
+     "retro": "",
      "play": "12 px/s",
      "diff": "GarisKomando changed it on purpose"
     }
@@ -646,7 +646,7 @@
   },
   {
    "id": "jeep",
-   "zod_row": [
+   "classic_row": [
     0,
     17,
     120,
@@ -660,7 +660,7 @@
     0.175676,
     9.176471
    ],
-   "wiki": [
+   "retro": [
     "82",
     "1",
     "1689",
@@ -678,49 +678,49 @@
    "notes": [
     {
      "stat": "build",
-     "wiki": "0.26 (relative, Mobile Missile = 1.0)",
+     "retro": "0.26 (relative, Mobile Missile = 1.0)",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "hp",
-     "wiki": "35",
+     "retro": "35",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "dmg",
-     "wiki": "2.8 (vs. robot)",
+     "retro": "2.8 (vs. robot)",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "reload",
-     "wiki": "600 rounds a minute (reload 0.1 s)",
+     "retro": "600 rounds a minute (reload 0.1 s)",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "hit",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "range",
-     "wiki": "7 tiles",
+     "retro": "7 tiles",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "snipe",
-     "wiki": "Average",
+     "retro": "Average",
      "play": "40 %; 55 % on an open light tank (155 HP per driver hit); 46 HP on a gatling; x2 from behind",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "speed",
-     "wiki": "10",
+     "retro": "10",
      "play": "17 px/s; 19.55 px/s (2.44 m/s) while charging a robot to run it over",
      "diff": "GarisKomando changed it on purpose"
     }
@@ -728,7 +728,7 @@
   },
   {
    "id": "light",
-   "zod_row": [
+   "classic_row": [
     0,
     14,
     120,
@@ -742,7 +742,7 @@
     0.337838,
     11.142857
    ],
-   "wiki": [
+   "retro": [
     "142",
     "1",
     "3378",
@@ -760,55 +760,55 @@
    "notes": [
     {
      "stat": "build",
-     "wiki": "0.45 (relative, Mobile Missile = 1.0)",
+     "retro": "0.45 (relative, Mobile Missile = 1.0)",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "hp",
-     "wiki": "70",
+     "retro": "70",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "dmg",
-     "wiki": "30 (explosive)",
+     "retro": "30 (explosive)",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "reload",
-     "wiki": "1.1 s",
+     "retro": "1.1 s",
      "play": "",
      "diff": "same"
     },
     {
      "stat": "hit",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "range",
-     "wiki": "7 tiles",
+     "retro": "7 tiles",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "blast",
-     "wiki": "'explosive' (no number)",
+     "retro": "'explosive' (no number)",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "shell",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "speed",
-     "wiki": "8",
+     "retro": "8",
      "play": "",
      "diff": "same value, other units"
     }
@@ -816,7 +816,7 @@
   },
   {
    "id": "medium",
-   "zod_row": [
+   "classic_row": [
     0,
     12,
     128,
@@ -830,7 +830,7 @@
     0.675676,
     13.866667
    ],
-   "wiki": [
+   "retro": [
     "224",
     "1",
     "6756",
@@ -848,55 +848,55 @@
    "notes": [
     {
      "stat": "build",
-     "wiki": "0.71 (relative, Mobile Missile = 1.0)",
+     "retro": "0.71 (relative, Mobile Missile = 1.0)",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "hp",
-     "wiki": "140",
+     "retro": "140",
      "play": "6418 HP: Classic's 6756 x 0.95 (the mech also fires the hand gun)",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "dmg",
-     "wiki": "60 (explosive)",
+     "retro": "60 (explosive)",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "reload",
-     "wiki": "1.65 s",
+     "retro": "1.65 s",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "hit",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "range",
-     "wiki": "7 tiles (Z95 8)",
+     "retro": "7 tiles",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "blast",
-     "wiki": "'explosive' (no number)",
+     "retro": "'explosive' (no number)",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "shell",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "speed",
-     "wiki": "6",
+     "retro": "6",
      "play": "",
      "diff": "same value, other units"
     }
@@ -904,54 +904,54 @@
   },
   {
    "id": "mtank",
-   "zod_row": [],
-   "wiki": [],
+   "classic_row": [],
+   "retro": [],
    "notes": [
     {
      "stat": "build",
-     "wiki": "",
+     "retro": "",
      "play": "225 s = the Mech's build time, right after the Mech in the build list",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "hp",
-     "wiki": "",
+     "retro": "",
      "play": "7432 HP, its own value (set as the Mech's Classic 6756 x 1.10; the Mech now has 6418)",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "dmg",
-     "wiki": "",
+     "retro": "",
      "play": "the Light Tank's cannon: 2083 HP shell, one per shot",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "reload",
-     "wiki": "",
+     "retro": "",
      "play": "1.30 s: the Light Tank's 1.13 s x 1.15 (its cannon reloads 15 % slower)",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "range",
-     "wiki": "",
+     "retro": "",
      "play": "the Light Tank's cannon: the same range",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "blast",
-     "wiki": "",
+     "retro": "",
      "play": "the Light Tank's shell: the same blast",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "shell",
-     "wiki": "",
+     "retro": "",
      "play": "the Light Tank's shell: the same speed",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "speed",
-     "wiki": "",
+     "retro": "",
      "play": "10 = the Mech's 12 x 0.85, a whole number",
      "diff": "new unit outside the base set"
     }
@@ -959,7 +959,7 @@
   },
   {
    "id": "heavy",
-   "zod_row": [
+   "classic_row": [
     0,
     9,
     144,
@@ -973,7 +973,7 @@
     0.837838,
     14.56
    ],
-   "wiki": [
+   "retro": [
     "271",
     "1",
     "9651",
@@ -991,55 +991,55 @@
    "notes": [
     {
      "stat": "build",
-     "wiki": "0.86 (relative, Mobile Missile = 1.0)",
+     "retro": "0.86 (relative, Mobile Missile = 1.0)",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "hp",
-     "wiki": "200 (Z95 170)",
+     "retro": "200",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "dmg",
-     "wiki": "110 (explosive)",
+     "retro": "110 (explosive)",
      "play": "2 shells of 2500 HP, 0.36 s apart (same 5000 HP per cycle)",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "reload",
-     "wiki": "2.3 s",
+     "retro": "2.3 s",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "hit",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "range",
-     "wiki": "8.5 tiles",
+     "retro": "8.5 tiles",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "blast",
-     "wiki": "'explosive' (no number)",
+     "retro": "'explosive' (no number)",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "shell",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "speed",
-     "wiki": "5",
+     "retro": "5",
      "play": "",
      "diff": "same value, other units"
     }
@@ -1047,54 +1047,54 @@
   },
   {
    "id": "mammoth",
-   "zod_row": [],
-   "wiki": [],
+   "classic_row": [],
+   "retro": [],
    "notes": [
     {
      "stat": "build",
-     "wiki": "",
+     "retro": "",
      "play": "the Heavy Tank's build time (Unit editor only: never built in a factory)",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "hp",
-     "wiki": "",
+     "retro": "",
      "play": "the Heavy Tank's 8378 HP x 1.30 = 10891 HP",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "dmg",
-     "wiki": "",
+     "retro": "",
      "play": "the Heavy Tank's: 2 shells of 2500 HP, 0.36 s apart",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "reload",
-     "wiki": "",
+     "retro": "",
      "play": "5.11 s: the Heavy Tank's 4.09 s x 1.25",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "range",
-     "wiki": "",
+     "retro": "",
      "play": "the Heavy Tank's x 1.05 (144 -> 151 px)",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "blast",
-     "wiki": "",
+     "retro": "",
      "play": "the Heavy Tank's shell: the same blast",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "shell",
-     "wiki": "",
+     "retro": "",
      "play": "the Heavy Tank's x 1.10 (135 -> 149 px/s)",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "speed",
-     "wiki": "",
+     "retro": "",
      "play": "8 = the Heavy Tank's 9 x 0.90, a whole number",
      "diff": "new unit outside the base set"
     }
@@ -1102,54 +1102,54 @@
   },
   {
    "id": "bizon",
-   "zod_row": [],
-   "wiki": [],
+   "classic_row": [],
+   "retro": [],
    "notes": [
     {
      "stat": "build",
-     "wiki": "",
+     "retro": "",
      "play": "the Heavy Tank's build time (Unit editor only: never built in a factory)",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "hp",
-     "wiki": "",
+     "retro": "",
      "play": "the Heavy Tank's 8378 HP x 1.40 = 11729 HP",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "dmg",
-     "wiki": "",
+     "retro": "",
      "play": "the Medium Tank's shell: 2083 HP, one per shot",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "reload",
-     "wiki": "",
+     "retro": "",
      "play": "2.59 s: the Medium Tank's 1.30 s x 2",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "range",
-     "wiki": "",
+     "retro": "",
      "play": "the Light Tank's range",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "blast",
-     "wiki": "",
+     "retro": "",
      "play": "the Medium Tank's shell: the same blast",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "shell",
-     "wiki": "",
+     "retro": "",
      "play": "the Medium Tank's shell: the same speed",
      "diff": "new unit outside the base set"
     },
     {
      "stat": "speed",
-     "wiki": "",
+     "retro": "",
      "play": "7 = the Heavy Tank's 9 x 0.80, a whole number; it never backs off in a fight",
      "diff": "new unit outside the base set"
     }
@@ -1157,7 +1157,7 @@
   },
   {
    "id": "apc",
-   "zod_row": [
+   "classic_row": [
     0,
     14,
     0,
@@ -1171,7 +1171,7 @@
     0.675676,
     11.142857
    ],
-   "wiki": [
+   "retro": [
     "120",
     "1",
     "6756",
@@ -1189,25 +1189,25 @@
    "notes": [
     {
      "stat": "build",
-     "wiki": "0.38 (relative, Mobile Missile = 1.0)",
+     "retro": "0.38 (relative, Mobile Missile = 1.0)",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "hp",
-     "wiki": "140",
+     "retro": "140",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "dmg",
-     "wiki": "",
+     "retro": "",
      "play": "lone driver pops up and fires 33 HP (rifle x3); Classic: lone grunt driver 11 HP (crew weapon x crew size)",
      "diff": ""
     },
     {
      "stat": "speed",
-     "wiki": "8",
+     "retro": "8",
      "play": "",
      "diff": "same value, other units"
     }
@@ -1215,7 +1215,7 @@
   },
   {
    "id": "missile_launcher",
-   "zod_row": [
+   "classic_row": [
     0,
     6,
     160,
@@ -1229,7 +1229,7 @@
     0.675676,
     17.333333
    ],
-   "wiki": [
+   "retro": [
     "315",
     "1",
     "9651",
@@ -1247,55 +1247,55 @@
    "notes": [
     {
      "stat": "build",
-     "wiki": "1.0 (relative, Mobile Missile = 1.0)",
+     "retro": "1.0 (relative, Mobile Missile = 1.0)",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "hp",
-     "wiki": "200 (Z95 140)",
+     "retro": "200",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "dmg",
-     "wiki": "80 x3 (explosive)",
+     "retro": "80 x3 (explosive)",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "reload",
-     "wiki": "4.6 s",
+     "retro": "4.6 s",
      "play": "",
      "diff": "same"
     },
     {
      "stat": "hit",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "range",
-     "wiki": "9.5 tiles",
+     "retro": "9.5 tiles",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "blast",
-     "wiki": "'explosive' (no number)",
+     "retro": "'explosive' (no number)",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "shell",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "speed",
-     "wiki": "3",
+     "retro": "3",
      "play": "",
      "diff": "same value, other units"
     }
@@ -1303,7 +1303,7 @@
   },
   {
    "id": "crane",
-   "zod_row": [
+   "classic_row": [
     0,
     14,
     0,
@@ -1317,7 +1317,7 @@
     1,
     0
    ],
-   "wiki": [
+   "retro": [
     "132",
     "1",
     "9651",
@@ -1335,25 +1335,25 @@
    "notes": [
     {
      "stat": "build",
-     "wiki": "0.42 (relative, Mobile Missile = 1.0)",
+     "retro": "0.42 (relative, Mobile Missile = 1.0)",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "hp",
-     "wiki": "200",
+     "retro": "200",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "dmg",
-     "wiki": "",
+     "retro": "",
      "play": "fires back only at units attacking the crane (33 HP, 70 %, 0.5 s, 15 m); Classic: no weapon",
      "diff": ""
     },
     {
      "stat": "speed",
-     "wiki": "8",
+     "retro": "8",
      "play": "",
      "diff": "same value, other units"
     }
@@ -1361,7 +1361,7 @@
   },
   {
    "id": "gatling",
-   "zod_row": [
+   "classic_row": [
     0,
     0,
     120,
@@ -1375,7 +1375,7 @@
     0.175676,
     0
    ],
-   "wiki": [
+   "retro": [
     "98",
     "1",
     "1689",
@@ -1393,43 +1393,43 @@
    "notes": [
     {
      "stat": "build",
-     "wiki": "0.31 (relative, Mobile Missile = 1.0)",
+     "retro": "0.31 (relative, Mobile Missile = 1.0)",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "hp",
-     "wiki": "35",
+     "retro": "35",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "dmg",
-     "wiki": "5.5 (vs. robot)",
+     "retro": "5.5 (vs. robot)",
      "play": "45 HP a hit: Classic's 0.003976 x 1.15 (Classic 39 HP a hit); it fires as fast as before",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "reload",
-     "wiki": "400 rounds a minute",
+     "retro": "400 rounds a minute",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "hit",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "range",
-     "wiki": "7 tiles",
+     "retro": "7 tiles",
      "play": "132 px = 16.5 m: Classic's 120 px (15 m) x 1.10",
      "diff": "GarisKomando changed it on purpose"
     },
     {
      "stat": "snipe",
-     "wiki": "Average/High",
+     "retro": "Average/High",
      "play": "40 %; 62 % on an open light tank (155 HP per driver hit); x2 from behind",
      "diff": "GarisKomando changed it on purpose"
     }
@@ -1437,7 +1437,7 @@
   },
   {
    "id": "gun",
-   "zod_row": [
+   "classic_row": [
     0,
     0,
     128,
@@ -1451,7 +1451,7 @@
     0.337838,
     0
    ],
-   "wiki": [
+   "retro": [
     "117",
     "1",
     "3378",
@@ -1469,49 +1469,49 @@
    "notes": [
     {
      "stat": "build",
-     "wiki": "0.37 (relative, Mobile Missile = 1.0)",
+     "retro": "0.37 (relative, Mobile Missile = 1.0)",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "hp",
-     "wiki": "70",
+     "retro": "70",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "dmg",
-     "wiki": "60 (explosive)",
+     "retro": "60 (explosive)",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "reload",
-     "wiki": "2.3 s",
+     "retro": "2.3 s",
      "play": "",
      "diff": "same"
     },
     {
      "stat": "hit",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "range",
-     "wiki": "7 tiles",
+     "retro": "7 tiles",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "blast",
-     "wiki": "'explosive' (no number)",
+     "retro": "'explosive' (no number)",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "shell",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     }
@@ -1519,7 +1519,7 @@
   },
   {
    "id": "howitzer",
-   "zod_row": [
+   "classic_row": [
     0,
     0,
     200,
@@ -1533,7 +1533,7 @@
     0.337838,
     0
    ],
-   "wiki": [
+   "retro": [
     "173",
     "1",
     "2509",
@@ -1551,49 +1551,49 @@
    "notes": [
     {
      "stat": "build",
-     "wiki": "0.55 (relative, Mobile Missile = 1.0)",
+     "retro": "0.55 (relative, Mobile Missile = 1.0)",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "hp",
-     "wiki": "52 (Z95 70)",
+     "retro": "52",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "dmg",
-     "wiki": "80 (explosive)",
+     "retro": "80 (explosive)",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "reload",
-     "wiki": "5.2 s",
+     "retro": "5.2 s",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "hit",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "range",
-     "wiki": "12 tiles",
+     "retro": "12 tiles",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "blast",
-     "wiki": "'explosive' (no number)",
+     "retro": "'explosive' (no number)",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "shell",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     }
@@ -1601,7 +1601,7 @@
   },
   {
    "id": "missile_cannon",
-   "zod_row": [
+   "classic_row": [
     0,
     0,
     144,
@@ -1615,7 +1615,7 @@
     0.337838,
     0
    ],
-   "wiki": [
+   "retro": [
     "227",
     "1",
     "3378",
@@ -1633,49 +1633,49 @@
    "notes": [
     {
      "stat": "build",
-     "wiki": "0.72 (relative, Mobile Missile = 1.0)",
+     "retro": "0.72 (relative, Mobile Missile = 1.0)",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "hp",
-     "wiki": "70",
+     "retro": "70",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "dmg",
-     "wiki": "80 x2 (explosive)",
+     "retro": "80 x2 (explosive)",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "reload",
-     "wiki": "4.6 s (Z95 1.1 s)",
+     "retro": "4.6 s",
      "play": "",
      "diff": "Retro and Classic differ"
     },
     {
      "stat": "hit",
-     "wiki": "",
+     "retro": "",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "range",
-     "wiki": "9.5 tiles",
+     "retro": "9.5 tiles",
      "play": "",
      "diff": "same value, other units"
     },
     {
      "stat": "blast",
-     "wiki": "'explosive' (no number)",
+     "retro": "'explosive' (no number)",
      "play": "",
      "diff": "one source does not list it"
     },
     {
      "stat": "shell",
-     "wiki": "",
+     "retro": "",
      "play": "113 px/s (14.1 m/s), x0.88",
      "diff": "GarisKomando changed it on purpose"
     }
@@ -1683,24 +1683,24 @@
   },
   {
    "id": "heroes",
-   "zod_row": [],
-   "wiki": [],
+   "classic_row": [],
+   "retro": [],
    "notes": [
     {
      "stat": "hp",
-     "wiki": "",
+     "retro": "",
      "play": "4476 HP each (1081 x3 x1.20 x1.15)",
      "diff": ""
     },
     {
      "stat": "dmgGrunt",
-     "wiki": "",
+     "retro": "",
      "play": "518 on a grunt, 46 on vehicles / other robots",
      "diff": ""
     },
     {
      "stat": "range",
-     "wiki": "",
+     "retro": "",
      "play": "Alan 19 m, Brad 17.3 m (grunt 15 m)",
      "diff": ""
     }
@@ -1708,18 +1708,18 @@
   },
   {
    "id": "shuttle",
-   "zod_row": [],
-   "wiki": [],
+   "classic_row": [],
+   "retro": [],
    "notes": [
     {
      "stat": "hp",
-     "wiki": "",
+     "retro": "",
      "play": "new unit outside the base set",
      "diff": ""
     },
     {
      "stat": "speed",
-     "wiki": "",
+     "retro": "",
      "play": "flight speed; carries one squad",
      "diff": ""
     }

@@ -5,7 +5,7 @@ namespace GarisKomando
     /// <summary>
     /// The zoom limits: the closest view a little less close (22 m -> 25 m, the view about 14 % wider; version 1.2: 25 m -> 30 m, the
     /// view 20 % wider, every unit on screen a sixth smaller, one wheel notch less, so it stays an RTS view zoomed all the way in; then
-    /// 30 m -> 35 m, one more notch: zoomed all the way in the units are at most twice their size in Z's own view, which the 70 m
+    /// 30 m -> 35 m, one more notch: zoomed all the way in the units are at most twice their size in the default view, which the 70 m
     /// start matches, and the free camera never shows nearer ground than this view, RtsCamera.FreeNear.cs) and the widest a little
     /// less wide (230 m -> 200 m, the view about 13 % narrower; level 16 has its own, OzL16Outskirts.MaxHeight).
     /// The standard view (70 m, where every level starts) is unchanged. The level scenes still hold the old two numbers on their

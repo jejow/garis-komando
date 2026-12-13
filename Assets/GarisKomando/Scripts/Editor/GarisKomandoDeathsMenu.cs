@@ -102,11 +102,11 @@ namespace GarisKomando.EditorTools
         [MenuItem(M + "Wreck outcomes: seeded / always break+flip / never (cycle)")]
         static void CycleForce() { WreckFx.Force = (WreckFx.Force + 1) % 3; Debug.Log($"[Garis Komando] wreck outcomes: {(WreckFx.Force == 0 ? "seeded (1 in 3)" : WreckFx.Force == 1 ? "always break / flip" : "never (plain burnt wrecks)")}"); }
 
-        [MenuItem(M + "Robot death mix: Zod exact / Shares (toggle)")]
+        [MenuItem(M + "Robot death mix: Classic mode / Shares (toggle)")]
         static void Mix()
         {
             RobotDeathRule.Mix = RobotDeathRule.Mix == RobotDeathRule.DeathMix.Zod ? RobotDeathRule.DeathMix.Shares : RobotDeathRule.DeathMix.Zod;
-            Debug.Log($"[Garis Komando] robot death mix: {RobotDeathRule.Mix} ({(RobotDeathRule.Mix == RobotDeathRule.DeathMix.Zod ? "missile -> ragdoll flight, flame -> melt, every other kill -> pop (zrobot.cpp:369-378)" : "DV20: a share of each weapon class pops")})");
+            Debug.Log($"[Garis Komando] robot death mix: {RobotDeathRule.Mix} ({(RobotDeathRule.Mix == RobotDeathRule.DeathMix.Zod ? "missile -> ragdoll flight, flame -> melt, every other kill -> pop " : "DV20: a share of each weapon class pops")})");
         }
 
         [MenuItem(M + "Slow motion 0.25x 8 s + frame dump (Play)")]

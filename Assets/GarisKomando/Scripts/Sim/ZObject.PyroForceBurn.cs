@@ -4,8 +4,8 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// DV113 "Ctrl: Pyros burn buildings and bridges". Zod: a building (forts, factories, the radar, the repair station, bridges) takes
-    /// explosives only (SetClassFlags: AttackedByExplosives, zbuilding.cpp:17-19), and a unit without explosives cannot attack it
-    /// (CanAttackObject, zobject.cpp:4767-4777): a Pyro's flame never touched one.
+    /// explosives only (SetClassFlags: AttackedByExplosives), and a unit without explosives cannot attack it
+    /// (CanAttackObject): a Pyro's flame never touched one.
     /// <para>With DV113 the player's attack order given with Ctrl held (ZWaypoint.forceFire, set by View/PlayerInput.cs BuildWaypoint) on a
     /// standing building or bridge that is not the player's own is taken by the Pyros of the selection: they walk into range and flame it
     /// with their own weapon, unchanged (Zod's pyro: 104 HP a hit at 70 %, every 0.1 s, 120 px range: about 730 HP a second for one Pyro,
@@ -47,7 +47,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>DV113 switch. Static like the other rule switches: on by default; View/ZGame.cs sets it at every start (off in
-        /// 'Zod exact', oz_zod_exact = 1). The parity report's other rows never give the Ctrl mark, so they are the same either way.</summary>
+        /// 'Classic mode', ClassicRulesKey = 1). The parity report's other rows never give the Ctrl mark, so they are the same either way.</summary>
         public static bool PyroForceBurnDeviation = true;
 
         /// <summary>DV113, the cursor (UI/GarisKomandoCursors.cs Decide): with Ctrl held over a standing building or bridge that is not the

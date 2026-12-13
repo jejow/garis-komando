@@ -82,7 +82,7 @@ namespace GarisKomando.EditorTools
                 zod = "no such objects (GarisKomando's own decor, DV67)",
                 gariskomando = "Sim/ZWorld.TrafficLightsKerb.cs + ZDetailPropsData: C01 on tile (43, 98) (was (41, 98)), C02 on (66, 98) (was (68, 98)); the same hit points and rules as every DV67 prop; they block no tile, as at their old tiles (not passable at load), so every path stays as it was; level 18's lights are view only",
                 measured = measured,
-                toggle = "ZWorld.TrafficLightsKerbDeviation (code switch; View/ZGame.cs: on at every start, off in 'Zod exact' where DV67 has no props; headless default off; off in every counted check unless the check sets it)",
+                toggle = "ZWorld.TrafficLightsKerbDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode' where DV67 has no props; headless default off; off in every counted check unless the check sets it)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

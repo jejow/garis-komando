@@ -29,36 +29,36 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV197", change = "level 18: the two half-sunk skyscraper stumps (fixes_r5: moved to the map edge, view only; the row closes NO tile)",
-                zod = "Z's level 18 has open shallow water in both pools (robots wade everywhere)",
+                zod = "the base level 18 has open shallow water in both pools (robots wade everywhere)",
                 gariskomando = "owner addition 51: the two stumps stand at the edge of the map (outer water by the west and east borders), 25 % smaller, as view-only scenery: the tile set is EMPTY (ZWorld.L18StumpTiles = {}), no tile is closed, the pools are open water as in Zod, every wade path as before the stumps; the switch stays (no effect)",
-                measured = a.cell, toggle = "ZWorld.L18StumpsDeviation (View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off); the view shows the stumps only while the rule has them (View/OzL18Rules.cs)",
+                measured = a.cell, toggle = "ZWorld.L18StumpsDeviation (View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off); the view shows the stumps only while the rule has them (View/OzL18Rules.cs)",
                 status = a.pass ? DevActive : DevCheck,
             });
             var b = Probe("DV198");
             list.Add(new Deviation
             {
                 id = "DV198", change = "level 18: blue's medium tank (map tile 8, 20: the top-left, far from both forts) is an EMPTY MAMMOTH, the map's RIGHT bottom neutral crane (tile 83, 110: far from both forts) an EMPTY BIZON (placed on tile 78, 110: the red box, on the bottom road in front of the robot factory, along the road, off the crossing: kit l18_map_fixes_r3), that crane gone; no side starts with a crane",
-                zod = "Z's level 18 start set: blue's medium tank crewed by a grunt (zvehicle.cpp:155-168); the neutral crane at (83, 110) (four neutral cranes in the file)",
+                zod = "the base level 18 start set: blue's medium tank crewed by a grunt; the neutral crane at (83, 110) (four neutral cranes in the file)",
                 gariskomando = "the same map entries made as the big tanks (DV180 / DV181) in the same place and id, EMPTY and neutral (anybody may take them; a psycho takes the seat), each replaced tank's driver (a grunt of its side) made after every other start object: red's by the red fort (tile 51, 88; red keeps its own crewed medium tank), blue's by the blue fort (both big tanks stand far away, really empty: the Mammoth in the top-left, blue_start_v3; the Bizon on the right bottom crane's spot, bizon_far_r3: the scene's crane there is swapped for the Bizon's model at the start); the level 18 head start (the player's) holds no crane, the map's neutral cranes are the ones to find; every other object as before; only while DV180 / DV181 are on",
-                measured = b.cell, toggle = "ZWorld.L18BigTanksDeviation (View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off); ZWorld.L18BigTanksEmpty (a constant switch, default true: false = the crewed variant, each its side's own tank with a psycho driver)",
+                measured = b.cell, toggle = "ZWorld.L18BigTanksDeviation (View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off); ZWorld.L18BigTanksEmpty (a constant switch, default true: false = the crewed variant, each its side's own tank with a psycho driver)",
                 status = b.pass ? DevActive : DevCheck,
             });
             var c = Probe("DV199");
             list.Add(new Deviation
             {
                 id = "DV199", change = "the computer and the big tanks: a computer's Mammoth or Bizon is sent only where it can drive now",
-                zod = "Z's computer pairs a vehicle with a target by the regions of the map file (bridge tiles count as road, water closed): with the bridges down it sends a tank at targets it cannot reach and the tank stands at the bank; Z has no big tank",
+                zod = "the base computer pairs a vehicle with a target by the regions of the map file (bridge tiles count as road, water closed): with the bridges down it sends a tank at targets it cannot reach and the tank stands at the bank; The base game has no big tank",
                 gariskomando = "for a computer's MAMMOTH or BIZON (only) the region test of its order round, its repair pick (DV137) and its end-game round (DV60) asks the pathing layer's exact reachability on the tank's own grid as it is now (the Bizon wades, bridges as they stand): a target counts when a spot it can stand on lies within 2 tiles of a flag / repair entrance, the fort's half size + 2, or its range of a unit; everything else of the computer stays Zod's (it takes empty big tanks as any empty vehicle, never builds one, the ram and the crush run by themselves)",
-                measured = c.cell, toggle = "ZWorld.BotBigTanksDeviation (View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off)",
+                measured = c.cell, toggle = "ZWorld.BotBigTanksDeviation (View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off)",
                 status = c.pass ? DevActive : DevCheck,
             });
             var d = Probe("DV200");
             list.Add(new Deviation
             {
                 id = "DV200", change = "level 18: the SHUTTLE box of the battlefield screen",
-                zod = "Z's level 18 has no shuttle",
+                zod = "the base level 18 has no shuttle",
                 gariskomando = "EASY / MEDIUM with the box ON: the player's crewed shuttle by his fort (red: tile (" + ZWorld.L18RedFortShuttleSpot[0] + ", " + ZWorld.L18RedFortShuttleSpot[1] + "), blue: (" + ZWorld.L18BlueFortShuttleSpot[0] + ", " + ZWorld.L18BlueFortShuttleSpot[1] + ")), the level's playable shuttle with every shuttle rule; HARD, MAYHEM or OFF: none; the computer none",
-                measured = d.cell, toggle = "ZWorld.L18ShuttleDeviation (View/ZGame.cs: on at every start, off in 'Zod exact'; headless default off) + ZWorld.L18StartShuttle (the box's answer, UI/OzShuttleStart.L18StartAtStart)",
+                measured = d.cell, toggle = "ZWorld.L18ShuttleDeviation (View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off) + ZWorld.L18StartShuttle (the box's answer, UI/OzShuttleStart.L18StartAtStart)",
                 status = d.pass ? DevActive : DevCheck,
             });
         }
