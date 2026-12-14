@@ -84,7 +84,7 @@ namespace GarisKomando.EditorTools
         [MenuItem(M + "Sound Log Of The Window's Calls (Play)")]
         static void Log()
         {
-            if (!Application.isPlaying) { Debug.LogWarning("[Garis Komando radio] enter Play first (main menu or a level), let Zod's window open and close a few times"); return; }
+            if (!Application.isPlaying) { Debug.LogWarning("[Garis Komando radio] enter Play first (main menu or a level), let Classic's window open and close a few times"); return; }
             var es = OzSoundLog.Since(0f).Where(e => e.key != null && e.key.StartsWith("comms_radio_")).ToList();
             var sb = new StringBuilder($"[Garis Komando radio] the comms window's calls since Play began: {es.Count} (mumbles switch {(OzRadioMumbles.UseMumbles ? "ON" : "OFF")})\n");
             int repeats = 0, old = 0, opens = 0, closes = 0, wrong = 0, firstClose = 0, signOffs = 0; string prevVariety = null;

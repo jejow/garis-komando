@@ -451,7 +451,7 @@ namespace GarisKomando.EditorTools
         static IEnumerator F10()
         {
             if (!Cell(out int tx, out int ty)) yield break;
-            var mix = RobotDeathRule.Mix; RobotDeathRule.Mix = RobotDeathRule.DeathMix.Zod;                  // no missile, no flame = pop; flame = melt; missile = ragdoll
+            var mix = RobotDeathRule.Mix; RobotDeathRule.Mix = RobotDeathRule.DeathMix.Classic;                  // no missile, no flame = pop; flame = melt; missile = ragdoll
             UnitView G(int i) => View(Unit("grunt", tx - 6 + i * 2, ty - 5));
             UnitView pop = G(0), head = G(1), melt = G(2), rag = G(3), squash = G(4);
             UnitView M(string type, int i) => View(Unit(type, tx - 6 + i * 4, ty));

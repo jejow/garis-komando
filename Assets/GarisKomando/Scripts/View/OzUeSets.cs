@@ -109,16 +109,16 @@ namespace GarisKomando
                 if (FileKey(set) == key) return set;
             return fallback;
         }
-        static readonly Color ColGarisKomando = new Color32(0xF2, 0xB8, 0x4B, 255), ColZod = new Color32(0x8F, 0xC7, 0xA0, 255), ColWiki = new Color32(0xD6, 0xCF, 0xAE, 255),
+        static readonly Color ColGarisKomando = new Color32(0xF2, 0xB8, 0x4B, 255), ColClassic = new Color32(0x8F, 0xC7, 0xA0, 255), ColRetro = new Color32(0xD6, 0xCF, 0xAE, 255),
                               ColCustom = new Color32(0x6F, 0xD3, 0xE8, 255);
-        static readonly Color LightGarisKomando = new Color32(0xFF, 0xD9, 0x83, 255), LightZod = new Color32(0xB6, 0xE3, 0xC3, 255), LightWiki = new Color32(0xEF, 0xE9, 0xCF, 255),
+        static readonly Color LightGarisKomando = new Color32(0xFF, 0xD9, 0x83, 255), LightClassic = new Color32(0xB6, 0xE3, 0xC3, 255), LightRetro = new Color32(0xEF, 0xE9, 0xCF, 255),
                               LightCustom = new Color32(0xA9, 0xEC, 0xF7, 255);
-        static readonly Color DiffZod = new Color32(0xA8, 0xE2, 0xB8, 255), DiffWiki = new Color32(0xEF, 0xDC, 0x8C, 255), DiffCustom = new Color32(0x95, 0xE7, 0xF5, 255);
-        public static Color Colour(UeSet set) => set == UeSet.GarisKomando ? ColGarisKomando : set == UeSet.Classic ? ColZod : set == UeSet.Retro ? ColWiki : ColCustom;
+        static readonly Color DiffClassic = new Color32(0xA8, 0xE2, 0xB8, 255), DiffRetro = new Color32(0xEF, 0xDC, 0x8C, 255), DiffCustom = new Color32(0x95, 0xE7, 0xF5, 255);
+        public static Color Colour(UeSet set) => set == UeSet.GarisKomando ? ColGarisKomando : set == UeSet.Classic ? ColClassic : set == UeSet.Retro ? ColRetro : ColCustom;
         /// <summary>The light end of the set colour's gradient (the selected switch cell).</summary>
-        public static Color Light(UeSet set) => set == UeSet.GarisKomando ? LightGarisKomando : set == UeSet.Classic ? LightZod : set == UeSet.Retro ? LightWiki : LightCustom;
+        public static Color Light(UeSet set) => set == UeSet.GarisKomando ? LightGarisKomando : set == UeSet.Classic ? LightClassic : set == UeSet.Retro ? LightRetro : LightCustom;
         /// <summary>A value that differs from GarisKomando, in that set's column (GarisKomando itself: INK_2).</summary>
-        public static Color DiffColour(UeSet set) => set == UeSet.GarisKomando ? (Color)OzUi.Ink2 : set == UeSet.Classic ? DiffZod : set == UeSet.Retro ? DiffWiki : DiffCustom;
+        public static Color DiffColour(UeSet set) => set == UeSet.GarisKomando ? (Color)OzUi.Ink2 : set == UeSet.Classic ? DiffClassic : set == UeSet.Retro ? DiffRetro : DiffCustom;
 
         public static string StatName(UeStat s) => OzUeLiveStats.Def(s).full;
         public static string StatShort(UeStat s) => OzUeLiveStats.Def(s).head;
@@ -137,8 +137,8 @@ namespace GarisKomando
             switch (set)
             {
                 case UeSet.GarisKomando: return d.gariskomando[id][i];
-                case UeSet.Classic: return d.shipped.zod.TryGetValue(id, out var z) ? z[i] : UeCell.Of(UeCellKind.NotInSet);
-                case UeSet.Retro: return d.shipped.wiki.TryGetValue(id, out var w) ? w[i] : UeCell.Of(UeCellKind.NotInSet);
+                case UeSet.Classic: return d.shipped.classic.TryGetValue(id, out var z) ? z[i] : UeCell.Of(UeCellKind.NotInSet);
+                case UeSet.Retro: return d.shipped.retro.TryGetValue(id, out var w) ? w[i] : UeCell.Of(UeCellKind.NotInSet);
             }
             if (stat == UeStat.Dps) return OzUeLiveStats.DpsCell(Cell(id, UeStat.Damage, set), Cell(id, UeStat.Reload, set), Cell(id, UeStat.Hit, set));
             var route = Route(id, stat, out _);
@@ -204,7 +204,7 @@ namespace GarisKomando
             else if (set == UeSet.Custom) value = (id, st) => d.custom.TryGetValue(id, out var a) ? a[(int)st] : double.NaN;
             else
             {
-                var src = set == UeSet.Classic ? d.shipped.zod : d.shipped.wiki;
+                var src = set == UeSet.Classic ? d.shipped.classic : d.shipped.retro;
                 value = (id, st) => src.TryGetValue(id, out var c) && c[(int)st].HasNumber ? c[(int)st].value : double.NaN;
             }
             return OzUeStatsApply.Make(d.settingsText, d.rules, d.gariskomando, value);
@@ -488,7 +488,7 @@ namespace GarisKomando
         }
 
         // ------------------------------------------------------------------ texts
-        /// <summary>The tooltip of one value (DESIGN_SPEC 6.4): what it is, the set's value, the source's own words, the difference.</summary>
+        /// <summary>The tooltip of one value (DESIGN_SPEC 6.4): what it is, the set's value, the preset notes, the difference.</summary>
         internal static string ValueTip(string id, UeStat st, UeSet set)
         {
             var def = OzUeLiveStats.Def(st);
@@ -503,7 +503,7 @@ namespace GarisKomando
             switch (c.kind)
             {
                 case UeCellKind.NotInSet: sb.Append('|').Append(Name(set)).Append(": this unit is not in this set (GarisKomando value is used in the playground)"); break;
-                case UeCellKind.NotListed: sb.Append('|').Append(Name(set)).Append(": not listed in this source (GarisKomando value is used in the playground)"); break;
+                case UeCellKind.NotListed: sb.Append('|').Append(Name(set)).Append(": not set (the playground uses the Garis Komando value)"); break;
                 case UeCellKind.NotApplicable: sb.Append("|Does not apply to this unit"); break;
                 case UeCellKind.NoRoll: sb.Append("|Shells and rockets have no hit roll: they fly to the aimed spot +-2 m"); break;
                 default: sb.Append('|').Append(Name(set)).Append(": ").Append(Text(st, c)).Append(def.unit.Length > 0 ? " " + def.unit : ""); break;
@@ -512,7 +512,7 @@ namespace GarisKomando
             var n = Note(id, st);
             if (n != null)
             {
-                if (set == UeSet.Retro && n.wiki != null) sb.Append("|Retro text: ").Append(n.wiki);
+                if (set == UeSet.Retro && n.retro != null) sb.Append("|Retro text: ").Append(n.retro);
                 if ((set == UeSet.GarisKomando || set == UeSet.Custom) && n.play != null) sb.Append("|GarisKomando in play: ").Append(n.play);
                 if (n.diff != null) sb.Append("|Difference: ").Append(n.diff);
             }

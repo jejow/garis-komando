@@ -14,7 +14,7 @@ namespace GarisKomando.EditorTools
     /// editor's Mono (the kit's kit_tools/harness). One line per fact, [Garis Komando V1.5 missile build time] PASS n/n; a fact with no sample is a
     /// FAIL. The check sets the rule's switch itself (on as View/ZGame.cs does at a level start, off as in 'Classic mode') and puts it back.
     ///  N  the numbers: off = the text's rows (howitzer 179 s, missile cannon 182 s); on = (179 x 14 + 5) / 10 = 251 s (the nearest whole
-    ///     second to 250.6), applied once a parse; the formula = x 1.4 rounded half up for every whole second 0..2000; the Zod hold and the
+    ///     second to 250.6), applied once a parse; the formula = x 1.4 rounded half up for every whole second 0..2000; the baseline hold and the
     ///     Classic parse read 182 s with the switch on; a text without the howitzer's build time leaves the missile cannon's own row
     ///  O  every other unit type's row (the howitzer, the gun, the gatling, the missile launcher by name), every other field of the missile
     ///     cannon, the global settings and the raw keys: the same off and on
@@ -23,11 +23,11 @@ namespace GarisKomando.EditorTools
     ///     MAYHEM (DV175) a missile cannon in 251 s x its own x 0.9; with the switch off the fort's missile cannon in 182 s x its own; the
     ///     cannon is stored; the production window's numbers (its BASE line and its total read the row through BuildTimeModified) = the
     ///     countdown the factory runs
-    ///  G  every modifier on top, written out (Zod's base x (1 - 0.5 z) x (1 + 1.25 (1 - hp/max)); DV175 x 0.9): flags 0 / 1/7 / 2/7 / 1/2 / 1,
+    ///  G  every modifier on top, written out (baseline base x (1 - 0.5 z) x (1 + 1.25 (1 - hp/max)); DV175 x 0.9): flags 0 / 1/7 / 2/7 / 1/2 / 1,
     ///     health 100 / 60 / 25 %, the player's and the computer's side on MAYHEM, the missile cannon and the howitzer, switch on and off:
     ///     bit for bit
     ///  D  off = before: the switch off leaves every row as the text has it (the rule not applied, its counter still); the factory's missile
-    ///     cannon takes Zod's 182 s (F); off Unity the harness compares a P build with a P + kit build field by field
+    ///     cannon takes baseline 182 s (F); off Unity the harness compares a P build with a P + kit build field by field
     ///  R  (full) the same real-tick run twice: the same ticks and events
     ///  U  (full, the editor only) the Unit editor's GarisKomando set shows 251 s on / 182 s off; its Classic set 182 s with the switch on
     ///  L  (full, the editor only) the battlefield screen's rules (OzLevelStats.RulesAsLevelStart) set the switch as the level start will
@@ -41,7 +41,7 @@ namespace GarisKomando.EditorTools
         /// <summary>Seconds as the production window shows them (UnitInfo.Mmss: m:ss, rounded up).</summary>
         public static string Mmss(double s) { int t = (int)Math.Ceiling(Math.Max(0, s)); return t / 60 + ":" + (t % 60).ToString("00", CultureInfo.InvariantCulture); }
 
-        public const int ZodHowitzer = 179, ZodMissile = 182, NewMissile = 251;
+        public const int BaseHowitzerSeconds = 179, BaseMissileSeconds = 182, NewMissile = 251;
         const string M = ZMissileBuildTime.Type, H = ZMissileBuildTime.Base;
         const double CpuScale = ZWorld.CpuBuildFasterScale;
         static readonly string[] Named = { "howitzer", "gun", "gatling", "missile_launcher" };
@@ -62,7 +62,7 @@ namespace GarisKomando.EditorTools
         static bool Same(object a, object b) => a is double x && b is double y ? BitConverter.DoubleToInt64Bits(x) == BitConverter.DoubleToInt64Bits(y) : Equals(a, b);
 
         /// <summary>base build time, written out here on its own: base x (1 - 0.5 z) x (1 + 1.25 (1 - hp/max)).</summary>
-        public static double Zod(int baseSeconds, double zone, int health, int maxHealth)
+        public static double BaseDuration(int baseSeconds, double zone, int health, int maxHealth)
         {
             double z = Math.Max(0, Math.Min(1, zone));
             double t = baseSeconds - baseSeconds * 0.5 * z;
@@ -88,17 +88,17 @@ namespace GarisKomando.EditorTools
             var on = Parse(settings, true); int a2 = ZMissileBuildTime.Applied;
             var h0 = off.Unit(H); var m0 = off.Unit(M); var h1 = on.Unit(H); var m1 = on.Unit(M);
             off.Raw.TryGetValue("unit." + M + ".build_time", out double rawM); off.Raw.TryGetValue("unit." + H + ".build_time", out double rawH);
-            Check(m0 != null && h0 != null && m0.build_time == ZodMissile && h0.build_time == ZodHowitzer && rawM == ZodMissile && rawH == ZodHowitzer && a1 == a0,
+            Check(m0 != null && h0 != null && m0.build_time == BaseMissileSeconds && h0.build_time == BaseHowitzerSeconds && rawM == BaseMissileSeconds && rawH == BaseHowitzerSeconds && a1 == a0,
                 $"N1 switch off ('Classic mode', headless): the missile cannon {m0?.build_time} s ({Mmss(m0?.build_time ?? 0)}), the howitzer {h0?.build_time} s ({Mmss(h0?.build_time ?? 0)}): the text's own rows "
                 + $"(unit.{M}.build_time={rawM}, unit.{H}.build_time={rawH}); not applied");
             int want = h1 != null ? (h1.build_time * 14 + 5) / 10 : -1;
-            Check(m1 != null && h1 != null && m1.build_time == want && m1.build_time == NewMissile && h1.build_time == ZodHowitzer && a2 == a1 + 1,
+            Check(m1 != null && h1 != null && m1.build_time == want && m1.build_time == NewMissile && h1.build_time == BaseHowitzerSeconds && a2 == a1 + 1,
                 $"N2 switch on (the game): the missile cannon {m1?.build_time} s ({Mmss(m1?.build_time ?? 0)}) = (the howitzer's {h1?.build_time} x 14 + 5) / 10 (exactly {F3((h1?.build_time ?? 0) * 1.4)} s; "
                 + $"whole seconds like every build_time row); the howitzer {h1?.build_time} s; applied once a parse");
             double ratio = m1.build_time / (double)h1.build_time;
             Check(Math.Abs(m1.build_time - h1.build_time * 1.4) <= 0.5 && Math.Abs(ratio - 1.4) < 0.5 / h1.build_time,
                 $"N3 {m1.build_time} / {h1.build_time} = x {ratio.ToString("0.0000", CultureInfo.InvariantCulture)} (+{((ratio - 1) * 100).ToString("0.0", CultureInfo.InvariantCulture)} %), the nearest whole second to x 1.4; "
-                + $"{m1.build_time - m0.build_time:+0;-0} s on Zod's {m0.build_time} s ({Mmss(m0.build_time)} -> {Mmss(m1.build_time)})");
+                + $"{m1.build_time - m0.build_time:+0;-0} s on Classic's {m0.build_time} s ({Mmss(m0.build_time)} -> {Mmss(m1.build_time)})");
             int bad = 0; string firstBad = null;
             for (int h = 0; h <= 2000; h++)
             {
@@ -111,14 +111,14 @@ namespace GarisKomando.EditorTools
             {
                 using (ZWorld.MissileTurretBuildTimeOff()) z1 = ZSettings.Parse(settings).Unit(M).build_time;
                 bool mid = ZWorld.MissileTurretBuildTimeDeviation;
-                z2 = ZMissileBuildTime.ParseZod(settings).Unit(M).build_time;
+                z2 = ZMissileBuildTime.ParseClassic(settings).Unit(M).build_time;
                 back = mid && ZWorld.MissileTurretBuildTimeDeviation;
             }
-            Check(z1 == ZodMissile && z2 == ZodMissile && back,
-                $"N5 with the switch on, the Zod hold (ZWorld.MissileTurretBuildTimeOff: the parity's Zod rows) and the Classic parse (ZMissileBuildTime.ParseZod: the Unit editor's Classic set) read Zod's {z1} / {z2} s; the switch is on again after each");
+            Check(z1 == BaseMissileSeconds && z2 == BaseMissileSeconds && back,
+                $"N5 with the switch on, the Classic hold (ZWorld.MissileTurretBuildTimeOff: the parity's Classic rows) and the Classic parse (ZMissileBuildTime.ParseClassic: the Unit editor's Classic set) read Classic's {z1} / {z2} s; the switch is on again after each");
             string noH = string.Join("\n", settings.Split('\n').Where(l => !l.Trim().StartsWith("unit." + H + ".build_time", StringComparison.Ordinal)));
             int a3 = ZMissileBuildTime.Applied; var nh = Parse(noH, true); int a4 = ZMissileBuildTime.Applied;
-            Check(nh.Unit(M).build_time == ZodMissile && nh.Unit(H).build_time == 0 && a4 == a3,
+            Check(nh.Unit(M).build_time == BaseMissileSeconds && nh.Unit(H).build_time == 0 && a4 == a3,
                 $"N6 a settings text without the howitzer's build time, switch on: the missile cannon keeps its own row ({nh.Unit(M).build_time} s), never 0 s; not applied");
         }
 
@@ -138,7 +138,7 @@ namespace GarisKomando.EditorTools
             Check(diff.Count == 0 && types >= 18,
                 $"O1 every other unit type's row the same off and on: {types} types ({string.Join(" ", off.Units.Keys.Where(k => k != M).OrderBy(k => k, StringComparer.Ordinal))}), {fields} fields{(diff.Count > 0 ? "; differ: " + string.Join(" ", diff.Take(12)) : "")}");
             var named = Named.Select(n => (n, a: off.Unit(n)?.build_time ?? -1, b: on.Unit(n)?.build_time ?? -2)).ToList();
-            Check(named.All(x => x.a == x.b && x.a > 0) && named[0].a == ZodHowitzer,
+            Check(named.All(x => x.a == x.b && x.a > 0) && named[0].a == BaseHowitzerSeconds,
                 "O2 the howitzer and three other cannons / vehicles, build time off / on: " + string.Join(", ", named.Select(x => $"{x.n} {x.a} / {x.b} s")));
             var m0 = off.Unit(M); var m1 = on.Unit(M);
             var other = UnitFields.Where(f => f.Name != "build_time").ToList();
@@ -146,7 +146,7 @@ namespace GarisKomando.EditorTools
             Check(od.Count == 0, $"O3 every other field of the missile cannon the same off and on ({other.Count}: health {m1.MaxHealth} HP, range {m1.attack_radius} px, damage {m1.Damage}, reload {F3(m1.attack_speed)} s){(od.Count > 0 ? "; differ: " + string.Join(" ", od) : "")}");
             var gd = GlobalFields.Where(f => !Same(f.GetValue(off), f.GetValue(on))).Select(f => f.Name).ToList();
             var rd = off.Raw.Keys.Union(on.Raw.Keys).Where(k => !(off.Raw.TryGetValue(k, out var x) && on.Raw.TryGetValue(k, out var y) && Same(x, y))).ToList();
-            Check(gd.Count == 0 && rd.Count == 0, $"O4 the global settings ({GlobalFields.Length} fields) and every raw key of the text ({off.Raw.Count}: the text stays Zod's) the same off and on{(gd.Count + rd.Count > 0 ? "; differ: " + string.Join(" ", gd.Concat(rd)) : "")}");
+            Check(gd.Count == 0 && rd.Count == 0, $"O4 the global settings ({GlobalFields.Length} fields) and every raw key of the text ({off.Raw.Count}: the text stays Classic's) the same off and on{(gd.Count + rd.Count > 0 ? "; differ: " + string.Join(" ", gd.Concat(rd)) : "")}");
         }
 
         // ------------------------------------------------------------------------------------------------ F, R: real ticks
@@ -193,7 +193,7 @@ namespace GarisKomando.EditorTools
                 j.started = w.StartBuilding(j.team, j.b, j.unit);
                 j.start = w.Time; j.binit = j.b.BInit; j.bfinal = j.b.BFinal; j.zone = j.b.ZoneOwnage; j.hp = j.b.Health; j.max = j.b.MaxHealth;
                 j.baseS = w.S.Unit(j.unit).build_time;
-                j.want = Zod(j.baseS, j.zone, j.hp, j.max) * (j.cpu ? CpuScale : 1.0);
+                j.want = BaseDuration(j.baseS, j.zone, j.hp, j.max) * (j.cpu ? CpuScale : 1.0);
                 j.wantTicks = TicksTo(j.start, j.bfinal);
                 j.window = j.b.BuildTimeModified(w.S.Unit(j.unit).build_time);                          // what UI/GarisKomandoProductionWindow.cs shows: its total and its BASE line's right side
                 j.windowBase = Mmss(w.S.Unit(j.unit).build_time);
@@ -229,7 +229,7 @@ namespace GarisKomando.EditorTools
                     bool exact = j.bfinal == j.binit + j.want;
                     bool ticks = j.ticks == j.wantTicks && j.ticks > 0;
                     bool window = j.window == j.bfinal - j.binit;                                     // the window's total = the factory's own countdown (both through BuildTimeModified)
-                    bool baseOk = j.unit == M ? j.baseS == (sw == "on" ? NewMissile : ZodMissile) : j.baseS == ZodHowitzer;
+                    bool baseOk = j.unit == M ? j.baseS == (sw == "on" ? NewMissile : BaseMissileSeconds) : j.baseS == BaseHowitzerSeconds;
                     Check(j.started && exact && ticks && j.stored && j.steady && window && baseOk,
                         $"F {sw}: {j.label}: base {j.baseS} s, flags {F3(j.zone)}, health {j.hp}/{j.max}{(j.cpu ? ", x 0.9" : "")}: the countdown {F3(j.bfinal - j.binit)} s = written out {F3(j.want)} s bit for bit {exact}; "
                         + $"done after {j.ticks} ticks (the game's rounding: {j.wantTicks}), {F3(j.elapsed)} s, the cannon stored {j.stored}; the production window: {j.windowBase} BASE, {Mmss(j.window)} in all");
@@ -238,10 +238,10 @@ namespace GarisKomando.EditorTools
             var cm = on.jobs.FirstOrDefault(j => j.cpu); var om = off.jobs.FirstOrDefault(j => j.unit == M);
             if (pm != null && ph != null && cm != null && om != null)
             {
-                double basePm = pm.want / Zod(1, pm.zone, pm.hp, pm.max), baseOm = om.want / Zod(1, om.zone, om.hp, om.max);
-                Check(pm.baseS == NewMissile && ph.baseS == ZodHowitzer && om.baseS == ZodMissile && Math.Abs(basePm - NewMissile) < 1e-9 && Math.Abs(baseOm - ZodMissile) < 1e-9
-                      && cm.ticks < pm.ticks && Math.Abs(cm.want - Zod(NewMissile, cm.zone, cm.hp, cm.max) * CpuScale) < 1e-9,
-                    $"F1 the same fort, the same flags and health: switch on {Mmss(pm.want)} ({pm.ticks} ticks), off {Mmss(om.want)} ({om.ticks} ticks) = {NewMissile} / {ZodMissile} of it; "
+                double basePm = pm.want / BaseDuration(1, pm.zone, pm.hp, pm.max), baseOm = om.want / BaseDuration(1, om.zone, om.hp, om.max);
+                Check(pm.baseS == NewMissile && ph.baseS == BaseHowitzerSeconds && om.baseS == BaseMissileSeconds && Math.Abs(basePm - NewMissile) < 1e-9 && Math.Abs(baseOm - BaseMissileSeconds) < 1e-9
+                      && cm.ticks < pm.ticks && Math.Abs(cm.want - BaseDuration(NewMissile, cm.zone, cm.hp, cm.max) * CpuScale) < 1e-9,
+                    $"F1 the same fort, the same flags and health: switch on {Mmss(pm.want)} ({pm.ticks} ticks), off {Mmss(om.want)} ({om.ticks} ticks) = {NewMissile} / {BaseMissileSeconds} of it; "
                     + $"the howitzer {Mmss(ph.want)} at its factory; the computer's missile cannon on MAYHEM {Mmss(cm.want)} ({cm.ticks} ticks: x 0.9 on top of the new time)");
             }
             else Check(false, "F1 a sample is missing (the player's missile cannon / howitzer, the computer's missile cannon, the switch-off one)");
@@ -272,7 +272,7 @@ namespace GarisKomando.EditorTools
                         foreach (double r in Hps)
                         {
                             int hp = Math.Max(1, (int)Math.Round(b.MaxHealth * r));
-                            double zod = Zod(bt, z, hp, b.MaxHealth);
+                            double zod = BaseDuration(bt, z, hp, b.MaxHealth);
                             Team owner = b.Owner; int hp0 = b.Health; double z0 = b.ZoneOwnage; string cu = b.CurUnit; bool bu = b.Building; double bi = b.BInit, bf = b.BFinal;
                             double p, c, s0;
                             try
@@ -283,13 +283,13 @@ namespace GarisKomando.EditorTools
                             }
                             finally { b.Owner = owner; b.Health = hp0; b.ZoneOwnage = z0; b.CurUnit = cu; b.Building = bu; b.BInit = bi; b.BFinal = bf; }
                             n++;
-                            int wantBase = unit == M ? (sw ? NewMissile : ZodMissile) : ZodHowitzer;
+                            int wantBase = unit == M ? (sw ? NewMissile : BaseMissileSeconds) : BaseHowitzerSeconds;
                             if (p == s0 + zod && c == s0 + zod * CpuScale && bt == wantBase) ok++;
                             else bad ??= $"{unit} flags {F3(z)} health {r}: {F3(p - s0)} / {F3(c - s0)} s, want {F3(zod)} / {F3(zod * CpuScale)}";
                             if (unit == M && z == 2.0 / 7 && r == 0.6) ex = $"missile cannon at 2/7 flags, 60 % health: the player {Mmss(p - s0)} ({F3(p - s0)} s), the computer {Mmss(c - s0)} ({F3(c - s0)} s)";
                         }
                 }
-                Check(n == 30 && ok == n, $"G {(sw ? "on" : "off")}: every modifier on top of the base time (flags x 5, health x 3, the player's side and the computer's x 0.9 on MAYHEM; the missile cannon {(sw ? NewMissile : ZodMissile)} s, the howitzer {ZodHowitzer} s): "
+                Check(n == 30 && ok == n, $"G {(sw ? "on" : "off")}: every modifier on top of the base time (flags x 5, health x 3, the player's side and the computer's x 0.9 on MAYHEM; the missile cannon {(sw ? NewMissile : BaseMissileSeconds)} s, the howitzer {BaseHowitzerSeconds} s): "
                                          + $"{ok}/{n} bit for bit; {ex}{(bad != null ? "; WRONG: " + bad : "")}");
             }
         }
@@ -307,7 +307,7 @@ namespace GarisKomando.EditorTools
                 n++;
                 if (kv.Value.build_time != (int)raw) rows.Add($"{kv.Key} {kv.Value.build_time} / {raw}");
             }
-            Check(rows.Count == 0 && n >= 19 && a1 == a0 && off.Unit(M).build_time == ZodMissile,
+            Check(rows.Count == 0 && n >= 19 && a1 == a0 && off.Unit(M).build_time == BaseMissileSeconds,
                 $"D1 switch off: the build time of every unit with a row in the text = the text's ({n} units, the missile cannon {off.Unit(M).build_time} s); the rule not applied (its counter {a0} -> {a1}){(rows.Count > 0 ? "; differ: " + string.Join(", ", rows) : "")}");
             ZSettings held; using (Rule(true)) using (ZWorld.MissileTurretBuildTimeOff()) held = ZSettings.Parse(settings);
             var diff = new List<string>();
@@ -323,16 +323,16 @@ namespace GarisKomando.EditorTools
             double b1, b0;
             using (Rule(true)) b1 = OzUeLiveStats.Table(ZSettings.Parse(settings), rules)[M][(int)UeStat.Build].value;
             using (Rule(false)) b0 = OzUeLiveStats.Table(ZSettings.Parse(settings), rules)[M][(int)UeStat.Build].value;
-            Check(b1 == NewMissile && b0 == ZodMissile, $"U1 the Unit editor's GarisKomando set (the missile cannon's card, BUILD): on {b1} s, off ('Classic mode') {b0} s");
+            Check(b1 == NewMissile && b0 == BaseMissileSeconds, $"U1 the Unit editor's GarisKomando set (the missile cannon's card, BUILD): on {b1} s, off ('Classic mode') {b0} s");
             var js = UnityEngine.Resources.Load<UnityEngine.TextAsset>(OzUeSetData.ResourcePath);
             if (js == null) { Info("U2 the stats sets file (" + OzUeSetData.ResourcePath + ") is missing: its Classic set not checked"); return; }
             using (Rule(true))
             {
                 var sets = OzUeSetData.Parse(js.text);
-                bool has = sets.zod.TryGetValue(M, out var z) && z[(int)UeStat.Build].HasNumber;
+                bool has = sets.classic.TryGetValue(M, out var z) && z[(int)UeStat.Build].HasNumber;
                 if (!has) { Info("U2 the Classic set has no build time for the missile cannon: nothing to compare"); return; }
                 double zb = z[(int)UeStat.Build].value;
-                Check(sets.error == null && zb == ZodMissile && ZWorld.MissileTurretBuildTimeDeviation, $"U2 its Classic set with the switch on: the missile cannon {zb} s (Zod's){(sets.error != null ? "; " + sets.error : "")}");
+                Check(sets.error == null && zb == BaseMissileSeconds && ZWorld.MissileTurretBuildTimeDeviation, $"U2 its Classic set with the switch on: the missile cannon {zb} s (Classic's){(sets.error != null ? "; " + sets.error : "")}");
             }
         }
 
@@ -341,12 +341,12 @@ namespace GarisKomando.EditorTools
             bool was = ZWorld.MissileTurretBuildTimeDeviation, mh = ZWorld.MechHpDeviation, gb = ZWorld.GatlingBuffDeviation;
             try
             {
-                bool zodExact = UnityEngine.PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) != 0;                  // read only
+                bool classicExact = UnityEngine.PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) != 0;                  // read only
                 ZWorld.MissileTurretBuildTimeDeviation = false;                                            // a fresh session: no level has set the switch yet
                 OzLevelStats.RulesAsLevelStart();
                 bool on = ZWorld.MissileTurretBuildTimeDeviation;
-                Check(on == !zodExact && on == ZWorld.GatlingBuffDeviation,
-                    $"L1 the battlefield screen's rules (OzLevelStats.RulesAsLevelStart) in a fresh session: the missile cannon's switch {(on ? "on" : "off")} as the level start sets it ('Classic mode' {(zodExact ? "on" : "off")}), as DV170's gatling switch");
+                Check(on == !classicExact && on == ZWorld.GatlingBuffDeviation,
+                    $"L1 the battlefield screen's rules (OzLevelStats.RulesAsLevelStart) in a fresh session: the missile cannon's switch {(on ? "on" : "off")} as the level start sets it ('Classic mode' {(classicExact ? "on" : "off")}), as DV170's gatling switch");
             }
             finally { ZWorld.MissileTurretBuildTimeDeviation = was; ZWorld.MechHpDeviation = mh; ZWorld.GatlingBuffDeviation = gb; }
         }

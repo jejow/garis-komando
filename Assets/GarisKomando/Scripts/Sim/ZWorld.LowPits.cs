@@ -3,7 +3,7 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// <para>Zod: no line of sight at all (range + destroyable barriers). DV23 (Sim/ZSight.cs) made every Impassable tile a wall
+    /// <para>the baseline: no line of sight at all (range + destroyable barriers). DV23 (Sim/ZSight.cs) made every Impassable tile a wall
     /// for direct fire and for the units' eyes, except level 7's lava (DV152). DV205: the impassable tiles that are LOWER ground (a pit, a ravine,
     /// a gorge's rim and walls, a moat and its parapet, a hole under the water line) are no wall for sight: direct fire, auto-targeting, agro,
     /// the attack planner's shot spots and the view's aim all see and shoot across them. Cliffs, raised rock, mountains, city blocks and the ring
@@ -16,7 +16,7 @@ namespace GarisKomando.Sim
     /// is DV152's); level 16: the two long gorges, the zone 9 ravine by the west gun, the north-east lake bed and the swamp holes. A map not in the table (a Custom level, the
     /// Unit editor) has none. Data only: no float, no random draw, no frame time; the same on every machine.</para>
     /// <para>Switch <see cref="LowPitsDeviation"/>: View/ZGame.cs turns it on at every level start, off in 'Classic mode' as DV152;
-    /// static default off, so headless worlds, the parity report's Zod rows and probes and every older counted check keep DV23 as it was.
+    /// static default off, so headless worlds, the parity report's the baseline rows and probes and every older counted check keep DV23 as it was.
     /// Read once, when the world builds its sight grid (ZWorld.Sight). Parity row: Editor/GarisKomandoParity.V15LowPits.cs, counted check
     /// Editor/OzV15LowPitsCount.cs (menu GarisKomando/Checks/V1.5/Low pits never block sight (no Play)).</para>
     /// </summary>
@@ -25,7 +25,7 @@ namespace GarisKomando.Sim
         /// <summary>DV205 on: the low impassable tiles of <see cref="LowPitData"/> are no wall for sight (DV23). Off = DV23 as before (every
         /// Impassable tile but lava blocks).</summary>
         public static bool LowPitsDeviation = false;
-        /// <summary>Holds DV205 off (the parity report's Zod rows and probes), puts the value back on Dispose.</summary>
+        /// <summary>Holds DV205 off (the parity report's the baseline rows and probes), puts the value back on Dispose.</summary>
         public static IDisposable LowPitsOff() => new LowPitsHold(false);
         /// <summary>Holds DV205 on (its counted check), puts the value back on Dispose.</summary>
         public static IDisposable LowPitsOn() => new LowPitsHold(true);

@@ -6,7 +6,7 @@ namespace GarisKomando.Sim
     /// GarisKomando 1.5 deviation DV188 "the ram polish" (kit ram_polish, on top of DV182 the Mammoth ram, DV183 the Bizon crush, DV185 the ram duel,
     /// <list type="bullet">
     /// <item>FIRE (both big tanks): from the start of a ram / crush until its target is dead the big tank never fires at THAT target (its gun,
-    /// its second barrel, its hatch driver): the target is dropped at once and the next valid enemy in range is engaged in the same tick (Zod's
+    /// its second barrel, its hatch driver): the target is dropped at once and the next valid enemy in range is engaged in the same tick (the baseline's
     /// own passive pick, the ram target left out); none = it holds its fire. A shell already in flight lands as it was fired.</item>
     /// <item>THE DOOMED (both): a vehicle whose fate is sealed (rammed / crushed) attacks nothing any more (CanAttackObject false for every
     /// target) on top of DV182's hold, which already skips its whole fire step.</item>

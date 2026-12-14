@@ -9,7 +9,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// fort and factory doors. Each door gets a small patch (about 2-4 m) of soft robot boot prints and a few scuffs in front of its
-    /// DRAWN door (FactoryView.DoorOnGround; Zod's footprint edge if a building has no rig), walking out along Zod's creation point ->
+    /// DRAWN door (FactoryView.DoorOnGround; baseline footprint edge if a building has no rig), walking out along baseline creation point ->
     /// exit, densest at the threshold and fading into the ground. Never long lines or paths between buildings (WL1: BasePropDecor
     /// stays off), never on water or roads (the baseline tile classes), hidden under the building itself by the depth test, faint on hard
     /// ground (TrackSurface.MarkStrength). Drawn with TrackMarks' own GarisKomando/TrackMark
@@ -58,7 +58,7 @@ namespace GarisKomando
             // the world's buildings and TrackMarks' rendered terrain heights (rasterised at its Start): wait up to 8 s
             float t0 = Time.realtimeSinceStartup;
             while (!(ZGame.I && ZGame.I.World != null && TrackMarks.Active && TrackMarks.I.Surface != null) && Time.realtimeSinceStartup - t0 < 8f) yield return null;
-            // the factory / fort rigs (FactoryView: the drawn door); a level without rigs falls back to Zod's footprint edge
+            // the factory / fort rigs (FactoryView: the drawn door); a level without rigs falls back to baseline footprint edge
             while (FindObjectsByType<FactoryView>(FindObjectsSortMode.None).Length == 0 && Time.realtimeSinceStartup - t0 < 8f) yield return null;
             yield return null;
             try { Build(); }
@@ -84,7 +84,7 @@ namespace GarisKomando
                 if ((e - a).sqrMagnitude < 0.01f) continue;
                 var dir = (e - a).normalized;
                 var door = Threshold(W, a, e, dir); float width = 2.4f;
-                // the DRAWN door (the model is smaller than Zod's footprint: its door sits up to ~2 m inside the footprint edge)
+                // the DRAWN door (the model is smaller than the baseline footprint: its door sits up to ~2 m inside the footprint edge)
                 if (rigs.TryGetValue(b.Id, out var rig) && rig.DoorOnGround(out var dc, out var dd, out float dwid))
                 { door = new Vector2(dc.x, dc.z); dir = new Vector2(dd.x, dd.z).normalized; width = Mathf.Clamp(dwid, 1.2f, 5f); drawn++; }
                 Doors.Add(new Vector3(door.x, 0f, door.y)); DoorDirs.Add(new Vector3(dir.x, 0f, dir.y));
@@ -110,7 +110,7 @@ namespace GarisKomando
             return p;
         }
 
-        /// <summary>Road or water (Zod's tile classes): no wear there. Under the building itself the prints are hidden by the
+        /// <summary>Road or water (baseline tile classes): no wear there. Under the building itself the prints are hidden by the
         /// camera depth test (a print only draws where the ground is the nearest surface).</summary>
         static bool Blocked(ZWorld W, Vector2 p)
         {

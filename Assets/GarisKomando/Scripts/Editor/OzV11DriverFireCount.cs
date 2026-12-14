@@ -130,7 +130,7 @@ namespace GarisKomando.EditorTools
             double pop = ZWorld.CraneGunPopSeconds;
 
             // ---------------------------------------------------------------- part 1: every driver type in every tank
-            sb.AppendLine($"Part 1, the driver's own weapon: {runs} fights of {FightSeconds:0} s per tank and driver type against a grunt squad 100 px away (the hatch opens 4 times in 5, Zod's roll).");
+            sb.AppendLine($"Part 1, the driver's own weapon: {runs} fights of {FightSeconds:0} s per tank and driver type against a grunt squad 100 px away (the hatch opens 4 times in 5, Classic's roll).");
             sb.AppendLine("tank | driver | rule | fights with the hatch open | of those with driver shots | driver shots | hits | points per hit | seconds between shots | first shot after the hatch opened | points per second while the hatch is open | shots with the hatch shut");
             var perDriver = new Dictionary<string, Tally>(); var offShots = new Dictionary<string, int>();
             var balance = new List<string>(); var gunDps = new Dictionary<string, double>();

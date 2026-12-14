@@ -6,7 +6,7 @@ namespace GarisKomando.Sim
     /// GarisKomando deviation DV208 "the reach to a fort tower gun is measured to where its tower is drawn" (1.5 kit tower_reach_dv208; owner R3.39,
     /// 13 Nov 2026: a red medium tank drives at the blue fort's missile tower and "does not shoot and keeps going and then even shoots the sniper
     /// on top of blue fort which is further"; his choice:
-    /// <para>Cause (kit README, proof/scene_forts.txt): Zod keeps a fort's tower guns on its four turret spots, fort-local px (16,0) (112,0)
+    /// <para>Cause (kit README, proof/scene_forts.txt): the baseline keeps a fort's tower guns on its four turret spots, fort-local px (16,0) (112,0)
     /// (16,48) (112,48) , all four in the north part of the fort's rectangle. The view (View/TowerMounts.cs, crews_v1 /
     /// howitzer_towers_v1) draws each one on a corner tower of the fort model, on the pad of that corner: measured on all ten forts of the five
     /// level scenes, the drawn gun stands 56 px east / west and 27-30 px (north row) or 74-77 px (south row) SOUTH of its rule spot, the same
@@ -36,8 +36,8 @@ namespace GarisKomando.Sim
     /// line-of-sight test (the gun's own fort never blocks a line to it, ZSight.ExemptOf), the walking plans' spots (they stop the moment
     /// WithinAttackRadius says yes), the view and its range rings, any other target. Whole pixels, integer square roots, no random draw, no
     /// event; the drawn point is worked out once per gun from its fort (type, place, size) and kept.</para>
-    /// <para>Switch <see cref="ZWorld.TowerDrawnReachDeviation"/>: View/ZGame.cs turns it on at every start, off in 'Classic mode' (Zod has
-    /// no drawn tower); static default off, so headless worlds, the parity's Zod rows and every older counted check keep the rules as they
+    /// <para>Switch <see cref="ZWorld.TowerDrawnReachDeviation"/>: View/ZGame.cs turns it on at every start, off in 'Classic mode' (baseline has
+    /// no drawn tower); static default off, so headless worlds, the parity's the baseline rows and every older counted check keep the rules as they
     /// were. Off = P before this kit, tick for tick.</para>
     /// </summary>
     public partial class ZObject

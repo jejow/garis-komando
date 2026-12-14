@@ -137,7 +137,7 @@ namespace GarisKomando.EditorTools
                 ZWorld.SnipeDeviation = gariskomando; ZWorld.DuelDeviation = false;
                 sb.AppendLine($"[Garis Komando] driver snipe count, {(gariskomando ? "GarisKomando rules (SnipeDeviation on)" : "Classic mode (SnipeDeviation off)")}");
                 sb.AppendLine($"share: {ShareSeeds} x {ShareSeconds:0} s, target cannot die, a tank's lid held open | fights: {fights} per pair (seeds {seedBase + 1}-{seedBase + fights}), all mortal, cap {FightCap:0} s, lid by the rule");
-                sb.AppendLine("attacker -> target | hits | driver hits | share | Zod chance | chance in use | HP per driver hit | fights: driver sniped | per 40 | wanted per 40 | hull first | attackers lost | no result | mean s to the snipe | of the lost: own driver sniped");
+                sb.AppendLine("attacker -> target | hits | driver hits | share | Classic chance | chance in use | HP per driver hit | fights: driver sniped | per 40 | wanted per 40 | hull first | attackers lost | no result | mean s to the snipe | of the lost: own driver sniped");
                 var zodWorld = NewWorld(1);
                 foreach (var (attacker, target) in Pairs)
                 {

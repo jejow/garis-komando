@@ -8,7 +8,7 @@ namespace GarisKomando
     /// <summary>
     /// that are on forts. the projectlies either fly to tower floor on ground or they fly up to sky and then down.. they should be attacking
     /// View only: the rules are untouched.
-    /// <para>Cause: the rules aim every shell, rocket and grenade at a point of the map (ZMissile x, y: the target's centre + Zod's lead and
+    /// <para>Cause: the rules aim every shell, rocket and grenade at a point of the map (ZMissile x, y: the target's centre + baseline lead and
     /// scatter), and CombatView draws it to that point ON THE TERRAIN (PxGround). A fort tower gun is drawn on its tower top (TowerMounts:
     /// about 9 m up and up to 3.7 m from its sim footprint), so the drawn round flew to the ground inside the fort / at the tower's foot, and
     /// the arcing ones (shells with a drop, rockets, grenades) climbed and fell onto that ground point; the blast was drawn there too. A
@@ -17,7 +17,7 @@ namespace GarisKomando
     /// same calls, so every weapon gets it (CombatView MissileFired / MissileExploded / DrawShot misses, UnitAim and RobotWeaponPose through
     /// OzShuttleAim.AirAim, the salvo extras through OzShuttleAim.SalvoEndY).</para>
     /// <para>The rule: the rules' aim point's offset from the gun's own sim centre (lead + scatter), halved and at most <see cref="SpreadM"/>,
-    /// is carried over to the drawn gun's middle (<see cref="Middle"/>): every round at a standing tower gun bursts inside Zod's blast radius
+    /// is carried over to the drawn gun's middle (<see cref="Middle"/>): every round at a standing tower gun bursts inside baseline blast radius
     /// of it (scatter +-16 px = +-2 m against a 40-50 px radius), so every round is drawn ending on or at the gun. A missed bullet / bolt
     /// passes the gun <see cref="MissNear"/> .. <see cref="MissFar"/> m from its middle and flies on into the sky (OzShuttleAim.MissPast;
     /// IsSkyMiss: no puff in mid-air). Salvo extras burst on the fort's top under them, else in the air beside the gun.</para>

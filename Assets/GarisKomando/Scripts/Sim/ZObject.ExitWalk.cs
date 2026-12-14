@@ -6,7 +6,7 @@ namespace GarisKomando.Sim
     /// <summary>
     /// GarisKomando deviation DV132 "out of the carrier first" (on top of DV118, the shuttle, and DV15, the APC's passengers). The rules let a squad
     /// out of the shuttle or an APC in one tick and stand each robot on its spot at once (the shuttle: its back slot behind the ramp; the APC:
-    /// Zod's eject spot); the view then walks each figure out to its robot: up from the bench, along the aisle, through the doorway, down the
+    /// the baseline's eject spot); the view then walks each figure out to its robot: up from the bench, along the aisle, through the doorway, down the
     /// ramp and on to its spot (the shuttle: ZWorld.ShuttleRampOutSec to the ramp foot at the rules' moment, then the walk to the slot; the APC:
     /// the rear ramp drops, the file leaves 0.55 s apart, a 3.2 s walk each). Before this rule each robot fought from its spot at once (shots,
     /// rockets, grenades, walking off, being shot at), and the view squeezed the rest of the walk into 0.2 s the moment its robot fired, was
@@ -19,8 +19,8 @@ namespace GarisKomando.Sim
     /// While it is getting out it takes no step and fires nothing (no shot, rocket, grenade or zap; it engages nobody); its orders, also an
     /// order the player gives meanwhile, wait and start from its spot at that moment (a fresh start of the same waypoint, as after a stun, so
     /// the waiting never counts as stuck); and no enemy can pick it as a target (it is still in the bay or on the ramp; DV171's driver on the
-    /// hull is the one exception, below). A blast landing next to it still hurts it (splash goes by area). Zod's own crew exits (EJECT from a
-    /// gun; from an APC while DV15 is off) are unchanged: those robots act at once, as in Zod. 1.4 DV171 (EXIT DRIVER, Sim/ZObject.VehicleExit.cs):
+    /// hull is the one exception, below). A blast landing next to it still hurts it (splash goes by area). the baseline's own crew exits (EJECT from a
+    /// gun; from an APC while DV15 is off) are unchanged: those robots act at once, under Classic rules. 1.4 DV171 (EXIT DRIVER, Sim/ZObject.VehicleExit.cs):
     /// the driver let out of a light, medium or heavy tank or the mech is held too, for his vehicle's fixed jump-off time (to the touch of his
     /// feet, vehicle_exit_jump; ZObject.DriverOutHoldTicks), and free at once when that hull is destroyed; he is a target all the same
     /// Deterministic: sim time and the rules' foot schedule only, no rand() draw. Switch: <see cref="ZWorld.ExitWalkHoldOn"/> (on; off = as
@@ -52,7 +52,7 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        /// <summary>Out: its orders start from where it stands (Zod's new-waypoint path, as at the end of a stun), the stuck clocks restart.</summary>
+        /// <summary>Out: its orders start from where it stands (the baseline's new-waypoint path, as at the end of a stun), the stuck clocks restart.</summary>
         void ExitWalkEnd()
         {
             ExitOutAt = -1;

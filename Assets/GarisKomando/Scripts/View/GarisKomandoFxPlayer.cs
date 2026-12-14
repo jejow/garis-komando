@@ -565,7 +565,7 @@ namespace GarisKomando
         /// <summary>The walkable surface under p (terrain / river bed or a bridge deck; the cached 0.5 m grid).</summary>
         public float GroundAt(Vector3 p) => Ground(p.x, p.z);
 
-        /// <summary>Zod tile class at a world point (ZGame.WorldToPx, ZMapData.ClassAt; tile = 16 px).</summary>
+        /// <summary>Baseline tile class at a world point (ZGame.WorldToPx, ZMapData.ClassAt; tile = 16 px).</summary>
         public static ZClass ClassAt(Vector3 p)
         {
             var g = ZGame.I; if (g == null || g.World == null || g.World.Map == null) return ZClass.Ground;
@@ -640,7 +640,7 @@ namespace GarisKomando
         // ------------------------------------------------------------------------------------------------ explosions
         /// <summary>
         /// scorch, camera impact) + the LEG layers M12 lacks (additive glow clouds, glow sparks, fire clouds, outer / echo rings,
-        /// point light). radiusM = the Zod splash radius in metres (r_px / 8); 0 = from the kind's M12 strength.</summary>
+        /// point light). radiusM = the baseline splash radius in metres (r_px / 8); 0 = from the kind's M12 strength.</summary>
         public void Blast(Vector3 at, float radiusM, FxBlastKind kind = FxBlastKind.Missile, int id = -1, float legacyStrength = 1f)
         {
             float s = GarisKomandoFxCatalog.StrengthOf(kind, radiusM, legacyStrength);
@@ -964,7 +964,7 @@ namespace GarisKomando
             EmitP(ch, new Vector3(at.x, at.y + lift, at.z), Vector3.zero, life, 2f * GarisKomandoFxCatalog.RippleScale * s, waterTint, Mathf.Lerp(1f, CalmRingNightAlpha, night));
         }
 
-        /// <summary>Distance (m) from p to the nearest tile that is not water, searched up to `upTo` m (2 m Zod tiles).</summary>
+        /// <summary>Distance (m) from p to the nearest tile that is not water, searched up to `upTo` m (2 m baseline tiles).</summary>
         static float WaterClearance(Vector3 p, float upTo)
         {
             var g = ZGame.I; if (g == null || g.World == null || g.World.Map == null) return upTo;
@@ -1259,7 +1259,7 @@ namespace GarisKomando
             if (OzAirShots.On) OnAirLaunch(p, to);                                                     // K337: bound to its round at the flying shuttle (GarisKomandoFxPlayer.AirShots.cs)
         }
 
-        /// <summary>Real seconds a projectile flies: the sim's missile delay (Zod distance / attack_missile_speed, in sim seconds)
+        /// <summary>Real seconds a projectile flies: the sim's missile delay (baseline distance / attack_missile_speed, in sim seconds)
         /// divided by the game speed, so the body lands exactly on the sim's blast at any speed.</summary>
         public static float RealFlight(float simDelay, float gameSpeed) => Mathf.Max(0.05f, simDelay / Mathf.Max(0.05f, gameSpeed));
 

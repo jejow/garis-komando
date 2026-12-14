@@ -408,7 +408,7 @@ namespace GarisKomando.EditorTools
             Action<ZWorld, ZObject, List<ZObject>> mixed = (w, j, r) => r.Add(w.CreateObject("robot", "tough", Cx + 50 - 8, Cy + 32 - 8, Team.Blue));
             sb.AppendLine($"I. fair chances (the robot it drives at fights back), {n} seeds a row, player jeep: a Laser / a hero snipes the driver of a jeep that drives at him from {ZWorld.ChargeSnipePx} px " +
                           $"with {ZWorld.ChargeSnipeLaser:0.00} / {ZWorld.ChargeSnipeHero:0.00} a hit; a Tough stands his ground: he lets it come within {ZWorld.ChargeToughHoldPx}-{ZWorld.ChargeToughHoldPx + ZWorld.ChargeToughHoldSpreadPx} px (drawn once), " +
-                          $"fires at once, aimed from where it will be ({ZWorld.ChargeRocketScatter:0.00} of Zod's scatter kept), his next rocket {ZWorld.ChargeToughReload:0.00} s later");
+                          $"fires at once, aimed from where it will be ({ZWorld.ChargeRocketScatter:0.00} of Classic's scatter kept), his next rocket {ZWorld.ChargeToughReload:0.00} s later");
             var verdicts = new List<string>();
             bool fairOk = true;
             foreach (var (label, type, count) in new[] { ("1 Laser", "laser", 1), ("the hero pair", "hero", 2) })
@@ -426,7 +426,7 @@ namespace GarisKomando.EditorTools
             int snFresh = vFresh.f.Count(x => x.sniped), snVet = vVet.f.Count(x => x.sniped);
             bool vetOk = snVet * 2 <= snFresh && vVet.Wins > vFresh.Wins;
             sb.AppendLine($"   a VETERAN jeep crew (DV12, buttoned up x{ZWorld.VeteranSnipeFactor:0.00}) at 1 Laser, {FarPx} px: wins {vVet.Wins}/{n}, the driver sniped in {snVet} (a fresh crew: wins {vFresh.Wins}/{n}, sniped in {snFresh})");
-            // the Tough: the miss of Zod's aim and of the rule's at a jeep driving at him, how many rockets he gets off, what a rocket takes
+            // the Tough: the miss of the baseline aim and of the rule's at a jeep driving at him, how many rockets he gets off, what a rocket takes
             bool lead0 = ZWorld.ChargeRocketLead; double sc0 = ZWorld.ChargeRocketScatter;
             Row zod;
             try { ZWorld.ChargeRocketLead = false; ZWorld.ChargeRocketScatter = 1.0; zod = R("tough", 1, FarPx, true); }
@@ -434,7 +434,7 @@ namespace GarisKomando.EditorTools
             var rule = R("tough", 1, FarPx, true);
             int zodRockets = zod.f.Sum(x => x.rockets), ruleRockets = rule.f.Sum(x => x.rockets);
             double zodMiss = zodRockets > 0 ? zod.f.Sum(x => x.rocketMiss) / zodRockets : -1, ruleMiss = ruleRockets > 0 ? rule.f.Sum(x => x.rocketMiss) / ruleRockets : -1;
-            sb.AppendLine($"   a Tough's rocket at a jeep driving at him ({FarPx} px): Zod's aim bursts {zodMiss:0.0} px from its centre on average ({zodRockets} rockets), the rule's {ruleMiss:0.0} px ({ruleRockets} rockets)");
+            sb.AppendLine($"   a Tough's rocket at a jeep driving at him ({FarPx} px): Classic's aim bursts {zodMiss:0.0} px from its centre on average ({zodRockets} rockets), the rule's {ruleMiss:0.0} px ({ruleRockets} rockets)");
             bool rocketOk = ruleMiss >= 0 && zodMiss > 0 && ruleMiss <= zodMiss * 0.6;
             // he stands his ground (lets it come within the drawn distance, fires at once, the next rocket after ChargeToughReload s): the
             // jeep's chances at every start distance (one rocket cannot destroy the jeep, his second one does)

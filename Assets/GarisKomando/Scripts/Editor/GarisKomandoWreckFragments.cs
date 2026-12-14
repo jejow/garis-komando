@@ -57,7 +57,7 @@ namespace GarisKomando.EditorTools
         static bool UnderTurret(Transform t, Transform root)
         {
             for (var p = t; p && p != root; p = p.parent)
-                if (p.name.Contains("TurretYaw") || p.name == "MechWaistYaw") return true;                  // flies on its own (Zod turret toss)
+                if (p.name.Contains("TurretYaw") || p.name == "MechWaistYaw") return true;                  // flies on its own (baseline turret toss)
             return false;
         }
 

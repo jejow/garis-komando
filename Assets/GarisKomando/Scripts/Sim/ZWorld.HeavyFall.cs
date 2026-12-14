@@ -33,10 +33,10 @@ namespace GarisKomando.Sim
     }
 
     /// <summary>
-    /// GarisKomando deviation DV124 "a big faller fells the tree it comes down on" (version 1.1 item 360). Zod has no trees in its rules; the
+    /// GarisKomando deviation DV124 "a big faller fells the tree it comes down on" (version 1.1 item 360). The baseline has no trees in its rules; the
     /// trees of the rules are GarisKomando's (DV88: level 16's tree tiles; DV67: level 2's palms and cacti; and base own map-object cacti of
     /// level 2). Three things come down big, and the rules know where and when each one lands:
-    ///  * a TURRET blown off a dead tank (light / medium / heavy) or gun (gun / howitzer / missile cannon / gatling): Zod's turret
+    ///  * a TURRET blown off a dead tank (light / medium / heavy) or gun (gun / howitzer / missile cannon / gatling): the baseline's turret
     ///    missile (DeathDebris) is where and when the view lands it. At its blast every standing tree whose drawn
     ///    trunk lies within <see cref="TurretCoverM"/> of that point is destroyed (the turret lies on it). When the view moves turrets off
     ///    the rocks (<see cref="HeavyTurretRockClearM"/> above 0), a turret coming down that near a rock fells nothing (the view may land
@@ -51,7 +51,7 @@ namespace GarisKomando.Sim
     ///    the view draws it.
     /// A tree is destroyed by the rules' own death path (health 0, UpdateObjectHealth: the Death event with the faller as the attacker,
     /// KillAt, the tile opens as it does for any destroyed tree). The drawn trunks are known exactly (ZHeavyFallData, read from the
-    /// scenes and the placement). No random draw of Zod's stream is used; the fort's own toss numbers come from the same seeded
+    /// scenes and the placement). No random draw of the baseline's stream is used; the fort's own toss numbers come from the same seeded
     /// generator the view uses. Nothing changes in a match where no big faller comes down on a tree. Static switch like the other
     /// deviations (ZGame: off in 'Classic mode'); off = no record, no tree destroyed, exactly as before.
     /// </summary>

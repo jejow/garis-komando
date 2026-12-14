@@ -37,6 +37,11 @@ namespace GarisKomando
         {
             if (booted) return;
             booted = true;
+            // Import an older profile once. A saved value for the current key always takes priority.
+            const string previousKey = "oz_zod_exact";
+            const string rulesKey = global::GarisKomando.Sim.ZConst.ClassicRulesKey;
+            if (!PlayerPrefs.HasKey(rulesKey) && PlayerPrefs.HasKey(previousKey))
+                PlayerPrefs.SetInt(rulesKey, PlayerPrefs.GetInt(previousKey, 0));
             foreach (var a in Environment.GetCommandLineArgs()) if (!global::GarisKomando.OzRelease.IsRelease && a.Equals("-take", StringComparison.OrdinalIgnoreCase)) TakeArg = true;
             if (!TakeArg) TakeRestore("next start");
             if (!Application.isEditor && !TakeArg) RepairOnce();
@@ -261,7 +266,7 @@ namespace GarisKomando
             else Debug.Log($"[Garis Komando Display] resolution {ResolutionWord} saved (applied in the Windows build)");
         }
 
-        /// <summary>1.5 issue 8 (GitHub, 10 Nov, Linux, Fedora 45 KDE: "Clicking the resolution button switched between resolutions
+        /// <summary>1.5 issue 8 (Linux, Fedora 45 KDE: "Clicking the resolution button switched between resolutions
         /// randomly"). The row's mouse buttons set the way, never the place of the click: dir above 0 (a left click) = one size
         /// larger, dir under 0 (a right click, or Shift + click) = one size smaller; past NATIVE (the largest) comes the smallest and
         /// the other way round. CAUSE of the "random" steps (1.0 to 1.4, every platform): a click on the left half of the value
@@ -350,9 +355,9 @@ namespace GarisKomando
             var r = Screen.currentResolution; return new Vector2Int(Mathf.Max(640, r.width), Mathf.Max(480, r.height));
         }
 
-        // ------------------------------------------------------------------ item 37: the RESOLUTION row on Linux (GitHub issue 2)
+        // ------------------------------------------------------------------ item 37: the RESOLUTION row on Linux
         /// <summary>
-        /// item 37 (GitHub issue 2, Fedora 44 / X11, one 3840x2160 screen at 120 Hz): "The resolution option does not allow me to
+        /// item 37 (Fedora 44 / X11, one 3840x2160 screen at 120 Hz): "The resolution option does not allow me to
         /// actually select the resolution but instead scrolls in to some arbitrary direction when I click on it, I can't even get it
         /// back to the 4k resolution anymore and it sometimes gets stuck on the lower end".
         /// CAUSE: for a fullscreen size below the desktop the Linux player switches the SCREEN to a real video mode (its windowing

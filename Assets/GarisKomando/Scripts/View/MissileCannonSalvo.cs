@@ -5,7 +5,7 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// Zod: one missile per shot (damage, radius, speed kept).
+    /// Baseline: one missile per shot (damage, radius, speed kept).
     /// View only, like MechRockets:
     ///  - the sim's missile leaves the LEFT pod (BarrelPitch Muzzle_01 / Muzzle_03, rows alternate per salvo); its twin leaves the
     ///    RIGHT pod's tube beside it (Muzzle_02 / Muzzle_04) TwinGap s later, so the pair reads as two rockets side by side;

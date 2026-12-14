@@ -10,7 +10,7 @@ namespace GarisKomando.Sim
     /// <item>The cone: from his centre along the line to the aimed target's centre, the half angle of the view's pellet cone (OzEvilZodFx.ConeDeg 9 deg, a dash shot
     /// DashConeDeg 6 deg; as tan x 1000: <see cref="ZEvilCone.TanPermille"/>, <see cref="ZEvilCone.DashTanPermille"/>). A robot is in it when it stands ahead of him and
     /// its body (the traffic rules' radius) reaches the cone: its distance from the aim line at most its distance along the line x tan + its radius. Whole px, longs.</item>
-    /// <item>The reach: his shot range and line rules, as for any target of his (WithinAttackRadius: range, Zod's barriers, DV23's line), and no farther than
+    /// <item>The reach: his shot range and line rules, as for any target of his (WithinAttackRadius: range, the baseline's barriers, DV23's line), and no farther than
     /// <see cref="ZEvilCone.PastPx"/> behind the aimed target's distance: the view's pellets fly at most 8 m past their aim point.</item>
     /// <item>The damage: the single-target rule at that robot's own distance (ZEvilZod.Hit, the range falloff: any robot within 64 px dies, 900 HP at his range).
     /// A dash shot's full number stays on the target it dashed at; the cone takes its distance rule.</item>

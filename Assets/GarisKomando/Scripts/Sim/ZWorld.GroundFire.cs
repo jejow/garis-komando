@@ -18,7 +18,7 @@ namespace GarisKomando.Sim
     ///              3378), GroundFireVehicleHp for a vehicle (8 HP = 0.5 % of a jeep's 1756, 0.1 % of a medium tank's 6756).
     ///              Several patches at one place bite once. A unit brought to 0 dies a fire death; the patch's last Pyro gets the
     ///              kill (veterancy, as a shot's).
-    /// Deterministic: whole pixels, the sim clock, list order; no random draw (Zod's rand() stream is untouched), no events.
+    /// Deterministic: whole pixels, the sim clock, list order; no random draw (the baseline's rand() stream is untouched), no events.
     /// Switch: ZWorld.GroundFireDeviation (the game sets it at every start: on, off in 'Classic mode'; headless default off, so every
     /// parity row and counted check runs without it). With the switch off no patch is made and nothing changes, tick for tick.
     /// The drawn fire (View/Pyro/GarisKomandoPyroFire.cs) is not changed: it lights its patches at the same shots, within about 2 m.

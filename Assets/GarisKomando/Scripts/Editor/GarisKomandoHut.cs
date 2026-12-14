@@ -38,7 +38,7 @@ namespace GarisKomando.EditorTools
                 P(m, PrimitiveType.Cylinder, "Pole", new Vector3(sx * (W / 2 + 0.02f), H / 2 + 0.05f, sz * (D / 2 + 0.02f)), new Vector3(0.1f, H / 2 + 0.08f, 0.1f), Vector3.zero, wood);
             for (int k = 0; k < 3; k++)
                 P(m, PrimitiveType.Cylinder, "Beam", new Vector3(-0.6f + k * 0.6f, H - 0.05f, -D / 2 - 0.12f), new Vector3(0.08f, 0.14f, 0.08f), new Vector3(90, 0, 0), wood);
-            m.localScale = Vector3.one * 1.1f;                                                   // one Zod tile, a bit toy-oversized
+            m.localScale = Vector3.one * 1.1f;                                                   // one baseline tile, a bit toy-oversized
             foreach (var r in root.GetComponentsInChildren<Renderer>()) { r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.On; r.receiveShadows = true; }
             PrefabUtility.SaveAsPrefabAsset(root, Prefab); PrefabUtility.UnloadPrefabContents(root);
             AssetDatabase.SaveAssets();

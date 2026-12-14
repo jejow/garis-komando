@@ -260,7 +260,7 @@ namespace GarisKomando.EditorTools
             {
                 ZWorld.FifoQueueDeviation = false;
                 var s = New(set, map); s.Orders("grunt");
-                Check(!s.w.SetBuildingRepeatQueue(Me, s.b, true) && !s.b.RepeatQueue, "X2 without DV21's queue (Zod's own queue) the command is refused");
+                Check(!s.w.SetBuildingRepeatQueue(Me, s.b, true) && !s.b.RepeatQueue, "X2 without DV21's queue (Classic's own queue) the command is refused");
             }
             finally { ZWorld.FifoQueueDeviation = fifo; }
         }
@@ -337,7 +337,7 @@ namespace GarisKomando.EditorTools
         static void LayoutMenu()
         {
             if (!UnityEngine.Application.isPlaying) { UnityEngine.Debug.LogWarning("[Garis Komando V1.4 repeat switch layout] start a level in Play first, in the normal mode (the player's fort standing)"); return; }
-            OzRepeatQueueCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_4/kits/queue_repeat_switch/proof/play"));
+            OzRepeatQueueCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_4/kits/queue_repeat_switch/proof/play"));
             OzRepeatQueueCheck.Begin();
         }
 

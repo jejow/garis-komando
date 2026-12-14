@@ -6,15 +6,15 @@ namespace GarisKomando.Sim
     /// GarisKomando deviation DV141 "the crane's driver can be shot out while he is up in the cab hatch, and stays inside while the crane works"
     /// (version 1.2, items 32-34; part of the driver-sniping deviation DC2). The crane's driver came up and fired, and no sniper, jeep or
     /// squad could ever hit him.
-    /// <para>Zod: the crane has no weapon and its driver can never be hit (sets no can_be_sniped leaves it
+    /// <para>the baseline: the crane has no weapon and its driver can never be hit (sets no can_be_sniped leaves it
     /// false; CanBeSniped simulation). GarisKomando DV31 (ZObject.VehiclesNb.cs) brings him up through the cab hatch to fire a
     /// squad's rifle at the units attacking the crane (CraneGunUp: from the moment he pops out until ZWorld.CraneGunLinger after his
     /// last shot), but left him out of the sniping rule: every shot at him went to the 10000 HP hull.</para>
     /// <para>DV141, with ZWorld.CraneSnipeDeviation and DC2 (ZWorld.SnipeDeviation) on:</para>
     /// <list type="bullet">
     /// <item>While the driver is up (CraneGunUp) and the crane does not work, the crane is a vehicle whose driver can be hit
-    /// (ZObject.CanBeSniped), like a tank with its lid open: Zod's list of who can snipe (grunt, psycho, sniper, pyro, laser, jeep,
-    /// gatling), Zod's hit roll and snipe roll with each attacker's own chance  and every GarisKomando factor on that
+    /// (ZObject.CanBeSniped), like a tank with its lid open: the baseline's list of who can snipe (grunt, psycho, sniper, pyro, laser, jeep,
+    /// gatling), the baseline's hit roll and snipe roll with each attacker's own chance  and every GarisKomando factor on that
     /// roll (DV27 from behind, DV12 a veteran crew, DV121), the driver's own health as the pool (1081 HP for a grunt). With the driver
     /// inside, or resting in the hatch (DV75: his rest ends with the first hit), the crane cannot be sniped, as before.</item>
     /// <item>One driver hit on the crane removes at least <see cref="ZWorld.CraneDriverHitFloor"/> HP (the jeep's open-seat floor of
@@ -34,7 +34,7 @@ namespace GarisKomando.Sim
     /// a job, or with its job dropped there; one emptied there would stand where no robot can reach it.</item>
     /// </list>
     /// Unchanged: when the driver comes up outside a job, whom he fires at and his rifle (DV31), the crane's orders and jobs, its hull,
-    /// everything for every other vehicle. Deterministic: sim state and sim time only, no draw of its own (Zod's snipe roll is drawn
+    /// everything for every other vehicle. Deterministic: sim state and sim time only, no draw of its own (the baseline's snipe roll is drawn
     /// for a hit on the crane while he is up, as for any vehicle whose driver can be hit), no frame time, no view state. Switch:
     /// ZWorld.CraneSnipeDeviation (the game turns it on at every start, off in 'Classic mode'; headless default off; held off in the
     /// parity report's Deviations block and in every counted check unless the check sets it itself).

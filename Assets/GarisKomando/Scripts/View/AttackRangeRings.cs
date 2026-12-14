@@ -278,7 +278,7 @@ namespace GarisKomando
         void Build(Ring r, float now, float size)
         {
             int n = r.n; if (n == 0) return;
-            float phase = now * crawlDegPerSec * Mathf.Deg2Rad;                                               // Zod radius_i crawl
+            float phase = now * crawlDegPerSec * Mathf.Deg2Rad;                                               // Baseline radius_i crawl
             float step = 2f * Mathf.PI / n;
             // ground heights on a FIXED grid, one sample per dot spacing (the dots crawl over it): re-sampled while the ring grows or
             // its units move, else cached (GroundY is a ray cast: terrain + bridge decks)
@@ -326,7 +326,7 @@ namespace GarisKomando
             r.mesh.RecalculateBounds();
         }
 
-        /// <summary>Zod WithinAttackRadiusOf, limited to rings of the same type and team.</summary>
+        /// <summary>Baseline WithinAttackRadiusOf, limited to rings of the same type and team.</summary>
         bool Covered(Ring self, Vector3 p)
         {
             foreach (var o in rings)

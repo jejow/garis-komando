@@ -10,7 +10,7 @@ namespace GarisKomando.EditorTools
     /// (they go back on by themselves at the next Play). Pictures and reports: the kit's proof/play folder.</summary>
     public static class OzV15HatchLidMenu
     {
-        static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/kits/hatch_lid/proof/play"));
+        static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_5/kits/hatch_lid/proof/play"));
 
         [MenuItem("Garis Komando/V1.5/Hatch Lid: Play Check (a level playing)")]
         static void Normal() => Run(0);

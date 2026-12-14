@@ -18,7 +18,7 @@ namespace GarisKomando.EditorTools
     ///  E1z the same scene with the rule off: the shots at the empty tank after the EXIT (INFO: the fault the rule removes).
     ///  E2  CREW SHOT OUT: the same, its driver at 1 health, three enemy sniper squads on the computer's attack order on it (the seeds 3 .. 14 in
     ///      turn until a snipe lands within 60 s); right after the snipe's tick: no target and no attack / agro waypoint on it in any unit (the
-    ///      queued one of the computer's grunt included: Zod and DV81 kept it); then 10 s: shots started at it = 0.
+    ///      queued one of the computer's grunt included: baseline and DV81 kept it); then 10 s: shots started at it = 0.
     ///  E2z the same with the rule off (INFO: the computer's queued attack kept).
     ///  E3  after E1's 10 s: a red grunt's explicit attack order on the empty tank (DV81's Ctrl attack) is carried out (it fires at it).
     ///  E4  E1 twice on the same seed: the same events, bit for bit (the rule is deterministic).
@@ -196,7 +196,7 @@ namespace GarisKomando.EditorTools
                           $"E2 its crew SHOT OUT by enemy snipers while a jeep, a squad and a grunt with a queued attack are on it ({b.note}): right after the snipe's tick, units with it as target {b.targets}, "
                           + $"attack on it first {b.first} / queued {b.queued} ({b.who}); shots started at it in the next {b.ticks * ZConst.TICK:0.0} s: {b.after} (want 0); after: {b.doing}");
                     var bz = ShotOut(set, false);
-                    Info($"E2z the same with DV176 off ({bz.note}): {bz.targets} target(s), {bz.first} first / {bz.queued} queued attack(s) on the empty tank (the computer's queued one: Zod's and DV81's rule keep it); shots started at it in {bz.ticks * ZConst.TICK:0.0} s: {bz.after}");
+                    Info($"E2z the same with DV176 off ({bz.note}): {bz.targets} target(s), {bz.first} first / {bz.queued} queued attack(s) on the empty tank (the computer's queued one: Classic's and DV81's rule keep it); shots started at it in {bz.ticks * ZConst.TICK:0.0} s: {bz.after}");
                     // E3: an explicit attack order on the empty tank after the EXIT is carried out
                     int e3 = 0;
                     if (a.s != null && a.exited)

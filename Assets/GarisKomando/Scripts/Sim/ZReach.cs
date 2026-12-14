@@ -3,12 +3,12 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Exact A* reachability for the pathing layer. Zod decides "reachable" with 4-connected single-tile regions built from
+    /// Exact A* reachability for the pathing layer. The baseline decides "reachable" with 4-connected single-tile regions built from
     /// the terrain at map load, so a target behind buildings, rock walls, a destroyed bridge or a
     /// gap too narrow for a 2x2 vehicle still looks reachable and the unit drives straight into the obstacle and stops
     /// (Find_Path returns the bare end point). Here the components are the connected sets of the A*
     /// graph itself: nodes = footprint tiles TileOk accepts (1 tile for robots, 2x2 for vehicles), edges = the 8 A* moves with
-    /// Zod's own corner rules (<see cref="ZPathFinder.StepOk"/>), on the current grids (with / without destroyable rocks),
+    /// baseline own corner rules (<see cref="ZPathFinder.StepOk"/>), on the current grids (with / without destroyable rocks),
     /// rebuilt lazily whenever the pathfinder's passability changes (rock destroyed, bridge destroyed or repaired).
     /// </summary>
     public sealed class ZReach
@@ -69,7 +69,7 @@ namespace GarisKomando.Sim
         public static (int tx, int ty) FootTile(int locX, int locY) => ((locX + 8) >> 4, (locY + 8) >> 4);
         /// <summary>Footprint tile a unit would occupy with its centre on (x, y).</summary>
         public static (int tx, int ty) FootTileAt(int x, int y, bool robot) => robot ? (x >> 4, y >> 4) : ((x - 8) >> 4, (y - 8) >> 4);
-        /// <summary>Centre point of a footprint tile (robots: tile centre; vehicles: the corner shared by the 2x2 = Zod's A* points).</summary>
+        /// <summary>Centre point of a footprint tile (robots: tile centre; vehicles: the corner shared by the 2x2 = the baseline's A* points).</summary>
         public static (int x, int y) FootCentre(int tx, int ty, bool robot) => robot ? (tx * 16 + 8, ty * 16 + 8) : (tx * 16 + 16, ty * 16 + 16);
 
         /// <summary>The unit's component; a unit standing off the graph (inside a building exit, clipped into a wall) takes the

@@ -12,7 +12,7 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// standard CPU player checks (/ simulation, research zod_controls_ui_ai.md section 6), headless on the real
+    /// Standard CPU player checks run headlessly on the real
     /// maps, in the style of GarisKomandoParity: aggression tiers, first-round timing, wave size, target spread, mutual-nearest
     /// matching, the eligibility table, the bot client's view (regions, invisible map items, relayed waypoints), factory
     /// exits, production choices, grenade collection and vehicle/cannon capture end to end, bot vs bot on L02 and L17,
@@ -68,7 +68,7 @@ namespace GarisKomando.EditorTools
         {
             S = settingsText; M = mapText;
             bool snipeDeviation = ZWorld.SnipeDeviation; ZWorld.SnipeDeviation = false;   // DC2: the standard CPU checks run Classic mode
-            bool vetDev = ZWorld.VeteranDeviation; ZWorld.VeteranDeviation = false;         // veterancy_v1 DV12: Zod has no ranks
+            bool vetDev = ZWorld.VeteranDeviation; ZWorld.VeteranDeviation = false;         // veterancy_v1 DV12: baseline has no ranks
             using var strikeGroupsHold = ZWorld.StrikeGroupsOff();                          // DV107: the computer's own checks measure the engine's computer, no strike groups (a Play session leaves the switch on); put back when this method ends
             using var cpuShuttleHold = ZWorld.CpuShuttleOff();                              // DV138: nor its shuttle plan (a Play session leaves the switch on); put back when this method ends
             using var cpuRepairHold = ZWorld.CpuRepairOff();                                // DV137: the computer's own checks measure the engine's computer, no repair trips (a Play session leaves the switch on); put back when this method ends
@@ -105,9 +105,9 @@ namespace GarisKomando.EditorTools
             sb.AppendLine("# GarisKomando bot checks (standard CPU player)");
             sb.AppendLine();
             sb.AppendLine($"Generated {DateTime.Now:yyyy-MM-dd HH:mm} by `GarisKomando/Run Bot Checks` (headless base sim, 100 Hz ticks). **{pass}/{rows.Count} PASS**. " +
-                          "Source: simulation / simulation, research zod_controls_ui_ai.md section 6.");
+                          "These checks use the standard CPU rules.");
             sb.AppendLine();
-            sb.AppendLine("| Test | Expected (Zod) | Measured (GarisKomando) | Result | Note |");
+            sb.AppendLine("| Test | Expected (Classic) | Measured (GarisKomando) | Result | Note |");
             sb.AppendLine("|---|---|---|---|---|");
             foreach (var r in rows) sb.AppendLine($"| {r.test} | {r.expected} | {r.measured} | {(r.pass ? "PASS" : "**FAIL**")} | {r.note} |");
             ZWorld.SnipeDeviation = snipeDeviation;
@@ -412,7 +412,7 @@ namespace GarisKomando.EditorTools
             rows.Add(new Row { test = "CPU (blue) vs idle red, L02, 300 s: grenade crates, empty vehicles/cannons, flags", expected = ">= 1 pickup order and pickup, >= 1 enter order and capture, >= 1 flag, 0 rejected",
                                measured = $"orders move {M(WpMode.Move)}, pickup {M(WpMode.PickupGrenades)}, enter {M(WpMode.Enter)}, fort {M(WpMode.EnterFort)}, attack {M(WpMode.Attack)}; blue picked {nades} crates, entered {entered}, captured {caps} flags; rejected {bot.RejectedOrders}",
                                pass = M(WpMode.PickupGrenades) >= 1 && nades >= 1 && M(WpMode.Enter) >= 1 && entered >= 1 && caps >= 1 && bot.RejectedOrders == 0,
-                               note = "the CPU collects grenades (Zod targets every crate for robots without grenades)" });
+                               note = "the CPU collects grenades (Classic targets every crate for robots without grenades)" });
         }
 
         // ------------------------------------------------------------------ bot vs bot (demo mode)

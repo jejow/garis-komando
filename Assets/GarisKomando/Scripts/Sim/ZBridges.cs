@@ -57,9 +57,9 @@ namespace GarisKomando.Sim
     }
 
     /// <summary>
-    /// A Zod bridge deck is 2 tiles between impassable rails: one vehicle wide.
-    /// Zod lets units drive through each other (research 7.4), so it never needed a rule; with sim-side spacing two columns
-    /// meeting on a deck jam. Deliberate GarisKomando change (parity report DV8); speeds and Zod's paths are untouched:
+    /// A baseline bridge deck is 2 tiles between impassable rails: one vehicle wide.
+    /// the baseline lets units drive through each other (research 7.4), so it never needed a rule; with sim-side spacing two columns
+    /// meeting on a deck jam. Deliberate GarisKomando change (parity report DV8); speeds and the baseline's paths are untouched:
     ///  - One direction at a time. A vehicle whose path runs over a deck within RequestLook px and that would not be let on
     ///    queues right there; every unit asks again where it enters the bridge's keep-clear area (5.5 tiles before the deck).
     ///    It is let on when the crossing is free or already reserved for its direction, nobody at its end waited longer, the
@@ -68,10 +68,10 @@ namespace GarisKomando.Sim
     ///  - Waiting vehicles go to a bay BESIDE the road near where they are: on their own bank, outside every keep-clear area
     ///    and every approach band (3.5 tiles either side of the axis, 12 tiles out), off the road when possible. When the deck
     ///    is free, the end whose first unit has waited longest gets it (longest wait first).
-    ///  - Robots do not need a bridge: Zod lets them wade (water 0.7x speed). Robots never queue for a deck unless it is
+    ///  - Robots do not need a bridge: the baseline lets them wade (water 0.7x speed). Robots never queue for a deck unless it is
     ///    clearly faster: a squad leader (its minions copy the choice) whose path runs over a busy deck (reserved the other
     ///    way, or with a queue) wades instead unless the deck is clearly faster (RobotBridgeAdvantage, time-weighted A*: road
-    ///    1/1.689, water 1/0.7); over a free deck Zod's path stays unless wading is faster anyway; a robot refused at a deck
+    ///    1/1.689, water 1/0.7); over a free deck the baseline's path stays unless wading is faster anyway; a robot refused at a deck
     ///    re-plans to wade at once. Wading robots keep right and off the keep-clear area. On a deck robots walk its centre
     ///    line: a squad crosses single file, then re-forms (regroup / follow-through).
     ///  - Waiting too long re-plans: a vehicle queued VehicleReplanAfter s takes another way when it is not slower than the
@@ -196,7 +196,7 @@ namespace GarisKomando.Sim
         // ------------------------------------------------------------------ lanes -> crossings (BeginTick, after EnsureLanes)
         void EnsureBridges()
         {
-            using var gridKindHold = W.Path.Kind(ZPathFinder.GridZod);   // 1.5 DV192 / DV193 (kit sim_notes11): the bridge lanes are shared: base grids
+            using var gridKindHold = W.Path.Kind(ZPathFinder.GridStandard);   // 1.5 DV192 / DV193 (kit sim_notes11): the bridge lanes are shared: base grids
             if (bridgesVersion == W.Path.Version) return;
             bridgesVersion = W.Path.Version;
             var old = new List<ZBridgeLane>(bridges);
@@ -478,7 +478,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>An idle unit standing in a bridge's keep-clear area walks to the nearest free spot outside it and outside
-        /// every approach band (a Zod ScuffleUnits-style MOVE, never player-given).</summary>
+        /// every approach band (a baseline ScuffleUnits-style MOVE, never player-given).</summary>
         void SendOutOfKeep(ZBridgeLane b, ZObject u)
         {
             u.PS.nextShove = W.Time + ShoveInterval;
@@ -610,7 +610,7 @@ namespace GarisKomando.Sim
             {
                 var qb = st.queued;
                 bool onOrder = a.Waypoints.Count > 0 && a.Waypoints[0].Equals(st.order);
-                if (!onOrder && !OntoForeignDeck(a, ox, oy, nx, ny)) return true;              // to its bay, stepping aside, a Zod dodge / attack in front (never onto a deck)
+                if (!onOrder && !OntoForeignDeck(a, ox, oy, nx, ny)) return true;              // to its bay, stepping aside, a baseline dodge / attack in front (never onto a deck)
                 Hold(a, ZPathWait.Bridge, qb.holders.Count > 0 ? qb.holders[0] : null);
                 return false;
             }
@@ -827,7 +827,7 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        // local flood fill (footprints, Zod's TileOk moves, every bridge zone closed) round the unit: its own bank
+        // local flood fill (footprints, the baseline's TileOk moves, every bridge zone closed) round the unit: its own bank
         int[] floodMark; int floodStamp; readonly List<int> floodQ = new List<int>();
 
         void FloodLocal(ZObject o, bool nr)
@@ -931,7 +931,7 @@ namespace GarisKomando.Sim
 
         // ------------------------------------------------------------------ lining up at a deck mouth
         /// <summary>ZPathing.OnBlocked: a unit with a bridge turn, in a deck's approach and pushed off its centre line, stops at
-        /// a rail or the cliff beside the mouth (Zod's KillWP would drop its order). It first slides back onto the centre line
+        /// a rail or the cliff beside the mouth (the baseline's KillWP would drop its order). It first slides back onto the centre line
         /// (a path point in front of the rest of its path), then drives on.</summary>
         internal bool BridgeRealign(ZObject o, int stopX, int stopY)
         {
@@ -966,7 +966,7 @@ namespace GarisKomando.Sim
 
         // ------------------------------------------------------------------ last resort in a dead jam
         /// <summary>ResolveDeadlocks found a waiting loop in which nobody has room to step aside or back up: its lowest-ranked
-        /// unit that is not on or next to a bridge deck passes through the others for GhostTime s (Zod has no unit collision
+        /// unit that is not on or next to a bridge deck passes through the others for GhostTime s (the baseline has no unit collision
         /// at all, research 7.4; the overlap push separates them again). Never onto a deck, never twice within 4 s.</summary>
         internal bool GhostThroughLoop(List<ZObject> loop)
         {
@@ -992,8 +992,8 @@ namespace GarisKomando.Sim
         public static bool GhostEnabled = true;
 
         /// <summary>Last resort under every other rule: a unit with an order that has not moved 2 px for GhostAfter s, is not
-        /// waiting for a bridge turn, not fighting, not in Zod's scripted building moves and not on or at a deck passes through
-        /// the units round it for GhostTime s (never onto a deck out of turn: the gate still applies). Zod itself has no unit
+        /// waiting for a bridge turn, not fighting, not in the baseline's scripted building moves and not on or at a deck passes through
+        /// the units round it for GhostTime s (never onto a deck out of turn: the gate still applies). The baseline itself has no unit
         /// collision (research 7.4); the overlap push separates the units again at once.</summary>
         void UnstickDeadJams()
         {
@@ -1157,7 +1157,7 @@ namespace GarisKomando.Sim
         }
 
         // ------------------------------------------------------------------ path hooks (StartPath)
-        /// <summary>PrepareStartPath: a straight line (Zod's DirectPathPossible) over a deck skips CheckPath; a robot or a unit
+        /// <summary>PrepareStartPath: a straight line (the baseline's DirectPathPossible) over a deck skips CheckPath; a robot or a unit
         /// avoiding that bridge then runs the A* so the bridge rules below see its path.</summary>
         void BridgeForceSearch(ZObject o)
         {
@@ -1200,7 +1200,7 @@ namespace GarisKomando.Sim
                 SearchWade(o, gx, gy, b, out bool af, out int wadeCost);
                 int d = CrossDir(b, o);
                 bool busy = (b.Dir >= 0 && b.Dir != d) || b.Waiting > 0;
-                // a free deck: Zod's path stays unless wading is faster anyway; a busy deck (reserved the other way or with a
+                // a free deck: the baseline's path stays unless wading is faster anyway; a busy deck (reserved the other way or with a
                 // queue): robots do not queue for it, they wade, unless the deck is clearly faster
                 wade = af && (!vf || (!W.CrocKeepsToBridge && (busy ? wadeCost <= viaCost * RobotBridgeAdvantage + RobotBridgeMargin : wadeCost < viaCost)));   // level 16: no wading round a bridge that can be crossed (ZWorld.Crocodiles.cs)
                 if (wade) b.RobotWades++; else b.RobotBridge++;
@@ -1233,7 +1233,7 @@ namespace GarisKomando.Sim
         {
             bool InZone(double x, double y) => x >= L.ZX0 && x < L.ZX1 && y >= L.ZY0 && y < L.ZY1;
             var (gx, gy) = pts[pts.Count - 1];
-            if (InZone(gx, gy) || InZone(o.CenterX, o.CenterY)) return pts;                   // goal on the approach / already on it: keep Zod's points
+            if (InZone(gx, gy) || InZone(o.CenterX, o.CenterY)) return pts;                   // goal on the approach / already on it: keep the baseline's points
             int i0 = -1, i1 = -1, hitSeg = -1;
             double px = o.CenterX, py = o.CenterY;
             for (int i = 0; i < pts.Count; i++)
@@ -1257,7 +1257,7 @@ namespace GarisKomando.Sim
             for (int i = 0; i < from; i++) res.Add(pts[i]);
             res.Add(entry); res.Add(exit);
             for (int i = to + 1; i < pts.Count; i++) res.Add(pts[i]);
-            // every leg must stay clear of walls for the robot's box, else keep Zod's points
+            // every leg must stay clear of walls for the robot's box, else keep the baseline's points
             bool nr = NoRocks(o); int qx = o.CenterX, qy = o.CenterY; bool first = true;
             foreach (var p in res) { if (!LegClear(qx, qy, p.x, p.y, true, nr, o, first)) return pts; qx = p.x; qy = p.y; first = false; }
             return res;
@@ -1266,10 +1266,10 @@ namespace GarisKomando.Sim
         // ------------------------------------------------------------------ time-weighted A* (road 1/1.689, water 1/0.7)
         int[] wg, wCame, wHeapNode, wHeapKey; bool[] wDone; int wHeapN; readonly List<int> wTouched = new List<int>();
 
-        /// <summary>A* on the Zod graph (footprint tiles, TileOk moves, the unit's grid) with travel-time weights: 100 per ground
+        /// <summary>A* on the baseline graph (footprint tiles, TileOk moves, the unit's grid) with travel-time weights: 100 per ground
         /// tile, x 1/1.689 on road, x 1/0.7 in water (ZMapData.TileWalkSpeed). With <paramref name="block"/> its decks are
         /// closed: approach zones for vehicles, the whole keep-clear areas for robots (wading robots cross the approach road
-        /// well away from the mouth). Returns Zod-style points (goal last when found) or, when the goal cannot be reached, the
+        /// well away from the mouth). Returns the baseline-style points (goal last when found) or, when the goal cannot be reached, the
         /// path to the closest reached tile; cost = the path's weighted length. Deterministic (heap with node tie-break).</summary>
         /// <summary>A wading route round a crossing for a robot travelling in direction d: keep right (east-bound robots wade
         /// south of an E-W bridge, west-bound north; south-bound west of an N-S bridge, north-bound east), so squads wading

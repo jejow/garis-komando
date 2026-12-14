@@ -287,10 +287,10 @@ namespace GarisKomando.EditorTools
             bool ue = OzUeHooks.Active || OzUnitEditor.IsPlayground(SceneManager.GetActiveScene());
             if (ue) { Skip("C5", "the Unit editor's scene is the active scene: every row would say 'the Unit editor'; open another scene and run the count again"); return; }
             fGame.SetValue(fog, g);
-            string Why(GameDifficulty d, bool may, bool human, int force, bool zodExact, bool oldPref)
+            string Why(GameDifficulty d, bool may, bool human, int force, bool classicExact, bool oldPref)
             {
                 g.gameDifficulty = d; g.mayhem = may; g.blueBot = true; g.redBot = !human; fForce.SetValue(fog, force);
-                PlayerPrefs.SetInt(ZConst.ClassicRulesKey, zodExact ? 1 : 0); PlayerPrefs.SetInt(OzFogOfWarOption.Pref, oldPref ? 1 : 0);
+                PlayerPrefs.SetInt(ZConst.ClassicRulesKey, classicExact ? 1 : 0); PlayerPrefs.SetInt(OzFogOfWarOption.Pref, oldPref ? 1 : 0);
                 return (string)whyOff.Invoke(fog, null);
             }
             var H = GameDifficulty.Hard;

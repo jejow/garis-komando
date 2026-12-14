@@ -60,7 +60,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>DV179 switch (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off, as DV171 / DV176;
-        /// OzV11Kit.GameSwitches and the parity's Zod rows hold it off). Off = as before: a hull destroyed while its driver gets out frees
+        /// OzV11Kit.GameSwitches and the parity's the baseline rows hold it off). Off = as before: a hull destroyed while its driver gets out frees
         /// him at once.</summary>
         public static bool DriverThrownDeviation = false;
     }

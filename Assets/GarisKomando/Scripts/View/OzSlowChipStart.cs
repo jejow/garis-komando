@@ -1,4 +1,4 @@
-// 1.5 kit issue8_linux_settings (GitHub issue 8): the first start on a slow graphics chip.
+// 1.5 kit issue8_linux_settings: the first start on a slow graphics chip.
 // lighter settings himself. Now: when the game starts on a slow graphics chip and the player has never chosen any of the six
 // settings below, the game chooses them once and saves them:
 //   GRAPHICS QUALITY LOW, LIGHTEST FOR SLOW PCS on (SHADOWS off, AMBIENT OCCLUSION off, TREES AND PLANTS lightest, WRECKS AND

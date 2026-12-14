@@ -245,7 +245,7 @@ namespace GarisKomando
             {
                 string type = Order[i];
                 ClearStage();
-                // distance to the targets: a fraction of the type's own Zod attack radius (sniper: a long shot, so it lies down)
+                // distance to the targets: a fraction of the type's attack radius (sniper: a long shot, so it lies down)
                 var squad = Squad(type, cx - 5, cy, Team.Red);
                 if (squad == null) { rows.AppendLine($"| {i + 1} | {type} | - | - | - | - | could not spawn | **CHECK** |"); check++; continue; }
                 foreach (var m in Members(squad)) red.Add(m);

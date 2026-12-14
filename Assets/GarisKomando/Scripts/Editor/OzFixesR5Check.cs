@@ -17,7 +17,7 @@ namespace GarisKomando.EditorTools
 {
     public static class OzFixesR5Check
     {
-        const string Ruins = "Assets/GarisKomando/Models/L18/Ruins/", Proof = "../work/staging/v1_5/kits/fixes_r5/proof/";
+        const string Ruins = "Assets/GarisKomando/Models/L18/Ruins/", Proof = "Captures/Review/v1_5/kits/fixes_r5/proof/";
 
         [System.Serializable] class RItem { public string id, piece; public int[] tile; public float scale, px, pz; }
         [System.Serializable] class RRuins { public RItem[] items; }

@@ -18,11 +18,11 @@ namespace GarisKomando
     ///  * the figure is still inside the hull (bench, aisle, doorway; a hatch / seat figure waiting its turn): no pick box (nothing is drawn
     ///    on its spot; K431 draws no ring or frame there either);
     ///  * a click on a robot walking out picks among the robots walking out under the pointer only (<see cref="ExitPickFirst"/>): the ship's
-    ///    own frame (its hull's silhouette) covers its ramp from the RTS camera, and Zod's random pick among everything under the pointer would
+    ///    own frame (its hull's silhouette) covers its ramp from the RTS camera, and baseline random pick among everything under the pointer would
     ///    hand the click to the ship about every second time.
     /// Orders are not changed: rule DV132 (Sim/ZObject.ExitWalk.cs) takes an order given meanwhile at once (SendWaypoints, Alan's
     /// acknowledgement) and the robot starts it from its spot the moment its figure stands there, the same for the APC's passengers and (1.4
-    /// DV171) the driver let out of a tank or the mech; a gun's crew (Zod's own EJECT) acts at once, as before. View only: nothing of the rules changes.
+    /// DV171) the driver let out of a tank or the mech; a gun's crew (baseline own EJECT) acts at once, as before. View only: nothing of the rules changes.
     /// </summary>
     public partial class PlayerInput
     {

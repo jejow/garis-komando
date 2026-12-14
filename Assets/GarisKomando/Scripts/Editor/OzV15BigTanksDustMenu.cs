@@ -4,7 +4,7 @@ namespace GarisKomando.EditorTools
     /// Reports and frames go to the kit's proof/play folder.</summary>
     public static class OzV15BigTanksDustMenu
     {
-        static string Proof(string f) => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_5/kits/big_tanks_dust_redo/proof/" + f));
+        static string Proof(string f) => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_5/kits/big_tanks_dust_redo/proof/" + f));
 
         [UnityEditor.MenuItem("Garis Komando/V1.5/Big Tanks Dust Redo: Play Check (Unit editor in Play)")]
         static void Play()

@@ -100,7 +100,7 @@ namespace GarisKomando
             bool fired = blue.AttackObject != null || (blue2 != null && blue2.AttackObject != null);
             Order(red, v);
             float t0 = Time.time; bool boarded = false; int diverted = 0; string lastMode = "";
-            while (Time.time - t0 < 45f)                                                           // grunts walk 14 px/s (Zod): 7 tiles + detours
+            while (Time.time - t0 < 45f)                                                           // grunts walk 14 px/s (the baseline): 7 tiles + detours
             {
                 if (red.Destroyed && red.Successor != null) red = red.Successor;
                 Trace(red);
@@ -190,7 +190,7 @@ namespace GarisKomando
             var red = Squad("grunt", Team.Red, f.x - 4, f.y);
             var crate = Thing("map_item", "grenades", Team.Neutral, f.x + 3, f.y);
             var blue = Squad("grunt", Team.Blue, f.x - 4, f.y + 4);
-            blue.Grenades = 1;                                                                        // blue must not auto-grab the test crate (Zod idle grab, 220 px)
+            blue.Grenades = 1;                                                                        // blue must not auto-grab the test crate (baseline idle grab, 220 px)
             yield return new WaitForSeconds(1.5f);
             if (crate.Destroyed) trace.AppendLine("    crate gone before the order!");
             bool sent = Order(red, crate);

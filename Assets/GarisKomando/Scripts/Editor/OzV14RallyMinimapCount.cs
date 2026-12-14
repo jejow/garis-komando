@@ -140,7 +140,7 @@ namespace GarisKomando
             string report = Run(root);
             try
             {
-                string dir = Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_4/kits/rally_minimap/proof"));
+                string dir = Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_4/kits/rally_minimap/proof"));
                 Directory.CreateDirectory(dir);
                 File.WriteAllText(Path.Combine(dir, "count_report.txt"), report);
                 report += "written: " + Path.Combine(dir, "count_report.txt").Replace('\\', '/') + "\n";
@@ -153,7 +153,7 @@ namespace GarisKomando
         static void PlayMenu()
         {
             if (!UnityEngine.Application.isPlaying) { UnityEngine.Debug.LogWarning("[Garis Komando V1.4 rally minimap play] start a level in Play first (normal mode, the player's fort standing), the Game view in front"); return; }
-            OzRallyMinimapCheck.Folder = Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_4/kits/rally_minimap/proof/play"));
+            OzRallyMinimapCheck.Folder = Path.GetFullPath(Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_4/kits/rally_minimap/proof/play"));
             OzRallyMinimapCheck.Begin();
         }
 

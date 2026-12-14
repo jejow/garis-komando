@@ -3,7 +3,7 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// GarisKomando deviation DV164 "the heavy tank clears a rock it clips" (1.3). Zod blasts a rock only when a path runs into it; a unit that stands
+    /// GarisKomando deviation DV164 "the heavy tank clears a rock it clips" (1.3). The baseline blasts a rock only when a path runs into it; a unit that stands
     /// by one leaves it alone. The heavy tank is the one unit drawn so much bigger than its 32 x 32 px box that it goes into a rock while it stands: a long barrel on a turret
     /// that keeps turning.
     /// <para>The rule: a crewed heavy tank, standing idle for <see cref="ZWorld.HeavyRockIdleSeconds"/>, no enemy in reach, turns its gun on a rock it clips and shoots until
@@ -12,7 +12,7 @@ namespace GarisKomando.Sim
     /// agro, a flag or crate taken by itself all win at once: <see cref="HeavyRockYields"/> lets the passive check look round every 0.5 s as if the tank were idle, and whatever it
     /// starts ends this. An enemy unit inside the agro reach stops it too, seen or not, so a rock is never shot away with an enemy just behind it.</para>
     /// <para>What clips, measured on the model (heavy_tank_v2, 1 m = 8 px): the hull is 5.2 x 4.1 m, the turret ring lies 0.36 m behind its middle, the barrels' tips 4.13 m
-    /// from the ring. A standing tank's turret steps 45 deg a second all round (the view's idle scan, as Zod's), so a barrel goes through every bearing in 8 s, at a moment
+    /// from the ring. A standing tank's turret steps 45 deg a second all round (the view's idle scan, as the baseline's), so a barrel goes through every bearing in 8 s, at a moment
     /// the rules cannot know and never ask: the circle the tips sweep is the real reach, at any hull facing, and the hull lies inside that circle at every size. So one test:
     /// the rock's middle (its bottom tile, where it is drawn) within <see cref="ZWorld.HeavyRockReachPx"/> of the ring, the tips' reach at the drawn size + the
     /// rock's own <see cref="ZWorld.HeavyRockRadiusPx"/>. The ring is found from the last heading (<see cref="FaceX"/>); a tank that has not moved yet has the ring at its middle.

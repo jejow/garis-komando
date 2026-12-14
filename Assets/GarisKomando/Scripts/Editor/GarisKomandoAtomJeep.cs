@@ -7,7 +7,7 @@ namespace GarisKomando.EditorTools
 {
     /// <summary>
     /// Imports AtomJeep.fbx (metres, identity nodes, custom normals), maps its seven materials to TeamLit (TeamMode 0, accent
-    /// parts by the "owner" name, the README's colours), and swaps the Model child of Z_jeep. View only: the Zod jeep stats stay.
+    /// parts by the "owner" name, the README's colours), and swaps the Model child of Z_jeep. View only: the baseline jeep stats stay.
     /// </summary>
     public static class GarisKomandoAtomJeep
     {

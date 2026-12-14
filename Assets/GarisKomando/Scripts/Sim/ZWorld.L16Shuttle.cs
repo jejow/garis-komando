@@ -20,7 +20,7 @@ namespace GarisKomando.Sim
     ///  * line of sight (DV23, ZSight): a detail never blocks a shot, but this one is a 6 m hull. As the hut it replaces did on its
     ///    tile, the STANDING ship blocks direct fire and sight across its square: its sixteen tiles are entered in the sight grid
     ///    under its own id, the way the level's pyramids are (ZWorld.L16Pyramids.cs). It can itself be fired at (the tiles of the
-    ///    target never block the shot at it); destroyed, it no longer blocks (<see cref="L16ShuttleBlocksFire"/>). Zod's own
+    ///    target never block the shot at it); destroyed, it no longer blocks (<see cref="L16ShuttleBlocksFire"/>). baseline own
     ///    barrier test (no engagement across a destroyable barrier, as across a hut or a rock) holds for its tiles in any case;
     ///  * destroyed: the object goes and its tiles open again (their map class), as a hut's tile does.
     /// It produces nothing, holds no flag, cannot be captured, entered or repaired. The drawn ship (View/L16Shuttle.cs on a

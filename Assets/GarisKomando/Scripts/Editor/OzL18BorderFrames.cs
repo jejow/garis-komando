@@ -24,7 +24,7 @@ namespace GarisKomando.EditorTools
         const string M = "Garis Komando/V1.5/L18 Surroundings/";
         public const float Day = 0.08f, Night = 0.62f, Dawn = 0.938f;   // Dawn = the light a level starts in (DayNight.timeOfDay at the first frame of levels 17 and 18)
         public static string Status = "idle";
-        public static string OutRoot => Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/unity_pass_20261112_L18surr/frames"));
+        public static string OutRoot => Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_5/unity_pass_20261112_L18surr/frames"));
 
         static IEnumerator run; static int waitFrame; static double waitTime;
         static float todStart = -1f;

@@ -19,7 +19,7 @@ namespace GarisKomando
     /// parts that overhang walkable tiles), KEEP_RING_* (the frame: stays after the break; one gate side per hut), RUIN.</para>
     /// <para>All sets are driven by one BasePropDirector (no per-prop Update): animation only inside the camera frustum,
     /// RockPillar chunk physics (RockChunkLife, PopOut).</para>
-    /// <para>Break(): CombatView calls it when Zod removes the hut (patch CV_BP1); without the patch ZGame.HideStatic hides the
+    /// <para>Break(): CombatView calls it when the baseline removes the hut (patch CV_BP1); without the patch ZGame.HideStatic hides the
     /// hut, OnDisable notices and the director re-shows it next frame and breaks it. At half health the set shows damage.</para>
     /// </summary>
     [DisallowMultipleComponent]
@@ -522,7 +522,7 @@ namespace GarisKomando
             foreach (var b in blinks) b.state = -1;
         }
 
-        /// <summary>Zod removed the hut: blast by kind, the kit breaks (chunks, ruin, fire, sounds). Idempotent.</summary>
+        /// <summary>Baseline removed the hut: blast by kind, the kit breaks (chunks, ruin, fire, sounds). Idempotent.</summary>
         public void Break(Vector3 blastFrom, int id = -1)
         {
             if (stage >= 2) return;
@@ -560,7 +560,7 @@ namespace GarisKomando
                 Sparks(l.at.position, 8);
                 if (AudioDirector.Has("ngt_lamp_glass")) AudioDirector.Fire("ngt_lamp_glass", l.at.position, -1, 0.7f, Random.Range(0.95f, 1.1f));
             }
-            // 1) the blast by kind (visual only: Zod's hut does no splash damage)
+            // 1) the blast by kind (visual only: baseline hut does no splash damage)
             switch (kind)
             {
                 case "fuel":

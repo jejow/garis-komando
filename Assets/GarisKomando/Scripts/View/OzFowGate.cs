@@ -84,7 +84,7 @@ namespace GarisKomando
         /// so it is gameplay (the lead's DECISION 1 test and DECISION 2; the owner: the fog during gameplay). A fade there would open the whole
         /// map for the barb's ~5 s: the cloud, the minimap cover and Covers (hover, click, attack orders, bars) all follow the gate. A scene's
         /// own window (<see cref="OzFowGateInputs.SceneWindow"/>: the blue scenes, the briefing's window folding) is a scene whatever this says.
-        /// false: Zod's window fades the fog out and back in. To flip it, change this constant (the statics are reset to it at every Play and
+        /// false: baseline window fades the fog out and back in. To flip it, change this constant (the statics are reset to it at every Play and
         /// exe start).</summary>
         public const bool CornerWindowKeepsFogDefault = true;
         /// <summary>Commander Zod's comms window over the running match keeps the fog (true, <see cref="CornerWindowKeepsFogDefault"/>) or is a

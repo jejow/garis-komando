@@ -16,15 +16,15 @@ namespace GarisKomando.Sim
     /// <item>BIZON (DV181): the heavy tank's row with: health x <see cref="BizonHealthFactor"/> (+40 %), move speed x <see cref="BizonSpeedFactor"/> to the
     /// nearest whole number (-20 %: 9 -> 7); the light tank's range (120 px); the medium tank's shot (damage, blast, shell speed: 2083 HP, 40 px,
     /// 225 px/s); one barrel; a slow reload, the medium tank's x <see cref="BizonReloadFactor"/> (1.2972 -> 2.5944 s). It never backs off in a fight:
-    /// no step aside from shells (Zod's DodgeMissile) and no duel manoeuvre (DV9's arc, flank or reverse): it drives straight at its target
+    /// no step aside from shells (the baseline's DodgeMissile) and no duel manoeuvre (DV9's arc, flank or reverse): it drives straight at its target
     /// until it is in range and fires from there (<see cref="ZObject.BizonHoldsCourse"/>).</item>
     /// <item>Both: a lid tank like the heavy (hatch, explosives, driver snipes at the heavy's floor, turret debris); an owned one starts with a
-    /// PSYCHO driver (<see cref="DefaultDriver"/>), not Zod's grunt; spacing radius <see cref="MammothRadiusPx"/> / <see cref="BizonRadiusPx"/> px
+    /// PSYCHO driver (<see cref="DefaultDriver"/>), not baseline grunt; spacing radius <see cref="MammothRadiusPx"/> / <see cref="BizonRadiusPx"/> px
     /// (x1.2 / x1.3 of the heavy's 20 px: the drawn tanks are 1.2 / 1.3 times the heavy tank v2).</item>
     /// </list>
     /// Switches: <see cref="ZWorld.MammothDeviation"/>, <see cref="ZWorld.BizonDeviation"/> (View/ZGame.cs: on at every start, off in 'Classic mode';
     /// headless default off; the parity report and the counted checks hold them off). With a switch off the type still has its row, but the
-    /// Unit editor does not offer it and its own rules (the psycho driver, the twin barrels, the Bizon's course) are Zod's (a grunt, one shell, the
+    /// Unit editor does not offer it and its own rules (the psycho driver, the twin barrels, the Bizon's course) are the baseline's (a grunt, one shell, the
     /// step aside). Deterministic: doubles and whole numbers only, no random draw of its own, no clock.
     /// </summary>
     public static class ZBigTanks
@@ -137,7 +137,7 @@ namespace GarisKomando.Sim
         /// <summary>Statistics (the counted check): rows filled.</summary>
         public static int Filled;
 
-        /// <summary>ZWorld.CreateObject: the robot an owned vehicle starts with. Zod: a grunt; a big tank with its switch on: a psycho.</summary>
+        /// <summary>ZWorld.CreateObject: the robot an owned vehicle starts with. the baseline: a grunt; a big tank with its switch on: a psycho.</summary>
         public static string FirstDriver(string type) => Is(type) && On(type) ? DefaultDriver : "grunt";
 
         /// <summary>ZPathing.VehicleRadiusOf.</summary>
@@ -164,7 +164,7 @@ namespace GarisKomando.Sim
     public partial class ZObject
     {
         /// <summary>DV181: the Bizon holds its course in a fight: no step aside from a shell (ZObject.DodgeMissile, before any random draw) and no DV9
-        /// duel manoeuvre (it stands and fires in range, Zod's way); out of range it keeps driving straight at its target (Zod's attack approach).</summary>
+        /// duel manoeuvre (it stands and fires in range, the baseline's way); out of range it keeps driving straight at its target (the baseline's attack approach).</summary>
         public bool BizonHoldsCourse => ZWorld.BizonDeviation && Kind == ZKind.Vehicle && Type == ZBigTanks.Bizon;
         /// <summary>DV180: the Mammoth fires its two barrels one-two like the heavy tank (DV30).</summary>
         public bool MammothPair => ZWorld.MammothDeviation && Kind == ZKind.Vehicle && Type == ZBigTanks.Mammoth;

@@ -6,7 +6,7 @@ namespace GarisKomando.EditorTools
     /// folder (check_&lt;date_time&gt;_&lt;where&gt;/).</summary>
     public static class OzV15RobotPiecesMenu
     {
-        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_5/kits/robot_pieces_ground_r10/proof"));
+        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_5/kits/robot_pieces_ground_r10/proof"));
 
         [UnityEditor.MenuItem("Garis Komando/1.5/Checks/Robot Pieces/Every robot killed every way, every piece on the ground (Unit editor or a level)")]
         static void Go()

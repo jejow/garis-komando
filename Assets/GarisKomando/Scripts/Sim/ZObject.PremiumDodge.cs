@@ -1,20 +1,20 @@
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Zod: every unit steps aside from a shell or rocket fired at it (DodgeMissile) at its own speed, whoever drives;
+    /// the baseline: every unit steps aside from a shell or rocket fired at it (DodgeMissile) at its own speed, whoever drives;
     /// the step's length is the time till the blast x that speed (+ up to half again, a random draw).
     /// GarisKomando, while <see cref="ZWorld.PremiumDodgeDeviation"/> is on (View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off):
     /// <list type="bullet">
     /// <item>Who: the light tank, the medium tank, the heavy tank and the mech (<see cref="IsHatchVehicle"/>, the four of DV171) of a team, while
     /// their driver is NOT a grunt (<see cref="DriverType"/>: a psycho, sniper, tough, pyro, laser or Electrobot put in, e.g. with DV171's EXIT
-    /// DRIVER and a new ENTER; a hero squad's Alan and Brad are grunts). Every other vehicle, every grunt-driven tank: Zod's dodge as before.</item>
-    /// <item>What: only while its first waypoint is Zod's step aside (WpMode.Dodge): its speed is x <see cref="ZWorld.PremiumDodgeSpeedMul"/>
+    /// DRIVER and a new ENTER; a hero squad's Alan and Brad are grunts). Every other vehicle, every grunt-driven tank: the baseline's dodge as before.</item>
+    /// <item>What: only while its first waypoint is baseline step aside (WpMode.Dodge): its speed is x <see cref="ZWorld.PremiumDodgeSpeedMul"/>
     /// (ProcessMoveCore, after every other speed factor; the velocity re-scaled the way a tile change re-scales it), and the step aside is planned
     /// with that speed (DodgeMissile: the same rule, time till the blast x the dodge speed, the same random draws in the same order). When the
     /// step aside ends (reached, replaced by an order, blocked) the speed is the plain one again before the next waypoint starts
     /// (<see cref="PremiumDodgeSettle"/>, the exact value it had, no division).</item>
     /// <item>The quicker turn while it dodges is drawn by the view only (View/HullSteer.cs: the hull's ease and turn cap x 1.15): the sim has no
-    /// hull turn, a step aside starts in its new direction at once, as in Zod.</item>
+    /// hull turn, a step aside starts in its new direction at once, under Classic rules.</item>
     /// </list>
     /// Doubles only (no float: the il2cpp_determinism scan stays at 0), no random draw of its own, no Unity, no clock. The computer's tanks get it
     /// too when a non-grunt robot of the computer's climbs into one (a neutral tank taken by a tough, say).
@@ -32,7 +32,7 @@ namespace GarisKomando.Sim
         /// <summary>DV173: a tank or the mech of a team with a non-grunt driver (the rule's switch on).</summary>
         public bool PremiumDriven => ZWorld.PremiumDodgeDeviation && IsHatchVehicle && Owner != Team.Neutral && Drivers.Count > 0 && DriverType != "grunt";
 
-        /// <summary>DV173: a premium-driven tank / mech in Zod's step aside right now (the view's quicker hull turn reads it too).</summary>
+        /// <summary>DV173: a premium-driven tank / mech in the baseline's step aside right now (the view's quicker hull turn reads it too).</summary>
         public bool PremiumDodgeNow => PremiumDriven && Waypoints.Count > 0 && Waypoints[0].mode == WpMode.Dodge;
 
         /// <summary>ProcessMoveCore, right after every other factor of RealMoveSpeed: the dodge factor while a premium step aside runs.</summary>
@@ -68,7 +68,7 @@ namespace GarisKomando.Sim
             get
             {
                 // review 6 Nov: no longer premium-driven (driver sniped / out / a grunt in) while the factor is still in RealMoveSpeed (its
-                // PremiumDodgeSettle comes on its own next tick): the plain speed, as Zod. A unit that never had the factor: RealMoveSpeed as before.
+                // PremiumDodgeSettle comes on its own next tick): the plain speed, as the baseline. A unit that never had the factor: RealMoveSpeed as before.
                 if (!PremiumDriven) return pdBoosted ? pdBase : RealMoveSpeed;
                 World.PremiumDodgePlans++;
                 return pdBoosted ? RealMoveSpeed : RealMoveSpeed * ZWorld.PremiumDodgeSpeedMul;

@@ -279,7 +279,7 @@ namespace GarisKomando.EditorTools
             {
                 var w = Make(s, Map((18, 18))); var rock = Rock(w, 18, 18); rock.MaxHealth = rock.Health = 100000; var o = Tank(w, rock.CenterX + 23, FootY(rock));
                 var log = new List<ZEvent>(); Until(w, 5, () => o.AttackObject == rock, log);
-                var e = OzV11Kit.Dummy(w, o.CenterX + reach + 30, o.CenterY);                         // past its range, in its agro reach: Zod's passive check sends it after him
+                var e = OzV11Kit.Dummy(w, o.CenterX + reach + 30, o.CenterY);                         // past its range, in its agro reach: baseline passive check sends it after him
                 double t = Until(w, 1, () => o.Waypoints.Count > 0 || o.AttackObject != rock, log); Run(w, 0.02, log);
                 Case(t >= 0 && t <= 0.52 && !o.HeavyRockOn(rock), $"an enemy in the agro reach: the rock dropped in {t:0.00} s, the tank goes for him ({(o.Waypoints.Count > 0 ? o.Waypoints[0].mode.ToString() : "no waypoint")})");
             }

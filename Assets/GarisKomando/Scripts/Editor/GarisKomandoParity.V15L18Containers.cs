@@ -11,7 +11,7 @@ namespace GarisKomando.EditorTools
 {
     /// <summary>1.5 kit level18_containers: the parity row DV201 (level 18's shipping containers in the water, destructible), measured by the counted
     /// check (OzV15L18ContainersCount) on level 18's own map. The row is level 18's only: the other levels, the bot matches and the parity's other
-    /// probes are as before (the parity report's Zod rows and every other row's probe hold it off).</summary>
+    /// probes are as before (the parity report's the baseline rows and every other row's probe hold it off).</summary>
     public static partial class GarisKomandoParity
     {
         static void AddL18ContainersDeviations(List<Deviation> list)

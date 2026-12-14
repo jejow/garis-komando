@@ -32,7 +32,7 @@ namespace GarisKomando.EditorTools
         public const string FragKey = "mtank";
         const string M = "Garis Komando/Medium Tank/";
         const string L02 = "Assets/GarisKomando/Scenes/L02_Desert.unity", L17 = "Assets/GarisKomando/Scenes/L17_CarPark.unity";
-        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_2_20261022/v2_units/medium/proof"));
+        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_2_20261022/v2_units/medium/proof"));
         static OzUnitModels U => OzMediumTank.Models;
 
         static Transform Deep(Transform t, string name)

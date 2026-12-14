@@ -33,7 +33,7 @@ namespace GarisKomando.EditorTools
         const double FightCap = 90;
         const string Rule = "ApcSnipeDeviation";
 
-        /// <summary>The attackers counted: every robot, the jeep and the gatling (Zod's list of who can snipe: grunt, psycho, sniper, pyro, laser,
+        /// <summary>The attackers counted: every robot, the jeep and the gatling (baseline list of who can snipe: grunt, psycho, sniper, pyro, laser,
         /// jeep, gatling; the Tough cannot).</summary>
         public static readonly string[] Attackers = { "sniper", "jeep", "grunt", "psycho", "laser", "gatling", "pyro", "tough" };
 
@@ -260,7 +260,7 @@ namespace GarisKomando.EditorTools
                     foreach (var a in rows.Where(x => x == "pyro" || x == "tough"))
                     {
                         var t = T(a, "plain", Gap, true);
-                        sb.AppendLine(OzV11Kit.Verdict(t != null && t.sniped == 0, $"F2 {a}, rule on: never snipes ({t?.sniped}/{fights}; {(a == "pyro" ? "Zod's attack_snipe_chance 0" : "Zod: cannot snipe")})"));
+                        sb.AppendLine(OzV11Kit.Verdict(t != null && t.sniped == 0, $"F2 {a}, rule on: never snipes ({t?.sniped}/{fights}; {(a == "pyro" ? "Classic's attack_snipe_chance 0" : "Classic: cannot snipe")})"));
                     }
                     var sn = T("sniper", "plain", Gap, true);
                     var others = rows.Where(x => x != "sniper" && want.ContainsKey(x)).Select(x => (x, t: T(x, "plain", Gap, true))).Where(x => x.t != null && x.t.sniped > 0).ToList();
@@ -426,7 +426,7 @@ namespace GarisKomando.EditorTools
                         bool zodSnipable = false, zodUp = false;
                         while (w2.Time < 6) { w2.Tick(ZConst.TICK); w2.Events.Clear(); zodUp |= c2.ApcDriverUp; zodSnipable |= c2.CanBeSniped(); }
                         ZWorld.SnipeDeviation = snipeWas;
-                        sb.AppendLine(OzV11Kit.Verdict(!zodSnipable, $"R4 the rule switch on but driver sniping as in Zod (SnipeDeviation off): never snipable (driver up {zodUp}, snipable {zodSnipable})"));
+                        sb.AppendLine(OzV11Kit.Verdict(!zodSnipable, $"R4 the rule switch on but driver sniping under Classic rules (SnipeDeviation off): never snipable (driver up {zodUp}, snipable {zodSnipable})"));
                     }
                 }
                 if (inBuild)

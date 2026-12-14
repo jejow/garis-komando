@@ -45,7 +45,7 @@ namespace GarisKomando
         public static string TakeName(string job) => job == "fight" ? S.Prefix + "_fight_to_death_L02" : job == "snipe" ? S.Prefix + "_driver_snipe_L02" : S.Prefix + "_" + job + "_L02";   // k84: hv2_ / lt2_
         /// <summary>The close boarding take (picture a: hands on the rungs, the hop, the LEFT cupola): the camera at this height instead of the level's.</summary>
         public const float CloseHeight = 32f;
-        static readonly string Root = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../.."));
+        static readonly string Root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
         static string Dir => Path.Combine(Root, S.ProofDir);                                              // k84: the unit filmed's proof folder
         const int Fps = 30, Jpg = 92;
 
@@ -1524,7 +1524,7 @@ namespace GarisKomando
         /// <summary>k81d, item 130 : the red v2's driver comes UP out of the real (left) hatch and fires
         /// several shots before a blue sniper gets him. Staged and logged: the level's own robots near the stage stand down and walk away first
         /// (in k81c's take its armed grunts two tiles off the tank shot the resting driver 1.0 s in, and one of them boarded the empty tank);
-        /// two blue snipers stand in the tank's range without a weapon (the tank takes one as its target: Zod's lid roll opens the hatch, the
+        /// two blue snipers stand in the tank's range without a weapon (the tank takes one as its target: baseline lid roll opens the hatch, the
         /// driver comes up and fires at it with his own rifle); after his fourth shot a third, armed sniper walks in from out of range and snipes
         /// him (the game's snipe rule; nothing forces it); every blue robot then stands down and walks away; the empty, grey tank stands alone
         /// with its lid open; only then a red grunt walks up and boards it. The pass rule is counted (the FACT lines).</summary>
@@ -1566,7 +1566,7 @@ namespace GarisKomando
             yield return Hold(2.5f);
             yield return StartTake();
             yield return TakeWait(1.0f);
-            // 3. the tank takes sniper 1 as its target (Zod: the lid opens 4 times in 5 on a target that snipes); another roll on sniper 2 if not
+            // 3. the tank takes sniper 1 as its target (baseline: the lid opens 4 times in 5 on a target that snipes); another roll on sniper 2 if not
             hero.Damage = heroDamage; hero.AttackRadius = heroRadius;
             int shots0 = hero.DriverShots, hits0 = hero.DriverHits, tries = 0, upFirst = -1, snipedAt = -1, armedAt = -1, shotsAtSnipe = -1;
             float maxLid = 0f, bestOver = -9f;

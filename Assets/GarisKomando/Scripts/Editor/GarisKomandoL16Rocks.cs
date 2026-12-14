@@ -21,7 +21,7 @@ namespace GarisKomando.EditorTools
     {
         const string Dir = "Assets/GarisKomando/Models/L16/Rocks";
         const string TilesAsset = Dir + "/L16_rock_tiles.asset";
-        internal static string ListPath => Path.Combine(GarisKomandoPaths.RepoRoot, "work", "staging", "v1_1_20261012", "jungle_import", "J4_rims_rocks", "out", "blockout_v5_objects.json");
+        internal static string ListPath => Path.Combine(GarisKomandoPaths.ReviewRoot, "v1_1_20261012", "jungle_import", "J4_rims_rocks", "out", "blockout_v5_objects.json");
 
         [System.Serializable] internal class BObj { public string name, type, data, parent; public string[] colls, mats; public float[] loc, quat_wxyz, scale, min, max; public bool hidden; }
         [System.Serializable] class BDoc { public BObj[] objects; }

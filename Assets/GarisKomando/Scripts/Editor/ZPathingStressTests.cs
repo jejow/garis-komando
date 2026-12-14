@@ -12,7 +12,7 @@ namespace GarisKomando.EditorTools
     /// <summary>
     /// sim at 100 Hz on both real maps (terrain, buildings, bridges and rocks kept; map units, crates and flags removed; no
     /// production). Large mixed groups (6 squads = 19 robots + 6 vehicles per team) are sent, all to the same point like a
-    /// Zod group order, across bridges, through the L02 island chokepoint, into rivers and the harbour (robots wade, vehicles
+    /// Baseline group order, across bridges, through the L02 island chokepoint, into rivers and the harbour (robots wade, vehicles
     /// route around or stop at the bank), to unreachable spots (cliff, building interior) and back, plus two-way traffic
     /// (two armies of one team swapping banks over one bridge). Groups start on open ground (not in a rock pocket, not on a
     /// bridge or in its mouth). First, 5 detector self-tests prove every check fires on a case built to trip it (layer off)
@@ -20,7 +20,7 @@ namespace GarisKomando.EditorTools
     ///   - stuck: a unit with an order that has not moved 2 px for more than 3 s of game time, unless it waits in an orderly
     ///     way (lane, queue behind moving / waiting units; ZPathing.IsQueueWaiting) while the test itself sees traffic moving
     ///     within 12 tiles; orderly waits must stay under 120 s;
-    ///   - overlap: two units closer than ZPathing.MinSpacing - 1.5 px for more than 0.5 s (a robot boarding its vehicle, Zod's
+    ///   - overlap: two units closer than ZPathing.MinSpacing - 1.5 px for more than 0.5 s (a robot boarding its vehicle, baseline
     ///     scripted building moves and a fresh squad walking out of its factory excepted, ZPathing.PairExempt);
     ///   - water: any vehicle footprint on a water or deep-water tile (same probe as the parity suite);
     ///   - walls: any unit box (shrunk by 2 px) on a tile its own grid blocks (buildings, rocks, rails, cliffs; water for
@@ -57,7 +57,7 @@ namespace GarisKomando.EditorTools
         [MenuItem("Garis Komando/Run Pathing Stress Test")]
         public static string RunMenu() => Run().summary;
 
-        /// <summary>pathing = false runs the same scenarios on pure Zod movement (A/B); the speed rows are skipped then.</summary>
+        /// <summary>pathing = false runs the same scenarios on pure baseline movement (A/B); the speed rows are skipped then.</summary>
         public static Result Run(bool pathing = true, string reportFile = null)
         {
             var res = new Result();
@@ -73,7 +73,7 @@ namespace GarisKomando.EditorTools
             sb.AppendLine("# GarisKomando pathing stress test");
             sb.AppendLine();
             sb.AppendLine($"Generated {DateTime.Now:yyyy-MM-dd HH:mm} by `GarisKomando/Run Pathing Stress Test` (headless base sim, 100 Hz), pathing layer " +
-                          $"**{(pathing ? "ON" : "OFF (pure Zod)")}**, {(DateTime.Now - t0).TotalSeconds:F0} s wall time. **{res.pass}/{res.total} PASS**.");
+                          $"**{(pathing ? "ON" : "OFF (pure Classic)")}**, {(DateTime.Now - t0).TotalSeconds:F0} s wall time. **{res.pass}/{res.total} PASS**.");
             sb.AppendLine();
             sb.AppendLine($"Limits: stuck > {StuckLimit} s (orderly lane / queue waits excepted while traffic within 12 tiles moves, < {OrderlyWaitLimit} s), overlap closer than the spacing - {OverlapTolerance} px " +
                           $"for > {OverlapLimit} s (robots 12 px, robot-vehicle 22 px, vehicles 32 px), no vehicle on water, no unit on a wall / building tile, nobody left with an order, arrival within {ArrivalTiles} tiles. " +
@@ -82,7 +82,7 @@ namespace GarisKomando.EditorTools
             sb.AppendLine("| Test | Expected | Measured | Result | Note |");
             sb.AppendLine("|---|---|---|---|---|");
             foreach (var r in res.rows) sb.AppendLine($"| {r.test} | {r.expected} | {r.measured} | {(r.pass ? "PASS" : "**FAIL**")} | {r.note} |");
-            res.file = reportFile ?? Path.Combine(GarisKomandoPaths.Records, pathing ? "pathing_stress_report.md" : "pathing_stress_report_zod_raw.md");
+            res.file = reportFile ?? Path.Combine(GarisKomandoPaths.Records, pathing ? "pathing_stress_report.md" : "pathing_stress_report_classic_raw.md");
             File.WriteAllText(res.file, sb.ToString());
             res.summary = $"pathing stress ({(pathing ? "on" : "off")}): {res.pass}/{res.total} PASS" +
                           string.Concat(res.rows.Where(r => !r.pass).Select(r => $"\nFAIL {r.test}: {r.measured} {r.note}"));
@@ -166,12 +166,12 @@ namespace GarisKomando.EditorTools
         }
 
         // ------------------------------------------------------------------ detector self-tests
-        /// <summary>The checks must catch what they are meant to catch: each detector runs on a case built to trip it (pure Zod,
+        /// <summary>The checks must catch what they are meant to catch: each detector runs on a case built to trip it (pure the baseline,
         /// layer off) and must fire; a clean case with the layer on must trip none of them. A 48 x 48 test map: open ground, a
         /// water pool (tiles 30-35 x 10-20) and an impassable block (tiles 10-13 x 30-33).</summary>
         internal static void DetectorSelfTests(List<Row> rows)
         {
-            // 1. overlap: two empty jeeps parked on one spot, and a Zod squad (3 grunts) walking stacked on one pixel
+            // 1. overlap: two empty jeeps parked on one spot, and a baseline squad (3 grunts) walking stacked on one pixel
             {
                 var w = TestWorld(false);
                 var a = w.CreateObject("vehicle", "jeep", 5 * 16, 5 * 16, Team.Neutral);
@@ -180,7 +180,7 @@ namespace GarisKomando.EditorTools
                 var list = new List<ZObject> { a, b, sq }; list.AddRange(sq.Minions);
                 w.SendWaypoints(Team.Red, sq, new[] { ZWaypoint.Move(25 * 16 + 8, 22 * 16 + 8) });
                 var watch = RunFor(w, list, 2.0, false);
-                rows.Add(SelfRow("detector self-test: overlap (2 jeeps parked on one spot + a Zod squad walking stacked, layer off)",
+                rows.Add(SelfRow("detector self-test: overlap (2 jeeps parked on one spot + a Classic squad walking stacked, layer off)",
                                  "4 pairs flagged", $"{watch.OverlapPairs} pairs, longest {watch.MaxOverlap:F2} s", watch.OverlapPairs == 4));
             }
             // 2. stuck: a jeep that keeps its order but cannot move (speed 0 after the order was accepted)
@@ -264,7 +264,7 @@ namespace GarisKomando.EditorTools
         }
 
         /// <summary>6 squads (Grunt 3, Tough 2, Pyro 4, Laser 4, Sniper 3, Psycho 3) + 6 vehicles (Jeep, Light, Medium, Heavy,
-        /// APC, Mobile Missile) around an anchor tile, each squad on one pixel like Zod.</summary>
+        /// APC, Mobile Missile) around an anchor tile, each squad on one pixel like the baseline.</summary>
         static List<ZObject> Group(ZWorld w, Team team, int ax, int ay)
         {
             var reach = w.Pathing.Reach;
@@ -349,7 +349,7 @@ namespace GarisKomando.EditorTools
                 w.Events.Clear();
                 watch.Tick();
                 OnTick?.Invoke(name, w, units);
-                bool idle = units.All(u => w.Get(u.Id) != u || u.Waypoints.Count == 0);         // (no waypoint = idle: Zod may leave a < 0.1 px/s velocity)
+                bool idle = units.All(u => w.Get(u.Id) != u || u.Waypoints.Count == 0);         // (no waypoint = idle: baseline may leave a < 0.1 px/s velocity)
                 if (!idle) idleSince = -1;
                 else if (idleSince < 0) idleSince = w.Time;
                 else if (w.Time - idleSince >= 1.0) break;
@@ -362,7 +362,7 @@ namespace GarisKomando.EditorTools
             foreach (var u in alive)
             {
                 if (u.IsMinion)
-                {                                                                              // Zod: minions stop when their leader stops
+                {                                                                              // Baseline: minions stop when their leader stops
                     double ds = Math.Sqrt((double)(u.CenterX - u.Leader.CenterX) * (u.CenterX - u.Leader.CenterX) + (double)(u.CenterY - u.Leader.CenterY) * (u.CenterY - u.Leader.CenterY)) / 16;
                     if (ds > worstSquad) { worstSquad = ds; squadWho = $"{u.Type}#{u.Id}(m) at ({u.CenterX >> 4},{u.CenterY >> 4})"; }
                     continue;
@@ -430,12 +430,12 @@ namespace GarisKomando.EditorTools
                 return false;
             }
 
-            /// <summary>Zod's scripted building moves (crane / repair / fort entry, factory exit) drive through walls by design.</summary>
+            /// <summary>baseline scripted building moves (crane / repair / fort entry, factory exit) drive through walls by design.</summary>
             static bool ScriptedMove(ZObject u) => u.Waypoints.Count > 0 && (u.Waypoints[0].mode == WpMode.CraneRepair || u.Waypoints[0].mode == WpMode.UnitRepair ||
                                                                               u.Waypoints[0].mode == WpMode.EnterFort || u.Waypoints[0].mode == WpMode.ForceMove);
 
             /// <summary>The unit's box, shrunk by 2 px, lies on a tile its own grid blocks (buildings, rock walls, bridge rails, cliffs,
-            /// water for vehicles). Zod's own move test shrinks by 1 px, so this allows 1 px more.</summary>
+            /// water for vehicles). baseline own move test shrinks by 1 px, so this allows 1 px more.</summary>
             public static bool OnBlockedTile(ZWorld w, ZObject u)
             {
                 int x0 = u.LocX + 2, y0 = u.LocY + 2, x1 = u.LocX + u.WidthPix - 3, y1 = u.LocY + u.HeightPix - 3;

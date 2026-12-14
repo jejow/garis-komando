@@ -23,7 +23,7 @@ namespace GarisKomando.EditorTools
         const string Tex = "Assets/GarisKomando/Textures/L16/Flora";
         const string Kit = Dir + "/L16_flora_kit.fbx";
         const string FarAsset = Dir + "/L16_flora_far.asset";
-        static string PlacesPath => Path.Combine(GarisKomandoPaths.RepoRoot, "work", "staging", "v1_1_20261012", "jungle_import", "J6_flora", "out", "L16_flora_places.json");
+        static string PlacesPath => Path.Combine(GarisKomandoPaths.ReviewRoot, "v1_1_20261012", "jungle_import", "J6_flora", "out", "L16_flora_places.json");
 
         [System.Serializable] class MatRow { public string key, image; public float[] color; }
         [System.Serializable] class Row { public string name, data, family, kind; public int[] cell, tile; public float[] loc, quat_wxyz, scale; }

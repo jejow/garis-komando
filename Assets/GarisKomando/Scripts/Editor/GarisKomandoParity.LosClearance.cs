@@ -13,9 +13,9 @@ namespace GarisKomando.EditorTools
     {
         // ------------------------------------------------------------------ DV22 building clearance
         /// <summary>Both levels: tiles DV22 blocks / keeps open; then at the L02 red fort (fort_back 48,72) a red grunt squad and
-        /// a heavy tank are ordered through every Zod-walkable tile of the fort's rect + 1 ring, once with DV22 off (base grid)
+        /// a heavy tank are ordered through every the baseline-walkable tile of the fort's rect + 1 ring, once with DV22 off (base grid)
         /// and once on: unit samples (every 0.05 s) whose centre stands on a tile the fort's mesh covers by >= 50 %, outside
-        /// Zod's gate route.</summary>
+        /// the baseline's gate route.</summary>
         static Deviation DevClearance(Func<string, int, int> getInt)
         {
             bool saved = ZWorld.ClearanceDeviation, freeze = ZWorld.EndFreezeDeviation, gun = ZWorld.FortGunDeviation;
@@ -29,15 +29,15 @@ namespace GarisKomando.EditorTools
                     var w = ZWorld.Create(SettingsText, MapText(lv), 1);
                     parts.Add($"{lv}: {w.Clearance.Added.Count} tiles blocked ({string.Join(", ", w.Clearance.Added.GroupBy(t => t.type).Select(g => g.Key + " " + g.Count()))}), {w.Clearance.KeptOpen.Count} gate-route tiles kept open");
                 }
-                bool pc44 = ZWorld.PathV3Deviation; int off, offDone;                  // pathing_v3: the Zod column without DV44 / DV47
+                bool pc44 = ZWorld.PathV3Deviation; int off, offDone;                  // pathing_v3: the baseline column without DV44 / DV47
                 try { ZWorld.PathV3Deviation = false; off = ClearanceWalk(false, out offDone); } finally { ZWorld.PathV3Deviation = pc44; }
                 int on = ClearanceWalk(true, out int onDone);
                 bool pref = getInt("oz_clearance_sim", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
                 return new Deviation
                 {
                     id = "DV22", change = "Building clearance (units keep off the 3D building meshes)",
-                    zod = "a building blocks its own tile pattern only (brobot / bvehicle / brepair / bradar); the 3D fort is 20 x 19.8 m in Zod's 10 x 12 / 10 x 11 rect, so its front / back wall rows 9-10 and some tower corners stand on Zod-walkable tiles, the radar dish base on its open corner (3,2)",
-                    gariskomando = "every Zod-walkable tile the building mesh covers (measured from the models, ZClearance.Mesh) is blocked at map load, except Zod's gate route through the fort (creation point to exit, ENTER_FORT); pushes / sidesteps never go deeper into a 2 px (robot) / 4 px (vehicle) margin round mesh and prop tiles, idle units ease out of it, group spots prefer spots clear of it; the view never slides a model into a mesh",
+                    zod = "a building blocks its own tile pattern only (brobot / bvehicle / brepair / bradar); the 3D fort is 20 x 19.8 m in Classic's 10 x 12 / 10 x 11 rect, so its front / back wall rows 9-10 and some tower corners stand on Classic-walkable tiles, the radar dish base on its open corner (3,2)",
+                    gariskomando = "every Classic-walkable tile the building mesh covers (measured from the models, ZClearance.Mesh) is blocked at map load, except Classic's gate route through the fort (creation point to exit, ENTER_FORT); pushes / sidesteps never go deeper into a 2 px (robot) / 4 px (vehicle) margin round mesh and prop tiles, idle units ease out of it, group spots prefer spots clear of it; the view never slides a model into a mesh",
                     measured = string.Join("; ", parts) + $"; L02 red fort perimeter walk (grunt squad + heavy): unit samples standing in the fort's walls base grid {off} -> DV22 {on} (walks finished within 300 s: {offDone}/2 -> {onDone}/2; DV22 turns the blocked goals into detours)",
                     toggle = $"ZWorld.ClearanceDeviation (static, read when a world is created); PlayerPrefs oz_clearance_sim = {(getInt("oz_clearance_sim", 1) == 1 ? "1 (on, default)" : "0 (off)")}; off in 'Classic mode'",
                     status = !pref ? DevActive + " (off)" : on == 0 && off > 0 ? DevActive : DevCheck,
@@ -107,7 +107,7 @@ namespace GarisKomando.EditorTools
                     var ord = LosRun("light", sx, sy, tx, ty, true, out int t2, out double first, out double moved);
                     var how = LosRun("howitzer", hx, hy, htx, hty, false, out _, out _, out _);
                     through += t1 + t2; idleShots += idle.shots; orderedShots += ord.shots; howShots += how.arcs;
-                    rows.Add($"{name}: Zod {z.shots} shots through the wall in 30 s idle; DV23 idle {idle.shots} shots, attack order: first shot at {(first < 0 ? "never" : $"{first:0.00} s")}, {moved:0} px from its start, howitzer {how.arcs} shells over");
+                    rows.Add($"{name}: Classic {z.shots} shots through the wall in 30 s idle; DV23 idle {idle.shots} shots, attack order: first shot at {(first < 0 ? "never" : $"{first:0.00} s")}, {moved:0} px from its start, howitzer {how.arcs} shells over");
                 }
                 bool pref = getInt("oz_los_sim", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
                 bool ok = through == 0 && idleShots == 0 && orderedShots > 0 && howShots > 0 && zodIdle > 0;
@@ -115,7 +115,7 @@ namespace GarisKomando.EditorTools
                 {
                     id = "DV23", change = "Line of sight for direct fire (never through walls; arcing fire goes over)",
                     zod = "range + destroyable barriers only: a 2D unit shoots through buildings, fort walls and cliffs",
-                    gariskomando = "direct fire (robot guns, lasers, jeep, tanks, gun, gatling, missile cannon, APC, bazooka) needs a clear tile line past cliffs, building meshes (>= 40 % of a tile), rocks, huts and tall props (ZSight, symmetric Bresenham, memoised); auto-targeting, attack-move and agro skip blocked targets, an ordered target is shot from the nearest spot in range with a line (none = the order ends); howitzer, Mobile Missile, the fort gun and grenade throws fire over; a tower gun sees over its own fort; automatic moves (idle agro, attack-move picks, auto-grab of flags / empty vehicles / cannons / crates) need the unit's own line of sight for every weapon, arcing included, and an automatic agro ends when the target goes out of sight; explicit player orders never need it; Zod's damage, ranges and rates unchanged",
+                    gariskomando = "direct fire (robot guns, lasers, jeep, tanks, gun, gatling, missile cannon, APC, bazooka) needs a clear tile line past cliffs, building meshes (>= 40 % of a tile), rocks, huts and tall props (ZSight, symmetric Bresenham, memoised); auto-targeting, attack-move and agro skip blocked targets, an ordered target is shot from the nearest spot in range with a line (none = the order ends); howitzer, Mobile Missile, the fort gun and grenade throws fire over; a tower gun sees over its own fort; automatic moves (idle agro, attack-move picks, auto-grab of flags / empty vehicles / cannons / crates) need the unit's own line of sight for every weapon, arcing included, and an automatic agro ends when the target goes out of sight; explicit player orders never need it; Classic's damage, ranges and rates unchanged",
                     measured = string.Join("; ", rows) + $"; direct shots through a blocked line {through}",
                     toggle = $"ZWorld.LosDeviation (static); PlayerPrefs oz_los_sim = {(getInt("oz_los_sim", 1) == 1 ? "1 (on, default)" : "0 (off)")}; off in 'Classic mode'",
                     status = !pref ? DevActive + " (off)" : ok ? DevActive : DevCheck,

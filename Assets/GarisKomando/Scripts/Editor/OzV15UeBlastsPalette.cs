@@ -22,7 +22,7 @@ namespace GarisKomando.EditorTools
         static void Begin()
         {
             if (!Application.isPlaying) { Debug.LogWarning("[OzV15UeBlastsPalette] enter Play on the MainMenu scene first"); return; }
-            outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/owner_frames/explosions6/palette_r6")).Replace('\\', '/');
+            outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_5/owner_frames/explosions6/palette_r6")).Replace('\\', '/');
             Directory.CreateDirectory(outDir); log = new System.Text.StringBuilder(); fails = 0;
             run = Run(); waitUntil = 0; EditorApplication.update -= Tick; EditorApplication.update += Tick;
         }

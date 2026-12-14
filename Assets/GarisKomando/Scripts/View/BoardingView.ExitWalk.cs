@@ -17,11 +17,11 @@ namespace GarisKomando
     ///    (Sim/ZObject.ExitWalk.cs) keeps the robot out of the fight until its figure stands on its spot (no shot, no step, not a target);
     ///    a walk that would end after the rules' out moment (the APC's walk round its hull) plays the rest of its way evenly faster
     ///    (at most <see cref="ExitDuePaceMax"/> x), so the figure is there first;
-    ///  * the last stretch, the walk on to the robot, arrives on time but follows the robot if it moved meanwhile (Zod's own crews may), at
+    ///  * the last stretch, the walk on to the robot, arrives on time but follows the robot if it moved meanwhile (baseline own crews may), at
     ///    most <see cref="ExitChaseMps"/> (the running clip at the pace drawn), and ends ON it: the robot's own model takes over with no gap;
     ///    over the walk's last <see cref="ExitFaceBlendSec"/> the figure turns to the facing that model has (its heading or its aim), so the
     ///    hand-over has no turn either, and the fight's own pose follows from there;
-    ///  * a shot its robot fires while the figure still walks (Zod's own crews: the rules let them fire at once; a few hundredths at the end
+    ///  * a shot its robot fires while the figure still walks (baseline own crews: the rules let them fire at once; a few hundredths at the end
     ///    of a DV132 walk; a figure saved off a destroyed shuttle's ramp walking on to its robot, K418) is held and drawn from the robot's own model once the walk is over (at most <see cref="ExitHeldMax"/>,
     ///    <see cref="ExitReleaseGapSec"/> apart, with its sound; the rules dealt the damage at the time, as for a knocked-down robot's held
     ///    shots); a killing shot is drawn at once (its target's death plays now).

@@ -11,7 +11,7 @@ namespace GarisKomando.EditorTools
 {
     /// <summary>
     /// Bot vs bot on a real map, headless (the same sim the game runs, 100 Hz ticks): logs every zone capture, every unit
-    /// produced (elapsed time checked against Zod's build-time formula at completion), eliminations and the winner, plus
+    /// produced (elapsed time checked against the baseline build-time formula at completion), eliminations and the winner, plus
     /// </summary>
     public static class GarisKomandoBotMatch
     {
@@ -56,7 +56,7 @@ namespace GarisKomando.EditorTools
                                 string unitType = u != null ? u.Type : (b.CurUnit ?? "?");
                                 double expected = b.BuildTimeModified(w.S.Unit(u != null ? u.Type : BuiltCannonType(b))?.build_time ?? 0);
                                 bool rescaled = track.TryGetValue(b.Id, out var trk) && trk.rescaled;
-                                // exact when nothing changed; after a mid-build re-scale Zod completes on the first tick past the new end
+                                // exact when nothing changed; after a mid-build re-scale the baseline completes on the first tick past the new end
                                 bool ok = u == null || Math.Abs(e.value - expected) <= 0.011 || (rescaled && e.value >= expected - 0.011);
                                 if (!ok) badBuild++;
                                 nBuilt++;

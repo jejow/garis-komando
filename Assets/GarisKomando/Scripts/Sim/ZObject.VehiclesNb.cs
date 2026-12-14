@@ -6,24 +6,24 @@ namespace GarisKomando.Sim
     /// static switch (default on, ZGame sets them at every start from PlayerPrefs; off in 'Classic mode' and in every parity run).
     /// <list type="bullet">
     /// <item><b>DV30 heavy tank twin barrels</b>: the two barrels fire one after the other (one-two, not together), each
-    /// shot with half of Zod's heavy tank damage so the total matches. Zod fires ONE missile of `Damage` every attack_speed
+    /// shot with half of the baseline's heavy tank damage so the total matches. The baseline fires ONE missile of `Damage` every attack_speed
     /// (heavy 5000 HP every 4.088 s). With DV30 the cycle, range, lead, scatter, missile speed, splash radius
-    /// and the target's dodge stay Zod's; the cycle's missile carries floor(Damage / 2) and a second missile carrying the rest
-    /// (Damage - floor(Damage / 2): the pair always sums to Zod's Damage exactly) leaves <see cref="ZWorld.HeavyPairGap"/> s later
-    /// with Zod's own lead + scatter at the same target (or the first shell's point when the target is gone). Its MissileFired
-    /// event carries flag2 = true (second barrel), which no Zod consumer reads for MissileFired. A heavy that dies or loses its
+    /// and the target's dodge stay the baseline's; the cycle's missile carries floor(Damage / 2) and a second missile carrying the rest
+    /// (Damage - floor(Damage / 2): the pair always sums to baseline Damage exactly) leaves <see cref="ZWorld.HeavyPairGap"/> s later
+    /// with the baseline's own lead + scatter at the same target (or the first shell's point when the target is gone). Its MissileFired
+    /// event carries flag2 = true (second barrel), which no the baseline consumer reads for MissileFired. A heavy that dies or loses its
     /// driver before the second shell does not fire it.</item>
     /// <item><b>DV31 crane driver shoots back</b>: when the crane is under
-    /// attack its driver pops out of a hatch and shoots back. Zod's crane has no weapon (Damage 0, never CanAttack, never agros). With DV31
+    /// attack its driver pops out of a hatch and shoots back. the baseline's crane has no weapon (Damage 0, never CanAttack, never agros). With DV31
     /// a crewed crane checks every 0.5 s (like CheckPassiveEngage) for an enemy unit that is attacking IT (AttackObject == crane,
-    /// or an Attack / Agro waypoint on it) and stands within the driver's rifle range with a clear line (Zod's engage barrier +
+    /// or an Attack / Agro waypoint on it) and stands within the driver's rifle range with a clear line (the baseline's engage barrier +
     /// DV23 sight); the first such unit in object order becomes its target. The driver pops out of the cab hatch
-    /// (<see cref="ZWorld.CraneGunPopSeconds"/>, the lid + rise) and fires the grunt's rifle: Zod's grunt damage, hit chance and
+    /// (<see cref="ZWorld.CraneGunPopSeconds"/>, the lid + rise) and fires the grunt's rifle: baseline grunt damage, hit chance and
     /// cycle (hitscan branch; no snipe: a crane is not a sniping unit). The crane keeps its orders (repair
     /// missions, moves), never gets an agro waypoint, never engages anyone who is not shooting at it; CanAttack() stays false, so
-    /// Zod's passive engage, auto-grab and the CPU's unit logic see the same crane as before.</item>
+    /// the baseline's passive engage, auto-grab and the CPU's unit logic see the same crane as before.</item>
     /// </list>
-    /// Deterministic: sim time and the world's own Zod rand() stream only, no frame time, no view state (multiplayer-ready rule).
+    /// Deterministic: sim time and the world's own the baseline rand() stream only, no frame time, no view state (multiplayer-ready rule).
     /// </summary>
     public partial class ZObject
     {
@@ -33,7 +33,7 @@ namespace GarisKomando.Sim
         /// <summary>DV30: the heavy's second shell is loaded (sim time it leaves; -1 = none). View / probes.</summary>
         public double HeavySecondAt => hpSecondAt;
 
-        /// <summary>ProcessAttackDamage (missile branch, not a grenade): the damage the cycle's missile carries. Zod = Damage; DV30 on a
+        /// <summary>ProcessAttackDamage (missile branch, not a grenade): the damage the cycle's missile carries. The baseline = Damage; DV30 on a
         /// heavy tank = the first barrel's half, and the second barrel is loaded for HeavyPairGap s later.</summary>
         int HeavyPairFirst(double time, ZObject t, bool playerGiven, int tx, int ty)
         {
@@ -45,7 +45,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>Top of ProcessAttackDamage, every tick: fires the loaded second barrel when its time has come (whatever the unit
-        /// does meanwhile: a new order, a lost target, driving on). Zod's lead + scatter for its own flight, the target dodges.</summary>
+        /// does meanwhile: a new order, a lost target, driving on). the baseline's lead + scatter for its own flight, the target dodges.</summary>
         void HeavyPairStep(double time)
         {
             if (hpSecondAt < 0 || time + 1e-9 < hpSecondAt) return;
@@ -57,7 +57,7 @@ namespace GarisKomando.Sim
             if (t != null && !t.Destroyed && t.KillAt < 0 && t.Owner != Owner)
             {
                 if (!EstimateMissileTarget(t, MissileSpeed, out tx, out ty)) { tx = t.CenterX; ty = t.CenterY; }
-                tx += World.Rng.Next(32) - 16; ty += World.Rng.Next(32) - 16;                 // Zod's scatter
+                tx += World.Rng.Next(32) - 16; ty += World.Rng.Next(32) - 16;                 // the baseline's scatter
                 HeavyRockAim(t, ref tx, ref ty);                                                // DV164: at the rock's drawn foot (Sim/ZObject.HeavyRock.cs)
                 ShellOverCover(t, ref tx, ref ty);                                              // DV122: the second shell too may skim over a kneeling / lying sniper (Sim/ZObject.ProneTarget.cs)
             }
@@ -81,11 +81,11 @@ namespace GarisKomando.Sim
         public bool CraneGunUp => ZWorld.CraneGunDeviation && Type == "crane" && Kind == ZKind.Vehicle && !Destroyed && Owner != Team.Neutral &&
                                   (cgTarget != null || World.Time - cgLastShot < ZWorld.CraneGunLinger);
 
-        /// <summary>The driver's rifle (Zod's grunt: 11 HP, 70 %, 0.5 s, 120 px). A crane is always driven by the robot that took it,
+        /// <summary>The driver's rifle (the baseline's grunt: 11 HP, 70 %, 0.5 s, 120 px). A crane is always driven by the robot that took it,
         /// but a cab hatch fits a rifle only, so every driver type shoots the grunt's rifle.</summary>
         ZUnitSettings CraneRifle => World.S.Unit("grunt");
 
-        /// <summary>End of ProcessServer, every tick (after Zod's own attack code, which never fires for a crane).</summary>
+        /// <summary>End of ProcessServer, every tick (after the baseline's own attack code, which never fires for a crane).</summary>
         void CraneGunStep(double time)
         {
             if (Type != "crane" || Kind != ZKind.Vehicle) return;
@@ -95,7 +95,7 @@ namespace GarisKomando.Sim
             if (cgTarget != null && !CraneGunValid(cgTarget, u.attack_radius)) cgTarget = null;
             if (time >= cgNextScan)
             {
-                cgNextScan = time + 0.5;                                                        // Zod's passive check interval
+                cgNextScan = time + 0.5;                                                        // the baseline's passive check interval
                 if (cgTarget == null)
                 {
                     foreach (var o in World.Objects)
@@ -130,7 +130,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>vehicles_nb_v1 DV30: the heavy tank fires its two barrels one-two, half of Zod's damage each (ZObject.VehiclesNb.cs).
+        /// <summary>vehicles_nb_v1 DV30: the heavy tank fires its two barrels one-two, half of the baseline's damage each (ZObject.VehiclesNb.cs).
         /// OFF = Classic mode (one shell of the full damage). Static like DuelDeviation; ZGame sets it at every start (PlayerPrefs
         /// oz_heavy_pair, ClassicRulesKey).</summary>
         public static bool HeavyPairDeviation = true;
@@ -140,13 +140,13 @@ namespace GarisKomando.Sim
         /// <summary>vehicles_nb_v1 DV31: a crewed crane's driver pops out of the cab hatch and shoots back at units attacking it
         /// (ZObject.VehiclesNb.cs). OFF = Classic mode (the crane has no weapon). PlayerPrefs oz_crane_gun, ClassicRulesKey.</summary>
         public static bool CraneGunDeviation = true;
-        /// <summary>The driver's first shot waits for the lid (Zod's lid 0.4 s, BoardingView) and his rise (0.3 s).</summary>
+        /// <summary>The driver's first shot waits for the lid (the baseline's lid 0.4 s, BoardingView) and his rise (0.3 s).</summary>
         public const double CraneGunPopSeconds = 0.7;
         /// <summary>Seconds the driver stays up after his last shot (then he drops back in and the lid closes).</summary>
         public const double CraneGunLinger = 2.0;
         /// <summary>
         /// The lone crew rifles of the deviations (DV31 crane driver, DV41 fort roof defender, DV15 APC driver
-        /// without passengers) hit with a grunt SQUAD's rifle (Zod's 3 grunts x 11 HP = 33 HP per hit, the firepower a Zod APC driven
+        /// without passengers) hit with a grunt SQUAD's rifle (the baseline's 3 grunts x 11 HP = 33 HP per hit, the firepower a baseline APC driven
         /// by a grunt squad has), same hit chance, cycle and range. Applies only while the deviation itself is on.</summary>
         public const int CrewRifleMul = 3;
     }

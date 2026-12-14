@@ -361,7 +361,7 @@ namespace GarisKomando
         /// <summary>The unit's box (shrunk 2 px, like the stress suite) on a tile its own grid blocks that is not a soft blocker / the test wreck.</summary>
         bool OnHardTile(ZObject u, ZObject wreck)
         {
-            if (u.PathInBuildingStage) return false;                                              // (Zod's scripted building moves drive through walls)
+            if (u.PathInBuildingStage) return false;                                              // (baseline scripted building moves drive through walls)
             int x0 = u.LocX + 2, y0 = u.LocY + 2, x1 = u.LocX + u.WidthPix - 3, y1 = u.LocY + u.HeightPix - 3;
             for (int ty = y0 >> 4; ty <= y1 >> 4; ty++)
                 for (int tx = x0 >> 4; tx <= x1 >> 4; tx++)

@@ -26,7 +26,7 @@ namespace GarisKomando.EditorTools
                 gariskomando = "target (player's ATTACK, AGRO, idle pick, attack-move pick) = an enemy crewed vehicle DV182 may ram except the jeep and the light tank (the Bizon: + every ground gun DV183 may crush): inside gun range it drives straight in, gun firing, until DV182 / DV183 start (unchanged); its own pick takes the nearest such target first (whole numbers, ties by object order); "
                         + "fallback (stand and fire) for " + ZObject.RamFirstCoolTicks + " ticks when blocked, held still for " + ZObject.RamFirstHeldTicks + " ticks, the chase over " + ZObject.RamFirstMaxTicks + " ticks or no way; HOLD POSITION and a plain MOVE: unchanged",
                 measured = measured,
-                toggle = "ZWorld.BigTankRamFirstDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off; needs DV180 / DV182 or DV181 / DV183)",
+                toggle = "ZWorld.BigTankRamFirstDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Classic rows and probes hold it off; needs DV180 / DV182 or DV181 / DV183)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

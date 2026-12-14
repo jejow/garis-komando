@@ -14,7 +14,7 @@ namespace GarisKomando.EditorTools
     /// the old straight right / bottom pond edges, a broken shore lace and plunge rings. The D01 WaterfallFx (scrolling, foam, mist,
     /// spray, light, the 3D loop sound) now drives the WF3 children (the old kit pieces are switched off and ignored). Idempotent.
     /// Waterfall v3: revert to v2; Details v2/Build and Place bakes v2 again); these files stay so v3 can be installed from this menu.
-    /// View only: no sim change, no Zod tile touched, no colliders.
+    /// View only: no sim change, no baseline tile touched, no colliders.
     /// </summary>
     public static class GarisKomandoWaterfallV3
     {

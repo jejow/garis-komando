@@ -6,7 +6,7 @@
 //     (OzL18BriefingStage.Convoy.cs). On the cut into the shot `three_blasts` his palm has met the wrong button: PressToBlast later the
 //     west bridge goes, then the middle, then the east one (BlastGap apart; three charges a span), with the game's own explosion, its
 //     bridge break-up, the bridge kit's own chunks, water columns and the ruin fire; every tank on a deck is thrown, its turret flies off
-//     spinning (classic Z), it hits the water and goes up in it (OzL18BriefingStage.Blast.cs); the tanks behind a deck brake too late and
+//     spinning, it hits the water and goes up in it (OzL18BriefingStage.Blast.cs); the tanks behind a deck brake too late and
 //     go over the broken end one after another (Convoy.cs). Each blast kicks the camera inside the flight's picture (FlightKick). From
 //     its blast on a span shows the level's real destroyed model: at the hand-back the picture IS the rules' start state.
 //   RED: the briefing opens a moment after the blasts: three fresh fireballs on the broken spans, the cloud rising, the last hulls going

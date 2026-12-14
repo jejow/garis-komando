@@ -12,7 +12,7 @@ namespace GarisKomando.EditorTools
     /// slope and platform edge; a level: flat ground). Report and frames: the kit's proof folder (check_&lt;date_time&gt;_&lt;where&gt;/).</summary>
     public static class OzV15RobotPiecesR11Menu
     {
-        public static string ProofDir => Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/kits/robot_pieces_ground_r11b/proof"));   // 1.5 kit robot_pieces_ground_r11b: the fix round's proof folder
+        public static string ProofDir => Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_5/kits/robot_pieces_ground_r11b/proof"));   // 1.5 kit robot_pieces_ground_r11b: the fix round's proof folder
         const string Out = "Assets/GarisKomando/Resources/GarisKomando/OzRobotDrawnPoints.bytes";
         static readonly string[] PrefabDirs = { "Assets/GarisKomando/Prefabs", "Assets/GarisKomando/Resources/GarisKomando/HeroSquad" };
         static readonly string[] ModelDirs = { "Assets/GarisKomando/Models/BS01" };

@@ -156,7 +156,7 @@ namespace GarisKomando.EditorTools
         static string Root()
         {
             if (!string.IsNullOrEmpty(OutRoot)) return OutRoot;
-            return Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/kits/l02_loading_sunrise_r7/proof")).Replace('\\', '/');
+            return Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_5/kits/l02_loading_sunrise_r7/proof")).Replace('\\', '/');
         }
 
         /// <summary>Top-down RGB bytes of a texture (Unity holds the bottom row first).</summary>

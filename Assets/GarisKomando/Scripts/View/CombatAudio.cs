@@ -433,7 +433,7 @@ namespace GarisKomando
             {
                 var vp = cam.WorldToViewportPoint(pos);
                 if (OzFpsView.Own(pos)) vp = new Vector3(0.5f, 0.5f, 1f);   // 1.4 fps_view: the viewed unit's own sound is in view (View/OzFpsView.cs); false while the view is off
-                if (vp.z < 0 || vp.x < -0.35f || vp.x > 1.35f || vp.y < -0.35f || vp.y > 1.35f)            // Zod: only sounds in view ...
+                if (vp.z < 0 || vp.x < -0.35f || vp.x > 1.35f || vp.y < -0.35f || vp.y > 1.35f)            // Baseline: only sounds in view ...
                 {   // ... audio_v2: off-screen combat is quieter and muffled, not gone (the distant-battle rule)
                     var kb = Info(key).bus;
                     if (!distantBattle || vp.z < 0 || !rig || (kb != Bus.Weapons && kb != Bus.Explosions && kb != Bus.Destruction)) { OzSoundLog.Add("CA", key, names[0], "DROP off screen", 0f, pos); return; }

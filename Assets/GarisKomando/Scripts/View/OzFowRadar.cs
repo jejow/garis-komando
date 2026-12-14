@@ -8,7 +8,7 @@ namespace GarisKomando
     /// View/OzFogOfWar.Radar.cs
     /// feeds it every frame with the player's standing radars; the reveal map is <see cref="OzFowMask"/>.
     /// <list type="bullet">
-    /// <item>Every standing radar of the player's side opens a circle of <see cref="CirclePx"/> Zod px (48 m) round its centre
+    /// <item>Every standing radar of the player's side opens a circle of <see cref="CirclePx"/> baseline px (48 m) round its centre
     /// (<see cref="OzFowMask.StampFractional"/>, a max-blit: explore-once, ground once opened is never covered again).</item>
     /// <item>A radar newly seen (gained with its zone, rebuilt from a ruin, or every radar after <see cref="Reset"/>: the testing panel's
     /// COVER AGAIN) grows its circle to 48 m over <see cref="GrowSeconds"/> of real time with smootherstep easing (<see cref="Ease"/>,
@@ -25,7 +25,7 @@ namespace GarisKomando
     /// </summary>
     public sealed class OzFowRadar
     {
-        /// <summary>The radar circle: 384 Zod px = 48 m (8 px = 1 m), to the outer end of the soft edge as every sight circle.</summary>
+        /// <summary>The radar circle: 384 baseline px = 48 m (8 px = 1 m), to the outer end of the soft edge as every sight circle.</summary>
         public const int CirclePx = 384;
         /// <summary>The opening's length (s, real time).</summary>
         public const float GrowSeconds = 2.5f;
@@ -54,14 +54,14 @@ namespace GarisKomando
             return t * t * t * (t * (t * 6.0 - 15.0) + 10.0);
         }
 
-        /// <summary>The circle's radius (Zod px) <paramref name="age"/> seconds after the opening began from <paramref name="fromPx"/>.</summary>
+        /// <summary>The circle's radius (baseline px) <paramref name="age"/> seconds after the opening began from <paramref name="fromPx"/>.</summary>
         public static float RadiusAt(float fromPx, float age) =>
             age >= GrowSeconds ? CirclePx : (float)(fromPx + (CirclePx - fromPx) * Ease(age / GrowSeconds));
 
-        /// <summary>The start radius (Zod px): the radar's building sight, or the edge of the ground already open round it where that is further.</summary>
+        /// <summary>The start radius (baseline px): the radar's building sight, or the edge of the ground already open round it where that is further.</summary>
         public static float StartPx(int sightPx, float openEdgePx) => Math.Min(Math.Max(sightPx, openEdgePx), CirclePx);
 
-        /// <summary>The edge of the ground already open round the Zod px point (cx, cy) (Zod px): the largest radius whose
+        /// <summary>The edge of the ground already open round the baseline px point (cx, cy) (baseline px): the largest radius whose
         /// <see cref="OzFowMask.StampFractional"/> would raise no cell of Target (a cell not fully open limits it to its distance plus its
         /// own value's share of the soft edge); <paramref name="maxPx"/> when everything up to there is open.</summary>
         public static float OpenEdgePx(OzFowMask m, int cx, int cy, int maxPx)
@@ -134,13 +134,13 @@ namespace GarisKomando
         /// <summary>Every growth forgotten: the radars still ours open their circle again, animated (the testing panel's COVER AGAIN).</summary>
         public void Reset() { growths.Clear(); Growing = 0; }
 
-        /// <summary>Checks: the circle radius of a radar now (Zod px), -1 when it has none (not ours, a ruin).</summary>
+        /// <summary>Checks: the circle radius of a radar now (baseline px), -1 when it has none (not ours, a ruin).</summary>
         public float RadiusOf(int id) => growths.TryGetValue(id, out var g) ? g.Radius : -1f;
         /// <summary>Checks: the seconds a radar's circle has grown, -1 when it has none.</summary>
         public float AgeOf(int id) => growths.TryGetValue(id, out var g) ? g.Age : -1f;
-        /// <summary>Checks: the radius the growth began from (Zod px), -1 when none.</summary>
+        /// <summary>Checks: the radius the growth began from (baseline px), -1 when none.</summary>
         public float FromOf(int id) => growths.TryGetValue(id, out var g) ? g.From : -1f;
-        /// <summary>Checks: the open ground's edge measured when the growth began (<see cref="OpenEdgePx"/>, Zod px), -1 when none.</summary>
+        /// <summary>Checks: the open ground's edge measured when the growth began (<see cref="OpenEdgePx"/>, baseline px), -1 when none.</summary>
         public float EdgeOf(int id) => growths.TryGetValue(id, out var g) ? g.Edge : -1f;
         /// <summary>Checks: radars with a circle (growing or open).</summary>
         public int Count => growths.Count;

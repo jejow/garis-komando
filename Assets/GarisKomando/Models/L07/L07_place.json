@@ -3,7 +3,7 @@
 "ppm": 6.220238095238095,
 "north": 10.976076555023937
 },
-"yaw_note": "yaw = degrees counter-clockwise from above in Blender axes; Unity y = -yaw, models imported with bakeAxisConversion",
+"yaw_note": "yaw = degrees counter-clockwise from above in model coordinates; Unity y = -yaw, models imported with bakeAxisConversion",
 "erupt": [
 {
 "id": "VOL_Erupt_00",

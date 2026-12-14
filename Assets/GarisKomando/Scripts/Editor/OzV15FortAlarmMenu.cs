@@ -6,7 +6,7 @@ namespace GarisKomando.EditorTools
     /// bigger panel's and the beacon's numbers (no scene). Reports go to the kit's proof folder.</summary>
     public static class OzV15FortAlarmMenu
     {
-        static string Proof => System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/kits/self_destruct_v2/proof"));
+        static string Proof => System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_5/kits/self_destruct_v2/proof"));
 
         [UnityEditor.MenuItem("Garis Komando/V1.5/Fort: Wall Alarm Check (Play, a level playing)")]
         static void Play()

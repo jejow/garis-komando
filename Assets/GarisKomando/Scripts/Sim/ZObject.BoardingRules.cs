@@ -3,22 +3,22 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// (ZGame sets them at every start from PlayerPrefs; both off in 'Classic mode' and in every parity Zod row). Pure sim:
+    /// (ZGame sets them at every start from PlayerPrefs; both off in 'Classic mode' and in every parity the baseline row). Pure sim:
     /// sim ticks (ZWorld.TickIndex), the pixel grid, fixed object order, no rand() draw, so with both off the sim is the previous build bit
     /// for bit.
     /// <list type="bullet">
     /// <item>
-    /// Zod blocks only the ejected crew from cannons (just_left_cannon, until its next order);
+    /// the baseline blocks only the ejected crew from cannons (just_left_cannon, until its next order);
     /// any other idle robot within auto_grab_vehicle_distance walks straight back in. With DV58 a cannon whose
     /// crew a HUMAN player ejected (EJECT_VEHICLE, ZWorld.Eject) is locked for EjectLockTicks (15 s of sim time): no unit of any team
     /// auto-enters it (the idle auto-grab, DV55's closest-grabber pick, an auto ENTER waypoint already on its way); a player click or a
     /// CPU bot order (SEND_WAYPOINTS ENTER, playerGiven) still enters at once. The CPU never ejects (has no EJECT_VEHICLE).</item>
     /// <item>
-    /// Zod ends an ENTER waypoint the moment its target can no longer be entered (
+    /// the baseline ends an ENTER waypoint the moment its target can no longer be entered (
     /// KillWP), so a squad sent after a vehicle that another squad got into first, or that was destroyed or captured, freezes wherever it
     /// stands mid-path. With DV59 a human player's ENTER order on such a target turns into a plain MOVE to the free spot next to the
     /// target on the squad's side (the target's last spot when it is gone): the squad walks on in formation and stops there; the first
-    /// to arrive still gets in (one driver; an APC takes one passenger squad). CPU squads keep Zod's KillWP (bot-vs-bot balance, like
+    /// to arrive still gets in (one driver; an APC takes one passenger squad). CPU squads keep the baseline's KillWP (bot-vs-bot balance, like
     /// DV35).</item>
     /// </list>
     /// </summary>
@@ -27,14 +27,14 @@ namespace GarisKomando.Sim
         // ================================================================== DV58 eject lock
         /// <summary>DV58: sim tick until which no unit auto-enters this cannon (-1 = none).</summary>
         public long NoAutoEnterUntilTick = -1;
-        /// <summary>DV58: 15 s at Zod's 100 Hz server tick.</summary>
+        /// <summary>DV58: 15 s at the baseline's 100 Hz server tick.</summary>
         public const long EjectLockTicks = 1500;
         /// <summary>DV58: this cannon is locked against auto entries right now (explicit orders still enter).</summary>
         public bool AutoEnterLocked => (ZWorld.EjectLockDeviation && NoAutoEnterUntilTick >= 0 && World != null && World.TickIndex < NoAutoEnterUntilTick) || DriverOutLocked;   // 1.4 DV171: or a tank / the mech whose driver the player let out less than 30 s ago (Sim/ZObject.VehicleExit.cs)
 
         // ================================================================== DV59 enter falls back to a walk
         /// <summary>DV59, ProcessEnterWP: the target can no longer be entered. True = handled (turned into a MOVE, or a minion waits for
-        /// its leader to do it this tick); false = Zod's KillWP.</summary>
+        /// its leader to do it this tick); false = the baseline's KillWP.</summary>
         bool EnterFallback(ZObject t, ZWaypoint wp)
         {
             if (!ZWorld.EnterFallbackDeviation || !wp.playerGiven || !World.IsHumanTeam(Owner)) return false;

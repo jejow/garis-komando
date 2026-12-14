@@ -27,7 +27,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV144", change = "The SHUTTLE box works for the blue side too (the player's ship by the blue fort), level 17's car park has an empty shuttle on each side, and the HEAD START never parks on or beside a shuttle",
-                zod = "no shuttle in Zod (DV118 is a GarisKomando unit); before: the box was locked while playing blue (its ships belong to the red fort), level 17 had one empty car-park shuttle (the red side's), the head start looked only at the shuttle's 2 x 2 tile box",
+                zod = "no shuttle in Classic (DV118 is a GarisKomando unit); before: the box was locked while playing blue (its ships belong to the red fort), level 17 had one empty car-park shuttle (the red side's), the head start looked only at the shuttle's 2 x 2 tile box",
                 gariskomando = $"at map load, right after DV134's ships (every other object, DV66 move and id unchanged): with the player blue and the box asking (levels 16 / 17, EASY / MEDIUM, the box on) his crewed ship stands by the BLUE fort, " +
                         $"level 16 on tile {b16[0]},{b16[1]} facing {b16[2]} deg (by the blue fort's south-east corner on flat ground, the ramp toward the gate), level 17 on tile {b17[0]},{b17[1]} facing {b17[2]} deg (the pocket west of the blue fort, the ramp toward the gate side); " +
                         $"the red fort's spots stay empty; level 17's second EMPTY ship on tile {cp[0]},{cp[1]} facing {cp[2]} deg (the west car park's first row, the mirror of DV134's) on every start, whichever side; " +

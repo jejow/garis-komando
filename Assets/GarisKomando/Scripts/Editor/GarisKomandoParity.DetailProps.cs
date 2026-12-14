@@ -6,8 +6,8 @@ namespace GarisKomando.EditorTools
 {
     /// <summary>
     /// yellow circle): every destructible details_v2 prop is a neutral sim map item (ZWorld.DetailProps.cs) built from the same
-    /// placement the drawn props use (ZDetailPropsData). Measured headless on L02 and L17 once on and once off (Zod): props created,
-    /// tiles blocked, every Zod object identical (id + position), and a determinism replay (two worlds, same seed, 600 ticks with the
+    /// placement the drawn props use (ZDetailPropsData). Measured headless on L02 and L17 once on and once off (the baseline): props created,
+    /// tiles blocked, every the baseline object identical (id + position), and a determinism replay (two worlds, same seed, 600 ticks with the
     /// bots on, identical object state).
     /// </summary>
     public static partial class GarisKomandoParity
@@ -41,7 +41,7 @@ namespace GarisKomando.EditorTools
                     bool det = Run() == Run();
                     okLv = w.DetailProps.Count == expect && z.DetailProps.Count == 0 && same && expl && det;
                     return $"{lv}: {w.DetailProps.Count}/{expect} props, {w.DetailPropBlockedTiles} tile(s) newly blocked, {hp} HP, explosives only {(expl ? "yes" : "NO")}; " +
-                           $"off: {z.DetailProps.Count} props, every Zod object identical {(same ? "yes" : "NO")}; determinism (600 ticks, bots) {(det ? "identical" : "DIFFERENT")}";
+                           $"off: {z.DetailProps.Count} props, every Classic object identical {(same ? "yes" : "NO")}; determinism (600 ticks, bots) {(det ? "identical" : "DIFFERENT")}";
                 }
                 string a = Probe("L02", out bool okA), b = Probe("L17", out bool okB);
                 bool ok = okA && okB;

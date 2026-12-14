@@ -4,12 +4,12 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Zod: a bullet that hits removes the shooter's attack_damage whatever it hits: grunt 11, psycho 26, jeep gun
+    /// the baseline: a bullet that hits removes the shooter's attack_damage whatever it hits: grunt 11, psycho 26, jeep gun
     /// 27, gatling 39 (GarisKomando DV170: 45). GarisKomando DV212 part 1 (SmallArmsDeviation): a hit of a grunt, a psycho, the jeep's gun or the
     /// gatling gun on a ROBOT ON FOOT removes the shooter's own vs-robot value (VsRobotHit, or the pair in SmallArmsPair) when that is higher
-    /// than what it removes today (DV78's pair or Zod's damage). Only the HP of a body hit on a robot changes: the hit roll, the snipe roll,
+    /// than what it removes today (DV78's pair or the baseline's damage). Only the HP of a body hit on a robot changes: the hit roll, the snipe roll,
     /// a driver hit, a hull hit, a building (bullets never target one), the fire interval, the range, grenades and every other shooter stay
-    /// as they are. Fort roof defenders (DV41) and Evil Zod (DV161) are left out on both sides. Pure sim, integers, no extra rand() draw.
+    /// as they are. Fort roof defenders (DV41) and Evil the baseline (DV161) are left out on both sides. Pure sim, integers, no extra rand() draw.
     /// DV212 part 2 is an optional test variant. It is disabled at startup and has no menu option.
     /// The variant applies separate minimum values to the crew roll and crew damage.
     /// </summary>
@@ -43,7 +43,7 @@ namespace GarisKomando.Sim
         /// </summary>
         public static bool SmallArmsAlternateDeviation = false;
 
-        /// <summary>Holds both DV212 switches for a block (the parity report's Zod rows and probes, checks), then puts them back.</summary>
+        /// <summary>Holds both DV212 switches for a block (the parity report's the baseline rows and probes, checks), then puts them back.</summary>
         public static IDisposable SmallArmsOff() => new SmallArmsHold(false, false);
         public static IDisposable SmallArmsOn() => new SmallArmsHold(true, false);
         sealed class SmallArmsHold : IDisposable
@@ -63,8 +63,8 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>DV212: HP one body hit of the shooter type removes from any robot on foot (when higher than today's). Grunt 100 = the
-        /// 1.2 sniper balance's grunt>sniper value for every robot (Zod 11: a grunt needed 115 s on a psycho, 223 s on a Tough); psycho 40
-        /// (Zod 26, x1.54); the jeep's gun 45 (Zod 27, x1.67); the gatling 75 (DV170 45, x1.67). Set on the counted duels of kit
+        /// 1.2 sniper balance's grunt>sniper value for every robot (the baseline 11: a grunt needed 115 s on a psycho, 223 s on a Tough); psycho 40
+        /// (the baseline 26, x1.54); the jeep's gun 45 (the baseline 27, x1.67); the gatling 75 (DV170 45, x1.67). Set on the counted duels of kit
         /// small_arms_balance_r8 (proof/after_part1.txt; try 1 had the jeep 54 and the gatling 90: too strong against squads).</summary>
         public static readonly Dictionary<string, int> VsRobotHit = new Dictionary<string, int>
         {
@@ -75,7 +75,7 @@ namespace GarisKomando.Sim
         };
 
         /// <summary>DV212: shooter / target pairs that take the place of VsRobotHit. grunt>grunt 155 = 7 hits fell a grunt, the original
-        /// the base 7 (5 of 30 HP; DV78 125 = 9 hits, Zod 11 = 99).</summary>
+        /// the base 7 (5 of 30 HP; DV78 125 = 9 hits, the baseline 11 = 99).</summary>
         public static readonly Dictionary<(string attacker, string target), int> SmallArmsPair = new Dictionary<(string attacker, string target), int>
         {
             [("grunt", "grunt")] = 155,

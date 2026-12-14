@@ -6,7 +6,7 @@ namespace GarisKomando.EditorTools
     /// Report + frames go to the kit's proof folder (check_&lt;date_time&gt;/).</summary>
     public static class OzV15AirBurstFadeMenu
     {
-        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_5/kits/air_burst_smoke_fade_r11/proof"));
+        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_5/kits/air_burst_smoke_fade_r11/proof"));
         const string Root = "GarisKomando/1.5/Checks/Air Burst Smoke Fade/";
 
         [UnityEditor.MenuItem(Root + "Run: in game short, scene camera + switch off long, a real head burst (Play, a level)")]

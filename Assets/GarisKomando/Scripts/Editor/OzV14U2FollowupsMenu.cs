@@ -6,7 +6,7 @@ namespace GarisKomando.EditorTools
     /// headless count: GarisKomando/V1.4/U2 Followups: Emptied Shots Count (headless, DV176) (Editor/OzV14U2FollowupsCount.cs).</summary>
     public static class OzV14U2FollowupsMenu
     {
-        public static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_4/kits/u2_followups/proof/play"));
+        public static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_4/kits/u2_followups/proof/play"));
 
         [UnityEditor.MenuItem("Garis Komando/V1.4/U2 Followups: Play Check (L02 at night: star, blob, fort, eject, death)")]
         static void Play() => Start(OzU2FollowupPlayCheck.Rows.Main, "level 2 at night, the normal mode");

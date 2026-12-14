@@ -167,7 +167,7 @@ namespace GarisKomando
 
         IEnumerator Case(string name, System.Action fire, float window, ZObject look = null)
         {
-            // the player looks at what breaks (off-screen world sounds are dropped by design, Zod PlayWavRestricted)
+            // the player looks at what breaks (off-screen world sounds are dropped by design, baseline PlayWavRestricted)
             if (look != null) { var rts = FindFirstObjectByType<RtsCamera>(); if (rts) { rts.focus = g.CenterWorld(look); rts.Place(); } yield return Wait(1.2f); }
             // floor: 1 s of the current bed right before the event (median master RMS), then the event window (max). A busy bed
             float floor = -120f, peak = -120f, dummy;

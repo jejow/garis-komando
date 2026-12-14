@@ -8,7 +8,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// base_props_v2 ground decor (non-blocking, never on the sim): around every installation, from the layout
-    /// (Resources/GarisKomando/BaseProps2/base_props_v2_layout.json, tools/layout_v2.py, A* over Zod's walkable tiles):
+    /// (Resources/GarisKomando/BaseProps2/base_props_v2_layout.json, tools/layout_v2.py, A* over baseline walkable tiles):
     /// <list type="bullet">
     /// <item>fuel dumps and supply compounds: a jeep-track path (two tyre prints, a second older pair) from inside the gate to
     /// the nearest road;</item>

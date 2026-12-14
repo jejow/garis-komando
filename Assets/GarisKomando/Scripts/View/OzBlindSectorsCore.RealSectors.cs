@@ -5,7 +5,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// A gun that fires over obstacles (the howitzer) is stopped
-    /// only by rocks, trees and huts (Zod's barrier rule), and it reaches far: behind each lone tree near its ring the rules leave a thin
+    /// only by rocks, trees and huts (baseline barrier rule), and it reaches far: behind each lone tree near its ring the rules leave a thin
     /// sliver of blind ground, often under that tree's own crown. Each sliver used to get its two long lines from the gun, so a howitzer in
     /// the jungle showed a fan of lines with hardly any grey between them. Now the blind ground is first cut into its sectors (each stretch
     /// round the gun where the blind ground starts in front of the ring, the grey that is drawn) and a sector gets its lines only when it is

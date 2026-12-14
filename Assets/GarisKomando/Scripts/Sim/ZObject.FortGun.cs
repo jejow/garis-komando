@@ -3,9 +3,9 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// In Zod a fort has no weapon of its own; its
+    /// In the baseline a fort has no weapon of its own; its
     /// guns are the ordinary cannons on its 4 turret spots. Here the big gun on the fort roof is a real weapon of the fort
-    /// building itself, with the Zod HOWITZER's numbers (default_settings unit.howitzer: attack radius 200 px from the fort
+    /// building itself, with the baseline HOWITZER's numbers (default_settings unit.howitzer: attack radius 200 px from the fort
     /// centre, damage, 40 px splash, shell speed 95 px/s, one shot every 4.86 s). It has no crew (no sniping, no capture), it
     /// cannot be targeted on its own, and it stops only when the fort is destroyed. Targets: the nearest enemy unit in range
     /// (sticky while it stays valid); a new target costs a 1.4 s lay (the turret slews onto it), so the view's barrel is on
@@ -25,7 +25,7 @@ namespace GarisKomando.Sim
         double fortGunNext, fortGunLayUntil, fortGunScan;
         public const double FortGunLay = 1.4;
         /// <summary>
-        /// under DV7): the fort gun reaches this many px past the Zod howitzer's attack radius (+2 tiles).</summary>
+        /// under DV7): the fort gun reaches this many px past the baseline howitzer's attack radius (+2 tiles).</summary>
         public const int FortGunRangeBonusPx = 32;
         /// <summary></summary>
         public const int FortGunSplashBonusPx = 12;
@@ -39,7 +39,7 @@ namespace GarisKomando.Sim
         /// <summary>The committed shot's aim point (px): the target's centre while it stays valid, else its last valid spot.</summary>
         public int FortGunAimX { get; private set; }
         public int FortGunAimY { get; private set; }
-        /// <summary>The fort gun's attack radius (px): the Zod howitzer's + FortGunRangeBonusPx.</summary>
+        /// <summary>The fort gun's attack radius (px): the baseline howitzer's + FortGunRangeBonusPx.</summary>
         public static int FortGunRange(ZUnitSettings u) => u.attack_radius + FortGunRangeBonusPx;
         /// <summary>fortgun_v2: minimum distance (px) between a target's centre and the fort's footprint (walls, gate apron).</summary>
         public const int FortGunMinEdgePx = 64;

@@ -6,7 +6,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     ///
-    /// Zod (kept when <see cref="ZWorld.ApcCrewDeviation"/> is off, and in 'Classic mode'): the APC's crew is ONE list of drivers of
+    /// Baseline (kept when <see cref="ZWorld.ApcCrewDeviation"/> is off, and in 'Classic mode'): the APC's crew is ONE list of drivers of
     /// one driver_type: an owned APC carries its one grunt; only a NEUTRAL APC can be
     /// entered, and then the leader and every minion become drivers; it fires the crew robot's weapon with
     /// damage x crew size; EJECT pops the whole crew out as one squad and the APC turns neutral
@@ -17,23 +17,23 @@ namespace GarisKomando.Sim
     ///  - Crew = ONE driver (Drivers[0], DriverType) + ONE passenger squad (Passengers = per-robot HP in squad order, PassengerType,
     ///    PassengerGrenades = the squad's grenade pool). The driver never leaves on an order.
     ///  - An owned, crewed APC with no passengers takes a same-team squad that is ordered to enter it (the same ENTER waypoint and
-    ///    the same SendWaypoints command path the player and the bot use); the leader and all its minions board, like Zod's APC.
-    ///  - A second squad is refused while passengers are aboard (Zod keeps one driver_type per vehicle, so a mixed crew has no weapon
-    ///    to fire; merging two squads would give back one oversized squad on exit, which Zod's squads never are (group_amount);
+    ///    the same SendWaypoints command path the player and the bot use); the leader and all its minions board, like the baseline's APC.
+    ///  - A second squad is refused while passengers are aboard (the baseline keeps one driver_type per vehicle, so a mixed crew has no weapon
+    ///    to fire; merging two squads would give back one oversized squad on exit, which the baseline's squads never are (group_amount);
     ///    and it caps the firepower at one squad). The refused order is dropped at validation (CheckWaypoint), and a squad already
     ///    walking there when another one got in first stops next to the APC (its ENTER waypoint ends).
-    ///  - A neutral APC (never crewed, or emptied in 'Classic mode' games) is boarded as in Zod; then the leader becomes the driver and
+    ///  - A neutral APC (never crewed, or emptied in 'Classic mode' games) is boarded under Classic rules; then the leader becomes the driver and
     ///    its minions the passengers (a lone robot only drives).
-    ///  - Firing (ResetDamageInfo, Zod's VAPC rules): the weapon is the passengers' robot type when passengers are aboard, else the
+    ///  - Firing (ResetDamageInfo, the baseline's VAPC rules): the weapon is the passengers' robot type when passengers are aboard, else the
     ///    driver's; damage x every robot aboard carrying that weapon (the passengers, plus the driver if he is of the same type).
-    ///    A single squad that boards a neutral APC therefore fires exactly as in Zod (same type, x squad size); the default grunt
-    ///    driver alone fires as Zod's one-grunt crew.
+    ///    A single squad that boards a neutral APC therefore fires exactly under Classic rules (same type, x squad size); the default grunt
+    ///    driver alone fires as the baseline's one-grunt crew.
     ///  - EXIT (ZWorld.Eject, the same command): the passenger squad pops out next to the APC with its stored health and grenades,
     ///    the driver stays, the APC stays owned and keeps its orders. With no passengers Eject is refused (CanEjectCrew() = false:
     ///    the HUD greys its EXIT button, the cursor shows no EXIT).
-    ///  - The APC turns neutral only when its driver dies (a driver snipe; Zod's APC is never snipable; with DV143 the lone driver
-    ///    up in the roof hatch can be sniped, Sim/ZObject.ApcSnipe.cs): the driver is lost (Zod: a sniped crew is cleared) and the passengers pop out alive for
-    ///    the team that owned the APC. A destroyed APC kills everyone aboard (Zod: the crew dies with the vehicle).
+    ///  - The APC turns neutral only when its driver dies (a driver snipe; the baseline's APC is never snipable; with DV143 the lone driver
+    ///    up in the roof hatch can be sniped, Sim/ZObject.ApcSnipe.cs): the driver is lost (the baseline: a sniped crew is cleared) and the passengers pop out alive for
+    ///    the team that owned the APC. A destroyed APC kills everyone aboard (the baseline: the crew dies with the vehicle).
     ///  - A repair station keeps the passengers with the drivers while the APC is inside.
     /// Deterministic: no random draw, no frame time, object creation order fixed; every change goes through the existing
     /// commands (SEND_WAYPOINTS ENTER, EJECT_VEHICLE).
@@ -68,7 +68,7 @@ namespace GarisKomando.Sim
         /// <summary>The robot type whose weapon the APC fires (view: sounds, tracers, projectiles). Anything else: DriverType.</summary>
         public string CrewWeaponType => ApcCrewRules && Passengers.Count > 0 ? PassengerType : DriverType;
 
-        /// <summary>Robots aboard firing the APC's weapon (Zod: driver_info.size()).</summary>
+        /// <summary>Robots aboard firing the APC's weapon (the baseline: driver_info.size()).</summary>
         public int CrewFirepower
         {
             get
@@ -83,7 +83,7 @@ namespace GarisKomando.Sim
         public int CrewAboard => Drivers.Count + Passengers.Count;
 
         /// <summary>DV15: a boarding squad leader follows a moving APC (its ENTER waypoint aims at where the APC was when the order was
-        /// given; Zod only boards parked, neutral vehicles). Moves the waypoint to the APC's centre when it is more than FollowSlack px
+        /// given; the baseline only boards parked, neutral vehicles). Moves the waypoint to the APC's centre when it is more than FollowSlack px
         /// off, so the goal always stays inside the APC's footprint (a robot reaching it is under the APC and boards); the changed
         /// waypoint re-plans the path next tick (isNew) and is cloned to the minions. No random draw.</summary>
         public const int FollowSlack = 10;
@@ -123,11 +123,11 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>GarisKomando deviation DV15 (apc_v1): APC = one driver who never leaves + one passenger squad that boards, fires from it
-        /// and exits on order (ZApcCrew.cs). OFF = Zod's APC exactly. Static like the other deviations; ZGame sets it at every start
+        /// and exits on order (ZApcCrew.cs). OFF = the baseline's APC exactly. Static like the other deviations; ZGame sets it at every start
         /// (PlayerPrefs oz_apc_crew, default on; off in 'Classic mode').</summary>
         public static bool ApcCrewDeviation = true;
 
-        /// <summary>DV15 boarding of an owned APC (RobotEnterObject, before Zod's neutral-only path): the leader and all its minions
+        /// <summary>DV15 boarding of an owned APC (RobotEnterObject, before the baseline's neutral-only path): the leader and all its minions
         /// become the passenger squad. Entered event with flag = true (passengers: no capture, no owner change).</summary>
         bool BoardAsPassengers(ZObject r, ZObject v)
         {
@@ -145,8 +145,8 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        /// <summary>DV15: a squad that entered a NEUTRAL APC (Zod put the leader and every minion into Drivers): the leader drives,
-        /// the minions become the passengers. Called before ResetDamageInfo, so the firepower is Zod's (same type, x squad size).</summary>
+        /// <summary>DV15: a squad that entered a NEUTRAL APC (the baseline put the leader and every minion into Drivers): the leader drives,
+        /// the minions become the passengers. Called before ResetDamageInfo, so the firepower is the baseline's (same type, x squad size).</summary>
         void SplitApcCrew(ZObject v)
         {
             if (!ApcCrewDeviation || v == null || !v.IsApc || v.Drivers.Count <= 1) return;
@@ -165,7 +165,7 @@ namespace GarisKomando.Sim
             return PassengersOut(v, team) != null;
         }
 
-        /// <summary>The passenger squad leaves `v` as a squad of `team` next to it (same spot and order as Zod's EJECT_VEHICLE: leader
+        /// <summary>The passenger squad leaves `v` as a squad of `team` next to it (same spot and order as the baseline's EJECT_VEHICLE: leader
         /// + minions at the APC's top-left, stored health per robot, the grenade pool back to the leader). Emits Created (robot,
         /// vehicle) per robot, which BoardingView plays as the exit, then Ejected (vehicle, leader). Returns the leader.</summary>
         ZObject PassengersOut(ZObject v, Team team)

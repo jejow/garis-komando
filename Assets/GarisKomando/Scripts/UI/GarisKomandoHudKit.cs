@@ -234,7 +234,7 @@ namespace GarisKomando
 
     /// <summary>
     /// Horizontal bar (guide 4.5, kit Bars/*): sliced track, Filled fill sprite (health, health_low, lost, red, blue, amber,
-    /// neutral, signal, white) inset 1 u, Zod's lost-health segment, leading edge, optional segment ticks. Blue strength
+    /// neutral, signal, white) inset 1 u, baseline lost-health segment, leading edge, optional segment ticks. Blue strength
     /// fills from the right.
     /// </summary>
     public sealed class HudBar
@@ -282,7 +282,7 @@ namespace GarisKomando
             else Fill.color = FallbackColor(k);
         }
 
-        /// <summary>value = filled fraction; lostTo = end of Zod's lost segment (0 = none).</summary>
+        /// <summary>value = filled fraction; lostTo = end of the baseline lost segment (0 = none).</summary>
         public void Set(float value, float lostTo = 0f)
         {
             value = Mathf.Clamp01(value);
@@ -306,7 +306,7 @@ namespace GarisKomando
 
     /// <summary>
     /// A HUD button polled by <see cref="GarisKomandoHud"/> (no EventSystem needed: the project runs the new Input System only and
-    /// has no EventSystem in the level scenes). Left click on release over the same button like Zod;
+    /// has no EventSystem in the level scenes). Left click on release over the same button like baseline;
     /// right click is offered too (production window: right-click an icon = add to queue). Look: the kit's button states
     /// (guide 6): Buttons/btn_s_* (chamfer 5), btn_l_* (chamfer 8) or the command bar's console keycaps key_*; content sinks
     /// 1 u (3 u on keys) while pressed; disabled adds the 5 % hatch.
@@ -565,7 +565,7 @@ namespace GarisKomando
         public static int Count { get { portraits ??= Load(PortraitFolders); icons ??= Load(IconFolders); return portraits.Count + icons.Count; } }
     }
 
-    /// <summary>Names, glyphs and weapons for the HUD (guide 5 weapon names; plan/research/zod_units_combat.md 1.3).</summary>
+    /// <summary>Names, glyphs and weapons for the HUD.</summary>
     public static class UnitInfo
     {
         static readonly Dictionary<string, string> names = new Dictionary<string, string>();
@@ -579,7 +579,7 @@ namespace GarisKomando
             {
                 case "light": n = "LIGHT TANK"; break;
                 case "medium": n = "MECH"; break;
-                case ZMTank.Type: n = "MEDIUM TANK"; break;                           // DV145: the new tank (the mech keeps Zod's medium type)
+                case ZMTank.Type: n = "MEDIUM TANK"; break;                           // DV145: the new tank (the mech keeps baseline medium type)
                 case "heavy": n = "HEAVY TANK"; break;
                 case OzBigTanks.Mammoth: n = "MAMMOTH"; break; case OzBigTanks.Bizon: n = "BIZON"; break;   // 1.5 DV180 / DV181
                 case "missile_launcher": n = "MLRS"; break;
@@ -703,7 +703,7 @@ namespace GarisKomando
 
         public static string Kind(string t) => ZBuildLists.IsRobot(t) ? "ROBOTS" : ZBuildLists.IsCannon(t) ? "CANNON" : "VEHICLE";
 
-        /// <summary>Seconds as Zod's m:ss (rounded up so 0:00 means done).</summary>
+        /// <summary>Seconds as baseline m:ss (rounded up so 0:00 means done).</summary>
         public static string Mmss(double s)
         {
             int t = Mathf.CeilToInt((float)Math.Max(0, s));

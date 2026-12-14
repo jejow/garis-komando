@@ -41,7 +41,7 @@ namespace GarisKomando.EditorTools
         const string FragDir = "Assets/GarisKomando/Models/Generated/WreckFragments";
         const string M = "Garis Komando/MLRS v2/";
         const string L02 = "Assets/GarisKomando/Scenes/L02_Desert.unity", L17 = "Assets/GarisKomando/Scenes/L17_CarPark.unity";
-        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_2_20261022/v2_units/mlrs/proof"));
+        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_2_20261022/v2_units/mlrs/proof"));
         static OzUnitModels U => OzMlrs.Models;
         static readonly string[] Belts = { "MLRS_RegularTread_L", "MLRS_RegularTread_R" };
 

@@ -5,25 +5,25 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// switch on ZWorld (ZGame sets them at every start from PlayerPrefs; all off in 'Classic mode' and in the parity
-    /// report's Zod rows). Pure sim: integer / double maths on the pixel grid, sim time, fixed object order; none of them draws from
-    /// Zod's rand() stream when it is off, so with all four off the sim is the previous build bit for bit.
+    /// report's the baseline rows). Pure sim: integer / double maths on the pixel grid, sim time, fixed object order; none of them draws from
+    /// the baseline's rand() stream when it is off, so with all four off the sim is the previous build bit for bit.
     /// <list type="bullet">
-    /// <item><b>DV34 fort rush</b> (NB15): Zod walks an ENTER_FORT robot to the gate exit point (GetBuildingCreationMovePoint) and then
+    /// <item><b>DV34 fort rush</b> (NB15): the baseline walks an ENTER_FORT robot to the gate exit point (GetBuildingCreationMovePoint) and then
     /// through the gate to the spawn point inside at walking speed; it never runs (running is only tried on
     /// flag, enter and pickup orders / 2584-2667), a bot's order still dodges every shell aimed at it
     /// (DodgeMissile simulation) and still diverts into attack-move fights (attack_to), and with the
     /// GarisKomando spacing layer a squad converging on the one exit pixel queues and sidesteps in the doorway under the tower guns. With
     /// DV34 a robot on an ENTER_FORT order within FortRushRadius of the gate exit point (and inside, in the EnterBuilding stage)
-    /// sprints at Zod's running speed (run_unit_speed, stamina untouched), passes through other units like Zod's own units do
+    /// sprints at the baseline's running speed (run_unit_speed, stamina untouched), passes through other units like the baseline's own units do
     /// (no spacing, no gate, no pushes, research 7.4), never dodges and never turns off to fight.</item>
-    /// <item><b>DV35 nearest robot boards</b> (NB16): Zod lets only the squad LEADER enter (`if(!IsMinion())
+    /// <item><b>DV35 nearest robot boards</b> (NB16): the baseline lets only the squad LEADER enter (`if(!IsMinion())
     /// sflags.entered_target_ref_id`); a minion that reaches the vehicle first just stops on it while the leader walks round the
     /// others. With DV35 the first member of a human player's squad whose centre is on the empty vehicle / cannon enters it (the same
     /// RobotEnterObject); the rest of the squad stays a squad. APCs keep base rule (the whole squad boards);
-    /// CPU squads keep Zod's leader-only rule (bot-vs-bot balance, see MinionBoards).</item>
-    /// <item><b>DV36 parked-aware paths</b> (NB18): Zod's A* sees terrain only, so paths run straight
+    /// CPU squads keep the baseline's leader-only rule (bot-vs-bot balance, see MinionBoards).</item>
+    /// <item><b>DV36 parked-aware paths</b> (NB18): the baseline's A* sees terrain only, so paths run straight
     /// through parked empty vehicles and cannons; the spacing layer then stops the vehicle there, sidesteps and detours round them
-    /// every few seconds (L17 car park, L02's gatlings in a pass: one probe gave up behind one). With DV36 a vehicle whose Zod path
+    /// every few seconds (L17 car park, L02's gatlings in a pass: one probe gave up behind one). With DV36 a vehicle whose the baseline path
     /// (or straight line) passes within the spacing of a unit that never moves (empty vehicle, cannon, unit without speed) gets a
     /// time-weighted A* on its own graph with those footprints closed; the stuck guard's detour falls back to the same search over
     /// the whole map before any give-up; a bridge that comes back (crane / auto repair) makes every vehicle on the way somewhere
@@ -33,9 +33,9 @@ namespace GarisKomando.Sim
     /// <item><b>DV37 car park drive</b> (NB20): the default bot sends a random 15-35 % (+1) of its idle units per order round to their
     /// mutually nearest targets, so on L17 the empty vehicles of the car park wait minutes. With DV37, on L17 on
     /// the standard (Normal) CPU only, every order round first pairs up to CarParkPerRound idle robot squads with empty vehicles
-    /// (Zod's own region check and mutual-nearest pairing, ZBot.MatchTargets_3 / GiveOutOrders_3) while fewer than CarParkMaxEnRoute
-    /// squads are already on their way to one; then Zod's round runs on the other idle units. The bot's knowledge is unchanged (its
-    /// client object list and regions, no fog in Zod).</item>
+    /// (the baseline's own region check and mutual-nearest pairing, ZBot.MatchTargets_3 / GiveOutOrders_3) while fewer than CarParkMaxEnRoute
+    /// squads are already on their way to one; then the baseline's round runs on the other idle units. The bot's knowledge is unchanged (its
+    /// client object list and regions, no fog in the baseline).</item>
     /// </list>
     /// </summary>
     public partial class ZObject
@@ -61,8 +61,8 @@ namespace GarisKomando.Sim
         // ================================================================== DV35 nearest robot boards
         /// <summary>DV35: a minion standing on this empty vehicle / cannon may enter it itself (not an APC: its whole squad boards). Human
         /// teams only (like DV16's order priority): with it the default bot got its boarding squads back idle at once (the leader stays and
-        /// relays its KillWP; in Zod the successor keeps a stale ENTER in the bot's client list and looks busy), which moved L02 bot vs bot
-        /// from 54 % to 61 % red over 360 seeds; CPU squads keep Zod's leader-only rule.</summary>
+        /// relays its KillWP; in the baseline the successor keeps a stale ENTER in the bot's client list and looks busy), which moved L02 bot vs bot
+        /// from 54 % to 61 % red over 360 seeds; CPU squads keep the baseline's leader-only rule.</summary>
         bool MinionBoards(ZObject t) => ZWorld.BoardNearestDeviation && IsMinion && t != null && t.CanBeEntered() && !t.IsApc && World.IsHumanTeam(Owner);
     }
 
@@ -141,11 +141,11 @@ namespace GarisKomando.Sim
         /// <summary>
         /// Robot paths (orders and a minion's regroup walk) are planned
         /// round parked units too (cannons, empty vehicles: <see cref="CollectParked"/>), keeping the gate's spacing plus this many px,
-        /// so a robot never walks into a parked hull's spacing and stands there held (Zod's A* knows only terrain).</summary>
+        /// so a robot never walks into a parked hull's spacing and stands there held (the baseline's A* knows only terrain).</summary>
         public const int RobotParkedClearance = 4;
         static bool RobotParkedPaths(ZObject o) => ZWorld.ExitLanesDeviation && o.Kind == ZKind.Robot;
 
-        /// <summary>DV36, PrepareStartPath: Zod's straight-line shortcut (DirectPathPossible) would run through a parked unit: run the
+        /// <summary>DV36, PrepareStartPath: the baseline's straight-line shortcut (DirectPathPossible) would run through a parked unit: run the
         /// A* instead, so CheckPath sees the path.</summary>
         void ParkedForceSearch(ZObject o)
         {
@@ -155,7 +155,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>DV36, CheckPath: a vehicle path that runs through a parked unit is re-planned round the parked units (time-weighted
-        /// A* on the unit's own graph); no such way = Zod's path as before (the stuck guard handles it).</summary>
+        /// A* on the unit's own graph); no such way = the baseline's path as before (the stuck guard handles it).</summary>
         List<(int x, int y)> ParkedPath(ZObject o, List<(int x, int y)> pts)
         {
             if (pts == null || pts.Count == 0 || !ParkedOrder(o)) return pts;
@@ -181,7 +181,7 @@ namespace GarisKomando.Sim
             return alt;
         }
 
-        /// <summary>DV36: a bridge came back: every vehicle on an order (approach stages) plans again from where it is; Zod's A* now
+        /// <summary>DV36: a bridge came back: every vehicle on an order (approach stages) plans again from where it is; the baseline's A* now
         /// sees the deck and takes it when it is the faster way.</summary>
         internal void BridgeBack(ZObject bridge)
         {
@@ -227,11 +227,11 @@ namespace GarisKomando.Sim
         // time-weighted A* with the collected parked units closed (arrays of its own: never clobbers SearchW / Search)
         int[] pg, pCame, pHeapNode, pHeapKey; bool[] pDone, pClosed; int pHeapN; readonly List<int> pTouched = new List<int>(), pClosedList = new List<int>();
 
-        /// <summary>DV36: A* over the unit's own graph (footprint tiles, ZPathFinder.StepOk: Zod's move and corner rules, the unit's
+        /// <summary>DV36: A* over the unit's own graph (footprint tiles, ZPathFinder.StepOk: the baseline's move and corner rules, the unit's
         /// grid with / without destroyable rocks) weighted by travel time (100 per ground tile, road / 1.689, water / 0.7, like
         /// SearchW), with every footprint closed whose centre lies within the spacing (+1 px) of a collected parked unit (the start
         /// and the goal tile stay open), never onto a deck of a crossing this order avoids. Deterministic (heap with node tie-break).
-        /// Returns Zod-style points (footprint centres, straight runs merged, the exact goal last) or null.</summary>
+        /// Returns the baseline-style points (footprint centres, straight runs merged, the exact goal last) or null.</summary>
         List<(int x, int y)> ParkedSearch(ZObject o, int gxp, int gyp, out bool found)
         {
             found = false; layerSearches++;                                                // DV44 path budget (ZCommit.cs)
@@ -361,8 +361,8 @@ namespace GarisKomando.Sim
         /// <summary>DV37 applies: the switch, L17, the standard CPU (Normal = the default bot; Easy keeps its own handicap).</summary>
         public bool CarParkDrive => ZWorld.CarParkBotDeviation && Difficulty == ZBotDifficulty.Normal && W.CarParkMap;
 
-        /// <summary>DV37, Stage1AI_3 after the units and targets are collected (before Zod's random wave): up to CarParkPerRound idle
-        /// robot squads (nearest to an empty vehicle first; ties by id) get Zod's pairing against the empty vehicles no unit of ours
+        /// <summary>DV37, Stage1AI_3 after the units and targets are collected (before the baseline's random wave): up to CarParkPerRound idle
+        /// robot squads (nearest to an empty vehicle first; ties by id) get the baseline's pairing against the empty vehicles no unit of ours
         /// is already after; the ordered squads leave the round and their vehicles count as targeted.</summary>
         void CarParkRound(List<ZObject> units, List<ZObject> targeted, List<ZObject> targets)
         {

@@ -9,12 +9,12 @@ namespace GarisKomando.Sim
     /// The base game had six robot types and no weapon that stuns (only removes health). The Electrobot is a
     /// seventh robot: squad of 1, the Tough's health (3378 HP), the Sniper's range (144 px), move 12 px/s (the Tough's), built after
     /// the Laser with the Laser's 179 s. Its tesla gatling is a direct hit (no missile, no splash, no hit roll: lightning never misses,
-    /// but it needs Zod's engage rules and a clear line, DV23) of the Tough rocket's 1666 HP, on a tick-exact cycle: a 0.35 s windup,
+    /// but it needs the baseline's engage rules and a clear line, DV23) of the Tough rocket's 1666 HP, on a tick-exact cycle: a 0.35 s windup,
     /// the bolt, a 3.65 s recharge (4.00 s = 400 ticks bolt to bolt). A bolt that does not kill stuns a robot or a vehicle for 15.00 s
     /// (1500 ticks): it cannot move (its orders wait) but it still fires at enemies in range. Cannons, the DV41 fort defender and other
     /// Electrobots (D4) are never stunned. He never picks up grenades, never snipes drivers, never damages buildings, rocks or bridges
     /// (no explosives, like the Laser) and never auto-enters a vehicle or cannon (D7).
-    /// <para>Determinism (multiplayer rule): sim ticks only (<see cref="ZWorld.TickIndex"/>, never float time), no Zod rand() draw by the
+    /// <para>Determinism (multiplayer rule): sim ticks only (<see cref="ZWorld.TickIndex"/>, never float time), no baseline rand() draw by the
     /// weapon or the stun, the view never writes any of it. The stun is an END TICK (not a countdown), so the tick a unit moves again
     /// does not depend on object order. A stunned unit draws nothing new either: no dodge, no scuffle nudge, no idle auto-grab.</para>
     /// <para>Events for the view (appended to ZEventType, existing ordinals unchanged): ElectroCharge (windup start), ElectroBolt
@@ -64,7 +64,7 @@ namespace GarisKomando.Sim
         public double LastZapHit = -100;
 
         public bool IsElectrobot => Kind == ZKind.Robot && Type == ZElectro.Type;
-        /// <summary>This unit fires the tesla gatling: an Electrobot, or an APC whose crew weapon is his (Zod: the APC takes its crew's
+        /// <summary>This unit fires the tesla gatling: an Electrobot, or an APC whose crew weapon is his (the baseline: the APC takes its crew's
         /// weapon; D13).</summary>
         public bool IsElectroWeapon => IsElectrobot || (Kind == ZKind.Vehicle && Type == "apc" && Drivers.Count > 0 && CrewWeaponType == ZElectro.Type);
         /// <summary>D7: he enters vehicles and cannons only on a direct order (no idle auto-grab, the CPU never sends him).</summary>
@@ -95,10 +95,10 @@ namespace GarisKomando.Sim
             if (AttackObject == null) Fizzle(null);
         }
 
-        /// <summary>ProcessAttackDamage for the tesla gatling (instead of Zod's hitscan / missile code; after the no-target check).
+        /// <summary>ProcessAttackDamage for the tesla gatling (instead of the baseline's hitscan / missile code; after the no-target check).
         /// Charged: a new windup (CanAttackObject, DV23 line). Winding up: the target may change (the bolt goes to the current one);
         /// the release tick checks range + line again (fizzle = the charge is kept). The bolt: Damage (1666 x crew for an APC), no roll,
-        /// no scatter, no dodge call (it is not a missile): nothing is drawn from Zod's rand().</summary>
+        /// no scatter, no dodge call (it is not a missile): nothing is drawn from the baseline's rand().</summary>
         void ElectroFire(double time, bool playerGiven)
         {
             var t = AttackObject;
@@ -123,7 +123,7 @@ namespace GarisKomando.Sim
             int hp0 = t.Health;
             t.DamageHealth(Damage);
             t.LastEnemyHit = time; t.LastZapHit = time;                                       // combat_nb_v1 NB31 + the view's zap death
-            UpdatedAttackObjectHealth = true;                                                 // Zod's side-effect pass relays the death (ZWorld.Tick)
+            UpdatedAttackObjectHealth = true;                                                 // the baseline's side-effect pass relays the death (ZWorld.Tick)
             bool killed = t.Destroyed, stunned = false;
             if (!killed && t.CanBeStunned()) stunned = t.ApplyStun(this);
             elPhase = ElectroPhase.Recharging; elRelease = -1; elReady = World.TickIndex + ZElectro.RechargeTicks; elTarget = t.Id;
@@ -187,8 +187,8 @@ namespace GarisKomando.Sim
 
         /// <summary>ProcessServer after the fort-defender branch, before the lid and the pathing layer's PreProcess. While stunned: no
         /// movement, no waypoint step (orders wait, new ones are accepted and wait too), no pathing layer, no crate, no attack-move; it
-        /// engages its ordered target when that is in range, else Zod's passive engage picks the first enemy in range (engage only: no
-        /// agro, enter, flag or crate waypoint, no rand() draw), and it fires (Zod's weapon code, the Tough's prepare, the heavy's second
+        /// engages its ordered target when that is in range, else the baseline's passive engage picks the first enemy in range (engage only: no
+        /// agro, enter, flag or crate waypoint, no rand() draw), and it fires (the baseline's weapon code, the Tough's prepare, the heavy's second
         /// barrel, the crane's DV31 rifle, an APC's crew weapon). On the end tick it falls through: it moves on this very tick.</summary>
         bool StunHold(double time)
         {
@@ -215,7 +215,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>The stun ends (its tick, or early: owner change, deleted). The unit resumes its orders as a fresh start of the same
-        /// waypoint from where it stands (Zod's new-waypoint path), and the pathing layer's stuck clocks restart,
+        /// waypoint from where it stands (the baseline's new-waypoint path), and the pathing layer's stuck clocks restart,
         /// so 15 s of standing never count as stuck, frozen or jammed.</summary>
         void EndStun(bool early)
         {
@@ -233,7 +233,7 @@ namespace GarisKomando.Sim
 
         bool stunWait;
         /// <summary>ProcessMoveWP, before the DV24 V (and DV44's trail): a minion whose squad leader is stunned waits where it stands
-        /// while it holds the leader's own cloned MOVE (Zod's CloneMinionWayPoints), so the squad never walks on without him. Without it
+        /// while it holds the leader's own cloned MOVE (the baseline's CloneMinionWayPoints), so the squad never walks on without him. Without it
         /// a minion that was not in the V (lagging, or the V not formed yet) walked its own path to the goal alone and took the leader's
         /// spot there (the harness: a pyro squad's leader then ended its order 22 px short). An attack-move still engages first
         /// (CheckAttackTo runs before). The wait counts as progress for the stuck guard (no give-up); when the leader moves again the
@@ -267,7 +267,7 @@ namespace GarisKomando.Sim
         public long TickIndex { get; private set; }
 
         /// <summary>DV45 (electrobot_v1): the Electrobot is in the fort / robot factory build lists (levels 4-5, after the Laser). OFF =
-        /// base build lists (ZBuildLists), no Electrobot. PlayerPrefs oz_electrobot; off in 'Classic mode' and in the parity Zod rows.</summary>
+        /// base build lists (ZBuildLists), no Electrobot. PlayerPrefs oz_electrobot; off in 'Classic mode' and in the parity the baseline rows.</summary>
         public static bool ElectrobotDeviation = true;
         /// <summary>DV46 (electrobot_v1): the CPU builds one Electrobot at a time (ZBot.Electrobot.cs). Needs DV45. PlayerPrefs
         /// oz_electrobot_cpu; off in 'Classic mode'.</summary>
@@ -278,13 +278,13 @@ namespace GarisKomando.Sim
         /// <summary>
         /// in the ROBOT FACTORY lists at every level (after the Laser at 4-5, after the last robot below), so he can be built on L02
         /// (whose producers are levels 0-1) on every difficulty; forts keep levels 4-5. Needs DV45. PlayerPrefs oz_electrobot_all_levels;
-        /// off in 'Classic mode' and in the parity Zod rows (DV45 off there = Zod's lists whatever this says).</summary>
+        /// off in 'Classic mode' and in the parity the baseline rows (DV45 off there = the baseline's lists whatever this says).</summary>
         public static bool ElectrobotAllLevels = false;
         /// <summary>
         /// false = stunnable like everyone (checked by the harness).</summary>
         public static bool ElectrobotImmune = true;
         /// <summary>
-        /// false = Zod's idle auto-grab and the CPU's enter orders apply to him too (checked by the harness).</summary>
+        /// false = the baseline's idle auto-grab and the CPU's enter orders apply to him too (checked by the harness).</summary>
         public static bool ElectrobotNoAutoEnter = true;
 
         /// <summary>DV45 statistics of this world (checks, harness, probe).</summary>

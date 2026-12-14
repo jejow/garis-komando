@@ -11,9 +11,7 @@ namespace GarisKomando
     public static class OzLinks
     {
         public const string File = "GarisKomando/Text/gariskomando_links";
-        public const string Discord = "discord", FeedbackForm = "feedback_form";
-        public const string DiscordButton = "GARIS KOMANDO DISCORD";
-        public const string DiscordLine = "Talk to other players, report bugs, share ideas.";
+        public const string FeedbackForm = "feedback_form";
 
         [System.Serializable] sealed class Row { public string key = null, url = null; }
         [System.Serializable] sealed class Rows { public Row[] links = null; }

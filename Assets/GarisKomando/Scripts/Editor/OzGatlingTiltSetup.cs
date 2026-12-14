@@ -174,7 +174,7 @@ namespace GarisKomando.EditorTools
             if (fail == 0) Debug.Log(rep); else Debug.LogError(rep);
         }
 
-        static void Folder() { if (string.IsNullOrEmpty(OzGatlingTiltCheck.Folder)) OzGatlingTiltCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_3/open_fixes_31oct/gatling_tilt/proof")); }
+        static void Folder() { if (string.IsNullOrEmpty(OzGatlingTiltCheck.Folder)) OzGatlingTiltCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_3/open_fixes_31oct/gatling_tilt/proof")); }
 
         [MenuItem("Garis Komando/V1.3/Gatling tilt/3 Field Check (Play, the unit editor open)")]
         static void Field() { if (!Application.isPlaying) { Debug.LogWarning(Tag + " enter Play and open the unit editor first"); return; } Folder(); OzGatlingTiltCheck.Begin(false); }

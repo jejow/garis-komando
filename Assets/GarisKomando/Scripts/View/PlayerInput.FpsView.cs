@@ -28,7 +28,7 @@ namespace GarisKomando
         /// and an enemy coming into agro reach then put an ATTACK waypoint in front of the walk (ZObject.CheckAttackTo) that stops the unit dead
         /// until the target dies (StopMove + Engage). Measured on the plain sim (kits/fps_view_fix/tools/harness, drive, L17): an APC with W held
         /// past an enemy 0.00 m in 6 s; with attackTo off 9.50 m and 10 shots (11 standing). W is the player driving: the order always wins, and the
-        /// unit shoots on the way as every vehicle (Zod) and the walking-fire robots (DV57) do on a move.</summary>
+        /// unit shoots on the way as every vehicle (the baseline) and the walking-fire robots (DV57) do on a move.</summary>
         internal bool FpsMove(ZObject u, int x, int y)
         {
             if (u == null || W == null || !W.SendWaypoints(SideOf(u), u, new[] { BuildWaypoint(u, null, x, y, false, true) })) return false;

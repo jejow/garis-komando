@@ -43,7 +43,7 @@ namespace GarisKomando
         }
 
         /// <summary>PlantK81d, once its jeep stands: the target the tanks take at a stand. It never steps aside for a shell (staged: it cannot
-        /// move, so Zod's DodgeMissile skips it): in k81d's MLRS take the rockets' dodges took it from (47,53) to (40,58), out of reach.</summary>
+        /// move, so baseline DodgeMissile skips it): in k81d's MLRS take the rockets' dodges took it from (47,53) to (40,58), out of reach.</summary>
         void PlantJeepK87b(ZObject jeep)
         {
             plantJeepK87b = jeep;

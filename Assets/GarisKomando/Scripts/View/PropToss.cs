@@ -4,9 +4,9 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// Zod throws every destroyed map object as EMapObjectTurrent to its debris point (+-300 px,
+    /// Baseline throws every destroyed map object as EMapObjectTurrent to its debris point (+-300 px,
     /// 3-4 s, 2083 HP r 40, NULL team), and the sim already fires that debris missile (ZWorld.DeathDebris). The view now shows it for
-    /// the barrels (L17 map_object 11 = Z_barrel): the barrel itself is blown up, spins (Zod dangle +-240 deg/s) along an arc to
+    /// the barrels (L17 map_object 11 = Z_barrel): the barrel itself is blown up, spins (baseline dangle +-240 deg/s) along an arc to
     /// </summary>
     public class PropToss : MonoBehaviour
     {
@@ -30,7 +30,7 @@ namespace GarisKomando
             tt.dur = Mathf.Max(0.6f, GarisKomandoFxPlayer.RealFlight((float)(m.explodeTime - game.World.Time), game.gameSpeed));
             tt.apex = Mathf.Min(7f, 9.81f * tt.dur * tt.dur / 8f);
             uint h = RobotDeathRule.Hash(o.Id, 7, 31u);
-            tt.axis = Random.onUnitSphere; tt.spin = 240f + (h % 240u);                                  // Zod dangle 240 - rand() % 480 deg/s
+            tt.axis = Random.onUnitSphere; tt.spin = 240f + (h % 240u);                                  // Baseline dangle 240 - rand() % 480 deg/s
             tt.t = 0f; tt.enabled = true;
             foreach (var r in go.GetComponentsInChildren<Renderer>()) r.motionVectorGenerationMode = MotionVectorGenerationMode.Object;
             FxManager.I?.Explosion(tt.from + Vector3.up * 0.4f, 0.7f);                                  // it blows up off its spot

@@ -25,7 +25,7 @@ namespace GarisKomando.EditorTools
         {
             if (!Application.isPlaying || !ZGame.I) { Debug.LogWarning("[OzFortGunsNight] enter Play in a level first"); return; }
             tag = File.Exists("Logs/fort_guns_night_tag.txt") ? File.ReadAllText("Logs/fort_guns_night_tag.txt").Trim() : "run";
-            outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/owner_frames/fort_guns_night/_measure")).Replace('\\', '/');
+            outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_5/owner_frames/fort_guns_night/_measure")).Replace('\\', '/');
             Directory.CreateDirectory(outDir); log = new System.Text.StringBuilder();
             run = Run(); waitUntil = 0; EditorApplication.update -= Tick; EditorApplication.update += Tick;
         }

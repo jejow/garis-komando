@@ -4,7 +4,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// GarisKomando deviation DV102 (version 1.1, the fort run): robots of a human player ordered into the ENEMY fort through its door run in,
-    /// fast, one after the other, without stumbling. Zod walks an ENTER_FORT robot to the gate's exit point and then inside
+    /// fast, one after the other, without stumbling. The baseline walks an ENTER_FORT robot to the gate's exit point and then inside
     /// ; DV34 (ZObject.BoardingNB.cs) already lets a robot sprint through every unit, without dodging or turning
     /// off to fight, within FortRushRadius (112 px, 7 tiles, straight distance) of that point and inside the gate. A crowd of several
     /// squads still converged on the one exit pixel under the spacing layer before that ring: its members queued, side-stepped and gave
@@ -18,8 +18,8 @@ namespace GarisKomando.Sim
     ///   sprint stays DV34's last 7 tiles: counted, a sprint from 16 tiles brought the whole column to the door at once and drew the
     ///   fort's fire onto it, so the first robot in the gate was shot more often on the Jungle).
     /// In both rings, every 0.1 s, it runs straight at the farthest point of its way (the exit point at the end) whose straight line is
-    /// CLEAR: Zod's own DirectPathPossible (walls, rocks, buildings, with the body's margin), no water under or beside the line, and not
-    /// slower than its path to that point (each stretch weighted by its ground as Zod's search weighs it: road 1 / 1.689, water 1 / 0.7,
+    /// CLEAR: the baseline's own DirectPathPossible (walls, rocks, buildings, with the body's margin), no water under or beside the line, and not
+    /// slower than its path to that point (each stretch weighted by its ground as the baseline's search weighs it: road 1 / 1.689, water 1 / 0.7,
     /// the jungle swamp double for robots). So no jog of the tile grid makes it turn back and forth, and it keeps its path round water.
     /// Computer teams keep DV34 alone (their attacks stay as strong as before, like DV35's human-only rule).
     /// Off (Classic mode, the parity rows): DV34 exactly as before.
@@ -75,14 +75,14 @@ namespace GarisKomando.Sim
             {
                 int tx = k == n ? cur.exitX : cur.pfPoints[k].x, ty = k == n ? cur.exitY : cur.pfPoints[k].y;
                 if (!FortLineClear(sx, sy, tx, ty, cost[k])) continue;
-                if (k == n) cur.pfPoints.Clear();                                              // the exit point itself (Zod's stage goes on there)
+                if (k == n) cur.pfPoints.Clear();                                              // the exit point itself (the baseline's stage goes on there)
                 else cur.pfPoints.RemoveRange(0, k + 1);
                 SetTarget(tx, ty); SetVelocity(); FortRunStraights++;
                 return;
             }
         }
 
-        /// <summary>The ground's travel weight at a pixel against open ground, as Zod's search weighs it (road 1 / 1.689, water 1 / 0.7,
+        /// <summary>The ground's travel weight at a pixel against open ground, as the baseline's search weighs it (road 1 / 1.689, water 1 / 0.7,
         /// the jungle swamp double for robots); -1 = closed, deep water or outside the map.</summary>
         double FortGround(int x, int y)
         {
@@ -110,7 +110,7 @@ namespace GarisKomando.Sim
             return c;
         }
 
-        /// <summary>The straight line to (ex, ey) is clear (Zod's DirectPathPossible with the rocks closed), dry ground or road under the
+        /// <summary>The straight line to (ex, ey) is clear (the baseline's DirectPathPossible with the rocks closed), dry ground or road under the
         /// body and 6 px to each side, and costs no more than the path to that point.</summary>
         bool FortLineClear(int sx, int sy, int ex, int ey, double pathCost)
         {

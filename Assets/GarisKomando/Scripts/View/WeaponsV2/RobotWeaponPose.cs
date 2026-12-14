@@ -429,7 +429,7 @@ namespace GarisKomando
 
         /// <summary>robot_models_v2 route: the controller has the stance clips. Down (if present) while the weight rises, then the aim
         /// loop, the fire clip for each aimed shot, the up clip while the weight falls; re-asserted when UnitView cross-fades its own
-        /// state in; played at 1x (UnitView slows engaged robots to Zod's fire cycle through anim.speed).</summary>
+        /// state in; played at 1x (UnitView slows engaged robots to baseline fire cycle through anim.speed).</summary>
         void PlayClip()
         {
             bool kneel = Current == Stance.Kneel;

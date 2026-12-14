@@ -4,7 +4,7 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// View only. When a dead cannon throws its turret (UnitView.UpdateWreck, Zod's
+    /// View only. When a dead cannon throws its turret (UnitView.UpdateWreck, baseline
     /// ECannonDeath turret missile) the gunner's seat kit first breaks off as its own physics piece (WreckPieces.Single: tumbles,
     /// clanks, settles, sinks away) and the flying head goes without it:
     ///  * imported guns (gatling, howitzer, missile cannon): gunner_seats_v1 appended the seat kit (cushion, tray, backrest, post,

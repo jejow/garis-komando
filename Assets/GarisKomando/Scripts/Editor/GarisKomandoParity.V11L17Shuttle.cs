@@ -27,7 +27,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV134", change = "Level 17 has shuttles of its own: an EMPTY one in the car park's red side on every difficulty (only the player can take it), and the SHUTTLE box's ship parked by the red fort on EASY / MEDIUM",
-                zod = "no shuttle in Zod (DV118 is a GarisKomando unit); before: level 17 had no shuttle of its own (only the testing panel dropped one), and the SHUTTLE box was offered on level 16 only",
+                zod = "no shuttle in Classic (DV118 is a GarisKomando unit); before: level 17 had no shuttle of its own (only the testing panel dropped one), and the SHUTTLE box was offered on level 16 only",
                 gariskomando = $"at map load, right after DV66 re-parks the start vehicles (every other object, DV66 move and HEAD START place unchanged; the ships take the next free ids): the empty car-park shuttle on tile {cp[0]},{cp[1]} facing {cp[2]} deg " +
                         "(the free bay of the east car park's first row, nose south like the row; the null team, no pilot: K256f's rules: a human team's squad ORDERED into it takes it, the CPU never does: no shuttle is \"an empty vehicle anyone can enter\", " +
                         $"a CPU's ENTER is refused, an unordered ENTER is dropped; neutral, no unit fires at it by itself); on EASY / MEDIUM with the box on, the player's crewed shuttle on tile {fs[0]},{fs[1]} facing {fs[2]} deg (the quiet pocket east of the red fort, " +

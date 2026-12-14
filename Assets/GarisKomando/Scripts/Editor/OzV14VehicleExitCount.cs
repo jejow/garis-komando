@@ -681,10 +681,10 @@ namespace GarisKomando.EditorTools
                 }
                 Check(bad.Count == 0, $"K3 {Name(type)}: the hull destroyed {phases.Length - 1} times while its driver is held (+0 .. +{hold - 1} ticks) and once one tick before the EXIT: "
                       + $"{good} of {phases.Length} as the rules say (the EXIT refused before; else free in the next tick, no exception, his hit points 6 s later the control's: the same scene "
-                      + $"with DV132 off, i.e. what any robot standing there takes: Zod's turret debris, one neutral 40 px / 40 HP blast 3-4 s later; HP held / control: {string.Join(", ", hps)}){(bad.Count > 0 ? "; WRONG: " + string.Join(" | ", bad) : "")}");
+                      + $"with DV132 off, i.e. what any robot standing there takes: Classic's turret debris, one neutral 40 px / 40 HP blast 3-4 s later; HP held / control: {string.Join(", ", hps)}){(bad.Count > 0 ? "; WRONG: " + string.Join(" | ", bad) : "")}");
             }
             // K3b, fix round 5 (review: K3 proved no damage at all, the debris never came near him): the same phases with the hull's turret debris
-            // (Zod's one neutral 40 px / 40 HP blast 3-4 s after the hull's death, ZWorld.DeathDebris) put 6 px from him: he is hurt, exactly as
+            // (baseline one neutral 40 px / 40 HP blast 3-4 s after the hull's death, ZWorld.DeathDebris) put 6 px from him: he is hurt, exactly as
             // the control (DV132 off: nobody held) standing on the same spot
             foreach (var type in Types)
             {
@@ -1125,7 +1125,7 @@ namespace GarisKomando.EditorTools
                 {
                     fine = false;
                     if (at.x < 0) return what + ": no such position";
-                    var t = w.CreateObject("vehicle", "light", at.x * 16, at.y * 16, Me);                            // crewed (a grunt: Zod's start driver)
+                    var t = w.CreateObject("vehicle", "light", at.x * 16, at.y * 16, Me);                            // crewed (a grunt: baseline start driver)
                     w.Events.Clear();
                     bool can1 = t.CanExitDriver(out _, out int px, out int py), ok1 = w.Eject(Me, t);
                     var r = w.Events.Where(e => e.type == ZEventType.Created && e.otherId == t.Id).Select(e => w.Get(e.objId)).FirstOrDefault(o => o != null);
@@ -1271,7 +1271,7 @@ namespace GarisKomando.EditorTools
         static void PlayMenu()
         {
             if (!UnityEngine.Application.isPlaying) { UnityEngine.Debug.LogWarning("[Garis Komando V1.4 vehicle exit play] start a level in Play first (level 2, the normal mode), click the Game view once"); return; }
-            OzVehicleExitCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_4/kits/vehicle_exit_jump/proof/play"));   // vehicle_exit_jump: the new Play check writes its pictures and report there
+            OzVehicleExitCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_4/kits/vehicle_exit_jump/proof/play"));   // vehicle_exit_jump: the new Play check writes its pictures and report there
             OzVehicleExitCheck.Begin();
         }
 

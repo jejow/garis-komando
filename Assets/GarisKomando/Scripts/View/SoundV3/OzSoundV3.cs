@@ -271,7 +271,7 @@ namespace GarisKomando
         /// like a turret: the servo start clunk (mech-servo, 1.2 s cooldown per unit) and the traverse loop (sd_turret_traverse_loop, pitch
         /// per chassis, volume with the slew rate) while it turns over 30 deg/s, the "on target" tick when it settles on a target (30 %),
         /// a quiet lock beep when a missile cannon / MLRS / howitzer acquires one (60 %). On screen, camera under 110 m, 3 loops at most,
-        /// Zod's idle 45 deg scan steps at half gain.</summary>
+        /// baseline idle 45 deg scan steps at half gain.</summary>
         public static void Slew(ZObject o, Transform at, float yawVel, float pitchVel, bool hasTarget, float aimErr, float tol)
         {
             if (!Enabled || o == null || !at || o.Kind == ZKind.Robot) return;

@@ -25,7 +25,7 @@ namespace GarisKomando.EditorTools
         }
 
         /// <summary>One red and one blue grunt in far corners that cannot die and do no harm: with them neither side ever has no units
-        /// left (Zod's no-units rule would end the game and freeze the forts).</summary>
+        /// left (the baseline's no-units rule would end the game and freeze the forts).</summary>
         internal static void Kc5KeepAlive(ZWorld w)
         {
             foreach (var (t, x) in new[] { (Team.Red, 16), (Team.Blue, (w.Map.width - 2) * 16) })
@@ -116,7 +116,7 @@ namespace GarisKomando.EditorTools
         internal static string Kc5SniperCase(bool on, out string type, out int range, out int damage, out double gap, out int shots)
         {
             bool was = ZWorld.FortSniperDeviation, fd = ZWorld.FortDefenderDeviation, fg = ZWorld.FortGunDeviation, sb = ZWorld.SniperBalanceDeviation;
-            ZWorld.FortSniperDeviation = on; ZWorld.FortDefenderDeviation = true; ZWorld.FortGunDeviation = false; ZWorld.SniperBalanceDeviation = false;   // 1.2: the probe measures Zod's sniper row
+            ZWorld.FortSniperDeviation = on; ZWorld.FortDefenderDeviation = true; ZWorld.FortGunDeviation = false; ZWorld.SniperBalanceDeviation = false;   // 1.2: the probe measures the baseline's sniper row
             type = "-"; range = 0; damage = 0; gap = -1; shots = 0;
             try
             {
@@ -172,7 +172,7 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV111", change = "The fort's roof defender (DV41) is a sniper instead of a grunt with the crew rifle",
                 zod = "forts have no crew of their own; DV41 sent up a grunt with the grunt's shot x 3 (the crane driver's rifle)",
-                gariskomando = "Sim/ZWorld.Kc5Rules.cs + ZObject.FortDefender.cs: the man is a sniper of the fort's team with Zod's sniper settings (health, range, shot, hit chance, cycle); every other DV41 rule is kept: " +
+                gariskomando = "Sim/ZWorld.Kc5Rules.cs + ZObject.FortDefender.cs: the man is a sniper of the fort's team with Classic's sniper settings (health, range, shot, hit chance, cycle); every other DV41 rule is kept: " +
                         "when and where he comes up, the deck walk, a clear line for every shot, grenade lobs when no spot has a line (his range + the roof bonus), no driver sniping, the sandbag cover, the respawn, going down. " +
                         "View: the sniper's model, rifle, crack and aim; on the roof he kneels, never lies prone (RobotWeaponPose)",
                 measured = measured,

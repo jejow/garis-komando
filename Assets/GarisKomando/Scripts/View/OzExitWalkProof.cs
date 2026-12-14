@@ -15,7 +15,7 @@ namespace GarisKomando
     ///     it flies to a free spot, EXIT on the touchdown frame (the game's own PlayerInput.EjectUnit): the old jump measured;
     ///  S  AFTER (both on): the same with a fresh squad at another spot;
     ///  A  an APC beside it (a red grunt squad of 3), EXIT under fire;
-    ///  G  Zod's own crew exit: a red gatling gun's gunner EJECTed under fire (the rules let him fire at once: his drawn shots wait).
+    ///  G  baseline own crew exit: a red gatling gun's gunner EJECTed under fire (the rules let him fire at once: his drawn shots wait).
     /// Every frame, for each robot let out: its drawn place (its exit figure while it walks, then its own model) and the step between two
     /// frames (flat), the pace (the step over the frame's game time); the hand-over (the gap and the turn between the figure and the model
     /// when the model takes over: BoardingView's own measure); the rules' shots by and at it (World.Events in Update) while its figure walks.
@@ -311,7 +311,7 @@ namespace GarisKomando
                 Kill(blueA);
             }
 
-            // ---- G: Zod's own crew exit, a gatling gun's gunner
+            // ---- G: baseline own crew exit, a gatling gun's gunner
             yield return Wait(0.5f);
             int gx0 = (s.CenterX >> 4) - 8, gy0 = (s.CenterY >> 4) + 7;
             OzCheatSpawner.FreeTile(W, gx0, gy0, 2, false, out int gtx, out int gty);
@@ -328,9 +328,9 @@ namespace GarisKomando
                 Check("G0 the gunner EJECTed under fire", takenG && blueG != null);
                 yield return Watch(8f, "h32", false);
                 var sG = lastStage ?? new Stage { tag = "G" };
-                Check($"G1 Zod's own crew exit plays out too: largest step {F(sG.maxStep)} m, fastest {F(sG.maxPace)} m/s (at most {F(MaxPace)}); ended on its robot {sG.ended} of {sG.bots.Count}, gap {F3(sG.handGap)} m, turn {F(sG.handTurn)} deg",
+                Check($"G1 Classic's own crew exit plays out too: largest step {F(sG.maxStep)} m, fastest {F(sG.maxPace)} m/s (at most {F(MaxPace)}); ended on its robot {sG.ended} of {sG.bots.Count}, gap {F3(sG.handGap)} m, turn {F(sG.handTurn)} deg",
                       sG.bots.Count > 0 && sG.maxPace <= MaxPace && sG.ended >= sG.bots.Count && sG.handGap <= MaxHandGapM && sG.handTurn <= MaxHandTurnDeg);
-                Log($"   G: the rules let him fire at once (Zod): his rules' shots while his figure walked {Shots(sG, b => b.shotsWalking)}, their drawn shots held {sG.held}, drawn after the walk {sG.released} (listen: each held shot is heard when it is drawn)");
+                Log($"   G: the rules let him fire at once (Classic): his rules' shots while his figure walked {Shots(sG, b => b.shotsWalking)}, their drawn shots held {sG.held}, drawn after the walk {sG.released} (listen: each held shot is heard when it is drawn)");
                 Kill(blueG);
             }
             Log("   look at: B_c (before) the robots stood on their spots at once; S_a the first figure on the ramp while the enemy fires, nobody on the spots yet; S_b the figures walking to their spots; S_c every robot on its spot, turned to the fight");

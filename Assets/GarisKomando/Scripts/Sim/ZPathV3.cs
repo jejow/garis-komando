@@ -8,7 +8,7 @@ namespace GarisKomando.Sim
     ///
     /// DV44 re-scoped. DV44's squad trail follow (PT1), path budget (PT2)
     /// and quiet arrivals (PT3) (ZCommit*.cs) run everywhere EXCEPT inside ZONES, where the unit keeps the live pathing layer
-    /// (DV6 / DV8 / DV24 / DV36 rules: its own Zod path, the lanes' and bridge queue's back-and-forth, the live pushes and arrivals).
+    /// (DV6 / DV8 / DV24 / DV36 rules: its own the baseline path, the lanes' and bridge queue's back-and-forth, the live pushes and arrivals).
     /// Zones are derived at level load from the base grid (again whenever passability changes), deterministically, PER GRID (a unit
     /// asks the mask of its own grid: robots the robot grid, vehicles their 2x2 footprint):
     ///  - every bridge (intact or destroyed): its rect + BridgeEnd tiles past each end along its axis + 1 tile either side, and the
@@ -28,7 +28,7 @@ namespace GarisKomando.Sim
     /// group order DV44's spots and settle.
     /// HAND-OVER: a minion that followed its leader's trail (no path of its own) walks on along its leader's way (the trail ahead of
     /// its place, then his path) when it becomes zoned - no stop, no 1-tick wait, never turned round (one level with / ahead of its
-    /// leader keeps its own Zod path forward). Leaving, it keeps that path until the trail ahead of it is straight and runs its way.
+    /// leader keeps its own the baseline path forward). Leaving, it keeps that path until the trail ahead of it is straight and runs its way.
     /// REVIEW ROUND 2: a new order decides the zone state anew once its own way is known (nothing carries over from an earlier move);
     /// every zone reason applies only in tight places (a zone or its band, a narrow run + TightGrow, a lane's keep-clear area, a
     /// passage) - ZoneExitHold s out of them a squad is DV44 again (a unit on a live group order keeps the live rules on the whole order);
@@ -40,7 +40,7 @@ namespace GarisKomando.Sim
     /// tick); the hand-back rules of the file (strict order of two standing mates, a stalled follower's own path after 1 s) apply to
     /// squads just out of a zone.
     /// REVIEW ROUND 3: bridges, water crossings and gates run the live rules literally (no head-on smoothing on their tiles or bands, no
-    /// pace cap in any zone, Zod's path at the hand-over, a squad goes onto them as one); an encounter needs opposing goals; a <= 2-tile
+    /// pace cap in any zone, the baseline's path at the hand-over, a squad goes onto them as one); an encounter needs opposing goals; a <= 2-tile
     /// passage is live one way too for the units whose way goes through it (a squad as one, a group order through it gets the live spots,
     /// DV44's one-tile lanes there leave the list while only live traffic is at them); the head-on smoothing needs a head-on reason;
     /// DV47's clock with no debris near hands the unit and its squad to the live rules until past the passage (TestR4).
@@ -87,7 +87,7 @@ namespace GarisKomando.Sim
         /// <summary>A/B (headless): every wadeable water tile is a crossing (else only runs of at most WaterCrossRun tiles between dry land).</summary>
         internal static bool TestWaterAll = false;
         /// <summary>A/B (headless): the way-ahead switch (else the centre tile only), the encounter rule, the walking hand-over (else stop +
-        /// Zod re-path next tick, the round-1 hand-over), the straight re-join, the group-order rule set, the soft shortcut.</summary>
+        /// the baseline re-path next tick, the round-1 hand-over), the straight re-join, the group-order rule set, the soft shortcut.</summary>
         internal static bool TestLookAhead = true, TestEncounter = true, TestHandoverWalk = true, TestStraightRejoin = true, TestGroupRules = true, TestSoftShortcut = true;
         /// <summary>A/B (headless): bottlenecks are static zones (round-1 style) instead of zones only while traffic opposes in them.</summary>
         internal static bool TestNarrowStatic = false;
@@ -127,7 +127,7 @@ namespace GarisKomando.Sim
         public const int SoftWindow = 32, SoftReach = 12, SoftMaxNodes = 20000;
         /// <summary>Soft search: extra cost per tile of a lane's zone for a unit the lane holds (it waits there against oncoming traffic).</summary>
         public const int LaneAvoidCost = 40;
-        /// <summary>Soft shortcut: the way round (Zod's path) is longer than the way over the debris by more than ShortcutExtra px AND by
+        /// <summary>Soft shortcut: the way round (the baseline's path) is longer than the way over the debris by more than ShortcutExtra px AND by
         /// ShortcutShare of it.</summary>
         public const double ShortcutExtra = 192, ShortcutShare = 0.5;
         /// <summary>Soft shortcut: the way round must take longer than the way over the debris by UnstickAfter + ShortcutMargin s (the wait).</summary>
@@ -280,7 +280,7 @@ namespace GarisKomando.Sim
                 bool liveAll = liveZ && R3(32768) && (!u.IsRobot || R3(131072)) && !(R4(33554432) && c.liveOrderPass);   // review round 2: a vehicle (A/B 131072: every unit) keeps its live group order's rules everywhere (review round 3: an order through a passage only in tight places)
                 if (R3(4) && !c.tightNow && !liveAll) liveZ = false;                       // review round 2: the live order's rules where it is tight only (open ground: DV44)
                 bool plive = (R4(8) && c.passLive) || (R4(128) && c.stuckLive);           // review round 3: live through a passage one way / after DV47's clock fired
-                bool exitLive = R4(134217728) && u.Waypoints.Count > 0 && u.Waypoints[0].mode == WpMode.ForceMove;   // review round 3 (bot matches): Zod's factory / repair exit FORCE_MOVE runs the live rules
+                bool exitLive = R4(134217728) && u.Waypoints.Count > 0 && u.Waypoints[0].mode == WpMode.ForceMove;   // review round 3 (bot matches): the baseline's factory / repair exit FORCE_MOVE runs the live rules
                 plive |= exitLive;
                 c.zonedNext = c.zoneOwn || c.passOwn || c.encOn || c.goalZoned || (TestZoneRules[3] && c.sticky) || TestAllZoned || liveZ || plive;
                 c.zonedDyn = c.passOwn || c.encOn;
@@ -380,18 +380,18 @@ namespace GarisKomando.Sim
         /// for every squad in a tight place (HandbackTight); 128 DV47's clock with no soft blocker near hands the unit and its squad to the
         /// live rules until it is PassExit steps past the passage and 2 tiles on; 256 a group order whose members' shortest ways go through a
         /// passage gets the live spots and rules (GroupThroughPassage); 512 the hand-over on a bridge / water / gate zone tile or its band is
-        /// Zod's path (live), not the leader's way; 1024 (not adopted) a one-way squeeze keeps the smoothing; 2048 no one-way live term with
+        /// the baseline's path (live), not the leader's way; 1024 (not adopted) a one-way squeeze keeps the smoothing; 2048 no one-way live term with
         /// opposing traffic near (OpposedNear: the head-on rules decide); 4096 an order with DV44's group spots does not keep the live term to
         /// its end; 8192 the smoothing only with a head-on reason (an active passage / a squeeze / an encounter, its own or its squad's, held
         /// ZonedHold s: headLast); 16384 / 1048576 (not adopted) idle units / orders ending next to a passage live; 32768 a squeeze passage keeps
         /// its round-2 rule for squads (no one-way live term there); 65536 the hand-over at its order's start (leader's trail < HandoverTrailMin
-        /// px, no head-on reason) is Zod's path; 131072 a group order with DV44's spots gets no one-way live term; 262144 HandbackTight without
+        /// px, no head-on reason) is the baseline's path; 131072 a group order with DV44's spots gets no one-way live term; 262144 HandbackTight without
         /// 1-tile squeezes and DV44's own short lanes; 524288 the DV47 live hand-off only at a passage, a zone or a lane (HandbackTight);
         /// 2097152 + 4194304 DV44's one-tile lanes at a <= 2-tile passage (not a squeeze) leave the layer's list while only zoned units
         /// without a head-on reason are at it (OneWayLiveAt, TestLaneAnyLive); 8388608 a squad goes onto a bridge / water / gate zone as one
         /// (its leader's way within StaticSquadLook px); 16777216 (not adopted) the one-way live term decided at the order (OrderLiveStart);
         /// 33554432 a group order through a passage keeps the live rules in tight places only (not on the whole order); 67108864 (not
-        /// adopted) the one-way term spread only to the squad members in a tight place; 134217728 a unit on Zod's factory / repair exit
+        /// adopted) the one-way term spread only to the squad members in a tight place; 134217728 a unit on the baseline's factory / repair exit
         /// FORCE_MOVE runs the live rules (its ghost pass; DV44's queue / side-steps jammed a squad leader at the exit for 30 s and its
         /// minion then took the cloned, unstoppable FORCE_MOVE back through the factory: bot match L02 seed 3).</summary>
         internal static int TestR4 = 0xAEFBBDF;
@@ -835,7 +835,7 @@ namespace GarisKomando.Sim
         /// <summary>(A/B) a natural 1-tile passage is a squeeze too (else only passages a soft blocker narrows).</summary>
         internal static bool TestSqueezeRun1 = true;
         /// <summary>How far ahead a squad leader's way switches the squad for a squeeze passage (px): the squad goes single file on its own
-        /// Zod paths before the squeeze, not in its mouth.</summary>
+        /// the baseline paths before the squeeze, not in its mouth.</summary>
         internal static double SqueezeLook = 96;
 
         /// <summary>The unit's way ahead (its current target, then its path points), sampled every 8 px up to `look` px, hits a tile.</summary>
@@ -904,7 +904,7 @@ namespace GarisKomando.Sim
         void EnsureZoneMap()
         {
             var pf = W.Path;
-            using var gridKindHold = pf.Kind(ZPathFinder.GridZod);   // 1.5 DV192 / DV193 (kit sim_notes11): the zones are shared: base grids
+            using var gridKindHold = pf.Kind(ZPathFinder.GridStandard);   // 1.5 DV192 / DV193 (kit sim_notes11): the zones are shared: base grids
             if (zR != null && zVersion == pf.Version && zLanes == lanesVersion) return;     // (rebuilt with the lanes: EnsureLanes runs first in BeginTick)
             zVersion = pf.Version; zLanes = lanesVersion; ZoneBuilds++;
             double[] oldAct = null;
@@ -988,7 +988,7 @@ namespace GarisKomando.Sim
                     }
                 }
             // review round 2: squeeze passages - a robot passage whose free run is 1 tile, or one a soft blocker narrows (a soft tile next to
-            // it): a zone for squads even with one-way traffic (each minion its own Zod path and the live single file through it)
+            // it): a zone for squads even with one-way traffic (each minion its own the baseline path and the live single file through it)
             nSqueeze = new bool[nComps];
             for (int k = 0; k < n; k++)
             {
@@ -1397,7 +1397,7 @@ namespace GarisKomando.Sim
         /// <summary>Review round 3 (R4 16777216): ZWorld.SendWaypoints (via ZSlots.OnOrder): a new MOVE / attack order whose shortest way from
         /// where the unit stands (8 directions on its own grid, a walk from the goal of at most GroupPassSteps steps) enters a passage of
         /// walkable width <= 2 within PassLook px, the unit within NarrowSense steps of a passage, no opposing traffic near: the one-way live
-        /// term starts AT ONCE - before the order's first path request (its squad's minions plan their own Zod paths like live, no DV44 queue,
+        /// term starts AT ONCE - before the order's first path request (its squad's minions plan their own the baseline paths like live, no DV44 queue,
         /// no trail follow first). A group order that then gets DV44's spots drops it again (SpreadGroupV3: one rule set per group order).</summary>
         void DropOrderLive(ZObject u) { var c = u.PC; if (!c.passLive || c.passLiveAtOrder.mode == WpMode.None) return; c.passLive = false; c.passLiveAtOrder = ZWaypoint.Cleared; c.passLiveWp = ZWaypoint.Cleared; }
         void OrderLiveStart(ZObject o)
@@ -1451,7 +1451,7 @@ namespace GarisKomando.Sim
         /// <summary>Share of a group's members whose way crosses a zone for the group order to take the live spots and arrivals.</summary>
         internal static double GroupCrossShare = 0.5;
 
-        // ------------------------------------------------------------------ hand-over: trail follow <-> own Zod path
+        // ------------------------------------------------------------------ hand-over: trail follow <-> own the baseline path
         /// <summary>FollowStep (v3): a minion on its own path after its squad left a zone re-joins the trail only RejoinHold s after the zone and
         /// where the trail is straight (no turn to re-join); RejoinWindow s after the zone it re-joins anyway.</summary>
         internal bool RejoinOk(ZObject m)
@@ -1472,12 +1472,12 @@ namespace GarisKomando.Sim
 
         /// <summary>Review round 2 (R3 256): the hand-over path along the leader's way - the trail ahead of the minion's place (every 16 px) up to
         /// the leader, his target and the rest of his path to his goal (FollowPath) - when the minion is near the trail (RejoinOff), a free line
-        /// leads to its first point and that goal is the minion's own; first / last points behind it dropped (NoBackSteps). Null = Zod's path.</summary>
+        /// leads to its first point and that goal is the minion's own; first / last points behind it dropped (NoBackSteps). Null = the baseline's path.</summary>
         internal List<(int x, int y)> TrailHandoverPath(ZObject m)
         {
             var l = m.Leader;
             if (l == null || !TrailValid(l) || l.Waypoints.Count == 0 || m.Waypoints.Count == 0 || !l.Waypoints[0].Equals(m.Waypoints[0])) return null;
-            if (R3(65536) && AheadOfLeader(m, l) && (!R3(1048576) || OtherTrafficNear(m))) return null;   // (level with / ahead of him in traffic: its own Zod path forward)
+            if (R3(65536) && AheadOfLeader(m, l) && (!R3(1048576) || OtherTrafficNear(m))) return null;   // (level with / ahead of him in traffic: its own the baseline path forward)
             TrailProject(l, CX(m), CY(m), out double off);
             if (off > RejoinOff) return null;
             var pts = new List<(int x, int y)>(32);
@@ -1490,8 +1490,8 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>Review round 2 (R3 65536): ZFormation.FormationStep - a zoned minion level with or ahead of its walking leader (along his
-        /// heading) does not take its live V slot behind him (that walked it back into his face): it keeps its own Zod path forward.</summary>
-        /// <summary>Review round 3 (R4 512): the hand-over is the live one (Zod's path from where the minion stands) on a bridge / water / gate zone
+        /// heading) does not take its live V slot behind him (that walked it back into his face): it keeps its own the baseline path forward.</summary>
+        /// <summary>Review round 3 (R4 512): the hand-over is the live one (the baseline's path from where the minion stands) on a bridge / water / gate zone
         /// tile or its band, or when its leader has walked less than HandoverTrailMin px on this order (zoned at the order's start: the trail
         /// is no way yet - the squad crowded onto the leader's line and held each other); in head-on traffic (SmoothFor) the leader's way.</summary>
         internal bool HandoverZod(ZObject m) => StaticBandAt(m) || (R4(65536) && (TestZodHandoverOneWay ? !SmoothFor(m) : (m.Leader != null && TrailLength(m.Leader) < HandoverTrailMin && W.Time - m.PC.headLast > ZonedHold + 1e-6)));   // (not with a head-on / squeeze reason in its squad)
@@ -1544,7 +1544,7 @@ namespace GarisKomando.Sim
         bool SoftUsable(int tx, int ty, bool robot) => tx >= 0 && ty >= 0 && tx < zw && ty < zh && softTiles.Contains(ty * zw + tx) && W.Path.TilePassableGrid(tx, ty, robot, true);
 
         /// <summary>ZObject.ProcessMove / the minion clip check (DV47): a unit with the soft permission may take a step whose box touches only
-        /// free and soft tiles (Zod's shrunk box, 1 px each side). False whenever pathing v3 is off.</summary>
+        /// free and soft tiles (the baseline's shrunk box, 1 px each side). False whenever pathing v3 is off.</summary>
         public bool SoftStep(ZObject o, int inx, int iny)
         {
             if (!Enabled || !CommitOn || softTiles.Count == 0 || (!o.PC.softPass && !BoxOnSoft(o))) return false;   // (on the pass, or still standing on debris: it may step off)
@@ -1561,7 +1561,7 @@ namespace GarisKomando.Sim
         /// escape rule and the pushes never let it slide from the debris into a hard one).</summary>
         internal bool SoftFree(ZObject o, int tx, int ty) => CommitOn && softTiles.Count > 0 && SoftUsable(tx, ty, o.IsRobot) && (o.PC.softPass || BoxOnSoft(o));
 
-        /// <summary>ZObject.ProcessMove, the minion clip check (DV47): a minion standing on debris may not step into a hard blocked tile (Zod's
+        /// <summary>ZObject.ProcessMove, the minion clip check (DV47): a minion standing on debris may not step into a hard blocked tile (the baseline's
         /// minion clip guard only watches steps from a clear spot). True = blocked (stop point out).</summary>
         public bool SoftHardStep(ZObject o, int inx, int iny, ref int stopX, ref int stopY)
         {
@@ -1636,7 +1636,7 @@ namespace GarisKomando.Sim
                 var ow = u.Waypoints[oi];
                 if ((ow.mode != WpMode.Move && ow.mode != WpMode.Attack) || u.AttackObject != null) { ClockReset(c); c.stWp = ZWaypoint.Cleared; continue; }
                 if (!ow.Equals(c.stWp)) { c.stWp = ow; ClockReset(c); c.shortTodo = oi == 0 && !u.IsMinion; continue; }   // a new order: the clock starts over
-                if (c.shortTodo && oi == 0 && !u.PathPending) { c.shortTodo = false; if (softTiles.Count > 0) SoftShortcut(u); }   // its Zod path is known: a way over debris much shorter?
+                if (c.shortTodo && oi == 0 && !u.PathPending) { c.shortTodo = false; if (softTiles.Count > 0) SoftShortcut(u); }   // its the baseline path is known: a way over debris much shorter?
                 bool follows = FollowsSquad(u) && !LeftBehind(u, now);                          // (a minion walking with its leader: the leader's clock is the squad's -
                 bool active = oi == 0 && !u.PathPending && !u.PathInBuildingStage && !follows && TightAt(u.CenterX, u.CenterY);   //  unless it stands while its leader is far ahead)
                 if (!ClockStep(u, c, active)) continue;
@@ -1845,10 +1845,10 @@ namespace GarisKomando.Sim
             return d;
         }
 
-        /// <summary>DV47 soft shortcut (a new MOVE order, the unit's Zod path known): debris closes a tight passage on the way over it and the
-        /// way round (its Zod path) is much longer than the way over the debris (ShortcutExtra px AND ShortcutShare more). The unit (and its
+        /// <summary>DV47 soft shortcut (a new MOVE order, the unit's the baseline path known): debris closes a tight passage on the way over it and the
+        /// way round (its the baseline path) is much longer than the way over the debris (ShortcutExtra px AND ShortcutShare more). The unit (and its
         /// squad) walks to the debris instead - the way over it up to the last free tile before it - and stands there with its order (the
-        /// progress clock runs); after UnstickAfter s the unstick takes it over. Live (v3 off): Zod's way round.</summary>
+        /// progress clock runs); after UnstickAfter s the unstick takes it over. Live (v3 off): the baseline's way round.</summary>
         void SoftShortcut(ZObject u)
         {
             if (!TestSoftShortcut || !u.IsRobot || u.Waypoints.Count == 0 || u.Waypoints[0].mode != WpMode.Move || HelperMove(u.Waypoints[0]) || !SoftNear(u, SoftReach)) return;   // (robots: a vehicle needs the whole gap, head-on it waits anyway)
@@ -2087,14 +2087,14 @@ namespace GarisKomando.Sim
         public bool PathTightNow => PC.tightNow;
         /// <summary>Checks (review round 2): the kind of tile under the unit at its last zone update on its own grid (1 zone, 2 band, 4 tight place, 8 passage).</summary>
         public int PathZoneTileClass => PC.zCls;
-        /// <summary>Checks (editor probes): the unit is in Zod's scripted building move (crane / repair / fort: it drives through walls by design).</summary>
+        /// <summary>Checks (editor probes): the unit is in the baseline's scripted building move (crane / repair / fort: it drives through walls by design).</summary>
         public bool PathScriptedMove => PathInBuildingStage;
-        /// <summary>Pathing v3 (review round 2): the unit's path is planned for this waypoint (Zod's waypoint start ran for it, no answer pending).</summary>
+        /// <summary>Pathing v3 (review round 2): the unit's path is planned for this waypoint (the baseline's waypoint start ran for it, no answer pending).</summary>
         internal bool PathPlannedFor(ZWaypoint wp) => lastWp.Equals(wp) && cur.pathFindingId == 0;
 
         /// <summary>ZFormation.FormationStep (v3): a minion that followed its leader's trail without a path of its own, its squad now zoned:
-        /// it gets its own Zod path from where it stands NOW and walks on (no stop; its first leg without a step back), then the live DV24
-        /// step runs (its V slot, or single file on that path). True = handled this tick (the round-1 hand-over: stop, Zod re-path next tick).</summary>
+        /// it gets its own the baseline path from where it stands NOW and walks on (no stop; its first leg without a step back), then the live DV24
+        /// step runs (its V slot, or single file on that path). True = handled this tick (the round-1 hand-over: stop, the baseline re-path next tick).</summary>
         internal bool FollowHandover()
         {
             var c = PC;
@@ -2102,14 +2102,14 @@ namespace GarisKomando.Sim
             c.noPath = false; c.followMode = 0; c.standing = false; formOn = false;
             var P = World.Pathing;
             P.CountHandover();
-            if (ZPathing.TestHandoverWalk && HandoverWalk()) { P.LogPublic(this, "v3: its squad is zoned: own Zod path from here, walks on (live rules)"); return false; }
+            if (ZPathing.TestHandoverWalk && HandoverWalk()) { P.LogPublic(this, "v3: its squad is zoned: individual baseline path from here, walks on (live rules)"); return false; }
             StopMove(); PathReissue();
-            P.LogPublic(this, "v3: its squad is in a bridge / bottleneck zone: own Zod path (live rules)");
+            P.LogPublic(this, "v3: its squad is in a bridge / bottleneck zone: individual baseline path (live rules)");
             return true;
         }
 
-        /// <summary>The hand-over path: Zod's Find_Path from where the unit stands to its order's goal (the layer's goal resolution first), the
-        /// layer's leg check, DV44's no-step-back on its ends; taken at once (Zod waits one tick for its path thread and stops the unit
+        /// <summary>The hand-over path: the baseline's Find_Path from where the unit stands to its order's goal (the layer's goal resolution first), the
+        /// layer's leg check, DV44's no-step-back on its ends; taken at once (the baseline waits one tick for its path thread and stops the unit
         /// meanwhile - here it walks on). False = no move order (nothing done).</summary>
         bool HandoverWalk()
         {
@@ -2118,7 +2118,7 @@ namespace GarisKomando.Sim
             var P = World.Pathing;
             SetTarget(wp.x, wp.y);
             if (!P.PrepareStartPath(this)) return true;                                     // unreachable: the layer's give-up runs next tick (it stopped)
-            var tp = ZPathing.R3(256) && !(ZPathing.R4(512) && P.HandoverZod(this)) ? P.TrailHandoverPath(this) : null;   // (review round 3: on a bridge / water / gate zone or its band, or at its order's start: Zod's path, the live hand-over)
+            var tp = ZPathing.R3(256) && !(ZPathing.R4(512) && P.HandoverZod(this)) ? P.TrailHandoverPath(this) : null;   // (review round 3: on a bridge / water / gate zone or its band, or at its order's start: the baseline's path, the live hand-over)
             if (tp != null)
             {                                                                            // review round 2: on along its leader's way (the trail, then his path)
                 cur.pathFindingId = 0; cur.gotPfResponse = true;
@@ -2133,7 +2133,7 @@ namespace GarisKomando.Sim
                 pts = P.CheckPath(this, pts);
                 pts = P.HandoverNoBackSteps(this, pts);
             }
-            if (id == 0 || pts == null || pts.Count == 0) { cur.pfPoints = new List<(int x, int y)>(); SetVelocity(); return true; }   // Zod's straight line
+            if (id == 0 || pts == null || pts.Count == 0) { cur.pfPoints = new List<(int x, int y)>(); SetVelocity(); return true; }   // the baseline's straight line
             cur.pfPoints = pts;
             NextPathPoint();
             PS.lastProgress = World.Time; PS.rebase = true;

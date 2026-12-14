@@ -19,7 +19,7 @@ namespace GarisKomando
         /// <summary>The frames folder of the last take started (the frame log writes its files there).</summary>
         public static string LastFramesDir = "";
 
-        static string JobRoot => Path.GetFullPath(Path.Combine(Application.dataPath, "../../../..")).Replace('\\', '/');
+        static string JobRoot => Path.GetFullPath(Path.Combine(Application.dataPath, "..")).Replace('\\', '/');
 
         /// <summary>A new folder for one take: FramesRoot/side_job_time (never an existing one).</summary>
         public string NewFramesDir(string job)
@@ -35,8 +35,8 @@ namespace GarisKomando
             return new OzBriefingRecTimes
             {
                 Level = level, Side = "blue", ClipName = "L18_briefing_blue_take",
-                ClipDir = JobRoot + "/work/staging/v1_5/owner_frames/level18/briefings/_work_takes",
-                FramesRoot = JobRoot + "/work/tmp/l18_brief_rec",
+                ClipDir = JobRoot + "/Captures/Review/v1_5/owner_frames/level18/briefings/_work_takes",
+                FramesRoot = JobRoot + "/Captures/Review/l18_brief_rec",
                 // clip scene_L18_start 19.82 s (v2), preroll 1.10, hand-back 20.72 s on the voice clock: the watch ends 4.3 s after it at the latest
                 WatchSeconds = 27f, TailSeconds = 2.5f,
                 Shots = new (float, string)[]
@@ -56,8 +56,8 @@ namespace GarisKomando
             return new OzBriefingRecTimes
             {
                 Level = level, Side = "red", ClipName = "L18_briefing_red_take",
-                ClipDir = JobRoot + "/work/staging/v1_5/owner_frames/level18/briefings/_work_takes",
-                FramesRoot = JobRoot + "/work/tmp/l18_brief_rec",
+                ClipDir = JobRoot + "/Captures/Review/v1_5/owner_frames/level18/briefings/_work_takes",
+                FramesRoot = JobRoot + "/Captures/Review/l18_brief_rec",
                 // line zod_brief_L18 18.94 s (clip 19.34 s): the watch ends 9 s after the last word at the latest (the flight lands after the line)
                 WatchSeconds = 28f, TailSeconds = 2.5f,
                 Shots = new (float, string)[]

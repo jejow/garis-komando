@@ -4,30 +4,30 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// own switch (off = Zod; 'Classic mode' turns them off, ZGame):
+    /// own switch (off = the baseline; 'Classic mode' turns them off, ZGame):
     /// <para>DV53 squad help.
-    /// Zod has no retaliation: a robot only agros on an enemy inside its own attack radius + 40 px,
+    /// the baseline has no retaliation: a robot only agros on an enemy inside its own attack radius + 40 px,
     /// so an attacker that out-ranges the squad (sniper 144, laser 136, heavy 144 vs a grunt's 120) kills it member by member.
     /// Now, when an enemy unit's shot or blast hurts a unit (hitscan hit, missile / grenade damage), every IDLE unit of that side
     /// (no waypoint, no target, not stunned) that can attack the shooter and sees it - its squad mates always, other units when the
-    /// victim is inside their own agro radius (attack radius + agro_distance) - gets Zod's AGRO waypoint on the shooter with a leash
-    /// long enough to reach it (+32 px): it closes in, fires, and walks back when the shooter leaves the leash (Zod's agro return).
+    /// victim is inside their own agro radius (attack radius + agro_distance) - gets the baseline's AGRO waypoint on the shooter with a leash
+    /// long enough to reach it (+32 px): it closes in, fires, and walks back when the shooter leaves the leash (the baseline's agro return).
     /// At most one call per victim per second. Orders, fights and moves in progress are never touched; cannons stay put.</para>
-    /// <para>DV54 capture run. Zod only
+    /// <para>DV54 capture run. The baseline only
     /// starts a run when the target is within move_speed x stamina and skips one run in five. A move onto a
-    /// flag and an enter order now always start the run when the unit has stamina (>= 0.3 s); it runs for its max_run_time (Zod's
-    /// stamina drain, run_unit_speed 1.8x), then walks; recharge unchanged. Zod's 1-in-5 roll is still drawn where Zod draws it.</para>
+    /// flag and an enter order now always start the run when the unit has stamina (>= 0.3 s); it runs for its max_run_time (the baseline's
+    /// stamina drain, run_unit_speed 1.8x), then walks; recharge unchanged. the baseline's 1-in-5 roll is still drawn where the baseline draws it.</para>
     /// <para>DV55 close grab.
     /// DV38 keeps a player-ordered unit where it was sent (no
     /// auto-grab); now a held unit still takes an empty vehicle within <see cref="ZWorld.CloseGrabPx"/> (5 tiles) / a flag within
-    /// <see cref="ZWorld.CloseGrabFlagPx"/> (Zod's own flag distance) that it
+    /// <see cref="ZWorld.CloseGrabFlagPx"/> (baseline own flag distance) that it
     /// sees and can reach, and on a human team only the closest eligible idle unit (squad = one unit) goes for any auto-grab.</para>
     /// <para>DV56 CPU commits idle groups. The default bot orders only a
     /// 15-35 % wave per round, one unit per target (mutual nearest), so with few targets a big group stands by its fort. Every
     /// <see cref="ZBot.COMMIT_INTERVAL"/> s, when <see cref="ZBot.COMMIT_MIN"/>+ of its units (leaders / vehicles) have stood idle
     /// for <see cref="ZBot.COMMIT_IDLE"/> s, the Normal CPU keeps the <see cref="ZBot.COMMIT_KEEP"/> nearest its fort as a defence
     /// and sends the rest together (attack-move, the default bot waypoint) to the foreign flag nearest them, else into the enemy fort
-    /// (robots) / at the nearest enemy (vehicles); same bot regions as MatchTargets_3. The Easy CPU keeps Zod's rounds.</para>
+    /// (robots) / at the nearest enemy (vehicles); same bot regions as MatchTargets_3. The Easy CPU keeps the baseline's rounds.</para>
     /// Laser bots that did not shoot from a bridge were a DV23 fix, not a deviation: the bridge rail tiles (class Impassable along the
     /// deck) blocked the sight line like a cliff; ZSight now clears every bridge footprint tile and the map's side-face tiles one
     /// tile round it ("bridges never block").
@@ -43,10 +43,10 @@ namespace GarisKomando.Sim
         /// <summary>DV56 CPU commits idle groups. PlayerPrefs oz_bot_commit.</summary>
         public static bool BotCommitDeviation = true;
         /// <summary>DV71 the CPU builds Lasers sometimes (ZBot.LaserPick). ZGame turns it on at every start (off in 'Classic mode');
-        /// headless checks keep Zod's picks unless they switch it on.</summary>
+        /// headless checks keep the baseline's picks unless they switch it on.</summary>
         public static bool BotLaserDeviation = false;
         public const int HelpLeashExtra = 32, CloseGrabPx = 80;
-        /// <summary>DV55: a held unit (DV38) still takes a FLAG it sees within this many px: Zod's own auto_grab_flag_distance
+        /// <summary>DV55: a held unit (DV38) still takes a FLAG it sees within this many px: the baseline's own auto_grab_flag_distance
         /// (default_settings.txt:244). Empty vehicles keep CloseGrabPx. One unit per flag, the closest, as before.</summary>
         public static int CloseGrabFlagPx = 220;
         public const double HelpCooldown = 1.0;
@@ -73,7 +73,7 @@ namespace GarisKomando.Sim
                 if (!u.CanSee(a) || u.SkipUnreachable(a)) continue;                                  // DV153: a fort tower gun in reach is never dropped as 'unreachable' (Sim/ZObject.TowerAnswer.cs)
                 double dx = u.CenterX - a.CenterX, dy = u.CenterY - a.CenterY;
                 int leash = Math.Max(0, (int)Math.Ceiling(Math.Sqrt(dx * dx + dy * dy)) - agro) + HelpLeashExtra;
-                u.Waypoints.Add(new ZWaypoint { mode = u.ChaseMode(a), refId = a.Id, x = a.CenterX, y = a.CenterY, leash = leash });   // DV153: a fort tower gun out of reach: an ATTACK to a spot with a clear shot; else Zod's AGRO
+                u.Waypoints.Add(new ZWaypoint { mode = u.ChaseMode(a), refId = a.Id, x = a.CenterX, y = a.CenterY, leash = leash });   // DV153: a fort tower gun out of reach: an ATTACK to a spot with a clear shot; else the baseline's AGRO
                 HelpOrders++; if (u.Waypoints.Count > 1 || u.AttackObject != null) TowerStepHelps++;   // DV153 statistics: the chase went in behind a step aside
             }
         }
@@ -82,9 +82,9 @@ namespace GarisKomando.Sim
     public partial class ZObject
     {
         /// <summary>
-        /// back off, regroup, to a waiting bay: bridge decks, crowds; not in Zod) do not stop a robot from engaging an enemy in range
-        /// (Zod's robots engage only when standing, and in Zod they would be standing there), nor does the server's own nudge
-        /// (ScuffleUnits' unowned MOVE, simulation: a few px in Zod, a long shuffle on a crowded bridge deck).</summary>
+        /// back off, regroup, to a waiting bay: bridge decks, crowds; not in the baseline) do not stop a robot from engaging an enemy in range
+        /// (the baseline's robots engage only when standing, and in the baseline they would be standing there), nor does the server's own nudge
+        /// (ScuffleUnits' unowned MOVE, simulation: a few px in the baseline, a long shuffle on a crowded bridge deck).</summary>
         public bool LayerShuffle
         {
             get
@@ -98,12 +98,12 @@ namespace GarisKomando.Sim
         /// <summary>DV53: no new help call for this victim before this time.</summary>
         internal double helpNext;
 
-        /// <summary>DV54: the run toward a flag / an empty vehicle (off = Zod's AttemptStartRun(x, y)).</summary>
+        /// <summary>DV54: the run toward a flag / an empty vehicle (off = the baseline's AttemptStartRun(x, y)).</summary>
         void CaptureRun(int x, int y)
         {
             if (!ZWorld.CaptureRunDeviation || Owner == Team.Neutral) { AttemptStartRun(x, y); return; }
             if (IsRunning) return;
-            if (Within(CenterX, CenterY, x, y, (int)(MoveSpeed * Stamina))) World.Rng.Next(5);   // Zod's 1-in-5 roll, drawn where Zod draws it
+            if (Within(CenterX, CenterY, x, y, (int)(MoveSpeed * Stamina))) World.Rng.Next(5);   // the baseline's 1-in-5 roll, drawn where the baseline draws it
             if (Stamina < 0.3) return;
             IsRunning = true;
             ZWorld.CaptureRuns++;
@@ -147,7 +147,7 @@ namespace GarisKomando.Sim
         public int CommitWaves { get; private set; }
         public int CommitOrders { get; private set; }
 
-        /// <summary>DV56 (see ZObject.AiCombat.cs), once per AI tick after Zod's order round.</summary>
+        /// <summary>DV56 (see ZObject.AiCombat.cs), once per AI tick after the baseline's order round.</summary>
         void CommitIdleGroups()
         {
             if (!ZWorld.BotCommitDeviation || Difficulty != ZBotDifficulty.Normal) return;

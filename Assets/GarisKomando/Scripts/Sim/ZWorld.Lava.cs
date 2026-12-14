@@ -9,16 +9,16 @@ namespace GarisKomando.Sim
     ///              for the path finder: the map keeps every lava tile as class Impassable (Resources/GarisKomando/Maps/L07_grid.json, "lava").
     ///   in         a click on a lava tile means walk in. A robot squad of a HUMAN team ordered (MOVE, also a Shift-queued one) onto a lava tile walks to the shore
     ///              spot of its own ground with the least way: its walk on dry ground (a walking map of the robot grid) + the wade to that tile (LavaShore), a
-    ///              normal MOVE with no fight or grab on the way, then straight in (Zod's FORCE_MOVE, the move factories use for their exits): the first leader to the
+    ///              normal MOVE with no fight or grab on the way, then straight in (the baseline's FORCE_MOVE, the move factories use for their exits): the first leader to the
     ///              clicked tile's centre, every other robot to its own lava tile round it (LavaOwnSpot). A squad member finishes its walk in after its
     ///              leader's has ended, round a wall if it must (LavaFollowIn). The walk never enters a rock, building or cliff tile (ZObject.ProcessMove: it ends
-    ///              where the next step would). No dry spot within LavaSearchTiles tiles with a clean line (none on level 7): the order stays as it was (Zod:
+    ///              where the next step would). No dry spot within LavaSearchTiles tiles with a clean line (none on level 7): the order stays as it was (the baseline:
     ///              the nearest reachable spot).
     ///   out        a robot in lava with an order of the player walks straight out at the shore spot with the least way to the order's goal: the wade + the walk on
     ///              dry ground, so it goes forward over the lava when that is shorter, back only when forward is blocked or it would melt on the way (LavaWadePx).
     ///              A squad leaves by its leader's spot; a member still on its way in comes in after its leader and over with it. Then it carries on with the order.
-    ///              Orders of its own (agro, help calls, grabs) are dropped while it is in lava, and Zod's scuffle step stays inside it. A new order
-    ///              always ends a lava walk (Zod would keep a FORCE_MOVE: CanOverwriteWP).
+    ///              Orders of its own (agro, help calls, grabs) are dropped while it is in lava, and the baseline's scuffle step stays inside it. A new order
+    ///              always ends a lava walk (the baseline would keep a FORCE_MOVE: CanOverwriteWP).
     ///   forgotten  a robot of a human team in lava with no order, no target and no hold position for LavaIdleSeconds walks to the closest dry shore by itself
     ///              and stops there (LavaIdle). A new order or a target starts its time again; a robot with a target or on hold stays, as ordered.
     ///   burn       a robot whose centre is on a lava tile loses LavaBiteHp() = MaxHealth / LavaMeltBites (rounded up) after each whole
@@ -26,9 +26,9 @@ namespace GarisKomando.Sim
     ///              every type. The bite is a fire hit (LastFireHit: the death is a melt, the cry the fire cry); no killer, no kill
     ///              credit. Heat (the view's glow) = lava HP lost / (that + HP left): 0 at the first step, 1 at the melt. Out of the lava
     ///              the burning stops at once and the heat falls to 0 over LavaCoolSeconds; after that a new dip starts from cold.
-    ///   speed      in lava a robot walks at LavaWalkSpeed (Zod's water speed, 0.7: wading).
+    ///   speed      in lava a robot walks at LavaWalkSpeed (the baseline's water speed, 0.7: wading).
     ///   events     LavaStep (radius 1 in, 0 out, 2 critical at heat LavaCriticalHeat), the usual Death event (flag = fire).
-    /// Deterministic: whole pixels and HP, the sim clock, list order, fixed scan orders; no random draw (Zod's rand() is untouched).
+    /// Deterministic: whole pixels and HP, the sim clock, list order, fixed scan orders; no random draw (the baseline's rand() is untouched).
     /// Switch: ZWorld.LavaDeviation (the game sets it at every start from OPTIONS "LAVA BURNS ROBOTS", default on; off in 'Classic mode';
     /// headless default off, so every parity row and counted check runs without it). Off = the base rules, tick for tick: nobody enters lava.
     /// Maps without lava: nothing runs (Map.HasLava).
@@ -191,7 +191,7 @@ namespace GarisKomando.Sim
         }
         readonly List<long> lavaSpots = new List<long>();
 
-        /// <summary>SendWaypoints, after Zod's validation: a lava walk kept first (Zod keeps a FORCE_MOVE) is dropped, and each MOVE of a
+        /// <summary>SendWaypoints, after the baseline's validation: a lava walk kept first (the baseline keeps a FORCE_MOVE) is dropped, and each MOVE of a
         /// human team's robot onto a lava tile becomes MOVE to the edge + the walk in.</summary>
         void LavaOrder(Team team, ZObject o)
         {
@@ -214,7 +214,7 @@ namespace GarisKomando.Sim
                     int comp = Pathing != null && Pathing.Enabled ? Pathing.Reach.UnitComp(o, false) : -1;
                     int ox = i == 0 ? o.CenterX : list[i - 1].x, oy = i == 0 ? o.CenterY : list[i - 1].y;
                     if (!LavaShore(lx, ly, comp, LavaWalkMap(ox, oy, comp), ox, oy, int.MaxValue, out int ex, out int ey) && !LavaShore(lx, ly, -1, null, ox, oy, int.MaxValue, out ex, out ey))
-                    { outl.Add(w); LavaOrdersKept++; continue; }                          // no way in from here: Zod's own handling of the order
+                    { outl.Add(w); LavaOrdersKept++; continue; }                          // no way in from here: the baseline's own handling of the order
                     outl.Add(new ZWaypoint { mode = WpMode.Move, refId = RefLavaEdge, x = ex, y = ey, playerGiven = true });
                 }
                 outl.Add(new ZWaypoint { mode = WpMode.ForceMove, refId = RefLavaIn, x = lx, y = ly, playerGiven = true });
@@ -283,7 +283,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>A lava walk is finished whatever happens to the squad's order list: Zod clears a minion's orders when its leader's waypoint ends
+        /// <summary>A lava walk is finished whatever happens to the squad's order list: the baseline clears a minion's orders when its leader's waypoint ends
         /// (CloneMinionWayPoints), and a wall ends a walk (LavaWalkHalt). A robot on a lava walk with no new order of its leader walks on: in, to its own
         /// lava spot, round the wall to the shore if it must; out, the same spot, in front of what it has left. A new order ends that, unless the robot
         /// is still on its way in and its leader goes over the lava: then it comes in and over with it. Every other robot: untouched.</summary>
@@ -344,7 +344,7 @@ namespace GarisKomando.Sim
             if (w.mode == WpMode.Move && w.refId == RefLavaEdge && o.Waypoints.Count > 1 && o.Waypoints[1].mode == WpMode.ForceMove && o.Waypoints[1].refId == RefLavaIn
                 && LavaLineClean(o.CenterX, o.CenterY, o.Waypoints[1].x, o.Waypoints[1].y)) { o.LavaWalkDone(); return; }   // already in: straight on to the new lava spot
             if (!w.playerGiven)
-            {   // nothing but the player takes a robot out of lava: Zod's own small scuffle step stays inside it, any other order of its own is dropped
+            {   // nothing but the player takes a robot out of lava: the baseline's own small scuffle step stays inside it, any other order of its own is dropped
                 if (w.mode == WpMode.Move && LavaAtPx(w.x, w.y) && LavaLineClean(o.CenterX, o.CenterY, w.x, w.y)) o.LavaWalkReplace(new ZWaypoint { mode = WpMode.ForceMove, refId = RefLavaIn, x = w.x, y = w.y });
                 else o.LavaWalkDone();
                 return;
@@ -360,7 +360,7 @@ namespace GarisKomando.Sim
                 int comp = LavaComp(gx, gy);
                 if (!LavaShore(o.CenterX, o.CenterY, comp, LavaWalkMap(gx, gy, comp), gx, gy, reach, out ex, out ey) && !LavaShore(o.CenterX, o.CenterY, -1, null, gx, gy, reach, out ex, out ey)
                     && !LavaShore(o.CenterX, o.CenterY, -1, null, o.CenterX, o.CenterY, int.MaxValue, out ex, out ey))
-                    return;                                                                  // no dry spot in reach (not on level 7): Zod's own movement
+                    return;                                                                  // no dry spot in reach (not on level 7): the baseline's own movement
             }
             var exit = new ZWaypoint { mode = WpMode.ForceMove, refId = RefLavaOut, x = ex, y = ey, playerGiven = w.playerGiven };
             if (w.mode == WpMode.ForceMove && w.refId == RefLavaOut) o.LavaWalkReplace(exit); else o.LavaWalkInsert(exit);
@@ -380,7 +380,7 @@ namespace GarisKomando.Sim
             var l = o.Leader ?? o;
             if (l.LavaShoreSeq != l.LavaOrderSeq + 1) { l.LavaShoreX = ex; l.LavaShoreY = ey; l.LavaShoreSeq = l.LavaOrderSeq + 1; }   // the first of a squad sets the squad's shore
             else if (LavaPx(o, l.LavaShoreX, l.LavaShoreY) <= LavaPx(o, ex, ey) + 16 && LavaLineClean(o.CenterX, o.CenterY, l.LavaShoreX, l.LavaShoreY)) { ex = l.LavaShoreX; ey = l.LavaShoreY; }   // the others go there when it is at most a tile farther
-            o.Waypoints.Clear();                                                             // (only Zod's own nudges can be left here: the walk out replaces them)
+            o.Waypoints.Clear();                                                             // (only the baseline's own nudges can be left here: the walk out replaces them)
             o.LavaWalkInsert(new ZWaypoint { mode = WpMode.ForceMove, refId = RefLavaOut, x = ex, y = ey }); LavaIdleWalks++;
         }
 
@@ -427,12 +427,12 @@ namespace GarisKomando.Sim
             return Math.Max(0, t) * MoveSpeed * ZWorld.LavaWalkSpeed * DamagedSpeed();
         }
 
-        /// <summary>DV152: the current lava walk (or the MOVE to its edge) is over: Zod's own end of a waypoint.</summary>
+        /// <summary>DV152: the current lava walk (or the MOVE to its edge) is over: the baseline's own end of a waypoint.</summary>
         internal void LavaWalkDone() => KillWP();
         internal void LavaWalkInsert(ZWaypoint w) { Waypoints.Insert(0, w); lastWp = ZWaypoint.Cleared; StopMove(); }
         internal void LavaWalkReplace(ZWaypoint w) { Waypoints[0] = w; lastWp = ZWaypoint.Cleared; StopMove(); }
 
-        /// <summary>DV152, ZObject.ProcessMove: a robot on a lava walk (unstoppable, Zod's FORCE_MOVE) whose next step would put it deeper into
+        /// <summary>DV152, ZObject.ProcessMove: a robot on a lava walk (unstoppable, the baseline's FORCE_MOVE) whose next step would put it deeper into
         /// a rock, building or cliff tile stops there and its walk ends (true). Every other move: false, untouched.</summary>
         bool LavaWalkHalt(int inx, int iny)
         {

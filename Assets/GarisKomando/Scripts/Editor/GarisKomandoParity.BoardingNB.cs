@@ -107,7 +107,7 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV34", change = "Fort rush: robots near an enemy fort's door run and push through it",
                 zod = "an ENTER_FORT robot walks to the gate exit point and then 80 px through the gate at walking speed; it never runs there, a CPU order still dodges every shell (DodgeMissile) and diverts into attack-move fights (attack_to); with GarisKomando's spacing layer a squad converging on the one exit pixel queues and sidesteps in the doorway under the tower guns",
-                gariskomando = $"a robot on an ENTER_FORT order within {ZObject.FortRushRadius} px of the gate exit point, and inside the gate, runs at Zod's running speed (run_unit_speed, no stamina used), passes through other units (no spacing gate, no pushes: Zod has no unit collision), never dodges and never turns off to fight; the view shows it running",
+                gariskomando = $"a robot on an ENTER_FORT order within {ZObject.FortRushRadius} px of the gate exit point, and inside the gate, runs at Classic's running speed (run_unit_speed, no stamina used), passes through other units (no spacing gate, no pushes: Classic has no unit collision), never dodges and never turns off to fight; the view shows it running",
                 measured = $"3 blue squads (grunt, psycho, pyro) 10 tiles off the red gate, one group order, defence removed: L02 entry at {NbS(on02.entry)}, {on02.held} robot-ticks held at the door (off: {NbS(off02.entry)}, {off02.held}); " +
                            $"L17 (DV32 parks the empty red medium on the gate's exit point) {NbS(on17.entry)}, {on17.held} held (off: {NbS(off17.entry)}, {off17.held})",
                 toggle = $"PlayerPrefs oz_fort_rush = {(getInt("oz_fort_rush", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Fort Rush; off in 'Classic mode' and in the parity report's rows",
@@ -158,7 +158,7 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV35", change = "Boarding: the squad member that reaches the empty vehicle first gets in",
                 zod = "only the squad leader can enter (`if(!IsMinion())`): minions that reach the vehicle first stop on it while the leader walks round them to its centre",
-                gariskomando = "the first member of a human player's squad whose centre is on the empty vehicle / cannon enters it (the same RobotEnterObject); the rest stays a squad; an APC keeps base rule (the whole squad boards); CPU squads keep Zod's leader-only rule (with it the default bot got its boarding squads back idle at once and L02 bot vs bot moved from 54 % to 61 % red over 360 seeds)",
+                gariskomando = "the first member of a human player's squad whose centre is on the empty vehicle / cannon enters it (the same RobotEnterObject); the rest stays a squad; an APC keeps base rule (the whole squad boards); CPU squads keep Classic's leader-only rule (with it the default bot got its boarding squads back idle at once and L02 bot vs bot moved from 54 % to 61 % red over 360 seeds)",
                 measured = $"L02, a grunt squad ordered onto an empty jeep parked beside its farthest minion: boarded after {NbS(on.t)} by member {on.member} (off: {NbS(off.t)}, member {off.member} = the leader)",
                 toggle = $"PlayerPrefs oz_board_nearest = {(getInt("oz_board_nearest", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Nearest Robot Boards; off in 'Classic mode' and in the parity report's rows",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
@@ -166,7 +166,7 @@ namespace GarisKomando.EditorTools
         }
 
         // ------------------------------------------------------------------ DV36 parked-aware paths (NB18)
-        /// <summary>(a) L02 seed 40: a red light tank from tile (42,84) to (22,20); Zod's path runs through the pass by the neutral gatling
+        /// <summary>(a) L02 seed 40: a red light tank from tile (42,84) to (22,20); the baseline's path runs through the pass by the neutral gatling
         /// (14,24): arrival (s) and the distance left when the order ended. (b) L02: a lone red jeep over the east bridge (51,58) southward
         /// with an empty jeep parked in the far approach's keep-clear area: seconds held at the deck. (c) L02: the west bridge (17,26)
         /// destroyed, a light tank ordered from its north approach to the south one, the bridge back at 8 s: arrival (s).</summary>
@@ -227,8 +227,8 @@ namespace GarisKomando.EditorTools
             return new Deviation
             {
                 id = "DV36", change = "Vehicle paths plan round parked vehicles and cannons, re-plan when a bridge comes back or goes down",
-                zod = "Zod's A* sees terrain only  and a path is fixed when the order is given; with GarisKomando's spacing layer a vehicle stops at a parked empty vehicle / cannon on its path, sidesteps and detours round it every few seconds, and gives up in a pass it blocks; DV8's box-junction rule held a lone vehicle up to 6 s for a parked unit to clear the far approach (it never does)",
-                gariskomando = "a vehicle whose Zod path or straight line passes within the spacing of a unit that never moves (empty vehicle, cannon, unit without speed) gets a time-weighted A* on its own graph with those footprints closed (Zod's path when there is no way round); the stuck guard's detour tries the same search over the whole map before any give-up; a bridge that comes back (crane / auto repair) re-plans every vehicle on its way somewhere, a destroyed one the vehicles whose path crosses it; parked units no longer block DV8's exit rule",
+                zod = "Classic's A* sees terrain only  and a path is fixed when the order is given; with GarisKomando's spacing layer a vehicle stops at a parked empty vehicle / cannon on its path, sidesteps and detours round it every few seconds, and gives up in a pass it blocks; DV8's box-junction rule held a lone vehicle up to 6 s for a parked unit to clear the far approach (it never does)",
+                gariskomando = "a vehicle whose Classic path or straight line passes within the spacing of a unit that never moves (empty vehicle, cannon, unit without speed) gets a time-weighted A* on its own graph with those footprints closed (Classic's path when there is no way round); the stuck guard's detour tries the same search over the whole map before any give-up; a bridge that comes back (crane / auto repair) re-plans every vehicle on its way somewhere, a destroyed one the vehicles whose path crosses it; parked units no longer block DV8's exit rule",
                 measured = $"L02 light tank past the neutral gatling's pass: arrived {NbS(on.aArr)} (off: {(off.aArr < 0 ? $"gave up {off.aLeft:0} px short" : NbS(off.aArr))}); lone jeep over the east bridge with an empty jeep in the far approach: held {on.bHeld:0.0} s (off {off.bHeld:0.0} s); " +
                            $"light tank ordered over the destroyed west bridge, bridge back at 8 s: arrived {NbS(on.cArr)} (off {NbS(off.cArr)})",
                 toggle = $"PlayerPrefs oz_parked_paths = {(getInt("oz_parked_paths", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Parked-Aware Paths; off in 'Classic mode' and in the parity report's rows",
@@ -270,7 +270,7 @@ namespace GarisKomando.EditorTools
 
         static Deviation DevCarPark(Func<string, int, int> getInt)
         {
-            bool elbBot = ZWorld.ElectrobotBotDeviation; ZWorld.ElectrobotBotDeviation = false;   // electrobot_v1: DV37 against Zod's production (DV46 off)
+            bool elbBot = ZWorld.ElectrobotBotDeviation; ZWorld.ElectrobotBotDeviation = false;   // electrobot_v1: DV37 against the baseline production (DV46 off)
             (double at150, double at300, double park300, int orders) on, off;
             try { on = CarParkProbe(true); off = CarParkProbe(false); } finally { ZWorld.ElectrobotBotDeviation = elbBot; }
             bool pref = getInt("oz_carpark_bot", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
@@ -279,7 +279,7 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV37", change = "L17 CPU car park drive: the standard CPU sends idle robot squads to the empty vehicles first",
                 zod = "every order round (4-12 s) the default bot sends a random 15-35 % (+1) of its idle units to their mutually nearest targets among flags, grenade boxes, the enemy fort, empty vehicles and cannons: on L17 the car park's empty vehicles wait minutes",
-                gariskomando = $"on L17, Normal CPU only (Easy keeps its handicap): before Zod's random wave, up to {ZBot.CarParkPerRound} idle robot squads per round (nearest to an empty vehicle first) are paired with the empty vehicles no unit of the bot is after (Zod's region check and mutual-nearest pairing) while fewer than {ZBot.CarParkMaxEnRoute} squads are on their way to one; then Zod's round; the bot's knowledge is unchanged",
+                gariskomando = $"on L17, Normal CPU only (Easy keeps its handicap): before Classic's random wave, up to {ZBot.CarParkPerRound} idle robot squads per round (nearest to an empty vehicle first) are paired with the empty vehicles no unit of the bot is after (Classic's region check and mutual-nearest pairing) while fewer than {ZBot.CarParkMaxEnRoute} squads are on their way to one; then Classic's round; the bot's knowledge is unchanged",
                 measured = $"L17 blue CPU vs an idle red, 3 seeds: empty vehicles boarded by blue {on.at150:0.0} by 150 s, {on.at300:0.0} by 300 s ({on.park300:0.0} of the car park) (off: {off.at150:0.0}, {off.at300:0.0}, {off.park300:0.0}); car-park-pass orders {on.orders}",
                 toggle = $"PlayerPrefs oz_carpark_bot = {(getInt("oz_carpark_bot", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/L17 CPU Car Park Drive; off in 'Classic mode' and in the parity report's rows; bot-vs-bot balance: see boarding_nb_v1 README",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",

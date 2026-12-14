@@ -176,7 +176,7 @@ namespace GarisKomando
                 fails++; yield break;
             }
             if (!everShown)
-            {   // a buttoned-up tank: nothing of the crew is drawn while it rolls out (Zod: the lid opens only when it stops / is told)
+            {   // a buttoned-up tank: nothing of the crew is drawn while it rolls out (baseline: the lid opens only when it stops / is told)
                 Line($"PASS  {label}: {type} #{u.Id}: hull grew from {minGrow:0.000} to 1 in {(fullAt >= 0f ? fullAt.ToString("0.00") : ">16")} s; {who}: not drawn in any of the {rows.Count} sampled frames (hatch shut), nothing to be out of place");
                 passes++; yield break;
             }

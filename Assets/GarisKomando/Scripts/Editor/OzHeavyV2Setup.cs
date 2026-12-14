@@ -25,7 +25,7 @@ namespace GarisKomando.EditorTools
                             Folder = "Assets/GarisKomando/Resources/GarisKomando/HeavyV2", PrefabPath = Folder + "/Z_heavy_v2.prefab", Mats = "Assets/GarisKomando/Materials/Units/";
         /// <summary>The wreck fragment file key: heavyv2_* (GarisKomandoWreckFragments clears "&lt;key&gt;_*" before it bakes; "heavy_*" would take v1's files).</summary>
         public const string FragKey = "heavyv2";
-        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_2_20261022/heavy_v2/proof"));
+        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_2_20261022/heavy_v2/proof"));
 
         static Transform Deep(Transform t, string name)
         {

@@ -7,24 +7,24 @@ namespace GarisKomando.Sim
 
     /// <summary>
     ///
-    /// What Zod already does (kept exactly): vehicles keep their target and fire while they move (only robots disengage on a
+    /// What the baseline already does (kept exactly): vehicles keep their target and fire while they move (only robots disengage on a
     /// movement step; CheckPassiveEngage skips only MOVING ROBOTS, :1615), so a tank on a MOVE order
     /// shoots whatever enemy unit is in range on the way; the missile's target dodges (DodgeMissile, fired from
-    /// :2183) and a vehicle keeps shooting while it dodges. What Zod does NOT do: an ATTACK / AGRO waypoint whose target is in
+    /// :2183) and a vehicle keeps shooting while it dodges. What the baseline does NOT do: an ATTACK / AGRO waypoint whose target is in
     /// range stops dead (StopMove + Engage) and stands until the target dies or leaves range.
     ///
     /// DV9 replaces only that standing phase, only for jeep / light / medium (mech) / heavy, only against a vehicle or cannon
     /// target, only inside an ATTACK or AGRO waypoint (never on a player / bot MOVE order, never for robots, APC, crane or
     /// Mobile Missile): the unit drives committed manoeuvres (Arc = circle-strafe at the preferred range, Flank = straight
     /// dash across the target's side, Reverse = short back-up when too close, Close = spiral in when near the edge of its
-    /// range), each held 1-2 s (the no-jitter rule), while Zod's ProcessAttackDamage keeps firing on Zod's cooldown with Zod's
-    /// damage / range / missile lead / scatter. Zod's own DodgeMissile still interrupts (the manoeuvre resumes after it).
-    /// Movement is Zod's (ProcessMove: tile speeds, damage slow-down, the GarisKomando pathing gate for spacing); every heading is
+    /// range), each held 1-2 s (the no-jitter rule), while the baseline's ProcessAttackDamage keeps firing on the baseline's cooldown with the baseline's
+    /// damage / range / missile lead / scatter. the baseline's own DodgeMissile still interrupts (the manoeuvre resumes after it).
+    /// Movement is the baseline's (ProcessMove: tile speeds, damage slow-down, the GarisKomando pathing gate for spacing); every heading is
     /// checked before it is taken: the unit's box swept along it on the vehicle grid (no water, cliffs, rocks, buildings, map
     /// edge), no bridge / lane keep-clear area, the end point still inside attack range with a clear line of fire, not onto
-    /// another unit, AGRO within Zod's agro leash. No valid heading = Zod's stop and fire. Deterministic: sim time, pixel
-    /// grid, and only the world's own seeded ZWorld.DuelRng (Zod's rand() stream ZWorld.Rng is never drawn, so with the
-    /// switch off every roll is Zod's). Switch: ZWorld.DuelDeviation (PlayerPrefs oz_duel_sim, default on; off in 'Classic mode'
+    /// another unit, AGRO within the baseline's agro leash. No valid heading = the baseline's stop and fire. Deterministic: sim time, pixel
+    /// grid, and only the world's own seeded ZWorld.DuelRng (the baseline's rand() stream ZWorld.Rng is never drawn, so with the
+    /// switch off every roll is the baseline's). Switch: ZWorld.DuelDeviation (PlayerPrefs oz_duel_sim, default on; off in 'Classic mode'
     /// ClassicRulesKey = 1 and in the parity rows). Listed as DV9 in the parity report's Deviations.
     /// </summary>
     public static class ZDuel
@@ -37,7 +37,7 @@ namespace GarisKomando.Sim
         public const int LookPx = 24, ShortLookPx = 8;
         /// <summary>No movement (px) for this long (s) while manoeuvring = held by traffic: end the manoeuvre, turn the other way.</summary>
         public const double HeldWindow = 0.6, HeldPx = 1.5;
-        /// <summary>A pause (Zod dodge, one tick out of range) shorter than this (s) resumes the same manoeuvre (for at least
+        /// <summary>A pause (the baseline dodge, one tick out of range) shorter than this (s) resumes the same manoeuvre (for at least
         /// CommitMin more).</summary>
         public const double ResumeGap = 3.0;
         /// <summary>Preferred range = attack radius - Margin (px); Close below AttackRadius - CloseBand; Reverse below preferred - ReverseBand.</summary>
@@ -45,7 +45,7 @@ namespace GarisKomando.Sim
         /// <summary>A duel starts only this far (px) inside attack range: at the very edge (the target dodging in and out) the unit
         /// keeps driving its approach while it fires, so the start is not an in / out flicker.</summary>
         public const int EntryBand = 8;
-        /// <summary>DuelStep results: Zod's stop-and-fire, a manoeuvre step, keep driving the approach (engaged).</summary>
+        /// <summary>DuelStep results: the baseline's stop-and-fire, a manoeuvre step, keep driving the approach (engaged).</summary>
         public const int Stand = 0, Manoeuvre = 1, Approach = 2;
         /// <summary>A reverse is only started with room for ReverseRoom x (own speed x its time) before the edge of the band
         /// (the target may back away or dodge at the same time), so it is not cut short by range.</summary>
@@ -78,7 +78,7 @@ namespace GarisKomando.Sim
 
         /// <summary>DV9 state (null until the unit's first duel).</summary>
         public ZDuelState DuelState => duel;
-        /// <summary>View: the manoeuvre the sim drives right now (None outside a duel and during a Zod dodge).</summary>
+        /// <summary>View: the manoeuvre the sim drives right now (None outside a duel and during a baseline dodge).</summary>
         public ZDuelKind DuelKind => duel != null && duel.active && World != null && World.Time - duel.lastTime < 0.025 && Waypoints.Count > 0 &&
                                      (Waypoints[0].mode == WpMode.Attack || Waypoints[0].mode == WpMode.Agro) ? duel.kind : ZDuelKind.None;
         /// <summary>View: increments on every new manoeuvre (the hull commits to it at once).</summary>
@@ -87,12 +87,12 @@ namespace GarisKomando.Sim
         public bool DuelCapable => Kind == ZKind.Vehicle && MoveSpeed > 0 && Owner != Team.Neutral &&
                                    (Type == "jeep" || Type == "light" || Type == "medium" || Type == ZMTank.Type || Type == "heavy" || Type == ZBigTanks.Mammoth || (Type == ZBigTanks.Bizon && !BizonHoldsCourse));   // 1.5 DV180 / DV181: the Mammoth duels as the heavy; the Bizon holds its course (Sim/ZBigTanks.cs)   // DV145 the medium tank (Sim/ZMTank.cs)
 
-        /// <summary>ATTACK / AGRO waypoint, target in range (where Zod stops and fires): drive a committed manoeuvre and fire.
+        /// <summary>ATTACK / AGRO waypoint, target in range (where the baseline stops and fires): drive a committed manoeuvre and fire.
         /// Returns ZDuel.Manoeuvre (engaged, moved this tick), ZDuel.Approach (engaged, the waypoint keeps driving its approach:
-        /// the target is at the very edge of range) or ZDuel.Stand (Zod's StopMove + Engage).</summary>
+        /// the target is at the very edge of range) or ZDuel.Stand (the baseline's StopMove + Engage).</summary>
         internal int DuelStep(ZObject t, double dt, bool agro)
         {
-            if (ChargeStep(t, dt, agro, out int chargeResult)) return chargeResult;     // DV121: a jeep drives at a robot it runs over, where Zod stops and fires (Sim/ZObject.JeepCharge.cs)
+            if (ChargeStep(t, dt, agro, out int chargeResult)) return chargeResult;     // DV121: a jeep drives at a robot it runs over, where the baseline stops and fires (Sim/ZObject.JeepCharge.cs)
             if (!ZWorld.DuelDeviation || !DuelCapable || t == null || !(t.Kind == ZKind.Vehicle || t.Kind == ZKind.Cannon)
                 || (ZWorld.NoTankDuelVsJeep && Type != "jeep" && t.Kind == ZKind.Vehicle && t.Type == "jeep"))   // combat_nb_v1 NB12: tanks do not manoeuvre against a jeep
             {
@@ -107,13 +107,13 @@ namespace GarisKomando.Sim
                 if (d.targetId != t.Id) EndDuel(d, DuelEnd.Target);
                 else if (now - d.lastTime > ZDuel.ResumeGap) EndDuel(d, DuelEnd.Other);
                 else if (now - d.lastTime > 0.015)
-                {                                                                            // back from a Zod dodge: the same manoeuvre goes on, for at
+                {                                                                            // back from a baseline dodge: the same manoeuvre goes on, for at
                     resumed = true; d.Resumes++; d.movedAt = now; d.movedX = PosX; d.movedY = PosY;   // least another CommitMin (never a 0.1 s
                     d.until = Math.Max(d.until, now + ZDuel.CommitMin);                      // stub between a dodge and the next manoeuvre)
                 }
             }
             d.lastTime = now;
-            Engage(t);                                                                       // fire (Zod's ProcessAttackDamage, own cooldown)
+            Engage(t);                                                                       // fire (the baseline's ProcessAttackDamage, own cooldown)
             if (d.active && now >= d.until) EndDuel(d, DuelEnd.Expired);
             if (d.active && (resumed || now >= d.nextAim || NearCurTarget()))
             {
@@ -140,7 +140,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>The waypoint's target left attack range: a running manoeuvre ends; an ATTACK waypoint re-plans its chase from
-        /// here (Zod's own re-plan, cur cleared), an AGRO one chases in a straight line anyway.</summary>
+        /// here (the baseline's own re-plan, cur cleared), an AGRO one chases in a straight line anyway.</summary>
         internal void DuelLeftRange(bool replan)
         {
             if (duel == null || !duel.active) return;
@@ -226,7 +226,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>Steer the current manoeuvre: heading from its kind, the first valid of 0 / +-15 ... +-60 deg, then SetTarget +
-        /// SetVelocity (Zod's movement does the rest). Returns Expired when steering is fine, else why the manoeuvre must end.</summary>
+        /// SetVelocity (the baseline's movement does the rest). Returns Expired when steering is fine, else why the manoeuvre must end.</summary>
         DuelEnd DuelAim(ZDuelState d, ZObject t, bool agro, int look)
         {
             double dist = Dist(CenterX, CenterY, t.CenterX, t.CenterY);
@@ -274,7 +274,7 @@ namespace GarisKomando.Sim
 
         /// <summary>A heading is valid when the unit's box swept `look` px along it stays on free vehicle tiles (water, cliffs,
         /// rocks, buildings and the map edge are walls) and out of bridge / lane keep-clear areas, and the end point keeps the
-        /// target in range with a clear line of fire, does not close on another unit and (AGRO) stays in Zod's agro leash.</summary>
+        /// target in range with a clear line of fire, does not close on another unit and (AGRO) stays in the baseline's agro leash.</summary>
         bool DuelHeadingOk(ZObject t, double ux, double uy, int look, bool agro, out int ex, out int ey)
         {
             double cx = PosX + (WidthPix >> 1), cy = PosY + (HeightPix >> 1);
@@ -308,7 +308,7 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        /// <summary>ZReach.BoxFree on the vehicle grid with rocks (box shrunk by 1 px like Zod's WithinImpassable, on the map).</summary>
+        /// <summary>ZReach.BoxFree on the vehicle grid with rocks (box shrunk by 1 px like the baseline's WithinImpassable, on the map).</summary>
         bool DuelBoxFree(int x, int y)
         {
             var pf = World.Path;
@@ -326,7 +326,7 @@ namespace GarisKomando.Sim
         /// <summary>GarisKomando deviation DV9 (vehicle duel manoeuvres, ZObject.Duel.cs). OFF = Classic mode (the attacker stops and fires).
         /// Static like SnipeDeviation / FortGunDeviation; ZGame sets it at every start (PlayerPrefs oz_duel_sim, ClassicRulesKey).</summary>
         public static bool DuelDeviation = true;
-        /// <summary>The duel layer's own seeded stream (ZWorld.Create: from the world seed), so Zod's rand() stream (Rng) is never
+        /// <summary>The duel layer's own seeded stream (ZWorld.Create: from the world seed), so the baseline's rand() stream (Rng) is never
         /// drawn by it.</summary>
         public ZRng DuelRng;
         internal ZRng DuelRandom => DuelRng ??= new ZRng(104729);

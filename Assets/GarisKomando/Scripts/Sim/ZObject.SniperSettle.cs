@@ -13,7 +13,7 @@ namespace GarisKomando.Sim
     /// <item>an order or a chase that leads on: its first waypoint (and its squad leader's) is an attack or a chase whose target is not
     /// in its range, or any other order (a move, an attack-move, an enter, a crate, a flag, a fort, a repair). The spacing layer's own
     /// small moves do not count (they never get it up);</item>
-    /// <item>the agro rule (Zod's): an enemy it can attack, sees and can reach, outside its range but within
+    /// <item>the agro rule (the baseline's): an enemy it can attack, sees and can reach, outside its range but within
     /// the agro reach (range + agro_distance) plus <see cref="ZWorld.SniperSettleMarginPx"/> px (one that is about to step into it);</item>
     /// <item>the squad's help call (DV53): an enemy outside its range that shoots at its squad, at any distance.</item>
     /// </list>

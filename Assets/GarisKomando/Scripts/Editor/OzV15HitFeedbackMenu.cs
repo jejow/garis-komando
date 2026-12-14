@@ -6,7 +6,7 @@ namespace GarisKomando.EditorTools
     /// own sound (wav) and a frame per scene go to the kit's proof folder (check_&lt;date_time&gt;/). Real time: film the Game view while it runs.</summary>
     public static class OzV15HitFeedbackMenu
     {
-        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_5/kits/hit_feedback_sounds_r8/proof"));
+        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_5/kits/hit_feedback_sounds_r8/proof"));
 
         [UnityEditor.MenuItem("Garis Komando/1.5/Checks/Hit Feedback Sounds/Seven scenes, the caps counted (Play, the Unit editor open; about 2 min)")]
         static void Go()

@@ -20,7 +20,7 @@ namespace GarisKomando
         /// <summary>Off = the free look keeps the fixed view's distance at every tilt, as before (for a before / after look).</summary>
         public static bool FreeNearOn = true;
         /// <summary>Half the game camera's vertical field of view (deg; the scenes' 32) and the height (m) by which the back-off has
-        /// faded out (the standard view, Zod's own framing).</summary>
+        /// faded out (the standard view, baseline own framing).</summary>
         public const float FreeNearHalfFov = 16f, FreeNearFadeTo = 70f;
         /// <summary>The Unit editor's closest zoom (m): the one its playground was built with (the match's closest is ZoomClosest).</summary>
         public const float UeClosest = 30f;

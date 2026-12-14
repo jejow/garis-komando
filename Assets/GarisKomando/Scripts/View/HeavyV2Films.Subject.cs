@@ -29,13 +29,13 @@ namespace GarisKomando
 
         static readonly FilmSubject HeavySubject = new FilmSubject
         {
-            Type = OzHeavyTank.Type, Label = "heavy tank", Prefix = "hv2", ProofDir = "work/staging/v1_2_20261022/heavy_v2/proof", BuildMenu = "menu GarisKomando/Heavy Tank v2/1",
+            Type = OzHeavyTank.Type, Label = "heavy tank", Prefix = "hv2", ProofDir = "Captures/Review/v1_2_20261022/heavy_v2/proof", BuildMenu = "menu GarisKomando/Heavy Tank v2/1",
             Yaw = "HeavyTankTurretYaw", Approach = "heavy_Board_Approach", ShotKey = "heavyshot", Tracks = new[] { "HeavyTankTrack_L", "HeavyTankTrack_R" },
             PrefabV2 = () => OzHeavyTank.PrefabV2, Version = () => OzHeavyTank.Version, Pin = OzHeavyTank.Pin,
         };
         static readonly FilmSubject LightSubject = new FilmSubject
         {
-            Type = OzLightTank.Type, Label = "light tank", Prefix = "lt2", ProofDir = "work/staging/v1_2_20261022/v2_units/light/proof", BuildMenu = "menu GarisKomando/Light Tank v2/1",
+            Type = OzLightTank.Type, Label = "light tank", Prefix = "lt2", ProofDir = "Captures/Review/v1_2_20261022/v2_units/light/proof", BuildMenu = "menu GarisKomando/Light Tank v2/1",
             Yaw = "TankTurretYaw", Approach = "tank_Board_Approach", ShotKey = "tankshot", Tracks = new[] { "Tank_track_left", "Tank_track_right" },
             PrefabV2 = () => OzLightTank.Models.PrefabV2, Version = () => OzLightTank.Version, Pin = (o, v) => OzLightTank.Models.Pin(o, v),
         };

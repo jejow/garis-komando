@@ -16,7 +16,7 @@ namespace GarisKomando.EditorTools
     ///  gaps   every start vehicle as the game starts it (five starts: no head start; red / blue with the SHUTTLE box on and off): every pair's
     ///  DV197  30 footprint tiles closed (all shallow water), none off; the robots' wade fort to fort the same length; no region split; fire not barred.
     ///  DV199  every bridge down: the computer's Bizon (it wades) is offered a flag across the river, its Mammoth no flag it cannot drive to
-    ///         (Zod's regions would offer it), a heavy tank keeps Zod's answer; neither big tank is in any build list (never built). The repair
+    ///         (baseline regions would offer it), a heavy tank keeps baseline answer; neither big tank is in any build list (never built). The repair
     ///         trip give-up (ZBot.BigTankTripStall) is proven by the kit's bot rows only (proof/bot_rows_L18.txt), not here.
     ///  DV200  the SHUTTLE box on level 18: a crewed ship of the player's team by his fort for red and for blue, the room round it kept, no water or
     ///         bridge under it, the head start parked beside it; the box off or HARD: none; the switch off: none; the box's rule table.
@@ -198,8 +198,8 @@ namespace GarisKomando.EditorTools
                     bool bOff = Offer(red, bz, fNorth), mOff = Offer(blue, mm, fSouth), hOff = Offer(red, hv, fNorth);
                     ZWorld.BotBigTanksDeviation = true;
                     Check(bOn && bOff, $"DV199 every bridge down: the computer's Bizon (it wades) is offered a flag across the river (54,17): row on {bOn}, off {bOff}");
-                    Check(!mOn && mOff && mOwn, $"DV199 every bridge down: the computer's Mammoth is NOT offered a flag it cannot drive to (77,98): row on {mOn} (Zod's regions: {mOff}); a flag on its own half (75,18): {mOwn}");
-                    Check(hOn == hOff && hOn, $"DV199 a heavy tank keeps Zod's answer (the row is the big tanks' only): on {hOn}, off {hOff}");
+                    Check(!mOn && mOff && mOwn, $"DV199 every bridge down: the computer's Mammoth is NOT offered a flag it cannot drive to (77,98): row on {mOn} (Classic's regions: {mOff}); a flag on its own half (75,18): {mOwn}");
+                    Check(hOn == hOff && hOn, $"DV199 a heavy tank keeps Classic's answer (the row is the big tanks' only): on {hOn}, off {hOff}");
                     var kinds = new[] { "fort_front", "fort_back", "robot_factory", "vehicle_factory" }; int listed = 0;
                     foreach (var k in kinds) for (int lv = 0; lv <= 6; lv++) foreach (var u in ZBigTanks.Types) if (ZBuildLists.InList(k, lv, u)) listed++;
                     Check(listed == 0, $"DV199 the Mammoth and the Bizon in a build list: {listed} times (0: the computer never builds one)");

@@ -7,7 +7,7 @@ namespace GarisKomando.EditorTools
     /// folder (check_&lt;date_time&gt;_case&lt;n&gt;/).</summary>
     public static class OzV15MegaBlastSplitMenu
     {
-        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_5/kits/megacannon_blast_split_r10/proof"));
+        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_5/kits/megacannon_blast_split_r10/proof"));
         const string Root = "GarisKomando/1.5/Checks/Megacannon Blast Split/";
 
         static void Go(OzMegaBlastSplitCheck.Case c)

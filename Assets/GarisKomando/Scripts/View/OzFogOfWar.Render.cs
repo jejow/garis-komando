@@ -60,8 +60,8 @@ namespace GarisKomando
         /// <summary>Checks: units drawn early under the fog's soft edge on the player's camera's last frame, and their renderers whose shadows were held off.</summary>
         public static int EarlyViews, EarlyShadowsHeld;
         /// <summary>The early band in reveal cells (public: the Editor assembly's check F1 reads it).</summary>
-        public static int EarlyDrawCells() => EarlyDrawM <= 0f ? 0 : Mathf.Max(1, Mathf.RoundToInt(EarlyDrawM * 8f / OzFowMask.CellPx));   // 8 Zod px = 1 m
-        /// <summary>A reveal cell at or over Revealed within <paramref name="r"/> cells of the Zod px point (a round disc).</summary>
+        public static int EarlyDrawCells() => EarlyDrawM <= 0f ? 0 : Mathf.Max(1, Mathf.RoundToInt(EarlyDrawM * 8f / OzFowMask.CellPx));   // 8 baseline px = 1 m
+        /// <summary>A reveal cell at or over Revealed within <paramref name="r"/> cells of the baseline px point (a round disc).</summary>
         public static bool NearRevealed(OzFowMask m, int px, int py, int r)
         {
             if (m == null || r <= 0) return false;
@@ -187,7 +187,7 @@ namespace GarisKomando
 #endif
             if (matLook != ver || matY0 != blanketY) { ApplyLook(mat, look, planet, blanketY); matLook = ver; matY0 = blanketY; }
             mat.SetFloat(IdSee, 1f - CoverNow);                                                              // 1.4 fog_biome_looks: the cover on screen every frame (MAYHEM eases it; else the session's, as before)
-            float wm = mask.W * OzFowMask.CellPx / 8f, hm = mask.H * OzFowMask.CellPx / 8f;                 // 8 Zod px = 1 m (ZGame.PxToWorld: x = px / 8, z = -py / 8)
+            float wm = mask.W * OzFowMask.CellPx / 8f, hm = mask.H * OzFowMask.CellPx / 8f;                 // 8 baseline px = 1 m (ZGame.PxToWorld: x = px / 8, z = -py / 8)
             mat.SetVector(IdMap, new Vector4(0f, 0f, 1f / wm, -1f / hm));                                   // u = x / width, v = -z / height (v grows to the south, the mask's rows)
             mat.SetFloat(IdOn, strength);
             LosMaterial();                                                                                   // 1.5 los_fog (View/OzFogOfWar.Los.cs): the seen-now texture and the line-of-sight fog's look
@@ -533,7 +533,7 @@ namespace GarisKomando
                 bool los = LosCovers(o);                                                                        // 1.5 los_fog (View/OzFogOfWar.Los.cs): an enemy on explored ground nothing of ours sees now is held off too, never in the early band
                 if (!los) { if (mask.ShownAtPx(o.CenterX, o.CenterY) >= OzFowMask.Revealed) continue; }
                 bool early = !los && band > 0 && NearRevealed(mask, o.CenterX, o.CenterY, band);                          // 1.4 mayhem_headstart: under the fog's soft edge: drawn, shadows held off
-                float wx = o.CenterX / 8f, wz = -o.CenterY / 8f;                                                // 8 Zod px = 1 m (ZGame.PxToWorld)
+                float wx = o.CenterX / 8f, wz = -o.CenterY / 8f;                                                // 8 baseline px = 1 m (ZGame.PxToWorld)
                 if (boxed && (wx < box.x || wx > box.z || wz < box.y || wz > box.w)) { if (!early && !los) outside++; continue; }   // 1.4 mayhem_headstart: early units are not held units
                 int id = v.GetInstanceID();
                 if (!rcache.TryGetValue(id, out var c)) { c = new RCache(); rcache[id] = c; }

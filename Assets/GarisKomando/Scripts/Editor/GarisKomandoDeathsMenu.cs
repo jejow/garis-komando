@@ -54,9 +54,9 @@ namespace GarisKomando.EditorTools
             foreach (var o in list)
             {
                 var enemy = g.World.Objects.FirstOrDefault(x => x.IsUnit && !x.Destroyed && x.Owner != o.Owner && x.Owner != Team.Neutral);
-                Kill(g, o, enemy != null ? enemy.Id : -1);                                              // direct kill: Zod -> pop
+                Kill(g, o, enemy != null ? enemy.Id : -1);                                              // direct kill: baseline -> pop
             }
-            Debug.Log($"[Garis Komando] deaths: {list.Count} robots killed by a direct hit (Zod: pop, variant = hash % 4)");
+            Debug.Log($"[Garis Komando] deaths: {list.Count} robots killed by a direct hit (Classic: pop, variant = hash % 4)");
         }
 
         [MenuItem(M + "Test: heavy blast at the view centre (Play, slow)")]
@@ -67,7 +67,7 @@ namespace GarisKomando.EditorTools
             HitReactions.ForceHeavyUntil = Time.time + 3f;
             OzDeathTrace.Arm(12f); Slow(8f, "blast");
             g.World.AddMissileForTest(new ZMissile { x = px.x, y = px.y, damage = 3000, radius = 96, team = Team.Neutral, attackerId = -1, explodeTime = g.World.Time + 0.05 });
-            Debug.Log($"[Garis Komando] deaths: test blast (3000 HP, r 96 px = 12 m) at {c:F1}: close robots die (ragdoll + Zod flight), the rest are knocked down / stagger");
+            Debug.Log($"[Garis Komando] deaths: test blast (3000 HP, r 96 px = 12 m) at {c:F1}: close robots die (ragdoll + Classic flight), the rest are knocked down / stagger");
         }
 
         [MenuItem(M + "Test: kill vehicles + cannons near the view centre (Play, slow)")]
@@ -105,8 +105,8 @@ namespace GarisKomando.EditorTools
         [MenuItem(M + "Robot death mix: Classic mode / Shares (toggle)")]
         static void Mix()
         {
-            RobotDeathRule.Mix = RobotDeathRule.Mix == RobotDeathRule.DeathMix.Zod ? RobotDeathRule.DeathMix.Shares : RobotDeathRule.DeathMix.Zod;
-            Debug.Log($"[Garis Komando] robot death mix: {RobotDeathRule.Mix} ({(RobotDeathRule.Mix == RobotDeathRule.DeathMix.Zod ? "missile -> ragdoll flight, flame -> melt, every other kill -> pop " : "DV20: a share of each weapon class pops")})");
+            RobotDeathRule.Mix = RobotDeathRule.Mix == RobotDeathRule.DeathMix.Classic ? RobotDeathRule.DeathMix.Shares : RobotDeathRule.DeathMix.Classic;
+            Debug.Log($"[Garis Komando] robot death mix: {RobotDeathRule.Mix} ({(RobotDeathRule.Mix == RobotDeathRule.DeathMix.Classic ? "missile -> ragdoll flight, flame -> melt, every other kill -> pop " : "DV20: a share of each weapon class pops")})");
         }
 
         [MenuItem(M + "Slow motion 0.25x 8 s + frame dump (Play)")]

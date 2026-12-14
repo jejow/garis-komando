@@ -39,7 +39,7 @@ namespace GarisKomando
     {
         const string Tag = "[Garis Komando FX check]";
         const string Menu = "Garis Komando/V1.5/Explosions in game/";
-        const string Sheets = "../work/staging/v1_5/owner_frames/explosions6/";
+        const string Sheets = "Captures/Review/v1_5/owner_frames/explosions6/";
         static readonly string[] Names = { "COLUMN", "FUEL", "CHAIN", "GEYSER", "FLAK", "SHOCK", "BURST" };
         static bool Ready(out ZGame g)
         {

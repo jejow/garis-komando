@@ -6,7 +6,7 @@
 //    stays), main-light shadows (2048 / 1024, 2 cascades, 180 / 120 m), the additional-light shadow atlas (2048 / 1024), soft-shadow
 //    quality (medium / low) and the atmosphere ray-march (12 / 9 steps instead of 16; the per-pixel jitter hides the step count).
 //    Render scale stays 1.0 on every preset (full quality, never downscaled by a preset).
-//    1.5 kit issue8_resolution_low (GitHub issue 8): LOW draws the 3D picture within a pixel budget on big screens (View/OzLowScale.cs; on a Mac View/OzMacPerf.cs).
+//    1.5 kit issue8_resolution_low: LOW draws the 3D picture within a pixel budget on big screens (View/OzLowScale.cs; on a Mac View/OzMacPerf.cs).
 //    Gameplay never changes. NIGHT LIGHT SHADOWS stays its own row (the one knob for night-light shadows).
 //    is on, OzLitePresets.cs lowers numbers and switches the game already had (sun shadow reach and steps, night lights,
 //    night-light shadows, rain with its depth layers; on LOW also the lamps' glow and beams; the table is OzLiteTable.cs) and

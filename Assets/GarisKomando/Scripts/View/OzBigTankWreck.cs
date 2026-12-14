@@ -8,7 +8,7 @@ namespace GarisKomando
     /// hull and both tracks exactly, burnt inside, in the tank's own paint: hull plates, the side plates with the emblem, deck, belly, track
     /// runs and loose links, sprockets and idlers, the Bizon's pipes and vent boxes, the Mammoth's ram).
     /// <list type="bullet">
-    /// <item>Its turret flies up spinning first (the classic Z moment, UnitView.TossTurret as for every tank).</item>
+    /// <item>Its turret flies up spinning first (the turret toss, UnitView.TossTurret as for every tank).</item>
     /// <item>Every big tank breaks (never left whole): at its death (UnitView.BeginWreck: the break 0.05 s after, or at the end of its burn
     /// when the cook-off draw picked that).</item>
     /// <item>At the break (<see cref="Prepare"/>, UnitView.BreakApart, before WreckPieces.Break): the intact hull, side plates and links are
@@ -25,7 +25,7 @@ namespace GarisKomando
     /// nt_wreck_set_fine.py): OZ_WreckPieces in about twice as many pieces (glacis and rear plate in 3, deck 3 and belly 2 a side, skirts 4 a side,
     /// the ladder, every corner wheel, the links in short chains and single links, the Bizon's vent boxes and pipes in 2, the Mammoth's ram in 4),
     /// plus OZ_WreckTurret under the turret (Wreck_Core + six shell plates) and OZ_WreckBarrel under each recoil slide (the barrel in 3 sections).
-    /// At the break (<see cref="TurretBreak"/>) the turret still flies up spinning (its core: the classic Z toss and the rules' turret debris point
+    /// At the break (<see cref="TurretBreak"/>) the turret still flies up spinning (its core: the standard toss and the rules' turret debris point
     /// stay), but its shell plates, the barrel sections, the mantlet, the antennas and the hatch lid fly off it as pieces of their own. Bizon 83,
     /// Mammoth 78 bodies a break (was 39 / 37), cap <see cref="Cap"/>; smaller pieces are thrown a little wider (<see cref="Spread"/>, still
     /// beside the wreck) and the break rattles with small metal sounds (<see cref="Rattle"/>). <see cref="Finer"/> = false: turret and barrels

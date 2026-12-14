@@ -5,7 +5,7 @@ namespace GarisKomando
 {
     /// <summary>
     ///  * grab_scoop_L / _R (11 frames, 0.458 s at 24 fps, the lead foot planted f2-f8, the free LEFT fist sweeps the crate at f5) while
-    ///    the robot walks across or onto the crate (Zod picks it up on the move: ZObject.ProcessPickupWP / CheckWalkOverCrate), played at
+    ///    the robot walks across or onto the crate (baseline picks it up on the move: ZObject.ProcessPickupWP / CheckWalkOverCrate), played at
     ///    the drawn stride over the clip's own 1.2 m/s stride, root XZ not baked (the body stays on the sim's path, COM pinned);
     ///  * grab_stand_L / _R (17 frames, 0.708 s, grab frame 9) when it stands at the crate.
     /// _L = the crate on the robot's left, _R = on its right (the left fist reaches across, the rifle lifted muzzle-up in the right hand).
@@ -79,7 +79,7 @@ namespace GarisKomando
         public static float GrabKeepMaxCm;                                                                 // proof: the largest push seen
         Vector3 grabCentre, grabKeepOff; float grabKeepUntil = -1f;
         /// <summary>
-        /// leader standing INSIDE the crate: Zod lets units stand on a map item, the drawn body must not): every drawn robot keeps
+        /// leader standing INSIDE the crate: baseline lets units stand on a map item, the drawn body must not): every drawn robot keeps
         /// CrateKeepR from every live grenade crate's centre, sliding round it; the sim position is untouched.</summary>
         public static bool CrateKeep = true;
         public static float CrateKeepR = 1.1f;

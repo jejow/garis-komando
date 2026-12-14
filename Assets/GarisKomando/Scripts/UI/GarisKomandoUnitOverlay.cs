@@ -10,11 +10,11 @@ namespace GarisKomando
     /// the HUD panels:
     ///  - selection brackets: Bits/sel_brackets_lg / _sm (one sliced image, thin, half-transparent) in RED_HI / BLUE_HI /
     ///    NEUTRAL around every selected unit (the whole spread-out squad of the 3D view), 3 u outside it;
-    ///  - Zod's small health bar over selected and hovered units: Bars/hp_world_frame with green = health and Zod's "lost"
+    ///  - baseline small health bar over selected and hovered units: Bars/hp_world_frame with green = health and baseline "lost"
     ///    yellow up to max health, the box itself as long as the unit is tough, ALERT under 30 %;
-    ///  - hover label chip (unit type, a team bar, an amber star for own units instead of Zod's " *");
+    ///  - hover label chip (unit type, a team bar, an amber star for own units instead of the baseline " *");
     ///  - control group badge at the top-left of selected units;
-    ///  - Zod's building timer  over every producing fort / factory (enemy ones too, like Zod) as ONE
+    ///  - baseline building timer  over every producing fort / factory (enemy ones too, like the baseline) as ONE
     ///    production badge (production_badge_v2, OzProductionBadge.cs: the unit's art inside the progress ring, the time and the
     ///    building's TECH level on the fused plate, READY / PAUSED / PLACE / SELECT states); amber brackets around the building whose
     ///    window is open;
@@ -37,11 +37,11 @@ namespace GarisKomando
         /// production badge's (OzLayout.TagDigits); TimerChipW / H / PausedW belonged to the old separate chip and are no longer read.</summary>
         public static float TimerDigits = 17f, TimerChipW = 60f, TimerChipH = 24f, TimerPausedW = 84f, TimerScale = 1f, EnemyTimerScale = 0.82f;
         /// <summary>production_badge_v2: TimerPortrait > 0 = the unit's art in the medallion (robot portrait / production icon), 0 = the
-        /// class glyph instead. EnemyTimerPortrait shows the CPU's unit too (Zod: only your own; else the owner's insignia).</summary>
+        /// class glyph instead. EnemyTimerPortrait shows the CPU's unit too (baseline: only your own; else the owner's insignia).</summary>
         public static float TimerPortrait = 36f; public static bool EnemyTimerPortrait = false;
         /// <summary>production_badge_v2: idle producers (nothing chosen) keep a badge with the TECH level: own = SELECT (TimerIdle, on), enemy
         /// = IDLE (EnemyTimerIdle, off). LevelTags: every robot / vehicle factory without a badge (neutral, idle enemy, destroyed) keeps its
-        /// level as a small TECH [n] tag, like Zod's level_img. CompactEnemy / CompactOwn: badges
+        /// level as a small TECH [n] tag, like baseline level_img. CompactEnemy / CompactOwn: badges
         /// shrink to the medallion above OzLayout.TagCompactEnter m of camera height (the overview; enemies on, own off); a producing
         /// building's badge keeps its time at every height (1.2 item 71, UI/GarisKomandoUnitOverlay.TimeAlways.cs).</summary>
         public static bool TimerIdle = true, EnemyTimerIdle = false, LevelTags = true, CompactEnemy = true, CompactOwn = false;
@@ -49,7 +49,7 @@ namespace GarisKomando
         /// read by the proof captures to crop around the real badge.</summary>
         public static readonly Dictionary<int, Rect> BadgeRects = new Dictionary<int, Rect>();
         [Tooltip("Small grenade marker over every grenade crate (map items readable at a glance)")] public bool itemMarkers = true;
-        [Tooltip("Turn SelectionOverlay's rings off (brackets only, like Z)")] public bool hideSelectionRings;
+        [Tooltip("Turn SelectionOverlay's rings off (brackets only)")] public bool hideSelectionRings;
         /// <summary>Options: SHOW HEALTH BARS always (60 % on every damaged unit on screen).</summary>
         public static bool AlwaysBars { get => PlayerPrefs.GetInt("oz_hp_always", 0) == 1; set => PlayerPrefs.SetInt("oz_hp_always", value ? 1 : 0); }
 
@@ -294,8 +294,8 @@ namespace GarisKomando
             return 1f;
         }
 
-        /// <summary>Zod's building timer (every producing building, enemy ones too: the server relays building
-        /// state to all players) as the one-piece production badge (OzProductionBadge), and Zod's level_img on
+        /// <summary>baseline building timer (every producing building, enemy ones too: the server relays building
+        /// state to all players) as the one-piece production badge (OzProductionBadge), and baseline level_img on
         /// every factory without a badge (OzLevelTag). Per building an OzBadgeState watches the Sim (read only) on and off screen: unit
         /// ready (the Sim's events), enter / exit fades, the face swap, the plate width, the compact form. On screen: anchor =
         /// CenterWorld(b) + 7 m up on a whole pixel (the medallion centre), then neighbouring badges are nudged apart (upper one keeps its
@@ -332,7 +332,7 @@ namespace GarisKomando
                 var sp = cam.WorldToScreenPoint(game.CenterWorld(b) + Vector3.up * 7f);
                 if (sp.z < 0) continue;
                 var anc = Px(sp, sf);
-                // ---- the level alone (Zod's level_img on every robot / vehicle factory): neutral, idle enemy, destroyed, own idle with TimerIdle off
+                // ---- the level alone (baseline level_img on every robot / vehicle factory): neutral, idle enemy, destroyed, own idle with TimerIdle off
                 // a destroyed building shows no level tag (it fades out with the building; a rebuilt one gets it back)
                 bool tagWant = LevelTags && st == null && !b.IsFort && !b.Destroyed;
                 if (b.Destroyed && ls0(b.Id)) DeadTagsOff++;
@@ -518,7 +518,7 @@ namespace GarisKomando
             var m = NextMark();
             var ho = hpOf != null && !hpOf.Destroyed && hpOf.MaxHealth > 0 ? hpOf : o;                        // whose health the bar shows
             float out3 = OzLayout.BracketOut;
-            var r = new Rect(screen.x / sf - out3, screen.y / sf - out3, screen.width / sf + 2 * out3, screen.height / sf + 2 * out3);   // Zod: 3 px outside the unit
+            var r = new Rect(screen.x / sf - out3, screen.y / sf - out3, screen.width / sf + 2 * out3, screen.height / sf + 2 * out3);   // Baseline: 3 px outside the unit
             m.rt.anchoredPosition = SnapU(r.position, sf); m.rt.sizeDelta = SnapU(r.size, sf);                 // ui_quality_v1: brackets on whole pixels
             m.brackets.enabled = brackets > 0 && OzKit.Available;
             if (m.brackets.enabled)
@@ -547,7 +547,7 @@ namespace GarisKomando
             m.bar.gameObject.SetActiveFast(barNode);
             if (barNode)
             {
-                // Zod: the box is as long as the unit's max health (36 px per 10000), green = health, yellow = lost
+                // Baseline: the box is as long as the unit's max health (36 px per 10000), green = health, yellow = lost
                 float len = Mathf.Clamp(barPer10k * ho.MaxHealth / (float)ZConst.MAX_UNIT_HEALTH, minBar, maxBar);
                 m.bar.sizeDelta = new Vector2(len, OzLayout.HpBarH); m.bar.anchoredPosition = new Vector2(0, OzLayout.HpBarGap);
                 float f = Mathf.Clamp01(ho.Health / (float)ho.MaxHealth);
@@ -747,7 +747,7 @@ namespace GarisKomando
         public static int HoverRadarId = -1; public static float HoverRadarAlpha = -1f;
         static readonly List<ZObject> hoverHits = new List<ZObject>(); static readonly List<float> hoverDist = new List<float>();
 
-        /// <summary>The unit under the pointer (own or not; last in list order like Zod, minion = its leader). Sets HoverMember.</summary>
+        /// <summary>The unit under the pointer (own or not; last in list order like the baseline, minion = its leader). Sets HoverMember.</summary>
         ZObject HoverUnit(Camera cam, Vector2 mp)
         {
             ZObject hit = null; float best = float.MaxValue;

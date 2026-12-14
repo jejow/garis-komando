@@ -9,7 +9,7 @@ namespace GarisKomando.Sim
     ///  * a neutral map item of type <see cref="DetailPropType"/> on its one tile, with <see cref="TreeHealthOfRock"/> of a rock's hit
     ///    points (map_item.rock.health x MAX_UNIT_HEALTH = 1250, so 625): attacked by explosives only (AttackedByExplosives from
     ///    SetClassFlags: Toughs, tanks, guns, the mobile missile launcher, grenades; rifles cannot hurt it, exactly like a rock) and
-    ///    hurt by every missile splash. One aimed explosive hit fells it (Zod's aim scatter of 16 px leaves at least 723 of a Tough's
+    ///    hurt by every missile splash. One aimed explosive hit fells it (the baseline's aim scatter of 16 px leaves at least 723 of a Tough's
     ///    1666 points); a rock takes one or two;
     ///  * its tile is a destroyable barrier like a rock's (ZPathFinder.SetImpassable(x, y, true, destroyable: true)): robots and
     ///    vehicles path round it on their normal grids; units with explosives plan through it and blast it when they reach it
@@ -65,7 +65,7 @@ namespace GarisKomando.Sim
 
         /// <summary>SetMapImpassables for a tree tile (called from DetailPropImpassables). Set: a destroyable barrier like a rock's
         /// tile. Cleared: ground and road open as a rock's tile does; shallow water gets its own path rule back (vehicles never
-        /// enter water, so Zod's SetImpassable(false) would be wrong there: ZWorld.Wrecks.cs).</summary>
+        /// enter water, so the baseline's SetImpassable(false) would be wrong there: ZWorld.Wrecks.cs).</summary>
         void TreeTileImpassables(ZObject o, bool set)
         {
             var b = o.BlockTiles; if (b == null || b.Length < 2) return;

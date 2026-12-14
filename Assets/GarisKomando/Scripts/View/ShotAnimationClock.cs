@@ -1,13 +1,10 @@
 namespace GarisKomando
 {
     /// <summary>
-    /// The base client's fire-animation clock (
-    /// simulation). While a unit attacks, the client steps its fire sprite on
-    /// its own random timer and draws a bullet (EBullet / EFlame / ELaser) and plays the fire sound only on the fire frame.
-    /// It does not follow the server's damage rolls: a Z grunt shows one bullet a second for two damage rolls a second.
-    /// Damage stays on the sim; this only decides when a shot is drawn and heard. Pure C#, measured by the parity suite.
+    /// Controls the timing of each unit's firing animation, visual effects and sounds.
+    /// The simulation calculates damage independently of the visible frames.
     /// </summary>
-    public sealed class ZodClientFire
+    public sealed class ShotAnimationClock
     {
         public enum Kind { PerRoll, Rifle, Sniper, Toggle, Pyro, Laser }
 
@@ -24,7 +21,7 @@ namespace GarisKomando
             }
         }
 
-        /// <summary>Mean seconds between visible shots in Zod (continuous clock), straight from the formulas in the files above.</summary>
+        /// <summary>Mean interval in seconds between visible shots on a continuous clock.</summary>
         public static double MeanPeriod(Kind k)
         {
             const double r = 0.495;                                                   // mean of (rand() % 100) * 0.01
@@ -39,11 +36,11 @@ namespace GarisKomando
             }
         }
 
-        /// <summary>Speed for the robots' looping `shooting` clip (0.2 s) so one loop lasts one Zod fire cycle (at most 1x).</summary>
+        /// <summary>Speed for the robots' looping `shooting` clip (0.2 s) so one loop lasts one firing cycle (at most 1x).</summary>
         public static float ShootClipRate(string type) => ShootClipRate(type, 0.2f);
 
         /// <summary>Same for a `shooting` clip of `clipSeconds` (Robot/shooting.anim 0.2 s; the BS-01 Humanoid clip from
-        /// LEGACY_Robot_Clips.fbx is 5 frames): one loop per Zod fire cycle, never faster than authored.</summary>
+        /// LEGACY_Robot_Clips.fbx is 5 frames): one loop per firing cycle, never faster than authored.</summary>
         public static float ShootClipRate(string type, float clipSeconds)
         {
             double p = MeanPeriod(KindOf(type));
@@ -55,15 +52,15 @@ namespace GarisKomando
         int action;
         double next = double.NegativeInfinity;
 
-        public ZodClientFire(Kind kind, int seed) { this.kind = kind; rng = new System.Random(seed); }
+        public ShotAnimationClock(Kind kind, int seed) { this.kind = kind; rng = new System.Random(seed); }
 
-        /// <summary>1.4 laser_beam_speed: true while a laser's clock is in Zod's charge step (fire sprite n01, 0.05-0.08 s), the step just
+        /// <summary>1.4 laser_beam_speed: true while a laser's clock is in the charge step (fire sprite n01, 0.05-0.08 s), the step just
         /// before the fire frame. Read only: the clock's steps and shots are as before.</summary>
         public bool Charging => kind == Kind.Laser && action == 1;
         /// <summary>1.4 laser_beam_speed: the sim time of the clock's next step (in the charge step: the release).</summary>
         public double NextStep => next;
 
-        /// <summary>A new attack: the fire sprite starts over (Zod resets action_i to 0).</summary>
+        /// <summary>A new attack: the fire sprite starts over (the first frame has index zero).</summary>
         public void Reset(double now) { action = 0; next = now; }
 
         /// <summary>Steps the clock up to sim time `now` and returns how many visible shots fell due (normally 0 or 1).

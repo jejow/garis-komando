@@ -3,17 +3,17 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// DV113 "Ctrl: Pyros burn buildings and bridges". Zod: a building (forts, factories, the radar, the repair station, bridges) takes
+    /// DV113 "Ctrl: Pyros burn buildings and bridges". the baseline: a building (forts, factories, the radar, the repair station, bridges) takes
     /// explosives only (SetClassFlags: AttackedByExplosives), and a unit without explosives cannot attack it
     /// (CanAttackObject): a Pyro's flame never touched one.
     /// <para>With DV113 the player's attack order given with Ctrl held (ZWaypoint.forceFire, set by View/PlayerInput.cs BuildWaypoint) on a
     /// standing building or bridge that is not the player's own is taken by the Pyros of the selection: they walk into range and flame it
-    /// with their own weapon, unchanged (Zod's pyro: 104 HP a hit at 70 %, every 0.1 s, 120 px range: about 730 HP a second for one Pyro,
+    /// with their own weapon, unchanged (the baseline's pyro: 104 HP a hit at 70 %, every 0.1 s, 120 px range: about 730 HP a second for one Pyro,
     /// a squad of four brings a factory or a bridge of 83333 HP down in about half a minute), until it falls (0 HP, as when explosives
     /// bring it down: a factory stops and rebuilds itself later, a bridge collapses, a fort's team is out) or the player gives another order.
     /// The flame, the sticky fire on the building, the burning ground, the light, the smoke and the sounds are the Pyro's existing ones
     /// (View/Pyro/GarisKomandoPyroFire.cs: a hit on a building burns as a structure).</para>
-    /// <para>Unchanged: an order without Ctrl (refused, as in Zod); every unit that is not a Pyro; a Pyro squad with grenades (it has
+    /// <para>Unchanged: an order without Ctrl (refused, under Classic rules); every unit that is not a Pyro; a Pyro squad with grenades (it has
     /// explosives and throws them, as before); map items (rocks, trees, huts, props, wrecks: explosives only); CPU teams (the CPU never
     /// gives the mark, and the rule asks for a human team). Units never pick a building by themselves (the passive engage and the
     /// attack-move picks look at units only), so the player's order is the only way in.</para>

@@ -30,7 +30,7 @@ namespace GarisKomando.Sim
     /// <item>THE WALK. Its MOVE goes to its place, as its own order (no group spot rules: every place is its own free point). An ATTACK order keeps
     /// its attack behind that move.</item>
     /// <item>THE FIRE. A unit of a MOVE group that can blast boxes and stands on no waypoint attacks the lowest standing box on the ordered place
-    /// (<see cref="ZObject.BoxOrderStand"/>, Zod's own attack waypoint): at its place it is in range and fires; stopped short of it, the attack walks
+    /// (<see cref="ZObject.BoxOrderStand"/>, baseline own attack waypoint): at its place it is in range and fires; stopped short of it, the attack walks
     /// it into range (DV28) and no closer. A box that falls into the gap is the next one; when no box is left on the place the order is over and it
     /// stays at its firing place. Any new order (STOP and HOLD too) ends it.</item>
     /// <item>NO PLACE (the ground round the box is full or closed): a unit that can blast it gets the plain attack order on it (it stops at the first
@@ -348,7 +348,7 @@ namespace GarisKomando.Sim
     public partial class ZObject
     {
         /// <summary>ProcessServer hook (a unit on no waypoint, a box order open in this world): a unit of a box group attacks the lowest standing box
-        /// on the place it was ordered onto (Zod's own attack waypoint, the player's order); see ZWorld.UeBoxGroup.cs.</summary>
+        /// on the place it was ordered onto (the baseline's own attack waypoint, the player's order); see ZWorld.UeBoxGroup.cs.</summary>
         internal void BoxOrderStand()
         {
             var b = World.BoxOrderNext(this);

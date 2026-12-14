@@ -72,7 +72,7 @@ namespace GarisKomando.EditorTools
         {
             bool on = PlayerPrefs.GetInt("oz_l17_wrecks", 1) != 1;
             PlayerPrefs.SetInt("oz_l17_wrecks", on ? 1 : 0); PlayerPrefs.Save();
-            Debug.Log($"GarisKomando L17 harbour wrecks (deviation DV39) from the next Play: {(on ? "ON: 3 wrecks in the harbour block their tiles until destroyed" : "OFF: Zod's open harbour, no harbour wreck drawn")}" +
+            Debug.Log($"GarisKomando L17 harbour wrecks (deviation DV39) from the next Play: {(on ? "ON: 3 wrecks in the harbour block their tiles until destroyed" : "OFF: Classic's open harbour, no harbour wreck drawn")}" +
                       (PlayerPrefs.GetInt(global::GarisKomando.Sim.ZConst.ClassicRulesKey, 0) == 1 ? " (still off while 'Classic mode' is on)" : ""));
         }
 

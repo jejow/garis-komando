@@ -3,7 +3,7 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// ghost: GREEN where Zod allows the spot (ZWorld.CannonPlacable), RED where not; a soft fill with a bright border and corner ticks,
+    /// ghost: GREEN where the baseline allows the spot (ZWorld.CannonPlacable), RED where not; a soft fill with a bright border and corner ticks,
     /// conforming to the ground (5 x 5 grid on GroundY), gently pulsing. On a fort tower pad the footprint snaps flat onto the pad
     /// (the ghost already sits exactly on the tower seat, combat_nb_v1 NB28). A change of validity ticks (ui_hover, rate-limited) so
     /// the colour flip is heard; arming / refusing keep ui_cannon_place_arm / ui_cannon_place_invalid. View only.

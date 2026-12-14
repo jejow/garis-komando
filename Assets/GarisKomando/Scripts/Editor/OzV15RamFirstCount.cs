@@ -10,7 +10,7 @@ namespace GarisKomando.EditorTools
     /// <summary>
     /// 1.5 kit ram_first: the counted check of DV189 "ram first" (Sim/ZObject.RamFirst.cs), headless, every DV180-188 switch on as in a Play
     /// session. Rows: which targets are RAM-FIRST (both tanks, every vehicle and gun type); the Mammoth idle at gun range of a medium tank /
-    /// heavy / missile launcher (stepping aside from its shells as Zod's units do) drives in and rams within
+    /// heavy / missile launcher (stepping aside from its shells as baseline units do) drives in and rams within
     /// <see cref="RamWithin"/> ticks, its gun firing on the way; the same on the player's ATTACK order; the jeep and the light tank: the scene field
     /// by field the same with DV189 on and off (it stands and shoots); the nearest RAM-FIRST target first (a jeep nearer beside), ties by object
     /// order; the Bizon crushes a medium tank, a heavy and a ground gun; HOLD POSITION: no chase (on = off field by field); a plain MOVE order is
@@ -19,7 +19,7 @@ namespace GarisKomando.EditorTools
     /// </summary>
     public static class OzV15RamFirstCount
     {
-        /// <summary>The longest time from the start (gun range, the target stepping aside from the shells as Zod's units do) to the ram / crush
+        /// <summary>The longest time from the start (gun range, the target stepping aside from the shells as baseline units do) to the ram / crush
         /// (20 s; about 9 s of it is the Mammoth's drive at 1 m/s).</summary>
         public const int RamWithin = 2000;
 
@@ -257,7 +257,7 @@ namespace GarisKomando.EditorTools
                     foreach (var o in w.Objects) if (!o.RamFirstFieldsAtStart) start = false;
                 }
                 int c = w.RamFirstPicks + w.RamFirstPrefers + w.RamFirstChases + w.RamFirstDriveTicks + w.RamFirstGiveUps;
-                sb.AppendLine(OzV11Kit.Verdict(start && c == 0 && v.RamDoomBy < 0, $"DV189 off: {tank} {(order ? "ATTACK order" : "idle")} vs {victim} at gun range: DV189 fields at start values every tick {start}, counters {c}, rammed {v.RamDoomBy >= 0} (stands and fires: Zod's / DV9's way)"));
+                sb.AppendLine(OzV11Kit.Verdict(start && c == 0 && v.RamDoomBy < 0, $"DV189 off: {tank} {(order ? "ATTACK order" : "idle")} vs {victim} at gun range: DV189 fields at start values every tick {start}, counters {c}, rammed {v.RamDoomBy >= 0} (stands and fires: Classic's / DV9's way)"));
             }
         }
 

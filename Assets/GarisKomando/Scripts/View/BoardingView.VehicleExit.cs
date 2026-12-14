@@ -94,7 +94,7 @@ namespace GarisKomando
         /// tuck (m below standing) and the landing's squat (m) are the same clip's poses.</summary>
         public static readonly string[] HatchCrouchClips = { "grab_stand_L", "grab_stand_R", "landing", "jump_takeoff" };
         public static float HatchCrouchFeetLevelM = 0.05f, HatchCrouchBalanceM = 0.30f, HatchCrouchStandTolM = 0.12f, HatchCrouchMinRangeM = 0.05f, HatchAirTuckM = 0.25f, HatchLandDepthM = 0.30f;
-        /// <summary>Gravity (m/s2 of the game's metres: 8 Zod px = 1 m = 1 Unity unit); the take-off's upward speed at most (a longer time to the
+        /// <summary>Gravity (m/s2 of the game's metres: 8 baseline px = 1 m = 1 Unity unit); the take-off's upward speed at most (a longer time to the
         /// touch: he waits crouched longer); the jump at once off a destroyed hull starts at least this fast upward, its flight at most HatchJumpBailMaxSec.</summary>
         public static float HatchJumpGravity = 9.81f, HatchJumpMaxUpMps = 4.2f, HatchJumpMinUpMps = 1.0f, HatchJumpBailMaxSec = 1.0f;
         /// <summary>Review round 2 (his soles slid along the rim in the push): the push swings his whole figure about his planted soles from a lean
@@ -371,7 +371,7 @@ namespace GarisKomando
         }
 
         /// <summary>vehicle_exit_jump3: StepRig's lid time for this rig (s of game time for the whole swing): HatchKickSec while a hatch exit of it
-        /// kicks the lid open (its driver inside, crouched or pushing), else Zod's lidOpenTime. Its open sounds (veh_lid_open, hatch) play as
+        /// kicks the lid open (its driver inside, crouched or pushing), else baseline lidOpenTime. Its open sounds (veh_lid_open, hatch) play as
         /// StepRig plays them.</summary>
         float HatchLidOpenTime(Rig r)
         {

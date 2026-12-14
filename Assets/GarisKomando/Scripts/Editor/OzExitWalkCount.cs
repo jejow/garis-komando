@@ -18,7 +18,7 @@ namespace GarisKomando.EditorTools
     ///  H  ALAN &amp; BRAD let out of a ship they took empty (Brad its pilot): the same for the heroes (ShuttleHeroesOut);
     ///  A  an APC: a red grunt squad of 3 let out: its getting-out times (the ramp, 0.55 s a place, the 3.2 s walk), no shot by or at
     ///     them before, the squad fights after;
-    ///  C  Zod's own crew exit (EJECT from a gatling gun): unchanged: no getting-out time, the gunner is never held (he fires as with the
+    ///  C  baseline own crew exit (EJECT from a gatling gun): unchanged: no getting-out time, the gunner is never held (he fires as with the
     ///     rule off), the same shots, places and hit points with the rule on and off;
     ///  O  the rule off (S1 again): the robots fire / are shot at before their figures are out (each such shot squeezed the old exit walk:
     ///     the jump of item 443);
@@ -293,7 +293,7 @@ namespace GarisKomando.EditorTools
             return st;
         }
 
-        // ------------------------------------------------------------------ Zod's own crew exit (C)
+        // ------------------------------------------------------------------ baseline own crew exit (C)
         public static Stage Cannon(bool hold, int seed)
         {
             bool was = ZWorld.ExitWalkHoldOn; ZWorld.ExitWalkHoldOn = hold;
@@ -397,7 +397,7 @@ namespace GarisKomando.EditorTools
 
                 // C
                 var c1 = Cannon(true, 41); var c0 = Cannon(false, 41);
-                sb.AppendLine("C. Zod's own crew exit (EJECT from a gatling gun), unchanged");
+                sb.AppendLine("C. Classic's own crew exit (EJECT from a gatling gun), unchanged");
                 if (!c1.ok || !c0.ok) V(false, "C staged: " + c1.note + " " + c0.note);
                 else
                 {

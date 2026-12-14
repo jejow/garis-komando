@@ -11,7 +11,7 @@ namespace GarisKomando
         {
             if (!Application.isPlaying) { Debug.LogWarning("[Garis Komando ShotLineCheck] enter Play and open the unit editor first"); return; }
             if (string.IsNullOrEmpty(ShotLineCheck.Folder))
-                ShotLineCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_3/open_fixes_31oct/bullets_straight/proof"));
+                ShotLineCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_3/open_fixes_31oct/bullets_straight/proof"));
             ShotLineCheck.Begin();
         }
 
@@ -20,7 +20,7 @@ namespace GarisKomando
         {
             if (!Application.isPlaying) { Debug.LogWarning("[Garis Komando ShotLineCheck] enter Play on a level with a fort first"); return; }
             if (string.IsNullOrEmpty(ShotLineCheck.Folder))
-                ShotLineCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_3/open_fixes_31oct/bullets_straight/proof"));
+                ShotLineCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_3/open_fixes_31oct/bullets_straight/proof"));
             ShotLineCheck.FortLine();
         }
 

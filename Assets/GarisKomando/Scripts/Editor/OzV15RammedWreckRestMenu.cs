@@ -5,7 +5,7 @@ namespace GarisKomando.EditorTools
     /// Needs Play with the Unit editor open; numbers only (no pictures): the report goes to the kit's proof folder (check_&lt;date_time&gt;).</summary>
     public static class OzV15RammedWreckRestMenu
     {
-        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_5/kits/rammed_wreck_rest_n30/proof"));
+        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_5/kits/rammed_wreck_rest_n30/proof"));
 
         [UnityEditor.MenuItem("Garis Komando/1.5/Checks/Rammed Wreck Rest")]
         static void Run()

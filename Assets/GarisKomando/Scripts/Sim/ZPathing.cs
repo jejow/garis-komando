@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Zod has no unit-unit collision (research 7.4: units overlap freely, squads stack on one pixel),
+    /// the baseline has no unit-unit collision (research 7.4: units overlap freely, squads stack on one pixel),
     /// kills an order at the first wall, lets minions clip walls and freeze on impassable tiles with
     /// speed 0 (research 11.9), and sends a unit straight at a target its A* cannot reach (
     /// simulation). This layer keeps every base speed, path and rule and adds, in the sim, on the pixel grid,
@@ -12,17 +12,17 @@ namespace GarisKomando.Sim
     ///  - ZSeparation.cs: the movement gate (never step closer than the minimum spacing to another unit; a leader is never
     ///    blocked by its own minions), walking units pushing standing team-mates aside (a chain up to three deep, never
     ///    into walls, water or a lane), sidesteps, queueing behind units going the same way, idle units stepping aside
-    ///    (a Zod scuffle-style MOVE), crowd arrival at a shared goal, unstacking and a capped overlap push;
+    ///    (a baseline scuffle-style MOVE), crowd arrival at a shared goal, unstacking and a capped overlap push;
     ///  - ZLanes.cs: bridges and one-lane chokepoints admit one direction at a time, alternating fairly; a vehicle enters
     ///    an approach alone; units wait for their turn outside the lane's keep-clear area, where nobody parks;
-    ///  - ZStuckGuard.cs: stuck = no path progress for 0.8 s -> Zod re-path from here -> nearest reachable goal -> clean
+    ///  - ZStuckGuard.cs: stuck = no path progress for 0.8 s -> the baseline re-path from here -> nearest reachable goal -> clean
     ///    give-up (order cleared, unit idles), each step once per waypoint so nothing oscillates; detours round parked
     ///    units; head-on deadlocks back off the lower-priority unit; split squads regroup; a 12 s watchdog under all of it;
     ///  - ZReach.cs: exact A* reachability, so any order to an unreachable spot (water for vehicles, cliffs, buildings, a
     ///    destroyed bridge's far side) resolves to the nearest reachable point (outside lane mouths when one is as near);
     ///  - ZSlots.cs: a group sent to one point gets one spot per unit around it; ZDetour.cs: clean A* legs and detours.
-    /// Speeds are never raised: the gate only shortens or turns Zod's step, pushes are capped and never push a moving unit
-    /// forward. Pathing.Enabled = false restores pure Zod movement for A/B checks.
+    /// Speeds are never raised: the gate only shortens or turns the baseline's step, pushes are capped and never push a moving unit
+    /// forward. Pathing.Enabled = false restores pure the baseline movement for A/B checks.
     /// </summary>
     public sealed partial class ZPathing
     {
@@ -30,13 +30,13 @@ namespace GarisKomando.Sim
         public static bool DefaultEnabled = true;
         public bool Enabled = DefaultEnabled;
 
-        // ---- tunables (Zod px / s; 16 px = 1 tile = 2 m)
+        // ---- tunables (the baseline px / s; 16 px = 1 tile = 2 m)
         public const int RobotRadius = 6, ToughRadius = 7, VehicleRadius = 16, CannonRadius = 16;
         public const int SquadSpacing = 18;
         public const double PushSpeed = 40;             // overlap correction speed
         public const double StuckWindow = 0.8;          // no path progress for this long = one escalation step
         public const double ProgressEps = 2;            // px of path that count as progress
-        public const int MaxBlockTries = 4;             // terrain blocks handled (re-centre / re-path) before Zod's KillWP
+        public const int MaxBlockTries = 4;             // terrain blocks handled (re-centre / re-path) before the baseline's KillWP
         public const double ArriveRadius = 64;          // crowd arrival: max path distance from the own goal (group moves have own spots)
         public const double TrafficPatience = 120;      // waiting behind moving traffic (queue, lane, jostle) before the guard escalates (a 25-unit column behind a 6 px/s Mobile Missile takes ~90 s through a 1-lane bridge)
         public const double DeadQueuePatience = 2;      // waiting behind a unit that does not move (shove / deadlock back-off get this long)
@@ -57,7 +57,7 @@ namespace GarisKomando.Sim
 
         public ZPathing(ZWorld w) { W = w; Reach = new ZReach(w); }
 
-        /// <summary>First exception thrown inside the layer (it then switches itself off: the game goes on with pure Zod
+        /// <summary>First exception thrown inside the layer (it then switches itself off: the game goes on with pure the baseline
         /// movement instead of a broken tick). Null while healthy; the stress test and the view can show it.</summary>
         public string FailSafeError { get; private set; }
         void Fail(Exception e) { if (FailSafeError == null) FailSafeError = e.ToString(); Enabled = false; }
@@ -82,7 +82,7 @@ namespace GarisKomando.Sim
         public static int Radius(ZObject o) => o.IsEvilZod ? ZEvilZod.BodyRadius : o.Kind == ZKind.Robot ? (o.Type == "tough" || o.Type == ZElectro.Type ? ToughRadius : RobotRadius) : o.Kind == ZKind.Vehicle ? VehicleRadiusOf(o.Type) : CannonRadius;   // electrobot_v1: Tough radius
 
         /// <summary>
-        /// (crane and APC trucks ~7 m, heavy tank ~6 m), so bigger chassis keep more room. GarisKomando spacing only (Zod has no unit
+        /// (crane and APC trucks ~7 m, heavy tank ~6 m), so bigger chassis keep more room. GarisKomando spacing only (the baseline has no unit
         /// collision), speeds and paths unchanged.</summary>
         public static bool ChassisRadii = true;   // false = one 16 px radius for every vehicle (A/B for the stress test)
         public static int VehicleRadiusOf(string type) => !ChassisRadii ? VehicleRadius : type switch
@@ -91,16 +91,16 @@ namespace GarisKomando.Sim
         };
         /// <summary>Minimum centre distance of two units (robots 12 px = 1.5 m, robot-vehicle 22 px, vehicles 32 px).</summary>
         public static int MinSpacing(ZObject a, ZObject b) => Radius(a) + Radius(b);
-        /// <summary>The unit really walks: a velocity AND a waypoint. Zod's SetVelocity keeps a velocity component under 0.1 px/s
+        /// <summary>The unit really walks: a velocity AND a waypoint. the baseline's SetVelocity keeps a velocity component under 0.1 px/s
         /// when it stops a unit (the `fabs(dx - old_dx) &lt; 0.1` hysteresis), so an idle unit can keep
         /// such a "ghost walker" blocked a squad mate's regroup for 120 s and counted as lane traffic.</summary>
         public static bool Moving(ZObject o) => o.IsMoving && o.Waypoints.Count > 0;
         public static bool SameSquad(ZObject a, ZObject b) => a.Leader == b || b.Leader == a || (a.Leader != null && a.Leader == b.Leader);
-        /// <summary>Spacing the movement gate keeps: squad members 14 px, everyone else the minimum + 1 px (Zod snaps a unit onto
+        /// <summary>Spacing the movement gate keeps: squad members 14 px, everyone else the minimum + 1 px (the baseline snaps a unit onto
         /// its waypoint pixel and drops the sub-pixel carry, up to 1 px).</summary>
         static int GateSpacing(ZObject a, ZObject b) => SameSquad(a, b) ? Math.Max((int)Math.Round(SquadSpacing * ZFormation.BodyScale(a.Type)), MinSpacing(a, b) + 1) : MinSpacing(a, b) + 1;
-        /// <summary>Pairs allowed to overlap: a robot boarding its vehicle / cannon, Zod's scripted building moves, and the members
-        /// of a squad just built, while they all still walk out of the factory door (Zod creates them on one pixel).</summary>
+        /// <summary>Pairs allowed to overlap: a robot boarding its vehicle / cannon, the baseline's scripted building moves, and the members
+        /// of a squad just built, while they all still walk out of the factory door (the baseline creates them on one pixel).</summary>
         public static bool PairExempt(ZObject a, ZObject b) =>
             (a.EvilDashing || b.EvilDashing) ? true :                                                        // DV161: the power dash is out of the traffic: nobody pushes him, he pushes nobody (Sim/ZEvilZod.cs)
             (a.IsShuttle || b.IsShuttle) ? ZWorld.ShuttlePairExempt(a, b) :                                  // K256e (DV118): the landed shuttle is a hard obstacle: only a unit in a building's door stage passes (Sim/ZWorld.ShuttleGround.cs)
@@ -117,7 +117,7 @@ namespace GarisKomando.Sim
         static bool Boards(ZObject a, ZObject b) => a.Waypoints.Count > 0 && a.Waypoints[0].mode == WpMode.Enter && a.Waypoints[0].refId == b.Id && !b.IsShuttle;   // DV118: the shuttle is boarded at its ramp foot, outside the spacing
         static double CX(ZObject o) => o.LocX + o.XOver + o.WidthPix * 0.5;
         static double CY(ZObject o) => o.LocY + o.YOver + o.HeightPix * 0.5;
-        /// <summary>The unit plans through destroyable rocks (Zod: it blasts them on the way), unless it
+        /// <summary>The unit plans through destroyable rocks (the baseline: it blasts them on the way), unless it
         /// recently stood at one it could not attack (unarmed, no driver): then rocks are walls for its paths.</summary>
         static bool NoRocks(ZObject o) => o.HasExplosives() && !(o.World != null && o.World.Time < o.PS.rocksSolidUntil);
 
@@ -191,7 +191,7 @@ namespace GarisKomando.Sim
         }
 
         // ------------------------------------------------------------------ ZObject hooks
-        /// <summary>Start of ZObject.ProcessServer (before the waypoint switch): run the deferred actions exactly where Zod
+        /// <summary>Start of ZObject.ProcessServer (before the waypoint switch): run the deferred actions exactly where the baseline
         /// itself starts, ends or restarts a waypoint.</summary>
         public void PreProcess(ZObject o)
         {
@@ -236,14 +236,14 @@ namespace GarisKomando.Sim
                 if (o.Waypoints.Count > 0 && o.CanOverwriteWP())
                 {
                     Log(o, $"back off to ({s.backOffX},{s.backOffY})");
-                    o.Waypoints.Insert(0, ZWaypoint.Move(s.backOffX, s.backOffY, false, RefBackOff));   // like Zod's inserted DODGE / ATTACK:
+                    o.Waypoints.Insert(0, ZWaypoint.Move(s.backOffX, s.backOffY, false, RefBackOff));   // like the baseline's inserted DODGE / ATTACK:
                     s.BackOffs++;                                                            // the original order resumes after it
                 }
             }
             if (s.reissue) { s.reissue = false; s.rebase = true; o.PathReissue(); Log(o, "re-path"); }
             if (s.reaim) { s.reaim = false; o.PathReaim(); }
             if (o.RealMoveSpeed <= 0 && o.MoveSpeed > 0) o.RealMoveSpeed = o.MoveSpeed * s.lastTileSpeed;   // research 11.9
-            // Zod's SetVelocity hysteresis  leaves a stopped unit (typically a minion whose leader just
+            // the baseline's SetVelocity hysteresis  leaves a stopped unit (typically a minion whose leader just
             // arrived) with a velocity part under 0.1 px/s: IsMoving stays true while it never moves, so the robot never engages
             // passively (ZObject.CheckPassiveEngage returns while IsMoving) and the view turns / walks it in place. The
             // separation pushes make such near-axis headings common, so the layer clears the leftover on idle units.
@@ -265,7 +265,7 @@ namespace GarisKomando.Sim
             bool robot = o.IsRobot, nr = NoRocks(o);
             int tx = o.PathTargetX, ty = o.PathTargetY;
             int c = Reach.UnitComp(o, nr);
-            if (c < 0) return true;                                                          // off the graph: Zod's own line, the guard rescues
+            if (c < 0) return true;                                                          // off the graph: the baseline's own line, the guard rescues
             if (Reach.PointOk(tx, ty, robot, nr, c)) { s.goalX = tx; s.goalY = ty; ForceSearchIfClipping(o, tx, ty, robot, nr); return true; }
             var mode = o.PathMode; int refId = o.Waypoints.Count > 0 ? o.Waypoints[0].refId : -1;
             if (mode == WpMode.EnterFort || mode == WpMode.CraneRepair || mode == WpMode.UnitRepair ||
@@ -299,12 +299,12 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        /// <summary>Zod's straight-line shortcut (DirectPathPossible) is measured from loc + 8, i.e. a vehicle's top-left tile
+        /// <summary>the baseline's straight-line shortcut (DirectPathPossible) is measured from loc + 8, i.e. a vehicle's top-left tile
         /// centre, so its real box can clip a wall by up to 7 px on the way. Sweep the unit's own box along the line (4 px
-        /// steps); if it touches a blocked tile, the next Find_Path runs Zod's A* instead.</summary>
+        /// steps); if it touches a blocked tile, the next Find_Path runs the baseline's A* instead.</summary>
         void ForceSearchIfClipping(ZObject o, int tx, int ty, bool robot, bool nr)
         {
-            if (!Reach.BoxFree(o.LocX, o.LocY, o.WidthPix, o.HeightPix, robot, nr)) return;   // embedded: Zod's line, the escape rule handles it
+            if (!Reach.BoxFree(o.LocX, o.LocY, o.WidthPix, o.HeightPix, robot, nr)) return;   // embedded: the baseline's line, the escape rule handles it
             double x = o.CenterX, y = o.CenterY, dx = tx - x, dy = ty - y, len = Math.Sqrt(dx * dx + dy * dy);
             int half = robot ? 8 : 16, steps = (int)(len / 4) + 1;
             for (int i = 1; i <= steps; i++)
@@ -316,7 +316,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>ZObject.ProcessMoveOrKillWP, a stoppable move blocked by terrain (no rock to blast): re-path from here up
-        /// to twice before Zod's KillWP. Straight-line waypoints (AGRO, DODGE) keep Zod's behaviour.</summary>
+        /// to twice before the baseline's KillWP. Straight-line waypoints (AGRO, DODGE) keep the baseline's behaviour.</summary>
         public bool OnBlocked(ZObject o, int stopX, int stopY)
         {
             if (!Enabled) return false;
@@ -333,7 +333,7 @@ namespace GarisKomando.Sim
             if (W.Time - s.lastTraffic < 0.5 && s.blockRepaths >= 2) s.blockRepaths = 1;      // pushed / sidestepped into the wall by traffic: keep trying
             if (o.HasExplosives() && W.Time >= s.rocksSolidUntil && !W.Path.TilePassableGrid(stopX >> 4, stopY >> 4, o.IsRobot, false) &&
                 W.Path.TilePassableGrid(stopX >> 4, stopY >> 4, o.IsRobot, true))
-            {                                                                                // a destroyable rock it could not blast: Zod's
+            {                                                                                // a destroyable rock it could not blast: the baseline's
                 s.rocksSolidUntil = W.Time + 60;                                             // path (through rocks) would hit it again
                 var (rx, ry) = o.PathFinalPoint;
                 var rp = Search(o, rx, ry, false, out bool rf);
@@ -347,14 +347,14 @@ namespace GarisKomando.Sim
             }
             if (s.blockRepaths >= MaxBlockTries)
             {
-                s.blockRepaths = 0; s.GiveUps++; Log(o, $"blocked by terrain at ({stopX},{stopY}) again: Zod KillWP");
+                s.blockRepaths = 0; s.GiveUps++; Log(o, $"blocked by terrain at ({stopX},{stopY}) again: baseline KillWP");
                 if (o.Waypoints.Count > 0 && o.Waypoints[0].playerGiven) s.LastOrderEnd = $"terrain block at ({stopX >> 4},{stopY >> 4}) {W.Time:F1}s";
                 return false;
             }
             if (s.blockRepaths == 0) { s.blockX = o.CenterX; s.blockY = o.CenterY; }
             s.blockRepaths++;
             s.lastProgress = W.Time;                                                         // give the fix time before the stuck guard looks again
-            // Zod's A* points are tile centres (vehicles: 2x2 corners) and assume the unit stands on one; a unit pushed or stopped
+            // the baseline's A* points are tile centres (vehicles: 2x2 corners) and assume the unit stands on one; a unit pushed or stopped
             // off-centre clips a corner on its first leg: walk to the own tile centre first, then resume the same path
             var (ftx, fty) = ZReach.FootTile(o.LocX, o.LocY);
             var (fcx, fcy) = ZReach.FootCentre(ftx, fty, o.IsRobot);
@@ -381,8 +381,8 @@ namespace GarisKomando.Sim
             return pf.WithinImpassable(inx + 1, iny + 1, o.WidthPix - 2, o.HeightPix - 2, out stopX, out stopY, o.IsRobot);
         }
 
-        /// <summary>A unit already overlapping a blocked tile (spawned in a doorway, pushed by Zod's scuffle) may take any step
-        /// that does not overlap more blocked tiles, so it can walk out instead of being frozen by Zod's check forever.</summary>
+        /// <summary>A unit already overlapping a blocked tile (spawned in a doorway, pushed by the baseline's scuffle) may take any step
+        /// that does not overlap more blocked tiles, so it can walk out instead of being frozen by the baseline's check forever.</summary>
         public bool EmbeddedEscape(ZObject o, int inx, int iny)
         {
             if (!Enabled) return false;

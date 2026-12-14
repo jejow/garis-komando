@@ -11,7 +11,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// Every robot type is put down near the camera, 8 at a time, and killed the ways robots die (through the world, health 0, as every wreck
-    /// check): shot x3 (the pop: every kill that is not a splash or a flame), blown up x2 (a splash hit: ragdoll / Zod's flight), burnt x1 (a flame:
+    /// check): shot x3 (the pop: every kill that is not a splash or a flame), blown up x2 (a splash hit: ragdoll / baseline flight), burnt x1 (a flame:
     /// the melt), run over x1 (DV65 pancake), a sniper's headshot x1 (DV116: the head falls off). Types: grunt, tough, sniper, pyro, psycho, laser,
     /// electrobot; in the Unit editor also the heroes (Brad and Alan) and EvilZod. Teams alternate per type (both teams). Then the owner's case:
     /// 8 grunts shot at night and 8 by day (frames every 0.2 s).

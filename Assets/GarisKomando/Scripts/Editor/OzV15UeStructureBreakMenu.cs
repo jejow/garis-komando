@@ -12,7 +12,7 @@ namespace GarisKomando
         {
             if (!Application.isPlaying) { Debug.LogWarning("[Garis Komando StructureBreakCheck] enter Play and open the unit editor first"); return; }
             if (string.IsNullOrEmpty(OzUeStructureBreakCheck.Folder))
-                OzUeStructureBreakCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/kits/ue_structure_destruction/proof/play"));
+                OzUeStructureBreakCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_5/kits/ue_structure_destruction/proof/play"));
             OzUeStructureBreakCheck.Begin();
         }
 

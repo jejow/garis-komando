@@ -90,7 +90,7 @@ namespace GarisKomando
         OzText rsCaption, rsOne;
         Image rsBadge, rsShade;
         UnitIcon clearIcon;
-        bool rsShown, rsLayoutSet, rsAllLive = true, rqTextOn, proofClassic, proofZod, zodExactRow, clearX;
+        bool rsShown, rsLayoutSet, rsAllLive = true, rqTextOn, proofClassic, proofZod, classicExactRow, clearX;
         int rsLit = -1, rsMarkMode = -2, rsMarkN = -1;
         float rsMarkPx = -1f, rsRailW = OzRepeatSwitchLayout.RailW;
 
@@ -100,7 +100,7 @@ namespace GarisKomando
         partial void StopMoveLayout(bool kit);
 
         /// <summary>The switch is wanted: DV21 on (REPEAT exists), not 'Classic mode', not a proof picture of the 1.3 row.</summary>
-        bool SwitchWanted => ZWorld.FifoQueueDeviation && !zodExactRow && !proofClassic && !proofZod;
+        bool SwitchWanted => ZWorld.FifoQueueDeviation && !classicExactRow && !proofClassic && !proofZod;
 
         /// <summary>The lit tile: REPEAT QUEUE (with its rule) ? ALL : REPEAT ? LAST : OFF.</summary>
         static int LitMode(ZObject b) => ZWorld.RepeatQueueDeviation && b.RepeatQueue ? RepeatAll : b.RepeatProduction ? RepeatLast : RepeatOff;
@@ -108,7 +108,7 @@ namespace GarisKomando
         /// <summary>Build, once, after DressButtons: the caption, the three tiles, the marks, the clear-rally X, then the STOP move and the places.</summary>
         void RepeatSwitchBuild()
         {
-            zodExactRow = PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 1;                                      // as ZGame read it at this start
+            classicExactRow = PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 1;                                      // as ZGame read it at this start
             rsCaption = Hud.Label(queueRoot, "RepeatCaption", "REPEAT", 9, OzUi.Muted, 0.24f, OzStyle.Plain).At(OzRepeatSwitchLayout.CaptionX, 0);
             float g = OzRepeatSwitchLayout.GlyphSize;
             for (int i = 0; i < 3; i++)
@@ -348,7 +348,7 @@ namespace GarisKomando
         }
 
         /// <summary>Show the 'Classic mode' row as the game shows it with the kit in (1.3's QUEUE row, the kit's bottom row, STOP beside the bar).</summary>
-        public void ProofZodExact(bool on) { proofZod = on; RepeatSwitchLayout(SwitchWanted); }
+        public void ProofClassicExact(bool on) { proofZod = on; RepeatSwitchLayout(SwitchWanted); }
 
         /// <summary>The code behind both clicks of tile `mode` (0 OFF, 1 LAST, 2 ALL), called directly: only for its second guard (ALL while
         /// DV169 is off), which no player's click reaches. The player's clicks are tested with the check's own mouse, through GarisKomandoHud.</summary>
@@ -357,7 +357,7 @@ namespace GarisKomando
         /// <summary>The texts are refreshed on the next frame (the check changes the building's flags behind the menu's back).</summary>
         public void ProofRefresh() => nextText = 0f;
 
-        public bool ZodExactRow => zodExactRow;
+        public bool ClassicExactRow => classicExactRow;
         public bool RepeatSwitchShown => rsShown && rsTiles[0] != null && rsTiles[0].Rt.gameObject.activeInHierarchy;
         /// <summary>The lit tile (0 OFF, 1 LAST, 2 ALL), -1 when none, -2 when more than one is lit.</summary>
         public int RepeatLitShown { get { int lit = -1, k = 0; for (int i = 0; i < 3; i++) if (rsTiles[i] != null && rsTiles[i].Selected) { lit = i; k++; } return k > 1 ? -2 : lit; } }

@@ -185,7 +185,7 @@ namespace GarisKomando
             leaderRoot.gameObject.SetActive(false);
         }
 
-        /// <summary>Own, alive fort / factory under the pointer (last in list order, like Zod's hover object). K429: its production badge,
+        /// <summary>Own, alive fort / factory under the pointer (last in list order, like baseline hover object). K429: its production badge,
         /// drawn over it, counts as the building (a badge first: it lies on top).</summary>
         public ZObject ProducerUnder(Vector2 mp)
         {
@@ -205,7 +205,7 @@ namespace GarisKomando
             var b = Building;
             if (b != null && (b.Owner != hud.Player || W.Get(b.Id) == null)) { Close(); b = null; }            // captured or gone
             if (b != null && kb != null && kb.escapeKey.wasPressedThisFrame && !hud.Rally.Armed && hud.input.Placing == null && !hud.Modal) { Close(); b = null; }
-            // Zod  opens the window on the PRESS on an own fort / factory with no
+            // Baseline  opens the window on the PRESS on an own fort / factory with no
             // own unit under the pointer and keeps the selection, so a box-select that began on a building opened the menu instead
             // of the box. b30: the window opens when that press is let go as a CLICK: still on the same building, the pointer
             // never further than GarisKomandoHud.BuildingClickSlopPx from where it went down (a press that travels further is handed to
@@ -243,7 +243,7 @@ namespace GarisKomando
             foreach (var l in classLabels) if (l != null) Destroy(l.gameObject);
             classLabels.Clear();
             var b = Building; var list = ZBuildLists.For(b.Type, b.BuildLevel);
-            // one row per class (Zod's full picker), up to 7 tiles per row; a longer class wraps onto the next row
+            // one row per class (baseline full picker), up to 7 tiles per row; a longer class wraps onto the next row
             var perClass = new List<string>[3] { new List<string>(), new List<string>(), new List<string>() };
             foreach (var u in list) perClass[ClassOf(u)].Add(u);
             int row = 0;
@@ -351,7 +351,7 @@ namespace GarisKomando
             if (W.CancelBuildingQueue(hud.Player, b, i, u)) { OzFactoryReminder.ProductionSet(b); OzSfx.Ui("ui_queue_remove"); hud.Toast($"{UnitInfo.Name(u)} REMOVED FROM THE QUEUE", HudStyle.Muted); }
         }
 
-        /// <summary>Zod's window state in Zod's order (GetBuildState, then simulation SetState):
+        /// <summary>baseline window state in the baseline order (GetBuildState, then simulation SetState):
         /// PAUSED at the 70-unit cap, else BUILDING / SELECT; stored cannons turn it into PLACE; a destroyed building is
         /// always PAUSED.</summary>
         string State(ZObject b, out Color c)
@@ -364,7 +364,7 @@ namespace GarisKomando
         }
 
         /// <summary>State chips (guide 4.3): BUILDING green, SELECT olive + amber, PAUSED hazard ink + signal, PLACE signal
-        /// (blinking 300 ms like Zod's state labels).</summary>
+        /// (blinking 300 ms like baseline state labels).</summary>
         void ChipLook(string st)
         {
             bool blink = !OzMotion.Reduced && OzMotion.Blink(OzMotion.BlinkSlow);
@@ -463,7 +463,7 @@ namespace GarisKomando
             double total = us != null ? b.BuildTimeModified(us.build_time) : 0;                             // the Sim's own formula
             if (building)
             {
-                // queue summary (Zod queue rules): next entries, the last one repeats
+                // queue summary (baseline queue rules): next entries, the last one repeats
                 string next = b.Queue.Count > 0 ? $"NEXT {UnitInfo.Name(b.Queue[0])}" : "";
                 string rep = b.Queue.Count > 0 ? $" · THEN {UnitInfo.Name(b.Queue[b.Queue.Count - 1])} REPEATS" : $"{UnitInfo.Name(b.CurUnit)} REPEATS";
                 if (ZWorld.FifoQueueDeviation)

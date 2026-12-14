@@ -17,7 +17,7 @@ namespace GarisKomando.EditorTools
     public static class OzV12FlagShots
     {
         const string Tag = "[OzV12FlagShots]";
-        static readonly string Out = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_2_20261022/flags_ideas/current"));
+        static readonly string Out = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_2_20261022/flags_ideas/current"));
         static readonly Queue<System.Action> steps = new Queue<System.Action>();
         static double nextAt;
 

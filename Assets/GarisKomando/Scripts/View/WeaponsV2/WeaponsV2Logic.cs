@@ -10,9 +10,9 @@ namespace GarisKomando
     /// plays MG bursts whose rounds sit exactly on the round onsets of the burst clip being heard (6-10 rounds at 12-15 rounds/s,
     /// 0.10-0.30 s pauses), about 11 visible rounds/s against the grunt's 1 bolt/s.</item>
     /// <item>SniperCadence: an aimed shot every 1.05-1.6 s (base client: 0.78 s) with a visible aim before
-    /// it; the killing roll always shows at once. Damage keeps Zod's 0.4 s rolls.</item>
+    /// it; the killing roll always shows at once. Damage keeps baseline 0.4 s rolls.</item>
     /// <item>PickStance: stand / kneel / prone, random but stable per engagement (hash of unit id and engagement number).</item>
-    /// <item>ToughTimeline: carry -> raise -> settle (ready) -> fire recoil -> Zod's 0.7-1.0 s aim hold  -> lower.</item>
+    /// <item>ToughTimeline: carry -> raise -> settle (ready) -> fire recoil -> baseline 0.7-1.0 s aim hold  -> lower.</item>
     /// </list>
     /// </summary>
     public static class WeaponsV2Logic
@@ -162,7 +162,7 @@ namespace GarisKomando
         public sealed class ToughTimeline
         {
             /// <summary>LowerDelay = ZWorld.ToughCarrySeconds (DV11, 1.6 s; also robot_models_v2's BS01Stance.toughLinger): a target within
-            /// it finds the tube still up and the sim fires on Zod's cycle; after it the sim prepares again while the view raises again.</summary>
+            /// it finds the tube still up and the sim fires on the baseline cycle; after it the sim prepares again while the view raises again.</summary>
             public const float RaiseTime = 0.38f, SettleTime = 0.22f, RecoilTime = 0.35f, LowerDelay = 1.6f, LowerTime = 0.5f;
             /// <summary>DV11 (ZObject.ToughPrepare.cs): the sim's first rocket from the carry leaves 0.8 s after the engage.</summary>
             public const float SimPrepare = 0.8f;
@@ -200,7 +200,7 @@ namespace GarisKomando
                 return Math.Max(0f, RaisedAt + SettleTime - now);
             }
 
-            /// <summary>Zod: two fire frames of 0.05-0.08 s, then the aim frame is held 0.7-1.0 s.</summary>
+            /// <summary>Baseline: two fire frames of 0.05-0.08 s, then the aim frame is held 0.7-1.0 s.</summary>
             public void OnFire(float now) { FiredAt = now; HoldUntil = now + rng.Range(0.10f, 0.16f) + rng.Range(ZodAimHoldMin, ZodAimHoldMax); Fired++; }
 
             /// <summary>Displayed raise (eased), 0 carry .. 1 aim.</summary>
@@ -221,7 +221,7 @@ namespace GarisKomando
         public static float Wobble(float age) => age < 0f || age > 1.5f ? 0f : (float)(Math.Exp(-age / 0.22f) * Math.Sin(age * Math.PI * 2 * 2.4));
 
         // ------------------------------------------------------------------------------------------ laser
-        /// <summary>Zod's laser draws one 16 px (2 m) white-cored green dash moving at 300 px/s (bullet_n00/01.png);
+        /// <summary>baseline laser draws one 16 px (2 m) white-cored green dash moving at 300 px/s (bullet_n00/01.png);
         /// GarisKomando fires a double tap of 1.7 m dashes per visible shot (Star Wars blaster rhythm), 0.085 s apart, at base speed.</summary>
         public const int LaserBoltsPerShot = 2;
         public const float LaserBoltGap = 0.085f, LaserBoltLength = 1.7f;

@@ -230,7 +230,7 @@ namespace GarisKomando.EditorTools
         /// <summary>The item 30 package's lines file (the TEXT ONLY lines), "" when it is not there.</summary>
         static string PackageLines()
         {
-            try { return File.ReadAllText(Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_3/solutions/item30_level_select_2x2/lines_item30.json"))); }
+            try { return File.ReadAllText(Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_3/solutions/item30_level_select_2x2/lines_item30.json"))); }
             catch (System.Exception) { return ""; }
         }
 

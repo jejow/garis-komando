@@ -1,4 +1,4 @@
-// 1.5 kit issue8_slow_chip_picture, part B (GitHub issue 8: "hover 5.4-8.4 ms a frame" in the Linux player's Perf
+// 1.5 kit issue8_slow_chip_picture, part B ("hover 5.4-8.4 ms a frame" in the Linux player's Perf
 // lines, an i7-8565U). The hover pick (View/PlayerInput.cs HoverAt) asks every building for its pick box on every frame, and a
 // the lowest point of every cell of a 24 x 24 grid over the model), each put through Camera.WorldToScreenPoint; the box = the smallest
 // and largest screen x and y of them. The 1.3 pre-cull (View/PlayerInput.HoverCull.cs) never skips a building, because the brackets,

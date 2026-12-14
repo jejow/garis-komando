@@ -10,7 +10,7 @@ namespace GarisKomando.EditorTools
     /// fracture cells per entity in Blender; our imported buildings have none, so each model's triangles are clustered into
     /// Voronoi cells around area-weighted surface seeds (panels and chunks of the real shell), every cell gets back faces so a
     /// tumbling panel never turns invisible, and the pieces are saved as Resources/GarisKomando/Fractures/F_&lt;building&gt;.prefab.
-    /// Also splits the imported medium tank's turret into its own TurretYaw node (turret tracking + classic Z turret toss).
+    /// Also splits the imported medium tank's turret into its own TurretYaw node (turret tracking + turret toss).
     /// </summary>
     public static class GarisKomandoFracture
     {

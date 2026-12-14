@@ -1,4 +1,4 @@
-// View only: reads the Sim (the Zod object's health and death), never writes it; no collider, no rule, no Sim file.
+// View only: reads the Sim (the baseline object's health and death), never writes it; no collider, no rule, no Sim file.
 using System.Collections;
 using System.Collections.Generic;
 using GarisKomando.Sim;
@@ -12,14 +12,14 @@ namespace GarisKomando
     /// positions from the approved SandbagsV2 kit (level 17's bags, atlas and material), built under each map_object14_x_y by
     /// Editor/OzL18SandbagNests.cs: a front wall toward the other side of the river and two side walls, open at the back. Before this kit they
     /// were a pale textured cube (L18S_ConcreteBlock, kit l18_street_r3) that read as a placeholder box with a face.
-    /// Stages like the rock pillars (RockPillar): "Intact" until the Zod object is at half health, then "Damaged" (the top bags knocked off:
+    /// Stages like the rock pillars (RockPillar): "Intact" until the baseline object is at half health, then "Damaged" (the top bags knocked off:
     /// two bags fly, sand puffs, the sandbag burst + pour sounds); when the Sim destroys it CombatView calls <see cref="SimDied"/> before its
     /// stone burst: "Rubble" (slumped bags and spilled sand), the thrown bags, sand and grit, the same sounds as the level 17 sandbag walls
     /// (SandbagBreakables). The tile is walkable after the death, so the thrown bags and later the rubble pop out like any debris there.
     /// </summary>
     public class OzSandbagNest : MonoBehaviour
     {
-        /// <summary>The Zod type these nests stand for (level 18 only has the component: Editor/OzL18SandbagNests.cs).</summary>
+        /// <summary>The baseline type these nests stand for (level 18 only has the component: Editor/OzL18SandbagNests.cs).</summary>
         public const string ZodType = "map_object14";
         public GameObject intact, damaged, rubble;
         [Tooltip("SB2_Bag_A / B / C (the bags the level 17 walls throw)")] public Mesh[] bagMeshes;
@@ -55,7 +55,7 @@ namespace GarisKomando
                 simId = FindSimId(g);
                 if (simId < 0)
                 {
-                    if (!warned) { warned = true; Debug.LogWarning("[Garis Komando] sandbag nest " + Name + ": no Zod object bound to it (ZGame.StaticViews): it never shows damage"); }
+                    if (!warned) { warned = true; Debug.LogWarning("[Garis Komando] sandbag nest " + Name + ": no simulation object bound to it (ZGame.StaticViews): it never shows damage"); }
                     nextPoll = Time.time + 5f;
                     return;
                 }
@@ -107,10 +107,10 @@ namespace GarisKomando
                 fx.Breakup(new Vector3(c.x, top - 0.1f, c.z), "stone", 0.8f, 5, 0.35f);
             }
             Sounds(c, false);
-            Debug.Log($"[Garis Komando] sandbag nest {Name}: Damaged (its Zod object #{simId} at half health or less)");
+            Debug.Log($"[Garis Komando] sandbag nest {Name}: Damaged (its simulation object #{simId} at half health or less)");
         }
 
-        /// <summary>The Sim destroyed the Zod object: Rubble, the bags fly away from the blast, sand and grit, the sounds; the rubble pops out later
+        /// <summary>The Sim destroyed the baseline object: Rubble, the bags fly away from the blast, sand and grit, the sounds; the rubble pops out later
         /// (the tile is walkable now).</summary>
         public void Break(Vector3 blast)
         {
@@ -138,7 +138,7 @@ namespace GarisKomando
                 fx.DemolitionDust(new Vector3(c.x, floor, c.z), len, 0.8f, 0.3f);
             }
             Sounds(c, true);
-            Debug.Log($"[Garis Komando] sandbag nest {Name}: Rubble (its Zod object #{simId} destroyed; was {(wasIntact ? "intact" : "damaged")}, {n} bags thrown)");
+            Debug.Log($"[Garis Komando] sandbag nest {Name}: Rubble (its simulation object #{simId} destroyed; was {(wasIntact ? "intact" : "damaged")}, {n} bags thrown)");
             if (rubble && isActiveAndEnabled) StartCoroutine(RubbleOut(Random.Range(7f, 9f)));
         }
 

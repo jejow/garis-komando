@@ -73,7 +73,7 @@ namespace GarisKomando
             if (!string.IsNullOrEmpty(Folder)) return Path.GetFullPath(Folder);
             try
             {
-                string staging = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging"));
+                string staging = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review"));
                 if (Directory.Exists(staging))
                 {
                     var ds = Directory.GetDirectories(staging, "v1_2*");

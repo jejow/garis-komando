@@ -17,7 +17,7 @@ namespace GarisKomando.EditorTools
     ///      E3 out of the cone it falls on the dragon's own line and still burns a robot there, never a jeep
     ///   F  no full-health robot of any type dies of one pass; a hurt one can: a fire death with no killer
     ///   G  nobody is pulled off a job: a squad walking under a pass, same place, orders and target tick by tick as without it; a robot in a real fight fires no shot at it
-    ///   H  Zod's rand: not one draw more or less
+    ///   H  baseline rand: not one draw more or less
     ///   I  kills over hash seeds: 1 robot never, 3 grunts about a coin flip, 6 mixed nearly always
     ///   J  walking: a Tough and a Pyro do not stop or fire, a grunt fires; a knocked-down robot does not
     ///   K  shuttle: bites only in the air, 18 % at most, no shots from the ground; a pass near another ship breaks off at 14 m; K2 to K5 the hated shuttle: its own chance,
@@ -294,7 +294,7 @@ namespace GarisKomando.EditorTools
                     int bad = 0; for (int i = 0; i < track[0].Count; i++) if (track[0][i] != track[1][i]) bad++;
                     V(bad == 0 && shotsB > 0, $"G a walking squad under a pass: {track[0].Count} ticks, {bad} differ from the run without it (place, orders, target); it fired {shotsB} shots on the way");
                     V(fightShots == 0, $"G a robot in a real fight fires no shot at the dragon: {fightShots}; its enemy's health stays the same tick by tick");
-                    V(rand[0].SequenceEqual(rand[1]), "H Zod's rand: the same stream after a pass as without it");
+                    V(rand[0].SequenceEqual(rand[1]), "H Classic's rand: the same stream after a pass as without it");
                 }
                 // ---- I
                 if (whole)

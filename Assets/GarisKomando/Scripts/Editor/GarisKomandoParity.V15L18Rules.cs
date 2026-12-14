@@ -12,7 +12,7 @@ namespace GarisKomando.EditorTools
     /// <summary>1.5 kit level18_rules: the parity rows DV197 (the two river stumps), DV198 (the Mammoth and the Bizon in level 18's start set),
     /// DV199 (the computer and the big tanks) and DV200 (the optional shuttle on level 18), each measured by its part of the counted check
     /// (OzV15L18RulesCount) on level 18's own map. Every row is level 18's or a big tank's: the other levels, the bot matches and the parity's other
-    /// probes are as before (the parity report's Zod rows and every other row's probe hold them off).</summary>
+    /// probes are as before (the parity report's the baseline rows and every other row's probe hold them off).</summary>
     public static partial class GarisKomandoParity
     {
         static void AddL18RulesDeviations(List<Deviation> list)
@@ -30,7 +30,7 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV197", change = "level 18: the two half-sunk skyscraper stumps (fixes_r5: moved to the map edge, view only; the row closes NO tile)",
                 zod = "the base level 18 has open shallow water in both pools (robots wade everywhere)",
-                gariskomando = "owner addition 51: the two stumps stand at the edge of the map (outer water by the west and east borders), 25 % smaller, as view-only scenery: the tile set is EMPTY (ZWorld.L18StumpTiles = {}), no tile is closed, the pools are open water as in Zod, every wade path as before the stumps; the switch stays (no effect)",
+                gariskomando = "owner addition 51: the two stumps stand at the edge of the map (outer water by the west and east borders), 25 % smaller, as view-only scenery: the tile set is EMPTY (ZWorld.L18StumpTiles = {}), no tile is closed, the pools are open water under Classic rules, every wade path as before the stumps; the switch stays (no effect)",
                 measured = a.cell, toggle = "ZWorld.L18StumpsDeviation (View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off); the view shows the stumps only while the rule has them (View/OzL18Rules.cs)",
                 status = a.pass ? DevActive : DevCheck,
             });
@@ -48,7 +48,7 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV199", change = "the computer and the big tanks: a computer's Mammoth or Bizon is sent only where it can drive now",
                 zod = "the base computer pairs a vehicle with a target by the regions of the map file (bridge tiles count as road, water closed): with the bridges down it sends a tank at targets it cannot reach and the tank stands at the bank; The base game has no big tank",
-                gariskomando = "for a computer's MAMMOTH or BIZON (only) the region test of its order round, its repair pick (DV137) and its end-game round (DV60) asks the pathing layer's exact reachability on the tank's own grid as it is now (the Bizon wades, bridges as they stand): a target counts when a spot it can stand on lies within 2 tiles of a flag / repair entrance, the fort's half size + 2, or its range of a unit; everything else of the computer stays Zod's (it takes empty big tanks as any empty vehicle, never builds one, the ram and the crush run by themselves)",
+                gariskomando = "for a computer's MAMMOTH or BIZON (only) the region test of its order round, its repair pick (DV137) and its end-game round (DV60) asks the pathing layer's exact reachability on the tank's own grid as it is now (the Bizon wades, bridges as they stand): a target counts when a spot it can stand on lies within 2 tiles of a flag / repair entrance, the fort's half size + 2, or its range of a unit; everything else of the computer stays Classic's (it takes empty big tanks as any empty vehicle, never builds one, the ram and the crush run by themselves)",
                 measured = c.cell, toggle = "ZWorld.BotBigTanksDeviation (View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off)",
                 status = c.pass ? DevActive : DevCheck,
             });

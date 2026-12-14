@@ -388,7 +388,7 @@ namespace GarisKomando.EditorTools
         }
 
         /// <summary>
-        /// Zod water tiles only, but the drawn river (water_v3 / water_v4 / water_corners_v1: carved terrain under the WAT_ plane) is
+        /// Baseline water tiles only, but the drawn river (water_v3 / water_v4 / water_corners_v1: carved terrain under the WAT_ plane) is
         /// up to ~2 m wider than those tiles at the bridge abutments, so props passed on "dry" bank tiles that are under water now.
         /// This probe asks the scene itself: temporary MeshColliders on every active WAT_* mesh; a point is wet when the water
         /// surface above it is higher than the highest other surface (temporary colliders on the drawn TER_* terrain meshes, plus
@@ -478,7 +478,7 @@ namespace GarisKomando.EditorTools
             foreach (var it in pf.items ?? new PItem[0])
             {
                 if (it == null || it.skip) continue;
-                if (it.walkable) { refused++; Debug.LogWarning("[Garis Komando] details v2: " + it.uid + " sits on a walkable Zod tile: not placed"); continue; }
+                if (it.walkable) { refused++; Debug.LogWarning("[Garis Komando] details v2: " + it.uid + " sits on a walkable map tile: not placed"); continue; }
                 var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabDir + "/DV2_" + it.id + ".prefab");
                 if (!prefab) { sb.Append(it.uid + ": prefab DV2_" + it.id + " missing; "); continue; }
                 var go = (GameObject)PrefabUtility.InstantiatePrefab(prefab, root.transform);

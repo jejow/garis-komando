@@ -3,7 +3,7 @@ using System.Collections.Generic;
 
 namespace GarisKomando.Sim
 {
-    /// <summary>Why a unit did not take its full Zod step this tick (set by <see cref="ZPathing.Gate"/>).</summary>
+    /// <summary>Why a unit did not take its full baseline step this tick (set by <see cref="ZPathing.Gate"/>).</summary>
     public enum ZPathWait { None, Queue, Sidestep, Held, Lane, Arrived, Bridge }
 
     /// <summary>Per-unit state of the GarisKomando pathing layer (<see cref="ZPathing"/>): the gate result of this tick, deferred
@@ -14,7 +14,7 @@ namespace GarisKomando.Sim
         public ZPathWait wait;
         public ZObject heldBy;                     // the unit (or lane occupant) this one is waiting for
         public int heldTicks; public double heldSince;
-        // deferred actions (run by ZPathing.PreProcess, before the waypoint switch, where Zod itself starts a waypoint)
+        // deferred actions (run by ZPathing.PreProcess, before the waypoint switch, where the baseline itself starts a waypoint)
         internal bool giveUp, arrive, reissue, reaim, hasRetarget, hasBackOff;
         /// <summary>A new order: drop every action queued for the previous one.</summary>
         internal void ClearPending() { giveUp = arrive = reissue = reaim = hasRetarget = hasBackOff = false; level = carryLevel = 0; blockRepaths = 0; }
@@ -72,13 +72,13 @@ namespace GarisKomando.Sim
         public ZPathState PathState => PS;
         public ZPathWait PathWait => PS.wait;
         /// <summary>True while the pathing layer holds the unit (queue, lane, crowd) for 5+ ticks: the view shows it standing,
-        /// not walking in place (Dx/Dy keep Zod's heading).</summary>
-        public bool PathHeld => PS.heldTicks >= 5 && World?.Pathing != null && World.Pathing.Enabled;   // (layer switched off: Zod's own IsMoving)
+        /// not walking in place (Dx/Dy keep the baseline's heading).</summary>
+        public bool PathHeld => PS.heldTicks >= 5 && World?.Pathing != null && World.Pathing.Enabled;   // (layer switched off: the baseline's own IsMoving)
         /// <summary>Auto-behaviours (agro, attack-move, idle auto-grab) skip a target this unit recently failed to reach.</summary>
         public bool PathUnreachable(ZObject o) => o != null && World?.Pathing != null && World.Pathing.Enabled && PS.IsUnreachable(o.Id, World.Time);
 
         internal WpMode PathMode => Waypoints.Count > 0 ? Waypoints[0].mode : WpMode.None;
-        /// <summary>Zod's scripted, unblockable building moves (crane / repair / fort: drive in, drive out).</summary>
+        /// <summary>the baseline's scripted, unblockable building moves (crane / repair / fort: drive in, drive out).</summary>
         internal bool PathInBuildingStage => Waypoints.Count > 0 && (cur.stage == Stage.EnterBuilding || cur.stage == Stage.ExitBuilding || cur.stage == Stage.Repairing || cur.stage == Stage.RepairLeave) &&
             (Waypoints[0].mode == WpMode.CraneRepair || Waypoints[0].mode == WpMode.UnitRepair || Waypoints[0].mode == WpMode.EnterFort);
         internal bool PathWaitingForRepair => Waypoints.Count > 0 && Waypoints[0].mode == WpMode.UnitRepair && cur.stage == Stage.Wait;
@@ -99,15 +99,15 @@ namespace GarisKomando.Sim
             return d;
         }
 
-        /// <summary>Restart Waypoints[0] next tick exactly like a new Zod waypoint (SetTarget + Find_Path from here).</summary>
+        /// <summary>Restart Waypoints[0] next tick exactly like a new the baseline waypoint (SetTarget + Find_Path from here).</summary>
         internal void PathReissue() => lastWp = ZWaypoint.Cleared;
         internal void PathKillWP() { if (Waypoints.Count > 0) KillWP(); }
-        /// <summary>Re-aim the current straight segment from where the unit stands (after a sidestep or a push), so Zod's
+        /// <summary>Re-aim the current straight segment from where the unit stands (after a sidestep or a push), so the baseline's
         /// ReachedTarget overshoot test never snaps it back across the offset.</summary>
         internal void PathReaim() { if (Waypoints.Count > 0 && IsMoving) { SetTarget(cur.x, cur.y); SetVelocity(); } }
         internal void PathSetCurTarget(int x, int y) => SetTarget(x, y);
         /// <summary>Walk to (x, y) first (the centre of the unit's own footprint tile), then carry on with the current path:
-        /// Zod's A* points are tile centres and assume the unit starts on one; off-centre it can clip a corner.</summary>
+        /// the baseline's A* points are tile centres and assume the unit starts on one; off-centre it can clip a corner.</summary>
         internal void PathRecenter(int x, int y)
         {
             cur.pfPoints ??= new List<(int x, int y)>();
@@ -125,7 +125,7 @@ namespace GarisKomando.Sim
         /// <summary>Stop and wait for the deferred give-up (the waypoint handlers return on !gotPfResponse).</summary>
         internal void PathHoldForGiveUp() { StopMove(); cur.gotPfResponse = false; cur.pathFindingId = 0; }
 
-        /// <summary>Move the unit by a small offset (separation push / rescue slide), keeping Zod's sub-pixel carry.</summary>
+        /// <summary>Move the unit by a small offset (separation push / rescue slide), keeping the baseline's sub-pixel carry.</summary>
         internal bool PathNudge(double dx, double dy, bool ignoreWalls = false)
         {
             double nx = LocX + XOver + dx, ny = LocY + YOver + dy;

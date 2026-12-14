@@ -8,7 +8,7 @@ using Debug = UnityEngine.Debug;
 namespace GarisKomando
 {
     /// <summary>
-    /// radar of the player's side (a radar building of his team, not a ruin) opens a circle of 48 m round its centre, like Zod's scan circle.
+    /// radar of the player's side (a radar building of his team, not a ruin) opens a circle of 48 m round its centre, like baseline scan circle.
     /// It grows from the radar's own building sight (<see cref="SightPx"/>, 20 m, which the stamp round opens with the zone's flag and
     /// buildings: the game's normal reveal of a capture) to 48 m over 2.5 s of real time with smootherstep easing, stamped every frame with a
     /// fractional radius; the per-cell reveal (<see cref="RevealSeconds"/>) still softens behind the edge. Where the open ground round the
@@ -49,11 +49,11 @@ namespace GarisKomando
         public static void RadarCostReset() { RadarMsLast = RadarMsMax = 0.0; RadarFrames = 0; }
         /// <summary>Checks: the fog's clock (<see cref="FogStep"/>) summed over the frames RadarStep ran, and those frames.</summary>
         public static double FogClockSeconds; public static int FogClockFrames;
-        /// <summary>Checks: a radar's circle radius now (Zod px); -1 = none (not ours, a ruin, the fog off).</summary>
+        /// <summary>Checks: a radar's circle radius now (baseline px); -1 = none (not ours, a ruin, the fog off).</summary>
         public static float RadarRadiusPx(int id) => I && I.mask != null ? I.radar.RadiusOf(id) : -1f;
         /// <summary>Checks: the seconds a radar's circle has grown; -1 = none.</summary>
         public static float RadarAge(int id) => I && I.mask != null ? I.radar.AgeOf(id) : -1f;
-        /// <summary>Checks: the radius a radar's circle began from, and the open ground's edge measured then (Zod px); -1 = none.</summary>
+        /// <summary>Checks: the radius a radar's circle began from, and the open ground's edge measured then (baseline px); -1 = none.</summary>
         public static float RadarFromPx(int id) => I && I.mask != null ? I.radar.FromOf(id) : -1f;
         public static float RadarEdgePx(int id) => I && I.mask != null ? I.radar.EdgeOf(id) : -1f;
         /// <summary>Checks: radar circles growing now.</summary>

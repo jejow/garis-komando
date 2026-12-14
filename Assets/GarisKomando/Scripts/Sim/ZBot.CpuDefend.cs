@@ -20,7 +20,7 @@ namespace GarisKomando.Sim
     /// (DV107) are finishers: never counted, never turned. Grenade crates, empty vehicles and guns, repairs and crane jobs: never counted.</item>
     /// <item>ONE IN FOUR. The counted orders are taken in blocks of <see cref="ZWorld.CpuDefendEvery"/> (4); in each block one order is the
     /// defend one, its place in the block drawn from a hash of the game tick of the block's first order, the team and the block's number
-    /// (the game's own tick, never a random stream of the game: Zod's draws stay untouched, every peer and a replay draw the same). When
+    /// (the game's own tick, never a random stream of the game: the baseline's draws stay untouched, every peer and a replay draw the same). When
     /// the drawn order cannot become a defend order (the unit cannot stand guard: an unarmed unit, the Electrobot, a shuttle, a strike
     /// group member, a unit released from guard duty less than <see cref="ZWorld.CpuDefendRestSec"/> ago; or there is no frontier flag
     /// with a free spot it reaches; or it is the order a guard gets as it is released), it stays the engine's order and the defend turn

@@ -18,7 +18,7 @@ namespace GarisKomando
     ///  F1 the faction screen opens; EvilZod's DOSSIER card first (the first card made on this opening): every row as the owner's mock-up:
     ///     a row wider than its box on two lines broken after its label ("Tendencies:" / "World Hostile Takeover"), the others on one line;
     ///     the two-line rows taller than the one-line rows; the rows clear of the stamp. Picture and close-up.
-    ///  F2 Zod's card: the same (his rows 2 and 5 on two lines). Picture and close-up.
+    ///  F2 baseline card: the same (his rows 2 and 5 on two lines). Picture and close-up.
     ///  H  the VS sign's halo: drawn with the poster shader's halo mode on its own material, told the screen's colour behind the VS; pictures
     ///     at the pulse's low, middle and high (tools/vs_halo_model.py --pics measures them against the preview's mix).
     ///  F3 a new opening, Zod's card first, then EvilZod's: the same rows. F4 1366 x 768: the same rows, pictures.
@@ -44,7 +44,7 @@ namespace GarisKomando
             var d = new DirectoryInfo(Application.dataPath);
             for (int i = 0; i < 8 && d != null; i++, d = d.Parent)
             {
-                var staging = Path.Combine(d.FullName, "work", "staging");
+                var staging = Path.Combine(d.FullName, "Captures", "Review");
                 if (!Directory.Exists(staging)) continue;
                 foreach (var stage in Directory.GetDirectories(staging))
                 {
@@ -267,16 +267,16 @@ namespace GarisKomando
             var m = Menu();
             if (!m || !m.ProofDeckReady) { Finish(); yield break; }
             yield return Card(m, 1, "F1 EvilZod's card (the first card made on this opening)", "evilzod_card");
-            yield return Card(m, 0, "F2 Zod's card", "zod_card");
+            yield return Card(m, 0, "F2 Classic's card", "zod_card");
             yield return Halo(m);
             m.ProofMain(); yield return Real(1.2f);
             yield return Open("F3");
-            yield return Card(m, 0, "F3 a new opening: Zod's card first", null);
+            yield return Card(m, 0, "F3 a new opening: Classic's card first", null);
             yield return Card(m, 1, "F3 then EvilZod's card", null);
             yield return SetSize(1366, 768);
             yield return Away(m); yield return Real(0.6f);
             yield return Card(m, 1, "F4 1366 x 768: EvilZod's card", "evilzod_card");
-            yield return Card(m, 0, "F4 1366 x 768: Zod's card", "zod_card");
+            yield return Card(m, 0, "F4 1366 x 768: Classic's card", "zod_card");
             yield return Away(m);
             yield return Shot("faction_halo");
             yield return SetSize(1920, 1080);

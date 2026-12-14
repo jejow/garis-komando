@@ -17,7 +17,7 @@ namespace GarisKomando
     /// <item>THE STUB: the mech's own forearm parts are hidden for good (every renderer under MechGunRecoil, kept hidden every frame; their
     /// colliders off); the upper arm and the elbow stay. The hidden nodes stay in place, so everything that reads them (the aim, the muzzles,
     /// the rocket kick) works as before; the rocket pods are elsewhere on the body and stay. A view made later for a mech that lost its gun
-    /// before (a model reload, Zod's repair swap's fresh vehicle) only hides it: nothing falls twice.</item>
+    /// before (a model reload, baseline repair swap's fresh vehicle) only hides it: nothing falls twice.</item>
     /// </list>
     /// View only: the sim decides the loss; nothing here changes a rule. The random spin of the piece is cosmetic. Switch:
     /// <see cref="Enabled"/> (off = the gun stays drawn but never fires).

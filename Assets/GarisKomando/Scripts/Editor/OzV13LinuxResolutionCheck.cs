@@ -8,7 +8,7 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// 1.3 item 37 (GitHub issue 2): counted check of the RESOLUTION row's Linux rule (View/OzSettings.cs, LinuxRow). Editor only,
+    /// 1.3 item 37: counted check of the RESOLUTION row's Linux rule (View/OzSettings.cs, LinuxRow). Editor only,
     /// no Play needed: menu GarisKomando/V1.3/Linux Resolution Row Check (no Play), or GarisKomando.EditorTools.OzV13LinuxResolutionCheck.Run().
     /// It puts a stand-in Linux display into OzSettings.LinuxTest (the game never sets it), and after every step it moves the
     /// stand-in's reported size to the mode the Linux player would switch the screen to (the smallest mode at least as large as
@@ -65,7 +65,7 @@ namespace GarisKomando.EditorTools
             if (bad == 0) Debug.Log(sum); else Debug.LogError(sum);
             try
             {
-                string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_3/solutions/item37_linux_resolution_row/proof"));
+                string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_3/solutions/item37_linux_resolution_row/proof"));
                 Directory.CreateDirectory(dir);
                 File.WriteAllText(Path.Combine(dir, "editor_check.txt"), sum + "\n" + lines);
             }

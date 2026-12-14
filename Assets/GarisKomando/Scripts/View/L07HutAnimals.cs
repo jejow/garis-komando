@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 namespace GarisKomando
 {
     /// <summary>
-    /// Level 7: the animals of the stone huts (Zod simulation on the volcanic planet a raptor, a mini raptor, a pig dino or a yellow
+    /// Level 7: the animals of the stone huts (baseline simulation on the volcanic planet a raptor, a mini raptor, a pig dino or a yellow
     /// worm; they come out of a hut, walk and look round near it and go home again). The ways are the jungle's hares (JungleHutAnimals),
     /// the models are posed by time as level 16's animals (L16AnimalKit.Rig):
     /// <list type="bullet">

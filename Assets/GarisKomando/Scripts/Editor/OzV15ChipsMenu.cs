@@ -8,7 +8,7 @@ namespace GarisKomando.EditorTools
     /// check View/OzChipsCheck.cs and its last report. Pictures and report: the kit's proof/play folder.</summary>
     public static class OzV15ChipsMenu
     {
-        static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/kits/chips_white/proof/play"));
+        static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_5/kits/chips_white/proof/play"));
 
         [MenuItem("Garis Komando/V1.5/Chips: Play Check (a level playing)")]
         static void Run()

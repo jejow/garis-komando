@@ -201,7 +201,7 @@ namespace GarisKomando
             return true;
         }
 
-        /// <summary>The share of the rules' work window that is over (DV206: CraneWorkFrom .. CraneWorkUntil); Zod's drive in and out: 15 s.</summary>
+        /// <summary>The share of the rules' work window that is over (DV206: CraneWorkFrom .. CraneWorkUntil); baseline drive in and out: 15 s.</summary>
         float Progress(Job j)
         {
             var W = game != null ? game.World : null; var c = j.crane;

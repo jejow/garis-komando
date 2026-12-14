@@ -232,7 +232,7 @@ namespace GarisKomando.EditorTools
 
         static readonly ModelDef[] Models =
         {
-            // buildings (Zod footprints, tiles * 2 m): fort 10x12, factories 4x5, repair 5x4, radar 4x3
+            // buildings (baseline footprints, tiles * 2 m): fort 10x12, factories 4x5, repair 5x4, radar 4x3
             new ModelDef { key = "fort", path = "Models/Gen/m01_fort.glb", footprint = new Vector2(20, 24), gen = true },
             new ModelDef { key = "robot_factory", path = "Models/Gen/m02_robot_factory.glb", footprint = new Vector2(8, 10), gen = true },
             new ModelDef { key = "vehicle_factory", path = "Models/Gen/m03_vehicle_factory.glb", footprint = new Vector2(8, 10), gen = true },
@@ -435,7 +435,7 @@ namespace GarisKomando.EditorTools
                 }).ToArray();
         }
 
-        /// <summary>Zod city "rock" = dark concrete block (not a PRP_ root in props_vicecity, so rebuilt here like in Blender).</summary>
+        /// <summary>Baseline city "rock" = dark concrete block (not a PRP_ root in props_vicecity, so rebuilt here like in Blender).</summary>
         static void BuildCityBlock()
         {
             var root = new GameObject("Z_city_block");
@@ -734,8 +734,8 @@ namespace GarisKomando.EditorTools
             rts.mapSizeMeters = new Vector2(map.width * 2, map.height * 2);
             var redFort = map.objects.FirstOrDefault(o => o.owner == "red" && o.kind.StartsWith("building:fort"));
             if (redFort != null) rts.focus = new Vector3(redFort.x * 2 + 10, 0, -(redFort.y * 2 + 16));
-            rts.height = 70f;   // parity P3: start over the red base at Zod's 800x600 framing (43.6 of 43.75 tiles across); RtsCamera keeps the frame inside the map edge
-            // Zod simulation + Z controls (plan/04: sim in pixel space, views bound by name, player RED)
+            rts.height = 70f;   // parity P3: start over the red base at the baseline 800x600 framing (43.6 of 43.75 tiles across); RtsCamera keeps the frame inside the map edge
+            // Baseline simulation + Z controls (plan/04: sim in pixel space, views bound by name, player RED)
             var zgo = new GameObject("ZGame");
             var zgame = zgo.AddComponent<ZGame>(); zgame.level = lv; zgame.player = Team.Red;
             zgame.unitPrefabs = new[] { "robot", "tough", "jeep", "light", "medium", "heavy", "apc", "missile_launcher", "crane", "gatling", "gun", "howitzer", "missile_cannon", "grenades",
@@ -747,7 +747,7 @@ namespace GarisKomando.EditorTools
                                 .Select(Pf).Where(g => g).ToArray();
             var zin = zgo.AddComponent<PlayerInput>(); zin.game = zgame; zin.cam = rts;
             var zov = zgo.AddComponent<SelectionOverlay>(); zov.input = zin; zov.overlayMaterial = OverlayMat();
-            // Zod objects from the map, owner colours (player RED, CPU BLUE, neutral GREY)
+            // Baseline objects from the map, owner colours (player RED, CPU BLUE, neutral GREY)
             Physics.SyncTransforms();
             var zroot = new GameObject("ZodObjects").transform;
             Forts = map.objects.Where(f => f.kind.StartsWith("building:fort")).ToList();
@@ -833,7 +833,7 @@ namespace GarisKomando.EditorTools
                 else if (type == "flag") key = "flag";
                 else if (type == "grenades") key = "grenades";
                 else if (type == "hut") key = "hut";
-                // rocks sit square-on in their tile (+-8 deg jitter): a freely rotated 2.2 m rock overlaps its neighbours in Zod's rock rows
+                // rocks sit square-on in their tile (+-8 deg jitter): a freely rotated 2.2 m rock overlaps its neighbours in the baseline rock rows
                 else if (type == "rock") { key = city ? "city_block" : "rock_desert_" + rng.Next(4); yaw = rng.Next(4) * 90; }
                 else if (type.StartsWith("map_object"))
                 {
@@ -847,7 +847,7 @@ namespace GarisKomando.EditorTools
             }
             var prefab = key != null ? Pf(key) : null;
             if (!prefab) { if (key != null) Debug.LogWarning("no prefab " + key); return 0; }
-            // Zod anchor = top-left tile; rocks block only their bottom tile (1x3 sprite)
+            // Baseline anchor = top-left tile; rocks block only their bottom tile (1x3 sprite)
             int ty = type == "rock" ? o.y + 2 : o.y;
             var center = new Vector3(o.x * 2 + w, 0, -(ty * 2 + h));
             bool onFort = cat == "cannon" && IsOnFort(o);
@@ -866,7 +866,7 @@ namespace GarisKomando.EditorTools
                     var b0 = WorldBounds(go);
                     if (type == "rock")
                     {
-                        // Zod rocks fill their tile: stretch both axes to 1.95 m (world-aligned, yaw is a multiple of 90) and stand taller
+                        // Baseline rocks fill their tile: stretch both axes to 1.95 m (world-aligned, yaw is a multiple of 90) and stand taller
                         var ls = go.transform.localScale; bool swap = Mathf.Abs(Mathf.Sin(yaw * Mathf.Deg2Rad)) > 0.5f;
                         float target = 1.75f * (0.9f + 0.1f * (float)rng.NextDouble());   // gaps between neighbours (critic #4)
                         float kx = target / b0.size.x, kz = target / b0.size.z;
@@ -900,8 +900,8 @@ namespace GarisKomando.EditorTools
         }
 
         /// <summary>
-        /// Zod's 4 fort turret spots (local tiles (1,0) (7,0) (1,3) (7,3)) -> the 4 tower tops of the imported fort, one each:
-        /// column 1 = west, 7 = east; row 0 = north towers, row 3 = south towers (visual placement; gameplay keeps the Zod spot).
+        /// baseline 4 fort turret spots (local tiles (1,0) (7,0) (1,3) (7,3)) -> the 4 tower tops of the imported fort, one each:
+        /// column 1 = west, 7 = east; row 0 = north towers, row 3 = south towers (visual placement; gameplay keeps the baseline spot).
         /// Tower tops are found by raycasting the fort mesh (temporary colliders), per quadrant, away from the central turret.
         /// </summary>
         static float FortRoofY(GameObject cannon, Transform parent, ZObj o)
@@ -1103,7 +1103,7 @@ namespace GarisKomando.EditorTools
                                        .Any(t => { var bb = WorldBounds(t.gameObject); bb.Expand(5.0f); return bb.Intersects(db); });   // Expand adds to the SIZE: 2.5 m per side (abutment cells)
                 if (nearBridge || objs.Any(o => o.b.Intersects(db))) { d.gameObject.SetActive(false); decRemoved++; }
             }
-            // 3) small Zod items (rocks, huts, crates, decorations, flags) and cannons vs big objects: nudge + shrink
+            // 3) small baseline items (rocks, huts, crates, decorations, flags) and cannons vs big objects: nudge + shrink
             bool IsItem(Transform t) => t.name.StartsWith("rock_") || t.name.StartsWith("map_object") || t.name.StartsWith("hut_") || t.name.StartsWith("grenades_") || t.name.StartsWith("flag_");
             bool IsBig(Transform t) => t.name.StartsWith("bridge_") || t.name.StartsWith("fort_") || t.name.Contains("factory") || t.name.StartsWith("radar_") || t.name.StartsWith("repair_");
             int nudged = 0, stillOverlap = 0;
@@ -1138,7 +1138,7 @@ namespace GarisKomando.EditorTools
         }
 
         static List<ZObj> Forts = new List<ZObj>();
-        // Zod fort turret spots (2x2 cannon top-left, local tiles): (1,0) (1,3) (7,0) (7,3)
+        // Baseline fort turret spots (2x2 cannon top-left, local tiles): (1,0) (1,3) (7,0) (7,3)
         static bool IsOnFort(ZObj o) => Forts.Any(f =>
             (o.x - f.x == 1 || o.x - f.x == 7) && (o.y - f.y == 0 || o.y - f.y == 3));
 

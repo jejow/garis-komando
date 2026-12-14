@@ -7,7 +7,7 @@ namespace GarisKomando.EditorTools
 {
     /// <summary>
     /// Sim/ZObject.FortTurretRof.cs). Measured headless on a plain map (Editor/OzV15FortTurretRofCount.cs Quick); the whole check: menu
-    /// GarisKomando/V1.5/Fort Turret Reload: Count (headless, DV177). The parity's Zod rows and the block's other probes run with the switch held off
+    /// GarisKomando/V1.5/Fort Turret Reload: Count (headless, DV177). The parity's the baseline rows and the block's other probes run with the switch held off
     /// (ZWorld.FortTurretRofOff).</summary>
     public static partial class GarisKomandoParity
     {
@@ -28,9 +28,9 @@ namespace GarisKomando.EditorTools
                 gariskomando = $"a missile cannon on one of a fort's four tower spots (not ejectable: the map's own, one placed from the fort's store, DV73's door-tower gun on HARD / MAYHEM) "
                         + $"waits {ZObject.FortTurretReloadFactor} x attack_speed between shots: 1.124 -> 2.248 s, every 225 ticks instead of 113 on the 10 ms clock; its first shot, damage, "
                         + "blast, range (DV162's high ground included), rocket speed and health stay as they are. Ground missile cannons, the Mobile Missile vehicle and the fort's other "
-                        + "tower guns are untouched. One hook after Zod's reload line and its two no-shot exits (only a shot that leaves waits twice); the row's attack_speed is not changed. Deterministic: one more addition of the unit's own reload",
+                        + "tower guns are untouched. One hook after Classic's reload line and its two no-shot exits (only a shot that leaves waits twice); the row's attack_speed is not changed. Deterministic: one more addition of the unit's own reload",
                 measured = measured,
-                toggle = "ZWorld.FortTurretRofDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off: Zod's reload)",
+                toggle = "ZWorld.FortTurretRofDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off: Classic's reload)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

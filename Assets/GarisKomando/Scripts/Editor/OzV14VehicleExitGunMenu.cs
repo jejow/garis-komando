@@ -5,7 +5,7 @@ namespace GarisKomando.EditorTools
     /// the kit's proof/play. The headless DV176 count: GarisKomando/V1.4/Vehicle Exit Gun: Emptied Targets Count (headless, DV176).</summary>
     public static class OzV14VehicleExitGunMenu
     {
-        public static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_4/kits/vehicle_exit_gun/proof/play"));
+        public static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_4/kits/vehicle_exit_gun/proof/play"));
 
         [UnityEditor.MenuItem("Garis Komando/V1.4/Vehicle Exit Gun: Play Check (a level playing)")]
         static void Play()

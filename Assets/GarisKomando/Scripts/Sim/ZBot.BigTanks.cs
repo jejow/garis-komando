@@ -5,13 +5,13 @@ namespace GarisKomando.Sim
     /// <summary>
     /// GarisKomando 1.5 deviation DV199 "the computer and the big tanks" (kit level18_rules, owner addition 5
     /// Level 18 is the first level with a MAMMOTH and a BIZON in its start set (DV198, Sim/ZWorld.L18Rules.cs).
-    /// <para>What the computer already does with them (measured, kit proof/bot_rows_L18.txt): Zod's computer (Sim/ZBot.cs) is type-blind. It
+    /// <para>What the computer already does with them (measured, kit proof/bot_rows_L18.txt): the baseline's computer (Sim/ZBot.cs) is type-blind. It
     /// orders every idle vehicle it owns at the targets of its round (flags, the enemy fort, enemy units when it goes all out), sends its most
     /// valuable damaged vehicle to repair (DV137 ranks the big tanks first), sends robot squads into every EMPTY vehicle it sees
     /// (ZObject.CanBeEntered: a neutral vehicle, the two big tanks too), and the big tanks' own rules run by themselves for whoever drives them
     /// (the Mammoth's ram DV182 and its fight while it rams DV196, the Bizon's crush DV183 and its straight course DV181, the Bizon's wading
     /// DV192): no order is needed for them. The build lists hold neither (Sim/ZBuildLists.cs), so the computer never builds one.</para>
-    /// <para>What it got WRONG: the computer decides "reachable" from Zod's regions of its own map (ZBot.InSameRegion: the tile classes at map
+    /// <para>What it got WRONG: the computer decides "reachable" from the baseline's regions of its own map (ZBot.InSameRegion: the tile classes at map
     /// load). On level 18 the bridge tiles count as road there, so with every bridge but one down the computer still sends a big tank at a
     /// target it cannot drive to now (a flag, the fort, its repair station across the river); the path finder then gives the bare end point
     /// and the tank drives into the bank and stands (the measured case: a Mammoth across the river sent home to repair stood 11 s, then
@@ -21,8 +21,8 @@ namespace GarisKomando.Sim
     /// is NOW (ZReach on ZWorld.GridKindOf: the Mammoth the heavy tanks' grid, the Bizon its amphibious one; bridges as they stand, rocks as they
     /// are): a target is taken when a spot the tank can stand on in its own component lies within <see cref="BigTankReachTiles"/> of the
     /// target's point (a flag, a box, a repair entrance: 2 tiles; a fort: its half size + 2; a unit to attack: the tank's range). Every other
-    /// unit, and every other step of the computer (the mutual-nearest pick, the wave share, the order delay, the target kinds), stays Zod's.
-    /// A tank standing off the graph (inside a building exit) falls back to Zod's region test.</para>
+    /// unit, and every other step of the computer (the mutual-nearest pick, the wave share, the order delay, the target kinds), stays the baseline's.
+    /// A tank standing off the graph (inside a building exit) falls back to the baseline's region test.</para>
     /// <para>And its repair trip (DV137) can no longer hold it for minutes: a computer's big tank that stands still on its way to the bay for
     /// <see cref="BigTankTripStallSec"/> s (no queue of the movement layer, no stun, no fight; measured: a crane healed before it stood on the
     /// bay's doorstep and the Mammoth waited 7 minutes) is sent back by the computer's own command and is the planner's again
@@ -39,7 +39,7 @@ namespace GarisKomando.Sim
         /// <summary>DV199: this unit is a big tank the row applies to.</summary>
         public static bool BotBigTank(ZObject u) => ZWorld.BotBigTanksDeviation && u != null && u.Kind == ZKind.Vehicle && ZBigTanks.Is(u.Type);
 
-        /// <summary>DV199 statistics (checks): pairs the live test refused that Zod's regions allowed, and pairs it allowed that they refused.</summary>
+        /// <summary>DV199 statistics (checks): pairs the live test refused that the baseline's regions allowed, and pairs it allowed that they refused.</summary>
         public int BigTankPairsDropped { get; private set; }
         public int BigTankPairsAdded { get; private set; }
 
@@ -103,7 +103,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>A spot the big tank can stand on in its own reachability component (its own grid kind, the grids as they are now) lies within
-        /// `tiles` of (x, y). No pathing layer, or the tank stands off the graph: Zod's answer.</summary>
+        /// `tiles` of (x, y). No pathing layer, or the tank stands off the graph: the baseline's answer.</summary>
         bool BigTankReaches(ZObject u, int x, int y, int tiles, bool zod)
         {
             var reach = W.Pathing?.Reach;
@@ -119,7 +119,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV199 switch (off = Zod's computer: a big tank's targets by Zod's regions of the map file).</summary>
+        /// <summary>DV199 switch (off = the baseline's computer: a big tank's targets by the baseline's regions of the map file).</summary>
         public static bool BotBigTanksDeviation = false;
 
         /// <summary>The checks and the parity report: DV199 held off until disposed.</summary>

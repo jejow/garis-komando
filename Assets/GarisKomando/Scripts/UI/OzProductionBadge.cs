@@ -7,17 +7,17 @@ using UnityEngine.UI;
 namespace GarisKomando
 {
     /// <summary>
-    /// Zod's building timer (/ 320-340) and Zod's level numeral
+    /// baseline building timer (/ 320-340) and baseline level numeral
     /// (level_img) as ONE object, the design panel's "dog tag": a raised medallion whose rim IS
     /// the progress ring, the unit's own production-card art cut into its face, fused to a chamfered gunmetal plate with two rows: the
     /// time in a recessed glass well (the mission clock's), and under it "TECH [n]", the production window's word with the level
     /// numeral in a socket (n = BuildLevel + 1 = the window's lit TECH pips). A cue flag on the plate's top edge says PAUSED / PLACE
-    /// while the time keeps running (Zod shows the time whenever the building is not in SELECT).
+    /// while the time keeps running (baseline shows the time whenever the building is not in SELECT).
     /// One silhouette, one keyline, one bevel, one shadow; the kit's live tab on the top edge; the owner stripe at the plate's end;
     /// a pointer notch at the building. Factories without a badge (neutral, idle enemy, destroyed) keep their level as a small
-    /// "TECH [n]" tag (OzLevelTag), as Zod draws level_img on every factory.
+    /// "TECH [n]" tag (OzLevelTag), as the baseline draws level_img on every factory.
     ///
-    /// Art: Resources/GarisKomando/ProductionBadge/x1..x4 (tools/bake_badge.py, from the Tag* numbers in OzLayout), one tier per texture
+    /// Art: Resources/GarisKomando/ProductionBadge/x1..x4 (sized by OzLayout), one tier per texture
     /// px per canvas u; the badge takes the smallest tier at or above its on-screen scale, so sprites are 1:1 at 1920x1080 UI 100 %
     /// and at 2560x1600 UI 135 % and never magnified. Positions are whole u from the medallion centre (whole pixels at k 1 and 2).
     /// Everything here is view-only: it reads the Sim (ZObject production fields, the Sim's UnitBuilt / CannonStored events), never
@@ -437,9 +437,9 @@ namespace GarisKomando
         }
     }
 
-    /// <summary>A factory's level without a badge: Zod draws level_img on every robot and vehicle factory whatever its owner or state,
+    /// <summary>A factory's level without a badge: baseline draws level_img on every robot and vehicle factory whatever its owner or state,
     /// so a neutral factory you might capture, an idle enemy factory and a ruin keep their
-    /// level as a small "TECH [n]" tag with a pointer (at the overview: the socket only). Forts carry none (Zod draws no level on
+    /// level as a small "TECH [n]" tag with a pointer (at the overview: the socket only). Forts carry none (baseline draws no level on
     /// forts; a producing fort shows it on its badge).</summary>
     public sealed class OzLevelTag
     {
@@ -564,7 +564,7 @@ namespace GarisKomando
                 if (built)
                 {
                     if (own) { readyAt = now; readyFace = OzBadgeArt.FaceFor(builtType ?? lastUnit, b.Owner); }
-                    else ghostAt = now;                                                            // enemy: no READY (Zod tells you nothing), the ring just restarts
+                    else ghostAt = now;                                                            // enemy: no READY (baseline tells you nothing), the ring just restarts
                 }
             }
             else if (init)
@@ -627,7 +627,7 @@ namespace GarisKomando
             else { v.face = face; v.faceNext = null; v.scan = -1f; }
             v.faceAlpha = 1f;
 
-            // ---- time left (Zod shows it whenever the building is not in SELECT, paused or not): the string only changes with the second
+            // ---- time left (baseline shows it whenever the building is not in SELECT, paused or not): the string only changes with the second
             int secs = producing ? Mathf.CeilToInt((float)System.Math.Max(0, b.ProductionTimeLeft)) : -1;
             if (secs != shownSecs) { shownSecs = secs; digits = secs >= 0 ? OzText.Tab(UnitInfo.Mmss(secs)) : ""; }
 

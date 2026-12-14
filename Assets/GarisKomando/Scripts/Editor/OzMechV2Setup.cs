@@ -17,7 +17,7 @@ namespace GarisKomando.EditorTools
     ///    v2's soles touch the ground there; v1's offset would float them 3.5 cm and shift them 12 cm), the GLB's node tree with v1's names, the
     ///    TeamLit materials mech_v2_body / _limbs and the orange side lamps' mech_v2_lamp, v1's renderer settings; then its wreck fragments
     ///    (files mechv2_* beside v1's medium_*: v1's are never touched): the game's own cut of the three largest leg parts (the upper body flies
-    ///    whole at the death, the Zod turret toss), then the clipped bake. v1 stays as it is.
+    ///    whole at the death, the baseline turret toss), then the clipped bake. v1 stays as it is.
     ///  2 Parity check (counted, edit mode): v1's skeleton and renderer names with v1's parents, identity rests, MechWalk on the model, the
     ///    soles on the ground, the cannon and pod muzzles, the hatch, the ladder, materials, wreck, footprint, lamp / blinker data, pictures,
     ///    the switch and the testing panel's tiles.
@@ -33,7 +33,7 @@ namespace GarisKomando.EditorTools
         public const string FragKey = "mechv2";
         const string M = "Garis Komando/Mech v2/";
         const string L02 = "Assets/GarisKomando/Scenes/L02_Desert.unity", L17 = "Assets/GarisKomando/Scenes/L17_CarPark.unity";
-        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_2_20261022/v2_units/mech/proof"));
+        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_2_20261022/v2_units/mech/proof"));
         static OzUnitModels U => OzMech.Models;
         /// <summary>The joints v1's code turns or reads by name (MechWalk, UnitAim, MechRockets, BoardingView, RoundHatch, UnitView): identity rests.</summary>
         static readonly string[] Joints = { "MechPelvis", "MechHip_L", "MechHip_R", "MechKnee_L", "MechKnee_R", "MechAnkle_L", "MechAnkle_R", "MechWaistYaw",

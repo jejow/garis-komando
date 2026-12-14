@@ -1,4 +1,4 @@
-// version 1.2, item 62: the no-way answer of a weak unit sent at a far stronger one, as in Zod, heard again
+// version 1.2, item 62: the no-way answer of a weak unit sent at a far stronger one, under Classic rules, heard again
 // (View/AudioDirector.cs PollInput calls OrderVoice; the pacing rule is OzNoWayGate in View/Voice/OzOrderKillRules.cs).
 using System.Collections;
 using GarisKomando.Sim;

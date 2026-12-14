@@ -9,7 +9,7 @@ namespace GarisKomando
     /// (<see cref="Takes"/>: Resources/GarisKomando/Audio/Sfx/v15_ram_revup_1..3, made by the kit's tools/make_revs.py from the game's own heavy diesel
     /// and tank engine sounds: a variable-speed read whose pitch and firing rate climb over 1.25-1.45 s like the ram's speed ramp, a darker
     /// start opening up, a +5 dB crescendo, a cosine fade out), picked at random with no take twice in a row (the sound table's noRepeat bag),
-    /// at the tank's hull. Only on screen: the rows are inViewOnly (AudioDirector.Play's view test, Zod's PlayWavRestricted margins), so a ram
+    /// at the tank's hull. Only on screen: the rows are inViewOnly (AudioDirector.Play's view test, baseline PlayWavRestricted margins), so a ram
     /// off screen is silent. Mixed under the impact: -14.5 LUFS takes at volDb -3 on the vehicles bus (the impact: -13.3 LUFS at 0 dB on the
     /// destruction bus).</para>
     /// <para>The hook is the state, not the rules' START event (it works however the rework signals the start): UnitView.Sync watches

@@ -1,4 +1,4 @@
-// 1.5 kit issue8_linux_settings (GitHub issue 8): the Linux player's settings get a safety copy.
+// 1.5 kit issue8_linux_settings: the Linux player's settings get a safety copy.
 // Why: on a player's Fedora PC (1.4 Linux build) the engine looked for its settings file in ~/.config/unity3d/unknown/unknown/ on a
 // start with -screen-* arguments (not in ~/.config/unity3d/GarisKomando/GarisKomando/), and on another start "all settings were reset to high".
 // The engine picks that folder before any game code runs, so the game cannot choose it: it can only notice, say so and repair.

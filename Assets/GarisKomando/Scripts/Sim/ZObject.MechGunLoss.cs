@@ -11,10 +11,10 @@ namespace GarisKomando.Sim
     /// the light tank's shell, <see cref="ZWorld.GunLossHeavyShare"/>, 521 HP with the default rules) and leaves it alive with less than
     /// <see cref="ZWorld.GunLossHpShare"/> of its full health (under 20 % left). Small arms are never heavy: rifles, machine guns, the
     /// sniper, flames, the laser, zaps and burning ground hurt it without a draw.</item>
-    /// <item>then: one draw on the world's Zod rand() stream; under <see cref="ZWorld.GunLossChance"/> (50 %) the gun is lost. One draw
+    /// <item>then: one draw on the world's baseline rand() stream; under <see cref="ZWorld.GunLossChance"/> (50 %) the gun is lost. One draw
     /// per such hit; none once the gun is gone, none for any other unit or hit, none with the switch off.</item>
     /// <item>after: the hand gun never fires again (<see cref="HasHandGun"/> is false from then on: no target, no aim, no shot; the
-    /// computer's mechs alike, they fire it by themselves). Nothing gives it back: repair on a station's pad (the same unit), Zod's repair
+    /// computer's mechs alike, they fire it by themselves). Nothing gives it back: repair on a station's pad (the same unit), the baseline's repair
     /// swap (the fresh vehicle is given the loss: <see cref="GunLossStore"/> / <see cref="GunLossRestore"/>), capture, a new crew. The
     /// rockets fire as before.</item>
     /// </list>
@@ -24,11 +24,11 @@ namespace GarisKomando.Sim
     /// </summary>
     public partial class ZObject
     {
-        bool repairGunLost; double repairGunLostAt = -100; int repairGunFromX, repairGunFromY;   // station side of Zod's repair swap
+        bool repairGunLost; double repairGunLostAt = -100; int repairGunFromX, repairGunFromY;   // station side of the baseline's repair swap
 
         /// <summary>DV149: this mech's hand gun was knocked off (for good).</summary>
         public bool HandGunLost { get; private set; }
-        /// <summary>DV149: sim time of the loss (-100 = never; the fresh vehicle of Zod's repair swap keeps the old time) and the map point
+        /// <summary>DV149: sim time of the loss (-100 = never; the fresh vehicle of the baseline's repair swap keeps the old time) and the map point
         /// of the blast that did it.</summary>
         public double HandGunLostAt { get; private set; } = -100;
         public int HandGunLostFromX { get; private set; }
@@ -44,7 +44,7 @@ namespace GarisKomando.Sim
             if (hp0 - Health < World.GunLossHeavyHp) return;                                         // not a heavy hit
             if (Health >= MaxHealth * ZWorld.GunLossHpShare) return;                                 // still 20 % or more left
             GunLossRolls++; if (ZWorld.GunLossRollsAll < int.MaxValue) ZWorld.GunLossRollsAll++;
-            if (World.Rng.Roll() >= ZWorld.GunLossChance) return;                                    // Zod's rand() stream, one draw (Roll: 0 .. 0.9999)
+            if (World.Rng.Roll() >= ZWorld.GunLossChance) return;                                    // the baseline's rand() stream, one draw (Roll: 0 .. 0.9999)
             HandGunLost = true; HandGunLostAt = World.Time; HandGunLostFromX = m.x; HandGunLostFromY = m.y;
             HandGunDropAim();
             if (ZWorld.GunLossLostAll < int.MaxValue) ZWorld.GunLossLostAll++;
@@ -53,7 +53,7 @@ namespace GarisKomando.Sim
         /// <summary>The hand gun's target and arm let go (nothing aims or waits for a gun that is gone).</summary>
         void HandGunDropAim() { hgTarget = null; hgAimFor = null; hgShotAt = null; hgOnSince = -1; hgArmHdg = double.NaN; }
 
-        /// <summary>SetRepairUnit (on the station, Zod's repair swap): the loss rides along with the vehicle's crew.</summary>
+        /// <summary>SetRepairUnit (on the station, the baseline's repair swap): the loss rides along with the vehicle's crew.</summary>
         internal void GunLossStore(ZObject unit)
         {
             repairGunLost = unit != null && unit.HandGunLost;
@@ -95,7 +95,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>DV149: the rule off for a block of code (the parity report's Zod rows and other probes; a Play session leaves the switch on).</summary>
+        /// <summary>DV149: the rule off for a block of code (the parity report's the baseline rows and other probes; a Play session leaves the switch on).</summary>
         public static IDisposable GunLossOff() => new GunLossOffHold();
         sealed class GunLossOffHold : IDisposable
         {

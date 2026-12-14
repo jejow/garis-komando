@@ -9,7 +9,7 @@ namespace GarisKomando.EditorTools
     /// Written from the live constants and the rule table, and measured by the kit's own counted check (OzV11DriverFireCount, the
     /// menu GarisKomando/V1.1/Count Driver Shots From The Hatch) with 5 fights per row, run with the game's switches when the block is
     /// written; the switches are put back afterwards. Every other row runs without the rule, also after a Play session left its
-    /// switch on: GarisKomandoParity.Run (the Zod rows) and CollectDeviations (every probe) turn it off and put it back.</summary>
+    /// switch on: GarisKomandoParity.Run (the baseline rows) and CollectDeviations (every probe) turn it off and put it back.</summary>
     public static partial class GarisKomandoParity
     {
         static void AddDriverFireDeviation(List<Deviation> list, Func<string, int, int> getInt)
@@ -43,7 +43,7 @@ namespace GarisKomando.EditorTools
                         $"An owned APC with its one driver and nobody else aboard fires as before (its crew weapon, DV15), but the driver comes up through the roof hatch to do it: the first shot of a fight waits {ZWorld.CraneGunPopSeconds:0.0} s, he drops back in {ZWorld.CraneGunLinger:0.0} s after the APC last had a target; with passengers, as a veteran crew and on a DV82 spot he stays inside " +
                         "(Sim/ZObject.DriverFire.cs; ZObject.cs lid, ProcessAttackDamage; view: View/BoardingView.DriverFire.cs, RoundHatch 'apc')",
                 measured = "Garis Komando/V1.1/Count Driver Shots From The Hatch, 5 fights per row: " + measured,
-                toggle = $"ZWorld.DriverFireDeviation: the game turns it on at every start, off in 'Classic mode' (ClassicRulesKey = {(on ? "0" : "1")}); this report turns it off for the Zod rows and for every other row's probe and puts it back (GarisKomandoParity.Run, CollectDeviations), so they run without it. Part B also needs DV82's switch",
+                toggle = $"ZWorld.DriverFireDeviation: the game turns it on at every start, off in 'Classic mode' (ClassicRulesKey = {(on ? "0" : "1")}); this report turns it off for the Classic rows and for every other row's probe and puts it back (GarisKomandoParity.Run, CollectDeviations), so they run without it. Part B also needs DV82's switch",
                 status = !pass ? DevCheck : on ? DevActive : DevActive + " (off by pref)",
             });
         }

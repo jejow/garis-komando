@@ -1,7 +1,7 @@
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Gun ground rule (deviation DV80). The Zod placement rule (ZCore::CannonPlacable) tests the zone and the
+    /// Gun ground rule (deviation DV80). The baseline placement rule (ZCore::CannonPlacable) tests the zone and the
     /// objects in the way and ends on an empty "is it all over good terrain?" step, so a stored gun could be put into a river or
     /// on top of impassable ground. GarisKomando closes that step: the four tiles of the 2x2 spot must be plain ground or road. A fort
     /// tower spot is exempt (the gun stands on the fort). The check is one line at the end of ZWorld.CannonPlacable, so every

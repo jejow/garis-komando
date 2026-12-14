@@ -266,7 +266,7 @@ namespace GarisKomando
             if (zw && zw.gameObject.activeInHierarchy)
             {
                 var zg = zw.GetComponent<CanvasGroup>(); Rect zr = Px(zw);
-                if ((!zg || zg.alpha >= 0.02f) && zr.width >= 1f && zr.height >= 1f && Over(card, zr)) Fail(3, where, "card " + R(card) + " covers the Zod window " + R(zr));
+                if ((!zg || zg.alpha >= 0.02f) && zr.width >= 1f && zr.height >= 1f && Over(card, zr)) Fail(3, where, "card " + R(card) + " covers the Classic window " + R(zr));
             }
             // E + F the texts and the bars
             var texts = new List<OzText>(); pop.ProofTexts(texts);

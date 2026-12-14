@@ -9,7 +9,7 @@ namespace GarisKomando.Sim
     /// GarisKomando, while <see cref="ZWorld.VehicleExitDeviation"/> is on (View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off):
     /// <list type="bullet">
     /// <item>The four hatch vehicles (<see cref="IsHatchVehicle"/>: the light tank "light", the medium tank ZMTank.Type, the heavy tank "heavy"
-    /// and the MECH ZMTank.Mech = Zod's "medium") take the same EJECT_VEHICLE command a gun takes (ZWorld.Eject, from PlayerInput.EjectUnit),
+    /// and the MECH ZMTank.Mech = the baseline's "medium") take the same EJECT_VEHICLE command a gun takes (ZWorld.Eject, from PlayerInput.EjectUnit),
     /// for a HUMAN team only (the computer never uses it). The driver comes out as the same robot (type, hit points, kills and rank, hero
     /// identity) on free ground beside the hull (<see cref="ZWorld.DriverExitSpot(ZObject, out int, out int, out string)"/>); the vehicle is
     /// emptied as a gun is (neutral, stopped, no target, no order) in that same tick, its lid shut and its DV75 rest over. Refused, nothing
@@ -44,7 +44,7 @@ namespace GarisKomando.Sim
 
         /// <summary>DV171: sim tick until which nobody climbs into this vehicle by himself (-1 = none).</summary>
         public long DriverOutLockUntilTick = -1;
-        /// <summary>DV171: 30 s at Zod's 100 Hz server tick.</summary>
+        /// <summary>DV171: 30 s at the baseline's 100 Hz server tick.</summary>
         public const long DriverOutLockTicks = 3000;
         /// <summary>DV171: the vehicle's driver climbed out less than 30 s ago and nobody got in since: no automatic entry.</summary>
         public bool DriverOutLocked => ZWorld.VehicleExitDeviation && DriverOutLockUntilTick >= 0 && World != null && World.TickIndex < DriverOutLockUntilTick;
@@ -54,7 +54,7 @@ namespace GarisKomando.Sim
         /// <summary>DV171: the player may let this vehicle's driver out now (why = the reason when not).</summary>
         public bool CanExitDriver(out string why) => CanExitDriver(out why, out _, out _);
 
-        /// <summary>DV171: as <see cref="CanExitDriver(out string)"/>, with the centre of the spot the driver would stand on (Zod px). A pure read
+        /// <summary>DV171: as <see cref="CanExitDriver(out string)"/>, with the centre of the spot the driver would stand on (baseline px). A pure read
         /// of the sim's state (the HUD asks between ticks).</summary>
         public bool CanExitDriver(out string why, out int sx, out int sy)
         {
@@ -72,7 +72,7 @@ namespace GarisKomando.Sim
 
         /// <summary>
         /// 2026: from the click until his figure's feet touch the ground beside the hull
-        /// (View/BoardingView.VehicleExit.cs): the lid opens at Zod's lid timing (0.40 s), he shows crouched on the rim in its last 0.10 s and
+        /// (View/BoardingView.VehicleExit.cs): the lid opens at the baseline's lid timing (0.40 s), he shows crouched on the rim in its last 0.10 s and
         /// springs (0.12 s, his feet planted: the take-off 0.42 s after the click), then one
         /// ballistic arc with a somersault under 9.8 m/s2 (8 px = 1 m) from the hatch rim (about 2.75 m above the ground on the light tank, 2.65 m
         /// on the medium tank, 2.15 m on the heavy tank, 3.65 m on the mech: the prefabs' boarding anchors) to a landing toward his robot that
@@ -145,7 +145,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV171 EXIT DRIVER for tanks and the mech (Sim/ZObject.VehicleExit.cs). View/ZGame.cs: on at every start, off in 'Zod
+        /// <summary>DV171 EXIT DRIVER for tanks and the mech (Sim/ZObject.VehicleExit.cs). View/ZGame.cs: on at every start, off in 'the baseline
         /// exact'; headless default off (every baseline row, every older counted check and the bot tools as before).</summary>
         public static bool VehicleExitDeviation = false;
         /// <summary>DV171 statistics (checks): drivers let out; EXIT orders on a hatch vehicle refused.</summary>
@@ -186,15 +186,15 @@ namespace GarisKomando.Sim
         readonly List<ZObject> dxNear = new List<ZObject>(), dxBlocks = new List<ZObject>(), dxFlags = new List<ZObject>();
         readonly byte[] dxRoom = new byte[8];                                                       // fix round 3: per direction 0 = not asked yet, 1 = room, 2 = none
 
-        /// <summary>DV171: the free spot beside vehicle v where its driver climbs out (centre, Zod px); see the four-argument form.</summary>
+        /// <summary>DV171: the free spot beside vehicle v where its driver climbs out (centre, the baseline px); see the four-argument form.</summary>
         public bool DriverExitSpot(ZObject v, out int cx, out int cy) => DriverExitSpot(v, out cx, out cy, out _);
 
-        /// <summary>DV171: the free spot beside vehicle v where its driver climbs out (centre, Zod px). Refused (why): the hull on a bridge
+        /// <summary>DV171: the free spot beside vehicle v where its driver climbs out (centre, the baseline px). Refused (why): the hull on a bridge
         /// (<see cref="DriverWhyBridge"/>: the deck is two tiles between walls, no room to climb down beside the hull); no free spot with room
         /// on its side (<see cref="DriverWhyRoom"/>). Two square rings round the hull's centre, eight spots each in <see cref="DriverExitDx"/>
         /// order; the first spot whose side of the hull has room (fix round 3, <see cref="DriverRoomFree"/>: the half of the first ring's
         /// square facing it holds no terrain or building) and whose 16 x 16 box lies 8 px inside the map, on robot-passable tiles, in the
-        /// hull's robot region (Zod's region map), off lava, overlaps no building and no flag, and keeps the spacing radius from every other
+        /// hull's robot region (the baseline's region map), off lava, overlaps no building and no flag, and keeps the spacing radius from every other
         /// live unit; a second-ring spot also needs the first-ring box in its direction free of terrain and buildings. A pure read in fixed
         /// order (no random draw).</summary>
         public bool DriverExitSpot(ZObject v, out int cx, out int cy, out string why)
@@ -255,7 +255,7 @@ namespace GarisKomando.Sim
             return DriverGroundFree(x0, y0, x1 - x0, y1 - y0);
         }
 
-        /// <summary>DV171: the box (Zod px) lies on the map on robot-passable tiles only and overlaps no building near the hull (DriverExitSpot's
+        /// <summary>DV171: the box (the baseline px) lies on the map on robot-passable tiles only and overlaps no building near the hull (DriverExitSpot's
         /// list; bridges are not in it, their walls are tiles). Flags (fix round 3: walkable, they stop only a spot on them, DriverSpotFree)
         /// and units do not count.</summary>
         bool DriverGroundFree(int x, int y, int w, int h)

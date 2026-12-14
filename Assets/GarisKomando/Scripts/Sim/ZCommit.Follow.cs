@@ -24,10 +24,10 @@ namespace GarisKomando.Sim
     ///    near its place; round a corner the look-ahead shortens instead of cutting it.
     ///  - Followers make no A* of their own (PT2); their "path" is the trail ahead of them plus the leader's own path, so the lane,
     ///    bridge and arrival rules see where they really go.
-    ///  - Bridge keep-clear areas keep DV24 / DV8's rule (each minion its own Zod path over the deck, the bridge queue serves it); a
+    ///  - Bridge keep-clear areas keep DV24 / DV8's rule (each minion its own the baseline path over the deck, the bridge queue serves it); a
     ///    minion that cannot see its steering point (a wall between), is more than JoinLimit px off the trail or MaxLagFollow px
     ///    behind its place leaves the follow for its own path (the DV44 path budget serves it) and re-joins after ReenterDelay.
-    ///  - Arrival: Zod clears the minions' orders when the leader's MOVE ends. A minion in reach of its squad and outside any lane,
+    ///  - Arrival: the baseline clears the minions' orders when the leader's MOVE ends. A minion in reach of its squad and outside any lane,
     ///    gap or bridge area stays where it stopped (no walk-in, no correction); one out of reach or standing in such an area walks
     ///    to a free spot next to its leader outside them (the layer's follow-through, ZStuckGuard.cs).
     /// </summary>
@@ -39,7 +39,7 @@ namespace GarisKomando.Sim
             var P = World.Pathing; var c = PC;
             if (!IsMinion)
             {                                                                            // the squad lost its leader and this unit leads now:
-                if (!c.noPath) return false;                                             // it has no Zod path yet (it followed): plan one now
+                if (!c.noPath) return false;                                             // it has no the baseline path yet (it followed): plan one now
                 c.noPath = false; c.followMode = 0; formOn = false; StopMove(); PathReissue();
                 return true;
             }
@@ -60,14 +60,14 @@ namespace GarisKomando.Sim
             int sx = 0, sy = 0, mode = 0; double v = 0;
             if (want && !P.FollowTarget(this, out sx, out sy, out mode, out v)) want = false;
             if (!want && Leader != null && Leader.Waypoints.Count == 0 && (formOn || c.noPath))
-            { formOn = false; c.followMode = 0; StopMove(); return true; }                  // the leader's MOVE just ended: Zod clears this order next (side effects)
+            { formOn = false; c.followMode = 0; StopMove(); return true; }                  // the leader's MOVE just ended: the baseline clears this order next (side effects)
             if (!want)
             {
                 if (!formOn && !c.noPath) { c.followMode = c.ownPath ? 3 : 0; return false; }
                 formOn = false; FormExits++; formRetry = World.Time + ZFormation.ReenterDelay; c.followMode = 3; c.standing = false;
                 c.noPath = false;
                 if (Waypoints.Count > 0) { c.ownPath = true; c.ownWp = Waypoints[0]; }
-                StopMove(); PathReissue();                                               // its own Zod path from here, next tick (budgeted)
+                StopMove(); PathReissue();                                               // its own the baseline path from here, next tick (budgeted)
                 P.LogPublic(this, $"DV44: leaves the squad's follow ({c.why ?? "not on the leader's order"}): own path");
                 c.why = null;
                 return true;
@@ -103,7 +103,7 @@ namespace GarisKomando.Sim
 
     public partial class ZObject
     {
-        /// <summary>Review round 2 (v3): the follow is left for the minion's own Zod path (from where it stands, budgeted) after its squad's spacing
+        /// <summary>Review round 2 (v3): the follow is left for the minion's own the baseline path (from where it stands, budgeted) after its squad's spacing
         /// held it StallLimit s while its leader walked on; it re-joins after ZFormation.ReenterDelay like after any other exit.</summary>
         bool LeaveFollowStalled()
         {
@@ -405,11 +405,11 @@ namespace GarisKomando.Sim
         /// approaches and mouths): nobody parks there.</summary>
         internal bool InNarrowArea(ZObject o) => KeepClearAt(o.CenterX, o.CenterY) != null || InLaneZone(o);
 
-        /// <summary>Regroup: minions within the squad's V (its slot radius) are regrouped already (Zod layer: 40 px).</summary>
-        double RegroupLimit(ZObject l) => FollowOn(l) && !LiveOrder(l) && !(R3(524288) && SquadZonedRecently(l)) ? (CompactSquads ? CompactReach : Math.Max(RegroupDistance, SquadReach(l) + 8)) : RegroupDistance;   // (Zod squads of up to 4: <= 63 px; v3: CompactSquads; a live group order: the live reach)
+        /// <summary>Regroup: minions within the squad's V (its slot radius) are regrouped already (the baseline layer: 40 px).</summary>
+        double RegroupLimit(ZObject l) => FollowOn(l) && !LiveOrder(l) && !(R3(524288) && SquadZonedRecently(l)) ? (CompactSquads ? CompactReach : Math.Max(RegroupDistance, SquadReach(l) + 8)) : RegroupDistance;   // (the baseline squads of up to 4: <= 63 px; v3: CompactSquads; a live group order: the live reach)
         internal bool FarFromLeader(ZObject m) { double dx = CX(m) - CX(m.Leader), dy = CY(m) - CY(m.Leader); return dx * dx + dy * dy > RegroupLimit(m.Leader) * RegroupLimit(m.Leader); }
 
-        /// <summary>FollowThrough (the leader's MOVE ended at its goal, this minion's with it; Zod stops a minion wherever it is): a
+        /// <summary>FollowThrough (the leader's MOVE ended at its goal, this minion's with it; the baseline stops a minion wherever it is): a
         /// minion in reach of its squad and outside any lane / gap / bridge area stays where it stopped (true, handled). One out of reach
         /// or in such an area walks to the nearest free spot next to its leader outside them (a regroup MOVE on its own path; true).
         /// False = not a DV44 follower of this order (the layer's own follow-through runs).</summary>
@@ -743,7 +743,7 @@ namespace GarisKomando.Sim
             double mx = CX(m), my = CY(m);
             mc.wantOn = false; mc.vCmd = 0; mc.followAlong = double.NaN;
             double bm = mc.bridgeLeft ? BridgeRejoinMargin : 0;                          // (hysteresis: once left for a bridge, back only well clear of it)
-            if (BridgeKeep(mx, my, bm) || BridgeKeep(CX(l), CY(l), bm)) { mc.why = "bridge"; mc.bridgeLeft = true; return false; }   // bridges: each minion its own Zod path (DV8 / DV24)
+            if (BridgeKeep(mx, my, bm) || BridgeKeep(CX(l), CY(l), bm)) { mc.why = "bridge"; mc.bridgeLeft = true; return false; }   // bridges: each minion its own the baseline path (DV8 / DV24)
             mc.bridgeLeft = false;
             if (m.PS.wait == ZPathWait.Held && m.PS.heldTicks >= FollowHeldTicks && m.PS.heldBy != null && !SameSquad(m, m.PS.heldBy) && Walking(l))   // (its leader waits too: it waits with him)
             { mc.why = $"held by {m.PS.heldBy.Type}#{m.PS.heldBy.Id} for {m.PS.heldTicks * 0.01:0.0} s"; return false; }   // blocked by traffic outside the squad: its own path (the stuck guard's detours)
@@ -855,7 +855,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>Review round 2 (v3 only): a following minion whose step its squad's spacing (MateCap) has blocked for more than StallLimit s
-        /// while its leader walks and it is more than StallAlong px behind its place leaves the follow for its own Zod path at once (it stood
+        /// while its leader walks and it is more than StallAlong px behind its place leaves the follow for its own the baseline path at once (it stood
         /// v = 0 for 9 s until MaxLagFollow's 150 px). blocked: its step was blocked this tick (false resets the stall clock).</summary>
         internal bool FollowStalled(ZObject m, bool blocked)
         {

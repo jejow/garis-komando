@@ -4,10 +4,10 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// <para>Cause (read-only code checks): nothing slows the medium tank; its numbers do (10 px/s against the light tank's 14, the light
-    /// tank's 120 px range so the mech, the heavy and the guns outrange it), and in a fight it only gets Zod's short sidestep runs.</para>
+    /// tank's 120 px range so the mech, the heavy and the guns outrange it), and in a fight it only gets the baseline's short sidestep runs.</para>
     /// <para>Rule, the medium tank only: while it fights or sidesteps (its first waypoint Dodge, Attack or Agro, never a plain Move) and is
     /// under fire (a shell aimed at it launched, or an enemy hit on it, within MTankHurrySec s), it drives MTankHurryMul (x1.10) as fast,
-    /// MTankHurryFarMul (x1.15) when that shell came from beyond its own range; Zod's 1.8 run still wins while it runs. Sim time only, no
+    /// MTankHurryFarMul (x1.15) when that shell came from beyond its own range; the baseline's 1.8 run still wins while it runs. Sim time only, no
     /// random number. Light, heavy, mech, jeep: untouched. ZWorld.MTankHurryDeviation: ZGame turns it on with DV145 (off in 'Classic mode');
     /// headless off.</para>
     /// </summary>

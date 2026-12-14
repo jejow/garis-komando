@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace GarisKomando
 {
-    /// <summary>A thrown turret (Zod's turret toss, UnitView.TossedPiece) rests only where something holds it up, like the hulls and pieces of
+    /// <summary>A thrown turret (baseline turret toss, UnitView.TossedPiece) rests only where something holds it up, like the hulls and pieces of
     /// kit wreck_rest_ground_r6 (View/OzWreckGround.cs: the same measure, <see cref="OzWreckGround.PieceSupported"/>, within
     /// <see cref="OzWreckGround.TolM"/>). A landed turret is looked at every <see cref="LookEveryS"/>; when what it lay on has gone (a hull that
     /// broke up or sank, a pile that moved) it falls straight down at 1 g from rest, turning onto its nearest face during the fall (no spin), and

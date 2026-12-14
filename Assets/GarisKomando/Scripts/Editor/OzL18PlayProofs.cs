@@ -19,7 +19,7 @@ namespace GarisKomando.EditorTools
 {
     public static class OzL18PlayProofs
     {
-        static string Out => Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/unity_pass_20261113_C")).Replace('\\', '/');
+        static string Out => Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_5/unity_pass_20261113_C")).Replace('\\', '/');
         static int T(int px) => px >> 4;
         static string Tile(ZObject o) => $"({T(o.CenterX)},{T(o.CenterY)})";
 
@@ -202,7 +202,7 @@ namespace GarisKomando.EditorTools
             int card = Array.FindIndex(OzLevelDef.All, d => d.Id == "L18");
             Log($"CARD ORDER: {string.Join(", ", OzLevelDef.All.Select(d => d.Id))}; level 18 is card {card + 1} of {OzLevelDef.All.Length} ({(card == OzLevelDef.All.Length - 1 && card > 0 && OzLevelDef.All[card - 1].Id == "L17" ? "PASS: last, after L17" : "FAIL")})");
 
-            // --- red side: Zod's line on the card, the SHUTTLE box frames
+            // --- red side: baseline line on the card, the SHUTTLE box frames
             OzPlayBlue.Box = false; OzShuttleStart.On = true;
             m.ProofSelect(); yield return 1.5; m.ProofFocus(card); yield return 1.2;
             Shot("card_L18_red_box_on"); yield return 0.5;

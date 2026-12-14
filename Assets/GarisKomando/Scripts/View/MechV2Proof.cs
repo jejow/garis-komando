@@ -218,8 +218,8 @@ namespace GarisKomando
     /// </summary>
     public class MechV2Proof : MonoBehaviour
     {
-        static readonly string Root = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../.."));
-        static readonly string Dir = Path.Combine(Root, "work/staging/v1_2_20261022/v2_units/mech/proof");
+        static readonly string Root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+        static readonly string Dir = Path.Combine(Root, "Captures/Review/v1_2_20261022/v2_units/mech/proof");
         public const string AutoPref = "oz_mc2proof_auto";
         static OzUnitModels M => OzMech.Models;
         string job; float lastMark; bool done; int errors; float hot = -1f, lastSample = -1f; int peak = -1;
@@ -527,7 +527,7 @@ namespace GarisKomando
             // fire: the red pair is ordered to attack an unkillable blue jeep (no weapon). Every frame: the waist, the cannon, the upper body's kick
             // and the body's rock (HeavyRecoil), the pod rockets (MechRocketWatch), the feet against the ground (MechFeetWatch)
             var jeep = W.CreateObject("vehicle", "jeep", spots["jeep"].x * 16, spots["jeep"].y * 16, Team.Blue); g.SpawnUnitView(jeep);
-            jeep.MaxHealth = 100000000; jeep.SetHealth(jeep.MaxHealth); jeep.Damage = 0; jeep.AttackRadius = 0; jeep.MoveSpeed = 0; units.Add((jeep, "target"));   // MoveSpeed 0: Zod's DodgeMissile never moves it out of the mechs' reach (the mech fires missiles)
+            jeep.MaxHealth = 100000000; jeep.SetHealth(jeep.MaxHealth); jeep.Damage = 0; jeep.AttackRadius = 0; jeep.MoveSpeed = 0; units.Add((jeep, "target"));   // MoveSpeed 0: baseline DodgeMissile never moves it out of the mechs' reach (the mech fires missiles)
             foreach (var (o, _) in units) if (o != jeep && o.Owner == Team.Blue) o.AttackRadius = 0;
             var vv = new[] { View(r1), View(r2) };
             var feet = new[] { new MechFeetWatch("v1", vv[0], 1), new MechFeetWatch("v2", vv[1], 2) };
@@ -686,7 +686,7 @@ namespace GarisKomando
             Verdict("damage_fire", GarisKomandoDamageStates.Ignited - ign0 >= 2, $"{GarisKomandoDamageStates.Ignited - ign0} fires lit (both at 20 %)");
             if (done) yield break;
 
-            // death: both destroyed at once; a 10 fps frame burst for the MP4; the upper body tossed (Zod's turret toss), the legs break into parts
+            // death: both destroyed at once; a 10 fps frame burst for the MP4; the upper body tossed (baseline turret toss), the legs break into parts
             // (DV18: at the death or when the wreck cooks off after its 5-7 s burn: the proof waits up to 16 s)
             float td = Time.unscaledTime;
             string mp4 = Path.Combine(Dir, "mp4_" + g.level); Directory.CreateDirectory(mp4);
@@ -707,7 +707,7 @@ namespace GarisKomando
             }
             Mark($"death burst: {burstN} frames in {mp4} (ffmpeg -framerate 10 -i f_%03d.png)");
             for (int i = 0; i < 2; i++)
-                Verdict("death_" + (i == 0 ? "v1" : "v2"), tossed[i] && broke[i], $"the upper body tossed {tossed[i]} (Zod's turret toss of MechWaistYaw), the legs broke into parts {broke[i]} (WreckPieces, within {T - fw:0.0} s)");
+                Verdict("death_" + (i == 0 ? "v1" : "v2"), tossed[i] && broke[i], $"the upper body tossed {tossed[i]} (Classic's turret toss of MechWaistYaw), the legs broke into parts {broke[i]} (WreckPieces, within {T - fw:0.0} s)");
             Verdict("death_sounds", Count(td, "vdeath", "exp_large", "explosion") >= 2 && Count(td, "dst_turret_toss") >= 2,
                     $"death blasts heard: vdeath {Count(td, "vdeath")}, exp_large {Count(td, "exp_large")}, explosion {Count(td, "explosion")}; dst_turret_toss {Count(td, "dst_turret_toss")}");
             yield return Shot("mc2_F_wrecks", 0.2f);

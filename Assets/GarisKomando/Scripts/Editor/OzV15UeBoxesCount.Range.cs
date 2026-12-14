@@ -11,7 +11,7 @@ namespace GarisKomando.EditorTools
     ///      (a) a lone box, (b) the bottom box of a 3-high stack, (c) its top box, (d) a box behind another box: each stops at its weapon range from
     ///      the aimed box's near face (+- one tile), never closer, fires at it; the holo obstacle as before (its centre within the range);
     ///  B12 the PLAIN right-click on a box (a MOVE into its footprint, OzUeHooks.PlainObstacleClick: the owner's case): the box stands in the way and
-    ///      is attacked from the weapon range (never at the contact); the holo obstacle as before (Zod's contact rule: it is not a box);
+    ///      is attacked from the weapon range (never at the contact); the holo obstacle as before (baseline contact rule: it is not a box);
     ///  B13 never a ram / crush / shove / chain target: a Bizon and a Mammoth with every big-tank rule on (DV180-DV196) driven into a stack: no ram
     ///      or crush ever starts, no box is a RAM-FIRST target, none is a crushable wreck (DV193), they fire from range;
     ///  B14 no box blocks a shot at a box: from a spot in range, each box of a 3-high column and a box behind another box: in range, a clear line;
@@ -133,7 +133,7 @@ namespace GarisKomando.EditorTools
                 w.SendWaypoints(u.Owner, u, new[] { PlainClick(t) });
                 var r = Drive(w, u, t, all, 9000);
                 Check(r.atColumn >= 2 && r.face <= 16 && w.BoxWayAttacks == 0,
-                      $"B12 heavy, PLAIN right-click on the holo obstacle: as before (Zod's contact rule, the obstacle is not a box): first shot {r.face} px from its face, {r.atColumn} shots");
+                      $"B12 heavy, PLAIN right-click on the holo obstacle: as before (the Classic contact rule, the obstacle is not a box): first shot {r.face} px from its face, {r.atColumn} shots");
             }
         }
 

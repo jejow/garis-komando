@@ -6,7 +6,7 @@ namespace GarisKomando.Sim
     public enum ZStance { Stand = 0, Kneel = 1, Prone = 2 }
 
     /// <summary>
-    /// GarisKomando deviation DV122 "a kneeling or lying sniper is a smaller target" (Zod has no stance: every robot is hit alike, one hit
+    /// GarisKomando deviation DV122 "a kneeling or lying sniper is a smaller target" (the baseline has no stance: every robot is hit alike, one hit
     /// roll against damage_chance, and the same blast for every body).
     /// <para>Before: the stance was the view's own choice (BS01Stance, RobotWeaponPose), so a sniper drawn lying flat was hit exactly as a
     /// standing one. Now the stance is a RULE and the view only draws it, so what is seen is what is hit.</para>
@@ -25,7 +25,7 @@ namespace GarisKomando.Sim
     /// direct fire (every gun with a hit roll: rifles, sniper rifles, the psycho's and the jeep's machine guns, lasers, the gatling, the
     /// APC's crew guns, the crane's and the tanks' hatch drivers; not the flame of a pyro, which rolls along the ground) hits a kneeling
     /// sniper with <see cref="ZWorld.KneelHitPct"/> % and a lying one with <see cref="ZWorld.ProneHitPct"/> % of its hit chance (the same
-    /// one roll, scaled); the Electrobot's zap (Zod: it always hits) hits it with the same shares, a miss strikes the ground just behind
+    /// one roll, scaled); the Electrobot's zap (the baseline: it always hits) hits it with the same shares, a miss strikes the ground just behind
     /// him (own hashed roll, no draw of the world's random numbers; it recharges as after a bolt); a shell fired straight at him (light,
     /// medium and heavy tank, the gun) that would reach him (not one that falls short of his body) lands on him with the same shares,
     /// else it skims over him and bursts <see cref="ZWorld.ShellOverPx"/> px further on, behind him; every blast that reaches him
@@ -34,7 +34,7 @@ namespace GarisKomando.Sim
     /// above the ground). A headshot keeps its 15 % of the hits: lying head-first towards the shooter the head is still what shows, so
     /// fewer hits give fewer headshots and nothing more is taken off.</para>
     /// Switch <see cref="ZWorld.ProneTargetDeviation"/>: View/ZGame.cs sets it at every start (off in 'Classic mode'); off in headless
-    /// worlds, in the parity report's Zod rows and in the counted checks unless they set it. Off: no stance, every roll and blast as before,
+    /// worlds, in the parity report's the baseline rows and in the counted checks unless they set it. Off: no stance, every roll and blast as before,
     /// unit for unit.
     /// </summary>
     public partial class ZObject
@@ -152,9 +152,9 @@ namespace GarisKomando.Sim
 
         static bool CoveredSniper(ZObject t) => t != null && t.Kind == ZKind.Robot && t.Type == "sniper";
 
-        /// <summary>DV122, every hit roll of a gun at t (ProcessAttackDamage, the crane's driver, a hatch driver): true = a miss. Zod's
+        /// <summary>DV122, every hit roll of a gun at t (ProcessAttackDamage, the crane's driver, a hatch driver): true = a miss. the baseline's
         /// one roll against the hit chance; against a kneeling / lying sniper the chance is scaled to KneelHitPct / ProneHitPct %. Switch
-        /// off, another target or a flame: exactly Zod's test.</summary>
+        /// off, another target or a flame: exactly the baseline's test.</summary>
         internal bool CoverMiss(ZObject t, double roll, double chance, bool flame = false)
         {
             chance = ShuttleKickHitChance(t, roll, chance);                                         // DV129: a flipping shuttle is a harder target (the same roll; unchanged for any other target)
@@ -167,7 +167,7 @@ namespace GarisKomando.Sim
             return miss;
         }
 
-        /// <summary>DV122, a flat shell's aim point (after Zod's lead and scatter): a shell that falls short of a kneeling / lying sniper's
+        /// <summary>DV122, a flat shell's aim point (after the baseline's lead and scatter): a shell that falls short of a kneeling / lying sniper's
         /// body (its burst point more than half his width in front of his centre, along the line of fire) lands where it lands, as on a
         /// standing one (the ground in front of him takes it); one that would reach him lands on him with KneelHitPct / ProneHitPct % (own
         /// hashed roll), else it skims over him and bursts ShellOverPx further along its line, behind him (never nearer to him).</summary>

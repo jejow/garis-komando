@@ -3,7 +3,7 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// 1.5 rule DV178 SPRINT ORDER (kit fps_feel). Zod: a unit moves at its own speed (move_speed x its tile x its damage x Zod's run), whoever
+    /// 1.5 rule DV178 SPRINT ORDER (kit fps_feel). the baseline: a unit moves at its own speed (move_speed x its tile x its damage x the baseline's run), whoever
     /// gives the order. GarisKomando, while <see cref="ZWorld.SprintOrderDeviation"/> is on (View/ZGame.cs: on at every start, off in 'Classic mode';
     /// headless default off): a MOVE waypoint carrying the sprint mark (<see cref="ZWaypoint.sprint"/>) moves the unit x
     /// <see cref="ZWorld.SprintPct"/> / 100 while it is the unit's first waypoint (ProcessMoveCore, after every other factor of RealMoveSpeed;
@@ -33,13 +33,13 @@ namespace GarisKomando.Sim
         /// <summary>DV178 SPRINT ORDER (Sim/ZObject.SprintOrder.cs). View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off
         /// (every baseline row, every older counted check and the bot tools as before).</summary>
         public static bool SprintOrderDeviation = false;
-        /// <summary>DV178: a sprint move's speed in percent of the unit's own (150 = x 1.5, the usual run of a first-person game; Zod's own robot run
+        /// <summary>DV178: a sprint move's speed in percent of the unit's own (150 = x 1.5, the usual run of a first-person game; the baseline's own robot run
         /// is x 1.8 with stamina).</summary>
         public const int SprintPct = 150;
         /// <summary>DV178 statistics (checks; no rule reads it): unit steps moved with the factor.</summary>
         public int SprintTicks;
 
-        /// <summary>DV178 held off (the parity's Zod rows and probes; a Play session leaves the switch on).</summary>
+        /// <summary>DV178 held off (the parity's the baseline rows and probes; a Play session leaves the switch on).</summary>
         public static IDisposable SprintOrderOff() => new SprintOrderHold();
         sealed class SprintOrderHold : IDisposable
         {

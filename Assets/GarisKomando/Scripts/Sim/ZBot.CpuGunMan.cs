@@ -25,7 +25,7 @@ namespace GarisKomando.Sim
     /// (NoAutoEnter), a strike group member, a guard of DV136, a unit on a repair trip, a minion.</item>
     /// </list>
     /// Both teams when the computer plays them, every level, Normal and Easy. It acts only through the computer's own order path
-    /// (ZBot.Command -> ZWorld.SendWaypoints, the Zod ENTER order), from what the computer knows (its known waypoints, its regions).
+    /// (ZBot.Command -> ZWorld.SendWaypoints, the baseline ENTER order), from what the computer knows (its known waypoints, its regions).
     /// Deterministic: the object list's order, whole-number distances, ties by id; no random draw. Switch:
     /// <see cref="ZWorld.CpuGunManDeviation"/> (View/ZGame.cs sets it at every start from PlayerPrefs oz_cpu_man_guns, default on; off in
     /// 'Classic mode'; the static default is off, so headless checks and the parity rows keep the engine's computer unless they set it).
@@ -268,7 +268,7 @@ namespace GarisKomando.Sim
             return false;
         }
 
-        /// <summary>The Zod ENTER order for the squad through the computer's own order path; true = given (the squad leaves the round, the
+        /// <summary>The baseline ENTER order for the squad through the computer's own order path; true = given (the squad leaves the round, the
         /// gun is targeted).</summary>
         bool GunOrder(ZObject u, ZObject g, GunManKind kind, long d2, List<ZObject> units, List<ZObject> targeted, List<ZObject> targets)
         {

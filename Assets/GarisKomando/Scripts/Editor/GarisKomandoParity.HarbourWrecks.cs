@@ -7,7 +7,7 @@ namespace GarisKomando.EditorTools
     /// <summary>
     /// Three old car wrecks half sunk in the open L17 harbour are sim objects (ZWorld.Wrecks.cs): neutral map items
     /// with base map-object hit points whose 2 water tiles each are destroyable impassables, exactly like a rock, until the wreck
-    /// is destroyed. Measured headless on L17 once on and once off (Zod): wrecks, blocked tiles, the rest of the world unchanged.
+    /// is destroyed. Measured headless on L17 once on and once off (the baseline): wrecks, blocked tiles, the rest of the world unchanged.
     /// SESSION: save as Assets/GarisKomando/Scripts/Editor/GarisKomandoParity.HarbourWrecks.cs and add to CollectDeviations, after DevCraneGun:
     ///     try { list.Add(DevHarbourWrecks(getInt)); }                                      // l17_details_v1 (DV39)
     ///     catch (Exception ex) { list.Add(new Deviation { id = "DV39", change = "DevHarbourWrecks", zod = "-", gariskomando = "-", measured = "probe threw " + ex.GetType().Name + ": " + ex.Message, toggle = "-", status = DevCheck }); }
@@ -43,7 +43,7 @@ namespace GarisKomando.EditorTools
                             "(robots only, never driveable). Spots (ZWrecksData, tools/plan_wrecks.py): 2 open water tiles round each, 5 tiles from bridges / flags / " +
                             "buildings / vehicles; robot regions unchanged; flag / door / sample paths +1 tile at most",
                     measured = $"L17: {w.Wrecks.Count} wrecks, {blocked}/{tiles} footprint tiles blocked (destroyable), {hp} HP each; off: {z.Wrecks.Count} wrecks, " +
-                               $"every Zod object identical ({(same ? "yes" : "NO")}); headless harness (l17_details_v1/tools/harness): grunts go round (+2 s), " +
+                               $"every Classic object identical ({(same ? "yes" : "NO")}); headless harness (l17_details_v1/tools/harness): grunts go round (+2 s), " +
                                "Toughs blast through, 30 bot matches on / off: Red 1 / Blue 29 vs Red 2 / Blue 28 (L17's known Blue lean, unchanged)",
                     toggle = $"PlayerPrefs oz_l17_wrecks = {(getInt("oz_l17_wrecks", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/L17 Harbour Wrecks Block Tiles; off in 'Classic mode'; bot matches follow the same switch",
                     status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",

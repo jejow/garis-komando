@@ -2,7 +2,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// GarisKomando deviation DV79 "unmanned stop": a vehicle with nobody inside never moves, turns or fires.
-    /// <para>Zod: the hit that kills the driver clears the drivers and sets the null team; "disengage, clear waypoints, and stop
+    /// <para>the baseline: the hit that kills the driver clears the drivers and sets the null team; "disengage, clear waypoints, and stop
     /// movement" are "done at the server level" , in the pass after every object has run
     /// (ZServer::UpdateObjectDriverHealth), and only while the shooter still has an attack object then.
     /// An ejected vehicle is cleared in the eject handler.</para>
@@ -10,7 +10,7 @@ namespace GarisKomando.Sim
     /// unit that has no waypoint, the bridge queue (DV8, ZBridges.cs) drives a unit that stands idle on a deck off it. Neither asked
     /// whether anybody sits in the vehicle, and ProcessServer runs any waypoint a unit holds, whoever owns it.</para>
     /// <para>DV79: (1) the step that removes the last driver stops the vehicle itself (UnmannedStop: speed zero, waypoints, path,
-    /// patrol / hold record, queued pathing actions and a loaded second barrel dropped; its target goes in the same tick, in Zod's
+    /// patrol / hold record, queued pathing actions and a loaded second barrel dropped; its target goes in the same tick, in the baseline's
     /// server pass, which first books what the vehicle itself hit earlier in that tick, or in its own hold); (2) while nobody is inside, the
     /// vehicle's own tick ends before the patrol, waypoint and fire steps (UnmannedHold), and whatever was handed to it meanwhile is
     /// dropped there; (3) the bridge queue lets go of it (ZBridges.ServeBridge), so it stands on a deck like any parked hull.
@@ -28,7 +28,7 @@ namespace GarisKomando.Sim
         /// kept. caught = a leftover found by the hold (statistics only). keepTarget = the call from the hit's own step: the target
         /// stays until the server pass of this tick (ZWorld.Tick, side effects). That pass books what THIS vehicle hit earlier in
         /// the same tick only while its target is still set (UpdateObjectHealth: the death of a unit it destroyed;
-        /// UpdateObjectDriverHealth: the vehicle it sniped), and drops the target itself (v.Disengage, as in Zod); when no pass
+        /// UpdateObjectDriverHealth: the vehicle it sniped), and drops the target itself (v.Disengage, under Classic rules); when no pass
         /// comes for it the hold drops it. It cannot fire meanwhile: the hold ends its tick before the fire step.</summary>
         internal void UnmannedStop(bool caught, bool keepTarget = false)
         {

@@ -10,16 +10,16 @@ namespace GarisKomando.Sim
     /// the default bot gives its order rounds to a random
     /// 15-35 % (+1) of its idle units every 4-12 s and matches each target to ONE mutually nearest unit, so an enemy fort is one target
     /// among the flags, crates and vehicles and a group parked beside it can wait minutes (headless: a blue squad 7.8 tiles from the
-    /// red fort stood 180 s). With DV60, every 2 s after Zod's round, each of the bot's own IDLE squad leaders and vehicles (no
+    /// red fort stood 180 s). With DV60, every 2 s after the baseline's round, each of the bot's own IDLE squad leaders and vehicles (no
     /// waypoint, not fighting, not stunned, can move) within <see cref="ZWorld.BotFinishTiles"/> tiles of a live enemy fort (or
-    /// <see cref="ZWorld.BotFinishTilesAllOut"/> while Zod's all-out tier says the bot is ahead on flags) and in the same region gets
-    /// the ENTER FORT order through the same command path as Zod's own orders (SEND_WAYPOINTS; the Easy CPU's attacker cap does not hold it back, it still counts toward it).
-    /// Killing every enemy unit still ends the game as in Zod.</item>
+    /// <see cref="ZWorld.BotFinishTilesAllOut"/> while the all-out tier says the bot is ahead on flags) and in the same region gets
+    /// the ENTER FORT order through the same command path as the baseline's own orders (SEND_WAYPOINTS; the Easy CPU's attacker cap does not hold it back, it still counts toward it).
+    /// Killing every enemy unit still ends the game under Classic rules.</item>
     /// <item><b>DV61 the crane mends damaged buildings</b>.
-    /// Zod's crane only rebuilds DESTROYED buildings. With DV61 an own or neutral
+    /// the baseline's crane only rebuilds DESTROYED buildings. With DV61 an own or neutral
     /// building (not a fort) that still stands but lost health is a crane target too (cursor, order, CPU): the crane drives to its
     /// crane entrance, stops there (never into the walls), works <see cref="ZWorld.CraneFixSeconds"/> s with the crane animation and
-    /// sparks, then the building is back to full health (Zod's AutoRepair). Destroyed buildings: Zod's drive in / out as before.</item>
+    /// sparks, then the building is back to full health (the baseline's AutoRepair). Destroyed buildings: the baseline's drive in / out as before.</item>
     /// </list>
     /// Deterministic: sim time, object order, no random draw, no view state.
     /// </summary>
@@ -29,7 +29,7 @@ namespace GarisKomando.Sim
         /// <summary>DV60 statistics: fort-entry orders the finisher gave.</summary>
         public int FinishOrders { get; private set; }
 
-        /// <summary>DV60, once per AI tick after Zod's order round and DV56.</summary>
+        /// <summary>DV60, once per AI tick after the baseline's order round and DV56.</summary>
         void FinishGame()
         {
             if (!ZWorld.BotFinishDeviation || W.GameOver) return;
@@ -48,7 +48,7 @@ namespace GarisKomando.Sim
                 if (u.StrikeHeld) continue;                                                                  // DV107: a member of a strike group goes with its group
                 if (u.CpuRepairHeld) continue;                                                               // DV137: a vehicle on its repair trip comes back first (ZBot.CpuRepair.cs)
                 if (u.CpuDefendHeld) continue;                                                               // DV136: a guard of the frontier stays at its flag (ZBot.CpuDefend.cs)
-                if (u.Waypoints.Count > 0 || u.IsMoving) continue;                                           // busy (Zod's orders, a grab, a dodge)
+                if (u.Waypoints.Count > 0 || u.IsMoving) continue;                                           // busy (the baseline's orders, a grab, a dodge)
                 if (u.AttackObject != null && InReach(u, u.AttackObject)) continue;                            // really fighting (target in its range)
                 ZObject f = null; double fd = double.MaxValue;
                 foreach (var o in W.Objects)
@@ -91,7 +91,7 @@ namespace GarisKomando.Sim
         /// <summary>
         /// PlayerPrefs oz_bot_finish, ClassicRulesKey.</summary>
         public static bool BotFinishDeviation = true;
-        /// <summary>DV60: tiles from the enemy fort centre within which an idle CPU unit storms it; while Zod's all-out tier is on.</summary>
+        /// <summary>DV60: tiles from the enemy fort centre within which an idle CPU unit storms it; while the baseline's all-out tier is on.</summary>
         public const int BotFinishTiles = 14, BotFinishTilesAllOut = 30;
         /// <summary>DV60: check interval (game s).</summary>
         public const double BotFinishInterval = 2.0;
@@ -102,7 +102,7 @@ namespace GarisKomando.Sim
         /// <summary>DV61: game seconds the crane works at the entrance of a damaged building.</summary>
         public const double CraneFixSeconds = 4.0;
 
-        /// <summary>GarisKomando deviation DV74 "a crane rebuilds any destroyed building or bridge". Zod's crane may only rebuild a destroyed
+        /// <summary>GarisKomando deviation DV74 "a crane rebuilds any destroyed building or bridge". the baseline's crane may only rebuild a destroyed
         /// building whose zone is neutral or its own team's, so a ruin in a zone the other side holds gave no
         /// repair cursor and no order. With DV74 every destroyed building that is not a fort, and every destroyed bridge, is a crane
         /// target for every team, whoever owns its zone (ZObject.CanBeRepairedByCrane: cursor, order, the command check). Nothing else

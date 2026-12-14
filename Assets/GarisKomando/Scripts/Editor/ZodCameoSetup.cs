@@ -193,7 +193,7 @@ namespace GarisKomando
         public static string Run(bool humanoid = true)
         {
             var log = new List<string> { "[ZodCameoSetup] " + (humanoid ? "Humanoid" : "Generic") };
-            if (!File.Exists(Fbx)) return "[ZodCameoSetup] " + Fbx + " missing: run work/staging/zod_cameo/apply_zodbriefing.py --apply first";
+            if (!File.Exists(Fbx)) return "[ZodCameoSetup] " + Fbx + " missing. Import the briefing model first.";
             AssetDatabase.StartAssetEditing();
             try
             {

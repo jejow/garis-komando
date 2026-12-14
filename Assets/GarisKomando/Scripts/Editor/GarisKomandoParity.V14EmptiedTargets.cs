@@ -7,7 +7,7 @@ namespace GarisKomando.EditorTools
 {
     /// <summary>The Deviations row DV176 "nobody keeps shooting a vehicle just emptied" (version 1.4; the rule: Sim/ZWorld.DropEmptied.cs).
     /// Measured headless (Editor/OzV14EmptiedTargetsCount.cs Quick, on a plain map); the whole check: menu GarisKomando/V1.4/Vehicle Exit Gun: Emptied
-    /// Targets Count (headless, DV176). The parity report's Zod rows switch it off (Editor/GarisKomandoParity.cs).</summary>
+    /// Targets Count (headless, DV176). The parity report's the baseline rows switch it off (Editor/GarisKomandoParity.cs).</summary>
     public static partial class GarisKomandoParity
     {
         static void AddEmptiedTargetsDeviation(List<Deviation> list)
@@ -26,14 +26,14 @@ namespace GarisKomando.EditorTools
                       + "stays and is carried out later on the empty vehicle (DV81 drops those for human teams only); EXIT DRIVER is GarisKomando's (DV171): before DV176 it left every other unit's "
                       + "target and attack orders on the emptied tank or mech, so an enemy jeep or squad went on shelling the empty hull",
                 gariskomando = "in the tick a vehicle is emptied, by EXIT DRIVER or by its crew shot out, every unit of every team (the computer's too) whose target it is disengages and every attack / "
-                        + "agro waypoint on it is taken out of its list, the first and every queued one (a unit whose first waypoint went stops its move, as Zod's loop does); the shot-out path "
-                        + "keeps Zod's loop for the target and the first waypoint and adds the computer's queued ones. Rounds already in the air may still land. Nothing picks the null team "
+                        + "agro waypoint on it is taken out of its list, the first and every queued one (a unit whose first waypoint went stops its move, as Classic's loop does); the shot-out path "
+                        + "keeps Classic's loop for the target and the first waypoint and adds the computer's queued ones. Rounds already in the air may still land. Nothing picks the null team "
                         + "by itself afterwards, and an explicit Ctrl attack order given after the emptying is carried out (DV81). In the computer's game: its unit attacking a vehicle whose "
                         + "driver the player lets out stops at once; its attack queued behind another order on a vehicle whose crew was shot out is no longer carried out. Integers and the "
                         + "world's own object order only (deterministic). Since kit u2_followups also: a fort gun / mortar committed to it and a heavy tank's "
                         + "loaded second barrel at it drop it in that tick, and the other two emptying paths do the same (a hero pilot's shuttle EXIT, a gun's EJECT)",
                 measured = measured,
-                toggle = "ZWorld.EmptiedTargetsDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows switch it off)",
+                toggle = "ZWorld.EmptiedTargetsDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Classic rows switch it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

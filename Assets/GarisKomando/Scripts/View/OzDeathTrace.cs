@@ -9,7 +9,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// While armed (GarisKomando/Deaths/Trace deaths, Play) every frame logs: the sim's MissileExploded blasts CombatView draws, the
-    /// Death events, the frame UnitView.Die runs and the death it picked (ragdoll + Zod flight / airborne / melt / pop), the robot's
+    /// Death events, the frame UnitView.Die runs and the death it picked (ragdoll + baseline flight / airborne / melt / pop), the robot's
     /// hips every frame for 6 s (first frame it moved 5 cm and 25 cm, apex, landing time and distance), the death / pop sound
     /// plays counted per frame (CombatAudio.PlayCounts), and blast reactions. On disarm it writes
     /// Die -> first motion in frames and ms, flight time, landing distance, sound frame). View only, off unless armed.
@@ -150,7 +150,7 @@ namespace GarisKomando
                               $"{F(t.dieFrame, t.move5, t.dieT, t.move5T)} | {F(t.dieFrame, t.move25, t.dieT, t.move25T)} | " +
                               $"{(t.soundFrame < 0 ? "-" : (t.soundFrame - t.dieFrame) + " f")} | {F(t.dieFrame, t.landFrame, t.dieT, t.landT)} | {t.apex:0.0} m | {t.landDist:0.0} m |");
             md.AppendLine();
-            md.AppendLine("Expected (deaths_mech_v1): blast -> Die 0 f (same frame), Die -> 5 cm 1-2 f, death sound 0 f, missile deaths fly 3.5-4.4 s (Zod ERobotTurrent), landing <= 6 m + ragdoll roll.");
+            md.AppendLine("Expected (deaths_mech_v1): blast -> Die 0 f (same frame), Die -> 5 cm 1-2 f, death sound 0 f, missile deaths fly 3.5-4.4 s (Classic trajectory), landing <= 6 m + ragdoll roll.");
             File.WriteAllText(Path.Combine(dir, $"death_trace_{stamp}.csv"), csv.ToString());
             File.WriteAllText(Path.Combine(dir, $"death_trace_{stamp}.md"), md.ToString());
             Debug.Log($"[Garis Komando] death trace written: {Path.Combine(dir, $"death_trace_{stamp}.md")}\n{md}");

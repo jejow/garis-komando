@@ -16,7 +16,7 @@ namespace GarisKomando.EditorTools
     ///    saw land at +0.6 m, so it drew the raw floor patch (faceted, its own normals) with an object foam ring = the
     ///    triangular / square patch. Fixed by the new T_WaterBedMap_L02.png (baked from the whole rendered ground, copied by
     ///    apply.py) + seam normals: GND3_FloorPatch, TER_Ground and TER_RiverBed share one smooth normal on every common vertex.
-    /// 2. WAT_Water only grew 4-connected by one 1 m cell from the Zod water tiles: diagonal corner cells and one narrow trench
+    /// 2. WAT_Water only grew 4-connected by one 1 m cell from the baseline water tiles: diagonal corner cells and one narrow trench
     ///    (tile 43,37-38) lay below the water level with no surface (a dry notch / a broken stream). Rebuilt here: every cell
     ///    with ground below the water level that is 8-connected to the river gets water.
     /// 3. WAT_BridgeSpan_* quads lay on top of WAT_Water beside every bridge (double blended strips): the rebuilt WAT_Water
@@ -263,7 +263,7 @@ namespace GarisKomando.EditorTools
             float sd = BedEnc.y + c.g * BedEnc.z, y = BedEnc.w + c.b * BedEncY;
             bool ok = sd > 0f && y < -0.5f;
             msg = ok ? $"new bed map installed (corner 34,50: sd {sd:0.00} m, bed y {y:0.00} m)"
-                     : $"the bed map is still the OLD one (corner 34,50: sd {sd:0.00} m, bed y {y:0.00} m): run work/staging/water_corners_v1/apply.py, then this menu again";
+                     : $"the bed map is still the OLD one (corner 34,50: sd {sd:0.00} m, bed y {y:0.00} m): refresh the bed map before trying again";
             return ok;
         }
 

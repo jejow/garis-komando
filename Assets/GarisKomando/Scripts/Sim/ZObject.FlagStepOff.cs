@@ -3,7 +3,7 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Zod: a vehicle that takes a flag (CheckFlagCaptures, the first enemy box that touches it) simply ends its order there and parks on top
+    /// the baseline: a vehicle that takes a flag (CheckFlagCaptures, the first enemy box that touches it) simply ends its order there and parks on top
     /// of the flag for good. GarisKomando (switch on): a VEHICLE (never a robot, a gun or the shuttle) of any team, the CPU's too, that captured a flag
     /// and then stands still on it with no further order rolls ONCE a short way off it, to the nearest free spot right beside the flag:
     /// <list type="bullet">
@@ -13,7 +13,7 @@ namespace GarisKomando.Sim
     /// FlagOffMaxPx (40 px) per axis (about 1.6 tiles at most, mostly 18-26 px); cost = the squared move x a weight by the angle to its last
     /// heading (ahead 2, within 45 degrees 3, sideways 5, back-sideways 8, straight back 12: it rolls on rather than turning round, no dance);
     /// ties go by the fixed direction order E, SE, S, SW, W, NW, N, NE;</item>
-    /// <item>free: the box at the spot and half way there clear of the vehicle map grid (Zod's own WithinImpassable: water, rock, cliff, lava,
+    /// <item>free: the box at the spot and half way there clear of the vehicle map grid (the baseline's own WithinImpassable: water, rock, cliff, lava,
     /// buildings, map edge), in the same vehicle region, and 2 px clear of every other object except bridges and loose map items (units of
     /// both teams, guns, buildings, other flags, rocks, wrecks, props); every unit at least the pathing gate's spacing from the spot (and no
     /// nearer half way than now), no unit's MOVE goal within it, the spot outside the lanes' keep-clear areas (review 9 Nov: the roll never
@@ -30,7 +30,7 @@ namespace GarisKomando.Sim
     /// tick right after CheckFlagCaptures); no float or double is read or computed here (the heading is the integer pixel vector of its own
     /// last moves, not the view's facing).
     /// Switch: ZWorld.FlagStepOffDeviation (View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; held off in the parity's
-    /// Zod rows and every counted check that does not set it itself). Off = Zod: nothing here runs (the order hook only notes the stop spot).
+    /// the baseline rows and every counted check that does not set it itself). Off = the baseline: nothing here runs (the order hook only notes the stop spot).
     /// The flag never blocks movement in the rules (checked for this kit: no flag is SetImpassable, IsDestroyableImpass stays false; flags only
     /// count as occupied for a shuttle's landing spot, the Unit editor's placement and the platform / exit-lane spot tests).
     /// </summary>
@@ -126,7 +126,7 @@ namespace GarisKomando.Sim
             if (HoldPosition || Patrolling) { flagOffId = -1; FlagStepOffStay("stays: hold / patrol"); return; }
             if (Math.Abs(CenterX - flagOffRx) + Math.Abs(CenterY - flagOffRy) >= 6)                     // its own last heading: the pixel vector of its last moves
             { flagOffHx = CenterX - flagOffRx; flagOffHy = CenterY - flagOffRy; flagOffRx = CenterX; flagOffRy = CenterY; }
-            if (Waypoints.Count > 0 || AttackObject != null) { flagOffIdle = -1; return; }              // still finishing the capture drive, or fighting: wait (review 9 Nov: no IsMoving here, Zod's velocity hysteresis can leave it true on an idle unit for good: ZPathing.Moving; it is a double test too)
+            if (Waypoints.Count > 0 || AttackObject != null) { flagOffIdle = -1; return; }              // still finishing the capture drive, or fighting: wait (review 9 Nov: no IsMoving here, the baseline's velocity hysteresis can leave it true on an idle unit for good: ZPathing.Moving; it is a double test too)
             if (flagOffIdle < 0) { flagOffIdle = now; return; }
             if (now - flagOffIdle < FlagOffSettleTicks) return;
             flagOffId = -1;                                                                                 // decided once
@@ -227,7 +227,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>DV184 switch: a vehicle steps off the flag it captured (Sim/ZObject.FlagStepOff.cs). View/ZGame.cs: on at every start, off in
-        /// 'Classic mode'. Headless default off (Zod: it parks on the flag).</summary>
+        /// 'Classic mode'. Headless default off (the baseline: it parks on the flag).</summary>
         public static bool FlagStepOffDeviation = false;
         /// <summary>Checks: step-offs started, captures that stayed (both teams, every world of this process).</summary>
         public static int FlagStepOffs, FlagStepOffStays;

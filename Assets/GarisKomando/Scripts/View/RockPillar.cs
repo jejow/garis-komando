@@ -5,7 +5,7 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// Intact until 50 % HP, then the broken stump with a dust puff and a few chunks; at 0 HP (Zod
+    /// Intact until 50 % HP, then the broken stump with a dust puff and a few chunks; at 0 HP (the simulation
     /// removes the rock) the biome's 8-chunk set flies (no rubble heap: only a scorch and a few loose stones that fade) with real physics, bounces,
     /// settles, freezes and sinks away. Rocks take explosive damage only, so every stage change is a blast.
     /// </summary>

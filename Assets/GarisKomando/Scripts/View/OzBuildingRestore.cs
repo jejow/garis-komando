@@ -9,7 +9,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// 1.5 factory_restore_crane_r3 (VIEW ONLY: the rules revive the building exactly when they did; it produces, owns and is targeted as
-    /// before). A destroyed robot / vehicle factory, radar or repair station that the rules revive (a crane's repair, or Zod's own rebuild)
+    /// before). A destroyed robot / vehicle factory, radar or repair station that the rules revive (a crane's repair, or baseline own rebuild)
     /// used to rise 35 % out of its rubble with haze puffs. Now it gets the bridges' restore (kit bridge_restore_r3, same shader, materials,
     /// sounds and look), scaled to the building, over <see cref="Span"/> s:
     /// <list type="bullet">

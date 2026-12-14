@@ -37,8 +37,7 @@ namespace GarisKomando
         static string Staging()
         {
             string p = Application.dataPath.Replace('\\', '/');
-            int i = p.IndexOf("/projects/", StringComparison.Ordinal);
-            return i > 0 ? p.Substring(0, i) + "/work/staging/v1_2_20261022" : "";
+            return System.IO.Path.GetFullPath(System.IO.Path.Combine(p, "../Captures/Review/v1_2_20261022"));
         }
         void Log(string s) { sb.AppendLine(s); Debug.Log("[OzBlueCutsceneProof] " + s); }
         void Check(string what, bool ok) { if (ok) passes++; else fails++; Log((ok ? "PASS " : "FAIL ") + what); }

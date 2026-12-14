@@ -6,7 +6,7 @@ namespace GarisKomando.Sim
     public enum FortDefenderPhase { Down, Rising, Up, Lowering }
 
     /// <summary>
-    /// Zod's forts have no crew of their own; this adds one.
+    /// the baseline's forts have no crew of their own; this adds one.
     /// <list type="bullet">
     /// <item><b>Under attack</b> = the fort lost health to an ENEMY shot or blast within the last <see cref="ZWorld.FortDefenderAlarm"/>
     /// s (LastEnemyHit, the same record and the same 4 s window as the "our fort is taking fire" warning, FortAlert.HitWindow).
@@ -17,7 +17,7 @@ namespace GarisKomando.Sim
     /// with the fort model's yaw (fort_back 0, fort_front 180 deg, GarisKomandoSetup.Spawn) and 1 px = 1/8 m. The ring nearest the last
     /// attacker (its centre when that shot or blast landed; the blast point when the attacker was already gone). One hatch per
     /// nest, in its centre (the only free deck there: 0.5 m to the bags; the nests open toward the gun platform's corner blocks).</item>
-    /// <item><b>The man</b>: a real grunt ZObject of the fort's team (Zod grunt settings: 1081 HP, 120 px range, 11 HP at 70 % every
+    /// <item><b>The man</b>: a real grunt ZObject of the fort's team (the baseline grunt settings: 1081 HP, 120 px range, 11 HP at 70 % every
     /// 0.5 s, ProcessAttackDamage's hitscan branch, DV23 line of sight from his ring with his fort's tiles exempt like a tower gun),
     /// standing on the ring centre (inside the fort's impassable tiles). Every unit can target him like any robot (passive engage,
     /// attack-move, orders, the CPU's all-out targets); rifles, shells, splash and grenades hurt him; he dies like a robot (Death
@@ -25,19 +25,19 @@ namespace GarisKomando.Sim
     /// shelling the wall on his side reaches his ring with its splash, and without the cover he died in a median 8.6 s, unseen. He
     /// never snipes drivers (a hatch rifle, like DV31's crane driver: a fixture of the fort does not empty tanks at its door). He
     /// takes no orders (SendWaypoints refuses him), is never selectable, never moves (move speed 0: no dodging), never captures
-    /// flags or boards anything, is left out of the pathing layer (spacing, stuck guard), of Zod's scuffle nudges, of the unit
+    /// flags or boards anything, is left out of the pathing layer (spacing, stuck guard), of the baseline's scuffle nudges, of the unit
     /// count (the 70 cap), of the no-units rule and of the game-end check, and the CPU never counts him as its own unit.</item>
     /// <item><b>Timing</b>: he comes up at once (the tick after the hit) through the hatch of the chosen ring: <see
     /// cref="ZWorld.FortDefenderPop"/> s for the lid and the climb (targetable, not firing yet), then he fights: target = the fort's
     /// last attacker when it is in his range, else the nearest enemy unit in range (ties: object order), re-checked every 0.5 s
-    /// (Zod's passive engage interval). When the attack ends he goes down (<see cref="ZWorld.FortDefenderLower"/> s) and is removed
+    /// (baseline passive engage interval). When the attack ends he goes down (<see cref="ZWorld.FortDefenderLower"/> s) and is removed
     /// (gone, not dead: his health is kept for the next time). While the attack goes on from another ring's side (that ring nearer
     /// by more than <see cref="ZWorld.FortDefenderSwitchMarginPx"/> px) for <see cref="ZWorld.FortDefenderSwitchHold"/> s and he has
     /// nobody in range, he goes down and comes up there (<see cref="ZWorld.FortDefenderTransit"/> s through the fort). Killed: the
     /// next one may come out <see cref="ZWorld.FortDefenderRespawn"/> s later (FortAlert's 20 s attack-wave calm; at most one free
     /// grunt per 20 s and only while the fort is being hit, about a fort's own grunt rate at 0 flags: a squad of 3 in 72 s).</item>
     /// </list>
-    /// Deterministic (multiplayer-ready): sim time, integer px, fixed object order, Zod's rand() stream only for his own hit rolls;
+    /// Deterministic (multiplayer-ready): sim time, integer px, fixed object order, the baseline's rand() stream only for his own hit rolls;
     /// nothing is drawn from it while he does not exist, so with DV41 off (ZWorld.FortDefenderDeviation) the sim is the previous
     /// build bit for bit. Pure sim: no Unity API, no frame time, no view state. The view (FortDefenderView, UnitView.FortDefender)
     /// only reads FortDefenderState / PhaseAt / Ring / Man and the man's ZObject.
@@ -267,7 +267,7 @@ namespace GarisKomando.Sim
             SetFdPhase(FortDefenderPhase.Lowering, time);
         }
 
-        /// <summary>DV41: a grunt of the fort's team on ring `ring`'s centre (Zod grunt settings, move speed 0, no driver sniping),
+        /// <summary>DV41: a grunt of the fort's team on ring `ring`'s centre (the baseline grunt settings, move speed 0, no driver sniping),
         /// with the health he went down with last time; the view spawns from the Created event (otherId = the fort).</summary>
         void FortDefenderSpawn(double time, int ring)
         {
@@ -275,7 +275,7 @@ namespace GarisKomando.Sim
             var m = World.CreateObject("robot", ZWorld.FortSniperDeviation ? "sniper" : "grunt", x - 8, y - 8, Owner);   // DV111: a sniper of the fort's team (ZWorld.Kc5Rules.cs); off = the grunt
             m.DefenderFortId = Id;
             m.fdWalkMps = m.MoveSpeed / 8.0;
-            m.MoveSpeed = 0; m.RealMoveSpeed = 0;                                                  // no Zod movement: no pathing, no dodging
+            m.MoveSpeed = 0; m.RealMoveSpeed = 0;                                                  // no the baseline movement: no pathing, no dodging
             m.CanSnipe = ZWorld.FortDefenderSnipes;
             if (!ZWorld.FortSniperDeviation) m.Damage *= ZWorld.CrewRifleMul;
             if (fdHealth > 0) m.Health = Math.Min(m.MaxHealth, fdHealth);
@@ -292,7 +292,7 @@ namespace GarisKomando.Sim
 
         // ------------------------------------------------------------------ the man's tick (ZObject.ProcessServer)
         /// <summary>DV41: the defender's whole ProcessServer: no waypoints, no pathing, no auto-grab; while his fort says Up he picks a
-        /// target every 0.5 s and fires Zod's grunt rifle (ProcessAttackDamage).</summary>
+        /// target every 0.5 s and fires the baseline's grunt rifle (ProcessAttackDamage).</summary>
         void FortDefenderManStep(double time)
         {
             var f = World.Get(DefenderFortId);
@@ -333,8 +333,8 @@ namespace GarisKomando.Sim
             else if (fdLobTarget != null) FdLob(time, fdLobTarget);
         }
 
-        /// <summary>An enemy unit this defender can shoot now: Zod's CanAttackObject, his grunt range from the ring (centre to
-        /// centre), Zod's engage barrier and DV23's line (his fort's own tiles exempt); walking on: and a clear line past the fort's own
+        /// <summary>An enemy unit this defender can shoot now: the baseline's CanAttackObject, his grunt range from the ring (centre to
+        /// centre), the baseline's engage barrier and DV23's line (his fort's own tiles exempt); walking on: and a clear line past the fort's own
         /// towers and gun block (FortDefenderLineClear) from where he stands.</summary>
         bool FortDefenderValid(ZObject o)
         {
@@ -455,7 +455,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>Could he fire at o from deck node s: grunt range (centre to centre), a clear line past the towers and the gun block,
-        /// Zod's engage barrier and DV23's line from that spot (his fort's own tiles exempt).</summary>
+        /// the baseline's engage barrier and DV23's line from that spot (his fort's own tiles exempt).</summary>
         bool FdShotFrom(ZObject f, int s, ZObject o, double tx, double tz)
         {
             double sx = FortDefenderDeck[s * 2], sz = FortDefenderDeck[s * 2 + 1];
@@ -488,7 +488,7 @@ namespace GarisKomando.Sim
             o != null && o != this && o.IsUnit && !o.Destroyed && o.KillAt < 0 && o.Owner != Team.Neutral && o.Owner != Owner && CanAttackObject(o)
             && Within(f.CenterX, f.CenterY, o.CenterX, o.CenterY, FdLobRange + 64);
 
-        /// <summary>His throw range from the roof: his grunt range (Zod's grenade throw) + ZWorld.FortDefenderLobBonusPx for the height of
+        /// <summary>His throw range from the roof: his grunt range (the baseline's grenade throw) + ZWorld.FortDefenderLobBonusPx for the height of
         /// the deck (6.3 m up), so the threat radius that calls him up (FortDefenderThreatPx) is within his reach from its side.</summary>
         int FdLobRange => AttackRadius + (ZWorld.FortDefenderIdleDeviation ? ZWorld.FortDefenderLobBonusPx : 0);
 
@@ -591,7 +591,7 @@ namespace GarisKomando.Sim
 
         /// <summary>One tick of walking along the deck graph toward fdGoal at grunt speed (turns back mid-edge when the goal is nearer
         /// that way; holds still while a grenade leaves his hand). Moves his map px with him (XOver / YOver carry, Dx / Dy = his walk
-        /// velocity in px/s for the view's gait and Zod's target lead). True = he arrived on a node this tick.</summary>
+        /// velocity in px/s for the view's gait and the baseline's target lead). True = he arrived on a node this tick.</summary>
         bool FdWalk(ZObject f, double time, double dt)
         {
             FdGraph();
@@ -636,7 +636,7 @@ namespace GarisKomando.Sim
             return arrived;
         }
 
-        /// <summary>A grenade lobbed at t: Zod's grenade (grenade_damage x MAX_UNIT_HEALTH, its radius, speed and cooldown, the lead and
+        /// <summary>A grenade lobbed at t: the baseline's grenade (grenade_damage x MAX_UNIT_HEALTH, its radius, speed and cooldown, the lead and
         /// +-24 px scatter of ProcessAttackDamage's grenade branch), from his own supply (3, +1 every 10 s), bypassing DV23's LosHoldShot
         /// (a lob needs no line: DV40, a grunt may grenade anyone); he stands still for the throw (1.1 s, the view's throw clip).</summary>
         void FdLob(double time, ZObject t)
@@ -645,7 +645,7 @@ namespace GarisKomando.Sim
             if (!EstimateMissileTarget(t, MissileSpeed, out int tx, out int ty)) { tx = t.CenterX; ty = t.CenterY; }
             tx += World.Rng.Next(48) - 24; ty += World.Rng.Next(48) - 24;
             var m = new ZMissile { team = Owner, attackerId = Id, targetId = t.Id, playerGiven = false, grenade = true };
-            m.damage = World.ThrownGrenadeDamage; m.radius = World.ThrownGrenadeRadius;   // DV104: as a squad's grenade (ZWorld.GrenadeBoost.cs); Zod's damage and radius, as the summary above says, only with the rule off
+            m.damage = World.ThrownGrenadeDamage; m.radius = World.ThrownGrenadeRadius;   // DV104: as a squad's grenade (ZWorld.GrenadeBoost.cs); the baseline's damage and radius, as the summary above says, only with the rule off
             m.x = tx; m.y = ty; m.CalcExplodeTime(CenterX, CenterY, World.S.grenade_missile_speed, time);
             fdNades--; FortDefenderLobs++;
             fdNextNade = nextDamageTime = time + World.S.grenade_attack_speed;
@@ -675,7 +675,7 @@ namespace GarisKomando.Sim
     {
         /// <summary>fort_defender_v1 DV41: a fort under attack sends a grunt up through a roof hatch into the sandbag ring on the attack's
         /// side (ZObject.FortDefender.cs). OFF = Classic mode (forts have no crew). Static like GrenadeRuleDeviation; ZGame sets it at
-        /// every start (PlayerPrefs oz_fort_defender, ClassicRulesKey); the parity report's Zod rows run with it off.</summary>
+        /// every start (PlayerPrefs oz_fort_defender, ClassicRulesKey); the parity report's the baseline rows run with it off.</summary>
         public static bool FortDefenderDeviation = true;
         /// <summary>
         /// He walks the roof deck (ZObject.FortDefenderDeck) to a spot with a clear line past the
@@ -693,7 +693,7 @@ namespace GarisKomando.Sim
         /// <summary>The extra throw range from the roof (px; 64 px = 8 m: 120 + 64 = 184 px from his spot, and his spots stand up to
         /// 62 px off the fort centre on the side he walks to, so 246 px of the 250 px threat radius).</summary>
         public const int FortDefenderLobBonusPx = 64;
-        /// <summary>250 px = Zod's own "fort in danger" radius (the FORT music level; 31 m); 160 px = 20 m, the
+        /// <summary>250 px = the baseline's own "fort in danger" radius (the FORT music level; 31 m); 160 px = 20 m, the
         /// fort's walls and gate apron.</summary>
         public const int FortDefenderThreatPx = 250, FortDefenderNearPx = 160;
         /// <summary>DV41 grenades: his supply when he comes up fresh, one back every FortDefenderNadeRefill s of sim time (at most 3).</summary>
@@ -718,10 +718,10 @@ namespace GarisKomando.Sim
         /// <summary>DV41: a ring change needs the new ring nearer the attack by more than this (px, 3 m): no swaps between the two rings
         /// of one side when shells scatter along the wall between them.</summary>
         public const int FortDefenderSwitchMarginPx = 24;
-        /// <summary>DV41: target check interval (Zod's CheckPassiveEngage).</summary>
+        /// <summary>DV41: target check interval (the baseline's CheckPassiveEngage).</summary>
         public const double FortDefenderScan = 0.5;
         /// <summary>DV41: a blast whose centre lies outside his sandbag nest (farther than the bags' outer edge, 1.38 m = 11 px, from
-        /// him) hurts him by 1 / FortDefenderNestCover of Zod's splash (ZWorld.ProcessMissileDamage); a shell into the nest, rifles,
+        /// him) hurts him by 1 / FortDefenderNestCover of the baseline's splash (ZWorld.ProcessMissileDamage); a shell into the nest, rifles,
         /// lasers and flames hit him in full. Measured (tools/FdTests assault): without it a heavy tank shelling the fort wall on his
         /// side (its 50 px splash reaches the rings, 48-63 px inside the walls) killed every defender in a median 8.6 s, before he
         /// had fired a shot.</summary>

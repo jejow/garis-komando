@@ -462,7 +462,7 @@ namespace GarisKomando
                 var d = new DirectoryInfo(Application.dataPath);
                 for (int i = 0; i < 8 && d != null; i++, d = d.Parent)
                 {
-                    var p = Path.Combine(d.FullName, "work", "staging", "v1_4", "owner_frames");
+                    var p = Path.Combine(d.FullName, "Captures", "Review", "v1_4", "owner_frames");
                     if (Directory.Exists(p)) return Path.Combine(p, "fog_radar");
                 }
             }

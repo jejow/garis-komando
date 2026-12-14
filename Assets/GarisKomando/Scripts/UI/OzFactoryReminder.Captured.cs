@@ -29,7 +29,7 @@ namespace GarisKomando
             return list.Count > 0 ? list[0] : null;
         }
 
-        /// <summary>It runs its default production: the default unit with nothing queued (Zod's own queue rule keeps one repeat copy of
+        /// <summary>It runs its default production: the default unit with nothing queued (baseline own queue rule keeps one repeat copy of
         /// it), or nothing at all (stopped: he has to choose).</summary>
         public static bool OnDefaultProduction(ZObject b)
         {

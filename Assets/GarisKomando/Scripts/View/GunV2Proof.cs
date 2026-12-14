@@ -112,8 +112,8 @@ namespace GarisKomando
     /// </summary>
     public class GunV2Proof : MonoBehaviour
     {
-        static readonly string Root = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../.."));
-        static readonly string Dir = Path.Combine(Root, "work/staging/v1_2_20261022/v2_units/gun/proof");
+        static readonly string Root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+        static readonly string Dir = Path.Combine(Root, "Captures/Review/v1_2_20261022/v2_units/gun/proof");
         public const string AutoPref = "oz_gn2proof_auto";
         static OzUnitModels M => OzGun.Models;
         string job; float lastMark; bool done; int errors; float hot = -1f, lastSample = -1f; int peak = -1;
@@ -503,7 +503,7 @@ namespace GarisKomando
             // the turret's kick and the base (GunWatch)
             var jt = GunTarget(spots["red_v1"], spots["red_v2"], spots["jeep"], r1.U.attack_radius);
             var jeep = W.CreateObject("vehicle", "jeep", jt.x * 16, jt.y * 16, Team.Blue); g.SpawnUnitView(jeep);
-            jeep.MaxHealth = 100000000; jeep.SetHealth(jeep.MaxHealth); jeep.Damage = 0; jeep.AttackRadius = 0; jeep.MoveSpeed = 0; units.Add((jeep, "target"));   // MoveSpeed 0: Zod's DodgeMissile never moves it out of reach
+            jeep.MaxHealth = 100000000; jeep.SetHealth(jeep.MaxHealth); jeep.Damage = 0; jeep.AttackRadius = 0; jeep.MoveSpeed = 0; units.Add((jeep, "target"));   // MoveSpeed 0: baseline DodgeMissile never moves it out of reach
             foreach (var (o, _) in units) if (o != jeep && o.Owner == Team.Blue) o.AttackRadius = 0;
             var vv = new[] { View(r1), View(r2) };
             var watch = new[] { new GunWatch("v1", vv[0], 1), new GunWatch("v2", vv[1], 2) };
@@ -596,7 +596,7 @@ namespace GarisKomando
             Verdict("damage_fire", GarisKomandoDamageStates.Ignited - ign0 >= 2, $"{GarisKomandoDamageStates.Ignited - ign0} fires lit (both at 20 %)");
             if (done) yield break;
 
-            // death: both destroyed at once; a 10 fps frame burst for the MP4; 2-4 s later the chair breaks off and the turret is tossed (Zod's
+            // death: both destroyed at once; a 10 fps frame burst for the MP4; 2-4 s later the chair breaks off and the turret is tossed (baseline
             // ECannonDeath); the base breaks into parts (DV18: 1 in 2 by the unit's seed; WreckFx.Force 1 for this step so both are shown, then 0)
             float td = Time.unscaledTime; int chairs0 = GunChairDebris.Broken; int force0 = WreckFx.Force; WreckFx.Force = 1;
             string mp4 = Path.Combine(Dir, "mp4_" + g.level); Directory.CreateDirectory(mp4);
@@ -619,7 +619,7 @@ namespace GarisKomando
             Mark($"death burst: {burstN} frames in {mp4} (ffmpeg -framerate 10 -i f_%03d.png); WreckFx.Force back to {force0}");
             int chairs = GunChairDebris.Broken - chairs0;
             for (int i = 0; i < 2; i++)
-                Verdict("death_" + (i == 0 ? "v1" : "v2"), tossed[i] && broke[i], $"the turret tossed {tossed[i]} (Zod's ECannonDeath toss of CannonTurretYaw), the base broke into parts {broke[i]} (WreckPieces, within {T - fw:0.0} s)");
+                Verdict("death_" + (i == 0 ? "v1" : "v2"), tossed[i] && broke[i], $"the turret tossed {tossed[i]} (Classic's ECannonDeath toss of CannonTurretYaw), the base broke into parts {broke[i]} (WreckPieces, within {T - fw:0.0} s)");
             Verdict("chair_breaks_off", chairs >= 1, $"GunChairDebris: {chairs} chair(s) broke off as their own debris before the tosses (v1 its pan + backrest; v2 has no chair, k92)");   // k92: the gun v2 has no chair (View/OzGun.K92.cs)
             Verdict("death_sounds", Count(td, "dst_turret_toss") >= 2 && Count(td, "dst_debris_metal") >= 2,
                     $"dst_turret_toss {Count(td, "dst_turret_toss")}, dst_debris_metal {Count(td, "dst_debris_metal")}; blasts: exp_large {Count(td, "exp_large")}, explosion {Count(td, "explosion")}, vdeath {Count(td, "vdeath")}");

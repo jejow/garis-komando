@@ -5,7 +5,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     ///
-    /// Zod's only engagement test besides range is EngageBarrierBetween (a destroyable rock / hut / map
+    /// the baseline's only engagement test besides range is EngageBarrierBetween (a destroyable rock / hut / map
     /// object between two tiles, both Bresenham directions); it is kept unchanged. DV23 adds, for DIRECT fire only, the same
     /// symmetric tile walk (ZPathFinder.Bresenham from the shooter's centre tile to the target's centre tile and back) over a
     /// sight grid: cliffs (tile class Impassable), building tiles whose mesh covers >= 40 % (ZClearance table, forts incl.
@@ -20,7 +20,7 @@ namespace GarisKomando.Sim
     /// blocked target), ProcessAttackDamage (never fires a direct shot without a line), ProcessAgroWP (line lost = the agro
     /// ends: the unit picks another visible target), ProcessAttackWP (an ordered target without a line: path to the nearest
     /// spot in range with a clear shot, found by a breadth-first walk of the unit's own A* graph; none anywhere = the order
-    /// ends), the DV9 duel headings (end point must keep the line). Zod's damage, ranges, rates and rolls are untouched.
+    /// ends), the DV9 duel headings (end point must keep the line). the baseline's damage, ranges, rates and rolls are untouched.
     ///
     /// Cheap and deterministic: a result depends only on the two tiles, the exemptions and which blockers are alive, so it is
     /// memoised per (shooter tile, target tile, exemptions); the memo is dropped whenever a blocker dies or revives (a
@@ -194,8 +194,8 @@ namespace GarisKomando.Sim
         // ------------------------------------------------------------------ nearest spot with a clear shot
         int[] seen; int seenStamp; int[] queue;
 
-        /// <summary>Breadth-first walk of the unit's own A* graph (ZReach component, Zod's StepOk moves) from where it stands to
-        /// the nearest footprint whose centre is within `range` of the target with a clear line (and no Zod barrier). Deterministic
+        /// <summary>Breadth-first walk of the unit's own A* graph (ZReach component, the baseline's StepOk moves) from where it stands to
+        /// the nearest footprint whose centre is within `range` of the target with a clear line (and no the baseline barrier). Deterministic
         /// (fixed neighbour order). False = no such spot anywhere the unit can go.</summary>
         internal bool NearestShotSpot(ZObject u, ZObject t, int range, out int sx, out int sy)
         {
@@ -244,14 +244,14 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>GarisKomando deviation DV23 (line of sight for direct fire, ZSight). OFF = Zod (range + destroyable barriers only).
+        /// <summary>GarisKomando deviation DV23 (line of sight for direct fire, ZSight). OFF = the baseline (range + destroyable barriers only).
         /// Static like DuelDeviation; ZGame sets it at every start (PlayerPrefs oz_los_sim, off in 'Classic mode').</summary>
         public static bool LosDeviation = true;
         ZSight sight;
         /// <summary>The line-of-sight grid (built on first use, after the map objects exist).</summary>
         public ZSight Sight => sight ??= new ZSight(this);
 
-        /// <summary>CreateObject hook (after Zod's SetMapImpassables): DV22 mesh tiles, DV23 sight blockers created later.</summary>
+        /// <summary>CreateObject hook (after the baseline's SetMapImpassables): DV22 mesh tiles, DV23 sight blockers created later.</summary>
         void OnCreatedLosClearance(ZObject o)
         {
             Clearance?.OnCreated(o);
@@ -274,7 +274,7 @@ namespace GarisKomando.Sim
         /// The unit's EYES, whatever its weapon
         /// (arcing fire included): the same DV23 tile line. Every automatic move toward something (idle agro, attack-move picks,
         /// auto-grab of flags, empty vehicles / cannons and grenade crates) needs it; explicit player orders never do. Off with
-        /// the DV23 switch ('Classic mode': Zod's blind radius checks).</summary>
+        /// the DV23 switch ('Classic mode': the baseline's blind radius checks).</summary>
         public bool CanSee(ZObject t) => t == null || !ZWorld.LosDeviation || !AutoSight || World == null || World.Sight.Clear(this, t);
         /// <summary></summary>
         public static bool AutoSight = true;
@@ -293,8 +293,8 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        /// <summary>DV23 hook in ProcessAttackWP's planning step. Zod's goal stays when the unit has a line to the target, or when
-        /// Zod walks straight at a reachable target from further than range + LosPlanBand (the line comes on the way; the walk
+        /// <summary>DV23 hook in ProcessAttackWP's planning step. the baseline's goal stays when the unit has a line to the target, or when
+        /// the baseline walks straight at a reachable target from further than range + LosPlanBand (the line comes on the way; the walk
         /// stops at the first spot in range WITH a line). Otherwise the goal becomes the nearest spot in range with a clear shot.
         /// Returns false when no reachable spot has a shot: the order ends (the unit picks another visible target).</summary>
         bool LosPlanAttack(ZObject t, bool zodDirect, ref int ex, ref int ey)
@@ -309,7 +309,7 @@ namespace GarisKomando.Sim
             LosDropped++;
             return false;
         }
-        /// <summary>DV23: beyond attack range + this (px) an attack order keeps Zod's straight walk at the target.</summary>
+        /// <summary>DV23: beyond attack range + this (px) an attack order keeps the baseline's straight walk at the target.</summary>
         public const int LosPlanBand = 64;
         /// <summary>DV23: a shot spot lies this far (px) inside the attack range (tile rounding).</summary>
         public const int LosSpotSlack = 4;

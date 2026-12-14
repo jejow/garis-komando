@@ -10,13 +10,13 @@ namespace GarisKomando
 {
     /// <summary>
     /// Pause menu, options and controls (guide 9.12, mock-up mock_pause_options): Esc (or the MENU button) pauses the game
-    /// like Zod's pause (ZGame.paused: the sim clock stops; Time.timeScale 0 freezes the animations; UI runs on unscaled
+    /// like the baseline pause (ZGame.paused: the sim clock stops; Time.timeScale 0 freezes the animations; UI runs on unscaled
     /// time) and dims the world through a post volume (saturation -55, exposure -1.2, vignette 0.4) plus a GM_950 35 %
     /// overlay. Left: the hazard-lidded pause panel with the PAUSED stencil and RESUME / OPTIONS / CONTROLS / RESTART LEVEL /
     /// QUIT TO MAIN MENU. Right: OPTIONS (game speed 25-400 %, music / effects / voice volumes, edge
     /// scroll, health bars, screen shake, reduced motion, UI scale) or CONTROLS (the key list). Settings persist in
     /// PlayerPrefs (oz_*). Esc does not open the menu while a production window, the rally tool or cannon placement owns
-    /// it (those close first), and never over the end screen. Fixes Zod quirk 1: Esc no longer quits.
+    /// it (those close first), and never over the end screen. Fixes baseline quirk 1: Esc no longer quits.
     /// </summary>
     [DefaultExecutionOrder(-44)]
     public partial class GarisKomandoPauseMenu : MonoBehaviour                                     // 1.4: partial, the camera rows (UI/GarisKomandoPauseMenu.CamControls.cs)
@@ -342,7 +342,7 @@ namespace GarisKomando
             hud.ApplyUiScale();
         }
 
-        // ------------------------------------------------------------------ controls (Zod key table + GarisKomando camera keys)
+        // ------------------------------------------------------------------ controls (baseline key table + GarisKomando camera keys)
         // 1.5 kit player_reports_1111 P3: the old fixed key table (Keys, with "SPACE: Go to the last message") is gone: no screen showed it (only the
         // unused GarisKomandoMainMenu.ControlKeys read it, which falls back to its own short list); every controls list draws UI/OzControlsTable.cs (the live keys).
 

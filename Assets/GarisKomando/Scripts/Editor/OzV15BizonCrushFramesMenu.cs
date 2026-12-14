@@ -5,7 +5,7 @@ namespace GarisKomando.EditorTools
     /// editor open; the frames and the report go to the kit's proof folder (frames_&lt;date_time&gt;).</summary>
     public static class OzV15BizonCrushFramesMenu
     {
-        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_5/kits/bizon_crush_v3/proof"));
+        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_5/kits/bizon_crush_v3/proof"));
 
         [UnityEditor.MenuItem("Garis Komando/1.5/Checks/Bizon Crush Frames")]
         static void Run()

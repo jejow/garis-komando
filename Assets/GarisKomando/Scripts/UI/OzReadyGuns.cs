@@ -7,7 +7,7 @@ using UnityEngine.UI;
 namespace GarisKomando
 {
     /// <summary>
-    /// k252: ready guns by the building. Every finished gun an own fort or factory holds (ZObject.StoredCannons, Zod's stored cannons)
+    /// k252: ready guns by the building. Every finished gun an own fort or factory holds (ZObject.StoredCannons, baseline stored cannons)
     /// floats as a small tile (dark HUD face, thin amber edge, the gun's icon, READY) right of that building's round production badge
     /// (GarisKomandoUnitOverlay.BadgeRects), in the order they were finished, laid out by OzBuildMenuLayout.ReadyTiles: side by side with
     /// small gaps, wrapping, never over a badge, another building's tiles or the screen edge, following the camera with the badge.

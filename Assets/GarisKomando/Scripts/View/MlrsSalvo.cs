@@ -10,9 +10,9 @@ namespace GarisKomando
     /// damage); rockets 2-8 are cosmetic and queued here: they leave the next rack tubes (MLRSMuzzle_01..08, UnitAim round robin)
     /// Spacing s apart (/ gameSpeed) with the MLRS launch flash, exhaust, smoke trail and halo (GarisKomandoFxPlayer.Launch FxWeapon.Mlrs),
     /// the rack kick and hull jolt (UnitView.OnFire -> UnitAim.OnFire), a launch sound on their own capped key, land spread around the
-    /// real impact inside Zod's splash, and burst smaller and quieter (GarisKomandoFxPlayer.QuietBlast: no prop / lamp / sandbag breaking).
+    /// real impact inside baseline splash, and burst smaller and quieter (GarisKomandoFxPlayer.QuietBlast: no prop / lamp / sandbag breaking).
     /// Then UnitAim reloads the rack tube by tube (ReloadAfter, slide-in + servo). Pure view: no sim object, event or damage.
-    /// Timing (plan/research/zod_units_combat.md 1.1): missile_launcher attack_speed 4.454 s, missile_speed 70 px/s, attack_radius
+    /// Timing: missile_launcher attack_speed 4.454 s, missile_speed 70 px/s, attack_radius
     /// 160 px -> at most 2.29 s flight; ripple 7 x 0.15 = 1.05 s, so the last cosmetic blast lands by 3.34 s, inside one reload.
     /// </summary>
     [DefaultExecutionOrder(55)]
@@ -21,7 +21,7 @@ namespace GarisKomando
         // ------------------------------------------------------------------ numbers (README_IMPORT.md)
         public const int Rockets = 8;
         public const float Spacing = 0.15f;
-        public const float SpreadK = 0.45f, SpreadMin = 2.5f, SpreadMax = 4.5f, RangeStretch = 1.3f;   // landing disc: .45 x Zod splash (80 px = 10 m -> 4.5 m), x1.3 along the line of fire
+        public const float SpreadK = 0.45f, SpreadMin = 2.5f, SpreadMax = 4.5f, RangeStretch = 1.3f;   // landing disc: .45 x baseline splash (80 px = 10 m -> 4.5 m), x1.3 along the line of fire
         public const float FlightMin = 0.75f, FlightMax = 1.35f;             // cosmetic flight = sim delay x (its distance / the real rocket's), clamped
         public const float BlastS = 1.0f, BlastLegRadius = 3.6f;             // real MLRS rocket 1.4 / 5.6 (LegacyMatch.MlrsRocket); < LegLargeRadius 3.8: no outer / hero rings
         // 24 m, under the reload servo (0.15) and every blast: inaudible. Each ripple rocket now launches at the heavy-shot level and
@@ -78,7 +78,7 @@ namespace GarisKomando
         }
 
         /// <summary>CombatView.MissileFired, right after the real rocket left `from` for `to` (delay = the sim's flight time in sim s,
-        /// radiusPx = the missile's Zod splash radius): queues rockets 2-8 of the ripple.</summary>
+        /// radiusPx = the missile's baseline splash radius): queues rockets 2-8 of the ripple.</summary>
         public static void Follow(ZGame g, ZObject a, UnitView av, Vector3 from, Vector3 to, float delay, int radiusPx, ZObject target = null)   // 1.5 DV210 (kit bridge_aim_further_r6): target = the sim's target (a bridge: the ripple stays on its deck)
         {
             if (!g || a == null || !av || av.Dying) return;

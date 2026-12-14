@@ -7,7 +7,7 @@ namespace GarisKomando
     /// a square lid, an open shaft through the turret roof down to the hull deck, whose faces flickered) with a round hatch
     /// built at run time on the turret: an armoured base plate that closes the old square cut-out, a round collar, a dark
     /// closed well (inward walls + floor, nothing co-planar with the turret) and a round lid on the vehicle's own
-    /// *_HatchHinge, so BoardingView keeps opening it with Zod's lid timing (ZVehicle::ProcessLid) and the commander pops out
+    /// *_HatchHinge, so BoardingView keeps opening it with the standard lid timing (ProcessLid) and the commander pops out
     /// View only, no sim state. BoardingView.RigOf calls Ensure before it reads the hinge; idempotent.
     /// </summary>
     [DisallowMultipleComponent]

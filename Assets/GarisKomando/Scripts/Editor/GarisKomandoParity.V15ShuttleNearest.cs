@@ -27,7 +27,7 @@ namespace GarisKomando.EditorTools
                         + ZWorld.ShuttleNearestTiles + " tiles of the clicked tile (whole tile offsets, nearest by dx*dx + dy*dy, ties by dy then dx; not the edge band, not an own repair station); none: refused as before (the NO cursor, the blip + the toast NO PLACE TO LAND HERE); "
                         + "a landable click, STOP, the repair order, ANYWHERE and every computer order (DV137 / DV138 never pass the filter): unchanged",
                 measured = measured,
-                toggle = "ZWorld.ShuttleNearestLandingDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off; needs DV118)",
+                toggle = "ZWorld.ShuttleNearestLandingDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Classic rows and probes hold it off; needs DV118)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

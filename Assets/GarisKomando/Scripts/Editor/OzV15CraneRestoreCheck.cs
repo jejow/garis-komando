@@ -134,7 +134,7 @@ namespace GarisKomando.EditorTools
         static bool Order(ZGame g, ZObject u, WpMode mode, ZObject t, int x = 0, int y = 0) =>
             u != null && g.World.SendWaypoints(g.player, u, new[] { new ZWaypoint { mode = mode, refId = t != null ? t.Id : -1, x = t != null ? t.CenterX : x, y = t != null ? t.CenterY : y, playerGiven = true } });
 
-        /// <summary>The bridge's two crane entrances (Zod's, px) and the outward direction of each (tiles).</summary>
+        /// <summary>The bridge's two crane entrances (baseline, px) and the outward direction of each (tiles).</summary>
         static (int x, int y, int dx, int dy)[] Ends(ZObject br)
         {
             br.GetCraneEntrance(out int ex, out int ey, out int ex2, out int ey2);

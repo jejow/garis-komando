@@ -21,19 +21,19 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         public const int MAX_UNITS_PER_TEAM = 70;              // simulation
-        /// <summary>GarisKomando override: robots also pick up grenade crates they walk over (Zod: pickup order / idle auto-grab only).</summary>
+        /// <summary>GarisKomando override: robots also pick up grenade crates they walk over (the baseline: pickup order / idle auto-grab only).</summary>
         public bool WalkOverGrenadePickup = true;
         public readonly List<ZZone> Zones = new List<ZZone>();
         public bool GameOver { get; private set; }
         public Team Winner { get; private set; } = Team.Neutral;
         /// <summary>
         /// at the game over every factory and fort stops producing (queues cleared), the CPU bots stop, every unit still on the map
-        /// stops and disengages (so the winners stand and cheer), and PlayerInput takes no more orders. Zod keeps processing objects
+        /// stops and disengages (so the winners stand and cheer), and PlayerInput takes no more orders. The baseline keeps processing objects
         /// after ProcessEndGame (game_on only gates the end check) until the map resets 10 s later. Post-game
         /// only: nothing before the game over changes (parity rows and bot matches end at the game over).</summary>
         public static bool EndFreezeDeviation = true;
         /// <summary>
-        /// the last unit is a per-building REPEAT toggle (Zod: always). Off = Zod's LIFO queue with its repeat copy.</summary>
+        /// the last unit is a per-building REPEAT toggle (the baseline: always). Off = the baseline's LIFO queue with its repeat copy.</summary>
         public static bool FifoQueueDeviation = true;
         double nextFlagCheck, nextEndCheck;
 
@@ -119,7 +119,7 @@ namespace GarisKomando.Sim
                     if (!(o.Kind == ZKind.Vehicle || o.Kind == ZKind.Robot) || o.IsFortDefender) continue;   // fort_defender_v1 DV41
                     if (!f.IntersectsObject(o) || !FlagCaptureAllowed(f)) continue;                     // 1.2 item 6: the playground's 1 s hold after a change (Sim/ZWorld.Playground.cs; 0 = the game's rule)
                     AwardZone(f, o.Owner, o);
-                    FlagStepOffNote(f, o);                                                     // 1.5 DV184 (kit vehicle_off_flag): a vehicle that took it may roll a short way off it later (Sim/ZObject.FlagStepOff.cs); off = Zod
+                    FlagStepOffNote(f, o);                                                     // 1.5 DV184 (kit vehicle_off_flag): a vehicle that took it may roll a short way off it later (Sim/ZObject.FlagStepOff.cs); off = the baseline
                     break;
                 }
         }
@@ -189,7 +189,7 @@ namespace GarisKomando.Sim
                 u.SetCords(cx - (u.WidthPix >> 1), cy - (u.HeightPix >> 1));
             }
             if (b.GetCreationMovePoint(out int ex, out int ey))
-                AddExitWaypoints(b, u, cx, cy, ex, ey);                                   // Zod: FORCE_MOVE to the exit; DV66: a taken exit -> the nearest free exit cell (ZWorld.ExitLanes.cs)
+                AddExitWaypoints(b, u, cx, cy, ex, ey);                                   // the baseline: FORCE_MOVE to the exit; DV66: a taken exit -> the nearest free exit cell (ZWorld.ExitLanes.cs)
             u.CloneMinionWayPoints();
             StrikeNoteBuilt(b, u);                                                       // DV107: the building's owner, when a computer plays it, hears of its new unit (ZBot.StrikeGroup.cs)
             Emit(ZEventType.Created, u, b); foreach (var m in u.Minions) Emit(ZEventType.Created, m, b);
@@ -273,7 +273,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>endgame_ui_v1 (DV10): production off, every unit on the map halts (queued orders dropped, targets released). Units in
-        /// a step that Zod never interrupts (a force move, the inside of a repair / crane / fort entry) finish it. No events.</summary>
+        /// a step that the baseline never interrupts (a force move, the inside of a repair / crane / fort entry) finish it. No events.</summary>
         void FreezeAfterGameOver()
         {
             foreach (var o in Objects)
@@ -289,8 +289,8 @@ namespace GarisKomando.Sim
 
         /// <summary>
         /// waypoint a unit picks up later is automatic: the pathing layer's step-aside off a bridge deck (ZBridges.SendOutOfKeep), back-off,
-        /// squad regroup and waiting-bay MOVEs, Zod's ScuffleUnits nudge, a dodge, or the rally points left behind a factory exit's force
-        /// move. The winners stand: each tick after the game over those are dropped (a step Zod never interrupts, CanOverwriteWP false,
+        /// squad regroup and waiting-bay MOVEs, the baseline's ScuffleUnits nudge, a dodge, or the rally points left behind a factory exit's force
+        /// move. The winners stand: each tick after the game over those are dropped (a step the baseline never interrupts, CanOverwriteWP false,
         /// still finishes first). Runs in CheckEndGame, after Pathing.EndTick, so a waypoint added in the tick is gone before it moves.</summary>
         void HoldAfterGameOver()
         {
@@ -303,7 +303,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>simulation HasDestroyedFortInZone. Zod tests `oid == FORT_FRONT || oid == FORT_FRONT`, so only a
+        /// <summary>simulation HasDestroyedFortInZone. The baseline tests `oid == FORT_FRONT || oid == FORT_FRONT`, so only a
         /// destroyed FORT_FRONT blocks the auto-repair of its zone's buildings (kept 1:1; after an elimination the game is over anyway).</summary>
         bool HasDestroyedFortInZone(ZObject b)
         {

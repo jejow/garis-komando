@@ -10,17 +10,17 @@ namespace GarisKomando
     /// The Pyro's weapon, drawn and heard like the flamethrower of our earlier projects (flame jet, flame pool, burn surface, napalm
     /// ground):
     /// <list type="bullet">
-    /// <item><b>Jet</b>: while a Pyro fires (every drawn Zod shot re-cues its jet for .4 s, cue()), 300 flipbook
-    /// sprites/s leave the flamer's Muzzle (read AFTER WeaponHold placed the gun: this runs at order 97), fly at Zod's flame speed
+    /// <item><b>Jet</b>: while a Pyro fires (every visible shot re-cues its jet for .4 s, cue()), 300 flipbook
+    /// sprites/s leave the flamer's Muzzle (read AFTER WeaponHold placed the gun: this runs at order 97), fly at the baseline flame speed
     /// (300 px/s = 37.5 m/s x game speed), spread to a 1.77 m end radius, grow 3.45x and burn from yellow to
-    /// red (GarisKomandoPyroFlamePool + GarisKomando/PyroFlame, HDR additive: blooms day and night). The stream ends on the target like Zod's
+    /// red (GarisKomandoPyroFlamePool + GarisKomando/PyroFlame, HDR additive: blooms day and night). The stream ends on the target like baseline
     /// EFlame (the sim hits the target only), with a short splash past it.</item>
     /// <item>
-    /// used when a Pyro flames a building or a bridge: in Zod never (explosive-only targets / ZObject.CanAttackObject),
+    /// used when a Pyro flames a building or a bridge: in the baseline never (explosive-only targets / ZObject.CanAttackObject),
     /// in GarisKomando on the player's Ctrl order (DV113, Sim/ZObject.PyroForceBurn.cs); map items never; else robots, vehicles and cannons burn):
     /// every .08 s soft blurred licks spawn on the target's surface facing the camera and ride its bones / hull
     /// (GarisKomandoPyroBurnSurface); a flickering light 8 x (.8 + .2 sin 9t); the paint chars +.055 per hit up to .48 (TeamPaint.Charred,
-    /// only units / buildings that have a TeamPaint). Visual only: Zod's pyro deals no burn damage.</item>
+    /// only units / buildings that have a TeamPaint). Visual only: baseline pyro deals no burn damage.</item>
     /// <item><b>Things it touches</b>: decor props and static map objects the drawn stream passes through burn as visual sticky
     /// fire for the 12.5 s structure time (see TouchAlong).</item>
     /// <item><b>Burning ground</b>: where the stream lands on the ground (misses, the feet of burning robots, the base of hit
@@ -83,7 +83,7 @@ namespace GarisKomando
         [Range(0.25f, 3f)] public float hullLickBoostDay = 2.2f;
         [Range(0.25f, 3f)] public float hullLickBoostNight = 0.25f;
         /// <summary>
-        /// drawn shot (hits +-.5 m, misses +-1.6 m and down to the ground; Zod's pyro misses 30 % of its rolls), so the end used to
+        /// drawn shot (hits +-.5 m, misses +-1.6 m and down to the ground; baseline pyro misses 30 % of its rolls), so the end used to
         /// snap 4.6 times a second: a forked, twitching hose. Now it sweeps (time constant ~.1 s) and rides the target's root, so a
         /// walking or driving target is not lagged. Visual only: arrivals, ignition points and the sim are unchanged.</summary>
         [Range(2f, 60f)] public float aimGlide = 10f;
@@ -147,7 +147,7 @@ namespace GarisKomando
         float Rand() { rngState ^= rngState << 13; rngState ^= rngState >> 17; rngState ^= rngState << 5; return (rngState & 0xFFFFFF) / 16777216f; }
 
         // ------------------------------------------------------------------------------------------------ entry (CombatView)
-        /// <summary>CombatView.DrawShot, case "pyro": one drawn Zod flame shot. False = not handled (disabled / assets missing):
+        /// <summary>CombatView.DrawShot, case "pyro": one drawn baseline flame shot. False = not handled (disabled / assets missing):
         /// CombatView then draws the old FxManager.Flame.</summary>
         public static bool Shot(ZEvent e, ZObject a, ZObject t, UnitView av, Vector3 from, Vector3 to)
         {
@@ -326,8 +326,8 @@ namespace GarisKomando
         /// rest wait a frame (a patch grows 12 cm per refresh, so every refresh used to rebuild at once: frame spikes in big fights).</summary>
         public const int MaxGridRebuildsPerFrame = 2;
         static float GameSpeed => ZGame.I ? Mathf.Max(0.25f, ZGame.I.gameSpeed) : 1f;
-        /// <summary>Zod's flame effect speed: 300 px/s = 37.5 m/s of game time, x the game speed.</summary>
-        static float Speed => CombatView.ZodBulletMps * GameSpeed;
+        /// <summary>baseline flame effect speed: 300 px/s = 37.5 m/s of game time, x the game speed.</summary>
+        static float Speed => CombatView.BaseBulletMps * GameSpeed;
 
         bool OnScreen(Vector3 p, float margin)
         {
@@ -378,7 +378,7 @@ namespace GarisKomando
             {   // a miss: the flame goes past and lands on the ground a little further on (downward fire licks along the ground)
                 var h = to - from; h.y = 0f; var hn = h.sqrMagnitude > 0.01f ? h.normalized : Vector3.forward;
                 // the ground: for a nearly flat stream that is 20-40 m past the target, so misses set the road, the far sand and the cliffs
-                // alight 6-20 tiles behind the target. Zod's flame  goes to the target: the miss now lands along the aim line
+                // alight 6-20 tiles behind the target. baseline flame  goes to the target: the miss now lands along the aim line
                 // between 1.5 m short of the target and 0.8 m past it, never beyond the stream's reach.
                 var tp = tv ? tv.transform.position : game ? game.CenterWorld(t) : to; tp.y = 0f; var f0 = from; f0.y = 0f;
                 float tgt = Vector3.Distance(f0, tp), along = Mathf.Clamp(h.magnitude + 0.8f, Mathf.Max(0.5f, tgt - 1.5f), Mathf.Min(Range, tgt + 0.8f));
@@ -390,7 +390,7 @@ namespace GarisKomando
             }
             if (fresh) { j.acc = 0f; j.at = from; j.aimSet = false; StartJetSound(j, from); }
             if (!(av && av.isActiveAndEnabled)) j.at = from;
-            // the flame arrives after its Zod flight (distance / 37.5 m/s): then the target catches fire (EFlame -> EPyroFire)
+            // the flame arrives after its baseline flight (distance / 37.5 m/s): then the target catches fire (EFlame -> EPyroFire)
             float travel = Vector3.Distance(from, j.toWorld) / Speed;
             if (t.Destroyed) BlastWave.NoteDrawn(a.Id, t, travel);                                          // H0 round 3: the killing flame's arrival (GP3 proof)
             var wv = WeaponsV2Runner.I; if (wv) wv.NoteMps("pyro flame", Speed);
@@ -672,7 +672,7 @@ namespace GarisKomando
         /// <summary>
         /// flamer set everything in its cone alight that can burn: players, vehicles, crates and walls (fireFlamethrower:
         /// cone radius flameRadiusAt(along) .25 -> 1.77 m over 15 m; igniteFlameTarget OBSTACLE = 12.5 s; never the shooter's own
-        /// walls). Zod's pyro hits only its target and the sim stays Zod's, so the rest burns as VISUAL sticky fire only: decor props
+        /// walls). baseline pyro hits only its target and the sim stays baseline, so the rest burns as VISUAL sticky fire only: decor props
         /// (DEC_* under Environment: cacti, crates, barrels, sandbags, supply / solar / service / settlement sets) and static map
         /// objects (the other sides' buildings, huts / base prop sets, grenade and rocket crates: ZGame.StaticViews) that the DRAWN
         /// crackle. No damage, no char. Never units (the sim did not hit them), rocks, cliffs, bridges, flags, lamps or water.</summary>

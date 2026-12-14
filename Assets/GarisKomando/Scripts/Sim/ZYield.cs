@@ -5,15 +5,15 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// Vehicles first: a vehicle on an order is never held, slowed, turned or pushed by robots of its own team.
-    /// <para>Zod has no unit collision (units pass through each other; only idle units are nudged apart, ScuffleUnits,
-    /// simulation), so a Zod vehicle is never held up by its own infantry. Under the GarisKomando spacing gate
+    /// <para>the baseline has no unit collision (units pass through each other; only idle units are nudged apart, ScuffleUnits,
+    /// simulation), so a baseline vehicle is never held up by its own infantry. Under the GarisKomando spacing gate
     /// (ZSeparation.cs) a vehicle inside a crowd of its own robots side-stepped, queued and stood: a robot that shoots or has an
     /// order was neither nudged nor asked aside, an idle one only at its walking pace.</para>
     /// <para>1. YieldAhead (the vehicle's gate, every step): each robot of its team in the strip the hull is about to drive
     /// through (YieldAheadPx ahead, the gate spacing wide) gets the layer's own step-aside MOVE (idle: TryShove; with an order:
     /// MakeWay, the order goes on afterwards). A robot walking ahead at the vehicle's speed or faster is left alone. Not in a
     /// lane zone or keep-clear area (bridges, gaps: nobody is sent walking there).</para>
-    /// <para>2. The robot runs that step at Zod's running speed (run_unit_speed 1.8; stamina untouched).</para>
+    /// <para>2. The robot runs that step at the baseline's running speed (run_unit_speed 1.8; stamina untouched).</para>
     /// <para>3. The vehicle never waits for it (PassesOwn): a robot of its own team is no blocker in the vehicle's gate, the
     /// vehicle takes no share of an overlap push against it and is not moved off a shared pixel. A robot that has no free spot,
     /// or is not out of the way in time, is driven through: the vehicle keeps base speed on its own path, the robot is pushed

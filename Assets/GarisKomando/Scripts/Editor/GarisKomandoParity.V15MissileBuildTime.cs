@@ -22,12 +22,12 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV191", change = "the MISSILE CANNON takes 40 % longer to build than the HOWITZER",
-                zod = $"the missile cannon's own row: unit.missile_cannon.build_time = {OzV15MissileBuildTimeCount.ZodMissile} s ({OzV15MissileBuildTimeCount.Mmss(OzV15MissileBuildTimeCount.ZodMissile)}); the howitzer {OzV15MissileBuildTimeCount.ZodHowitzer} s",
-                gariskomando = $"the missile cannon's base build time = the howitzer's x 1.4 to the nearest whole second ((h x 14 + 5) / 10: {OzV15MissileBuildTimeCount.ZodHowitzer} -> {ZMissileBuildTime.BuildTime(OzV15MissileBuildTimeCount.ZodHowitzer)} s = "
-                        + $"{OzV15MissileBuildTimeCount.Mmss(ZMissileBuildTime.BuildTime(OzV15MissileBuildTimeCount.ZodHowitzer))}), set once in ZSettings.Parse, so the factory's countdown, the production window and the computer's estimates read it; "
+                zod = $"the missile cannon's own row: unit.missile_cannon.build_time = {OzV15MissileBuildTimeCount.BaseMissileSeconds} s ({OzV15MissileBuildTimeCount.Mmss(OzV15MissileBuildTimeCount.BaseMissileSeconds)}); the howitzer {OzV15MissileBuildTimeCount.BaseHowitzerSeconds} s",
+                gariskomando = $"the missile cannon's base build time = the howitzer's x 1.4 to the nearest whole second ((h x 14 + 5) / 10: {OzV15MissileBuildTimeCount.BaseHowitzerSeconds} -> {ZMissileBuildTime.BuildTime(OzV15MissileBuildTimeCount.BaseHowitzerSeconds)} s = "
+                        + $"{OzV15MissileBuildTimeCount.Mmss(ZMissileBuildTime.BuildTime(OzV15MissileBuildTimeCount.BaseHowitzerSeconds))}), set once in ZSettings.Parse, so the factory's countdown, the production window and the computer's estimates read it; "
                         + "every modifier on top as before (flags, damage, MAYHEM's x 0.9 for the computer, DV175); every other unit unchanged",
                 measured = measured,
-                toggle = "ZWorld.MissileTurretBuildTimeDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off; the Unit editor's Classic set reads Zod's)",
+                toggle = "ZWorld.MissileTurretBuildTimeDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Classic rows and probes hold it off; the Unit editor's Classic set reads Classic's)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

@@ -3,7 +3,7 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// Zod warns after 3 s of danger, then every 10 s; GarisKomando warns
+    /// Baseline warns after 3 s of danger, then every 10 s; GarisKomando warns
     /// ONCE per attack wave: armed after Arm s of danger, never within MinGap s of the last warning, and a wave only ends after
     /// WaveCalm s without an enemy near the fort. The warning shares the radio limiter (RadioDiscipline): it waits while a cry
     /// has just gone out and counts as a radio line itself, so a cry never lands on top of it.

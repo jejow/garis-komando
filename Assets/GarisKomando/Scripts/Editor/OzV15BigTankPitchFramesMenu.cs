@@ -5,7 +5,7 @@ namespace GarisKomando.EditorTools
     /// Needs Play with the Unit editor open; the frames, numbers and the report go to the kit's proof folder (frames_&lt;date_time&gt;).</summary>
     public static class OzV15BigTankPitchFramesMenu
     {
-        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_5/kits/mammoth_pitch_n26/proof"));
+        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_5/kits/mammoth_pitch_n26/proof"));
 
         [UnityEditor.MenuItem("Garis Komando/1.5/Checks/Big Tank Pitch Frames")]
         static void Run()

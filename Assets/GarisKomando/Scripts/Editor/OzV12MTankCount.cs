@@ -17,7 +17,7 @@ namespace GarisKomando.EditorTools
     ///     snipable driver, explosives, missile damage) against a placed mech and a placed light tank; its driver-hit damage and snipe chance
     ///     from grunts, psychos, jeeps and gatlings = the light tank's (DC2 open seat);
     ///  3. the build lists: with DV145 on, every fort / vehicle factory list of levels 0-5 that has the mech has the medium tank RIGHT AFTER
-    ///     it and no list without the mech has it (the same tech level); robot factories never; with DV145 off Zod's lists exactly;
+    ///     it and no list without the mech has it (the same tech level); robot factories never; with DV145 off baseline lists exactly;
     ///  4. production: level 2's red producer builds one medium tank in the mech's build time (the same producer, the same flags and health);
     ///  5. speed: the medium tank, the mech and the light tank each drive the same 40 tiles on open ground: the medium tank's time = the
     ///     mech's x 12 / 10 (it is 1 / 0.85 = 1.18 at the speed's whole number: about 15 % slower);

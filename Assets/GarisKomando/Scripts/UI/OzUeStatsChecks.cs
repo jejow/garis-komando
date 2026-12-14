@@ -76,8 +76,8 @@ namespace GarisKomando
                 int zin = 0, win = 0;
                 foreach (var id in OzUeLiveStats.Units)
                 {
-                    if (sh.zod[id][0].kind != UeCellKind.NotInSet) zin++;
-                    if (sh.wiki[id][0].kind != UeCellKind.NotInSet) win++;
+                    if (sh.classic[id][0].kind != UeCellKind.NotInSet) zin++;
+                    if (sh.retro[id][0].kind != UeCellKind.NotInSet) win++;
                 }
                 Check(zin == 17 && win == 17, "Classic and Retro list the 17 base units (electrobot, heroes and shuttle are GarisKomando only): " + zin + " / " + win);
                 Check(sh.values >= 300, "the shipped sets hold their numbers (" + sh.values + " values)");

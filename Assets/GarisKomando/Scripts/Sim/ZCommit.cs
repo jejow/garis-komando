@@ -5,7 +5,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// Sim-side, deterministic (fixed
-    /// tick, object / id order, no RNG, no clock). Zod's speeds, ranges, walkable tiles and water / bridge rules are untouched:
+    /// tick, object / id order, no RNG, no clock). the baseline's speeds, ranges, walkable tiles and water / bridge rules are untouched:
     /// every unit's step is at most its own base speed x the DV24 catch-up (minions on dry ground only, never in water); the
     /// changes are about where the pathing layer (DV6 / DV24, GarisKomando's own) steers, waits and pushes, and when path searches run.
     /// Pathing v3 (ZPathV3.cs): every rule below applies only to units outside the bridge / bottleneck ZONES (in a zone the live layer
@@ -13,11 +13,11 @@ namespace GarisKomando.Sim
     ///  1. Squads follow their leader (ZCommit.Follow.cs): a minion on its leader's MOVE makes no path search of its own; it
     ///     keeps its DV24 V slot measured ALONG the leader's walked trail, or walks single file on the trail where the V does not
     ///     fit, at a pace from its own base speed (DV24 catch-up on dry ground) with hysteresis on every switch.
-    ///  2. Path requests are budgeted per tick by their measured work (ZPathFinder.Work: Zod A* open-list scans and closed-list
+    ///  2. Path requests are budgeted per tick by their measured work (ZPathFinder.Work: the baseline A* open-list scans and closed-list
     ///     walks; the layer's own searches: heap pops), at most SearchCap requests start per 10 ms tick; the rest wait first come
     ///     first served (orders arrive leader first, id order), standing like a unit waiting for its path answer. A request that
     ///     starts runs whole (with its clean-up searches: wall clip, bridge and parked-unit re-plans), so one tick does at most
-    ///     WorkBudget + one request's work. (Zod itself starts one path thread per request, and the threads
+    ///     WorkBudget + one request's work. (the baseline itself starts one path thread per request, and the threads
     ///     run concurrently; GarisKomando runs them in the sim tick, so a group order is spread over ticks instead.) The budget is in
     ///     ticks and work units, never frame time: deterministic.
     ///  3. Arrival (ZCommit.Settle.cs): a unit whose MOVE ended settles; separation pushes have a dead-band (small overlaps are
@@ -43,7 +43,7 @@ namespace GarisKomando.Sim
         internal double lastX = double.NaN, lastY, vF;
         internal double lastHx, lastHy, lastMoveAt = -100;   // its last walking direction and when (regroup: no turning round)
         // ---- minion
-        internal bool noPath;                              // follows its leader with no Zod path of its own (no search was made)
+        internal bool noPath;                              // follows its leader with no the baseline path of its own (no search was made)
         internal bool ownPath; internal ZWaypoint ownWp = ZWaypoint.Cleared;   // left the follow for this order: its own (budgeted) path
         public int followMode;                             // traces: 0 -, 1 V, 2 file, 3 own path, 4 stands in the follow, 5 side-steps, 6 regroup
         internal bool standing;                            // stands in its squad's follow (walks again over GoSpeed)
@@ -98,7 +98,7 @@ namespace GarisKomando.Sim
         internal const int QueuedPathId = -7;               // cur.pathFindingId while the request waits in the DV44 queue (Find_Path ids are > 0)
 
         /// <summary>DV44 queue: park the unit until its request is served (the waypoint handlers wait on !gotPfResponse /
-        /// pathFindingId != 0, exactly like for Zod's path thread).</summary>
+        /// pathFindingId != 0, exactly like for the baseline's path thread).</summary>
         internal void PathQueueHold() { StopMove(); cur.gotPfResponse = false; cur.pathFindingId = QueuedPathId; }
         internal bool PathQueuedStill() => World.Get(Id) == this && !Destroyed && KillAt < 0 && Waypoints.Count > 0 && Waypoints[0].Equals(PC.queuedWp) && cur.pathFindingId == QueuedPathId;
         /// <summary>Run the queued Find_Path now (StartPath from where the unit stands, to the target it had).</summary>
@@ -135,9 +135,9 @@ namespace GarisKomando.Sim
         // ---- counters (checks / debug overlay)
         internal long layerWork;                                           // Search / ParkedSearch / SearchW heap pops x PopWork
         internal int layerSearches;                                        // Search / ParkedSearch / SearchW runs (the layer's own A*)
-        /// <summary>Every path search so far: Zod's Find_Path A* runs plus the layer's own searches.</summary>
+        /// <summary>Every path search so far: the baseline's Find_Path A* runs plus the layer's own searches.</summary>
         public int SearchesTotal => W.Path.AStarRuns + layerSearches;
-        /// <summary>Path search work so far (Zod A* + the layer's searches), the unit of the DV44 budget.</summary>
+        /// <summary>Path search work so far (the baseline A* + the layer's searches), the unit of the DV44 budget.</summary>
         public long NodesTotal => W.Path.Work + layerWork;
         public int MaxSearchesPerTick { get; private set; }
         /// <summary>Most path requests started (served / let through by the budget) in one tick: at most SearchCap.</summary>
@@ -214,11 +214,11 @@ namespace GarisKomando.Sim
 
         internal void LogPublic(ZObject o, string msg) => Log(o, msg);
 
-        /// <summary>DV44 (CheckPath, Detour): Zod's A* points are tile centres (vehicles: 2x2 corners) and the exact goal is added last,
+        /// <summary>DV44 (CheckPath, Detour): the baseline's A* points are tile centres (vehicles: 2x2 corners) and the exact goal is added last,
         /// so a path can start with a point behind the unit (it stands off its tile's centre) or end with a point beyond the goal and a
         /// step back to it. Such a first / last-but-one point is dropped when the straight leg past it is clear (the unit's own box
         /// swept on its grid) and the point does not lie in a lane / bridge keep-clear area (a lane mouth or a deck approach keeps
-        /// Zod's point: the bridge and lane queues line units up on it). Everything else of Zod's path stays.</summary>
+        /// the baseline's point: the bridge and lane queues line units up on it). Everything else of the baseline's path stays.</summary>
         public List<(int x, int y)> NoBackSteps(ZObject o, List<(int x, int y)> pts) => FollowOn(o) ? NoBackStepsCore(o, pts) : pts;
         /// <summary>NoBackSteps without the DV44 check (pathing v3: also a zoned minion's hand-over path, ZPathV3.cs).</summary>
         internal List<(int x, int y)> NoBackStepsCore(ZObject o, List<(int x, int y)> pts)

@@ -9,7 +9,7 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// combatview parity row: Zod has no turn-before-fire. simulation (ProcessAttackDamage) never reads a
+    /// combatview parity row: the baseline has no turn-before-fire. simulation (ProcessAttackDamage) never reads a
     /// direction; the turret / robot direction is a client-side snap (
     /// simulation). So the GarisKomando sim must fire on the very tick it engages
     /// (cooldown permitting) for every weapon, and the view (UnitAim) pre-aims and holds only the visual shot. This check
@@ -21,8 +21,8 @@ namespace GarisKomando.EditorTools
         public static string RunAim()
         {
             var rows = new List<Row>();
-            bool toughPrep = ZWorld.ToughPrepareDeviation; ZWorld.ToughPrepareDeviation = false;   // weapons_v2 DV11: the Zod rows run Classic mode
-            bool heavyPair = ZWorld.HeavyPairDeviation; ZWorld.HeavyPairDeviation = false;         // vehicles_nb_v1 DV30: the Zod rows run Classic mode
+            bool toughPrep = ZWorld.ToughPrepareDeviation; ZWorld.ToughPrepareDeviation = false;   // weapons_v2 DV11: the baseline rows run Classic mode
+            bool heavyPair = ZWorld.HeavyPairDeviation; ZWorld.HeavyPairDeviation = false;         // vehicles_nb_v1 DV30: the baseline rows run Classic mode
             bool cfKnock = ZWorld.KnockHoldDeviation, cfRocket = ZWorld.RocketSpeedDeviation; ZWorld.KnockHoldDeviation = ZWorld.RocketSpeedDeviation = false;
             bool fom = ZWorld.FireOnMoveDeviation; ZWorld.FireOnMoveDeviation = false;
             try { AimTests(rows); } finally { ZWorld.ToughPrepareDeviation = toughPrep; ZWorld.HeavyPairDeviation = heavyPair; ZWorld.KnockHoldDeviation = cfKnock; ZWorld.RocketSpeedDeviation = cfRocket; ZWorld.FireOnMoveDeviation = fom; }
@@ -32,9 +32,9 @@ namespace GarisKomando.EditorTools
             sb.AppendLine("# GarisKomando aim parity (combatview)");
             sb.AppendLine();
             sb.AppendLine($"Generated {System.DateTime.Now:yyyy-MM-dd HH:mm} by `GarisKomando/Run Aim Parity Check`. **{pass}/{rows.Count} PASS**. " +
-                          "Zod fires on its cooldown only; turning is a client visual, so first shot = engage tick.");
+                          "Classic units fire on cooldown; turning is a client visual, so first shot = engage tick.");
             sb.AppendLine();
-            sb.AppendLine("| Test | Expected (Zod) | Measured (GarisKomando) | Result | Note |");
+            sb.AppendLine("| Test | Expected (Classic) | Measured (GarisKomando) | Result | Note |");
             sb.AppendLine("|---|---|---|---|---|");
             foreach (var r in rows) sb.AppendLine($"| {r.test} | {r.expected} | {r.measured} | {(r.pass ? "PASS" : "**FAIL**")} | {r.note} |");
             var path = Path.Combine(GarisKomandoPaths.Records, "aim_parity.md");

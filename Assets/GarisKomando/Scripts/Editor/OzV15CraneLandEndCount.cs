@@ -14,7 +14,7 @@ namespace GarisKomando.EditorTools
     /// <para>1 Every bridge, from BOTH ends, destroyed: the crane is put 6 tiles out past that end and ordered to repair it; counted every tick
     /// until it is repaired (150 s at most): where the crane stops to work (its tile), whether its box is ever on a water tile or on the
     /// bridge's own box (the span), its gap to the bridge's end, the moment the work starts (CraneAnim on) and the moment the bridge is whole
-    /// (Revived). DV206 on and off (Zod: the drive to the centre over the river, the owner's cause).</para>
+    /// (Revived). DV206 on and off (baseline: the drive to the centre over the river, the owner's cause).</para>
     /// <para>2 Every bridge damaged but standing (half its health): the same crane, DV206 on: it mends it from its stop (DV61), never on the deck.</para>
     /// <para>3 One long bridge test twice: the same stop, the same times, the same rules fingerprint (deterministic).</para>
     /// </summary>
@@ -168,8 +168,8 @@ namespace GarisKomando.EditorTools
                 }
                 sb.AppendLine("levels with bridges: " + string.Join(", ", levelsWith));
                 sb.AppendLine(OzV11Kit.Verdict(n > 0 && okOn == n, $"DV206 on: every bridge end ({okOn} of {n}, {bridges} bridges): the crane stops on dry land off the span, works there, the bridge is repaired; its box never on water or on the span while it works"));
-                sb.AppendLine(OzV11Kit.Verdict(zodN > 0 && zodWet == zodN, $"DV206 off (Zod): the crane drives onto the span / over the water to the centre on every destroyed bridge ({zodWet} of {zodN}): the owner's cause, measured"));
-                sb.AppendLine("repair time DV206 / Zod (s, the same end): " + string.Join(" ", times));
+                sb.AppendLine(OzV11Kit.Verdict(zodN > 0 && zodWet == zodN, $"DV206 off (Classic): the crane drives onto the span / over the water to the centre on every destroyed bridge ({zodWet} of {zodN}): the owner's cause, measured"));
+                sb.AppendLine("repair time DV206 / Classic (s, the same end): " + string.Join(" ", times));
                 sb.AppendLine("damaged but standing (half health), DV206 on, from end A: " + string.Join("; ", dmg.Select(d => $"{d.level} #{d.id}: stop ({d.stopTx},{d.stopTy}) dry {d.stopDry}, gap {M(d.gapPx)} m, mended {d.repaired} in {d.tRepaired:0.0} s, on span {d.spanTicks}{(d.why.Length > 0 ? " [" + d.why + "]" : "")}")));
                 sb.AppendLine(OzV11Kit.Verdict(dmg.Count > 0 && dmg.All(d => d.started && d.repaired && d.stopDry && d.spanTicks == 0 && d.wetTicks == 0),
                     $"DV206 on: a damaged bridge that still stands is mended from the same dry stop ({dmg.Count(d => d.started && d.repaired && d.stopDry && d.spanTicks == 0)} of {dmg.Count})"));
@@ -203,7 +203,7 @@ namespace GarisKomando.EditorTools
                     if (br == null) continue;
                     var a = Test(settings, lv, mj, br.Id, 0, true, false); var z = Test(settings, lv, mj, br.Id, 0, false, false);
                     sb.AppendLine(OzV11Kit.Verdict(a.started && a.repaired && a.stopDry && a.wetTicks == 0 && a.spanTicks == 0 && (z.wetTicks > 0 || z.spanTicks > 0),
-                        $"{lv} bridge #{br.Id} ({Math.Max(br.WidthPix, br.HeightPix) / 16} tiles): DV206 stop ({a.stopTx},{a.stopTy}) dry, {M(a.gapPx)} m from its end, repaired in {a.tRepaired:0.0} s; Zod: on the span / water {z.spanTicks} / {z.wetTicks} ticks, repaired in {z.tRepaired:0.0} s"));
+                        $"{lv} bridge #{br.Id} ({Math.Max(br.WidthPix, br.HeightPix) / 16} tiles): DV206 stop ({a.stopTx},{a.stopTy}) dry, {M(a.gapPx)} m from its end, repaired in {a.tRepaired:0.0} s; Classic: on the span / water {z.spanTicks} / {z.wetTicks} ticks, repaired in {z.tRepaired:0.0} s"));
                 }
             }
             finally { ZWorld.CraneLandEndDeviation = was; }

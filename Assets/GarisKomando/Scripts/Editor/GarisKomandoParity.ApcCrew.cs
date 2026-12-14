@@ -28,7 +28,7 @@ namespace GarisKomando.EditorTools
             var w = Legacy(15);
             var apc = w.CreateObject("vehicle", "apc", 56 * 16, 14 * 16, Team.Red);
             var dummy = Dummy(w, "vehicle", "heavy", 61, 14, Team.Blue);                                    // 80 px east: in every crew weapon's range
-            // A: the driver alone (Zod's one-grunt crew)
+            // A: the driver alone (the baseline's one-grunt crew)
             (int shots, double dmg, double iv) Fire(double secs)
             {
                 int shots = 0, hits = 0; long lost = 0; double first = -1, last = -1;
@@ -103,15 +103,15 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV15", change = "APC driver + passenger squad (the grunt driver stays; a squad boards, fires from it and exits on order)",
                 zod = "one crew list of one robot type: an owned APC has its 1 grunt driver and cannot be entered (only neutral vehicles); a squad entering a neutral APC all become drivers; fires the crew weapon x crew size; EXIT ejects the whole crew and the APC turns neutral ",
-                gariskomando = "ZApcCrew.cs: 1 driver who never leaves on an order + 1 passenger squad (type, per-robot HP, grenade pool); an owned crewed APC takes ONE same-team squad by the normal ENTER order (a second squad is refused: one weapon type per APC, squads stay Zod-sized); a neutral APC: the leader drives, the minions ride; fires the passengers' weapon x every robot aboard carrying it (Zod's VAPC rule; the driver counts when he is of the same type), else the driver's; EXIT = the passengers leave as their squad next to the APC with their HP and grenades, the driver stays, the APC stays owned (no passengers: EXIT refused, CanEjectCrew false); the APC turns neutral only if its driver dies (never snipable, as in Zod): the passengers get out alive; repair keeps them; destroyed = all die",
-                measured = $"L02 test map, red APC vs an unkillable dummy 80 px away. DV15: driver only {F(on.dmgA)} dmg/hit every {Iv(on.ivA)} s (grunt {F(g.grunt)}, range {on.radiusA}); psycho squad boarded in {F(on.boardT)} s -> driver {on.drivers} {on.driverType} + {on.passengers} {on.passengerType}, fires {on.weaponC} x{on.firepower}: {F(on.dmgC)} dmg/hit every {Iv(on.ivC)} s (3 x psycho {F(3 * g.psycho)}, range {on.radiusC}); 2nd squad {(on.secondRefused ? "refused" : "ACCEPTED")}; EXIT {(on.ejectOk ? "ok" : "REFUSED")}: {on.outCount} {on.outType} out (leader HP {(on.hpKept ? "kept" : "LOST")}), driver {(on.driverStays ? "stays" : "GONE")}, APC {on.ownerAfter}; 2nd EXIT {(on.ejectAgain ? "ACCEPTED" : "refused")}; neutral APC + 3 grunts -> driver {on.nDrivers} + {on.nPassengers} passengers, {on.nWeapon} x{on.nFirepower} (Zod x3). " +
+                gariskomando = "ZApcCrew.cs: 1 driver who never leaves on an order + 1 passenger squad (type, per-robot HP, grenade pool); an owned crewed APC takes ONE same-team squad by the normal ENTER order (a second squad is refused: one weapon type per APC, squads stay Classic-sized); a neutral APC: the leader drives, the minions ride; fires the passengers' weapon x every robot aboard carrying it (Classic's VAPC rule; the driver counts when he is of the same type), else the driver's; EXIT = the passengers leave as their squad next to the APC with their HP and grenades, the driver stays, the APC stays owned (no passengers: EXIT refused, CanEjectCrew false); the APC turns neutral only if its driver dies (never snipable, under Classic rules): the passengers get out alive; repair keeps them; destroyed = all die",
+                measured = $"L02 test map, red APC vs an unkillable dummy 80 px away. DV15: driver only {F(on.dmgA)} dmg/hit every {Iv(on.ivA)} s (grunt {F(g.grunt)}, range {on.radiusA}); psycho squad boarded in {F(on.boardT)} s -> driver {on.drivers} {on.driverType} + {on.passengers} {on.passengerType}, fires {on.weaponC} x{on.firepower}: {F(on.dmgC)} dmg/hit every {Iv(on.ivC)} s (3 x psycho {F(3 * g.psycho)}, range {on.radiusC}); 2nd squad {(on.secondRefused ? "refused" : "ACCEPTED")}; EXIT {(on.ejectOk ? "ok" : "REFUSED")}: {on.outCount} {on.outType} out (leader HP {(on.hpKept ? "kept" : "LOST")}), driver {(on.driverStays ? "stays" : "GONE")}, APC {on.ownerAfter}; 2nd EXIT {(on.ejectAgain ? "ACCEPTED" : "refused")}; neutral APC + 3 grunts -> driver {on.nDrivers} + {on.nPassengers} passengers, {on.nWeapon} x{on.nFirepower} (Classic x3). " +
                            $"Classic mode: enter {(off.enterRefused ? "refused" : "ACCEPTED")}, EXIT -> {off.outCount} {off.outType} out, APC {off.ownerAfter}; neutral APC + 3 grunts -> {off.nDrivers} drivers x{off.nFirepower}",
                 toggle = $"PlayerPrefs oz_apc_crew = {(getInt("oz_apc_crew", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/APC Driver + Passengers; off in 'Classic mode'",
                 status = !(okOn && okOff) ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
         }
 
-        /// <summary>Zod per-hit damage of the crew robots (settings x MAX_UNIT_HEALTH, as ZSettings reads them).</summary>
+        /// <summary>the baseline per-hit damage of the crew robots (settings x MAX_UNIT_HEALTH, as ZSettings reads them).</summary>
         static (double grunt, double psycho) ZSettingsProbe()
         {
             var w = ZWorld.Create(SettingsText, MapText("L02"), 1);
@@ -126,7 +126,7 @@ namespace GarisKomando.EditorTools
         {
             bool on = PlayerPrefs.GetInt("oz_apc_crew", 1) != 1;
             PlayerPrefs.SetInt("oz_apc_crew", on ? 1 : 0); PlayerPrefs.Save();
-            Debug.Log($"GarisKomando APC crew (deviation DV15) from the next Play: {(on ? "ON: the grunt driver stays, one squad boards as passengers, fires from the APC and exits on order" : "OFF: Zod's APC (only neutral APCs can be entered, EXIT ejects the whole crew)")}" +
+            Debug.Log($"GarisKomando APC crew (deviation DV15) from the next Play: {(on ? "ON: the grunt driver stays, one squad boards as passengers, fires from the APC and exits on order" : "OFF: Classic's APC (only neutral APCs can be entered, EXIT ejects the whole crew)")}" +
                       (PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 1 ? " (still off while 'Classic mode' is on)" : ""));
         }
 

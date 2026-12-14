@@ -33,7 +33,7 @@ namespace GarisKomando
         public static string Report = "not run";
         public static bool Running => I;
         static OzHoverPreCullCheck I;
-        static string Dir => Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_3/solutions/item39_hover_precull/proof"));
+        static string Dir => Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_3/solutions/item39_hover_precull/proof"));
 
         readonly StringBuilder lines = new StringBuilder();
         int totalPoints, totalDiff, totalGroundOut; bool failed;

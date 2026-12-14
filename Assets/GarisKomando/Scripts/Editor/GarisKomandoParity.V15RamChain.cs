@@ -10,7 +10,7 @@ namespace GarisKomando.EditorTools
     /// <summary>1.5 kit ram_chain_n24_n25: the parity row DV195 (the rammed stay still, the big tanks ram on; Sim/ZObject.RamChain.cs) and the menu of
     /// its counted check (OzV15RamChainCount). Measured headless on plain maps (Quick); the whole check: menu GarisKomando/V1.5/Ram Chain: Count (headless,
     /// DV195). Only a ram's / crush's target and the big tank after a hit change, so a level, a bot match and the parity's other probes are as
-    /// before. The parity report's Zod rows and every other row's probe hold it off.</summary>
+    /// before. The parity report's the baseline rows and every other row's probe hold it off.</summary>
     public static partial class GarisKomandoParity
     {
         static void AddRamChainDeviation(List<Deviation> list)
@@ -31,7 +31,7 @@ namespace GarisKomando.EditorTools
                         + " px; the way clear, its own doomed victims no obstacle; never in water or lava (DV192), never a friendly) in the same tick: no stop, the boost building up again from its speed over " + ZObject.RamRampTicks
                         + " ticks; a drive held by that next target ends at once; nothing fits: the order goes on, the next look " + ZObject.RamLookTicks + " ticks on (not " + ZObject.RamCoolTicks + "); whole numbers, no random draw",
                 measured = measured,
-                toggle = "ZWorld.RamChainDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; acts with DV182 / DV183; the parity report's Zod rows and probes hold it off)",
+                toggle = "ZWorld.RamChainDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; acts with DV182 / DV183; the parity report's Classic rows and probes hold it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

@@ -39,8 +39,8 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV124", change = "A big faller (the shot-down shuttle, the fort's cannon, a blown-off turret) fells the tree it comes down on",
-                zod = "no trees in the rules: a turret's debris missile  is a 40 HP blast that never destroys a tree; Zod has no shuttle and no fort cannon toss",
-                gariskomando = "ZWorld.HeavyFall.cs: the trees of the rules (DV88 level 16 tree tiles, DV67 level 2 palms and cacti, Zod's level 2 map-object cacti) with their DRAWN trunks (ZHeavyFallData, read from the scenes); " +
+                zod = "no trees in the rules: a turret's debris missile  is a 40 HP blast that never destroys a tree; Classic has no shuttle and no fort cannon toss",
+                gariskomando = "ZWorld.HeavyFall.cs: the trees of the rules (DV88 level 16 tree tiles, DV67 level 2 palms and cacti, Classic's level 2 map-object cacti) with their DRAWN trunks (ZHeavyFallData, read from the scenes); " +
                         $"a tank's or gun's turret lands on its debris blast: the trees within {ZWorld.TurretCoverM("light"):0.0}-{ZWorld.TurretCoverM("heavy"):0.0} m (half its short side as it lies) of that point are destroyed then; " +
                         $"the shuttle shot down in the air (at least {ZWorld.ShuttleFallMinM:0.0} m up) comes down after min({ZWorld.ShuttleFallMaxSec:0.0} s, sqrt(2 h / g)) carried on by its velocity: the trees within {ZWorld.ShuttleCoverM:0.0} m of that point are destroyed when it lands; " +
                         $"the fort cannon shot to pieces while its fort stands (DV25) flies on the rules' toss (its aim's heading + the fort's own seeded offset, distance and landing turn, moved off the rocks the way the view's free landing searches): the trees under its landed pieces' outlines are destroyed {ZWorld.FortGunTossSec:0} s later; " +

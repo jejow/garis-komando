@@ -12,10 +12,10 @@ namespace GarisKomando.EditorTools
     /// speed is a minion following its squad; these rows measure it with the deviations switched as the game ships them (DV24 + DV44
     /// on). A 6-grunt squad walks a water crossing (L02 river 33,23 -> 33,33 and back, L17 canal 47,7 -> 62,7 and back) and the longest
     /// road run of each level; per 0.25 s window every minion's walked distance against its own base speed (ZObject.RealMoveSpeed: tile,
-    /// run, damage) by the ground it is on, in every window the unit walks a MOVE order. Zod: every unit walks at exactly its own speed. GarisKomando: a minion never walks faster than its
+    /// run, damage) by the ground it is on, in every window the unit walks a MOVE order. the baseline: every unit walks at exactly its own speed. GarisKomando: a minion never walks faster than its
     /// own speed in water (or on any slow tile), and at most DV24's catch-up (ZFormation.CatchUp) on normal ground and road; the
-    /// leader stays Zod-exact. A step walks at the RealMoveSpeed set before it (ZObject.ProcessMove updates it from the new tile after
-    /// the step, Zod), and Zod's own snap onto a path point (ReachedTarget clears the sub-pixel carry, up to 1 px per axis) is not pace;
+    /// leader stays at the Classic pace. A step walks at the RealMoveSpeed set before it (ZObject.ProcessMove updates it from the new tile after
+    /// the step, the baseline), and the baseline's own snap onto a path point (ReachedTarget clears the sub-pixel carry, up to 1 px per axis) is not pace;
     /// windows in which the pathing layer pushed the unit off an overlap (its separation, DV6) are counted apart, not as pace.
     /// Headless, deterministic (seeded world, fixed tick). (The package harness runs the same probe: tools/PcGate.cs GSpeed.)
     /// </summary>
@@ -47,7 +47,7 @@ namespace GarisKomando.EditorTools
                         var o = all[i]; var p = pos[i];
                         double nx = o.PosX + o.WidthPix * 0.5, ny = o.PosY + o.HeightPix * 0.5; bool snap = false;
                         if (p.Count > 0)
-                        {                                                                        // Zod's snap onto a path point: whole pixels, carry cleared, a jump
+                        {                                                                        // the baseline's snap onto a path point: whole pixels, carry cleared, a jump
                             var q = p[p.Count - 1];
                             snap = o.XOver == 0 && o.YOver == 0 && nx == Math.Floor(nx) && ny == Math.Floor(ny)
                                    && Math.Abs(nx - q.x) + Math.Abs(ny - q.y) > 1.8 * Math.Max(q.v, o.RealMoveSpeed) * ZConst.TICK;
@@ -118,13 +118,13 @@ namespace GarisKomando.EditorTools
             }
             string where = string.Join(", ", runs.ConvertAll(x => x.name));
             string cu = ZFormation.CatchUp.ToString("0.0#", System.Globalization.CultureInfo.InvariantCulture);
-            rows.Add(new Row { test = "squad minions in water (DV24 + DV44 on): pace against their own Zod water speed where DV44 steers them", expected = "every 0.25 s window <= 1.00 x own speed (+2 % sampling)",
-                               measured = $"{wo} of {ww} windows over, max {wm:0.00} x (apart: {zw} minion windows in a pathing v3 zone - the live layer: {zo} over its bar, max {zm:0.00} x)", pass = ww > 0 && wo == 0, note = "never faster than Zod in water or on a slow tile; " + where });
-            rows.Add(new Row { test = "squad minions on road (DV24 + DV44 on): pace against their own Zod road speed", expected = $"every 0.25 s window <= {cu} x own speed (DV24 catch-up)",
+            rows.Add(new Row { test = "squad minions in water (DV24 + DV44 on): pace against their own Classic water speed where DV44 steers them", expected = "every 0.25 s window <= 1.00 x own speed (+2 % sampling)",
+                               measured = $"{wo} of {ww} windows over, max {wm:0.00} x (apart: {zw} minion windows in a pathing v3 zone - the live layer: {zo} over its bar, max {zm:0.00} x)", pass = ww > 0 && wo == 0, note = "never faster than Classic in water or on a slow tile; " + where });
+            rows.Add(new Row { test = "squad minions on road (DV24 + DV44 on): pace against their own Classic road speed", expected = $"every 0.25 s window <= {cu} x own speed (DV24 catch-up)",
                                measured = $"{ro} of {rw} windows over, max {rm:0.00} x", pass = rw > 0 && ro == 0, note = where });
             rows.Add(new Row { test = "squad minions on normal ground (DV24 + DV44 on): pace against their own base speed where DV44 steers them", expected = $"every 0.25 s window <= {cu} x own speed (DV24 catch-up)",
                                measured = $"{go} of {gw} windows over, max {gm:0.00} x ({pw} minion windows with an overlap push and {zw} in a pathing v3 zone counted apart)", pass = gw > 0 && go == 0, note = where });
-            rows.Add(new Row { test = "squad leader (DV24 + DV44 on): pace against its own base speed", expected = "<= 1.00 x (+2 % sampling): the leader is Zod-exact",
+            rows.Add(new Row { test = "squad leader (DV24 + DV44 on): pace against its own base speed", expected = "<= 1.00 x (+2 % sampling): the leader is at the Classic pace",
                                measured = $"max {lm:0.00} x", pass = lm <= 1.02, note = where });
         }
 #endif

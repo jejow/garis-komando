@@ -325,7 +325,7 @@ namespace GarisKomando.EditorTools
             UnityEngine.Debug.Log("[Garis Komando NbGrid] " + report);
             try
             {
-                string d = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_4/kits/perf_sim_neighbour/proof"));
+                string d = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_4/kits/perf_sim_neighbour/proof"));
                 System.IO.Directory.CreateDirectory(d);
                 System.IO.File.WriteAllText(System.IO.Path.Combine(d, file), report);
             }

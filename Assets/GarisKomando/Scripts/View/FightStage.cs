@@ -8,7 +8,7 @@ namespace GarisKomando
     /// <summary>
     /// Staged demo fight on L02 in the open field south-west of the centre bridges (tiles 20-34 x 53-59, for the video and
     /// the combat check): BLUE holds the east side by the river, RED attacks from the west. Every order goes through the normal command layer (SendWaypoints),
-    /// everything else is Zod's own unit AI: passive engage, agro, attack-move, dodging, auto-capture.
+    /// everything else is baseline own unit AI: passive engage, agro, attack-move, dodging, auto-capture.
     /// </summary>
     public class FightStage : MonoBehaviour
     {
@@ -79,7 +79,7 @@ namespace GarisKomando
                 if (W.Get(blueJeep.Id) == null) break;
                 if (!captureOrdered && blueJeep.Owner == Team.Neutral && W.Get(blueJeep.Id) != null)
                 {
-                    // Zod lets an explicit attack order keep shooting an emptied (neutral) vehicle; a player re-orders the snipers
+                    // Baseline lets an explicit attack order keep shooting an emptied (neutral) vehicle; a player re-orders the snipers
                     captureOrdered = true; Order(snipers, WpMode.Move, null, snipers.CenterX / 16, snipers.CenterY / 16); Order(jeepSquad, WpMode.Enter, blueJeep);
                 }
                 if (!rockOrdered && grenSquad.Grenades > 0 && rockA != null && W.Get(rockA.Id) != null) { rockOrdered = true; Order(grenSquad, WpMode.Attack, rockA); }

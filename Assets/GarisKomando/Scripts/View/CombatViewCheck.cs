@@ -14,7 +14,7 @@ namespace GarisKomando
     /// a killable grunt squad and a killable jeep (ragdolls, wreck, turret toss, pop-outs, scorch). One red grunt squad
     /// turn, the longest hold, the worst muzzle error at the moment each shot left, plus grenades thrown, scorch marks and
     /// pop-outs. Start: menu GarisKomando/Stage Weapon Line-Up (combatview), or CombatViewCheck.Begin() in play mode.
-    /// Uses only the normal sim API (CreateObject / CreateRobotGroup, game.SpawnUnitView), no orders: Zod's passive engage.
+    /// Uses only the normal sim API (CreateObject / CreateRobotGroup, game.SpawnUnitView), no orders: baseline passive engage.
     /// </summary>
     public class CombatViewCheck : MonoBehaviour
     {

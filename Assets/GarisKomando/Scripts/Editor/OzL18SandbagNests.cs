@@ -3,10 +3,10 @@
 //   The level stores destructible cover as "map_item:map_object14" in Resources/GarisKomando/Maps/L18_grid.json.
 //   The simulation keeps the same rules for each block:
 //   each blocks its tile (ZWorld SetMapImpassables) and direct fire (ZSight, city map objects but 11 / 12 / 13), explosives wear it down
-//   (map_item_health), its death throws Zod's debris missile. They stand beside the flags, the neutral factories, the gun posts and the two
+//   (map_item_health), its death throws baseline debris missile. They stand beside the flags, the neutral factories, the gun posts and the two
 //   north bridgeheads: a sandbag position is what a city at war puts there. Only the look changes: no Sim file, no map, no place, no rule.
 //   The nest: a front wall of 2 x 2 bags (SB2_Seg_I2, 1.54 m) and two side walls running back from its ends (open at the back), drawn x0.95:
-//   1.46 x 1.90 m inside the 2 m Zod tile, 0.58 m high; Damaged = SB2_Seg_D2, Rubble = SB2_Seg_R2 (each wall's spill side outward), LOD0 +
+//   1.46 x 1.90 m inside the 2 m baseline tile, 0.58 m high; Damaged = SB2_Seg_D2, Rubble = SB2_Seg_R2 (each wall's spill side outward), LOD0 +
 //   LOD1 like the level 17 walls (GarisKomandoSandbagsV2), level 17's material M_SandbagsV2_L17 (not changed), no collider. The front faces the other
 //   side of the river: a nest in the north (blue) half faces south, one in the south (red) half faces north (the two bridgeheads face the
 //   bridge they guard); each sits on the lowest ground under its footprint. View/OzSandbagNest.cs draws the stages and the break.
@@ -28,7 +28,7 @@ namespace GarisKomando.EditorTools
         public const string NestName = "SandbagNest", Tag = "[Garis Komando] L18 sandbag nests r6";
         public const string KitFbx = "Assets/GarisKomando/Models/Sandbags/V2/SandbagsV2_Kit.fbx", Lod1Dir = "Assets/GarisKomando/Models/Sandbags/V2/LOD1";
         public const string MatPath = "Assets/GarisKomando/Materials/Env/M_SandbagsV2_L17.mat";
-        /// <summary>The kit drawn at x0.95: footprint 1.46 x 1.90 m inside the 2 m Zod tile.</summary>
+        /// <summary>The kit drawn at x0.95: footprint 1.46 x 1.90 m inside the 2 m baseline tile.</summary>
         public const float Scale = 0.95f;
         /// <summary>Level 18's base map objects 14 (L18_grid.json); level 17 has 22 of the same, NOT touched by this kit.</summary>
         public const int Want = 12, L17Count = 22;
@@ -202,7 +202,7 @@ namespace GarisKomando.EditorTools
             foreach (var t in targets)
             {
                 Tile(t.name, out int tx, out int ty);
-                if (new Vector2(t.position.x - (tx * 2 + 1), t.position.z + (ty * 2 + 1)).magnitude > 0.01f) badPlace++;   // the Zod object's place is unchanged
+                if (new Vector2(t.position.x - (tx * 2 + 1), t.position.z + (ty * 2 + 1)).magnitude > 0.01f) badPlace++;   // the baseline object's place is unchanged
                 oldBlocks += t.GetComponentsInChildren<Transform>(true).Count(c => c.name == OzStreetR3.BlockName);
                 cubes += t.GetComponentsInChildren<MeshFilter>(true).Count(m => m.sharedMesh && m.sharedMesh.name == "Cube");
                 colliders += t.GetComponentsInChildren<Collider>(true).Length;
@@ -233,12 +233,12 @@ namespace GarisKomando.EditorTools
             Row(wrongMat == 0, $"renderers on them not wearing M_SandbagsV2_L17: {wrongMat}");
             Row(colliders == 0, $"colliders on them (view only): {colliders}");
             Row(badStages == 0, $"nests with Intact (on) / Damaged / Rubble (off), 3 walls each with LOD0 + LOD1, bags + material set: {nests - badStages} of {nests}");
-            Row(badPlace == 0, $"Zod objects off their map tile centre (must be 0: places unchanged): {badPlace}");
+            Row(badPlace == 0, $"Simulation objects off their map tile centre (must be 0: places unchanged): {badPlace}");
             Row(badFront == 0, $"fronts facing the other side of the river (north half south, south half north): {nests - badFront} of {nests}");
-            Row(outTile == 0, $"intact nests inside their 2 m Zod tile (+2 cm): {nests - outTile} of {nests}");
+            Row(outTile == 0, $"intact nests inside their 2 m map tile (+2 cm): {nests - outTile} of {nests}");
             Row(floatOrSunk == 0, $"intact nests on the ground (bottom 0..8 cm into it, never above): worst {worstGap * 100f:0.#} cm, bad {floatOrSunk}");
             Row(hMin >= 0.45f && hMax <= 0.75f, $"intact nest height {hMin:0.00}..{hMax:0.00} m (0.45..0.75: the kit's 2-row walls x0.95)");
-            Row(badLink == 0, $"nests with a Play-time Zod id saved into the scene: {badLink}");
+            Row(badLink == 0, $"nests with a runtime object ID saved into the scene: {badLink}");
             int other = 0;
             foreach (var mf in root.GetComponentsInChildren<MeshFilter>(false))
                 if (mf.sharedMesh && mf.sharedMesh.name == "Cube" && mf.GetComponent<MeshRenderer>() && mf.GetComponent<MeshRenderer>().enabled && TopName(root.transform, mf.transform).StartsWith("map_object")) other++;

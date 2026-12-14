@@ -5,7 +5,7 @@ namespace GarisKomando
     /// <summary>
     /// View only.
     /// The two systems: the hit reaction (DV19, UnitView.React / ApplyReaction: a flinch, a stagger or a knockdown that offsets and turns the
-    /// drawn root every frame, started by HitReactions.OnBlast) and the death (UnitView.Die: the rag doll, Zod's flight, a pop or a melt). The
+    /// drawn root every frame, started by HitReactions.OnBlast) and the death (UnitView.Die: the rag doll, baseline flight, a pop or a melt). The
     /// death is thrown on the frame its DRAWN round / rocket arrives (H0 round 3, GP3; an MLRS ripple rocket's landing up to 2.5 s later:
     /// BlastWave.RobotDelay), held until then (HoldForDeath, CombatView.RobotDeathLater). Where they met: (1) a robot still wobbling from an
     /// earlier hit (typical in an MLRS ripple) and killed by a later one went on wobbling through that hold (Update's Sync still runs

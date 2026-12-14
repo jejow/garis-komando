@@ -8,7 +8,7 @@ namespace GarisKomando
     /// <list type="bullet">
     /// <item>The hull follows the PATH, never the raw per-tick velocity: the heading is the direction to a carrot
     /// <see cref="LookaheadPx"/> ahead along the sim's own remaining path (current target + A* points), low-pass filtered.
-    /// Zod's 8-direction staircase legs, attack re-aims, the pathing layer's sidesteps / re-centres / pushes and one-tick
+    /// baseline 8-direction staircase legs, attack re-aims, the pathing layer's sidesteps / re-centres / pushes and one-tick
     /// velocity flips average out.</item>
     /// <item>Dead zone <see cref="DeadZone"/>: a heading change below it never turns the hull.</item>
     /// <item>Hysteresis: a new heading must persist <see cref="HoldMin"/> s before the hull commits to it.</item>
@@ -16,7 +16,7 @@ namespace GarisKomando
     /// release from a block (re-route) or a destroyed target opens it at once, or the smoothed path really turned
     /// (&gt;= <see cref="CornerBreak"/> deg for HoldMin s: a real corner; the tank never drives sideways round it).</item>
     /// <item>Rate-limited, eased turn (SmoothDampAngle: ease in and out, capped at the unit's hull rate).</item>
-    /// <item>Short moves (Zod missile dodges, pathing step-asides / back-offs, &lt; <see cref="ShortMovePx"/> of path):
+    /// <item>Short moves (baseline missile dodges, pathing step-asides / back-offs, &lt; <see cref="ShortMovePx"/> of path):
     /// a move more than <see cref="ReverseOn"/> deg behind the hull backs up instead of turning round, and the hull turns
     /// at most <see cref="ShortTurnMax"/> deg toward a short move (no left/right flicking under fire).</item>
     /// <item>Standing: the hull never moves while the turret tracks; only a target outside the turret arc
@@ -176,7 +176,7 @@ namespace GarisKomando
             return force;
         }
 
-        /// <summary>Zod missile dodge and the pathing layer's helper moves (step aside, back off, regroup).</summary>
+        /// <summary>Baseline missile dodge and the pathing layer's helper moves (step aside, back off, regroup).</summary>
         static bool IsMinorMove(ZObject o)
         {
             if (o.Waypoints.Count == 0) return false;

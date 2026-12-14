@@ -9,7 +9,7 @@ namespace GarisKomando
     /// <summary>
     /// Dev only: on in the editor (PlayerPrefs "oz_dev" = 0 turns it off for takes), off in builds unless "-ozdev" is on the
     /// production window's PLACE button or their own key (default C; bound to P it works too, and PlayerInput never reads it with Ctrl or Alt held, so Alt+P is only this overlay's). Spawns use the normal sim API (CreateRobotGroup with
-    /// Zod's squad size, CreateObject), so everything spawned behaves exactly like produced units. Hidden = inactive panels:
+    /// baseline squad size, CreateObject), so everything spawned behaves exactly like produced units. Hidden = inactive panels:
     /// no blocker, no input, no per-frame work beyond the Alt+P check.
     /// </summary>
     [DefaultExecutionOrder(-40)]

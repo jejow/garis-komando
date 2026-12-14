@@ -26,7 +26,7 @@ namespace GarisKomando.Sim
     /// on), except that the next look is RamLookTicks away instead of RamCoolTicks (no 3 s pause after a hit).</para>
     /// <para>Deterministic: whole numbers only in every decision (DV182's pick, arc and way tests), object order, no random draw, no clock. Switch
     /// <see cref="ZWorld.RamChainDeviation"/>: View/ZGame.cs on at every start (off in 'Classic mode'); headless default off; the parity report's
-    /// Zod rows and probes and every older counted check hold it off. Off: every hook returns at its first test, not one field changes.</para>
+    /// the baseline rows and probes and every older counted check hold it off. Off: every hook returns at its first test, not one field changes.</para>
     /// </summary>
     public partial class ZObject
     {
@@ -133,7 +133,7 @@ namespace GarisKomando.Sim
         /// <summary>DV195 (Sim/ZObject.RamChain.cs). ZGame turns it on at every start (off in 'Classic mode'); headless default off.</summary>
         public static bool RamChainDeviation = false;
 
-        /// <summary>The parity report's Zod rows and probes and the older counted checks: off while this lives.</summary>
+        /// <summary>The parity report's the baseline rows and probes and the older counted checks: off while this lives.</summary>
         public static IDisposable RamChainOff() => new RamChainOffHold();
         sealed class RamChainOffHold : IDisposable
         {

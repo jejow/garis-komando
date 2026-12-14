@@ -2,9 +2,9 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// DV155 (1.3 item 4): no build clock on a destroyed factory, and nothing comes out of it when it is rebuilt.
-    /// <para>What happened (Zod does the same): a destroyed factory or fort stops its production (ProcessKillObject)
+    /// <para>What happened (the baseline does the same): a destroyed factory or fort stops its production (ProcessKillObject)
     /// and a destroyed building other than a fort is rebuilt by itself 600-660 s later (DoAutoRepair,
-    /// building_auto_repair_time 600 + 0-60 s). Zod's SetBuildingProduction has no destroyed check, and the
+    /// building_auto_repair_time 600 + 0-60 s). the baseline's SetBuildingProduction has no destroyed check, and the
     /// computer player re-sends its pick to every building of its team every order round (ChooseBuildOrders),
     /// the ruin included. So the ruin's production started again a few seconds after the blast with its start time then; a ruin is
     /// not processed (ZObject.ProcessServer returns while Destroyed), so the clock ran out unseen, and on the first tick after the
@@ -12,7 +12,7 @@ namespace GarisKomando.Sim
     /// ruins did the same through the default production (AwardZone -> SetBuildingDefaultProduction).</para>
     /// <para>The rule: a destroyed building takes no production and no queue entry (ZObject.SetBuildingProduction / AddBuildingQueue);
     /// the computer sends no orders for it (ZBot.ChooseBuildOrders: its pick is still made, so every draw stays as before); a rebuilt
-    /// factory starts with nothing in progress and an empty queue (AutoRepair). The rebuild itself is Zod's, unchanged, for every
+    /// factory starts with nothing in progress and an empty queue (AutoRepair). The rebuild itself is the baseline's, unchanged, for every
     /// team; the computer gives the rebuilt factory its pick at its next order round, which then takes the full build time.</para>
     /// <para>Switches (code switches, static like FifoQueueDeviation, the same in every world): <see cref="RuinNoBuildDeviation"/>
     /// <see cref="FactoryAutoRebuild"/>
@@ -24,8 +24,8 @@ namespace GarisKomando.Sim
     {
         /// <summary>DV155: a destroyed building takes no production; a rebuilt one starts empty. Off = Classic mode.</summary>
         public static bool RuinNoBuildDeviation = true;
-        /// <summary>DV155 owner choice: true = Zod's own rebuild of a destroyed factory after 600-660 s (default); false = it stays
-        /// a ruin until a crane repairs it (radars, repair stations and bridges keep Zod's rebuild either way).</summary>
+        /// <summary>DV155 owner choice: true = the baseline's own rebuild of a destroyed factory after 600-660 s (default); false = it stays
+        /// a ruin until a crane repairs it (radars, repair stations and bridges keep the baseline's rebuild either way).</summary>
         public static bool FactoryAutoRebuild = true;
         /// <summary>DV155 owner choice: false = a rebuilt factory is idle until its owner picks a unit (default); true = it starts the
         /// first unit of its build list at once (base default production), from the moment it is rebuilt.</summary>
@@ -35,7 +35,7 @@ namespace GarisKomando.Sim
         /// rebuilds switched off (FactoryAutoRebuild false).</summary>
         public static int RuinStartsRefused, RuinRevivedEmpty, RuinRebuildsOff;
 
-        /// <summary>OnKilled, after Zod's rebuild roll (drawn as before, so every later roll stays Zod's): the owner's switch.</summary>
+        /// <summary>OnKilled, after the baseline's rebuild roll (drawn as before, so every later roll stays the baseline's): the owner's switch.</summary>
         void RuinRebuildRule(ZObject o)
         {
             if (!RuinNoBuildDeviation || FactoryAutoRebuild || !o.IsProducer || o.IsFort) return;

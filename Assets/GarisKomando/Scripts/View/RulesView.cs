@@ -7,7 +7,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// View side of the rules: flag + zone recolour with a capture pulse, building owner colours, factory output sounds,
-    /// repair-station and crane sparks, bridges swapping to their destroyed model and back, building deaths (Zod's
+    /// repair-station and crane sparks, bridges swapping to their destroyed model and back, building deaths (baseline
     /// explosion counts), the fort nuke, and a simple win / elimination banner (the real end screen comes with the HUD).
     /// Called by CombatView for every sim event.
     /// </summary>
@@ -139,7 +139,7 @@ namespace GarisKomando
         }
 
         /// <summary>Building death (called from CombatView): fort = nuke; bridge = destroyed model + explosions along the deck;
-        /// others = rubble with Zod's 8-10 (factory) / 6-8 (repair) / 4-6 (radar) explosions over ~2-3 s.</summary>
+        /// others = rubble with baseline 8-10 (factory) / 6-8 (repair) / 4-6 (radar) explosions over ~2-3 s.</summary>
         public void BuildingDeath(ZObject o, Vector3 p)
         {
             var fx = FxManager.I; var au = CombatAudio.I;
@@ -185,7 +185,7 @@ namespace GarisKomando
 
         /// <summary>Bridges swap between the intact and destroyed prefab (same transform), both ways.</summary>
         // ------------------------------------------------------------------ bridges: intact / damaged / destroyed
-        // Zod draws the damaged image while 0 < health < max/2 and the destroyed one when dead; revive goes back to intact.
+        // Baseline draws the damaged image while 0 < health < max/2 and the destroyed one when dead; revive goes back to intact.
         readonly Dictionary<int, GameObject[]> bridgeVariants = new Dictionary<int, GameObject[]>();
         readonly Dictionary<int, int> bridgeState = new Dictionary<int, int>();
         static readonly string[] BridgeStates = { "intact", "damaged", "destroyed" };

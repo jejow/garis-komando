@@ -102,7 +102,7 @@ namespace GarisKomando
 
         // ------------------------------------------------------------------ the numbers
         public const float FovDeg = 60f, NearClip = 0.05f, PitchMin = -60f, PitchMax = 60f, TurnReissue = 0.08f, HintSeconds = 2f, EyeTau = 0.05f;
-        /// <summary>Fix round 3: how far ahead the move order points (Zod px, 16 = one tile): 3 tiles; the next order goes when the unit is within
+        /// <summary>Fix round 3: how far ahead the move order points (baseline px, 16 = one tile): 3 tiles; the next order goes when the unit is within
         /// <see cref="NearPx"/> px of it (a tile), so a straight walk sends one order per 2 tiles (each player move drops the unit's target, DV16).</summary>
         public const int StepPx = 48, NearPx = 16;
         /// <summary>Fix round 3: a turn of the wanted way by more than this (deg) sends a new order at once (at most every <see cref="TurnReissue"/> s).</summary>
@@ -497,7 +497,7 @@ namespace GarisKomando
             float now = Time.unscaledTime;
             var f = Quaternion.Euler(0f, yaw - lagYaw, 0f) * new Vector3(d.x, 0f, d.y).normalized;                     // the wanted direction on the ground (world)   // 1.5 fps_look_smooth: along the drawn look
             var nd = new Vector2(f.x, f.z);
-            int mx = Mathf.RoundToInt(rts.mapSizeMeters.x * 8f), my = Mathf.RoundToInt(rts.mapSizeMeters.y * 8f);   // 8 Zod px = 1 m (ZGame.PxToWorld)
+            int mx = Mathf.RoundToInt(rts.mapSizeMeters.x * 8f), my = Mathf.RoundToInt(rts.mapSizeMeters.y * 8f);   // 8 baseline px = 1 m (ZGame.PxToWorld)
             var to = new Vector2Int(Mathf.Clamp(Mathf.RoundToInt(unit.CenterX + f.x * StepPx), 12, Mathf.Max(12, mx - 12)),
                                     Mathf.Clamp(Mathf.RoundToInt(unit.CenterY - f.z * StepPx), 12, Mathf.Max(12, my - 12)));
             if (OzFpsShuttleView.Flies(unit)) to = OzFpsShuttleView.Ahead(unit, f, mx, my);                // 1.5 fps_shuttle_badges: the shuttle's point is past its braking distance (it never plans its stop while a key is held)

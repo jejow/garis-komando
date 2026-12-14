@@ -14,7 +14,7 @@ namespace GarisKomando.Sim
     /// <item>its whole footprint (<see cref="L18ContainerTiles"/>: 3 x 1 or 1 x 3 shallow-water tiles; 2 x 3 for the west one of the leaning pair) is a
     /// destroyable impassable: robots and the amphibious Bizon path round it, units with explosives blast it when it is in their way, it bars a
     /// line of fire like a rock (ZWorld.EngageBarrierBetween), the view keeps drawn units off it (ZClearance: HasDestroyableBarrier);</item>
-    /// <item>destroyed: the game's Death event, the kill, every footprint tile gets back its map class (WreckImpassables). No debris missile (Zod
+    /// <item>destroyed: the game's Death event, the kill, every footprint tile gets back its map class (WreckImpassables). No debris missile (the baseline
     /// throws one for map_object types only); the view breaks it up and leaves its wreck low in the water (View/OzL18Containers.cs);</item>
     /// <item>not a car wreck (<see cref="ZObject.VehicleWreck"/> false): the Mammoth and the Bizon do not crush a steel box.</item>
     /// </list>
@@ -30,7 +30,7 @@ namespace GarisKomando.Sim
     /// </summary>
     public sealed partial class ZWorld
     {
-        /// <summary>DV201 switch (off = Zod: level 18's water is open everywhere, no container).</summary>
+        /// <summary>DV201 switch (off = the baseline: level 18's water is open everywhere, no container).</summary>
         public static bool L18ContainersDeviation = false;
         /// <summary>Tile x, tile y, width, height (tiles) of each container's footprint (see View/OzL18Containers.cs for the drawn pose).</summary>
         public static readonly int[] L18ContainerTiles =

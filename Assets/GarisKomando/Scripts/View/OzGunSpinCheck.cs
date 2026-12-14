@@ -87,7 +87,7 @@ namespace GarisKomando
                 $"S2 landing on the rules' blast: worst {F(gh.Count == 0 ? -1 : gh.Max(x => Mathf.Abs(x.start + x.flight - x.blast)))} s over {gh.Count} tosses{(GunSpin.EndsSooner ? " (the other way is set: lands sooner by design)" : "")}"));
             var others = recs.Where(x => x.type == "gatling" || x.type == "missile_cannon").ToList();
             v.Add(Verdict(others.Count > 0 && others.All(x => x.start >= 1.95f && x.start <= 4.1f && x.oldFlight < 0),
-                $"S3 other cannons untouched (toss at Zod's 2-4 s, no flight changed): {string.Join(", ", others.Select(x => x.type + " toss " + F(x.start) + " s, flight " + F(x.flight) + " s"))}"));
+                $"S3 other cannons untouched (toss at Classic's 2-4 s, no flight changed): {string.Join(", ", others.Select(x => x.type + " toss " + F(x.start) + " s, flight " + F(x.flight) + " s"))}"));
             foreach (var l in v) Line(l);
             Report = $"{v.Count(l => l.StartsWith("PASS"))} PASS, {v.Count(l => l.StartsWith("FAIL"))} FAIL"; Line(Report);
             foreach (var o in made) if (W.Get(o.Id) == o) { o.KillAt = W.Time; }

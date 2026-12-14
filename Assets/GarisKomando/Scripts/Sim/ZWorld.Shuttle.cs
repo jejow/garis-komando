@@ -24,7 +24,7 @@ namespace GarisKomando.Sim
     }
 
     /// <summary>
-    /// GarisKomando deviation DV118 (level 16, a new unit that Zod does not have): the robots' shuttle beside the red fort is the player's
+    /// GarisKomando deviation DV118 (level 16, a new unit that the baseline does not have): the robots' shuttle beside the red fort is the player's
     /// transport. One switch, <see cref="ZWorld.ShuttlePlayableDeviation"/> (the game: on, off in 'Classic mode'; headless default off,
     /// so every older counted check keeps its numbers), and the GAMEPLAY option SHUTTLE (<see cref="ZWorld.ShuttleOn"/>: off = no
     /// shuttle on level 16 at all, read when a level starts).
@@ -40,7 +40,7 @@ namespace GarisKomando.Sim
     ///    ship; the ramp comes down when the first is near; the leader boards at the ramp foot once it is fully down and the squad
     ///    goes in one by one; the ramp then shuts. EXIT brings the ramp down and the squad stands in a line behind the ship; refused
     ///    while it is up, while hovering and while a squad is still walking in (the HUD greys the button: CanEjectCrew).
-    ///  * Flight (ZObject.ShuttleStep, instead of Zod's movement; the eased flight model of ZWorld.ShuttleFlight.cs): a move order =
+    ///  * Flight (ZObject.ShuttleStep, instead of the baseline's movement; the eased flight model of ZWorld.ShuttleFlight.cs): a move order =
     ///    the ramp shut first, then climb <see cref="ZWorld.ShuttleClimbSec"/> s straight up to <see cref="ZWorld.ShuttleCruiseM"/> m
     ///    while it turns toward the target, fly there in a smooth curve at up to the jeep's speed x <see cref="ZWorld.ShuttleJeepFactor"/>
     ///    (speeding up gently and braking on a planned stop, the acceleration eased at both ends: an S-curve), then descend
@@ -194,8 +194,8 @@ namespace GarisKomando.Sim
         /// <summary>Check counter: crane calls made (all shuttles).</summary>
         public static int ShuttleCraneCalls;
 
-        /// <summary>DV118 (ZObject.ProcessServer hook, before any Zod movement): the shuttle's whole step. Always true (nothing of
-        /// Zod's own step runs for it: no path, no weapon, no lid, no dodge).</summary>
+        /// <summary>DV118 (ZObject.ProcessServer hook, before any the baseline movement): the shuttle's whole step. Always true (nothing of
+        /// the baseline's own step runs for it: no path, no weapon, no lid, no dodge).</summary>
         internal bool ShuttleStep(double time, double dt)
         {
             var w = World;

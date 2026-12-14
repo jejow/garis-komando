@@ -10,7 +10,7 @@ namespace GarisKomando
 
     /// <summary>
     /// Difficulty choice shared by the menus: PlayerPrefs "oz_difficulty". ZGame reads it when a level starts; setting it during
-    /// a game also re-tunes the running CPU (human vs CPU only; bot vs bot stays Zod).
+    /// a game also re-tunes the running CPU (human vs CPU only; bot vs bot stays the baseline).
     ///   EASY   = the Easy CPU handicap (ZBotDifficulty.Easy) + every unit unlocked in the player's factories and fort
     ///            (ZWorld.TechBonus +5, L02 too) + the L02 head start vehicles, always.
     ///   MEDIUM = the standard CPU + the player's factories two tech levels up + the L02 head start (menu toggle).

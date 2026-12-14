@@ -19,7 +19,7 @@ namespace GarisKomando
     /// FactoryView (door lamps, windows, strip) and BuildingAnimView (radar / repair beacons) keep theirs: no duplicates.
     /// Team-owned: lights burn only for an owner, neutral = dark, capture = a short blackout then the new team's tint,
     /// destroyed = sparks + out (hidden), revived = back on.</item>
-    /// <item><b>Lamps</b>: every DEC_*lamp* prop of the environment (L17 round13 street lamps on the Zod lamp tiles, L02
+    /// <item><b>Lamps</b>: every DEC_*lamp* prop of the environment (L17 round13 street lamps on the baseline lamp tiles, L02
     /// service lamps) plus the new posts of Resources/GarisKomando/Night/&lt;level&gt;_night.json (L17 streets, quays, car parks;
     /// bridge ends on both levels), cloned from the level's own lamp prop. Warm spot light, fog glow cone, halo, emissive
     /// glass, sodium warm-up flicker at dusk, some faulty flickering lamps. Destructible: explosions bend or topple them,

@@ -11,14 +11,14 @@ namespace GarisKomando
         public static bool Flips = true;
         /// <summary></summary>
         public static bool BreakAtDeath = true;
-        /// <summary>DV18: every other wreck that did not flip burns out (Zod's 5-7 s EDeath) and then cooks off into parts: a dead
+        /// <summary>DV18: every other wreck that did not flip burns out (baseline 5-7 s EDeath) and then cooks off into parts: a dead
         /// vehicle is never left whole.</summary>
         public static bool CookOffs = true;
-        /// <summary>DV18: a dead cannon's base falls apart when its turret flies (Zod: 2-4 s after the kill), one in two.</summary>
+        /// <summary>DV18: a dead cannon's base falls apart when its turret flies (baseline: 2-4 s after the kill), one in two.</summary>
         public static bool CannonBreak = true;
         /// <summary>Test aid (GarisKomando/Deaths menu): 0 = seeded chances, 1 = every vehicle flips / breaks, 2 = never (plain wrecks).</summary>
         public static int Force;
-        /// <summary>After Zod's burn + spark fountain the wreck smoulders (thinning smoke) and fades (sinks) at this age.</summary>
+        /// <summary>After baseline burn + spark fountain the wreck smoulders (thinning smoke) and fades (sinks) at this age.</summary>
         public static float SmoulderSeconds = 14f, FadeSeconds = 2.5f;
         /// <summary>Burnt paint: Charred ramps from Start to End (TeamPaint: 1 = the old flat black, 0 = clean paint).</summary>
         public static float CharStart = 0.66f, CharEnd = 0.82f;
@@ -58,7 +58,7 @@ namespace GarisKomando
 
         internal static bool Chance(uint h, uint n) => Force == 1 || (Force == 0 && h % n == 0u);
 
-        /// <summary>Zod EDeath::DoSparks: when a wreck has burnt 5-7 s, 40-70 sparks fly out (1.5-1.7 s, up to 180 px
+        /// <summary>Baseline EDeath::DoSparks: when a wreck has burnt 5-7 s, 40-70 sparks fly out (1.5-1.7 s, up to 180 px
         /// sideways, rising): a spark fountain. Also ECannonDeath (the wasted gun, 2-4 s) and map objects (20-40).</summary>
         public static void SparkFountain(Vector3 at, int count, float spread, uint seed)
         {
@@ -90,14 +90,14 @@ namespace GarisKomando
         /// <summary>deaths_mech_v1: knocked down by a blast (UnitAim leaves the torso alone, shots wait until it is up).</summary>
         public bool Reacting => reactKind == 3 && reactT >= 0f;
 
-        /// <summary>Ragdoll impulse for ragdolls without the Zod flight (DeathMix.Shares bullets): scaled with the drawn robot's
+        /// <summary>Ragdoll impulse for ragdolls without the baseline flight (DeathMix.Shares bullets): scaled with the drawn robot's
         /// </summary>
         float RagdollStrength(bool missile, float proximity)
         {
             float size = Mathf.Sqrt(RobotHeight() / 1.8f);
             return missile ? 2.4f * size * Mathf.Clamp(proximity, 0.2f, 1.8f) : 1f * size;
         }
-        /// <summary>Airborne fallback (ragdoll cap reached): Zod's flight time and apex instead of the old 1.3 s / 3.2 m hop.</summary>
+        /// <summary>Airborne fallback (ragdoll cap reached): baseline flight time and apex instead of the old 1.3 s / 3.2 m hop.</summary>
         float airT = 1.3f, airH = 3.2f;
         float RobotHeight() => skin ? Mathf.Clamp(skin.bounds.max.y - transform.position.y, 1.2f, 4.5f) : 3.5f;
 
@@ -105,9 +105,9 @@ namespace GarisKomando
         float charNow; int charStep; bool flipWreck, cookOff, breakDone, cannonToss, sparked, fading; float breakAt = -1f, tossAt = -1f, burnEnd = 6f, fadeT, fadeDepth;
         Rigidbody wreckBody; Vector3 fadeFrom;
 
-        /// <summary>A vehicle or cannon died (replaces the flat Charred = 1 black clone). Zod first: tanks throw their turret at once
+        /// <summary>A vehicle or cannon died (replaces the flat Charred = 1 black clone). baseline first: tanks throw their turret at once
         /// (ETurrentMissile to the sim's debris point, 3-4 s); a cannon stays a burning "wasted" gun for 2-4 s
-        /// , then sparks and its turret / barrel flies for the rest of Zod's 7-10 s; a vehicle wreck burns
+        /// , then sparks and its turret / barrel flies for the rest of the baseline 7-10 s; a vehicle wreck burns
         /// 5-7 s (little fires + big smoke) and ends in a spark fountain (EDeath::DoSparks, 40-70 sparks).
         /// GarisKomando on top (DV17 / DV18, seeded per unit, never every time): a light vehicle flips up spinning (1 in 3); a vehicle
         /// explodes into its parts at once (1 in 3 of the rest) or cooks off into parts when it has burnt out (1 in 3); a cannon's
@@ -120,18 +120,18 @@ namespace GarisKomando
             charNow = Mathf.Max(WreckFx.CharStart, paint ? paint.Charred : 0f); charStep = 0;   // pyro_fire_v2 review: a hull the fire charred (up to .62) never flashes lighter as it dies
             if (paint) paint.Charred = charNow;
             uint h = RobotDeathRule.Hash(Obj.Id, 0, 11u);
-            burnEnd = 5f + h % 3u;                                                                       // Zod: 5 + rand() % 3 s
+            burnEnd = 5f + h % 3u;                                                                       // Baseline: 5 + rand() % 3 s
             bool light = Obj.Kind == ZKind.Vehicle && (Obj.Type == "jeep" || Obj.Type == "apc" || Obj.Type == "crane");
             flipWreck = (WreckFx.Flips && light && WreckFx.Chance(h >> 2, 3u)) || OzUePlatformViews.Fallen(this);   // 1.3 the Unit editor: a vehicle on a destroyed ramp platform takes the rigidbody wreck's way down, every chassis (View/OzUePlatformView.cs)
             if (Obj.Kind == ZKind.Cannon)
             {
                 cannonToss = turret != null && !OzBizonCrushView.Crushed(Obj);   /* 1.5 DV183 (kit bizon_crush): a crushed gun's turret stays under the tracks */
-                tossAt = 2f + (h >> 8) % 201u / 100f;                                                    // Zod: 2 + rand() % 3 s
+                tossAt = 2f + (h >> 8) % 201u / 100f;                                                    // Baseline: 2 + rand() % 3 s
                 tossAt = GunSpinTossAt(tossAt);                                                          // 1.3 item 17: a gun's / howitzer's spinning flight 30 % shorter, still landing on the rules' debris blast (View/UnitView.GunSpin.cs)
                 if (WreckFx.CannonBreak && (OnTower ? WreckFx.TowerWreck(Obj.Type) : WreckFx.Chance(h >> 5, 2u))) breakAt = tossAt;     // tower guns stay on their pad; 1.3 item 16: a tower gun of TowerWreckTypes falls apart there when its turret flies
                 if (OnTower && breakAt >= 0f) WreckFx.TowerWrecksBroken++;
                 WreckPieces.MeetStatics = WreckFx.TowerWreck(this);                                      // 1.3 item 16: on a tower its parts meet the fort however small
-                try { if (!OzBizonCrushView.Crushed(Obj)) OzGunBreakup.AtDeath(this, turret, Obj); }   /* 1.5 DV183 (kit bizon_crush): crushed: no barrel flight */                                         // k97b, item 176: the gun falls apart at its death: its barrel, collar and outer parts fly (View/OzGunBreakup.cs); what is left is tossed at Zod's time as before
+                try { if (!OzBizonCrushView.Crushed(Obj)) OzGunBreakup.AtDeath(this, turret, Obj); }   /* 1.5 DV183 (kit bizon_crush): crushed: no barrel flight */                                         // k97b, item 176: the gun falls apart at its death: its barrel, collar and outer parts fly (View/OzGunBreakup.cs); what is left is tossed at the baseline time as before
                 finally { WreckPieces.MeetStatics = false; }
             }
             else
@@ -172,7 +172,7 @@ namespace GarisKomando
             {
                 tossAt = -1f;
                 if (cannonToss && turret)
-                {   // Zod ECannonDeath::Process -> DoSparks + ETurrentMissile: sparks, a whoosh, the turret flies to the sim's debris point
+                {   // Baseline ECannonDeath::Process -> DoSparks + ETurrentMissile: sparks, a whoosh, the turret flies to the sim's debris point
                     var tp = turret.position;
                     WreckFx.SparkFountain(tp, 24, 3f, RobotDeathRule.Hash(Obj.Id, 1, 12u));
                     AudioDirector.Fire("dst_turret_toss", tp, Obj.Id);
@@ -190,7 +190,7 @@ namespace GarisKomando
                 foreach (var r in GetComponentsInChildren<Renderer>()) r.enabled = false;
             }
             if (!sparked && !breakDone && deathT >= burnEnd && Obj.Kind == ZKind.Vehicle)
-            {   // Zod EDeath::DoSparks: the burnt-out wreck throws its spark fountain
+            {   // Baseline EDeath::DoSparks: the burnt-out wreck throws its spark fountain
                 sparked = true;
                 WreckFx.SparkFountain(transform.position + Vector3.up * 0.8f, 40 + (int)(RobotDeathRule.Hash(Obj.Id, 2, 13u) % 31u), 6f, RobotDeathRule.Hash(Obj.Id, 3, 14u));
             }
@@ -203,7 +203,7 @@ namespace GarisKomando
             smokeT -= dt;
             float smokeEnd = WreckFx.SmoulderSeconds;
             if (!breakDone && smokeT <= 0f && deathT < smokeEnd)
-            {   // Zod's burn (little fires, big smoke, flickering light) until burnEnd, then a thinning smoulder
+            {   // baseline burn (little fires, big smoke, flickering light) until burnEnd, then a thinning smoulder
                 bool burning = deathT < burnEnd;
                 float k = burning ? 1f : Mathf.Lerp(1f, 0.3f, (deathT - burnEnd) / Mathf.Max(0.1f, smokeEnd - burnEnd));
                 smokeT = burning ? 0.25f : Mathf.Lerp(0.35f, 0.8f, 1f - k);
@@ -216,7 +216,7 @@ namespace GarisKomando
                 bool n33 = N33Wreck(ref at, ref fireAt);   /* 1.5 N33 (kit fire_no_source_n33): burnTop was the height of everything under the view measured ONCE (turret, label quads, light cones; never under 0.8 m): a hull dented by a Bizon, without its turret, shoved on or broken had its fire in the air. Now on the top of what is drawn of the hull at this beat; nothing drawn = no fire (View/OzFireSource.cs) */
                 // the burning wreck takes the approved pyro sticky fire (flame licks on its own hull surface, fire light, dark smoke, heat
                 // shimmer, the nearest-burn dst_fire_loop), lit once when the burn starts; it ends after the pyro's BurnSeconds (5 s,
-                // Zod's 5-7 s burn). Without the pyro fire the wreck keeps its own fire loop as before.
+                // baseline 5-7 s burn). Without the pyro fire the wreck keeps its own fire loop as before.
                 if (n33 && burning && !wreckPyroLit) { wreckPyroLit = true; wreckPyro = GarisKomandoPyroFire.KeepBurning(Obj, this, gameObject, false, fireAt); }
                 if (n33 && burning && !fireLoopOn && (!wreckPyro || !GarisKomandoPyroFire.FullBurning(Obj.Id)) && adf && AudioDirector.Has("dst_fire_loop")) { adf.StartLoop("wreck_fire_" + Obj.Id, "dst_fire_loop", at, null, 0.6f); fireLoopOn = true; }   // also the last seconds of a 6-7 s burn, after the pyro fire's own 5 s crackle has ended
                 else if (!burning && fireLoopOn) StopWreckFire(1.5f);
@@ -456,7 +456,7 @@ namespace GarisKomando
             OzDeathTrace.Reacted(this, kind);
         }
 
-        /// <summary>The push never leaves a walkable robot tile (Zod's robot grid: rocks, cliffs, buildings, walls) and never climbs
+        /// <summary>The push never leaves a walkable robot tile (baseline robot grid: rocks, cliffs, buildings, walls) and never climbs
         /// or drops more than 0.9 m: shortened in 0.25 m steps, down to none. Nobody ends up inside a wall or off the path.</summary>
         float ClearPush(Vector3 from, Vector3 dir, float want)
         {
@@ -531,7 +531,7 @@ namespace GarisKomando
             }
         }
 
-        /// <summary>CombatView.DrawShot: a hitscan shot of a knocked-down robot waits until it is up (&lt;= 1.9 s; Zod's damage is already
+        /// <summary>CombatView.DrawShot: a hitscan shot of a knocked-down robot waits until it is up (&lt;= 1.9 s; baseline damage is already
         /// on the sim). A killing shot cannot wait (its death plays now): the robot scrambles up at once and fires.</summary>
         public bool HoldShotWhileDown(ZEvent e, ZObject target)
         {

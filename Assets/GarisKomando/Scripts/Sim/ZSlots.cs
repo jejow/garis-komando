@@ -4,13 +4,13 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Group move goals. A Zod group order gives every selected unit the same MOVE point (the bot
+    /// Group move goals. A baseline group order gives every selected unit the same MOVE point (the bot
     /// sends one point per unit), so 25 units all drive for one pixel and pile up. Units that receive a
     /// MOVE to the same point in the same tick (player selection, bot wave) get their own spot around it instead: reachable
     /// for that unit (ZReach), room for the unit (vehicle 17 px, lone robot 7 px, squad 7 + 6 px per minion, so its minions
     /// can stand around their leader), nearest the clicked point first, each unit taking the free spot closest to where it
     /// comes from among the innermost free ring. The unit nearest the point keeps the point itself (a flag is still touched).
-    /// Minions keep following their leader (Zod: they stop when the leader stops).
+    /// Minions keep following their leader (the baseline: they stop when the leader stops).
     /// </summary>
     public sealed partial class ZPathing
     {

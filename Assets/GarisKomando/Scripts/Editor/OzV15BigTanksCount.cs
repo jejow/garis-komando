@@ -11,7 +11,7 @@ namespace GarisKomando.EditorTools
     /// Tick), no scene, no Play mode, nothing saved; the game's switches (OzV11Kit.GameSwitches) put back after. Every line a counted PASS / FAIL:
     ///  1. the rows: each = the rules from the heavy / light / medium tank rows field for field (health over 1.0 is kept: 10891 / 11729 HP);
     ///     a settings text with its own unit.bizon.* key keeps that field;
-    ///  2. a placed one: a crewed vehicle, its driver a PSYCHO with the switch on (Zod's grunt with it off), the heavy's class flags, its room
+    ///  2. a placed one: a crewed vehicle, its driver a PSYCHO with the switch on (baseline grunt with it off), the heavy's class flags, its room
     ///     on the field (24 / 26 px), the heavy's driver hits and snipe chances, its turret falls;
     ///  3. the Mammoth fires two shells per cycle, one-two (the second ZWorld.HeavyPairGap s later, flag2), one with its switch off;
     ///  4. the Bizon holds its course: it never steps aside from a shell and never duels (a Mammoth and a heavy do), and ordered at a
@@ -106,7 +106,7 @@ namespace GarisKomando.EditorTools
             }
             ZWorld.MammothDeviation = ZWorld.BizonDeviation = false;
             var off = OzV11Kit.Place(w, ZBigTanks.Bizon, 460, 300, Team.Red);
-            sb.AppendLine(OzV11Kit.Verdict(off.DriverType == "grunt", $"with the switches off a placed one gets Zod's {off.DriverType}"));
+            sb.AppendLine(OzV11Kit.Verdict(off.DriverType == "grunt", $"with the switches off a placed one gets Classic's {off.DriverType}"));
             ZWorld.MammothDeviation = ZWorld.BizonDeviation = true;
         }
 

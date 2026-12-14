@@ -134,7 +134,7 @@ namespace GarisKomando.EditorTools
                 v.SetHealth(0); w.UpdateObjectHealth(v); Ticks(w, 1);
                 int left = w.Objects.Count(o => o.IsRobot && o.Owner == Team.Red && OzV11Kit.Alive(o));
                 return new Cell(left == n0 - inside, $"{inside} inside lost with it, {left} outside live");
-            }, "Zod: the crew dies with the vehicle"),
+            }, "Classic mode: the crew dies with the vehicle"),
             ("a troop carrier destroyed with them aboard", hero =>
             {
                 var w = W(Ground(), 110); var s = Squad(w, hero, 10, 20); int n0 = Body(s).Count;

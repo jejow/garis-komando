@@ -3,7 +3,7 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// <para>Zod: the driver of a light, medium or heavy tank is only a picture over the open lid; the lid
+    /// <para>the baseline: the driver of a light, medium or heavy tank is only a picture over the open lid; the lid
     /// opens 4 times in 5 when the tank takes a new target that can hit drivers and closes 0 to 1.4 s after the tank lets go of it.
     /// The APC fires its crew's weapon from inside and never shows anybody.
     /// Release 1.0 of GarisKomando: the tank driver aims and "fires" as a picture only (BoardingView), the lone APC
@@ -13,17 +13,17 @@ namespace GarisKomando.Sim
     /// <item><b>A. Tanks and the mech</b> (light / medium / heavy): while the lid is open and the crew is not resting (DV75) and not
     /// a veteran crew (DV12: never shown), the driver fires the weapon of the robot type that drives the vehicle
     /// (<see cref="DriverType"/>): that type's own row of the rule table: damage, hit chance, cycle, range, and for the Tough his
-    /// rocket (missile speed with DV52, splash, Zod's lead and scatter, the target dodges), for the Electrobot his bolt (no roll, the
+    /// rocket (missile speed with DV52, splash, the baseline's lead and scatter, the target dodges), for the Electrobot his bolt (no roll, the
     /// stun of DV45). One robot's worth, as if he stood at the vehicle's centre on foot; no driver sniping from a hatch (like the
     /// crane driver). The default driver, a grunt, fires the crane driver's rifle (DV31): the grunt's row with
     /// <see cref="ZWorld.CrewRifleMul"/> x its damage. Target: the tank's own target when the driver's weapon reaches it with a
-    /// clear line (Zod's barrier test + DV23), else the enemy unit nearest to the vehicle in his range (looked for every 0.5 s);
+    /// clear line (the baseline's barrier test + DV23), else the enemy unit nearest to the vehicle in his range (looked for every 0.5 s);
     /// units only, never buildings or map items. His first shot waits <see cref="ZWorld.CraneGunPopSeconds"/> after the lid opened
     /// (the lid and his rise on screen); his weapon keeps its own cycle across lid closings.</item>
     /// <item><b>B. Bridges and doors</b>: on a spot kit b1 protects (ZWorld.SnipeSafeSpot: a standing bridge and 88 px before each
     /// end, the exit lane of a fort or factory) the lid of a tank stays shut and shuts when it is open (looked at every tick of
     /// an open lid, after the tick's move and before the driver's shot: no driver ever fires from such a spot), a crew does not
-    /// rest there, and the APC driver does not come up. Zod's lid roll is drawn as before. The crane: with DV141 its driver stays
+    /// rest there, and the APC driver does not come up. the baseline's lid roll is drawn as before. The crane: with DV141 its driver stays
     /// inside on such a spot too, in a ruin and while the crane works (Sim/ZObject.CraneSnipe.cs); elsewhere DV31 as it is.</item>
     /// <item><b>C. Troop carrier</b>: an owned APC with its one driver and nobody else aboard fires as in 1.0 (its crew weapon, the
     /// lone driver's with CrewRifleMul: for the default grunt exactly the crane driver's numbers; engage rules unchanged), but the
@@ -31,12 +31,12 @@ namespace GarisKomando.Sim
     /// <see cref="ZWorld.CraneGunLinger"/> after the APC last had one, and the first shot of a fight waits
     /// <see cref="ZWorld.CraneGunPopSeconds"/> for him. With passengers aboard, for a veteran crew and on a bridge / in a door
     /// lane he stays inside and the APC fires out of its side ports as before. While he is up he can be shot out (DV143,
-    /// Sim/ZObject.ApcSnipe.cs; the APC is not on Zod's list).</item>
+    /// Sim/ZObject.ApcSnipe.cs; the APC is not on the baseline's list).</item>
     /// </list>
     /// View: <see cref="ZEventType.DriverShot"/> per shot of a tank driver (BoardingView.DriverFire.cs draws his weapon and plays
     /// its sound); a Tough driver's rocket is a normal missile with ZMissile.driver set (its blast is drawn as a bazooka's). The
     /// APC driver's shots stay the APC's own Hitscan / MissileFired events.
-    /// Deterministic: sim time and the world's Zod rand() stream only (one hit roll per direct shot, Zod's two scatter draws per
+    /// Deterministic: sim time and the world's the baseline rand() stream only (one hit roll per direct shot, the baseline's two scatter draws per
     /// rocket), no frame time, no view state. Switch: ZWorld.DriverFireDeviation (the game turns it on at every start, off in
     /// 'Classic mode'; headless default off). A Play session leaves the switch on in the editor: the parity report (GarisKomandoParity.Run
     /// and CollectDeviations) turns it off for its own rows and puts it back, so every earlier row runs without it and draws
@@ -54,7 +54,7 @@ namespace GarisKomando.Sim
         public int DriverShots { get; private set; }
         public int DriverHits { get; private set; }
 
-        /// <summary>DV87 part A: the driver of this light / medium / heavy tank is up in the open hatch and fires (the lid is Zod's
+        /// <summary>DV87 part A: the driver of this light / medium / heavy tank is up in the open hatch and fires (the lid is the baseline's
         /// own; a resting crew, a veteran crew and an empty vehicle never fire).</summary>
         public bool DriverFireUp => ZWorld.DriverFireDeviation && Kind == ZKind.Vehicle && HasLid && LidOpen && !Resting && !Destroyed &&
                                     Owner != Team.Neutral && Drivers.Count > 0 && !VeteranActive;
@@ -116,7 +116,7 @@ namespace GarisKomando.Sim
                 if (!DriverFireValid(t, u.attack_radius))
                 {
                     t = null;
-                    if (time >= dfNextScan) { dfNextScan = time + 0.5; t = DriverFireNearest(u.attack_radius); }   // Zod's passive check interval
+                    if (time >= dfNextScan) { dfNextScan = time + 0.5; t = DriverFireNearest(u.attack_radius); }   // the baseline's passive check interval
                 }
             }
             dfTarget = t;
@@ -126,7 +126,7 @@ namespace GarisKomando.Sim
             if (type == "tough") { DriverRocket(time, t, u, damage); return; }
             if (type == ZElectro.Type) { DriverBolt(time, t, damage); return; }
             if (type == "pyro") GroundFireShot(t);                                                    // DV117: a hatch Pyro's shot lights the ground at its target, hit or miss (Sim/ZWorld.GroundFire.cs)
-            if (CoverMiss(t, World.Rng.Roll(), ZWorld.HitChanceOf(type, u), type == "pyro")) { World.Emit(ZEventType.DriverShot, this, t, t.CenterX, t.CenterY, 0, 0, false); return; }   // miss (Zod's hit roll; DV122: a kneeling / lying sniper is a smaller target, Sim/ZObject.ProneTarget.cs)
+            if (CoverMiss(t, World.Rng.Roll(), ZWorld.HitChanceOf(type, u), type == "pyro")) { World.Emit(ZEventType.DriverShot, this, t, t.CenterX, t.CenterY, 0, 0, false); return; }   // miss (the baseline's hit roll; DV122: a kneeling / lying sniper is a smaller target, Sim/ZObject.ProneTarget.cs)
             DriverHits++;
             int hp0 = t.Health;
             t.DamageHealth(damage); t.LastEnemyHit = time;
@@ -135,8 +135,8 @@ namespace GarisKomando.Sim
             DriverHitBooked(t, hp0);
         }
 
-        /// <summary>An enemy unit the hatch driver can hit from the vehicle: in his range (centre to centre, like Zod's
-        /// points_within_distance), no Zod barrier in between, a clear line (DV23).</summary>
+        /// <summary>An enemy unit the hatch driver can hit from the vehicle: in his range (centre to centre, like the baseline's
+        /// points_within_distance), no the baseline barrier in between, a clear line (DV23).</summary>
         bool DriverFireValid(ZObject o, int radius)
         {
             if (o == null || o == this || RamFireBarred(o) /* 1.5 DV188 (kit ram_polish) */ || !o.IsUnit || o.Destroyed || o.KillAt >= 0 || o.Owner == Team.Neutral || o.Owner == Owner) return false;
@@ -169,8 +169,8 @@ namespace GarisKomando.Sim
             if (t.Destroyed && dfTarget == t) dfTarget = null;
         }
 
-        /// <summary>The Tough's rocket from the hatch: Zod's missile: led, scattered 32 px, his splash, his
-        /// missile speed (DV52); the target gets Zod's dodge call. ZMissile.driver marks it for the view.</summary>
+        /// <summary>The Tough's rocket from the hatch: the baseline's missile: led, scattered 32 px, his splash, his
+        /// missile speed (DV52); the target gets the baseline's dodge call. ZMissile.driver marks it for the view.</summary>
         void DriverRocket(double time, ZObject t, ZUnitSettings u, int damage)
         {
             int speed = ZWorld.RocketSpeed("tough", u.attack_missile_speed);
@@ -205,7 +205,7 @@ namespace GarisKomando.Sim
             ZWorld.DriverFireDeviation && IsApc && !Destroyed && Owner != Team.Neutral && Drivers.Count == 1 && Passengers.Count == 0 && !VeteranActive && !HatchShutSpot(time, true);
 
         /// <summary>ProcessAttackDamage, after the no-target check and before any cooldown: the APC has a target to fire at. Its lone
-        /// driver starts to come up now and stays up; true = he is not up yet (no shot, no cooldown used, nothing drawn from Zod's
+        /// driver starts to come up now and stays up; true = he is not up yet (no shot, no cooldown used, nothing drawn from the baseline's
         /// rand()). False for everything that is not such an APC.</summary>
         bool ApcDriverPopHold(double time)
         {

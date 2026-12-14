@@ -6,14 +6,14 @@ namespace GarisKomando.Sim
     /// GarisKomando deviation DV130 "under fire, no flag run of its own" (K438, item 439: a player's robot under fire never leaves a fight by
     /// itself to capture a flag; a flag the player clicked is always obeyed).
     /// <para>What sent a player's robot to a flag by itself, and why a fight did not stop it:
-    /// (1) the idle grab (ZObject.cs CheckPassiveEngageCore, Zod's simulation): an idle squad leader with no enemy in its agro
+    /// (1) the idle grab (ZObject.cs CheckPassiveEngageCore, the baseline's simulation): an idle squad leader with no enemy in its agro
     /// range (attack range + 40 px) that it sees and has not found unreachable walks, running (DV54), to a flag that is not its team's
     /// within 220 px, and its squad follows it. A shooter that out-ranges it (a howitzer, a fort gun), one it cannot see, one it found it
     /// cannot reach, or a fight of the squad's other robot did not stop it;
     /// (2) the flag beside the way of the player's plain move (DV84, ZObject.GrabCertain.cs GrabOnTheWay), put in front of his order; on
     /// it the robot fights only enemies inside its own range (calm movement, ZObject.Calm.cs), so a laser, a sniper or a tank firing from
     /// just beyond that range shot it while it walked to the flag;
-    /// (3) a flag run of its own already under way: Zod's attack-move turns it only towards an enemy within its range + 40 px that it sees.</para>
+    /// (3) a flag run of its own already under way: the baseline's attack-move turns it only towards an enemy within its range + 40 px that it sees.</para>
     /// <para>DV130, a robot of a player's team (a team no computer player drives), squad leader or squad: while its squad is IN A FIGHT IT CAN
     /// TAKE
     ///  - a robot of the squad holds an enemy unit as its target, or walks to attack or chase one, or did either in the last

@@ -30,7 +30,7 @@ namespace GarisKomando.EditorTools
                 id = "DV141", change = "The crane's driver can be shot out while he is up in the cab hatch firing (DV31), like the driver of a tank with its lid open; while the crane works he stays inside",
                 zod = "the crane has no weapon and its driver can never be hit (sets no can_be_sniped; CanBeSniped simulation)",
                 gariskomando = "while the driver is up (from the moment he pops out to fire until CraneGunLinger after his last shot) the crane is a vehicle whose driver can be hit: " +
-                        "Zod's list of who can snipe, the hit and snipe rolls with each attacker's own chance  and the GarisKomando factors on them (DV27, DV12, DV121), " +
+                        "Classic's list of who can snipe, the hit and snipe rolls with each attacker's own chance  and the GarisKomando factors on them (DV27, DV12, DV121), " +
                         $"the driver's own health as the pool; one driver hit removes at least {ZWorld.CraneDriverHitFloor} HP (the jeep's open-seat floor of DC2; snipers x{ZWorld.SniperDriverFactor}); " +
                         "the emptied crane turns neutral like every sniped vehicle (stopped, orders gone, any team can drive it); " +
                         "with the driver inside or resting (DV75) it cannot be sniped; while the crane works (a crane job begun, from its CraneAnim on to its end: the rebuild of a " +

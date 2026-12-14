@@ -6,19 +6,19 @@ namespace GarisKomando.Sim
     /// <summary>
     /// Idle rest, deviation DV75. It is part of the driver-sniping deviation DC2 and uses its switch (ZWorld.SnipeDeviation): in
     /// 'Classic mode' nothing in this file ever sets a state.
-    /// Zod: a tank's lid opens only when the tank engages a target that can snipe (4 of 5 times), closes
+    /// the baseline: a tank's lid opens only when the tank engages a target that can snipe (4 of 5 times), closes
     /// 0-1.4 s after it lets go of it, and a tank can be sniped only while the lid is open.
     /// A hit is a driver hit when one roll passes attack_snipe_chance.
     /// GarisKomando adds: a crewed vehicle with a roof hatch (ZWorld.IdleRestTypes) that has been calm for ZWorld.IdleRestSeconds, plus its
     /// own 0..IdleRestSpreadSeconds so a parked row does not open in one frame, rests: Resting is true, the view opens the hatch and
     /// shows the driver head and shoulders out. Calm = no waypoint, not moving, no target, not stunned, no health and no driver
-    /// health lost. A vehicle Zod lets be sniped with its lid open (light / medium / heavy) can be sniped while its crew rests
+    /// health lost. A vehicle the baseline lets be sniped with its lid open (light / medium / heavy) can be sniped while its crew rests
     /// (ZObject.CanBeSniped) and the snipe threshold of that hit is x ZWorld.RestSnipeFactor, capped at ZWorld.RestSnipeCap
     /// (RestSnipeChance). The other types only show the driver. An order ends the rest at once. When an enemy wakes the crew (an
     /// agro or dodge waypoint, a target in range, a stun) the rest ends ZWorld.IdleRestWakeSeconds later; once the vehicle is hit
     /// it ends ZWorld.IdleRestHitWakeSeconds after that hit. So the first shots of an ambush find the hatch open, and no more
     /// than those. Veteran crews stay buttoned up (DV12) and never rest. Both teams, CPU vehicles included.
-    /// Zod's lid (LidOpen, its pending close, its roll) is never written here. Deterministic: sim time and object ids only, no
+    /// the baseline's lid (LidOpen, its pending close, its roll) is never written here. Deterministic: sim time and object ids only, no
     /// rand() draw, no view state.
     /// </summary>
     public partial class ZObject
@@ -70,8 +70,8 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV75: vehicle types whose crew rests in the hatch. light / medium / heavy are Zod's lid tanks and can be sniped
-        /// while resting. The crane only shows its driver (Zod never lets him be sniped; unchanged). The missile launcher is left
+        /// <summary>DV75: vehicle types whose crew rests in the hatch. light / medium / heavy are the baseline's lid tanks and can be sniped
+        /// while resting. The crane only shows its driver (the baseline never lets him be sniped; unchanged). The missile launcher is left
         /// out: its roof hatch is a boarding frame and a figure standing in it is cut by that frame.</summary>
         public static readonly HashSet<string> IdleRestTypes = new HashSet<string> { "light", "medium", ZMTank.Type, "heavy", "crane", ZBigTanks.Mammoth, ZBigTanks.Bizon };   // 1.5 DV180 / DV181   // DV145 the medium tank (Sim/ZMTank.cs)
         /// <summary>DV75: seconds of calm before a crew rests; each vehicle adds its own 0..IdleRestSpreadSeconds (from its id).</summary>
@@ -82,7 +82,7 @@ namespace GarisKomando.Sim
         /// <summary>DV75: seconds between a hit on a resting vehicle and the end of the rest (at most IdleRestWakeSeconds after the
         /// crew was woken). Counted: with 0.1-0.2 the first two volleys of an ambush find the hatch open.</summary>
         public static double IdleRestHitWakeSeconds = 0.2;
-        /// <summary>DV75: the snipe threshold of a hit on a resting driver is x RestSnipeFactor, at most RestSnipeCap (Zod: one
+        /// <summary>DV75: the snipe threshold of a hit on a resting driver is x RestSnipeFactor, at most RestSnipeCap (the baseline: one
         /// attack_snipe_chance per attacker against every target).</summary>
         public static double RestSnipeFactor = 1.5, RestSnipeCap = 0.9;
         /// <summary>DV75 statistics (checks): rests begun in this world.</summary>

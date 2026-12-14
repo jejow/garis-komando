@@ -19,7 +19,7 @@ namespace GarisKomando.EditorTools
     {
         const string M = "Garis Komando/Heavy Tank v2/";
         const string L02 = "Assets/GarisKomando/Scenes/L02_Desert.unity", L17 = "Assets/GarisKomando/Scenes/L17_CarPark.unity";
-        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_2_20261022/heavy_v2/proof"));
+        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_2_20261022/heavy_v2/proof"));
 
         [MenuItem(M + "4 Film: the tread at the track ends (L02, RTS camera, crops 0.1 s apart)", false, 20)] static void Tread() => Film("tread");
         [MenuItem(M + "5 Film: a battle of v2 heavies (L02)", false, 21)] static void Battle() => Film("battle");

@@ -10,7 +10,7 @@ using UnityEngine.Video;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// 1.3 item 31 (GitHub issue 2: on Linux "start menu slows to a crawl"; every flyby failed there): the counted check of the menu's
+    /// 1.3 item 31 (on Linux "start menu slows to a crawl"; every flyby failed there): the counted check of the menu's
     /// flyby failure path and of the Linux VP8 copies. Menu: GarisKomando/Checks/V1.3/Linux menu flybys (Play, main menu). Nothing is saved:
     /// the two check switches are put back and the menu is loaded once more at the end.
     ///  L1  every flyby has its Linux copy &lt;name&gt;_vp8: 1920x1080, 30 fps, the same length within 1/30 s, the same number of sound tracks.

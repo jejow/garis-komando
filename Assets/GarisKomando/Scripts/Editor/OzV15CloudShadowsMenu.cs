@@ -10,7 +10,7 @@ namespace GarisKomando.EditorTools
     /// the first numbers' reports stay in cloud_shadows/proof/play).</summary>
     public static class OzV15CloudShadowsMenu
     {
-        public static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/kits/cloud_shadows_visible/proof/play"));
+        public static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_5/kits/cloud_shadows_visible/proof/play"));
 
         [MenuItem("Garis Komando/V1.5/Cloud Shadows: Play Check (a level playing, RTS camera)")]
         static void Play()

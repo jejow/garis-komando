@@ -23,7 +23,7 @@ namespace GarisKomando.Sim
     /// </list>
     /// Deterministic: it runs inside ResetProduction, after a unit is built (ZWorld.RulesSideEffects, object order); list operations and
     /// the build-list test only: no random draw, no float, no clock. Switch <see cref="ZWorld.RepeatQueueDeviation"/>: off in the rule file
-    /// (headless worlds and the parity's Zod rows keep the rules as they were); View/ZGame.cs turns it on at every start unless 'Classic mode'.
+    /// (headless worlds and the parity's the baseline rows keep the rules as they were); View/ZGame.cs turns it on at every start unless 'Classic mode'.
     /// It acts only inside DV21's first-in-first-out branch (ZWorld.FifoQueueDeviation).
     /// </summary>
     public sealed partial class ZWorld

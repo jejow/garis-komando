@@ -56,13 +56,13 @@ namespace GarisKomando
             set { PlayerPrefs.SetInt(Pref, value ? 1 : 0); PlayerPrefs.Save(); }
         }
 
-        /// <summary>The box is shown for this level and difficulty (zodExact: the 'Classic mode' rules, no playable shuttle).</summary>
-        public static bool Offered(string level, GameDifficulty d, bool zodExact) => BoxLevel(level) && GarisKomandoDifficulty.Rules(d) != GameDifficulty.Hard && !zodExact;   // K444: levels 16 and 17
+        /// <summary>The box is shown for this level and difficulty (classicExact: the 'Classic mode' rules, no playable shuttle).</summary>
+        public static bool Offered(string level, GameDifficulty d, bool classicExact) => BoxLevel(level) && GarisKomandoDifficulty.Rules(d) != GameDifficulty.Hard && !classicExact;   // K444: levels 16 and 17
         public static bool Offered(string level, GameDifficulty d) => Offered(level, d, PlayerPrefs.GetInt(global::GarisKomando.Sim.ZConst.ClassicRulesKey, 0) == 1);
 
         /// <summary>The deploy bar has the SHUTTLE slot for this level (levels 16 and 17, not 'Classic mode'): offered on EASY / MEDIUM, locked
         /// on HARD. Without it (level 2) the bar shows DIFFICULTY and HEAD START only.</summary>
-        public static bool HasSlot(string level, bool zodExact) => BoxLevel(level) && !zodExact;
+        public static bool HasSlot(string level, bool classicExact) => BoxLevel(level) && !classicExact;
         public static bool HasSlot(string level) => HasSlot(level, PlayerPrefs.GetInt(global::GarisKomando.Sim.ZConst.ClassicRulesKey, 0) == 1);
 
         /// <summary>ZWorld.ShuttleOn for a level start, the box given: level 16 = the box on EASY / MEDIUM, off on HARD; any other level: on.</summary>

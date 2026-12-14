@@ -23,8 +23,8 @@ namespace GarisKomando
     /// D = rockets: tough bazooka, medium (mech) rocket, MLRS salvo, missile cannon.
     /// Mode "look": frames (async GPU readback, no stall) + a 1x clip (1280x800 JPGs at 30 fps real time, for ffmpeg) of that stage.
     /// Mode "measure" (the GPU-light test mode, logic only): all stages, longer dwell, no frames: real-clock sim fire intervals (median and
-    /// segment mean against Zod's window +- one 60 fps frame), the speed every drawn round flew at, shell / rocket flights MissileFired ->
-    /// MissileExploded on the real clock against the sim flight and Zod's distance / attack_missile_speed, and every bullet kill: the sim
+    /// segment mean against the baseline window +- one 60 fps frame), the speed every drawn round flew at, shell / rocket flights MissileFired ->
+    /// MissileExploded on the real clock against the sim flight and the baseline's distance / attack_missile_speed, and every bullet kill: the sim
     /// death, BlastWave's throw time, the drawing code's arrival of the killing round and CombatView's real throw.
     /// Start: PlayerPrefs oz_gp3_auto = "look|A" (B, C, D) or "measure|ABCD" before entering Play on L02 (it leaves Play when done, editor
     /// </summary>
@@ -378,11 +378,11 @@ namespace GarisKomando
                 switch (l.type)
                 {
                     case "sniper":
-                        yield return AfterShot(l, 0.2f, 4f); Shot($"{s}_sniper_0", $"{hh:0} m: the sniper's crack 0.2 s after the shot (Zod 37.5 m/s)"); yield return null;
+                        yield return AfterShot(l, 0.2f, 4f); Shot($"{s}_sniper_0", $"{hh:0} m: the sniper's crack 0.2 s after the shot (Classic 37.5 m/s)"); yield return null;
                         yield return AfterShot(l, 0.3f, 4f); Shot($"{s}_sniper_1", $"{hh:0} m: a second sniper crack 0.3 s after its shot"); yield return null;
                         break;
                     case "heavy":
-                        yield return AfterShot(l, 0.2f, 6f); Shot($"{s}_heavy_0.20s", $"{hh:0} m: the heavy tank's FIRST shell of its pair, 0.2 s after firing (Zod 135 px/s; the DV30 second barrel fires 0.36 s after the first)"); yield return null;
+                        yield return AfterShot(l, 0.2f, 6f); Shot($"{s}_heavy_0.20s", $"{hh:0} m: the heavy tank's FIRST shell of its pair, 0.2 s after firing (Classic 135 px/s; the DV30 second barrel fires 0.36 s after the first)"); yield return null;
                         yield return Settle(0.23f); Shot($"{s}_heavy_0.45s", $"{hh:0} m: the same pair at ~0.45 s: the first shell past mid-flight, the second shell just out of the other barrel"); yield return null;
                         break;
                     default:
@@ -408,19 +408,19 @@ namespace GarisKomando
         {
             switch (type)
             {
-                case "grunt": return "a grunt bolt (shooter-project bolt, Zod 37.5 m/s)";
+                case "grunt": return "a grunt bolt (shooter-project bolt, Classic 37.5 m/s)";
                 case "psycho": return "the psycho's MG tracers (37.5 m/s)";
-                case "laser": return "the laser's double-tap green dashes (45 m/s = 1.2 x Zod's 37.5, 1.4 laser_beam_speed)";
-                case "pyro": return "the pyro's flame stream (Zod flame 37.5 m/s)";
+                case "laser": return "the laser's double-tap green dashes (45 m/s = 1.2 x Classic's 37.5, 1.4 laser_beam_speed)";
+                case "pyro": return "the pyro's flame stream (Classic flame 37.5 m/s)";
                 case "jeep": return "the jeep's gun bolts (37.5 m/s)";
                 case "gatling": return "the gatling cannon's MG tracers (37.5 m/s)";
-                case "light": return "the light tank's shell (Zod 225 px/s)";
-                case "gun": return "the gun cannon's shell (Zod 225 px/s)";
-                case "howitzer": return "the howitzer's lobbed shell (Zod 95 px/s)";
-                case "tough": return "the tough's bazooka rocket with back-blast (Zod 150 px/s)";
-                case "medium": return "the medium tank (mech) rocket (Zod 160 px/s)";
-                case "missile_launcher": return "the MLRS ripple salvo (Zod 70 px/s)";
-                case "missile_cannon": return "the missile cannon's rocket (Zod 128 px/s)";
+                case "light": return "the light tank's shell (Classic 225 px/s)";
+                case "gun": return "the gun cannon's shell (Classic 225 px/s)";
+                case "howitzer": return "the howitzer's lobbed shell (Classic 95 px/s)";
+                case "tough": return "the tough's bazooka rocket with back-blast (Classic 150 px/s)";
+                case "medium": return "the medium tank (mech) rocket (Classic 160 px/s)";
+                case "missile_launcher": return "the MLRS ripple salvo (Classic 70 px/s)";
+                case "missile_cannon": return "the missile cannon's rocket (Classic 128 px/s)";
             }
             return type;
         }
@@ -496,10 +496,10 @@ namespace GarisKomando
         {
             var S = W.S; const float Frame = 1f / 60f;
             sb.AppendLine("## Fire interval (sim shots on the real clock)\n\nZod fires on the first server loop after the cooldown (10-15.6 ms loop): its interval is attack_speed .. attack_speed + 0.016 s. " +
-                          "The Play clock stamps a shot on the frame that runs its tick, so the stated window is **Zod's window +- one 60 fps frame (16.7 ms)**. " +
+                          "The Play clock stamps a shot on the frame that runs its tick, so the stated window is **Classic's window +- one 60 fps frame (16.7 ms)**. " +
                           "Segments = runs of shots between re-targets (a gap over max(1.6 x attack_speed, attack_speed + 0.2 s) starts a new one); segment mean = (last - first) / (shots - 1), weighted; " +
                           "median = the median of all gaps. In window = BOTH the median and the segment mean inside. Sim = the same gaps on the sim clock (W.Time).\n");
-            sb.AppendLine("| shooter | units | shots | median gap s | segment mean s (gaps) | sim median s | Zod window s | window +- 1 frame s | in window |\n|---|---|---|---|---|---|---|---|---|");
+            sb.AppendLine("| shooter | units | shots | median gap s | segment mean s (gaps) | sim median s | Classic window s | window +- 1 frame s | in window |\n|---|---|---|---|---|---|---|---|---|");
             var slow = new StringBuilder();
             foreach (var grp in shooterType.GroupBy(kv => kv.Value))
             {
@@ -524,10 +524,10 @@ namespace GarisKomando
                 sb.AppendLine($"| {grp.Key} | {grp.Count()} | {n} | {(double.IsNaN(med) ? "n/a" : med.ToString("0.0000"))} | {(double.IsNaN(mean) ? "n/a" : mean.ToString("0.0000"))} ({segGaps}) | {(double.IsNaN(smed) ? "n/a" : smed.ToString("0.0000"))} | {zod:0.000}-{zod + 0.016:0.000} | {lo:0.0000}-{hi:0.0000} | {(double.IsNaN(med) ? "n/a (too few shots)" : inWin ? "yes" : "NO")} |");
             }
             if (slow.Length > 0) sb.AppendLine("\nEvery gap of the slow shooters (attack_speed 1 s or more):\n").Append(slow);
-            sb.AppendLine("\n## Drawn rounds (the speed each round / flame was drawn at: WeaponsV2Runner.DrawnMps, LegacyMatch.Shot, GarisKomandoPyroFire)\n\n| weapon | rounds | mean m/s | max m/s | Zod m/s |\n|---|---|---|---|---|");
-            foreach (var kv in run.DrawnMps) sb.AppendLine($"| {kv.Key} | {kv.Value.y:0} | {kv.Value.x / Mathf.Max(1f, kv.Value.y):0.00} | {kv.Value.z:0.00} | {CombatView.ZodBulletMps * g.gameSpeed:0.00} (300 px/s: simulation) |");
-            sb.AppendLine("\n## Shell and rocket flights (real clock MissileFired -> MissileExploded)\n\nClean = no frame over 30 ms between the fire and the blast. The sim flight is what the view draws the shell / rocket for; Zod = distance / attack_missile_speed.\n\n" +
-                          "| shooter | flights (clean) | mean real s, clean | mean sim flight s | mean Zod s | real / sim, clean | real / sim, all | sim / Zod |\n|---|---|---|---|---|---|---|---|");
+            sb.AppendLine("\n## Drawn rounds (the speed each round / flame was drawn at: WeaponsV2Runner.DrawnMps, LegacyMatch.Shot, GarisKomandoPyroFire)\n\n| weapon | rounds | mean m/s | max m/s | Classic m/s |\n|---|---|---|---|---|");
+            foreach (var kv in run.DrawnMps) sb.AppendLine($"| {kv.Key} | {kv.Value.y:0} | {kv.Value.x / Mathf.Max(1f, kv.Value.y):0.00} | {kv.Value.z:0.00} | {CombatView.BaseBulletMps * g.gameSpeed:0.00} (300 px/s: simulation) |");
+            sb.AppendLine("\n## Shell and rocket flights (real clock MissileFired -> MissileExploded)\n\nClean = no frame over 30 ms between the fire and the blast. The sim flight is what the view draws the shell / rocket for; Classic = distance / attack_missile_speed.\n\n" +
+                          "| shooter | flights (clean) | mean real s, clean | mean sim flight s | mean Classic s | real / sim, clean | real / sim, all | sim / Classic |\n|---|---|---|---|---|---|---|---|");
             foreach (var grp in flights.GroupBy(f => f.type))
             {
                 var cl = grp.Where(f => f.clean).ToList();
@@ -537,8 +537,8 @@ namespace GarisKomando
             }
             sb.AppendLine($"\nFrames over 30 ms in the run: {hitches.Count}.\n");
             sb.AppendLine("## Drawn launch of each sim shell / rocket (LegacyMatch.Launched)\n\nHold = real s from the sim's MissileFired until the view drew it (UnitAim holds a shot until the turret / barrel is on target; the drawn flight is then shortened so the shell still lands on the sim's blast). " +
-                          "Drawn speed x Zod = sim flight / drawn flight (1.00 = the shell flies at Zod's attack_missile_speed on screen).\n");
-            sb.AppendLine("| shooter | drawn | held > 1 frame | mean hold s | max hold s | mean drawn flight s | mean sim flight s | drawn speed x Zod, mean | max |\n|---|---|---|---|---|---|---|---|---|");
+                          "Drawn speed x Classic = sim flight / drawn flight (1.00 = the shell flies at Classic's attack_missile_speed on screen).\n");
+            sb.AppendLine("| shooter | drawn | held > 1 frame | mean hold s | max hold s | mean drawn flight s | mean sim flight s | drawn speed x Classic, mean | max |\n|---|---|---|---|---|---|---|---|---|");
             foreach (var grp in drawnLaunch.GroupBy(x => x.type))
             {
                 var l = grp.ToList(); int held = l.Count(x => x.hold > Frame + 0.002f);

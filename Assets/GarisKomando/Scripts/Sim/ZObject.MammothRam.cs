@@ -35,7 +35,7 @@ namespace GarisKomando.Sim
     /// <see cref="RamRetryTicks"/> ticks (no flip-flop between starting and ending).</para>
     /// <para>Deterministic: whole numbers only in every decision (squared distances, integer dot / cross products, the heading as whole
     /// numbers x 1024, tick counts), object order, no random draw, no clock. The one double is the heading's length once per look (Math.Sqrt,
-    /// exact in IEEE) and the boost factor handed to Zod's own RunSpeed. Switch <see cref="ZWorld.MammothRamDeviation"/>: View/ZGame.cs on at every
+    /// exact in IEEE) and the boost factor handed to baseline own RunSpeed. Switch <see cref="ZWorld.MammothRamDeviation"/>: View/ZGame.cs on at every
     /// start (off in 'Classic mode'); headless default off; the parity report and the counted checks hold it off; it also needs DV180's own switch.
     /// Off: not one field of any unit changes.</para>
     /// </summary>
@@ -87,7 +87,7 @@ namespace GarisKomando.Sim
         /// <summary>DV182: the vehicle it rams (-1 = none).</summary>
         public int RamTargetId => ram != null ? ram.targetId : -1;
         /// <summary>DV182: this vehicle was rammed: the Mammoth that rammed it (-1 = not rammed), the tick it is destroyed, the ram's direction
-        /// (from the Mammoth's centre to this one's, whole numbers x 1024) and the contact point (Zod px).</summary>
+        /// (from the Mammoth's centre to this one's, whole numbers x 1024) and the contact point (the baseline px).</summary>
         public int RamDoomBy = -1, RamDirX, RamDirY, RamHitX, RamHitY;
         public long RamDoomTick = -1, RamHitTick = -1;
         public bool RamDoomed => RamDoomBy >= 0;

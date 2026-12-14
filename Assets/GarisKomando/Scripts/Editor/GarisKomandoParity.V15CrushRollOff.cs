@@ -7,7 +7,7 @@ namespace GarisKomando.EditorTools
 {
     /// <summary>The Deviations row DV187 "the Bizon rolls off the far side" (version 1.5, kit bizon_crush_climb; the rule: Sim/ZObject.CrushRollOff.cs
     /// on DV183). Measured headless (Editor/OzV15CrushRollOffCount.cs Quick, on plain maps); the whole check: menu GarisKomando/V1.5/Bizon Crush Climb:
-    /// Roll Off Count (headless, DV187). Only a crushing Bizon's drive changes, so a level, a bot match and the parity's other probes are as before. The parity report's Zod rows and every other row's probe hold it off.</summary>
+    /// Roll Off Count (headless, DV187). Only a crushing Bizon's drive changes, so a level, a bot match and the parity's other probes are as before. The parity report's the baseline rows and every other row's probe hold it off.</summary>
     public static partial class GarisKomandoParity
     {
         static void AddCrushRollOffDeviation(List<Deviation> list)
@@ -28,7 +28,7 @@ namespace GarisKomando.EditorTools
                         + " px beyond the clear point, braking at " + ZObject.CrushBrakeAccelPx + " px/s2 over its last part (never below its plain speed); time limit " + ZObject.CrushMaxTicks + " + " + ZObject.CrushRollOffTicks
                         + " ticks; the contact, the boost, the end when blocked or held (never through a unit) are DV183's; whole numbers, no random draw",
                 measured = measured,
-                toggle = "ZWorld.CrushRollOffDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; acts only with DV183 on; the parity report's Zod rows and probes hold it off)",
+                toggle = "ZWorld.CrushRollOffDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; acts only with DV183 on; the parity report's Classic rows and probes hold it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

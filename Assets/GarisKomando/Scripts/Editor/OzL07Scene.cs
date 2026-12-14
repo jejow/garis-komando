@@ -14,7 +14,7 @@ namespace GarisKomando.EditorTools
     {
         const string RocksDst = "Assets/GarisKomando/Models/RocksZ", ModelDir = "Assets/GarisKomando/Models/L07";
         const float ViewScale = 0.6f;
-        static string Export => Path.Combine(GarisKomandoPaths.RepoRoot, "work", "staging", "v1_3", "lava_biome_L07", "blender_pass", "export");
+        static string Export => Path.Combine(GarisKomandoPaths.ReviewRoot, "v1_3", "lava_biome_L07", "blender_pass", "export");
 
         /// <summary>The 14 RockZ_Volcanic meshes + atlas + emission map: copied, imported as the RockZ kit, all readable (OzRockSolid keeps
         /// their real shape), then every rock of the open level 7 scene rebuilt (GarisKomandoRocks).</summary>
@@ -156,7 +156,7 @@ namespace GarisKomando.EditorTools
             EditorUtility.SetDirty(m);
         }
 
-        /// <summary>Map objects 15 (tall) and 16 (low) are Zod's own destroyable map items, so they stay sim objects with the map's hit points
+        /// <summary>Map objects 15 (tall) and 16 (low) are baseline own destroyable map items, so they stay sim objects with the map's hit points
         /// and die by the map-object route. Only their picture changes: the crystal of DV2_L07_Kit.fbx in the place of the builder's plain marker,
         /// BODY_ up, RUIN_ and LOOSE_ put away for the break (View/OzL07Crystal.cs). No placement file and no DV67 detail prop: those would add a
         /// second target on the same tile.</summary>

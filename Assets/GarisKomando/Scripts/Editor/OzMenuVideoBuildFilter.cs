@@ -10,7 +10,7 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// 1.3 item 31 (GitHub issue 2): each build carries only the menu flybys its player can play. Resources are always packed, so
+    /// 1.3 item 31: each build carries only the menu flybys its player can play. Resources are always packed, so
     /// without this every build would carry both sets:
     ///  * a Linux build leaves out the H.264 .mp4 flybys (the 8 full clips and item 23's 8 light copies, about 470 MB): the Linux player
     ///    cannot decode H.264. It plays the VP8 copies &lt;name&gt;_vp8.webm (UI/OzMenuVideo.cs, LinuxSuffix);

@@ -7,7 +7,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// Rocket 1 is the sim's own medium-tank missile (CombatView.MissileFired launches it from the LEFT pod; its MissileExploded is
-    /// the one sim hit, full Zod damage). Rocket 2 is queued here: it leaves the RIGHT pod GapMin-GapMax s later and lands beside
+    /// the one sim hit, full baseline damage). Rocket 2 is queued here: it leaves the RIGHT pod GapMin-GapMax s later and lands beside
     /// the real impact. Both land with the same half-size blast (LegacyMatch.MechRocket), so on screen the pair reads as one shot
     /// split in two; the twin is cosmetic (GarisKomandoFxPlayer.QuietBlast: no damage, no prop breaking). Pod tubes alternate per shot
     /// (L0/R2, then L1/R3). Pure view: no sim object, event or damage.

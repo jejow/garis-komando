@@ -6,7 +6,7 @@ namespace GarisKomando
     /// (View/UnitView.Deaths.cs): the death is drawn, the wreck's lights go off and a rammed wreck is laid on the ground (View/OzRammedWreckRest.cs).</summary>
     public partial class UnitView
     {
-        /// <summary>The turret thrown off at the death (Zod's turret toss), while it flies or lies on its own; null when none.</summary>
+        /// <summary>The turret thrown off at the death (baseline turret toss), while it flies or lies on its own; null when none.</summary>
         internal Transform RamRestTossed => tossed;
         /// <summary>A physics body flies this wreck now (the DV17 flip, a fallen platform): the rest rule leaves it to PhysX.</summary>
         internal bool RamRestPhysics => wreckBody && !wreckBody.isKinematic;

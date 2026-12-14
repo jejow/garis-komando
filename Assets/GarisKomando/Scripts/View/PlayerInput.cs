@@ -13,7 +13,7 @@ namespace GarisKomando
     /// the hovered object, attack-move by default, Ctrl forces attack-move, Alt plain move, Shift queues and sends on
     /// release, Z orders only the nearest unit and drops it); Ctrl+0-9 store, 0-9 recall (again = fly there);
     /// Ctrl+R/V/C/A select all robots/vehicles/cannons/robots+vehicles; R/V/G cycle one unit and fly to it.
-    /// Hit tests use each unit's Zod rectangle (16 px robots, 32 px vehicles/cannons) projected to the screen.
+    /// Hit tests use each unit's baseline rectangle (16 px robots, 32 px vehicles/cannons) projected to the screen.
     /// </summary>
     public partial class PlayerInput : MonoBehaviour
     {
@@ -73,7 +73,7 @@ namespace GarisKomando
             bool over = (W.GameOver && ZWorld.EndFreezeDeviation) || OzUeHooks.OrdersHeld;      // endgame_ui_v1: after the win no orders (selection + camera stay); 1.2 item 6: none after the playground's right-drag pan or right-click pick (View/OzUeHooks.cs)
             if (over) { if (Placing != null) CancelPlace(); pending.Clear(); }
             else UpdatePlacement(mouse, kb, mp);
-            if (Placing != null) return;                                                  // placement owns the mouse (Zod: next left release places)
+            if (Placing != null) return;                                                  // placement owns the mouse (baseline: next left release places)
 
             // ---- left button: deselect on press, live box, final selection on release
             if (mouse.leftButton.wasPressedThisFrame && InView(mp))
@@ -121,7 +121,7 @@ namespace GarisKomando
                 // the last click of a queue: Shift let go just before the right button used to make it a plain order that replaced
                 // the whole queue (the units went straight to the last point). It is the queue's last point: the queue is sent with it.
                 bool queueClick = shift || (rightDownShift && pending.Count > 0);
-                if (!queueClick && TryEject(mp)) { }                                                    // crews_v2: Zod EXIT
+                if (!queueClick && TryEject(mp)) { }                                                    // crews_v2: baseline EXIT
                 else if (game.GroundPoint(Cam.ScreenPointToRay(mp), out var gp))
                 {
                     var pt = ZGame.WorldToPx(gp);
@@ -192,7 +192,7 @@ namespace GarisKomando
         bool InView(Vector2 p) => p.x >= 0 && p.y >= 0 && p.x <= Screen.width && p.y <= Screen.height;
 
         /// <summary>The pointer travel (px, squared) past which a held left press is the selection box and no longer a click
-        /// (2 px; Zod: more than 1 px).</summary>
+        /// (2 px; baseline: more than 1 px).</summary>
         public const float BoxSqr = 4f;
 
         /// <summary>b30: a left press that went down on an own fort / factory is held back by the HUD, because it may be the click
@@ -213,7 +213,7 @@ namespace GarisKomando
         }
 
         // ------------------------------------------------------------------ selection
-        /// <summary>Screen rectangle of a unit's Zod footprint (ground rectangle extruded to the model height).</summary>
+        /// <summary>Screen rectangle of a unit's baseline footprint (ground rectangle extruded to the model height).</summary>
         public Rect ScreenRect(ZObject o)
         {
             var c = Cam;
@@ -465,7 +465,7 @@ namespace GarisKomando
             ExitPickFirst(hits);                                                                          // 1.2 item 2f: a robot walking out beats the ship it leaves (View/PlayerInput.ExitPick.cs)
             var cands = hits.Select(PickHead).Where(o => o != null).Distinct().ToList();
             if (cands.Count == 0) { lastClickType = null; return; }
-            var pick = cands[UnityEngine.Random.Range(0, cands.Count)];                  // Zod picks one at random; view RNG: never the sim's seeded stream (unit_voices_v1 review)
+            var pick = cands[UnityEngine.Random.Range(0, cands.Count)];                  // Baseline picks one at random; view RNG: never the sim's seeded stream (unit_voices_v1 review)
             // double-click: every own unit of that type on screen (standard RTS)
             string pickKind = OzHeroSquadView.FaceKey(pick);                                              // KC4b: a hero squad is its own kind here (a grunt's double-click leaves the heroes out, a hero's takes the heroes)
             if (!additive && lastClickType == pickKind && Time.unscaledTime - lastClickTime < 0.35f)
@@ -560,14 +560,14 @@ namespace GarisKomando
             bool robotSel = false; foreach (var s in Selection) if (s != null && s.Kind == ZKind.Robot && s.Owner == game.player && !s.Destroyed) { robotSel = true; break; }
             foreach (var o in W.Objects)
             {
-                if ((o.Destroyed && o.Kind != ZKind.Building) || (o.IsMinion && o.Owner == game.player && !BothSides)) continue;   // DV16: an ENEMY squad member is a target (Zod hovers minions too); only our own minions are skipped; 1.2 item 6: in the playground every member (both teams pick)
+                if ((o.Destroyed && o.Kind != ZKind.Building) || (o.IsMinion && o.Owner == game.player && !BothSides)) continue;   // DV16: an ENEMY squad member is a target (baseline hovers minions too); only our own minions are skipped; 1.2 item 6: in the playground every member (both teams pick)
                 if (OzFogOfWar.Covers(o)) continue;                                                        // 1.4 FOG OF WAR: nothing of another side in ground not explored yet is hovered or clicked (View/OzFogOfWar.cs); always false with the fog off
                 if (o.BlockTiles != null && W.IsTreeTile(o) && (Mathf.Abs((o.LocX >> 4) - treeX) > 8 || Mathf.Abs((o.LocY >> 4) - treeY) > 8)) continue;   // DV88: a tree more than 8 tiles from the pointer cannot be under it (its pick box is at most 4.5 m high): no pick box is worked out for it
                 // target only when explicitly ordered (Ctrl held = attack)
                 if (o.IsBridge && !forceBridge && !(craneSel && o.Destroyed)) continue;
                 bool interesting = o.Type == "flag" || o.Type == "grenades" || o.Kind == ZKind.Building || o.Type == "rock" || o.Type == ZWorld.WreckType /* l17_details_v1 DV39 */ ||
                                    o.Type == ZWorld.DetailPropType ||
-                                   o.Type == "hut" || o.Type.StartsWith("map_object", System.StringComparison.Ordinal) /* 1.5 issue 8: ordinal, the same answer for the ASCII type names without the culture lookup a frame per object */ || /* ZF4 / BP3: huts (base props), cacti, boulders, blocks: Zod hovers every object  */
+                                   o.Type == "hut" || o.Type.StartsWith("map_object", System.StringComparison.Ordinal) /* 1.5 issue 8: ordinal, the same answer for the ASCII type names without the culture lookup a frame per object */ || /* ZF4 / BP3: huts (base props), cacti, boulders, blocks: the pointer can hover over any object  */
                                    ((o.Kind == ZKind.Robot || o.Kind == ZKind.Vehicle || o.Kind == ZKind.Cannon) && (BothSides || o.Owner != game.player)) ||   /* 1.2 item 6: every unit in the playground */
                                    (robotSel && o.Owner == game.player && o.CanTakePassengers(game.player));   // (11): an own APC with room
                 if (interesting && !(far && HoverFar(o, mp)) && ScreenRect(o).Contains(mp)) { if (o.IsUnit && !o.Destroyed) hu = o; else h = o; }   // 1.3 item 39: an object whose pick box cannot reach the pointer is not asked for it
@@ -603,12 +603,12 @@ namespace GarisKomando
             if (h.Type == "flag") return wp;                                                // move onto the flag = capture
             bool notOurs = BothSides ? h.Owner != u.Owner : h.Owner != game.player;   // 1.2 item 6: per unit in the playground (red units attack a blue one, blue units move to it)
             // simulation special rows
-            // orders never divert to fight on the way (Zod's attackTo diversion hijacked them, simulation/2645)
+            // orders never divert to fight on the way (baseline attackTo diversion hijacked them, simulation/2645)
             if (u.CanBeRepaired() && h.CanRepairUnit(u.Owner)) { wp.mode = WpMode.UnitRepair; wp.attackTo = false; wp.x = h.CenterX - 8; wp.y = h.CenterY; return wp; }
             if (u.Type == "crane" && h.CanBeRepairedByCrane(u.Owner) && h.GetCraneCenter(out int kx, out int ky)) { wp.mode = WpMode.CraneRepair; wp.attackTo = false; wp.x = kx; wp.y = ky; return wp; }
-            if ((u.Kind == ZKind.Robot || u.Kind == ZKind.Vehicle) && h.CanEnterFort(u.Owner) && FortEnterClick(h, x, y, ctrl)) { wp.mode = WpMode.EnterFort; wp.attackTo = false; return wp; }   // 1.4: Zod's door, the gate zone, the fort's body without Ctrl (View/PlayerInput.FortGate.cs)
+            if ((u.Kind == ZKind.Robot || u.Kind == ZKind.Vehicle) && h.CanEnterFort(u.Owner) && FortEnterClick(h, x, y, ctrl)) { wp.mode = WpMode.EnterFort; wp.attackTo = false; return wp; }   // 1.4: baseline door, the gate zone, the fort's body without Ctrl (View/PlayerInput.FortGate.cs)
             if (h.Destroyed) { wp.refId = -1; return wp; }                                     // rubble: just move there
-            // captures it, as in Zod); only Ctrl (force attack) attacks it
+            // captures it, under Classic rules); only Ctrl (force attack) attacks it
             if ((h.Kind == ZKind.Building && h.Owner == Team.Neutral && !ctrl) || OzUeHooks.PlainObstacleClick(h, ctrl)) { wp.refId = -1; W.BoxClickPoint(h, ref wp.x, ref wp.y); return wp; }   // 1.2 item 6: the playground's holo obstacle too (Ctrl attacks it)
             if (ZWorld.EmptyClickWaypoint(u, h, ctrl, ref wp)) return wp;                     // DV81: an empty vehicle or gun is attacked only with Ctrl held; without it robots enter (below), vehicles move next to it, guns get no order (Sim/ZWorld.EmptyTargets.cs)
             switch (u.Kind)
@@ -617,7 +617,7 @@ namespace GarisKomando
                 case ZKind.Vehicle: if (notOurs) wp.mode = WpMode.Attack; return wp;
                 case ZKind.Robot:
                     // enter / pickup aim at the object's centre, not the clicked ground point: in 3D the click on a model's top lands
-                    // outside its footprint and the order then ended silently next to it (Zod's 2D click is always inside the sprite)
+                    // outside its footprint and the order then ended silently next to it (baseline 2D click is always inside the sprite)
                     if (h.Type == "grenades" && u.Type != "tough" && u.CanPickupGrenades()) { wp.mode = WpMode.PickupGrenades; wp.attackTo = false; wp.x = h.CenterX; wp.y = h.CenterY; return wp; }
                     if (u.IsEvilZod && h.Owner == Team.Neutral && (h.Kind == ZKind.Vehicle || h.Kind == ZKind.Cannon)) { wp.refId = -1; return wp; }   // DV161: too big for it: a plain move to the point (Ctrl still attacks it, above; Sim/ZEvilZod.cs)
                     if ((h.Owner == Team.Neutral && (h.Kind == ZKind.Vehicle || h.Kind == ZKind.Cannon)) || h.CanTakePassengers(u)) { wp.mode = WpMode.Enter; wp.attackTo = false; wp.x = h.CenterX; wp.y = h.CenterY; return wp; }
@@ -628,7 +628,7 @@ namespace GarisKomando
         }
 
         /// <summary>
-        /// (GarisKomandoCursors) was shown, but the right-click on the unit only ever sent a move waypoint. Zod's runclick_event
+        /// (GarisKomandoCursors) was shown, but the right-click on the unit only ever sent a move waypoint. baseline runclick_event
         /// : without Shift, ONE selected unit that CanEjectDrivers (APC, ejectable cannon; fort tower
         /// cannons are not / simulation) under the cursor -> EJECT_VEHICLE (the dev waypoints are dropped).</summary>
         bool TryEject(Vector2 mp)
@@ -671,7 +671,7 @@ namespace GarisKomando
         public bool PlaceValid { get; private set; }
         GameObject ghost; string ghostType;
         Vector3 ghostScale0 = Vector3.one; bool ghostOnTower;                                               // combat_nb_v1 NB28
-        /// <summary>combat_nb_v1 NB28: the placement cursor is on a fort tower pad (the ghost sits on the pad, PlaceTile = the Zod turret spot).</summary>
+        /// <summary>combat_nb_v1 NB28: the placement cursor is on a fort tower pad (the ghost sits on the pad, PlaceTile = the baseline turret spot).</summary>
         public bool PlaceOnTower => ghostOnTower;
         /// <summary>k252: which of Placing's stored guns is placed: 0 = the first (PLACE, the key, as before); a ready-gun tile by the
         /// building picks its own gun (UI/OzReadyGuns.cs). The Sim's PlaceCannon takes the index; its rules do not depend on it.</summary>
@@ -696,7 +696,7 @@ namespace GarisKomando
             if (!game.GroundPoint(Cam.ScreenPointToRay(mp), out var gp)) return;
             var px = ZGame.WorldToPx(gp);
             // combat_nb_v1 NB28: the 2x2 spot whose centre is nearest the pointer (was: the tile under it = the ghost's top-left, the
-            // ghost's centre up to 16 px off the pointer); on a fort tower pad the pad's Zod turret spot (the pad is 9 m up and 3.7 m
+            // ghost's centre up to 16 px off the pointer); on a fort tower pad the pad's baseline turret spot (the pad is 9 m up and 3.7 m
             // off the spot: the ground point under the pointer lay inside the fort)
             PlaceTile = new Vector2Int(Mathf.RoundToInt(px.x / 16f - 1f), Mathf.RoundToInt(px.y / 16f - 1f));
             ghostOnTower = TowerMounts.TurretSpotUnderRay(game, Cam.ScreenPointToRay(mp), Placing.StoredCannons[PlaceIndex], out var towerTile, out var towerSeat, out float towerYaw);
@@ -774,7 +774,7 @@ namespace GarisKomando
             var r = Rect.MinMaxRect(Mathf.Min(a.x, b.x), Screen.height - Mathf.Max(a.y, b.y), Mathf.Max(a.x, b.x), Screen.height - Mathf.Min(a.y, b.y));
             GUI.color = new Color(1, 1, 1, 0.08f); GUI.DrawTexture(r, white);
             GUI.color = new Color(1, 1, 1, 0.9f);
-            // marching ants like Zod's box: dashed border that crawls
+            // marching ants like baseline box: dashed border that crawls
             float off = (Time.unscaledTime * 24f) % 8f;
             for (float x = r.xMin - off; x < r.xMax; x += 8f) { float x0 = Mathf.Max(x, r.xMin), x1 = Mathf.Min(x + 4f, r.xMax); if (x1 > x0) { GUI.DrawTexture(new Rect(x0, r.yMin, x1 - x0, 2), white); GUI.DrawTexture(new Rect(x0, r.yMax - 2, x1 - x0, 2), white); } }
             for (float y = r.yMin - off; y < r.yMax; y += 8f) { float y0 = Mathf.Max(y, r.yMin), y1 = Mathf.Min(y + 4f, r.yMax); if (y1 > y0) { GUI.DrawTexture(new Rect(r.xMin, y0, 2, y1 - y0), white); GUI.DrawTexture(new Rect(r.xMax - 2, y0, 2, y1 - y0), white); } }

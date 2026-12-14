@@ -1780,7 +1780,7 @@
  "atlas": {
   "L02": "bp_atlas_L02.png",
   "L17": "bp_atlas_L17.png",
-  "layout": "tools/make_atlas_v2.py"
+  "layout": "atlas-v2"
  },
  "frame": {
   "outer_half_m": [
@@ -1794,6 +1794,6 @@
   "pad_top_m": 0.045,
   "skirt_bottom_m": -0.25,
   "tile_m": 2.0,
-  "front": "-Y (Blender) = the RTS camera side; FRONT_ empty"
+  "front": "-Y (model space) = the RTS camera side; FRONT_ empty"
  }
 }

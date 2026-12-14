@@ -29,8 +29,8 @@ namespace GarisKomando
         {
             var d = new System.IO.DirectoryInfo(Application.dataPath);
             for (int i = 0; i < 8 && d != null; i++, d = d.Parent)
-                if (System.IO.Directory.Exists(System.IO.Path.Combine(d.FullName, "work", "staging")))
-                    return System.IO.Path.Combine(d.FullName, "work", "staging", "v1_2_20261022", "shuttle_occupants");
+                if (System.IO.Directory.Exists(System.IO.Path.Combine(d.FullName, "Captures", "Review")))
+                    return System.IO.Path.Combine(d.FullName, "Captures", "Review", "v1_2_20261022", "shuttle_occupants");
             return System.IO.Path.Combine(Application.persistentDataPath, "shuttle_occupants");
         }
         public static void Run() { Report = "running"; new GameObject("OzExitPickProof").AddComponent<OzExitPickProof>(); }

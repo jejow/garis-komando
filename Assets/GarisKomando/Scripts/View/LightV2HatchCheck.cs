@@ -20,7 +20,7 @@ namespace GarisKomando
     public class LightV2HatchCheck : MonoBehaviour
     {
         public static LightV2HatchCheck I { get; private set; }
-        public static string Dir => Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_2_20261022/k84e_light_v2_fixes/proof"));
+        public static string Dir => Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_2_20261022/k84e_light_v2_fixes/proof"));
         float x0, z0, cell, wellR; int nx, nz; float[] top; bool ok; string why = "";
         public int frames, upFrames, joltFrames, moveFrames, downFrames, clipFrames, clipUp, clipJolt, clipMove, gunHiddenFrames, gunShownFrames, bodyDeepFrames, bodyEdgeFrames, armsInFrames;
         public float deepest, minClearUp = float.MaxValue; public string deepestAt = "";

@@ -26,7 +26,7 @@ namespace GarisKomando.EditorTools
     /// </summary>
     public static class OzV12RobotShots
     {
-        public static readonly string OutDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_2_20261022/robot_shots"));
+        public static readonly string OutDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_2_20261022/robot_shots"));
         public static int Size = 2048, ThumbSize = 512;
         /// <summary>Seconds into the idle state (0 = its loop start: the calm idle's forward rest pose, feet planted).</summary>
         public static float IdleSeconds = 0f;

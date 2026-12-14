@@ -143,7 +143,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>Round 2 fix 32 (v3 only; the stuck guard's Escalate): a helper move (step aside, back off) whose stuck window ran out is
-        /// re-planned instead of dropped. 1st time: a fresh path from where the unit stands to the same helper point (like a new Zod
+        /// re-planned instead of dropped. 1st time: a fresh path from where the unit stands to the same helper point (like a new the baseline
         /// waypoint). 2nd time, for a unit that only walks this helper (no order of its own under it) and was sent out of a lane: out of the
         /// lane's zone already - the helper has done its job and ends there (an arrival, not a give-up); still in it - a new "leave the lane"
         /// spot, the other end first. Anything else is dropped as before. One round per unit per HelperReplanWindow s (never loops).

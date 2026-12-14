@@ -4,7 +4,7 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// View-side (they are decor, not Zod objects): every prop-sized DEC_* object under Environment is
+    /// View-side (they are decor, not baseline objects): every prop-sized DEC_* object under Environment is
     /// registered; an explosion (FxManager.Exploded) within its reach breaks it: hidden, chunks in its material (wood,
     /// metal or stone) thrown by the blast, dust and a break sound. At start, decor that would clip into a RockZ pillar is
     /// removed (no clipping anywhere).

@@ -25,7 +25,7 @@ namespace GarisKomando
     {
         static readonly FilmSubject MlrsSubject = new FilmSubject
         {
-            Type = OzMlrs.Type, Label = "MLRS", Prefix = "ml2", ProofDir = "work/staging/v1_2_20261022/v2_units/mlrs/proof", BuildMenu = "menu GarisKomando/MLRS v2/1",
+            Type = OzMlrs.Type, Label = "MLRS", Prefix = "ml2", ProofDir = "Captures/Review/v1_2_20261022/v2_units/mlrs/proof", BuildMenu = "menu GarisKomando/MLRS v2/1",
             Yaw = "MLRSRackYaw", Approach = "mlrs_Board_Approach", ShotKey = "mlrs_salvo", Tracks = new[] { "MLRS_RegularTread_L", "MLRS_RegularTread_R" },
             PrefabV2 = () => OzMlrs.Models.PrefabV2, Version = () => OzMlrs.Version, Pin = (o, v) => OzMlrs.Models.Pin(o, v),
         };

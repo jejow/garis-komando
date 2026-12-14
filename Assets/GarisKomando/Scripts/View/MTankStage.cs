@@ -29,7 +29,7 @@ namespace GarisKomando
             HoldTarget(jeep, log);
         }
 
-        /// <summary>A staged target (the unarmed, unkillable jeep) never steps aside for a shell: it cannot move, so Zod's DodgeMissile skips
+        /// <summary>A staged target (the unarmed, unkillable jeep) never steps aside for a shell: it cannot move, so baseline DodgeMissile skips
         /// it (a unit that cannot move never dodges) and it stays where the staging put it, in reach (each MLRS rocket aimed at it made it
         /// dodge: k81d's MLRS track take ended with it 9 tiles off, out of reach, and the firing tanks drive after a target out of reach).</summary>
         public static void HoldTarget(ZObject jeep, System.Action<string> log)
@@ -37,7 +37,7 @@ namespace GarisKomando
             if (jeep == null || jeep.Destroyed) return;
             jeep.MoveSpeed = 0; jeep.RealMoveSpeed = 0;
             for (int i = jeep.Waypoints.Count - 1; i >= 0; i--) if (jeep.Waypoints[i].mode == WpMode.Dodge) jeep.Waypoints.RemoveAt(i);
-            log?.Invoke($"staged (k87b): the jeep #{jeep.Id} never steps aside for a shell (it cannot move: Zod's DodgeMissile skips it), it stays at tile ({jeep.CenterX >> 4},{jeep.CenterY >> 4}) in reach");
+            log?.Invoke($"staged (k87b): the jeep #{jeep.Id} never steps aside for a shell (it cannot move: DodgeMissile skips it), it stays at tile ({jeep.CenterX >> 4},{jeep.CenterY >> 4}) in reach");
         }
 
         /// <summary>The hatch check: k84b's (k81d's) rank staging for the red medium tank.</summary>
@@ -57,7 +57,7 @@ namespace GarisKomando
     /// </summary>
     public class MTankCloseFire : MonoBehaviour
     {
-        static readonly string Dir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_2_20261022/v2_units/medium/proof/pictures_k87b"));
+        static readonly string Dir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_2_20261022/v2_units/medium/proof/pictures_k87b"));
         readonly List<string> log = new List<string>();
 
         public static void Begin()

@@ -135,7 +135,7 @@ namespace GarisKomando.EditorTools
                 sb.AppendLine($"Part 1: {runs} fights of 20 s: {rocketsN} rocket shots, {shots} hand-gun shots ({shots / (double)Math.Max(1, rocketsN):0.0} per reload), {hits} hits ({share * 100:0.0} %), " +
                               $"HP per hit {(hits > 0 ? hitHp / (double)hits : 0):0.0}, seconds between shots in a window: min {minGap:0.000}, mean {meanGap:0.000}; outside a window {outside}; beyond {ps.attack_radius} px {far}");
                 sb.AppendLine(OzV11Kit.Verdict(shots > 0 && badDmg == 0 && hits > 0, $"hand-gun damage = the Psycho's {ps.Damage} HP on a grunt: {hits} hits, {badDmg} with another value"));
-                sb.AppendLine(OzV11Kit.Verdict(shots > 0 && Math.Abs(share - ps.attack_damage_chance) < 0.08, $"hit share {share * 100:0.0} % (the Psycho's {ps.attack_damage_chance * 100:0} %, Zod's roll)"));
+                sb.AppendLine(OzV11Kit.Verdict(shots > 0 && Math.Abs(share - ps.attack_damage_chance) < 0.08, $"hit share {share * 100:0.0} % (the Psycho's {ps.attack_damage_chance * 100:0} %, Classic's roll)"));
                 sb.AppendLine(OzV11Kit.Verdict(gaps > 0 && minGap >= ps.attack_speed - 1e-6 && minGap <= ps.attack_speed + 0.011, $"cycle: shots {minGap:0.000} s apart at least (the Psycho's {ps.attack_speed:0.###} s, the tick 0.01 s)"));
                 sb.AppendLine(OzV11Kit.Verdict(shots > 0 && outside == 0, $"only while the rockets reload: {outside} of {shots} shots outside a window"));
                 sb.AppendLine(OzV11Kit.Verdict(far == 0, $"range: {far} shots at a robot beyond the Psycho's {ps.attack_radius} px"));

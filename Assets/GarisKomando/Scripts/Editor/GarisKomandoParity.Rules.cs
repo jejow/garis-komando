@@ -5,7 +5,7 @@ using GarisKomando.Sim;
 
 namespace GarisKomando.EditorTools
 {
-    /// <summary>Z parity suite, rules part (research zod_buildings_production_territory.md): zones, flags, production,
+    /// <summary>Classic rules checks: zones, flags, production,
     /// queue, cannons, repair station, crane, bridges, auto-repair, fort entry, elimination, game end, unit cap.</summary>
     public static partial class GarisKomandoParity
     {
@@ -36,16 +36,16 @@ namespace GarisKomando.EditorTools
         static void Kill(ZWorld w, ZObject o) { o.SetHealth(0); w.UpdateObjectHealth(o); }
 
         /// <summary>The rules suite measures base rules: the end freeze (DV10: no production after a win; these worlds have no units, so
-        /// Zod's no-units rule ends them at once) and the fort gun (DV7: shot the fort-entry grunt) are off while it runs.</summary>
+        /// the baseline's no-units rule ends them at once) and the fort gun (DV7: shot the fort-entry grunt) are off while it runs.</summary>
         static void RulesTests(List<Row> rows)
         {
             bool ef = ZWorld.EndFreezeDeviation, fg = ZWorld.FortGunDeviation;
             bool gp = ZWorld.GrabPolicyDeviation, gr = ZWorld.GrenadeRuleDeviation; ZWorld.GrenadeRuleDeviation = false; ZWorld.EndFreezeDeviation = false; ZWorld.FortGunDeviation = false; ZWorld.GrabPolicyDeviation = false;
-            bool fdd = ZWorld.FortDefenderDeviation; ZWorld.FortDefenderDeviation = false;                 // fort_defender_v1 DV41: no roof defender in Zod
-            try { RulesTestsZod(rows); }
+            bool fdd = ZWorld.FortDefenderDeviation; ZWorld.FortDefenderDeviation = false;                 // fort_defender_v1 DV41: no roof defender in the baseline
+            try { ClassicRulesTests(rows); }
             finally { ZWorld.EndFreezeDeviation = ef; ZWorld.FortGunDeviation = fg; ZWorld.GrabPolicyDeviation = gp; ZWorld.GrenadeRuleDeviation = gr; ZWorld.FortDefenderDeviation = fdd; }
         }
-        static void RulesTestsZod(List<Row> rows)
+        static void ClassicRulesTests(List<Row> rows)
         {
             // ---- map init: zone owners, building owners, default production (research 8.1 / 8.2)
             {
@@ -164,7 +164,7 @@ namespace GarisKomando.EditorTools
             }
 
             // ---- auto-grab: idle armed units walk to a non-owned flag within 220 px (research 5.3)
-            // Zod's blind radius check: the 192 px grunt stands west of the flag with the vehicle factory between them, which the
+            // the baseline's blind radius check: the 192 px grunt stands west of the flag with the vehicle factory between them, which the
             bool autoSight = ZObject.AutoSight; ZObject.AutoSight = false;
             try
             {

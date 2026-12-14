@@ -24,7 +24,7 @@ namespace GarisKomando.EditorTools
         public const int Runs = 2;
         const int StartX = 768, StartY = 480, GoalX = 768, GoalY = 64, ArrivePx = 48;
         const double MaxSec = 150;
-        /// <summary>Zod's target beat (CheckPassiveEngage every 0.5 s) and the time a unit gets to turn its gun and fire once the tower's body is in its reach.</summary>
+        /// <summary>baseline target beat (CheckPassiveEngage every 0.5 s) and the time a unit gets to turn its gun and fire once the tower's body is in its reach.</summary>
         const double Beat = 0.5, FireTime = 1.5;
 
         /// <summary>The rule switches View/ZGame.cs turns on at a level start with default OPTIONS that touch a fight like this one (combat,

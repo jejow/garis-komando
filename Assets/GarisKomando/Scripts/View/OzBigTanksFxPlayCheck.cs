@@ -105,7 +105,7 @@ namespace GarisKomando
                 snd = OzSoundLog.Since(t0).Select(e => e.key).Distinct().ToList();
                 Row("N " + x + " night", lit && OzBigTanksFx.SearchSwitchOns > so && snd.Contains(OzBigTanksFx.SearchOnEvent),
                     t == null ? "no fx record" : $"power {t.Power:0.00}, searchlight {t.SearchLevel:0.00} (real light {(t.SearchLight && t.SearchLight.enabled ? "granted" : "pool picture")}), neon lit {t.NeonGlow.Count(r => r.enabled)}/{t.NeonGlow.Count}, beacon {t.BeaconLevel:0.00}; switch-ons {OzBigTanksFx.SearchSwitchOns - so}; sounds: {string.Join(", ", snd)}");
-                m.DamageDriverHealth(100000000);                                                              // the driver sniped: the tank stands empty, neutral (Zod's way)
+                m.DamageDriverHealth(100000000);                                                              // the driver sniped: the tank stands empty, neutral (baseline way)
                 yield return new WaitForSeconds(1.5f);
                 Frames("N_" + x + "_neutral", 2f); yield return new WaitForSeconds(1.2f);
                 Row("N " + x + " neutral", t != null && t.Power < 0.01f && !t.NeonGlow.Any(r => r.enabled) && t.SearchLevel < 0.05f, t == null ? "-" : $"power {t.Power:0.00}, neon lit {t.NeonGlow.Count(r => r.enabled)}, searchlight {t.SearchLevel:0.00}");

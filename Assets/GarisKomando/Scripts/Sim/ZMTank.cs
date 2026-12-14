@@ -5,11 +5,11 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// GarisKomando deviation DV145 "the MEDIUM TANK" (1.2 owner item 139): a new tracked vehicle, not in the base game. The base game had a light, a medium and a heavy
-    /// tank; in GarisKomando Zod's "medium" type is drawn and played as the walking MECH, so the new tank has its own type id <see cref="Type"/>
+    /// tank; in GarisKomando baseline "medium" type is drawn and played as the walking MECH, so the new tank has its own type id <see cref="Type"/>
     /// ("mtank", never the mech's "medium"). Its rules, from the live numbers of default_settings.txt (unit.mtank.* there; when a settings
     /// text has no unit.mtank row, <see cref="FillIfMissing"/> derives the same numbers from the mech's and the light tank's rows):
     ///  - build time = the mech's (unit.medium.build_time);
-    ///  - health = <see cref="HealthRow"/>, a number of its own: 0.743244 = 7432 HP (the mech's Zod health x <see cref="HealthFactor"/> 1.10,
+    ///  - health = <see cref="HealthRow"/>, a number of its own: 0.743244 = 7432 HP (the mech's baseline health x <see cref="HealthFactor"/> 1.10,
     ///    fixed when this unit was added; it does not follow the mech: DV147 lowers the mech's health, never this one);
     ///  - move speed = the mech's x <see cref="SpeedFactor"/> (0.85), to the nearest whole number (the base move_speed is an integer: 12 x 0.85 =
     ///    10.2 -> 10, 16.7 % slower; "15 % more driving time" = 12 / 1.15 = 10.4 gives 10 too); its run time = the mech's;
@@ -34,7 +34,7 @@ namespace GarisKomando.Sim
         public const double ReloadFactor = 1.15;
         /// <summary>DV156: the medium tank's reload from the light tank's (rounded to six decimal places like every settings row).</summary>
         public static double Reload(double lightReload) => Math.Round(lightReload * ReloadFactor, 6);
-        /// <summary>DV147: its own health field, absolute (7432 HP; the mech's Zod 0.675676 x <see cref="HealthFactor"/> rounded, as first set).</summary>
+        /// <summary>DV147: its own health field, absolute (7432 HP; the mech's baseline 0.675676 x <see cref="HealthFactor"/> rounded, as first set).</summary>
         public const double HealthRow = 0.743244;
 
         /// <summary>The rules row the medium tank must have under these settings (the mech's and the light tank's rows).</summary>
@@ -90,7 +90,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>DV145 the medium tank in the build lists (right after the mech, ZBuildLists.MTank.cs) and in the CPU's production
-        /// (ZBot.MTankPick). ZGame turns it on at every start (off in 'Classic mode'); headless checks keep Zod's lists unless they switch it on.</summary>
+        /// (ZBot.MTankPick). ZGame turns it on at every start (off in 'Classic mode'); headless checks keep the baseline's lists unless they switch it on.</summary>
         public static bool MTankDeviation = false;
 
         /// <summary>The parity report and the older counted checks: base build lists while this lives (a Play session leaves the switch on).</summary>
@@ -109,10 +109,10 @@ namespace GarisKomando.Sim
         /// mid-build does not throw the half-built vehicle away). Two AI rounds on Easy fit under it, so the swap after a finished build
         /// always lands in the first rounds of the next one.</summary>
         public const double MTANK_KEEP_S = 2.5;
-        /// <summary>DV145 statistics (the counted check): rounds that turned Zod's mech into a medium tank.</summary>
+        /// <summary>DV145 statistics (the counted check): rounds that turned the baseline's mech into a medium tank.</summary>
         public int MTankPicks { get; private set; }
 
-        /// <summary>DV145: the CPU treats the medium tank like the mech. Where Zod's pick (after DV115's heavy tanks / missile launchers) is the
+        /// <summary>DV145: the CPU treats the medium tank like the mech. Where the baseline's pick (after DV115's heavy tanks / missile launchers) is the
         /// mech and the producer can make the medium tank, it builds whichever of the two its team has fewer of on the field (the mech when
         /// even), so its armies carry about as many medium tanks as mechs, losses included. A build already under way is finished first;
         /// DV115's rule for the vehicle in the making at 8:00 holds for a medium tank too. Deterministic: counted on the bot's own objects,
@@ -140,7 +140,7 @@ namespace GarisKomando.Sim
         static readonly Dictionary<string[][], string[][]> withMTank = new Dictionary<string[][], string[][]>();
 
         /// <summary>DV145: the list of this level, with the medium tank right after the mech wherever the mech is listed (the same tech level as
-        /// the mech in forts and vehicle factories) while ZWorld.MTankDeviation is on; Zod's own list otherwise.</summary>
+        /// the mech in forts and vehicle factories) while ZWorld.MTankDeviation is on; the baseline's own list otherwise.</summary>
         static IReadOnlyList<string> MTankList(string[][] table, int level)
         {
             if (!ZWorld.MTankDeviation) return table[level];

@@ -26,7 +26,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV128", change = "The shuttle lands where it really fits: dry ground under its landing gear, the pods may reach over water, a flag counts by its pole and cloth, a gun by its ring, always",
-                zod = "no shuttle in Zod (DV118 is a GarisKomando unit); DV118's landing spot wanted its whole outline + 0.5 m on dry ground, the whole flag tile clear and a dry lane 10.6 m behind its middle, and its click test left the guns out",
+                zod = "no shuttle in Classic (DV118 is a GarisKomando unit); DV118's landing spot wanted its whole outline + 0.5 m on dry ground, the whole flag tile clear and a dry lane 10.6 m behind its middle, and its click test left the guns out",
                 gariskomando = $"the landing gear (the four pads and everything between them, measured from the model; every part lower than {ZWorld.ShuttleLowM:0.0} m lies inside it) + {ZWorld.ShuttleGearClearM:0.00} m on dry ground (exact per tile); " +
                         $"the whole outline + {ZWorld.ShuttleSpotClearM:0.0} m off rocks, closed tiles, the map's edge, buildings, huts, crates, bridges, props, plant crowns of {ZWorld.ShuttleLowM:0.0} m and taller (lower ones only under the gear) and units, as before; " +
                         $"a flag by its pole (+{ZWorld.ShuttleSpotClearM:0.0} m) and its {ZWorld.ShuttleFlagClothM:0.00} m cloth clear of the ship's upper body; a gun by its {ZPathing.CannonRadius / 8.0:0.0} m ring (+{ZWorld.ShuttleSpotClearM:0.0} m), always (also in the click's test), never under the ramp; " +

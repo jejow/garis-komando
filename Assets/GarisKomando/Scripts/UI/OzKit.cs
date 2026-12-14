@@ -269,7 +269,7 @@ namespace GarisKomando
             return g;
         }
 
-        /// <summary>Animated cursor: call every frame with the cursor Zod's decision tree picked.</summary>
+        /// <summary>Animated cursor: call every frame with the cursor baseline decision tree picked.</summary>
         public static void TickCursor(string name) => SetCursor(name, (int)(Time.unscaledTime / 0.2f));
     }
 }

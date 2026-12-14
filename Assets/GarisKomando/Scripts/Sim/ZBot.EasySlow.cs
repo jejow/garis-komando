@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// difficulty is Easy (ZBotDifficulty.Easy: human vs computer on EASY; MEDIUM and HARD play the Zod computer, ZBotDifficulty.Normal,
+    /// difficulty is Easy (ZBotDifficulty.Easy: human vs computer on EASY; MEDIUM and HARD play the baseline computer, ZBotDifficulty.Normal,
     /// which never reaches a line below), every timer x <see cref="ZWorld.EasyDecisionSlow"/>:
     /// <list type="bullet">
     /// <item>THE ORDER ROUNDS (simulation's planner: which idle units leave the factories and the fort, for which flag, crate, empty vehicle,

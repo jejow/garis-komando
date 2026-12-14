@@ -32,7 +32,7 @@ namespace GarisKomando.EditorTools
         public const string Gear = "Assets/GarisKomando/Models/Legacy/MlrsV2b/";
         public const string FragHolder = "OZ_WreckFragments";
         const string M = "Garis Komando/MLRS v2/";
-        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_2_20261022/v2_units/mlrs/proof"));
+        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_2_20261022/v2_units/mlrs/proof"));
         static OzUnitModels U => OzMlrs.Models;
 
         /// <summary>The road wheels (model space, as the belts): centred on each belt's width, 2 cm over the bottom run's inner face, the v2

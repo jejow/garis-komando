@@ -176,7 +176,7 @@ namespace GarisKomando
             yield return WaitFor(() => debrisBlasts > 0, 6f);
             yield return null;
             Log($"turret debris of light#{lt?.Id}: blasts {debrisBlasts}, hits: {(debrisHits.Count > 0 ? string.Join("; ", debrisHits) : "none (no unit within 40 px of the random landing)")}");
-            Check("the dead tank's flying turret lands as Zod's debris missile (40 HP, r 40 px, once)", debrisBlasts == 1);
+            Check("the dead tank's flying turret lands as Classic's debris missile (40 HP, r 40 px, once)", debrisBlasts == 1);
             debrisTank = null;
             // ---- 3) fort gun charge ring
             Log($"fort gun ring: shown {FortGunView.RingShownFrames} frames, hidden while ready {FortGunView.RingHiddenReadyFrames} frames");

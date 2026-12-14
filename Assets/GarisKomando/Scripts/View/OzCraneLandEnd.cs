@@ -243,7 +243,7 @@ namespace GarisKomando
             var W = game != null ? game.World : null; var c = j.crane;
             if (W != null && c != null && c.CraneWorkUntil > 0 && c.CraneWorkFrom >= 0 && c.CraneWorkUntil > c.CraneWorkFrom)
                 return Mathf.Clamp01((float)((W.Time - c.CraneWorkFrom) / (c.CraneWorkUntil - c.CraneWorkFrom)));
-            return Mathf.Clamp01((Time.time - j.startAt) / 15f);                                     // Zod's drive in and out: no work window
+            return Mathf.Clamp01((Time.time - j.startAt) / 15f);                                     // baseline drive in and out: no work window
         }
 
         bool StillWorking(JobState j)

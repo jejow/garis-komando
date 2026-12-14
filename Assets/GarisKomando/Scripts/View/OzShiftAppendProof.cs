@@ -39,7 +39,7 @@ namespace GarisKomando
             var d = new System.IO.DirectoryInfo(Application.dataPath);
             for (int i = 0; i < 8 && d != null; i++, d = d.Parent)
             {
-                var staging = System.IO.Path.Combine(d.FullName, "work", "staging");
+                var staging = System.IO.Path.Combine(d.FullName, "Captures", "Review");
                 if (!System.IO.Directory.Exists(staging)) continue;
                 foreach (var stage in System.IO.Directory.GetDirectories(staging))
                 {
@@ -293,7 +293,7 @@ namespace GarisKomando
             // D: the rule off = the cause
             ZWorld.ShiftAppendDeviation = false;
             Order(f1, false); yield return Wait(0.5f); Order(f2, true);
-            Check($"D the rule off (Zod, the cause): a plain click on flag 1, then a Shift click on flag 2 sends flag 2 only: {Lists()}", ListIs("flag2"));
+            Check($"D the rule off (Classic, the cause): a plain click on flag 1, then a Shift click on flag 2 sends flag 2 only: {Lists()}", ListIs("flag2"));
             ZWorld.ShiftAppendDeviation = true;
             // E: movement-layer moves in front at the Shift click
             Order(f1, false); yield return Wait(0.5f);

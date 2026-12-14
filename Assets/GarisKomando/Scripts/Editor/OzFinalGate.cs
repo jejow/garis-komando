@@ -217,7 +217,7 @@ namespace GarisKomando.EditorTools
             }
             catch (Exception e) { Debug.LogWarning("[FinalGate] restore: " + e.Message); }
             Debug.Log("[FinalGate] DONE: " + Path.Combine(Out, "REPORT.md") + "  (contact sheets: python " +
-                      Path.Combine(GarisKomandoPaths.RepoRoot, "work", "staging", "prebuilt_final_gate_runner", "tools", "contact_sheets.py") + ")");
+                      Path.Combine(GarisKomandoPaths.ReviewRoot, "prebuilt_final_gate_runner", "tools", "contact_sheets.py") + ")");
         }
 
         // ------------------------------------------------------------------ read checks (edit mode)
@@ -311,7 +311,7 @@ namespace GarisKomando.EditorTools
                     string active = "?"; try { active = sw?.GetProperty("Active", BindingFlags.Static | BindingFlags.Public)?.GetValue(null) as string ?? "?"; } catch { }
                     string root = GarisKomandoPaths.RepoRoot;
                     var dirs = new[] { "projects/unity/GarisKomando/Assets/GarisKomando/Models/Props/GrenadeCrate", "projects/unity/GarisKomando/Assets/GarisKomando/Models/Props/GrenadeCrate_v2",
-                                       "work/staging/grenade_crate_v1", "work/staging/grenade_crate_v2" };
+                                       Path.Combine(GarisKomandoPaths.ReviewRoot, "grenade_crate_v1"), Path.Combine(GarisKomandoPaths.ReviewRoot, "grenade_crate_v2") };
                     var dmiss = dirs.Where(d => !Directory.Exists(Path.Combine(root, d))).ToList();
                     var keep = new[] { "crate_v1", "crate_v2" }.Where(k => !Directory.Exists(Path.Combine(root, "projects/blender/export/base_props_v2", k))).ToList();
                     string v = sw != null && v1Menu && v2Menu && dmiss.Count == 0 ? (keep.Count == 0 ? "PASS" : "WARN") : "FAIL";
@@ -479,7 +479,7 @@ namespace GarisKomando.EditorTools
             sb.AppendLine("## Next");
             sb.AppendLine();
             sb.AppendLine("- Contact sheets (new frame next to the previous approved frame where one exists): `python " +
-                          Path.Combine(GarisKomandoPaths.RepoRoot, "work", "staging", "prebuilt_final_gate_runner", "tools", "contact_sheets.py") + "` -> final_gate/sheets/.");
+                          Path.Combine(GarisKomandoPaths.ReviewRoot, "prebuilt_final_gate_runner", "tools", "contact_sheets.py") + "` -> final_gate/sheets/.");
             sb.AppendLine("- Look at every frame (RIGHT FIRST TIME list); the silent-action census is a heuristic: check every FAIL / FAIL? row by ear in OzSoundLog.");
             File.WriteAllText(Path.Combine(Out, "REPORT.md"), sb.ToString());
             Debug.Log("[FinalGate] REPORT.md written: " + Path.Combine(Out, "REPORT.md"));

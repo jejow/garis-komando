@@ -4,7 +4,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// <para>
-    /// Zod has no blast reaction (a
+    /// the baseline has no blast reaction (a
     /// robot hit by splash fires on); DV19 draws one. With DV51 the SIM owns the knockdown: a robot that survives a heavy blast (rocket,
     /// radius, every hit) is marked down (KnockAt / KnockUntil, KnockBaseSec + up to KnockSpreadSec, hashed from the robot and the blast: no rand()
     /// draw) and ProcessAttackDamage holds its fire until KnockUntil (no cooldown used, no missile, no roll). The view plays the fall,
@@ -12,11 +12,11 @@ namespace GarisKomando.Sim
     /// bazooka again (DV11 prepare) before its rocket. Already down = no refresh; at most KnockMaxDown robots down at once (the view's
     /// cap); the fort defender (DV41) is never knocked. Deterministic: sim time only, object order. All robot types, the Electrobot too.</para>
     /// <para>
-    /// Zod's speeds are already the live numbers (tough 150, missile_cannon
+    /// the baseline's speeds are already the live numbers (tough 150, missile_cannon
     /// 128, MLRS 70 px/s, default_settings.txt), so the slower rockets are a deviation: RocketSpeedFactor x the base speed for
-    /// the Tough's bazooka (also an APC's Tough crew) and the missile cannon; MLRS and the mech's rockets keep Zod's. The lead
-    /// (EstimateMissileTarget), scatter, damage, splash and the target's dodge use the slower speed like any Zod missile.</para>
-    /// OFF = Classic mode (the parity report's Zod rows, 'Classic mode', PlayerPrefs oz_knock_hold / oz_rocket_speed 0).
+    /// the Tough's bazooka (also an APC's Tough crew) and the missile cannon; MLRS and the mech's rockets keep the baseline's. The lead
+    /// (EstimateMissileTarget), scatter, damage, splash and the target's dodge use the slower speed like any the baseline missile.</para>
+    /// OFF = Classic mode (the parity report's the baseline rows, 'Classic mode', PlayerPrefs oz_knock_hold / oz_rocket_speed 0).
     /// </summary>
     public partial class ZObject
     {
@@ -31,7 +31,7 @@ namespace GarisKomando.Sim
         public bool KnockedDown(double time) => ZWorld.KnockHoldDeviation && KnockUntil > time + 1e-9;
 
         /// <summary>ProcessAttackDamage, before DV11's prepare and the cooldown: true = still down (no shot, no cooldown used, nothing
-        /// drawn from Zod's rand()).</summary>
+        /// drawn from the baseline's rand()).</summary>
         bool KnockHold(double time)
         {
             if (!KnockedDown(time) || Kind != ZKind.Robot) return false;
@@ -93,7 +93,7 @@ namespace GarisKomando.Sim
         /// weapon stats are set (creation, an APC crew change), so a world keeps the speeds it was created with.</summary>
         public static bool RocketSpeedDeviation = true;
         public const double RocketSpeedFactor = 0.88;
-        /// <summary>DV52: the missile speed a unit of `type` fires at (Zod's `zod` px/s unless the switch is on for a Tough / missile cannon).</summary>
+        /// <summary>DV52: the missile speed a unit of `type` fires at (the baseline's `zod` px/s unless the switch is on for a Tough / missile cannon).</summary>
         public static int RocketSpeed(string type, int zod) =>
             RocketSpeedDeviation && zod > 0 && (type == "tough" || type == "missile_cannon") ? (int)System.Math.Round(zod * RocketSpeedFactor) : zod;
     }

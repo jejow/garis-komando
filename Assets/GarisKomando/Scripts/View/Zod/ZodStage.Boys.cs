@@ -163,7 +163,7 @@ namespace GarisKomando
                 b.paint = go.GetComponent<TeamPaint>();
                 if (!b.paint) b.paint = go.AddComponent<TeamPaint>();
                 b.paint.PlainPaint = true;                                                              // this room keeps its own look: no field gain
-                b.paint.Team = Team.Red;                                                                // the player's side: red, like Z
+                b.paint.Team = Team.Red;                                                                // the player's side: red
                 b.paint.Charred = boysShade;
                 go.SetActive(false);
                 boys.Add(b);

@@ -5,7 +5,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// 1.2 item 9 (rule DV135, a player's report: "I command them to flag 1 and then, with Shift, to flag 2: they only go to flag 2"): a
-    /// Shift queue is ADDED to the order the units already have. A unit's SEND_WAYPOINTS replaces its whole list (Zod, the rules, as for
+    /// Shift queue is ADDED to the order the units already have. A unit's SEND_WAYPOINTS replaces its whole list (the baseline, the rules, as for
     /// every unit), so a Shift queue sent after a plain order threw that order away. Now, when the queue is sent (PlayerInput.Flush, first,
     /// through OzShuttleQueueInput.Prefix), every unit in it that still has an order of the player gets that order put in front of its new
     /// points: order flag 1, then Shift-click flag 2, and the list sent is [flag 1, flag 2]. The command carries the whole list, so every
@@ -19,7 +19,7 @@ namespace GarisKomando
     /// <item>Left alone: a plain click (it replaces the order, as before), a squad member (its leader's list is cloned to it), a shuttle
     /// (OzShuttleQueueInput puts the route it still has to fly in front), a patrol (it never ends: the queue replaces it, as before).</item>
     /// </list>
-    /// Switch <see cref="ZWorld.ShiftAppendDeviation"/> (on; off = Zod: the queue replaces the order; off in 'Classic mode', View/ZGame.cs).
+    /// Switch <see cref="ZWorld.ShiftAppendDeviation"/> (on; off = baseline: the queue replaces the order; off in 'Classic mode', View/ZGame.cs).
     /// The Shift preview (View/SelectionOverlay.cs) draws the queue's line from where the list that will be sent goes on (<see cref="PreviewFrom"/>).
     /// </summary>
     public static class OzShiftAppend

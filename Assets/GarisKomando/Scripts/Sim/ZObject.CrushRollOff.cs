@@ -19,7 +19,7 @@ namespace GarisKomando.Sim
     /// beyond the clear point, and over its last part the Bizon brakes at <see cref="CrushBrakeAccelPx"/> px/s2 (its speed capped by
     /// sqrt(2 a d), d = whole px left, never below its plain speed): the crush runs at the boost's momentum, then it stops.</para>
     /// <para>Switch <see cref="ZWorld.CrushRollOffDeviation"/>: View/ZGame.cs on at every start (off in 'Classic mode'); headless default off; the
-    /// parity report's Zod rows and the counted checks hold it off; it acts only with DV183 on. Off: not one field changes.</para>
+    /// parity report's the baseline rows and the counted checks hold it off; it acts only with DV183 on. Off: not one field changes.</para>
     /// </summary>
     public partial class ZObject
     {

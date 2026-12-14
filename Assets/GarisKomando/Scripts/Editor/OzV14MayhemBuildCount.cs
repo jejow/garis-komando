@@ -16,12 +16,12 @@ namespace GarisKomando.EditorTools
     ///  T  every producible type (every unit and gun of the four producers' level-5 lists as a game has them: the medium tank switch DV145
     ///     on for the sweep, put back after; 19 types, mtank by name): on MAYHEM, both ways round (the human red against
     ///     the computer blue, and PLAY AS BLUE), on every producer that lists it, flags 0 / 1/7 / 2/7 / 1/2 / 1, health 100 / 60 / 25 %: the
-    ///     player's time = Zod's bit for bit, the computer's = Zod's x 0.9 bit for bit, its ticks never more than the player's (never slower
+    ///     player's time = baseline bit for bit, the computer's = baseline x 0.9 bit for bit, its ticks never more than the player's (never slower
     ///     than HARD) and within one tick of 0.9 x the player's ticks
     ///  H  EASY / MEDIUM / HARD (View/ZGame.cs names no side), and a world nobody told (the headless checks, the parity report, the gate
-    ///     battles): every type, both sides, every case: Zod's time bit for bit
+    ///     battles): every type, both sides, every case: baseline time bit for bit
     ///  M  the side named: exactly the computer's side of a human-against-computer match, only when asked (all 16 cases)
-    ///  L  a live change: the computer's running item re-timed at once from its start (x 0.9), back to Zod's bit for bit when it is off again;
+    ///  L  a live change: the computer's running item re-timed at once from its start (x 0.9), back to baseline bit for bit when it is off again;
     ///     the player's running item untouched both times
     ///  K  a factory changing hands with an item running: taken by the human it builds at the human's time, taken back by the computer at
     ///     0.9 x again
@@ -45,7 +45,7 @@ namespace GarisKomando.EditorTools
         static Team Other(Team t) => t == Team.Red ? Team.Blue : Team.Red;
 
         /// <summary>base build time, written out here on its own: base x (1 - 0.5 z) x (1 + 1.25 (1 - hp/max)).</summary>
-        public static double Zod(int baseSeconds, double zone, int health, int maxHealth)
+        public static double BaseDuration(int baseSeconds, double zone, int health, int maxHealth)
         {
             double z = Math.Max(0, Math.Min(1, zone));
             double t = baseSeconds - baseSeconds * 0.5 * z;
@@ -131,8 +131,8 @@ namespace GarisKomando.EditorTools
                         foreach (double r in Hps)
                         {
                             int hp = Math.Max(1, (int)Math.Round(b.MaxHealth * r));
-                            double zod = Zod(bt, z, hp, b.MaxHealth);
-                            // never told (the headless default): Zod for both owners
+                            double zod = BaseDuration(bt, z, hp, b.MaxHealth);
+                            // never told (the headless default): baseline for both owners
                             var n0 = Both(w, b, unit, z, hp, human);
                             never.n++; if (n0.p == n0.binit + zod && n0.c == n0.binit + zod) never.playerZod++;
                             // EASY / MEDIUM / HARD: ZGame names no side (on false)
@@ -164,15 +164,15 @@ namespace GarisKomando.EditorTools
             {
                 all.TryGetValue(u, out var t); t ??= new Tally();
                 string on = string.Join("/", pairs.Where(x => x.unit == u).Select(x => x.producer));
-                Check(t.All, $"T {u} ({on}): {t.n} samples (2 sides x flags x health): the player's time Zod's {t.playerZod}/{t.n}, the computer's Zod's x 0.9 {t.cpuScaled}/{t.n}, "
+                Check(t.All, $"T {u} ({on}): {t.n} samples (2 sides x flags x health): the player's time Classic's {t.playerZod}/{t.n}, the computer's Classic's x 0.9 {t.cpuScaled}/{t.n}, "
                              + $"not slower than HARD {t.notSlower}/{t.n}, within one tick of 0.9 x the player's ticks {t.withinOne}/{t.n} (exactly {t.exactRound}, at most {t.maxOff} off); {t.example}");
             }
             int distinct = all.Count(kv => kv.Value.n > 0);
             bool mtank = all.TryGetValue(ZMTank.Type, out var mtk) && mtk.n > 0;
             Check(only != null ? distinct == only.Length : distinct == types.Count && distinct >= 19 && mtank,
                   $"T2 every producible type of the game's lists measured: {distinct} of {types.Count} ({string.Join(" ", types)}), the medium tank ({ZMTank.Type}) {mtank}; {all.Values.Sum(x => x.n)} samples");
-            Check(h.n > 0 && h.playerZod == h.n, $"H1 EASY / MEDIUM / HARD (no side named): every type, both sides, every case Zod's time bit for bit: {h.playerZod}/{h.n}");
-            Check(never.n > 0 && never.playerZod == never.n, $"H2 a world nobody told (the headless checks, the parity report, the gate battles): Zod's time bit for bit {never.playerZod}/{never.n}");
+            Check(h.n > 0 && h.playerZod == h.n, $"H1 EASY / MEDIUM / HARD (no side named): every type, both sides, every case Classic's time bit for bit: {h.playerZod}/{h.n}");
+            Check(never.n > 0 && never.playerZod == never.n, $"H2 a world nobody told (the headless checks, the parity report, the gate battles): Classic's time bit for bit {never.playerZod}/{never.n}");
         }
 
         // ------------------------------------------------------------------------------------------------ M
@@ -206,7 +206,7 @@ namespace GarisKomando.EditorTools
             w.StartBuilding(Team.Red, red, "grunt"); w.StartBuilding(Team.Blue, blue, "grunt");
             for (int i = 0; i < 500; i++) w.Tick(ZConst.TICK);
             double rb = red.BFinal, bb = blue.BFinal, bi = blue.BInit; int bt = w.S.Unit("grunt").build_time; int rc0 = w.CpuBuildFasterRecalcs;
-            double zod = Zod(bt, blue.ZoneOwnage, blue.Health, blue.MaxHealth);
+            double zod = BaseDuration(bt, blue.ZoneOwnage, blue.Health, blue.MaxHealth);
             w.SetCpuBuildFaster(true, Team.Red, true, false);
             bool on = blue.BFinal == bi + zod * S && blue.BInit == bi && red.BFinal == rb && w.CpuBuildFasterRecalcs == rc0 + 1;
             double onF = blue.BFinal;
@@ -230,13 +230,13 @@ namespace GarisKomando.EditorTools
             w.StopBuilding(Team.Blue, b); w.StartBuilding(Team.Blue, b, "jeep");
             for (int i = 0; i < 1000; i++) w.Tick(ZConst.TICK);
             int bt = w.S.Unit("jeep").build_time; double bi = b.BInit; int rc0 = w.CpuBuildFasterRecalcs;
-            bool cpu0 = b.Owner == Team.Blue && b.CurUnit == "jeep" && b.BFinal == bi + Zod(bt, b.ZoneOwnage, b.Health, b.MaxHealth) * S;
+            bool cpu0 = b.Owner == Team.Blue && b.CurUnit == "jeep" && b.BFinal == bi + BaseDuration(bt, b.ZoneOwnage, b.Health, b.MaxHealth) * S;
             w.AwardZone(flag, Team.Red);
-            bool human = b.Owner == Team.Red && b.CurUnit == "jeep" && b.BInit == bi && b.BFinal == bi + Zod(bt, b.ZoneOwnage, b.Health, b.MaxHealth);
+            bool human = b.Owner == Team.Red && b.CurUnit == "jeep" && b.BInit == bi && b.BFinal == bi + BaseDuration(bt, b.ZoneOwnage, b.Health, b.MaxHealth);
             double hz = b.ZoneOwnage; int rc1 = w.CpuBuildFasterRecalcs;
             for (int i = 0; i < 500; i++) w.Tick(ZConst.TICK);
             w.AwardZone(flag, Team.Blue);
-            bool cpu1 = b.Owner == Team.Blue && b.CurUnit == "jeep" && b.BInit == bi && b.BFinal == bi + Zod(bt, b.ZoneOwnage, b.Health, b.MaxHealth) * S;
+            bool cpu1 = b.Owner == Team.Blue && b.CurUnit == "jeep" && b.BInit == bi && b.BFinal == bi + BaseDuration(bt, b.ZoneOwnage, b.Health, b.MaxHealth) * S;
             int rc2 = w.CpuBuildFasterRecalcs;
             Check(cpu0 && human && cpu1 && rc1 == rc0 + 1 && rc2 == rc1 + 1,
                   $"K1 a computer vehicle factory building a jeep at 0.9 x {cpu0}; taken by the human 10 s in: the human's time from the jeep's start (flags {hz:0.###}) {human}; taken back: 0.9 x again {cpu1}; re-timed on each change of hands ({rc0} -> {rc1} -> {rc2})");

@@ -7,7 +7,7 @@ namespace GarisKomando.EditorTools
 {
     /// <summary>The Deviations row DV182 "the MAMMOTH RAM" (version 1.5, kit mammoth_ram; the rule: Sim/ZObject.MammothRam.cs). Measured headless
     /// (Editor/OzV15MammothRamCount.cs Quick, on plain maps); the whole check: menu GarisKomando/V1.5/Mammoth Ram: Count (headless, DV182). The Mammoth is
-    /// placed only by the Unit editor (DV180), so a level, a bot match and the parity's other probes are as before. The parity report's Zod rows and
+    /// placed only by the Unit editor (DV180), so a level, a bot match and the parity's other probes are as before. The parity report's the baseline rows and
     /// every other row's probe hold it off.</summary>
     public static partial class GarisKomandoParity
     {
@@ -31,7 +31,7 @@ namespace GarisKomando.EditorTools
                         + $"the way closes, {ZObject.RamMaxTicks} ticks pass, or a new order comes; then its order goes on from there. {ZObject.RamCoolTicks} ticks after a hit before the next. "
                         + "Robots are run over as before (DV65). Whole numbers, sim ticks and object order only, no random draw (deterministic)",
                 measured = measured,
-                toggle = "ZWorld.MammothRamDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; needs DV180's switch; the parity report's Zod rows and probes hold it off)",
+                toggle = "ZWorld.MammothRamDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; needs DV180's switch; the parity report's Classic rows and probes hold it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

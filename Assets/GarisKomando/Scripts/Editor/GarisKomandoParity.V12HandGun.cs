@@ -28,10 +28,10 @@ namespace GarisKomando.EditorTools
                 id = "DV146", change = "The mech's right-hand machine gun fires: between two rocket shots it fires the Psycho's machine gun at enemy robots inside a forward arc",
                 zod = "the base medium tank (GarisKomando's mech) has one weapon, its missile; the drawn gun in its hand never fires",
                 gariskomando = $"while the rockets reload ({ZWorld.HandGunAfterRocket:0.##} s after a rocket shot to {ZWorld.HandGunBeforeRocket:0.##} s before the next of its {m?.attack_speed:0.###} s cycle) and while it has its rocket target, " +
-                        $"the Psycho's row: {p?.Damage} HP a hit (the rifle-pair value where DV78 has one), hit chance {p?.attack_damage_chance:0.###} (Zod's roll), a shot every {p?.attack_speed:0.###} s, range {p?.attack_radius} px; " +
+                        $"the Psycho's row: {p?.Damage} HP a hit (the rifle-pair value where DV78 has one), hit chance {p?.attack_damage_chance:0.###} (Classic's roll), a shot every {p?.attack_speed:0.###} s, range {p?.attack_radius} px; " +
                         $"enemy robots only (never vehicles, guns, buildings), at least {ZWorld.HandGunMinPx:0} px from the gun, inside +{ZWorld.HandGunOutDeg:0} deg outward / -{ZWorld.HandGunInDeg:0} deg inward of the gun's line to the rocket target " +
                         "(the arms of both models reach that without turning into the body), a clear line and no barrier; target: the rocket target if it is such a robot, else the last one, else the nearest (every 0.5 s). " +
-                        "Player's and computer's mechs alike, no order needed. Deterministic: one Zod rand() hit roll per shot. " +
+                        "Player's and computer's mechs alike, no order needed. Deterministic: one Classic rand() hit roll per shot. " +
                         $"The gun turns first: its arm turns at {ZWorld.HandGunTurnDegS:0} deg/s toward its robot, a shot needs it within {ZWorld.HandGunAimTolDeg:0.#} deg of it, " +
                         $"at a new robot the first shot also waits {ZWorld.HandGunSettleS:0.00} s after the arm got there (a 40 deg turn: {40 / ZWorld.HandGunTurnDegS + ZWorld.HandGunSettleS:0.00} s), " +
                         $"it holds on the last robot {ZWorld.HandGunHoldS:0.0} s after a shot (ZObject.MechHandGunAim.cs)",

@@ -14,7 +14,7 @@ namespace GarisKomando
     ///  play zoom (close: 32 m), 1920 x 1080, 30 fps, the game's sound; 1.5 s into the take both are destroyed at once, then 12 s more are filmed.
     ///  Counted for each gun: the frames from the kill to its view's death; the parts thrown (OzGunBreakup.Recent: at least 5); the time from the
     ///  view's death to the first part moving (under 0.1 s); every part's rise, its landing, its rest (still for a third of a second, or put to
-    ///  sleep by the physics, before the wreck pieces' 8 s freeze) and its gap to the ground then; the rest of the turret tossed at Zod's
+    ///  sleep by the physics, before the wreck pieces' 8 s freeze) and its gap to the ground then; the rest of the turret tossed at the baseline
     ///  2-4 s; the base's break (one in two by the game's seed); the sounds from the sound log (whoosh, snap, the clanks and clangs of the
     ///  landings); the break's cost (ms, the turret split once per model). The rules are not touched (both guns are destroyed by health 0).
     /// </summary>
@@ -85,7 +85,7 @@ namespace GarisKomando
                 Fact($"{tag}: parts landed {landed}/{mine.Count}, at rest {rested}/{mine.Count} before the 8 s freeze, on the ground when at rest {low}/{mine.Count} (its lowest point -0.35..0.45 m from the ground): {(mine.Count > 0 && rested == mine.Count && low == mine.Count ? "PASS" : "FAIL")}");
                 Fact($"{tag} parts: {sb}");
                 float dtToss = tossT[i] >= 0f && diedT[i] >= 0f ? tossT[i] - diedT[i] : -1f;
-                Fact($"{tag}: the rest of its turret tossed {(dtToss >= 0f ? dtToss.ToString("0.00") + " s" : "NEVER")} after its death (Zod's 2-4 s): {(dtToss >= 1.9f && dtToss <= 4.1f ? "PASS" : "FAIL")}; its base {(brokeT[i] >= 0f ? $"fell apart {brokeT[i] - diedT[i]:0.00} s after its death" : "stayed as the burnt wreck")} (one in two by the game's seed; either is right)");
+                Fact($"{tag}: the rest of its turret tossed {(dtToss >= 0f ? dtToss.ToString("0.00") + " s" : "NEVER")} after its death (expected 2-4 s): {(dtToss >= 1.9f && dtToss <= 4.1f ? "PASS" : "FAIL")}; its base {(brokeT[i] >= 0f ? $"fell apart {brokeT[i] - diedT[i]:0.00} s after its death" : "stayed as the burnt wreck")} (one in two by the game's seed; either is right)");
             }
             // the parts land before anything else of the two guns moves (the tosses come 2-4 s after the deaths): the clanks and clangs between
             // the break's frame (its own snap) and the first toss are the parts' landings

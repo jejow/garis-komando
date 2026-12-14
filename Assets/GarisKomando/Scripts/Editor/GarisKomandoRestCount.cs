@@ -89,7 +89,7 @@ namespace GarisKomando.EditorTools
                 w = NewWorld(2); t = Place(w, type, CX, CY, Team.Blue);
                 Run(w, restBy);
                 bool want = ZWorld.IdleRestTypes.Contains(type), wantSnipe = type == "light" || type == "medium" || type == "heavy" || type == "jeep";
-                Line(sb, t.Resting == want && t.CanBeSniped() == wantSnipe, $"{type}: resting {t.Resting} after {w.Time:0} s of calm (since {t.RestingSince:0.0} s), can be sniped {t.CanBeSniped()}, Zod lid open {t.LidOpen}");
+                Line(sb, t.Resting == want && t.CanBeSniped() == wantSnipe, $"{type}: resting {t.Resting} after {w.Time:0} s of calm (since {t.RestingSince:0.0} s), can be sniped {t.CanBeSniped()}, Classic lid open {t.LidOpen}");
             }
             w = NewWorld(3); t = Place(w, "light", CX, CY, Team.Blue);
             Run(w, restBy);

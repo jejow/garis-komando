@@ -1,6 +1,6 @@
 {
  "version": 2,
- "units": "metres, Blender Z up, pivot = ground centre, front = -Y",
+ "units": "metres, Z up, pivot = ground centre, front = -Y",
  "scale_from_model_units": 0.72171,
  "size_m": {
   "width_posts": 1.25,
@@ -37,7 +37,7 @@
    0.498,
    0.8227
   ],
-  "lid_open_axis": "CRATE_lid origin = LID_hinge (back top edge, outermost back of the lid hardware, rim height). Rotate about the lid's local X (the hinge line runs along the crate width). In Blender the opening direction is a NEGATIVE rotation about +X; in Unity pick the sign that lifts the front edge (check once: at 30 deg the hasp must rise).",
+  "lid_open_axis": "CRATE_lid origin = LID_hinge (back top edge, outermost back of the lid hardware, rim height). Rotate about the lid's local X (the hinge line runs along the crate width). In model space the opening direction is a NEGATIVE rotation about +X; in Unity pick the sign that lifts the front edge (check once: at 30 deg the hasp must rise).",
   "grenade_sockets": [
    [
     -0.33,

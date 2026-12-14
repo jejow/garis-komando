@@ -17,7 +17,7 @@ namespace GarisKomando.EditorTools
     /// </summary>
     public static class OzMechV2EyeLightsCheck
     {
-        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_2_20261022/v2_units/mech/proof"));
+        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_2_20261022/v2_units/mech/proof"));
 
         /// <summary>The v2's eye beams in vehicle_lights.json "medium@v2" (v1 'medium': 18, 5, 7, 4.07; the jeep: 26, 6, 7, 4.5).</summary>
         public const float Intensity = 26f, BeamLength = 6.5f, PitchBeam = 14f, PoolWidth = 4.5f;

@@ -18,7 +18,7 @@ namespace GarisKomando.EditorTools
     ///    plinth stands where v1's pedestal stands, on the ground and on a fort tower's pad), the GLB's node tree with v1's names, the TeamLit
     ///    material gun_v2_body on every renderer, v1's renderer settings, an empty marker node gun_v2_Frame (it marks a v2 view); then its
     ///    wreck fragments (files gunv2_* beside v1's gun_*: v1's are never touched): the game's own cut of the plinth (the turret flies whole
-    ///    at the death, Zod's ECannonDeath toss), then the clipped bake. v1 stays as it is.
+    ///    at the death, baseline ECannonDeath toss), then the clipped bake. v1 stays as it is.
     ///  2 Parity check (counted, edit mode): v1's node names with v1's parents and components, identity rests, the Model at v1's place, the
     ///    plinth on the ground, the muzzle, the elevation stop, the steady aim range, the kick sizes, the chair that breaks off, materials,
     ///    wreck, the spacing radius, blinker data, pictures, the switch and the testing panel's tiles.
@@ -35,7 +35,7 @@ namespace GarisKomando.EditorTools
         public const string FragKey = "gunv2";
         const string M = "Garis Komando/Gun v2/";
         const string L02 = "Assets/GarisKomando/Scenes/L02_Desert.unity", L17 = "Assets/GarisKomando/Scenes/L17_CarPark.unity";
-        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_2_20261022/v2_units/gun/proof"));
+        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_2_20261022/v2_units/gun/proof"));
         static OzUnitModels U => OzGun.Models;
         /// <summary>The nodes v1's code turns or reads by name (UnitView, UnitAim, BoardingView, GunChairDebris, the death, the labels).</summary>
         static readonly string[] Roles = { "Model", "CannonPedestal", "CannonPedestal_Surface", "CannonTurretYaw", "CannonTurretYaw_Surface", "CannonGunnerSeat",

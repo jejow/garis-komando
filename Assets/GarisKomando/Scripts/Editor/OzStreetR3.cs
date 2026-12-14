@@ -9,7 +9,7 @@
 //     glow, only the name differs. The sign is a LOOSE_ part of the light (DetailProp throws it when the light breaks);
 //   * R3.34 level 18's dark untextured boxes = the 12 base map objects 14 (GarisKomandoSetup: city map object 14 -> Z_city_block, two flat dark Unity
 //     cubes; the rocks that share the prefab were rebuilt long ago, these 12 never were): each gets the finished textured concrete block
-//     (L18S_ConcreteBlock, the standard city block: weathered grey concrete, chipped corner, lifting loops); the Zod object stays (name, place, turn,
+//     (L18S_ConcreteBlock, the standard city block: weathered grey concrete, chipped corner, lifting loops); the baseline object stays (name, place, turn,
 //     size, sim binding): only its two cubes go. Level 17's own 22 map objects 14 are NOT touched (not in this kit's rows; same fix on request).
 //   * kit l18_placeholder_boxes_r6 (14 Nov, FAILS A17: the owner on exe 14b, 'these two placeholder nonsense boses on l18'): that textured
 //     block read as a pale box with a face; the 12 are sandbag positions now (Editor/OzL18SandbagNests.cs). Blocks() builds those and the

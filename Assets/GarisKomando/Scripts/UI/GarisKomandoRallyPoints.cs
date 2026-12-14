@@ -7,15 +7,15 @@ using UnityEngine.InputSystem;
 namespace GarisKomando
 {
     /// <summary>
-    /// Factory rally points, Zod style. The Sim already stores and applies them (ZWorld.SetRallyPoints keeps MOVE waypoints
+    /// Factory rally points, baseline style. The Sim already stores and applies them (ZWorld.SetRallyPoints keeps MOVE waypoints
     /// only; RulesSideEffects appends them after the new unit's FORCE_MOVE out of the door,
     /// simulation); this component is the player side:
-    ///  - Zod's own gesture: with a production window open and
+    ///  - baseline own gesture: with a production window open and
     ///    NOTHING selected, right-click the map or the minimap = rally point (MOVE_WP, attack_to = true). Hold Shift to chain
     ///    several; releasing Shift sends the chain. Each send replaces the factory's whole rally list.
     ///  - The production window's SET RALLY button arms a rally tool: the next left click on the map or minimap sets the
     ///    point even while units stay selected (Shift+clicks chain, Esc cancels); CLEAR removes the rally list.
-    ///  - Display like Zod (simulation: drawn while the window is open, from the unit
+    ///  - Display like the baseline (simulation: drawn while the window is open, from the unit
     ///    creation point inside the building to the exit, then through every rally point): marching dots, a team flag on
     ///    each point, a pulsing ring on the last one, a ghost flag under the pointer while the tool is armed. UI kit rule
     ///    (UI_STYLE_GUIDE.md 1.1 / 9.9): world marks are INK white with a dark keyline, never amber (the L02 sand is amber);
@@ -137,7 +137,7 @@ namespace GarisKomando
             var m = Mouse.current; var kb = Keyboard.current; if (m == null) return;
             Vector2 mp = hud.Pointer; bool shift = kb != null && kb.shiftKey.isPressed;
             bool overUi = hud.PointerOverUi;
-            // Zod: right release on the map, production window open, nothing selected (tested before PlayerInput sent its orders)
+            // Baseline: right release on the map, production window open, nothing selected (tested before PlayerInput sent its orders)
             if (OzRightDrag.Click(m, OzRightDrag.SiteBuildRally) && !overUi && hud.SelectionCountBeforeInput == 0 && hud.input.Selection.Count == 0   // 1.4: a drag sets no rally point
                 && hud.input.Placing == null && PointerGround(mp, out var rp))
                 AddPoint(rp.x, rp.y, shift);
@@ -175,7 +175,7 @@ namespace GarisKomando
             if (list.Count > 0)
             {
                 route.Clear();
-                if (b.GetCreationPoint(out int cx, out int cy)) route.Add(Ground(cx, cy));                   // Zod draws from inside the building
+                if (b.GetCreationPoint(out int cx, out int cy)) route.Add(Ground(cx, cy));                   // Baseline draws from inside the building
                 route.Add(exit);
                 int first = route.Count;
                 for (int wi = 0; wi < list.Count; wi++) { var w = list[wi]; route.Add(Ground(w.x, w.y)); }  // index loop: no boxed enumerator per frame

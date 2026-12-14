@@ -23,11 +23,11 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV188", change = "the Mammoth ram / Bizon crush polish: no fire at the ram target (the next enemy at once), the doomed vehicle fires nothing, the contact at the DRAWN hulls, the Mammoth's lift under it to the tipping point, the rolled hull squashes enemy robots behind it",
                 zod = "The base game has no ram or crush (DV182 / DV183 are GarisKomando's)",
-                gariskomando = "fire: a big tank never fires at its ram / crush target from the start until it is dead (dropped, Zod's passive pick at once without it); a doomed vehicle attacks nothing; contact: centre distance <= the drawn front reach + the target's drawn half extent along the line (oriented boxes of the drawn hulls, whole px); lift: the Mammoth drives on under it for the target's drawn length along the ram "
+                gariskomando = "fire: a big tank never fires at its ram / crush target from the start until it is dead (dropped, Classic's passive pick at once without it); a doomed vehicle attacks nothing; contact: centre distance <= the drawn front reach + the target's drawn half extent along the line (oriented boxes of the drawn hulls, whole px); lift: the Mammoth drives on under it for the target's drawn length along the ram "
                         + (ZObject.RamLiftOverPx >= 0 ? "+ " : "- ") + System.Math.Abs(ZObject.RamLiftOverPx) + " px (" + ZObject.RamLiftMinPx + "-" + ZObject.RamLiftMaxPx + " px, <= " + ZObject.RamPushMaxTicks + " ticks), easing from its boost to " + ZObject.RamTipSpeedPx + " px/s, the target held in place (never shoved); then the heave (the tipping point), the Mammoth braking to a stop at " + ZObject.RamStopAccelPx
                         + " px/s2, and the kill " + ZObject.RamFlipTicks + " ticks later; sweep: enemy robots of the Mammoth in the band behind the target (its width, the roll over its far edges: its length along the ram + its height) squashed as a run-over, never its own team",
                 measured = measured,
-                toggle = "ZWorld.RamPolishDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off)",
+                toggle = "ZWorld.RamPolishDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Classic rows and probes hold it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

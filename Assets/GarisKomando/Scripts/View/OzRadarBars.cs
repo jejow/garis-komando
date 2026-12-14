@@ -47,13 +47,13 @@ namespace GarisKomando
         /// (Note); enemy marks left out of HEALTH BARS ON EVERY DAMAGED UNIT (UI/GarisKomandoUnitOverlay.cs); log lines written.</summary>
         public static int Gained, Lost, EnemyShown, EnemyHidden, SkippedAlways, LogLines;
 
-        static int frame = -1, flips0; static ZWorld world; static bool zodExact, playground;
+        static int frame = -1, flips0; static ZWorld world; static bool classicExact, playground;
         static readonly OzRadarBarsRule.LogPace pace = new OzRadarBarsRule.LogPace(LogEvery);
 
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetStatics()
         {
-            frame = -1; world = null; zodExact = playground = false; Live.Reset(); flips0 = 0; pace.Reset();
+            frame = -1; world = null; classicExact = playground = false; Live.Reset(); flips0 = 0; pace.Reset();
             Gained = Lost = EnemyShown = EnemyHidden = SkippedAlways = LogLines = 0;
         }
 
@@ -62,8 +62,8 @@ namespace GarisKomando
 
         /// <summary>Why the rule is off now (null = it acts), from the live switches: DV33's (GarisKomandoMinimap.RadarRule), the Unit editor
         /// (OzUeHooks.Active or its playground scene), 'Classic mode', the match's human side.</summary>
-        public static string WhyOffNow(ZWorld w, Team human, bool playgroundScene, bool zodExactPref)
-            => OzRadarBarsRule.WhyOff(GarisKomandoMinimap.RadarRule, OzUeHooks.Active || playgroundScene, zodExactPref, w != null && w.IsHumanTeam(human));
+        public static string WhyOffNow(ZWorld w, Team human, bool playgroundScene, bool classicExactPref)
+            => OzRadarBarsRule.WhyOff(GarisKomandoMinimap.RadarRule, OzUeHooks.Active || playgroundScene, classicExactPref, w != null && w.IsHumanTeam(human));
 
         /// <summary>Once per frame (the first call of a frame works, the others return at once): the switches, the radar truth, the hold, the fade.</summary>
         public static void Tick(ZGame g)
@@ -75,11 +75,11 @@ namespace GarisKomando
             if (fresh)
             {
                 world = w;
-                zodExact = PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) != 0;                                     // read once per match (ZGame reads it at the level start too: 0 = GarisKomando)
+                classicExact = PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) != 0;                                     // read once per match (ZGame reads it at the level start too: 0 = GarisKomando)
                 playground = OzUnitEditor.IsPlayground(SceneManager.GetActiveScene());                     // Scene.name allocates: once per match
             }
             var human = g.player;
-            string why = WhyOffNow(w, human, playground, zodExact);
+            string why = WhyOffNow(w, human, playground, classicExact);
             bool owns = why == null && OzStrikeWarning.OwnsRadar(w, human);                                 // the strike warning's and the minimap's truth: one scan, early exit
             int ch = Live.Advance(why, owns, human, Time.unscaledDeltaTime, FadeSeconds, fresh, w.Time);
             if (ch == OzRadarBarsRule.NewMatch) { flips0 = Live.Flips; pace.Reset(); }

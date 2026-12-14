@@ -12,7 +12,7 @@ namespace GarisKomando
         {
             if (!Application.isPlaying) { Debug.LogWarning("[Garis Komando NukeCheck] enter Play and open the unit editor first"); return; }
             if (string.IsNullOrEmpty(OzUeNukeCheck.Folder))
-                OzUeNukeCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_3/solutions/item02_ue_nuke/proof"));
+                OzUeNukeCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_3/solutions/item02_ue_nuke/proof"));
             OzUeNukeCheck.Begin();
         }
 

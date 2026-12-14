@@ -511,7 +511,7 @@ namespace GarisKomando
             Verdict("E1 rockets ease and land on the drawn blast", checkedN == legsN && allOk, res.ToString());
             Verdict("E3 no traced flight cut", cutAll == 0 && wholeAll > 0, $"{wholeAll} whole eased flights traced, {cutAll} cut before their end, {longAll} ended on a long (hitch) frame that carried them past their end, {pairsAll} drawn blasts paired");
             Verdict("E2 DV52 speeds live", ZWorld.RocketSpeedDeviation && W.S.Unit("tough").attack_missile_speed == 150,
-                $"tough {ZWorld.RocketSpeed("tough", 150)} px/s, missile cannon {ZWorld.RocketSpeed("missile_cannon", 128)} px/s, MLRS {ZWorld.RocketSpeed("missile_launcher", 70)} px/s (Zod 150 / 128 / 70)");
+                $"tough {ZWorld.RocketSpeed("tough", 150)} px/s, missile cannon {ZWorld.RocketSpeed("missile_cannon", 128)} px/s, MLRS {ZWorld.RocketSpeed("missile_launcher", 70)} px/s (Classic 150 / 128 / 70)");
         }
         int FirstKey(List<(float age, float life, Vector3 pos, FxWeapon w, bool ease)> l) { foreach (var kv in proj) if (kv.Value == l) return kv.Key; return int.MaxValue; }
 

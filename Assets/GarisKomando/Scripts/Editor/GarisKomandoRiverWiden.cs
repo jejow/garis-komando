@@ -10,7 +10,7 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// Zod's L02 grid has 1-tile (2 m) water channels between sim Ground tiles. View only (the sim tiles stay): the rendered
+    /// baseline L02 grid has 1-tile (2 m) water channels between sim Ground tiles. View only (the sim tiles stay): the rendered
     /// ground (TER_Ground, TER_RiverBed, GND3_FloorPatch) and the walk collider (COL_Terrain) get a SHALLOW trench along those
     /// channels, out to about the normal river width (~6 m of water): bed at water - 0.35 m (robots on the sim Ground tiles
     /// there wade via GarisKomandoWading), smoothstep banks. The trench is min(ground, profile), so running it again changes nothing.

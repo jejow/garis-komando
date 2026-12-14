@@ -12,7 +12,7 @@ namespace GarisKomando.EditorTools
     /// each distance is the rules' own, for the unit it concerns:
     /// <list type="bullet">
     /// <item>ground: dry walkable tiles where the staged units stand and walk (the snipers' lane, the grunts' block) and a clear line of fire
-    /// between the squad leaders (the DV23 sight line and Zod's barrier test);</item>
+    /// between the squad leaders (the DV23 sight line and the baseline's barrier test);</item>
     /// <item>pull (ZObject.CheckPassiveEngage): an idle squad leader with no enemy in its agro reach walks to a flag of another side, an
     /// empty vehicle or gun, or a grenade crate within the auto-grab distance (auto_grab_flag_distance, auto_grab_vehicle_distance) that it
     /// can see (ZObject.CanSee, the DV23 sight line while that rule is on) and, on Level 16, that lies not across the swamp
@@ -135,7 +135,7 @@ namespace GarisKomando.EditorTools
         }
 
         /// <summary>The ground test alone: every tile of the snipers' lane and of the grunts' block on the map, dry (no shallow or deep water)
-        /// and walkable for robots; and a clear line for direct fire (the DV23 sight line while that rule is on, and Zod's own barrier test,
+        /// and walkable for robots; and a clear line for direct fire (the DV23 sight line while that rule is on, and the baseline's own barrier test,
         /// ZWorld.EngageBarrierBetween: a rock, tree, hut or prop between two robots stops their fight) from the snipers' leader to each grunt
         /// squad's leader, at the start and where they stand. (K248b asked for dry walkable ground in the whole box tx-1..tx+11 x ty-4..ty+4,
         /// corners included: 62 of 4920 places on Level 2.)</summary>
@@ -181,7 +181,7 @@ namespace GarisKomando.EditorTools
         public static Verdict Pull(ZWorld w, int tx, int ty, Team player, bool afterFight = true)
         {
             var v = new Verdict { why = Why.Fits, tx = tx, ty = ty };
-            // pull: the snipers' leader from its start to where it stands (after the fight it is idle there: Zod's auto-grab, the
+            // pull: the snipers' leader from its start to where it stands (after the fight it is idle there: the baseline's auto-grab, the
             // owner question of K248b part 0); a grunt squad's leader that starts outside its agro reach, at its start
             int bx = tx * 16, by = ty * 16, walk = SnipersWalkPx(w), flagPx = w.S.auto_grab_flag_distance, grabPx = w.S.auto_grab_vehicle_distance;
             var enemy = player == Team.Red ? Team.Blue : Team.Red;
@@ -249,7 +249,7 @@ namespace GarisKomando.EditorTools
         /// walk off after it: the note says so). A known place is proven by the kit's headless fights, so only the fight's own tests are
         /// asked of it at that moment (ground, pull of an idle grunt leader, join); the note says when the snipers may walk off after the
         /// fight. (5) Round (cx, cy) again with the fight alone looked at (<paramref name="fightOnly"/>: after the fight the snipers will walk
-        /// to a flag, crate or gun, Zod's own auto-grab, K248b's owner question 1; the note names it). Every place is tested as the world is
+        /// to a flag, crate or gun, the baseline's own auto-grab, K248b's owner question 1; the note names it). Every place is tested as the world is
         /// now. Returns false when none fits (the note says why).</summary>
         public static bool Find(ZWorld w, int cx, int cy, int rings, Team player, out int tx, out int ty, out bool known, out bool fightOnly, out string note)
         {

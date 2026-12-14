@@ -17,7 +17,7 @@ namespace GarisKomando.EditorTools
     ///      in (the death a fire death, LavaKilled), walks at 0.7 of its speed in lava, never stands in a rock, building or cliff tile
     ///   O  the same squad ordered back out after the 5th bite: it walks out, loses nothing more, its heat is 0 within 4 s, nobody stays in
     ///   V  every vehicle type ordered onto the same lava tile for 30 s: ticks with a vehicle on lava = 0
-    ///   Z  the rule off: the squad never sets foot on lava (Zod), full health after 30 s
+    ///   Z  the rule off: the squad never sets foot on lava (the baseline), full health after 30 s
     ///   L1 a red squad on the near bank of the two-tile river sent onto its far half: every member in within 8 s, nobody walks more than 8 tiles
     ///   L2 the same squad left in lava with no order: each member walks out by itself 5 s after its last order (or sooner, pushed out with its squad), nobody stays in
     ///   C  a whole match of the two computer players on level 7 with the rule on (CpuSeconds of game time): units on lava = 0, lava
@@ -127,7 +127,7 @@ namespace GarisKomando.EditorTools
                     int n = 0; double end = w.Time + 30;
                     while (w.Time < end) { w.Tick(ZConst.TICK); w.Events.Clear(); foreach (var m in sq) if (OzV11Kit.Alive(m) && w.InLavaNow(m)) n++; }
                     bool full = sq.All(m => OzV11Kit.Alive(m) && m.Health == m.MaxHealth);
-                    V(n == 0 && full && w.LavaOrders == 0, $"Z rule off: robot ticks on lava {n}, full health {full}, lava orders {w.LavaOrders}");
+                    V(n == 0 && full && w.LavaOrders == 0, $"Lava rule off: robot ticks on lava {n}, full health {full}, lava orders {w.LavaOrders}");
                     ZWorld.LavaDeviation = true;
                 }
                 ZWorld.LavaIdleSeconds = idle0;

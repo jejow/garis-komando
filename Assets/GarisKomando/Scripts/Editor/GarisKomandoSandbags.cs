@@ -8,7 +8,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// VX64: builds the sandbag emplacements of the open level (L02_Desert / L17_CarPark) from
-    /// non-walkable Zod tiles, clear of every building model, DEC prop, cliff, rock, unit and door lane, flat ground).
+    /// non-walkable baseline tiles, clear of every building model, DEC prop, cliff, rock, unit and door lane, flat ground).
     /// Idempotent: Environment/Sandbags is deleted and rebuilt, the meshes are regenerated into
     /// Assets/GarisKomando/Models/Sandbags/Sandbags_Lxx.asset. Each wall segment = DEC_Sandbag_Lxx_NN with
     ///   Intact (merged bags, 2-3 rows, every bottom bag seated on the ground by a raycast) and Rubble (inactive: slumped

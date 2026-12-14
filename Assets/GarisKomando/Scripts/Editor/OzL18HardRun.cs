@@ -21,7 +21,7 @@ namespace GarisKomando.EditorTools
     {
         public static double Secs = 300;
         public static string Status = "idle";
-        static readonly string Out = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/unity_pass_20261113_R3")).Replace('\\', '/');
+        static readonly string Out = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_5/unity_pass_20261113_R3")).Replace('\\', '/');
         static IEnumerator<double> run; static double waitUntil; static StringBuilder log;
         static double Now => EditorApplication.timeSinceStartup;
 

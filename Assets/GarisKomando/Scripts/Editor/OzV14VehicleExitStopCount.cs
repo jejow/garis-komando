@@ -503,7 +503,7 @@ namespace GarisKomando.EditorTools
             }
         }
 
-        public static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_4/kits/vehicle_exit_jump3/proof/play"));   // vehicle_exit_jump3: the leap's Play check writes its pictures and report there (H5 reads it)
+        public static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_4/kits/vehicle_exit_jump3/proof/play"));   // vehicle_exit_jump3: the leap's Play check writes its pictures and report there (H5 reads it)
 
         [UnityEditor.MenuItem("Garis Komando/V1.4/Vehicle Exit Jump: Stop Count (headless)")]
         static void Menu() => OzV11Kit.RunMenu("vehicle exit jump: stop count", () => Run(OzV11Kit.SettingsText));

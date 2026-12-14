@@ -4,7 +4,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// GarisKomando deviation DV83 "the Electrobot stands and fires" (part of the Electrobot, DV45; he does not exist in the base game).
-    /// <para>He inherited three rules every Zod robot has, and with his weapon they made him walk about under fire instead of
+    /// <para>He inherited three rules every the baseline robot has, and with his weapon they made him walk about under fire instead of
     /// shooting. (1) A robot the shell is aimed at steps aside unless it holds a target at that moment (DodgeMissile,
     /// simulation): each shell gives a new random point and, while he walks to it, the next shell another one. He is
     /// without a target whenever the shooter stands outside or at the edge of his 144 px (heavy tank and missile cannon 144,
@@ -50,7 +50,7 @@ namespace GarisKomando.Sim
             if (wp.mode == WpMode.Attack || agro)
             {
                 var own = World.Get(wp.refId);
-                if (own != null && CanAttackObject(own) && WithinAttackRadius(own)) return false;   // its own target is in range: the waypoint stands and fires at it (Zod)
+                if (own != null && CanAttackObject(own) && WithinAttackRadius(own)) return false;   // its own target is in range: the waypoint stands and fires at it (the baseline)
             }
             var t = AttackObject != null && CanAttackObject(AttackObject) && WithinAttackRadius(AttackObject) ? AttackObject : ElectroNearestInRange();
             if (t == null) return false;

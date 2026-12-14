@@ -1,7 +1,7 @@
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// its placement uid (= the drawn prop's GameObject name) and its Zod footprint tiles (x, y pairs).</summary>
+    /// its placement uid (= the drawn prop's GameObject name) and its the baseline footprint tiles (x, y pairs).</summary>
     public static class ZDetailPropsData
     {
         public sealed class Set { public string MapFile; public string[] Uids; public int[][] Tiles; }

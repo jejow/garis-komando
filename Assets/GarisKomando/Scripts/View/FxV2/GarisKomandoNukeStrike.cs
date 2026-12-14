@@ -16,7 +16,7 @@ namespace GarisKomando
     /// glow halo) with the nuke-descent whistle.</item>
     /// <item>Impact: a slow-motion beat (time scale SlowMo for SlowMoHold real seconds, eased back), the exposure + bloom flash
     /// (GarisKomandoBloomDirector.Flash), the queued building collapse + NukeFx (mushroom, shock ring, side explosions), a ring of
-    /// secondary blasts running out with the shock wave (Zod simulation 12-17 side explosions, spread wider), burning debris,
+    /// secondary blasts running out with the shock wave (baseline simulation 12-17 side explosions, spread wider), burning debris,
     /// </item>
     /// </list>
     /// RulesView.BuildingDeath (fort branch, fx_v2 patch) calls Begin(); both fort halves die together and are merged into one
@@ -56,7 +56,7 @@ namespace GarisKomando
         float hold, heldFor, beganAt; bool launchFired;
         /// <summary>voice_lines_v3: seconds the current strike's launch is (or was) held for the voices; 0 without a strike in flight.</summary>
         public static float HoldSeconds => current && !current.impacted ? (current.launchFired ? current.heldFor : current.hold) : 0f;
-        /// <summary>voice_lines_v3: launch the held strike now (Zod slammed the button, or the voices are done).</summary>
+        /// <summary>voice_lines_v3: launch the held strike now (baseline slammed the button, or the voices are done).</summary>
         public static void LaunchNow() { if (current && !current.impacted && !current.launchFired) current.Launch(); }
 
         /// <summary>

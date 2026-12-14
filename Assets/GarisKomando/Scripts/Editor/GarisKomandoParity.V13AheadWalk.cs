@@ -19,7 +19,7 @@ namespace GarisKomando.EditorTools
                       "follow (DV24 / DV44) has the minions follow the leader's trail instead, and one level with or in front of him on his way stood until " +
                       "he had walked up to it and past it (staged 6 tiles in front: its first step after about 3 s, 16 px towards the goal after about 5 s)",
                 gariskomando = "such a member farther than " + ZPathing.AheadReach + " px from its leader, or beside his line with a wall or rock right in " +
-                        "front of it, walks its own path to the order's goal (Zod's minion " +
+                        "front of it, walks its own path to the order's goal (Classic's minion " +
                         "path, the follow's own exit), and re-joins the follow within " + (ZPathing.AheadReach - ZPathing.AheadHysteresis) + " px of him or " +
                         "behind him; nearer than that with a free step the follow's side-step, walk on beside him and short wait stay as they were; both teams" +
                         (ZWorld.AheadWalkDeviation ? "" : " (switch off in this run)"),

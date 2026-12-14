@@ -23,7 +23,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV178", change = "SPRINT ORDER: a move order carrying the sprint mark moves the unit faster (sent only by the private test view, never by a player order or the computer)",
-                zod = "a unit moves at its own speed (move_speed x its ground x its damage x Zod's robot run), whoever gives the order",
+                zod = "a unit moves at its own speed (move_speed x its ground x its damage x Classic's robot run), whoever gives the order",
                 gariskomando = $"a MOVE waypoint with the sprint mark moves the unit x {ZWorld.SprintPct / 100.0:0.00} while it is the unit's first waypoint (after every other speed factor); "
                         + "the plain speed is back on the first step of any other waypoint; a squad's members carry the mark with the leader's waypoints. No order of the game's "
                         + "controls, no computer player and no menu sets the mark, so every match runs exactly as before.",

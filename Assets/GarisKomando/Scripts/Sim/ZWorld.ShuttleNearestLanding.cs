@@ -179,7 +179,7 @@ namespace GarisKomando.Sim
             return found;
         }
 
-        /// <summary>DV190 off for a while (the parity report's Zod rows and probes); Dispose puts it back.</summary>
+        /// <summary>DV190 off for a while (the parity report's the baseline rows and probes); Dispose puts it back.</summary>
         public static IDisposable ShuttleNearestOff() => new ShuttleNearestOffHold();
         sealed class ShuttleNearestOffHold : IDisposable
         {

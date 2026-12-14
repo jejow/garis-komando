@@ -9,9 +9,9 @@ namespace GarisKomando
     /// <summary>
     /// Live minimap from the map tile grid  in the kit's tactical-map frame (guide 9.5, Minimap/mm_frame:
     /// header band, amber tab, compass ticks, RED / BLUE zone legend, recessed 300 x 300 well with the screen overlay).
-    /// Terrain classes are coloured like the level palettes, every zone tinted with its owner's colour (Zod: team colour x 0.4)
+    /// Terrain classes are coloured like the level palettes, every zone tinted with its owner's colour (baseline: team colour x 0.4)
     /// with a border line. On top, crisp kit markers: buildings (owner colour), flags,
-    /// every robot / vehicle / cannon (team colour, INK ring on selected own units), the camera frustum (Zod's yellow outline,
+    /// every robot / vehicle / cannon (team colour, INK ring on selected own units), the camera frustum (baseline yellow outline,
     /// now a 1.5 u amber polyline), rally routes of your factories and pings (under attack, new unit, orders).
     /// Left click / drag = fly the camera there; right click = order the selected units to that point with no target
     /// (attack-move unless near hostiles, Ctrl / Alt / Shift / Z like the map), or set rally points
@@ -178,7 +178,7 @@ namespace GarisKomando
         }
 
         bool IsSolid(int tx, int ty) => tx < 0 || ty < 0 || tx >= mw || ty >= mh || W.Map.ClassAt(tx, ty) == ZClass.Impassable;
-        /// <summary>Texel index from top-down texel coordinates (Zod y grows south; texture rows grow north).</summary>
+        /// <summary>Texel index from top-down texel coordinates (baseline y grows south; texture rows grow north).</summary>
         int Idx(int x, int yTop) => (th - 1 - yTop) * tw + x;
         static Color32 Mul(Color32 c, float f) => new Color32((byte)Mathf.Clamp(c.r * f, 0, 255), (byte)Mathf.Clamp(c.g * f, 0, 255), (byte)Mathf.Clamp(c.b * f, 0, 255), 255);
         static Color32 Mix(Color32 a, Color c, float t) => new Color32((byte)Mathf.Lerp(a.r, c.r * 255f, t), (byte)Mathf.Lerp(a.g, c.g * 255f, t), (byte)Mathf.Lerp(a.b, c.b * 255f, t), 255);
@@ -239,7 +239,7 @@ namespace GarisKomando
             }
             tex.SetPixels32(buf); tex.Apply(false);
 
-            // marker layer (guide 9.5): buildings in the owner colour, flags, then every unit (Zod draws every object)
+            // marker layer (guide 9.5): buildings in the owner colour, flags, then every unit (baseline draws every object)
             bldUsed = unitUsed = 0;
             foreach (var o in W.Objects)
             {
@@ -260,7 +260,7 @@ namespace GarisKomando
                     im.rectTransform.anchoredPosition = p + new Vector2(-2f, 0f); im.rectTransform.sizeDelta = new Vector2(8, 9);
                 }
             }
-            // Zod the radar has no effect a view-only rule, listed in the parity report). Buildings, flags and zones
+            // Baseline the radar has no effect a view-only rule, listed in the parity report). Buildings, flags and zones
             // stay (map knowledge); enemy robots, vehicles and cannons need an intact radar of ours.
             bool radar = !RadarRule;
             if (!radar) foreach (var b in W.Objects) if (b.Kind == ZKind.Building && b.Type == "radar" && !b.Destroyed && b.Owner == hud.Player) { radar = true; break; }
@@ -305,7 +305,7 @@ namespace GarisKomando
             return r;
         }
 
-        /// <summary>Zod px rectangle scaled by `shrink` around its centre (Zod draws 80 %), filled, with an optional outline.</summary>
+        /// <summary>Baseline px rectangle scaled by `shrink` around its centre (baseline draws 80 %), filled, with an optional outline.</summary>
         void Rect(int px, int py, int w, int h, Color fill, float shrink, int outline, Color edge = default, int minPx = 1)
         {
             outline *= ek; minPx *= ek;                                                                  // ui_quality_v1: reference proportions
@@ -360,7 +360,7 @@ namespace GarisKomando
             bool over = !modal && hud.hudVisible && GarisKomandoHud.Contains(MapRect, mp);                     // 1.5 N16: the hidden map takes no press (the testing overlay over it, UI/OzCheatSpawner.HudHide.cs)
             bool shift = kb != null && kb.shiftKey.isPressed;
 
-            // left: fly (Zod: press flies, drag follows) or the armed rally tool
+            // left: fly (baseline: press flies, drag follows) or the armed rally tool
             if (m.leftButton.wasPressedThisFrame && over && hud.PressCapture == GarisKomandoHud.Capture.Ui && hud.HotButton == null)
             {
                 if (OzRallyMinimap.LeftPress(hud.Rally && hud.Rally.Armed) == OzRallyMinimap.Press.Rally) rallyPress = true;   // 1.4 rally_minimap: the same rule, counted (Editor/OzV14RallyMinimapCount.cs)
@@ -456,7 +456,7 @@ namespace GarisKomando
             }
         }
 
-        // ------------------------------------------------------------------ camera frustum (Zod: yellow view rectangle; guide: 1.5 u AMBER polyline)
+        // ------------------------------------------------------------------ camera frustum (baseline: yellow view rectangle; guide: 1.5 u AMBER polyline)
         static readonly Vector2[] Corners = { new Vector2(0, 0), new Vector2(1, 0), new Vector2(1, 1), new Vector2(0, 1) };
         readonly Vector2[] fr = new Vector2[4];
         /// <summary>The view frame as drawn: its four corners in the map picture's units (the screen's lower-left, lower-right,

@@ -6,7 +6,7 @@ namespace GarisKomando
     /// <summary>
     /// The view-side match table: how big every explosion is (per source, not per splash radius), which weapon look a shot or
     /// projectile uses and which sound bank plays at which gain, with the values of our earlier projects (explosion radii,
-    /// s = radius / 4, local rocket 1.2 / shell .85 / heavy shell 1.65, vehicle 1.7, the destruction banks). Zod gameplay is
+    /// s = radius / 4, local rocket 1.2 / shell .85 / heavy shell 1.65, vehicle 1.7, the destruction banks). The baseline gameplay is
     /// untouched: only the view reads this.
     /// </summary>
     public static class LegacyMatch
@@ -286,7 +286,7 @@ namespace GarisKomando
 
         /// <summary>parity P5: base client bullet / flame / laser effects move 300 px/s = 37.5 m/s of game time (
         /// </summary>
-        public static float ShotSpeed(float gameSpeed) => CombatView.ZodBulletMps * Mathf.Max(0.25f, gameSpeed);
+        public static float ShotSpeed(float gameSpeed) => CombatView.BaseBulletMps * Mathf.Max(0.25f, gameSpeed);
 
         public static void Shot(ZEvent e, ZObject target, string type, Vector3 from, Vector3 to, FxManager fx, CombatAudio au)
         {

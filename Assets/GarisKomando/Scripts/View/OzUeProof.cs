@@ -87,7 +87,7 @@ namespace GarisKomando
 #if !OZ_RELEASE
             try
             {
-                string staging = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging"));
+                string staging = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review"));
                 if (Directory.Exists(staging))
                 {
                     var ds = Directory.GetDirectories(staging, "v1_2*");

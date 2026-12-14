@@ -19,7 +19,7 @@ namespace GarisKomando
     /// (ZGame.GroundY: terrain, decks, craters, sampled on a 1 m lattice that a placed gun's tile steps keep, re-sampled while it shows).
     /// While a ring shows, a cheap test of its box (OzBlindSectorsCore.Signature) redraws the sectors the moment a tree is felled or a
     /// rock, hut or building is destroyed or rebuilt; a placed gun's sectors follow its spot. Guns that fire over obstacles (the
-    /// howitzer) only get the shadows of what still stops them (rocks, trees, huts, map objects: Zod's barrier rule). View only.
+    /// howitzer) only get the shadows of what still stops them (rocks, trees, huts, map objects: baseline barrier rule). View only.
     /// </summary>
     public partial class AttackRangeRings
     {

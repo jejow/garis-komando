@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// 1.2 item 13, deviation DV137 "the computer repairs its strongest damaged vehicle". Zod's computer sends a damaged vehicle to its
+    /// 1.2 item 13, deviation DV137 "the computer repairs its strongest damaged vehicle". the baseline's computer sends a damaged vehicle to its
     /// repair station only when its order round happens to pair the two (the mutual-nearest match of simulation, with attack_to set, no way
     /// back), which is rare. With DV137 a computer player that owns a repair station sends, once every <see cref="ZWorld.CpuRepairEverySec"/>
     /// game seconds (x 1.3 on Easy, K434), its strongest damaged vehicle there and brings it back, exactly as the player's R key does:
@@ -29,7 +29,7 @@ namespace GarisKomando.Sim
     ///    repair waypoint last began, which the movement layer's step-asides can move; the order's own point cannot move). Its way into the
     ///    bay blocked, the vehicle drives back all the same. A shuttle takes the UNIT_REPAIR waypoint alone (its own flight there, the deck,
     ///    the flight back, item 271);
-    ///  * on the way: the vehicle is held (<see cref="ZObject.CpuRepairHeld"/>): the computer's order rounds and its idle rules (Zod's
+    ///  * on the way: the vehicle is held (<see cref="ZObject.CpuRepairHeld"/>): the computer's order rounds and its idle rules (baseline
     ///    planner, DV56, DV37, DV72, DV60, DV70) leave it alone until the trip is over: back where it was (or standing, its waypoints done,
     ///    after a fight of its own on the way back), destroyed, lost to the other side, or after <see cref="ZWorld.CpuRepairMaxTripSec"/>
     ///    game seconds (longer for a far station: <see cref="ZWorld.CpuRepairTripSlackSec"/> + <see cref="ZWorld.CpuRepairTripDriveFactor"/> x the

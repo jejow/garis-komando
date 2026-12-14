@@ -16,7 +16,7 @@ namespace GarisKomando.Sim
         {
             public int x, y; public string owner, kind; public int ot, oid, blevel, extra_links, health_percent;
             /// <summary>DV108 (Sim/ZHeroSquad.cs), entries of <see cref="ZMapData.heroes"/> only: the hero squad kind, its members' start
-            /// tiles (x0, y0, x1, y1, ...), how the view starts it ("lounger") and the tile of the campfire beside them; empty in every Zod entry.</summary>
+            /// tiles (x0, y0, x1, y1, ...), how the view starts it ("lounger") and the tile of the campfire beside them; empty in every the baseline entry.</summary>
             public string squad, start; public int[] at, camp;
             public string Category => kind.Split(':')[0];
             public string Type => kind.Split(':')[1];
@@ -30,7 +30,7 @@ namespace GarisKomando.Sim
         /// <summary>DV108 (Sim/ZHeroSquad.cs): extra hero squads placed on top of <see cref="objects"/> while the switch is on (base maps: none).</summary>
         public List<Obj> heroes;
         /// <summary>DV152 (Sim/ZWorld.Lava.cs), level 7 only: per tile, row by row, 0 = no lava, 1 = lava crust, 2 = hot lava pool (the
-        /// volcanic tileset's lava tiles, written by the level 7 import tool). Every lava tile keeps class Impassable as in Zod; only the
+        /// volcanic tileset's lava tiles, written by the level 7 import tool). Every lava tile keeps class Impassable under Classic rules; only the
         /// lava rule, the sight grid and the view read this. Null or empty on every other map.</summary>
         public int[] lava;
 
@@ -49,7 +49,7 @@ namespace GarisKomando.Sim
             tx < 0 || ty < 0 || tx >= width || ty >= height ? ZClass.Impassable : (ZClass)classes[ty * width + tx];
 
         /// <summary>simulation GetTileWalkSpeed at a pixel: impassable 0, road 1.689, water 0.7, else 1. DV152: a lava tile (an
-        /// Impassable tile in Zod) walks at <see cref="ZWorld.LavaWalkSpeed"/> while the lava rule is on (only a robot the player sent in
+        /// Impassable tile in the baseline) walks at <see cref="ZWorld.LavaWalkSpeed"/> while the lava rule is on (only a robot the player sent in
         /// is ever there).</summary>
         public double TileWalkSpeed(int px, int py)
         {

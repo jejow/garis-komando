@@ -11,7 +11,7 @@ namespace GarisKomando
     /// <summary>
     /// The big gun on top of every fort (view only, Baseline checks untouched).
     ///
-    /// Z rule (plan/research/zod_buildings_production_territory.md, "Fort guns: forts do not shoot"): a fort never fires. Its
+    /// A fort never fires. Its
     /// guns are the ordinary cannons on its 4 turret spots (local px (16,0) (16,48) (112,0) (112,48),
     /// ZWorld.MarkFortTurretCannons ZWorld.cs:160-166 / ZWorld.Rules.cs:305-320). So the central gun of the imported fort is a
     /// view of THOSE cannons: it tracks what they shoot at (their AttackObject), or, while they are idle, the nearest enemy
@@ -24,7 +24,7 @@ namespace GarisKomando
     /// a damped turret twist, a visible heavy shell with a hot tracer and a smoke trail, a large impact explosion (the fx
     /// helper's GarisKomandoFxPlayer when installed, else FxManager), a light camera shake when on screen, AudioDirector sound events
     /// (soft-bound; CombatAudio fallback). The barrel never swings through the fort flag (keep-out sector, slews the long way
-    /// round). When the fort dies the turret is blown off, spins through the air and crashes down beside the ruin (classic Z,
+    /// round). When the fort dies the turret is blown off, spins through the air and crashes down beside the ruin (Classic rules,
     /// like UnitView.TossTurret), burns, then sinks.
     ///
     /// fortgun_v2: every shell (the DV7 real one and the cosmetic one) leaves ALONG THE BARREL and lands on its impact at its
@@ -40,7 +40,7 @@ namespace GarisKomando
     /// does not lead: it can be dodged); a flat amber ring round the turret fills over the 30 s reload (ReloadRing); every shot adds a
     /// deep second boom, the cannon crack and the shell whoosh (MortarSounds); a landing on screen shakes the camera with a heavy boom
     /// (ShellLanded). A gun destroyed in the sim (every enemy shell that damages the fort damages its gun) is blown off its ring
-    /// (StartToss, the classic Z turret toss) and the fort stays silent.
+    /// (StartToss, the standard turret toss) and the fort stays silent.
     ///
     /// of the turret-ring band, v2), FortGunPitch (trunnion, + a hidden sleeve into the housing), FortGunRecoil (bore rear), FortGunMuzzle (tip), found by name anywhere under the fort
     /// view; a flat FBX import is re-chained Yaw > Pitch > Recoil > Muzzle at bind. Axes are measured from the rest pose, so
@@ -1527,7 +1527,7 @@ namespace GarisKomando
             if (ringFill) Destroy(ringFill.gameObject);
         }
 
-        // ================================================================== death: the turret is blown off (classic Z)
+        // ================================================================== death: the turret is blown off
         [ContextMenu("Test: toss turret")]
         public void TestToss() { if (Bound) StartToss(); }
 

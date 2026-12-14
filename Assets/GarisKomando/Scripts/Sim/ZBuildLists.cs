@@ -41,10 +41,10 @@ namespace GarisKomando.Sim
         };
 
         /// <summary>
-        /// ONLY a fort builds him: Zod's fort list of EVERY level with the Electrobot right after the Laser, else after the last robot
+        /// ONLY a fort builds him: the baseline's fort list of EVERY level with the Electrobot right after the Laser, else after the last robot
         /// of the list (level 0: grunt, electrobot, jeep, crane, gatling); entry 0, the default production, is unchanged; the fort's
         /// every-level toggle is retired: ZWorld.ElectrobotAllLevels is ignored). Chosen at call time by ZWorld.ElectrobotDeviation,
-        /// so the parity report's Zod rows (switch off) read Zod's own tables.</summary>
+        /// so the parity report's the baseline rows (switch off) read the baseline's own tables.</summary>
         static readonly string[][] FortE = WithElectrobot(Fort);
         static string[][] WithElectrobot(string[][] t)
         {
@@ -76,7 +76,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>
-        /// Electrobot (DV45) is on (only forts build him), every other producer BuildLevel + 1 (Zod's blevel 0..5 = I..VI).</summary>
+        /// Electrobot (DV45) is on (only forts build him), every other producer BuildLevel + 1 (the baseline's blevel 0..5 = I..VI).</summary>
         public static int DisplayTech(string buildingType, int buildLevel) =>
             ZWorld.ElectrobotDeviation && (buildingType == "fort_front" || buildingType == "fort_back") ? 7 : System.Math.Max(0, System.Math.Min(5, buildLevel)) + 1;
 

@@ -13,10 +13,10 @@ namespace GarisKomando
     /// radar (Z: the radar works for its owner); neutral or destroyed it coasts to a stop. Destroyed: the dish is blown off
     /// whole like a tank turret (physics, tumbling, lands with dust + metal sound) and its fracture cells are removed so it
     /// is not there twice. The two roof antennas sway in the level wind; a beacon on each tip blinks in the owner colour.</item>
-    /// <item>Vehicle factory: the roof fan spins up while the factory produces (Zod BUILDING and below the unit cap, same test
+    /// <item>Vehicle factory: the roof fan spins up while the factory produces (baseline BUILDING and below the unit cap, same test
     /// as FactoryView), idles slowly when owned, windmills when neutral, stops when destroyed; motion-blurred.</item>
     /// <item>Repair station: the hoist hook hangs on its two cables and swings like a pendulum in the wind; while the station
-    /// repairs a vehicle (Zod's 5 s, ZObject.RepairingUnit) it lowers into the bay, works, and rises again; the trolley
+    /// repairs a vehicle (baseline 5 s, ZObject.RepairingUnit) it lowers into the bay, works, and rises again; the trolley
     /// lamps blink in the owner colour (fast while repairing).</item>
     /// </list>
     /// Model swap at run time: Resources/GarisKomando/BuildingAnims/&lt;type&gt;_Split (the Blender split of the same imported GLB,
@@ -510,7 +510,7 @@ namespace GarisKomando
             ZGame game => m.game;
 
             /// <summary>The factory's own FactoryView.Producing (FactoryView.cs:306, ticked by FactoryViews at order 70, before
-            /// this Update); the same Zod test (owned, BUILDING, unit type set, below the unit cap) if FactoryViews is absent.</summary>
+            /// this Update); the same baseline test (owned, BUILDING, unit type set, below the unit cap) if FactoryViews is absent.</summary>
             bool Producing(bool own)
             {
                 var fvs = FactoryViews.I;
@@ -541,7 +541,7 @@ namespace GarisKomando
 
             void Hoist(float dt, float dtAmb, float now, bool own)
             {
-                bool working = own && o.RepairingUnit && !OzStationCrane.Away(o.Id);            // Zod's flat 5 s repair; DV118: the hook stays up over the shuttle (View/OzStationCrane.cs)
+                bool working = own && o.RepairingUnit && !OzStationCrane.Away(o.Id);            // baseline flat 5 s repair; DV118: the hook stays up over the shuttle (View/OzStationCrane.cs)
                 if (working != wasWorking)
                 {
                     Sound(working ? "repair_hoist_down" : "repair_hoist_up", o, hook.position);

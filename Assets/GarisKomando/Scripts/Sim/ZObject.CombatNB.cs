@@ -5,30 +5,30 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// switch on ZWorld (ZGame sets them at every start from PlayerPrefs; all off in 'Classic mode' and in the
-    /// parity report's Zod rows). Pure sim: integer / double maths on the pixel grid, sim time, Zod's rand() stream never drawn
+    /// parity report's the baseline rows). Pure sim: integer / double maths on the pixel grid, sim time, the baseline's rand() stream never drawn
     /// by any of them (a toggle never changes the number of draws), no UnityEngine.
     /// <list type="bullet">
     /// <item><b>DV25 fort mortar</b> (NB27, on top of DV7 + fortgun_v2): the fort's big gun reloads FortMortarReload (30 s), lobs a slow
     /// ballistic shell (flight = a 60 deg lob under FortMortarGravity from the roof, 2.9-4.2 s) at where the target stands (no lead:
-    /// it can be dodged; the target still gets Zod's DodgeMissile call), and it can be destroyed: every enemy shell that damages the
+    /// it can be dodged; the target still gets the baseline's DodgeMissile call), and it can be destroyed: every enemy shell that damages the
     /// fort also damages its gun (FortGunMaxHealth). Destroyed = silent for the rest of the game.</item>
     /// <item><b>DV26 building reach</b> (NB14): range to a building is measured to its walls (the building's own mesh tiles, the
-    /// ZClearance coverage table, the gate included), not to its centre (Zod: points_within_distance centre to centre,
+    /// ZClearance coverage table, the gate included), not to its centre (the baseline: points_within_distance centre to centre,
     /// simulation WithinAttackRadius); the shell is aimed at the nearest wall (4 px inside) and the building's own blast
-    /// damage falls off from its walls (Zod: from its centre), so a tank shells the nearest wall section as soon
+    /// damage falls off from its walls (the baseline: from its centre), so a tank shells the nearest wall section as soon
     /// as it is in range instead of driving up to it.</item>
-    /// <item><b>DV27 exposed drivers</b> (NB11): Zod has no rear-hit or target-preference rule (engages the first
+    /// <item><b>DV27 exposed drivers</b> (NB11): the baseline has no rear-hit or target-preference rule (engages the first
     /// enemy in range in object order; the snipe roll simulation has no direction CanBeSniped is lid only).
-    /// GarisKomando: a snipe-capable unit (Zod's can_snipe: grunt, psycho, sniper, pyro, laser, jeep, gatling) auto-targets an enemy in range
+    /// GarisKomando: a snipe-capable unit (the baseline's can_snipe: grunt, psycho, sniper, pyro, laser, jeep, gatling) auto-targets an enemy in range
     /// whose driver is exposed (CanBeSniped: jeep / gatling crew, a tank with its lid open) before any other, and a hit from behind
     /// (the attacker inside the rear RearDeg cone of where the vehicle looks: its target, else its last heading) rolls the snipe
-    /// with RearSnipeFactor x Zod's chance (capped): flanking pays.</item>
+    /// with RearSnipeFactor x the baseline's chance (capped): flanking pays.</item>
     /// <item><b>DV28 attack approach</b> (NB13): an attack order on a target out of range walks to the NEAREST reachable spot in range
-    /// (with a clear line for direct fire) instead of Zod's walk at the target itself (NearestAttackLoc), so
+    /// (with a clear line for direct fire) instead of the baseline's walk at the target itself (NearestAttackLoc), so
     /// a unit never takes the long way round (a far bridge) to reach a target it can already shoot across a river, and its path ends
     /// where it can fire (the bridge queue and lanes never hold it one pixel out of range).</item>
     /// <item><b>DV29 armour chip</b> (NB5 proposal, default OFF): bullets of the light automatic weapons (grunt, psycho, jeep,
-    /// gatling) deal ArmourChipFactor x damage to vehicle / cannon hulls. The measured time-to-kill table matches Zod without it.</item>
+    /// gatling) deal ArmourChipFactor x damage to vehicle / cannon hulls. The measured time-to-kill table matches the baseline without it.</item>
     /// </list>
     /// Also (not a deviation, view data only): LastEnemyHit, the sim time a unit / building last took damage from an enemy team
     /// (FortAlert NB31: "our fort is taking fire" only after a real hit).
@@ -44,7 +44,7 @@ namespace GarisKomando.Sim
         /// <summary>DV25: hit points of the fort's big gun (every enemy shell that damages the fort damages its gun by as much).</summary>
         public int FortGunHealth = FortGunMaxHealth;
         public const int FortGunMaxHealth = 16000;
-        /// <summary>DV25: seconds between two shots (Zod howitzer: 4.86).</summary>
+        /// <summary>DV25: seconds between two shots (the baseline howitzer: 4.86).</summary>
         public const double FortMortarReload = 30.0;
         /// <summary>DV25: the lob (sim flight time): 60 deg launch from FortMortarMuzzleM above the ground under FortMortarGravity.</summary>
         public const double FortMortarGravity = 6.0, FortMortarMuzzleM = 10.0, Tan60 = 1.7320508075688772;
@@ -113,7 +113,7 @@ namespace GarisKomando.Sim
         /// <summary>DV26 applies to shots at this object: a building, the switch on.</summary>
         internal bool ReachToWalls => ZWorld.BuildingReachDeviation && Kind == ZKind.Building;
 
-        /// <summary>Range test to o from (x, y): Zod's centre-to-centre points_within_distance, or (DV26) to a building's walls.</summary>
+        /// <summary>Range test to o from (x, y): the baseline's centre-to-centre points_within_distance, or (DV26) to a building's walls.</summary>
         internal bool InReach(ZObject o, int x, int y, double range)
         {
             if (o.Kind == ZKind.MapItem && World != null && World.BoxFaceReach(o, x, y, range, out bool boxIn)) return boxIn;   // 1.5 N29 (kit ue_boxes_range_n29, DV194): a box's range is measured to its near face (Sim/ZWorld.UeBoxRange.cs)
@@ -151,7 +151,7 @@ namespace GarisKomando.Sim
             return (fx * ax + fy * ay) / (fl * al) <= -Math.Cos(ZWorld.RearDeg * Math.PI / 180.0 * 0.5) + 1e-9;   // inside the rear cone
         }
 
-        /// <summary>DV27: Zod's snipe chance, x RearSnipeFactor (capped) for a hit from behind.</summary>
+        /// <summary>DV27: the baseline's snipe chance, x RearSnipeFactor (capped) for a hit from behind.</summary>
         double SnipeChanceAt(ZObject t)
         {
             double sc = RestSnipeChance(t, SnipeChanceAgainst(t));                                                   // veterancy_v1 DV12: veteran crews stay buttoned up (x0.25)
@@ -165,7 +165,7 @@ namespace GarisKomando.Sim
         bool PrefersExposed => ZWorld.ExposedDriverDeviation && CanSnipe;
 
         /// <summary>DV27, CheckPassiveEngage of a unit standing on no order and shooting at a target whose driver is covered: an enemy
-        /// in range with an exposed driver (first in object order, like Zod's own pick) takes over.</summary>
+        /// in range with an exposed driver (first in object order, like the baseline's own pick) takes over.</summary>
         void SwitchToExposed()
         {
             if (Waypoints.Count > 0 || AttackObject == null || AttackObject.CanBeSniped()) return;
@@ -185,13 +185,13 @@ namespace GarisKomando.Sim
         public int ApproachPlans { get; private set; }
 
         /// <summary>DV28 hook in ProcessAttackWP's planning step (before DV23's shot spot): a target out of range sends the unit to the
-        /// nearest reachable footprint in range (DV26: of a building's walls; a clear line for direct fire, no Zod barrier), found by
-        /// a breadth-first walk of its own A* graph. False = no such spot (or the switch off): Zod's goal and DV23 decide as before.</summary>
+        /// nearest reachable footprint in range (DV26: of a building's walls; a clear line for direct fire, no the baseline barrier), found by
+        /// a breadth-first walk of its own A* graph. False = no such spot (or the switch off): the baseline's goal and DV23 decide as before.</summary>
         bool ApproachPlan(ZObject t, ref int ex, ref int ey)
         {
             if (!ZWorld.ApproachDeviation || World.Pathing == null || !World.Pathing.Enabled || !CanMove) return false;
             if (InReach(t, CenterX, CenterY, RangeTo(t)) && HasLineOfSight(t)) return false;
-            if (PS.level > 0) return false;                                                 // stuck on the way there once: Zod's goal and the layer's detours take over
+            if (PS.level > 0) return false;                                                 // stuck on the way there once: the baseline's goal and the layer's detours take over
             // (d > R - EntryBand) for good, so a vehicle that had to approach never manoeuvred; duel pairs stop inside the band
             int reach = DuelPair(t) ? AttackRadius - ZDuel.EntryBand - 4 : HeroPlanRadius() - LosSpotSlack;   // KH2: a hero member plans no farther out than his leader (Sim/ZHeroSquad.Kh2.cs)
             if (!World.NearestInRangeSpot(this, t, Math.Max(8, reach), out int sx, out int sy, out approachPts)) return false;
@@ -204,8 +204,8 @@ namespace GarisKomando.Sim
         bool DuelPair(ZObject t) => ZWorld.DuelDeviation && DuelCapable && t != null && (t.Kind == ZKind.Vehicle || t.Kind == ZKind.Cannon)
                                     && !(ZWorld.NoTankDuelVsJeep && Type != "jeep" && t.Kind == ZKind.Vehicle && t.Type == "jeep");
 
-        /// <summary>DV28, instead of Zod's Find_Path: walk the breadth-first path to the spot (tile centres, straight runs merged; it goes
-        /// round parked units, which Zod's A* does not see). False = no stored path: StartPath as usual.</summary>
+        /// <summary>DV28, instead of the baseline's Find_Path: walk the breadth-first path to the spot (tile centres, straight runs merged; it goes
+        /// round parked units, which the baseline's A* does not see). False = no stored path: StartPath as usual.</summary>
         bool ApproachWalk()
         {
             var pts = approachPts; approachPts = null;
@@ -229,7 +229,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>DV25 fort mortar (NB27): 30 s reload, slow dodgeable lob, destroyable gun. Needs DV7 (FortGunDeviation). Off = DV7
-        /// with the Zod howitzer's numbers. PlayerPrefs oz_fort_mortar.</summary>
+        /// with the baseline howitzer's numbers. PlayerPrefs oz_fort_mortar.</summary>
         public static bool FortMortarDeviation = true;
         /// <summary>DV26 building reach (NB14): range, aim and blast measured to a building's walls. PlayerPrefs oz_building_reach.</summary>
         public static bool BuildingReachDeviation = true;
@@ -241,18 +241,18 @@ namespace GarisKomando.Sim
         public static int RearHitsCounted;
         /// <summary>DV28 attack approach (NB13): an out-of-range attack goes to the nearest spot in range. PlayerPrefs oz_attack_approach.</summary>
         public static bool ApproachDeviation = true;
-        /// <summary>DV29 armour chip (NB5 proposal): default OFF (the measured time-to-kill matches Zod). PlayerPrefs oz_armour_chip.</summary>
+        /// <summary>DV29 armour chip (NB5 proposal): default OFF (the measured time-to-kill matches the baseline). PlayerPrefs oz_armour_chip.</summary>
         public static bool ArmourChipDeviation = false;
         public const double ArmourChipFactor = 2.0;
-        /// <summary>NB12, part of DV9: light / medium / heavy tanks do not duel-manoeuvre against a jeep (they stop and fire, Zod);
+        /// <summary>NB12, part of DV9: light / medium / heavy tanks do not duel-manoeuvre against a jeep (they stop and fire, the baseline);
         /// </summary>
         public static bool NoTankDuelVsJeep = true;
 
         int[] apSeen, apQueue, apParent, apBlock; int apStamp;                               // apBlock: 1.3 item 25, the parked tiles of this walk (= apStamp)
 
-        /// <summary>DV28: breadth-first walk of the unit's own A* graph (ZReach component, Zod's StepOk moves, fixed neighbour order:
+        /// <summary>DV28: breadth-first walk of the unit's own A* graph (ZReach component, the baseline's StepOk moves, fixed neighbour order:
         /// deterministic) from where it stands to the nearest footprint whose centre is within `range` of the target (DV26: of its
-        /// walls), with a clear line for direct fire (DV23) and no Zod destroyable barrier in between.</summary>
+        /// walls), with a clear line for direct fire (DV23) and no the baseline destroyable barrier in between.</summary>
         internal bool NearestInRangeSpot(ZObject u, ZObject t, int range, out int sx, out int sy, out List<(int x, int y)> path)
         {
             sx = sy = 0; path = null;

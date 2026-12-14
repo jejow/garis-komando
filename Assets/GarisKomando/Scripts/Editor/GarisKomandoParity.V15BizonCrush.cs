@@ -8,7 +8,7 @@ namespace GarisKomando.EditorTools
     /// <summary>The Deviations row DV183 "the BIZON CRUSH" (version 1.5, kit bizon_crush; the rule: Sim/ZObject.BizonCrush.cs on DV182's ram
     /// machinery). Measured headless (Editor/OzV15BizonCrushCount.cs Quick, on plain maps); the whole check: menu GarisKomando/V1.5/Bizon Crush: Count
     /// (headless, DV183). The Bizon is placed only by the Unit editor (DV181), so a level, a bot match and the parity's other probes are as before.
-    /// The parity report's Zod rows and every other row's probe hold it off.</summary>
+    /// The parity report's the baseline rows and every other row's probe hold it off.</summary>
     public static partial class GarisKomandoParity
     {
         static void AddBizonCrushDeviation(List<Deviation> list)
@@ -30,7 +30,7 @@ namespace GarisKomando.EditorTools
                         + $"({ZObject.CrushFallbackTicks * ZConst.TICK:0.00} s) after the contact (the Bizon's kill), whatever its health; one target at a time, then its order goes on; {ZObject.RamCoolTicks} ticks before the next. "
                         + "Whole numbers, sim ticks and object order only, no random draw (deterministic)",
                 measured = measured,
-                toggle = "ZWorld.BizonCrushDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; needs DV181's switch; the parity report's Zod rows and probes hold it off)",
+                toggle = "ZWorld.BizonCrushDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; needs DV181's switch; the parity report's Classic rows and probes hold it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

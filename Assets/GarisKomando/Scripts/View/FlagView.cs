@@ -164,7 +164,7 @@ namespace GarisKomando
 
         // ZoneMarkers band alpha (ZoneMarkers.cs:18 Alpha = 0.5, neutral x0.55 at :54)
         const float LineAlpha = 0.5f, NeutralLineK = 0.55f;
-        // Zod: "fort in danger" = an enemy non-building, non-item object within 250 px of the fort centre, checked every
+        // Baseline: "fort in danger" = an enemy non-building, non-item object within 250 px of the fort centre, checked every
         // 0.25 s; the danger level changes 3 s later; the warning repeats every 10 s
         const int FortDangerPx = 250; const float FortCheck = 0.25f, FortLevelDelay = 3f, FortRepeat = 10f;
         // Cloth energy (vertex alpha) 0..1 boosts the flutter; GarisKomando/FlagCloth adds the capture glow only above 0.3, so the old
@@ -288,7 +288,7 @@ namespace GarisKomando
                 else fortCutLog = "off";
             }
             else
-            {   // no readable imported fort mesh: Zod's flag sprite spot (local px 85,29) on top of the model
+            {   // no readable imported fort mesh: baseline flag sprite spot (local px 85,29) on top of the model
                 var rs = go.GetComponentsInChildren<Renderer>(true); if (rs.Length == 0) return false;
                 var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
                 basePos = ZGame.PxToWorld(o.LocX + 85, o.LocY + 29); basePos.y = b.max.y - 0.4f;
@@ -726,7 +726,7 @@ namespace GarisKomando
             f.capT0 = now; f.dropFrom = f.y; f.swapped = false;
             var top = f.root.position + Vector3.up * f.y;
             Fxm()?.Dust(f.root.position, 0.35f);
-            RaiseSound(SndCapture, top, false, 0.8f, to, f.from, f.obj.Id, ClipCapture);              // Zod: touch = capture, same frame
+            RaiseSound(SndCapture, top, false, 0.8f, to, f.from, f.obj.Id, ClipCapture);              // Baseline: touch = capture, same frame
         }
 
         /// <summary>The bottom of the drop: new colour, burst, ring, zone sweep, building flashes, sounds and voices.</summary>
@@ -772,7 +772,7 @@ namespace GarisKomando
                 float d = Mathf.Max(l.delay, lastAt + 0.08f); lastAt = d;
                 Schedule(new Pending { at = now + d, kind = KindBuilding, pos = l.pos, team = f.to, old = f.from, objId = l.id });
             }
-            // Rachel (Zod: capturer hears "territory taken", old owner "territory lost", new owner "radar activated")
+            // Rachel (baseline: capturer hears "territory taken", old owner "territory lost", new owner "radar activated")
             if (f.to != Team.Neutral)
             {
                 if (gained) Schedule(new Pending { at = now + 0.6f, kind = KindVoice, id = SndCaptured, team = f.to, old = f.from, objId = f.obj.Id });
@@ -898,8 +898,8 @@ namespace GarisKomando
             f.y = f.hoistTop - ease * fortDipDepth * (f.hoistTop - f.hoistLow) + tug * ease;
             f.energy = Mathf.MoveTowards(f.energy, FlutterOnly * ease, dt * 1.2f);           // nervous flutter while dipped, never a glow
 
-            // Zod's warning for the player's own fort: after 3 s of danger, then every 10 s
-            // Zod: after 3 s of danger, then every 10 s
+            // baseline warning for the player's own fort: after 3 s of danger, then every 10 s
+            // Baseline: after 3 s of danger, then every 10 s
             if (o.Owner == game.player && (f.nearEnemy || FortAlert.HitRecently))                        // combat_nb_v1 NB31: FortAlert decides (real hits only)
             {
                 if (f.nearSince < 0) f.nearSince = now;

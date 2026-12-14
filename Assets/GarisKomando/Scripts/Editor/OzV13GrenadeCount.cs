@@ -3,11 +3,11 @@
 // The counted check, headless (the simulation only: no scene, no Play mode, nothing saved), on open flat ground, the game's switches
 // (OzV12MechHpCount.SetPlaySwitches: DV104 on, the medium tank's own rules DV145 / DV150 / DV151 on, as ZGame sets them). Every row is run at
 // DV160's step x1.00 (= the 1.2 grenade), x1.10, x1.15 (shipped) and x1.20, on the same worlds (the same seeds, so only the grenade differs).
-//   1  the rules: the shipped step, a real thrown grenade (direct / area / radius / time between throws / flight), Zod's grenade with DV104 off
-//   2  every landing point of a throw (48 x 48) on a robot and on a tank: none does less than Zod's grenade; one grenade on a fresh robot;
+//   1  the rules: the shipped step, a real thrown grenade (direct / area / radius / time between throws / flight), baseline grenade with DV104 off
+//   2  every landing point of a throw (48 x 48) on a robot and on a tank: none does less than the baseline grenade; one grenade on a fresh robot;
 //   3  tanks: (a) grunt squads with a box against a tank of the CPU that stands and fires back; (b) the PLAYER's tank on an attack order (it is
 //      not told to step aside, DV16) against grunt squads of the CPU with a box; (c) grunt squads with a box against a CPU tank free to move
-//      (it steps aside, Zod's DodgeMissile): light tank, medium tank, heavy tank
+//      (it steps aside, baseline DodgeMissile): light tank, medium tank, heavy tank
 //   4  robots: one grunt squad with a box against a grunt, a psycho and a laser squad without
 //   5  a tank push: (a) the CPU's light, medium and heavy tank on an attack-move through three grunt squads of the player with a box each;
 //      (b) the player's three tanks on attack orders against three grunt squads of the CPU with a box each
@@ -57,7 +57,7 @@ namespace GarisKomando.EditorTools
         /// than the tank rows of 3b together.</summary>
         public const double MaxRobotRowGain = 0.15;
         /// <summary>One grenade (every landing point of a throw aimed at it) fells a fresh grunt at most this share of the time, a fresh psycho /
-        /// sniper at most PsychoOneShotCap (Zod 15.1 % / 0 %, the 1.2 grenade 14.0 % / 1.3 %, the shipped step 24.7 % / 7.7 % in tools/step_scan.py).</summary>
+        /// sniper at most PsychoOneShotCap (baseline 15.1 % / 0 %, the 1.2 grenade 14.0 % / 1.3 %, the shipped step 24.7 % / 7.7 % in tools/step_scan.py).</summary>
         public const double GruntOneShotCap = 0.25, PsychoOneShotCap = 0.10;
 
         static string settings, flat;
@@ -249,7 +249,7 @@ namespace GarisKomando.EditorTools
         }
 
         /// <summary>Every landing point of a throw aimed at o's centre (Rng.Next(48) - 24 on both axes, Sim/ZObject.cs ProcessAttackDamage):
-        /// HP by the game's rule (ZWorld.GrenadeHit, ProcessMissileDamage's float ratio). zod = Zod's grenade at the same point.</summary>
+        /// HP by the game's rule (ZWorld.GrenadeHit, ProcessMissileDamage's float ratio). zod = baseline grenade at the same point.</summary>
         static int At(ZObject o, int dx, int dy, int direct, int area, int radius, bool zod)
         {
             if (Math.Abs(dx) > radius || Math.Abs(dy) > radius) return 0;
@@ -284,13 +284,13 @@ namespace GarisKomando.EditorTools
                                 if (o == bodies[0].o) { if (k >= gruntHp) kg++; if (k >= psyHp) kp++; }
                             }
                         belowAll += below;
-                        parts.Add($"{what}: {F(sum / 2304.0)} HP a grenade (Zod's {F(zsum / 2304.0)}), {below} of 2304 landing points below Zod's{(below > 0 ? " (at most " + worst + " HP)" : "")}");
+                        parts.Add($"{what}: {F(sum / 2304.0)} HP a grenade (Classic's {F(zsum / 2304.0)}), {below} of 2304 landing points below Classic's{(below > 0 ? " (at most " + worst + " HP)" : "")}");
                     }
                     kg /= 2304.0; kp /= 2304.0;
                     string line = $"x{step / 100.0:0.00} (direct {d}, area {a}, {r} px): {string.Join("; ", parts)}; one grenade fells a fresh grunt {P(kg)}, a fresh psycho {P(kp)}";
                     if (step == ZWorld.ShippedGrenadeStrongerPct)
                     {
-                        sb.AppendLine(OzV11Kit.Verdict(belowAll == 0, "no landing point of the shipped grenade does less than Zod's grenade: " + line));
+                        sb.AppendLine(OzV11Kit.Verdict(belowAll == 0, "no landing point of the shipped grenade does less than Classic's grenade: " + line));
                         sb.AppendLine(OzV11Kit.Verdict(kg <= GruntOneShotCap && kp <= PsychoOneShotCap, $"not overpowered against robots, one grenade: fells a fresh grunt {P(kg)} (at most {P(GruntOneShotCap)}), a fresh psycho / sniper {P(kp)} (at most {P(PsychoOneShotCap)})"));
                     }
                     else sb.AppendLine("INFO  " + line);
@@ -348,7 +348,7 @@ namespace GarisKomando.EditorTools
             int wantD = ZWorld.GrenadeStronger((zd * ZWorld.GrenadeBoostDamagePct + 50) / 100), wantA = ZWorld.GrenadeStronger((zd * ZWorld.GrenadeAreaDamagePct + 50) / 100);
             int wantR = (zr * ZWorld.GrenadeBoostRadiusPct + 50) / 100;
             sb.AppendLine(OzV11Kit.Verdict(ZWorld.GrenadeStrongerPct == shipped && shipped >= 110 && shipped <= 120 && zd == 1666 && zr == 30 && Math.Abs(s.grenade_attack_speed - 2.254) < 1e-9 && s.grenade_missile_speed == 40 && s.grenades_per_box == 20,
-                $"rules: DV160 = x{shipped / 100.0:0.00} on DV104 (in use x{ZWorld.GrenadeStrongerPct / 100.0:0.00}; 'slightly' = at most x1.20); the settings keep Zod's grenade: {zd} HP, {zr} px, {F(s.grenade_attack_speed, "0.000")} s between throws, {s.grenade_missile_speed} px/s, {s.grenades_per_box} a box"));
+                $"rules: DV160 = x{shipped / 100.0:0.00} on DV104 (in use x{ZWorld.GrenadeStrongerPct / 100.0:0.00}; 'slightly' = at most x1.20); the settings keep Classic's grenade: {zd} HP, {zr} px, {F(s.grenade_attack_speed, "0.000")} s between throws, {s.grenade_missile_speed} px/s, {s.grenades_per_box} a box"));
             Throw on, before, zod;
             bool was = ZWorld.GrenadeBoostDeviation; int keep = ZWorld.GrenadeStrongerPct;
             try
@@ -363,7 +363,7 @@ namespace GarisKomando.EditorTools
             sb.AppendLine(OzV11Kit.Verdict(on.gap > 0 && Math.Abs(on.gap - before.gap) < 1e-9 && Math.Abs(on.flight - before.flight) < 1e-6,
                 $"the throw is unchanged: {F(on.gap, "0.000")} s between throws (1.2: {F(before.gap, "0.000")} s), flight {F(on.flight, "0.00")} s at 100 px (1.2: {F(before.flight, "0.00")} s)"));
             sb.AppendLine(OzV11Kit.Verdict(zod.damage == zd && zod.area == zd && zod.radius == zr,
-                $"DV104 off ('Classic mode', oz_grenade_boost = 0): Zod's grenade, {zod.damage} / {zod.area} HP, {zod.radius} px, at any DV160 step"));
+                $"DV104 off ('Classic mode', oz_grenade_boost = 0): Classic's grenade, {zod.damage} / {zod.area} HP, {zod.radius} px, at any DV160 step"));
             Landings(sb, zd, zr);
         }
 

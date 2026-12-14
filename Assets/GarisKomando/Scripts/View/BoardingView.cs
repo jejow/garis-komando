@@ -16,16 +16,16 @@ namespace GarisKomando
     ///   jeep: step to the side next to DriverSeat and hop in (jump_takeoff -> seated_driver); the driver stays visible.
     ///   cannons: walk behind CannonGunnerSeat and sit (seated_gunner); the gunner stays visible while the gun is crewed.
     ///   APC / crane (imported, no anchors): rear door / side cab derived from the model bounds; the APC takes the whole squad.
-    ///   exits (APC and ejectable cannons, the only Zod ejections) run the same path backwards to the new robot.
-    /// Zod enters and ejects in the same tick and never waits, so nothing here blocks the sim: the boarding robot is a
+    ///   exits (APC and ejectable cannons, the only baseline ejections) run the same path backwards to the new robot.
+    /// Baseline enters and ejects in the same tick and never waits, so nothing here blocks the sim: the boarding robot is a
     /// ghost copy (the real UnitView is hidden by CombatView as before), the ejected robot's real view stays in place (only
     /// its renderers hide) while a ghost climbs out to it, every animation fits a short budget (enter 0.7-1.3 s, about the
-    /// 1.1 s a grunt would need to walk the last 2 m from the footprint edge Zod enters at to the seat) and is squeezed into
+    /// 1.1 s a grunt would need to walk the last 2 m from the footprint edge baseline enters at to the seat) and is squeezed into
     /// <see cref="catchUp"/> as soon as the sim makes the vehicle act (moves, fires) or the new robot moves or fires.
     /// Robots walk round the hull corners instead of through it (up to <see cref="detourTime"/> longer), vault up a flank
     /// (never over the barrel), hop onto a raised turret hatch, keep their chest / shoulder team band and follow ZGame's
     /// game speed (4x bot match, pause).
-    /// Extras from Zod: the tank lid (ZObject.LidOpen) opens the hatch and the commander pops out
+    /// The tank lid (ZObject.LidOpen) opens the hatch and the commander pops out
     /// (only then can a tank be sniped); a sniped driver's body is thrown out (ERobotTurrent).
     /// Reads World.Events in Update (after ZGame ticks, before CombatView clears them in LateUpdate) and poses everything in
     /// LateUpdate after UnitView (order 60), so anchors follow the moving, tilting, recoiling vehicles.
@@ -207,7 +207,7 @@ namespace GarisKomando
         static readonly int AccentLoId = Shader.PropertyToID("_AccentLo"), AccentHiId = Shader.PropertyToID("_AccentHi");
         MaterialPropertyBlock bandBlock;
 
-        /// <summary>Zod time: the sim runs at ZGame.gameSpeed (4x in the bot match) and stops when paused; the crew keeps pace.</summary>
+        /// <summary>Baseline time: the sim runs at ZGame.gameSpeed (4x in the bot match) and stops when paused; the crew keeps pace.</summary>
         float SimRate => !game ? 1f : game.paused ? 0f : Mathf.Max(0.05f, game.gameSpeed);
         readonly List<(ZObject robot, ZObject vehicle)> exitsNow = new List<(ZObject, ZObject)>();
         readonly List<UnitView> dropList = new List<UnitView>();
@@ -303,7 +303,7 @@ namespace GarisKomando
             var r = RigOf(View(vehicleId)); if (r == null) return;
             var robot = game.World.GetAny(robotId);
             StartEnter(r, robotId, robot, 0f);
-            // Zod: an APC takes the whole squad wherever it stands; they are KillAt == 0 like the leader
+            // Baseline: an APC takes the whole squad wherever it stands; they are KillAt == 0 like the leader
             if ((r.obj.Type != "apc" && !r.obj.IsShuttle) || robot == null) return;   // DV118: the shuttle takes the whole squad up its ramp too
             int k = 1;
             foreach (var kv in game.Views)
@@ -1273,7 +1273,7 @@ namespace GarisKomando
             foreach (var g in ghosts) if (g.rig == r && g.enter && !g.demo && !g.done && g.go) { var go = g.go; g.go = null; EndGhost(g, true); Fling(go, from, 2.4f, g.baseScale, reach); }
         }
 
-        /// <summary>Throw a crew body out of the vehicle: a real ragdoll (RobotRagdoll, capped) or the Zod flip arc.</summary>
+        /// <summary>Throw a crew body out of the vehicle: a real ragdoll (RobotRagdoll, capped) or the baseline flip arc.</summary>
         void Fling(GameObject go, Vector3 from, float strength, float baseScale = 1f, float reach = 0f)
         {
             if (!go) return;
@@ -1340,7 +1340,7 @@ namespace GarisKomando
                 if (!v.gameObject.activeInHierarchy) continue;
                 var r = RigOf(v); if (r != null) { r.seenFrame = frame; K386Grow(r); }   // K386: the crew's size follows the hull's exit grow (BoardingView.K386.cs)
             }
-            float sdt = dt * SimRate;                                                                     // ghosts keep Zod's pace (4x bot match, pause)
+            float sdt = dt * SimRate;                                                                     // ghosts keep baseline pace (4x bot match, pause)
             for (int i = 0; i < ghosts.Count; i++) StepGhost(ghosts[i], sdt);
             ghosts.RemoveAll(g => g.done);
             foreach (var g in ghosts)
@@ -1380,7 +1380,7 @@ namespace GarisKomando
                 if (g.delay > 0f) return;
             }
             if (!g.go.activeSelf) { g.go.SetActive(true); g.clipNow = null; }
-            // Zod never waits: once the sim makes things happen, finish now
+            // Baseline never waits: once the sim makes things happen, finish now
             ShuttleGhostStep(g, r);                                                                      // DV118: the shuttle's ramp-foot steps (BoardingView.Shuttle.cs)
             bool act = g.enter ? (r.acted || r.obj.IsMoving || r.obj.ShuttleAirborne || (r.obj.HasLid && r.obj.LidOpen)) : ExitWalkActs(g, g.hurry || (g.live && g.live.Obj != null && g.live.Obj.IsMoving));   // K441 (item 443): an exit walk is never squeezed by its robot's fight (View/BoardingView.ExitWalk.cs)
             float remaining = g.total - g.time;
@@ -1462,7 +1462,7 @@ namespace GarisKomando
             }
             else if (r.lid && showLidCommander)
             {
-                // ui_combat_v1: Zod ZVehicle::ProcessLid (0.2 s steps of game time): the lid opens first (frames
+                // ui_combat_v1: baseline ZVehicle::ProcessLid (0.2 s steps of game time): the lid opens first (frames
                 // 0 -> 2), the robot shows once it is fully open (show_robot); on closing the robot drops at once and the lid follows.
                 // The sim's LidOpen is also the only time a light / medium / heavy tank can be sniped.
                 float ldt = dt * SimRate;
@@ -1490,7 +1490,7 @@ namespace GarisKomando
             }
             bool lidTiming = r.lid && showLidCommander && r.boarding == 0;
             bool wasOpen = r.hatch > 0.05f;
-            float openRate = lidTiming ? 1f / Mathf.Max(0.01f, HatchLidOpenTime(r)) : hatchOpenRate, closeRate = lidTiming ? 1f / Mathf.Max(0.01f, lidCloseTime) : hatchCloseRate;   // vehicle_exit_jump3: an exit's lid is kicked open (HatchKickSec), every other lid at Zod's lidOpenTime
+            float openRate = lidTiming ? 1f / Mathf.Max(0.01f, HatchLidOpenTime(r)) : hatchOpenRate, closeRate = lidTiming ? 1f / Mathf.Max(0.01f, lidCloseTime) : hatchCloseRate;   // vehicle_exit_jump3: an exit's lid is kicked open (HatchKickSec), every other lid at the baseline lidOpenTime
             r.hatch = Mathf.MoveTowards(r.hatch, r.hatchWant ? 1f : 0f, (lidTiming ? dt * SimRate : dt) * (r.hatchWant ? openRate : closeRate));
             if (r.lid && showLidCommander && r.hinge && r.obj.HasLid)
             {
@@ -1552,7 +1552,7 @@ namespace GarisKomando
         /// writes sim state; the deterministic sim is untouched). Extra view guards (e.g. veteran crews stay buttoned up) go here.</summary>
         bool ShowHatchDriver(ZObject v) => v != null && (v.LidOpen || v.CraneGunUp || v.Resting || v.ApcDriverUp) && (!VeteranMarks.ButtonedUp(v) || v.BigTankUpHeld);   // vehicles_nb_v1 NB24: + the crane's driver while he shoots back (DV31); veterancy_v1 DV12: veterans stay inside; DV87: + the APC's lone driver while it fights   // 1.5 DV211 (kit bizon_mammoth_driver_up_r7): a veteran driver of a Mammoth / Bizon is up while it fights like any other (Sim/ZObject.BigTankUp.cs)
 
-        /// <summary>ui_combat_v1 hatch commander (Zod ZVehicle::RenderLid, simulation: the "tank_fire" robot sprite over
+        /// <summary>ui_combat_v1 hatch commander (simulation: the "tank_fire" robot sprite over
         /// and shoulders (commanderCut); he faces and aims at the vehicle's target while engaged (else along the barrel), kicks back
         /// on each of his shots and jolts when the driver is hit.</summary>
         void PlaceCommander(Rig r, float dt)
@@ -1975,7 +1975,7 @@ namespace GarisKomando
             t.localScale = Vector3.one * (s / Mathf.Max(1e-4f, ps));
         }
 
-        /// <summary>A gun placed at run time (Zod: placed with a Grunt driver in the same tick): the
+        /// <summary>A gun placed at run time (baseline: placed with a Grunt driver in the same tick): the
         /// view shows the crew man it instead of popping in: from 2 m behind the gun he walks up and sits (the cannon boarding
         /// path), on a tower he climbs up through the roof. Squeezed into catchUp as soon as the gun fires, like every boarding.</summary>
         void StartMan(Rig r)
@@ -2003,7 +2003,7 @@ namespace GarisKomando
 
         // ------------------------------------------------------------------ preview (no sim involved)
         /// <summary>Plays a full board-then-leave cycle of this robot on this vehicle, visual only (the robot is hidden
-        /// meanwhile and shown again after). For checking anchors in play mode without touching the Zod state.</summary>
+        /// meanwhile and shown again after). For checking anchors in play mode without touching the baseline state.</summary>
         public void Preview(UnitView robot, UnitView vehicle)
         {
             var r = RigOf(vehicle); if (r == null || !robot || robot.Obj == null || robot.Obj.Kind != ZKind.Robot) return;

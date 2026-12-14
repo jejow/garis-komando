@@ -129,8 +129,8 @@ namespace GarisKomando
             yield return WaitFor(() => !A.OnRepairPad(st.Id), 15f);
             double simDone = W.Time;
             int weld = Played(tPad, "bld_repair_weld"), tick = Played(tPad, "bld_repair_tick"), hoist = Played(tPad, "bld_repair_hoist"), work = Played(tPad, "bld_repair_work"), outS = Played(tPad, "repairout") + Played(tPad, "bld_repair_out");
-            Log($"A repaired: {hp0} -> {A.Health}/{A.MaxHealth} in {simDone - simPad:F2} s sim on the pad (Zod: 5.00 s; hits on the pad add time); heal ticks {ZObject.PadTicks}, healed {ZObject.PadHealed}; view: weld sparks {RepairBayView.Sparks}, bursts {RepairBayView.Bursts}, health pulses {RepairBayView.Pulses}; sounds PLAY: weld {weld}, tick {tick}, hoist {hoist}, work {work}, repair out {outS}; A hidden on the pad {aHiddenOnPad}");
-            Check("full health on the pad, about Zod's 5 s", A.Health == A.MaxHealth && simDone - simPad >= 4.9 && simDone - simPad < 9.0);
+            Log($"A repaired: {hp0} -> {A.Health}/{A.MaxHealth} in {simDone - simPad:F2} s sim on the pad (Classic: 5.00 s; hits on the pad add time); heal ticks {ZObject.PadTicks}, healed {ZObject.PadHealed}; view: weld sparks {RepairBayView.Sparks}, bursts {RepairBayView.Bursts}, health pulses {RepairBayView.Pulses}; sounds PLAY: weld {weld}, tick {tick}, hoist {hoist}, work {work}, repair out {outS}; A hidden on the pad {aHiddenOnPad}");
+            Check("full health on the pad, about Classic's 5 s", A.Health == A.MaxHealth && simDone - simPad >= 4.9 && simDone - simPad < 9.0);
             Check("repair effect + sound: weld sparks, crackle, health pulses + ticks, hoist", RepairBayView.Sparks > 10 && RepairBayView.Bursts >= 2 && RepairBayView.Pulses >= 3 && weld >= 3 && tick >= 3 && hoist >= 1);
             Check("A never hidden while on the pad", aSeenOnPad && !aHiddenOnPad);
             Check("no two vehicles in the bay (B kept >= 20 px off A while A was on the pad)", minABWhileAPad >= 20f);

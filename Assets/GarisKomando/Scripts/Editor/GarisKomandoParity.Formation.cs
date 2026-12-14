@@ -17,7 +17,7 @@ namespace GarisKomando.EditorTools
             ZWorld.EndFreezeDeviation = false;
             try
             {
-                bool pc44 = ZWorld.PathV3Deviation; (double vee, double gap, double arrive, double stopped) off;   // pathing_v3: the Zod column without DV44 / DV47
+                bool pc44 = ZWorld.PathV3Deviation; (double vee, double gap, double arrive, double stopped) off;   // pathing_v3: the baseline column without DV44 / DV47
                 try { ZWorld.PathV3Deviation = false; ZWorld.FormationDeviation = false; off = FormationWalk(); } finally { ZWorld.PathV3Deviation = pc44; }
                 ZWorld.FormationDeviation = true; var on = FormationWalk();
                 bool pref = getInt("oz_vformation_sim", 1) == 1 && getInt(ZConst.ClassicRulesKey, 0) == 0;
@@ -27,9 +27,9 @@ namespace GarisKomando.EditorTools
                 return new Deviation
                 {
                     id = "DV24", change = "Squad V formation (leader in front, minions fanned out behind on both sides)",
-                    zod = "no follow offsets: CloneMinionWayPoints gives every minion the leader's identical waypoints, so a squad walks one path (stacked in Zod, single file with the GarisKomando spacing)",
-                    gariskomando = $"while the leader walks a MOVE each minion steers at its slot: row r = (i + 1) / 2 on alternating sides, {ZFormation.RowBack} px back and {ZFormation.SideOut} px out per row, turned with the leader's smoothed heading; squeezed to half width, then single file, where a slot is not free ground in a straight line; bridge / lane keep-clear areas: single file on Zod's path, the V re-opens after; a minion behind its slot hurries at up to {ZFormation.CatchUp}x its speed (Zod runs at 1.8x), in the V it keeps the leader's pace; spacing rules unchanged, the leader untouched",
-                    measured = $"L02 grunt squad, open-ground L (34,11) -> (52,11) -> (52,21): V {on.vee:0} % of walking samples (Zod {off.vee:0} %), closest members {on.gap:0.0} px (Zod {off.gap:0.0}), leader arrives {on.arrive:0.0} s (Zod {off.arrive:0.0} s; DV24 off with DV44 {lead.arrive:0.0} s), minions stopped {on.stopped:0.0} s",
+                    zod = "no follow offsets: CloneMinionWayPoints gives every minion the leader's identical waypoints, so a squad walks one path (stacked in Classic, single file with the GarisKomando spacing)",
+                    gariskomando = $"while the leader walks a MOVE each minion steers at its slot: row r = (i + 1) / 2 on alternating sides, {ZFormation.RowBack} px back and {ZFormation.SideOut} px out per row, turned with the leader's smoothed heading; squeezed to half width, then single file, where a slot is not free ground in a straight line; bridge / lane keep-clear areas: single file on Classic's path, the V re-opens after; a minion behind its slot hurries at up to {ZFormation.CatchUp}x its speed (Classic runs at 1.8x), in the V it keeps the leader's pace; spacing rules unchanged, the leader untouched",
+                    measured = $"L02 grunt squad, open-ground L (34,11) -> (52,11) -> (52,21): V {on.vee:0} % of walking samples (Classic {off.vee:0} %), closest members {on.gap:0.0} px (Classic {off.gap:0.0}), leader arrives {on.arrive:0.0} s (Classic {off.arrive:0.0} s; DV24 off with DV44 {lead.arrive:0.0} s), minions stopped {on.stopped:0.0} s",
                     toggle = $"ZWorld.FormationDeviation (static); PlayerPrefs oz_vformation_sim = {(getInt("oz_vformation_sim", 1) == 1 ? "1 (on, default)" : "0 (off)")}; off in 'Classic mode'",
                     status = !pref ? DevActive + " (off)" : ok ? DevActive : DevCheck,
                 };

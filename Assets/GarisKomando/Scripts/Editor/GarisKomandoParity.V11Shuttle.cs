@@ -30,7 +30,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV118", change = "Level 16: the shuttle beside the red fort is the player's transport for one squad (a new unit), with the option SHUTTLE on / off",
-                zod = "no such unit: Zod's level 16 has a hut there (DV95 put a parked ship in its place, a destructible decoration)",
+                zod = "no such unit: Classic's level 16 has a hut there (DV95 put a parked ship in its place, a destructible decoration)",
                 gariskomando = $"a red vehicle in the ship's place, {ShuttleHpWords}, one pilot who never gets out, no weapon, never snipable; one squad boards it by the APC's passenger rules (DV15), walking round to its back and up its rear ramp (a rule state: the ramp swings down and up in {ZWorld.ShuttleRampOpenSec:0.0#} s, a take-off waits for it to shut; K422: it starts up once the last robot is through the doorway, and an EXIT lets the squad get up while it comes down), " +
                         $"only while it stands on the ground; a move order: {ZWorld.ShuttleClimbSec:0} s climb to {ZWorld.ShuttleCruiseM:0} m, a flight that turns (at most {ZWorld.ShuttleTurnMaxDeg:0} deg/s) and speeds up and slows down smoothly ({ZWorld.ShuttleAccelSec:0.0} s) at the jeep's speed x {ZWorld.ShuttleJeepFactor:0.0}, " +
                         $"{ZWorld.ShuttleDescendSec:0} s landing on a free {ZWorld.ShuttlePadTiles * 2} x {ZWorld.ShuttlePadTiles * 2} m pad (ground or road, no building, rock, hut, tree, water, bridge, flag, crate or unit), " +

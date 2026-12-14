@@ -18,7 +18,7 @@ namespace GarisKomando.EditorTools
     /// game in Play (OzV11Kit.GameSwitches plus the rules View/ZGame.cs turns on at a start), the calm start off.
     /// <para>A, the case reported: a plain click on flag 1, then, while the units are on their way (<see cref="ShiftAfter"/> s later), a
     /// Shift click on flag 2. For a grunt squad, two jeeps, and a mixed group (a grunt squad, a psycho squad, two jeeps, a light tank), the
-    /// rule off (Zod: the cause) and on.</para>
+    /// rule off (baseline: the cause) and on.</para>
     /// <para>B: two Shift clicks from standing (flag 1, flag 2): the same with the rule off and on. C: two plain clicks: the second replaces
     /// the first, the same with the rule off and on.</para>
     /// <para>D: movement-layer moves in front of the order at the Shift click (a step aside; a back-off carrying the player's mark): never

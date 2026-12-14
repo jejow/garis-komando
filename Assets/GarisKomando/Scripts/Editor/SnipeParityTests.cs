@@ -25,11 +25,11 @@ namespace GarisKomando.EditorTools
     public class SnipeParityTests
     {
         bool savedDeviation;
-        [SetUp] public void ZodExact() { savedDeviation = ZWorld.SnipeDeviation; ZWorld.SnipeDeviation = false; savedFortGun = ZWorld.FortGunDeviation; ZWorld.FortGunDeviation = false; savedDuel = ZWorld.DuelDeviation; ZWorld.DuelDeviation = false; }
+        [SetUp] public void ClassicExact() { savedDeviation = ZWorld.SnipeDeviation; ZWorld.SnipeDeviation = false; savedFortGun = ZWorld.FortGunDeviation; ZWorld.FortGunDeviation = false; savedDuel = ZWorld.DuelDeviation; ZWorld.DuelDeviation = false; }
         bool savedFortGun, savedDuel;
         [TearDown] public void RestoreDeviation() { ZWorld.SnipeDeviation = savedDeviation; ZWorld.FortGunDeviation = savedFortGun; ZWorld.DuelDeviation = savedDuel; }
-        bool savedGatlingBuff;                                                                                   // DV170 (Sim/ZGatlingBuff.cs): every table here is Zod's gatling (39 HP a hit, 120 px); a Play session leaves the switch on
-        [SetUp] public void ZodGatling() { savedGatlingBuff = ZWorld.GatlingBuffDeviation; ZWorld.GatlingBuffDeviation = false; }
+        bool savedGatlingBuff;                                                                                   // DV170 (Sim/ZGatlingBuff.cs): every table here is baseline gatling (39 HP a hit, 120 px); a Play session leaves the switch on
+        [SetUp] public void UseStandardGatlingRules() { savedGatlingBuff = ZWorld.GatlingBuffDeviation; ZWorld.GatlingBuffDeviation = false; }
         [TearDown] public void RestoreGatling() { ZWorld.GatlingBuffDeviation = savedGatlingBuff; }
 
         // ------------------------------------------------------------------ fixtures
@@ -124,7 +124,7 @@ namespace GarisKomando.EditorTools
             int n = 2000, open = 0;
             for (int i = 0; i < n; i++) { tank.Disengage(); w.Tick(2.0); tank.Engage(g); if (tank.LidOpen) open++; }
             double p = (double)open / n;
-            Assert.LessOrEqual(Math.Abs(p - 0.8), 0.03, $"lid open on engaging a grunt: {p:P1}, Zod 80 % ");
+            Assert.LessOrEqual(Math.Abs(p - 0.8), 0.03, $"lid open on engaging a grunt: {p:P1}, Classic 80 % ");
             int openTough = 0;
             for (int i = 0; i < 300; i++) { tank.Disengage(); w.Tick(2.0); tank.Engage(tough); if (tank.LidOpen) openTough++; }
             Assert.AreEqual(0, openTough, "a Tough cannot snipe: the lid stays closed");
@@ -152,7 +152,7 @@ namespace GarisKomando.EditorTools
             Assert.AreEqual(0L, driverHits, "no driver hits through a closed lid");
         }
 
-        /// <summary>Zod's SignalLidShouldOpen never cancels a close already scheduled by the last Disengage
+        /// <summary>baseline SignalLidShouldOpen never cancels a close already scheduled by the last Disengage
         /// : after a kill the lid shuts within 1.4 s even if the tank engages the next grunt at once.</summary>
         [Test]
         public void RetargetDoesNotCancelAPendingLidClose()
@@ -172,7 +172,7 @@ namespace GarisKomando.EditorTools
                 if (tank.LidOpen) stillOpen++;
                 w.Events.Clear();
             }
-            Assert.AreEqual(0, stillOpen, $"lid still open after the retarget in {stillOpen}/{trials} trials (Zod: always closed)");
+            Assert.AreEqual(0, stillOpen, $"lid still open after the retarget in {stillOpen}/{trials} trials (Classic: always closed)");
         }
 
         // ------------------------------------------------------------------ 3. the roll
@@ -209,9 +209,9 @@ namespace GarisKomando.EditorTools
             {
                 var (hits, sn) = Rate(attacker, n, target, 10, 60);
                 Assert.Greater(hits, 1000, $"{attacker} hits {target}");
-                double exp = (Math.Floor(chance * 10000 + 1e-9) + 1) / 10000.0;          // Zod rolls <= chance on a 1/10000 grid
+                double exp = (Math.Floor(chance * 10000 + 1e-9) + 1) / 10000.0;          // Baseline rolls <= chance on a 1/10000 grid
                 double m = (double)sn / hits, sd = Math.Sqrt(Math.Max(exp * (1 - exp), 1e-4) / hits);
-                Assert.LessOrEqual(Math.Abs(m - exp), 4 * sd + 1e-4, $"{attacker} -> {target}: driver share {m:F4} over {hits} hits, Zod {exp:F4}");
+                Assert.LessOrEqual(Math.Abs(m - exp), 4 * sd + 1e-4, $"{attacker} -> {target}: driver share {m:F4} over {hits} hits, Classic {exp:F4}");
             }
         }
 
@@ -359,7 +359,7 @@ namespace GarisKomando.EditorTools
         }
 
         [Test]
-        public void DeviationKeepsZodRulesRollsAndLid()
+        public void DeviationKeepsClassicRulesRollsAndLid()
         {
             ZWorld.SnipeDeviation = true;
             CapabilityListsMatchZod();
@@ -373,7 +373,7 @@ namespace GarisKomando.EditorTools
 
         /// <summary>3 grunts keep firing (immortal) at a crewed stationary target that fires back (so the tank lid opens by
         /// base rule): mean time to kill the driver near the DC2 targets, and the hull does not usually die first (it does in
-        /// the ~20 % of fights where Zod's lid roll keeps the commander inside).</summary>
+        /// the ~20 % of fights where the lid roll keeps the commander inside).</summary>
         static List<(int outcome, double t)> Duels(string attacker, int n, string target, int seeds, double cap, bool passive = false, bool mortal = false)
         {
             var r = new List<(int, double)>();
@@ -443,13 +443,13 @@ namespace GarisKomando.EditorTools
         }
 
         [Test]
-        public void ZodExactGruntsStillLoseToTheHull()
+        public void ClassicGruntsStillLoseToTheHull()
         {
             var r = Duels("grunt", 3, "jeep", 10, 120);
             Assert.AreEqual(0, r.Count(x => x.outcome == 0), "Classic mode: 3 grunts never empty a jeep (99 driver hits) before its hull dies");
         }
 
-        /// <summary>DC2 open seats (switch on), counted: the driver share of the hits on a jeep / a gatling is Zod's
+        /// <summary>DC2 open seats (switch on), counted: the driver share of the hits on a jeep / a gatling is baseline
         /// attack_snipe_chance (no pair of ZWorld.OpenSeatPair raises the chance on these two targets).</summary>
         [TestCase("psycho", 3, "jeep", 0.3)]
         [TestCase("psycho", 3, "gatling", 0.3)]
@@ -468,7 +468,7 @@ namespace GarisKomando.EditorTools
         }
 
         /// <summary>DC2 open seats: every pair of ZWorld.OpenSeatPair uses its own driver-hit HP (never below the attacker's
-        /// damage) and its own snipe chance (never below Zod's); with the switch off both are Zod's.</summary>
+        /// damage) and its own snipe chance (never below baseline); with the switch off both are baseline.</summary>
         [Test]
         public void DeviationOpenSeatPairValues()
         {

@@ -304,7 +304,7 @@ namespace GarisKomando
             float tcx = tr.center.x, tcy = tr.center.y;
 
             float x = 0f, top = 0f, sc = cur; int how = 0;
-            // first with the Zod window as one more thing to stay clear of; if no place is left then (a narrow screen at a big
+            // first with the baseline window as one more thing to stay clear of; if no place is left then (a narrow screen at a big
             // interface scale), once more without it: the HUD panels and the portraits come first, the card may lie on that window
             for (int pass = 0; pass < 2 && how == 0; pass++)
             {
@@ -388,7 +388,7 @@ namespace GarisKomando
         {
             float bot = top - h - sh;
             if (top > ch - Edge + 0.0001f || bot < Edge - 0.0001f) return false;
-            // the Zod window is drawn over the menu as well: clear of all of it, not only of what sticks out of the menu
+            // the baseline window is drawn over the menu as well: clear of all of it, not only of what sticks out of the menu
             if (zodOn && x - GapObs < zod.xMax && zod.xMin < x + w + sw + GapObs && bot - GapObs < zod.yMax && zod.yMin < top + GapObs) return false;
             if (top > win.yMax && Hits(x - GapObs, win.yMax, x + w + sw + GapObs, top + GapObs)) return false;
             if (bot < win.yMin && Hits(x - GapObs, bot - GapObs, x + w + sw + GapObs, win.yMin)) return false;

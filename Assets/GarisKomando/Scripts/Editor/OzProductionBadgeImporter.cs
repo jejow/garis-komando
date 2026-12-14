@@ -17,7 +17,7 @@ namespace GarisKomando.EditorTools
     /// carry these settings; this postprocessor keeps them on every reimport.
     /// Menus: GarisKomando / UI / Production Badge / Reimport Art (fix + reimport what is off-rule) and / Art Report (check only; also checks
     /// every texture's pixel size against the layout: u size from OzLayout x tier, and the face-drift check: the md5 of the live card
-    /// art every baked face came from, OzProductionBadgeSources.txt, against the files in Resources/GarisKomando/UI today; a new portrait or
+    /// art every baked face came from, OzProductionBadgeChecksums.txt, against the files in Resources/GarisKomando/UI today; a new portrait or
     /// </summary>
     public class OzProductionBadgeImporter : AssetPostprocessor
     {
@@ -150,12 +150,12 @@ namespace GarisKomando.EditorTools
         }
 
         /// <summary>Face drift: every baked face against the live card art it came from (the production window shows the live file; the
-        /// badge shows the bake). Lines of OzProductionBadgeSources.txt: face | live asset path | md5 at bake | master | md5.</summary>
+        /// badge shows the bake). Lines of OzProductionBadgeChecksums.txt: face | live asset path | md5 at bake.</summary>
         static List<string> Drift(out int faces)
         {
             var list = new List<string>(); faces = 0;
-            var src = Path.Combine(Application.dataPath, "GarisKomando", "Scripts", "Editor", "OzProductionBadgeSources.txt");
-            if (!File.Exists(src)) { list.Add("OzProductionBadgeSources.txt missing: the drift check cannot run (import the whole package)"); return list; }
+            var src = Path.Combine(Application.dataPath, "GarisKomando", "Scripts", "Editor", "OzProductionBadgeChecksums.txt");
+            if (!File.Exists(src)) { list.Add("OzProductionBadgeChecksums.txt missing: the drift check cannot run (import the whole package)"); return list; }
             var projectRoot = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
             using (var md5 = System.Security.Cryptography.MD5.Create())
                 foreach (var line in File.ReadAllLines(src))
@@ -166,7 +166,7 @@ namespace GarisKomando.EditorTools
                     var live = Path.Combine(projectRoot, f[1]);
                     if (!File.Exists(live)) { list.Add(f[0] + ": its card art " + f[1] + " is gone"); continue; }
                     var h = BitConverter.ToString(md5.ComputeHash(File.ReadAllBytes(live))).Replace("-", "").ToLowerInvariant();
-                    if (h != f[2].Trim()) list.Add(f[0] + ": " + f[1] + " changed since the bake (python tools/bake_badge.py, then tools/write_metas.py, then re-import)");
+                    if (h != f[2].Trim()) list.Add(f[0] + ": " + f[1] + " changed since the bake (refresh the badge and reimport)");
                 }
             return list;
         }

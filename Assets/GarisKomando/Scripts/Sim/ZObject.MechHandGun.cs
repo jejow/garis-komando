@@ -3,17 +3,17 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// GarisKomando deviation DV146 "the mech's hand gun" (version 1.2): the machine gun in the mech's right hand fires. The mech is Zod's
-    /// medium tank (type "medium", both of its models); Zod gives it one weapon, the rocket pods (two rockets per shot, View/MechRockets.cs).
+    /// GarisKomando deviation DV146 "the mech's hand gun" (version 1.2): the machine gun in the mech's right hand fires. The mech is the baseline's
+    /// medium tank (type "medium", both of its models); the baseline gives it one weapon, the rocket pods (two rockets per shot, View/MechRockets.cs).
     /// Now, between two rocket shots, the gun in its right hand fires the PSYCHO's machine gun at enemy ROBOTS:
     /// <list type="bullet">
     /// <item>numbers: the Psycho's own row of the rule table (<see cref="ZWorld.HandGunType"/>): its damage (and its rifle-pair value
-    /// against a robot type where the pair rule has one, DV78), its hit chance (Zod's hit roll, DV122's smaller kneeling / lying sniper),
-    /// its cycle and its range (measured from the mech's centre, like every Zod range). No driver sniping, no splash.</item>
+    /// against a robot type where the pair rule has one, DV78), its hit chance (the baseline's hit roll, DV122's smaller kneeling / lying sniper),
+    /// its cycle and its range (measured from the mech's centre, like every the baseline range). No driver sniping, no splash.</item>
     /// <item>when: only while the rockets reload: from <see cref="ZWorld.HandGunAfterRocket"/> s after a rocket shot to
     /// <see cref="ZWorld.HandGunBeforeRocket"/> s before the next one is due (the mech's own cycle), and only while the mech has its
     /// rocket target (the upper body looks at it). Grenade throws are not rocket shots.</item>
-    /// <item>at what: enemy robots only (never vehicles, guns, buildings or map items), in its range, no Zod barrier and a clear line in
+    /// <item>at what: enemy robots only (never vehicles, guns, buildings or map items), in its range, no the baseline barrier and a clear line in
     /// between (DV23), at least <see cref="ZWorld.HandGunMinPx"/> from the gun, and inside the gun's FORWARD ARC: measured at the gun
     /// (the mech's centre + <see cref="ZWorld.HandGunSidePx"/> to the mech's right, square to the line to its rocket target), from the
     /// line gun - rocket target: up to <see cref="ZWorld.HandGunOutDeg"/> outward (the mech's right) and <see cref="ZWorld.HandGunInDeg"/>
@@ -27,7 +27,7 @@ namespace GarisKomando.Sim
     /// </list>
     /// Each shot: <see cref="ZEventType.MechHandGun"/> (objId = the mech, otherId = the robot, x / y = its centre, value = HP removed,
     /// flag = hit, flag2 = killed); a hit books the kill and the squad's help call as every direct hit. Deterministic: sim time and the
-    /// world's Zod rand() stream only (one hit roll per shot, as the Psycho's), no frame time, no view state.
+    /// world's the baseline rand() stream only (one hit roll per shot, as the Psycho's), no frame time, no view state.
     /// Switch: <see cref="ZWorld.MechHandGunDeviation"/> (the game turns it on at every start, off in 'Classic mode'; headless default off).
     /// View: View/MechHandGunView.cs (the arm aims within the arc, the Psycho's tracers, muzzle flash, burst sound, casings).
     /// </summary>
@@ -91,7 +91,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>A robot the hand gun may shoot: an enemy robot, alive, in the Psycho's range from the mech's centre, not too close to the
-        /// gun, inside the forward arc, no Zod barrier, a clear line.</summary>
+        /// gun, inside the forward arc, no the baseline barrier, a clear line.</summary>
         bool HandGunValid(ZObject o, int radius, int lx, int ly)
         {
             if (o == null || o == this || o.Kind != ZKind.Robot || o.Destroyed || o.KillAt >= 0 || o.Owner == Team.Neutral || o.Owner == Owner) return false;
@@ -148,7 +148,7 @@ namespace GarisKomando.Sim
                 if (!HandGunValid(t, radius, lx, ly))
                 {
                     t = null;
-                    if (time >= hgNextScan) { hgNextScan = time + 0.5; t = HandGunNearest(radius, lx, ly); }  // Zod's passive check interval
+                    if (time >= hgNextScan) { hgNextScan = time + 0.5; t = HandGunNearest(radius, lx, ly); }  // the baseline's passive check interval
                 }
             }
             hgTarget = t;
@@ -156,7 +156,7 @@ namespace GarisKomando.Sim
             if (!HandGunAimed(time, t, lx, ly)) return;                                                       // no shot before the arm is on it (ZObject.MechHandGunAim.cs)
             hgNextShot = time + cycle; HandGunLastShot = time;
             HandGunShots++; if (ZWorld.HandGunShotsFired < int.MaxValue) ZWorld.HandGunShotsFired++;
-            if (CoverMiss(t, World.Rng.Roll(), ZWorld.HitChanceOf(ZWorld.HandGunType, u)))                  // Zod's hit roll, DV122
+            if (CoverMiss(t, World.Rng.Roll(), ZWorld.HitChanceOf(ZWorld.HandGunType, u)))                  // the baseline's hit roll, DV122
             {
                 World.Emit(ZEventType.MechHandGun, this, t, t.CenterX, t.CenterY, 0, 0, false, false);
                 return;
@@ -175,7 +175,7 @@ namespace GarisKomando.Sim
     {
         /// <summary>DV146 the mech's hand gun (ZObject.MechHandGun.cs). The game turns it on at every start (off in 'Classic mode'); headless default off.</summary>
         public static bool MechHandGunDeviation = false;
-        /// <summary>DV146: the unit type that carries it (the mech = Zod's medium tank) and the robot type whose row of the rule table it fires.</summary>
+        /// <summary>DV146: the unit type that carries it (the mech = the baseline's medium tank) and the robot type whose row of the rule table it fires.</summary>
         public const string HandGunCarrier = "medium", HandGunType = "psycho";
         /// <summary>DV146: seconds after a rocket shot before the hand gun may fire (the twin rocket leaves the right pod 0.15 to 0.25 s after
         /// the first, the upper body's kick settles) and seconds before the next rocket shot is due when it stops.</summary>
@@ -189,7 +189,7 @@ namespace GarisKomando.Sim
         /// <summary>DV146 statistics (checks, all worlds): hand-gun shots fired.</summary>
         public static int HandGunShotsFired;
 
-        /// <summary>DV146: the rule off for a block of code (the parity report's Zod rows and other probes; a Play session leaves the switch on).</summary>
+        /// <summary>DV146: the rule off for a block of code (the parity report's the baseline rows and other probes; a Play session leaves the switch on).</summary>
         public static IDisposable HandGunOff() => new HandGunOffHold();
         sealed class HandGunOffHold : IDisposable
         {

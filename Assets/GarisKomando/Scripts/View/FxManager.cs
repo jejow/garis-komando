@@ -51,7 +51,7 @@ namespace GarisKomando
             var lib = Resources.Load<GameObject>("GarisKomando/FX/combat_fx");
             var shader = Shader.Find("GarisKomando/FxLit");
             if (!lib || !shader) { Debug.LogError("FxManager: combat_fx library or GarisKomando/FxLit shader missing"); enabled = false; return; }
-            // kind -> (mesh, capacity), M12 definitions (capacities raised for Zod's 10 shots/s guns)
+            // kind -> (mesh, capacity), M12 definitions (capacities raised for baseline 10 shots/s guns)
             var defs = new (string kind, string mesh, int cap)[]
             {
                 ("fire", "FX_Fireball", 192), ("flamepuff", "FX_Smoke", 320), ("core", "FX_Core", 64), ("smoke", "FX_Smoke", 480), ("dark", "FX_DarkSmoke", 240),

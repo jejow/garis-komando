@@ -31,7 +31,7 @@ namespace GarisKomando
     {
         static readonly FilmSubject GunSubject = new FilmSubject
         {
-            Type = OzGun.Type, Label = "gun", Prefix = "gn2", ProofDir = "work/staging/v1_2_20261022/v2_units/gun/proof", BuildMenu = "menu GarisKomando/Gun v2/1",
+            Type = OzGun.Type, Label = "gun", Prefix = "gn2", ProofDir = "Captures/Review/v1_2_20261022/v2_units/gun/proof", BuildMenu = "menu GarisKomando/Gun v2/1",
             Yaw = "CannonTurretYaw", Approach = "CannonGunnerSeat", ShotKey = "gunshot", Tracks = new string[0],
             PrefabV2 = () => OzGun.Models.PrefabV2, Version = () => OzGun.Version, Pin = (o, v) => OzGun.Models.Pin(o, v),
         };

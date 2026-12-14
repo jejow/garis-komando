@@ -30,7 +30,7 @@ namespace GarisKomando.EditorTools
         const string M = "GarisKomando/1.5/Big Tanks/";
         public const string Models = "Assets/GarisKomando/Models/BigTanks/", Folder = "Assets/GarisKomando/Resources/GarisKomando/BigTanks", Mats = "Assets/GarisKomando/Materials/Units/",
                             Template = "Assets/GarisKomando/Prefabs/Z_light.prefab", MediumMats = "Assets/GarisKomando/Materials/Units/mtank_v2_";
-        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/kits/new_tanks/unity_proof"));
+        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_5/kits/new_tanks/unity_proof"));
         static readonly (string type, string Name, OzUnitModels models, float size)[] Tanks =
         {
             (ZBigTanks.Mammoth, "Mammoth", OzBigTanks.MammothModels, 1.2f),

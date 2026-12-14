@@ -6,15 +6,15 @@ using UnityEngine.InputSystem;
 namespace GarisKomando
 {
     /// <summary>
-    /// Rally points, Z / Zod style. The Sim already has them (ZObject.RallyPoints, ZWorld.SetRallyPoints, appended to every
+    /// Rally points, Z / baseline style. The Sim already has them (ZObject.RallyPoints, ZWorld.SetRallyPoints, appended to every
     /// new unit after its force-move out of the door, kept on capture); this is the player side:
     /// - left-click your own fort / robot factory / vehicle factory (a click that selects no unit)
-    ///   selects it (Zod opens its production window; the HUD's window can call Select / Deselect instead);
+    ///   selects it (baseline opens its production window; the HUD's window can call Select / Deselect instead);
     /// - with that building selected and NO units selected, right-button release on the map sets its rally point
     ///   (MOVE, attack-move, player given); Shift + right-clicks chain several and are sent when Shift
     ///   is released; a new plain right-click replaces the list;
     /// - a click elsewhere, Esc, or losing / destroying the building deselects it.
-    /// Drawn: corner brackets around the selected building, Zod's rally line (creation point -> exit -> each rally point,
+    /// Drawn: corner brackets around the selected building, baseline rally line (creation point -> exit -> each rally point,
     /// simulation) as marching dots, a team flag planted on the last rally point (a small post on the others),
     /// and optionally the flags of every own factory. Execution order 10: runs after PlayerInput's Update.
     /// Stand-alone fallback: it needs no HUD, and it stands by automatically while the UI track's GarisKomandoRallyPoints (HUD
@@ -35,7 +35,7 @@ namespace GarisKomando
         public float dotSpacing = 1.1f;
 
         public ZObject Selected { get; private set; }
-        /// <summary>Shift-chained points not sent yet (Zod's building dev waypoint list).</summary>
+        /// <summary>Shift-chained points not sent yet (baseline building dev waypoint list).</summary>
         public readonly List<ZWaypoint> Pending = new List<ZWaypoint>();
 
         Vector2 pressPos; bool pressed, rightArmed;
@@ -54,7 +54,7 @@ namespace GarisKomando
             if (!input) input = GetComponent<PlayerInput>(); if (!input) input = FindFirstObjectByType<PlayerInput>();
             if (!game) game = input && input.game ? input.game : ZGame.I;
             var overlay = FactoryMeshes.FindShader("GarisKomando/Overlay", "Sprites/Default");
-            dotMat = Overlay(overlay, dotColor, 4);                                      // Zod draws rally dots under the objects
+            dotMat = Overlay(overlay, dotColor, 4);                                      // Baseline draws rally dots under the objects
             pendingMat = Overlay(overlay, new Color(dotColor.r, dotColor.g, dotColor.b, 0.45f), 4);
             selMat = Overlay(overlay, new Color(0.55f, 1f, 0.55f, 0.95f), 8);            // SelectionOverlay's green, always on top
             pulseMat = Overlay(overlay, new Color(1f, 0.95f, 0.4f, 1f), 8);              // the order marker's yellow
@@ -110,7 +110,7 @@ namespace GarisKomando
             o != null && o.Kind == ZKind.Building && o.IsProducer && !o.Destroyed && game != null && o.Owner == game.player && game.World.Get(o.Id) == o;
 
         // ------------------------------------------------------------------ selection API (HUD production window, factory list)
-        /// <summary>Zod ObjectMakeGuiWindow: own building only; clears the unsent rally points.</summary>
+        /// <summary>Baseline ObjectMakeGuiWindow: own building only; clears the unsent rally points.</summary>
         public bool Select(ZObject b)
         {
             if (!IsOwnProducer(b)) return false;
@@ -171,7 +171,7 @@ namespace GarisKomando
             if (Selected != null && input.Selection.Count == 0 && InView(mp) && game.GroundPoint(Cam.ScreenPointToRay(mp), out var gp))
             {
                 var px = ZGame.WorldToPx(gp);
-                // Zod's MapCoordsOfMouseWithHud can only return points on the map (the view never scrolls past it); the 3D
+                // baseline MapCoordsOfMouseWithHud can only return points on the map (the view never scrolls past it); the 3D
                 // terrain extends beyond the base grid, so clamp like the HUD's rally tool does (never an off-map MOVE)
                 var map = game.World.Map;
                 int x = Mathf.Clamp(px.x, 0, map.WidthPix - 1), y = Mathf.Clamp(px.y, 0, map.HeightPix - 1);
@@ -263,7 +263,7 @@ namespace GarisKomando
             }
         }
 
-        /// <summary>Four corner brackets on the ground around the building's Zod footprint.</summary>
+        /// <summary>Four corner brackets on the ground around the building's baseline footprint.</summary>
         void DrawBrackets(ZObject b, float t)
         {
             var a = ZGame.PxToWorld(b.LocX, b.LocY); var c = ZGame.PxToWorld(b.LocX + b.WidthPix, b.LocY + b.HeightPix);

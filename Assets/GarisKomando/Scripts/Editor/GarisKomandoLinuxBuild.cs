@@ -24,7 +24,7 @@ namespace GarisKomando.EditorTools
     ///  * output: release\GarisKomando_&lt;tag&gt;_linux_EXPERIMENTAL\GarisKomando.x86_64 (+ GarisKomando_Data, UnityPlayer.so), and NEXT to that folder
     ///    the build record GarisKomando_&lt;tag&gt;_linux_EXPERIMENTAL_BUILD_INFO.txt. The header of the built program is read back: it must
     ///    be a 64-bit x86-64 ELF file, else the build counts as not usable;
-    ///  * 1.3 item 31 (GitHub issue 2): the graphics list Vulkan first, OpenGL Core second, for this build only (restored afterwards).
+    ///  * 1.3 item 31: the graphics list Vulkan first, OpenGL Core second, for this build only (restored afterwards).
     ///    With the engine's automatic list the 1.2 Linux player ran on OpenGL Core (the player's log) although HOW_TO_START_ON_LINUX
     ///    says it uses Vulkan; a PC without Vulkan still falls back to OpenGL Core by itself. The menu flybys: the H.264 .mp4 stay out
     ///    of this build and the VP8 copies go in (Editor/OzMenuVideoBuildFilter.cs); the build record counts them;

@@ -27,8 +27,8 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV115", change = "The CPU builds a mix of units: heavy tanks and missile launchers later in a game, Tough / Psycho / Sniper squads in turn",
                 zod = "the bot builds the first of medium, light, jeep, pyro, tough, sniper, tough, psycho its producer can make: Medium tanks and Pyros for ever where it can make them, never a heavy tank or a missile launcher",
-                gariskomando = $"after Zod's pick and the Lasers of DV71 (which win), before the Electrobot claim (DV46): from {ZBot.HEAVY_FROM / 60:0}:00 on the game clock, of every {ZBot.HEAVY_EVERY} vehicles a producer starts " +
-                        "the first is a heavy tank or a mobile missile launcher, in turn (heavy first; only the one it can make; Zod's pick where it can make neither; a vehicle in the making at 8:00 is finished first); " +
+                gariskomando = $"after Classic's pick and the Lasers of DV71 (which win), before the Electrobot claim (DV46): from {ZBot.HEAVY_FROM / 60:0}:00 on the game clock, of every {ZBot.HEAVY_EVERY} vehicles a producer starts " +
+                        "the first is a heavy tank or a mobile missile launcher, in turn (heavy first; only the one it can make; Classic's pick where it can make neither; a vehicle in the making at 8:00 is finished first); " +
                         $"from the start, every {ZBot.MIX_EVERY}nd robot squad a producer turns out (its Lasers and Electrobots not counted) is the next of {string.Join(", ", ZBot.MixRotation)} it can make; " +
                         "two counters per building (vehicles started from 8:00, robot squads), no random draw, the same STOP_BUILDING + START_BUILDING commands; Normal and Easy; no level named",
                 measured = measured,

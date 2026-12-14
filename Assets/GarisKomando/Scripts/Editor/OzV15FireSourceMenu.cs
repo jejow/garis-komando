@@ -6,7 +6,7 @@ namespace GarisKomando.EditorTools
     /// (check_&lt;date_time&gt;). The switch is for the side-by-side frames (off = every fire where the test exe makes it).</summary>
     public static class OzV15FireSourceMenu
     {
-        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_5/kits/fire_no_source_n33/proof"));
+        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_5/kits/fire_no_source_n33/proof"));
 
         [UnityEditor.MenuItem("Garis Komando/1.5/Checks/Fire Has A Source")]
         static void Run()

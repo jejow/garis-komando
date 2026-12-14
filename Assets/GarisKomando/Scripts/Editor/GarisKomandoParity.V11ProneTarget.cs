@@ -207,7 +207,7 @@ namespace GarisKomando.EditorTools
                     double n = on[0].shots;
                     bool p = Math.Abs(on[2].hits - n * ZWorld.ProneHitPct / 100.0) <= 3 * Math.Sqrt(n * 0.6 * 0.4) + 1, k = Math.Abs(on[1].hits - n * ZWorld.KneelHitPct / 100.0) <= 3 * Math.Sqrt(n * 0.82 * 0.18) + 1;
                     zapOk &= on[0].hits == on[0].shots && p && k && on[2].zapMissGround == on[2].zapMisses && on[1].zapMissGround == on[1].zapMisses && off[2].hits == off[2].shots;
-                    lines.Add($"   {wp.label}: standing {on[0].hits} of {on[0].shots} hit (Zod: always); lying {on[2].hits} (expected {n * 0.6:0}, sd {PtSd(n, 0.6)}), {on[2].zapMisses} misses into the ground beside him ({on[2].zapMissGround} drawn off his body); kneeling {on[1].hits} (expected {n * 0.82:0})");
+                    lines.Add($"   {wp.label}: standing {on[0].hits} of {on[0].shots} hit (Classic: always); lying {on[2].hits} (expected {n * 0.6:0}, sd {PtSd(n, 0.6)}), {on[2].zapMisses} misses into the ground beside him ({on[2].zapMissGround} drawn off his body); kneeling {on[1].hits} (expected {n * 0.82:0})");
                 }
                 else if (wp.kind == "shell")
                 {   // only a shell that would reach him can skim over him (one that falls short lands where it lands); each shell paired with the rule off
@@ -249,7 +249,7 @@ namespace GarisKomando.EditorTools
             V(onStandSame, "R2 rule ON: a STANDING sniper is hit exactly as before by every weapon (same rolls, same hits, same HP)");
             V(gunsOk, $"R3 direct fire (rifles, sniper rifle, machine guns, laser, jeep, APC, gatling): lying {ZWorld.ProneHitPct} % and kneeling {ZWorld.KneelHitPct} % of the standing hits, each within 3 standard deviations");
             V(flameSame, "R4 the pyro's flame is unchanged (it rolls along the ground: the same hits at every stance)");
-            V(zapOk, $"R5 the Electrobot's zap: always hits a standing sniper (Zod); a lying / kneeling one {ZWorld.ProneHitPct} % / {ZWorld.KneelHitPct} % (3 sd); every miss strikes the ground beside him; rule off: always");
+            V(zapOk, $"R5 the Electrobot's zap: always hits a standing sniper (Classic); a lying / kneeling one {ZWorld.ProneHitPct} % / {ZWorld.KneelHitPct} % (3 sd); every miss strikes the ground beside him; rule off: always");
             V(shellsOk, $"R6 flat shells (tanks, the gun): a shell that falls short of him lands where it lands; of those that would reach him {100 - ZWorld.ProneHitPct} % skim over a lying sniper, {100 - ZWorld.KneelHitPct} % over a kneeling one (3 sd), each burst then farther from him, never nearer (every shell paired with the rule off); HP per shell lying under x0.75, kneeling under x0.90 of standing; rule off: none");
             V(blastsOk && blOk, $"R7 blasts (rocket, howitzer, missile cannon, missile launcher, thrown grenade, fort gun, crate): lying {ZWorld.ProneBlastPct} %, kneeling {ZWorld.KneelBlastPct} % of a standing sniper's HP, on the same spots; rule off: the same as standing");
             V(again, "R8 the same cases twice give the same rolls, hits and HP (deterministic)");
@@ -537,7 +537,7 @@ namespace GarisKomando.EditorTools
                         $"guns hit a kneeling / lying sniper with {ZWorld.KneelHitPct} % / {ZWorld.ProneHitPct} % of their hit chance (not the pyro's flame), the Electrobot's zap lands on him as often (else into the ground beside him), so does a flat tank / gun shell that would reach him (else it skims {ZWorld.ShellOverPx} px further on, behind him; one that falls short is not moved), " +
                         $"blasts take {ZWorld.KneelBlastPct} % / {ZWorld.ProneBlastPct} % of their HP; headshots stay 15 % of the hits. The view draws the rules' stance (View/BS01Stance.Rules.cs, View/SniperCoverView.cs)",
                 measured = measured,
-                toggle = "ZWorld.ProneTargetDeviation: View/ZGame.cs sets it at every start (off in 'Classic mode'); off in headless worlds, in the Zod rows and in the version 1.1 counted checks unless they set it",
+                toggle = "ZWorld.ProneTargetDeviation: View/ZGame.cs sets it at every start (off in 'Classic mode'); off in headless worlds, in the Classic rows and in the version 1.1 counted checks unless they set it",
                 status = pass ? DevActive : DevCheck,
             };
         }

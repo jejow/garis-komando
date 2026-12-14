@@ -7,7 +7,7 @@ namespace GarisKomando
     /// <summary>
     /// One per unit view, added by UnitView.Bind.
     ///
-    /// Zod has no turn-before-fire delay: the server fires on its cooldown only (never reads a
+    /// Baseline has no turn-before-fire delay: the server fires on its cooldown only (never reads a
     /// direction) and the client SNAPS the turret / robot direction to the target (SetAttackObject,
     /// simulation + 246-258). So the sim stays 1:1
     /// and the view does the work:
@@ -25,7 +25,7 @@ namespace GarisKomando
     ///    elevation, 3 iterations) and WeaponHold (order 80) lays the rifle / bazooka exactly along TryAimDirection (yaw +
     ///    pitch, ballistic for rockets); without WeaponHold the solve points the weapon muzzle itself; moving robots that
     ///    are shooting walk forward with a torso twist, or strafe / back-pedal when the target is behind (Locomotion);
-    ///  * idle turrets step around like Zod's (45 deg per second, APC 0.2 s: simulation).
+    ///  * idle turrets step around like baseline (45 deg per second, APC 0.2 s: simulation).
     /// Runs in LateUpdate after UnitView (60) placed the unit and after the Animator wrote the pose.
     /// </summary>
     [DefaultExecutionOrder(62)]
@@ -33,7 +33,7 @@ namespace GarisKomando
     {
         /// <summary></summary>
         public static int MlrsAxisFixed;
-        /// <summary>Zod's idle turret scan (45 deg steps). Off = idle turrets face the hull front.</summary>
+        /// <summary>Idle turret scan (45 deg steps). Off = idle turrets face the hull front.</summary>
         public static bool IdleScan = true;
         /// <summary>True while a held shot is replayed through CombatView (so it is not held twice).</summary>
         public static bool Replaying { get; private set; }
@@ -320,7 +320,7 @@ namespace GarisKomando
                 var m = muzzles[slot];
                 foreach (var r in m.rocketR) if (r) r.enabled = false;
                 if (m.slideAt >= 0f && m.rocket) { m.rocket.localPosition = m.rocketRest; m.slideAt = -1f; }   // mlrs_heavy_v1: fired mid slide-in
-                m.reloadAt = Time.time + (wtype == "missile_launcher" ? MlrsSalvo.ReloadAfter / Speed : 3.5f);   // mlrs_heavy_v1: tube by tube, back before Zod's next salvo (4.454 s)
+                m.reloadAt = Time.time + (wtype == "missile_launcher" ? MlrsSalvo.ReloadAfter / Speed : 3.5f);   // mlrs_heavy_v1: tube by tube, back before baseline next salvo (4.454 s)
                 MlrsTubeNote(m);                                                                         // k87b, item 148: this tube's rocket leaves this tube's mouth along it (View/GarisKomandoFxPlayer.TubeExit.cs)
             }
         }
@@ -646,7 +646,7 @@ namespace GarisKomando
         static float Elev(Vector3 v, Vector3 up) => 90f - Vector3.Angle(up, v);
 
         /// <summary>Aim error of a gun: the bearing always counts; the elevation only where the gun can pitch and the wanted
-        /// elevation is inside its limits (a barrel at its stop still fires, like Zod).</summary>
+        /// elevation is inside its limits (a barrel at its stop still fires, like the baseline).</summary>
         float GunError(Muzzle m, Vector3 desired)
         {
             var f = MuzzleDir(m);
@@ -782,7 +782,7 @@ namespace GarisKomando
             if (kick > 0.01f && pitchJ != null) Pose(ya, pa, kick);                                    // the muzzle climbs, then settles
         }
 
-        /// <summary>Zod idle turret: one 45 deg step per second (APC 0.2 s) while crewed and standing; driving = hull front;
+        /// <summary>Baseline idle turret: one 45 deg step per second (APC 0.2 s) while crewed and standing; driving = hull front;
         /// empty (neutral) = still.</summary>
         float IdleYaw(float current)
         {

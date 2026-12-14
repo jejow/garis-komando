@@ -20,7 +20,7 @@ namespace GarisKomando.EditorTools
                 id = "DV168", change = "The run into the enemy fort from near its gate: a player's robot standing near an enemy fort's gate without an order of the player runs in by itself",
                 zod = "a fort falls only to an ENTER_FORT order; a robot left standing in front of the enemy gate stands there",
                 gariskomando = $"Every {ZWorld.FortAutoRushEveryTicks} ticks, a squad leader of a team with no CPU (it can move, not stunned, not on patrol or HOLD POSITION, not a roof defender) with no "
-                        + $"order of the player in its list, standing within {ZWorld.FortAutoRushPx} px (4 tiles) of a living enemy fort's gate exit point, with Zod's straight robot walk free "
+                        + $"order of the player in its list, standing within {ZWorld.FortAutoRushPx} px (4 tiles) of a living enemy fort's gate exit point, with Classic's straight robot walk free "
                         + "from it to that point and on through the gate, and the gate clear (no living enemy robot, vehicle or ground gun within "
                         + $"{ZWorld.FortAutoRushClearPx} px of that point; the roof defender, the tower guns, units inside a building and a crane at work do not count), "
                         + "gets the player's own gate order (ENTER_FORT through SEND_WAYPOINTS); DV34 / DV102 run it in, the fort falls as "

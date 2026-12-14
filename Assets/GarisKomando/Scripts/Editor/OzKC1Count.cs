@@ -257,7 +257,7 @@ namespace GarisKomando.EditorTools
 
         // ================================================================== C9: round the rock, or blast it (DV103)
         /// <summary>Points on the level with a destroyable rock between them for a unit that carries explosives: drawn with a fixed seed
-        /// among open tiles 6 to 24 tiles apart; a pair counts when the way through crosses a rock (Zod would blast it).</summary>
+        /// among open tiles 6 to 24 tiles apart; a pair counts when the way through crosses a rock (baseline would blast it).</summary>
         public static List<(int sx, int sy, int ex, int ey, double through, double round)> RockCases(string level, bool robot, int want, int seed)
         {
             var list = new List<(int, int, int, int, double, double)>();
@@ -329,7 +329,7 @@ namespace GarisKomando.EditorTools
         {
             var sb = new StringBuilder();
             var inv = CultureInfo.InvariantCulture;
-            sb.AppendLine("C9 rocks: pairs of open points 6 to 24 tiles apart with a destroyable rock on the way a unit with explosives plans (Zod would blast it); up to " + casesPerLevel + " pairs per level and kind.");
+            sb.AppendLine("C9 rocks: pairs of open points 6 to 24 tiles apart with a destroyable rock on the way a unit with explosives plans (Classic would blast it); up to " + casesPerLevel + " pairs per level and kind.");
             sb.AppendLine("the rule: the way round is taken when it is at most " + ZPathing.RockRatio.ToString(inv) + " times as long AND at most " + ZPathing.RockExtra.ToString(inv) + " px (" + (ZPathing.RockExtra / 16).ToString("0.#", inv) + " tiles) longer");
             foreach (var type in types.Split(','))
             {

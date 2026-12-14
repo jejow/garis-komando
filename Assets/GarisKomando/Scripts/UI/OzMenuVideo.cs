@@ -5,7 +5,7 @@
 //    on that PC opens the light copies at once. A PC that keeps up never changes: today's 2560x1440 60 fps.
 //  * FULL / LIGHT: the same choice by hand (oz_menu_video 1 / 2). There is no Options row in 1.3 (SOLUTION.md section 3); Name / Step
 //  * The still-picture fallback (no clip, or a VideoPlayer error) is untouched (UI/OzLevelPreview.cs).
-//  * 1.3 item 31 (GitHub issue 2, Linux): the Linux player has no H.264 decoder, so every 1.2 flyby failed there and the menu showed
+//  * 1.3 item 31 (Linux): the Linux player has no H.264 decoder, so every 1.2 flyby failed there and the menu showed
 //    the still. Linux now opens its own copies <name>_vp8 (VP8 .webm, 1920x1080, 30 fps: item 23's light frames; Vorbis sound). The
 //    AUTO probe does not run there (one size only). Windows and Mac never open them (and their builds leave them out:
 //    fails on purpose: the still path's counted check).
@@ -22,7 +22,7 @@ namespace GarisKomando
         /// <summary>The light twin's name: &lt;full clip name&gt; + this.</summary>
         public const string Suffix = "_1080p30";
 
-        // ------------------------------------------------------------------ 1.3 item 31: the Linux copies (GitHub issue 2)
+        // ------------------------------------------------------------------ 1.3 item 31: the Linux copies
         /// <summary>The Linux twin's name: &lt;full clip name&gt; + this (VP8 .webm, 1920x1080, 30 fps, Vorbis sound; item 23's light frames).
         /// Unity's manual (video file compatibility): the format for Linux is a .webm container with VP8 video and Vorbis sound.</summary>
         public const string LinuxSuffix = "_vp8";

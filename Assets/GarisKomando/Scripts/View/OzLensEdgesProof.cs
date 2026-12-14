@@ -41,7 +41,7 @@ namespace GarisKomando
             var d = new System.IO.DirectoryInfo(Application.dataPath);
             for (int i = 0; i < 8 && d != null; i++, d = d.Parent)
             {
-                var staging = System.IO.Path.Combine(d.FullName, "work", "staging");
+                var staging = System.IO.Path.Combine(d.FullName, "Captures", "Review");
                 if (!System.IO.Directory.Exists(staging)) continue;
                 foreach (var stage in System.IO.Directory.GetDirectories(staging))
                 {

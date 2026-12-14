@@ -14,7 +14,7 @@ namespace GarisKomando
     /// beside the side rails), in the Unit editor (a level: flat ground only, no heroes / EvilZod). Kinds: grunt, tough, sniper, pyro, psycho, laser,
     /// electrobot (9 each), the heroes Alan and Brad (10), EvilZod (2). Deaths: shot x2 (the pop: round 10's pieces), headshot (ragdoll + the loose head),
     /// headshot with every ragdoll taken (the death clip + the loose head), a death clip (a bullet kill with every ragdoll taken: death_back / death_side),
-    /// blown up (ragdoll / Zod's flight), blown up with every ragdoll taken (Zod's flight, the landing, death_back), burnt (the melt), run over (the
+    /// blown up (ragdoll / baseline flight), blown up with every ragdoll taken (baseline flight, the landing, death_back), burnt (the melt), run over (the
     /// pancake). "Every ragdoll taken" = RobotRagdoll.CheckFull for that one kill (what MaxActive falling bodies do in a battle).
     /// EVERY piece and body is followed every 0.1 s for 8 s: the pop pieces, the loose heads, the pancakes, EvilZod's pieces and the body while drawn.
     /// Measure: its lowest DRAWN point over the ground under it (skins baked as drawn now, every vertex; rigid meshes by OzDrawnPoints: their own

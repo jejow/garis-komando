@@ -33,7 +33,7 @@ namespace GarisKomando
     public static class OzV14FogHoverLeakCount
     {
         const string Tag = "[Garis Komando V1.4 fog hover leak]";
-        static readonly string KitDir = Path.Combine(GarisKomando.EditorTools.GarisKomandoPaths.RepoRoot, "work", "staging", "v1_4", "kits", "fog_hover_leak", "proof", "play");   // repo-relative (public source: no machine paths)
+        static readonly string KitDir = Path.Combine(GarisKomando.EditorTools.GarisKomandoPaths.ReviewRoot, "v1_4", "kits", "fog_hover_leak", "proof", "play");   // repo-relative (public source: no machine paths)
         const float ProbeHeight = 70f;                                                   // the normal RTS height (m) the probes look from
         static int pass, fail; static StringBuilder sb;
         static void Check(bool ok, string what) { if (ok) pass++; else fail++; sb.Append(ok ? "PASS  " : "FAIL  ").AppendLine(what); }

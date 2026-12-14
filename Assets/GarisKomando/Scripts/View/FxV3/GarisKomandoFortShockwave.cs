@@ -5,7 +5,7 @@ using UnityEngine.Rendering;
 namespace GarisKomando
 {
     /// <summary>
-    /// View only: the sim is untouched (Zod's
+    /// View only: the sim is untouched (baseline
     /// fort death deals no extra damage; GarisKomandoEnding's held deaths already die as this same front passes them).
     /// <list type="bullet">
     /// <item><b>Timing</b>: the front radius is <see cref="RadiusAt"/> = the inverse of GarisKomandoEnding.Delay (4 -> 95 m in 1.8 s,

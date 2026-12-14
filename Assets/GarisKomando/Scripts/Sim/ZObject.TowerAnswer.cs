@@ -10,29 +10,29 @@ namespace GarisKomando.Sim
     /// <item>the "recently failed to reach" memory (ZObject.Pathing.cs PathUnreachable; ZPathing.PrepareStartPath and ZStuckGuard write it
     /// whenever a chase or a stuck unit had the gun as its goal) took the gun off the attack-move's list (ZObject.CheckAttackTo) and off the
     /// squad help call's list (ZWorld.HelpCall, DV53) for 6 s at a time, even while the unit could hit it from where it stood: it walked on;</item>
-    /// <item>the automatic chases (idle agro, the help call) are Zod's AGRO waypoint, a straight drive at the target's centre (ProcessAgroWP:
+    /// <item>the automatic chases (idle agro, the help call) are the baseline's AGRO waypoint, a straight drive at the target's centre (ProcessAgroWP:
     /// SetTarget(t.CenterX, t.CenterY)), here a point inside the fort: the unit drives at the fort wall and, out of range, never fires;</item>
     /// <item>an ATTACK on the gun whose planner finds no spot with a clear shot ends at once (ProcessAttackWP, DV23 LosPlanAttack) and was
     /// asked again on the next half-second check.</item>
     /// </list>
     /// <para>DV153, fort tower guns only (<see cref="IsTowerGun"/>): (1) a tower gun the unit can hit from where it stands (its attack range,
-    /// Zod's barrier rule and DV23's line: WithinAttackRadius) is never dropped for the "unreachable" memory; (2) an automatic chase of a tower
-    /// gun that is not in reach yet is an ATTACK waypoint (Zod's planner with DV28 / DV23: the nearest spot in range with a clear shot), not an
+    /// the baseline's barrier rule and DV23's line: WithinAttackRadius) is never dropped for the "unreachable" memory; (2) an automatic chase of a tower
+    /// gun that is not in reach yet is an ATTACK waypoint (the baseline's planner with DV28 / DV23: the nearest spot in range with a clear shot), not an
     /// AGRO; (3) an attack on a tower gun with no spot to shoot from anywhere is remembered like an unreachable goal for
     /// ZPathing.UnreachableMemory s; (4) the squad help call on a tower gun (ZWorld.HelpCall, DV53) also reaches a unit that is only stepping
     /// aside (<see cref="TowerHelpAfterStep"/>): its chase goes in behind the step. Counted on 3 Nov: a tower howitzer aims its shell at a
-    /// squad's leader or a tank, which steps aside from it (Zod's DodgeMissile; a tank blasts the rock in its way, Zod's
+    /// squad's leader or a tank, which steps aside from it (the baseline's DodgeMissile; a tank blasts the rock in its way, the baseline's
     /// DoAttackImpassableAtCoords) and is still stepping when the shell lands, so the help call passed it by as "not idle"; a squad's robots got
-    /// the chase, and the leader's list, copied onto them when its step ended (Zod's squad copy), took it away again; the unit stood under the
+    /// the chase, and the leader's list, copied onto them when its step ended (the baseline's squad copy), took it away again; the unit stood under the
     /// shells, or walked off to a flag, and never answered. Units in range already fire by base own rules (CheckPassiveEngage, every 0.5 s; vehicles and DV57's
     /// light robots also while they move); nothing changes for them, nor for ranges, damage, rates, rolls, the player's own orders (a plain
-    /// move given near enemies stays Zod's no-fight move) or any other target. Deterministic: sim time, object order, no random draw.</para>
+    /// move given near enemies stays the baseline's no-fight move) or any other target. Deterministic: sim time, object order, no random draw.</para>
     /// <para>Switch <see cref="ZWorld.TowerAnswerDeviation"/>: View/ZGame.cs turns it on at every start (off in 'Classic mode'); static default
-    /// off, so headless worlds, the parity's Zod rows and every older counted check keep the rules as they were.</para>
+    /// off, so headless worlds, the parity's the baseline rows and every older counted check keep the rules as they were.</para>
     /// </summary>
     public partial class ZObject
     {
-        /// <summary>A gun on one of a fort's four tower spots: exactly the cannons Zod makes not ejectable (ZWorld.MarkFortTurretCannons at the
+        /// <summary>A gun on one of a fort's four tower spots: exactly the cannons the baseline makes not ejectable (ZWorld.MarkFortTurretCannons at the
         /// map start, ZWorld.PlaceCannon for one placed from the fort's store, DV73's door-tower gun on Hard).</summary>
         public bool IsTowerGun => Kind == ZKind.Cannon && !Ejectable;
 
@@ -43,8 +43,8 @@ namespace GarisKomando.Sim
         /// <summary>The automatic target rules' "recently failed to reach" test: PathUnreachable, except (DV153) for a fort tower gun in reach.</summary>
         internal bool SkipUnreachable(ZObject o) => PathUnreachable(o) && !TowerGunInReach(o);
 
-        /// <summary>The waypoint an automatic chase (idle agro, a squad's help call) gives for target t: Zod's AGRO; DV153: an ATTACK for a fort
-        /// tower gun that is not in reach yet (Zod's planner drives to a spot in range with a clear shot).</summary>
+        /// <summary>The waypoint an automatic chase (idle agro, a squad's help call) gives for target t: the baseline's AGRO; DV153: an ATTACK for a fort
+        /// tower gun that is not in reach yet (the baseline's planner drives to a spot in range with a clear shot).</summary>
         internal WpMode ChaseMode(ZObject t)
         {
             if (!ZWorld.TowerAnswerDeviation || t == null || !t.IsTowerGun || WithinAttackRadius(t)) return WpMode.Agro;
@@ -53,8 +53,8 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>DV153 (ZWorld.HelpCall): a fort tower gun's shot hurt one of this unit's team, and this unit is busy only with automatic steps:
-        /// a sidestep from a shell (Zod's DodgeMissile), the server's nudge or the pathing layer's own step aside / back off / regroup / bay (the
-        /// moves <see cref="LayerShuffle"/> names), or blasting a rock that stands in its way (Zod's DoAttackImpassableAtCoords; its target a
+        /// a sidestep from a shell (the baseline's DodgeMissile), the server's nudge or the pathing layer's own step aside / back off / regroup / bay (the
+        /// moves <see cref="LayerShuffle"/> names), or blasting a rock that stands in its way (baseline DoAttackImpassableAtCoords; its target a
         /// destroyable blocker). Nothing the player or the computer ordered (no player-given waypoint, no attack-move), no fight with a unit.
         /// True: the help call adds its chase behind those steps, so the unit answers once it has stepped aside (and a squad leader's list, which
         /// its robots copy, then carries the chase to them too).</summary>

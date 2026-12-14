@@ -24,7 +24,7 @@ namespace GarisKomando.EditorTools
     public static class OzLightV2K84b
     {
         const string M = "Garis Komando/Light Tank v2/";
-        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_2_20261022/v2_units/light/proof"));
+        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_2_20261022/v2_units/light/proof"));
         /// <summary>The RTS camera's pitch (deg, View/RtsCamera.cs) and the raster's cell (m).</summary>
         public const float Pitch = 55f, Cell = 0.04f;
         /// <summary>The largest silhouette difference v2 / v1 that still reads the same size.</summary>

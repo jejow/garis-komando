@@ -6,7 +6,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// Version 1.4, the optional FOG OF WAR (View/OzFogOfWar.cs): its reveal map. One byte per cell over the whole level; a cell is
-    /// <see cref="CellPx"/> x <see cref="CellPx"/> Zod px (8 px = 1 m, two cells a tile), so level 17 (110 x 128 tiles) is 220 x 256 cells, 56 KB.
+    /// <see cref="CellPx"/> x <see cref="CellPx"/> baseline px (8 px = 1 m, two cells a tile), so level 17 (110 x 128 tiles) is 220 x 256 cells, 56 KB.
     /// <list type="bullet">
     /// <item><see cref="Target"/>: what the player's side has explored. A unit or building stamps its sight circle with a soft edge
     /// (<see cref="RampCells"/> cells from full to nothing) and a cell only ever goes up (explore-once: once opened it is never covered
@@ -19,7 +19,7 @@ namespace GarisKomando
     /// </summary>
     public sealed class OzFowMask
     {
-        /// <summary>Zod px per cell side: 8 px = 1 m, two cells a 16 px tile.</summary>
+        /// <summary>Baseline px per cell side: 8 px = 1 m, two cells a 16 px tile.</summary>
         public const int CellPx = 8;
         /// <summary>The soft edge of a sight circle in cells (metres): from fully open to closed over this width.</summary>
         public const int RampCells = 3;
@@ -40,13 +40,13 @@ namespace GarisKomando
             Target = new byte[W * H]; Shown = new byte[W * H];
         }
 
-        /// <summary>The cell of a Zod px coordinate, clamped into the map.</summary>
+        /// <summary>The cell of a baseline px coordinate, clamped into the map.</summary>
         public int CellX(int px) => px <= 0 ? 0 : Math.Min(W - 1, px / CellPx);
         public int CellY(int py) => py <= 0 ? 0 : Math.Min(H - 1, py / CellPx);
 
-        /// <summary>The shown value at a Zod px point (0 closed .. 255 open).</summary>
+        /// <summary>The shown value at a baseline px point (0 closed .. 255 open).</summary>
         public byte ShownAtPx(int px, int py) => Shown[CellY(py) * W + CellX(px)];
-        /// <summary>The explored value at a Zod px point (0 closed .. 255 open).</summary>
+        /// <summary>The explored value at a baseline px point (0 closed .. 255 open).</summary>
         public byte TargetAtPx(int px, int py) => Target[CellY(py) * W + CellX(px)];
 
         /// <summary>The round kernel of a sight radius in cells: 255 inside, down to 0 over the last RampCells cells, 0 outside.</summary>
@@ -65,7 +65,7 @@ namespace GarisKomando
             return k;
         }
 
-        /// <summary>Stamps a sight circle of radius <paramref name="radiusPx"/> Zod px round the Zod px point (cx, cy) into Target.
+        /// <summary>Stamps a sight circle of radius <paramref name="radiusPx"/> baseline px round the baseline px point (cx, cy) into Target.
         /// Returns true when at least one cell went up.</summary>
         public bool Stamp(int cx, int cy, int radiusPx)
         {
@@ -89,8 +89,8 @@ namespace GarisKomando
             return any;
         }
 
-        /// <summary>1.4 radar circle (View/OzFowRadar.cs): stamps a circle of a FRACTIONAL radius of <paramref name="radiusPx"/> Zod px round
-        /// the Zod px point (cx, cy) into Target, with the same soft edge as <see cref="Kernel"/> (255 inside, down to 0 over the last
+        /// <summary>1.4 radar circle (View/OzFowRadar.cs): stamps a circle of a FRACTIONAL radius of <paramref name="radiusPx"/> baseline px round
+        /// the baseline px point (cx, cy) into Target, with the same soft edge as <see cref="Kernel"/> (255 inside, down to 0 over the last
         /// <see cref="RampCells"/> cells, 0 outside) but measured from the exact point with a float radius, so a circle that grows a little
         /// every frame moves its edge smoothly, never in whole-cell steps. A max-blit like <see cref="Stamp"/> (explore-once); the units keep
         /// the integer kernels. Returns true when at least one cell went up.</summary>

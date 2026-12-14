@@ -52,7 +52,7 @@ namespace GarisKomando
         public const float CityFreeSpan = 0.62f, LongFreeSpan = 0.62f, OtherFreeSpan = 0.41f;
 
         public static string Biome(string level) => OzCity.Is(level) ? "city" : level == "L16" ? "jungle" : "desert";
-        /// <summary>The deck's length in tiles (Zod: 5 + the map's extra links; a vertical bridge runs north-south).</summary>
+        /// <summary>The deck's length in tiles (baseline: 5 + the map's extra links; a vertical bridge runs north-south).</summary>
         public static int Tiles(GarisKomando.Sim.ZObject o) => o == null ? 0 : (o.Type == "bridge_vert" ? o.HeightPix : o.WidthPix) / 16;
         public static bool Long(string level, int tiles) => OzCity.Is(level) && tiles >= LongFromTiles;
         /// <summary>The prefab key without "Z_": bridge_city_intact, bridge_city_long_destroyed, bridge_jungle_chunks ... (state: intact, damaged,

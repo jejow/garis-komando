@@ -26,7 +26,7 @@ namespace GarisKomando
     {
         static readonly FilmSubject MechSubject = new FilmSubject
         {
-            Type = OzMech.Type, Label = "mech", Prefix = "mc2", ProofDir = "work/staging/v1_2_20261022/v2_units/mech/proof", BuildMenu = "menu GarisKomando/Mech v2/1",
+            Type = OzMech.Type, Label = "mech", Prefix = "mc2", ProofDir = "Captures/Review/v1_2_20261022/v2_units/mech/proof", BuildMenu = "menu GarisKomando/Mech v2/1",
             Yaw = "MechWaistYaw", Approach = "mech_Board_Approach", ShotKey = "mech_rocket", Tracks = new string[0],
             PrefabV2 = () => OzMech.Models.PrefabV2, Version = () => OzMech.Version, Pin = (o, v) => OzMech.Models.Pin(o, v),
         };
@@ -53,7 +53,7 @@ namespace GarisKomando
             var v1 = Heavy(at["v1"].x, at["v1"].y, Team.Red, 1, "red v1 (feet test)"); Unhurt(v1);
             if (!CheckHeavy(v2, "red v2 (feet test)", false) || !CheckHeavy(v1, "red v1 (feet test)", false)) yield break;
             var jeep = Vehicle("jeep", at["jeep"].x, at["jeep"].y, Team.Blue, "blue jeep (the target)");
-            jeep.MaxHealth = 100000000; jeep.SetHealth(jeep.MaxHealth); W.UpdateObjectHealth(jeep); jeep.Damage = 0; jeep.AttackRadius = 0; jeep.MoveSpeed = 0;   // MoveSpeed 0: Zod's DodgeMissile never moves it out of reach
+            jeep.MaxHealth = 100000000; jeep.SetHealth(jeep.MaxHealth); W.UpdateObjectHealth(jeep); jeep.Damage = 0; jeep.AttackRadius = 0; jeep.MoveSpeed = 0;   // MoveSpeed 0: baseline DodgeMissile never moves it out of reach
             Note("staged: the jeep cannot be destroyed and has no weapon (the target the mechs fire at while they stand at the bridge)");
             hero = v2; follow.Add(v2); if (!close) follow.Add(v1);
             if (close) { h0 = CloseHeight; Note($"the camera at {h0:0} m on v2 (the walk close at RTS distance)"); }

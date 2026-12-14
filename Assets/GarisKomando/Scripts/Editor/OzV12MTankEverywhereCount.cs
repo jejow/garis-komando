@@ -33,7 +33,7 @@ namespace GarisKomando.EditorTools
         [Serializable] class Card { public string title, previous, now; }
         [Serializable] class Section { public string heading; public Card[] entries; }
         [Serializable] class Changes { public Section[] sections; }
-        [Serializable] class Note { public string stat, wiki, play, diff; }
+        [Serializable] class Note { public string stat, retro, play, diff; }
         [Serializable] class SetUnit { public string id; public Note[] notes; }
         [Serializable] class Sets { public string[] stats; public SetUnit[] units; }
 #pragma warning restore 0649

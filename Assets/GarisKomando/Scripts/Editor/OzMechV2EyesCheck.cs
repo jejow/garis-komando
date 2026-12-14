@@ -14,7 +14,7 @@ namespace GarisKomando.EditorTools
     /// </summary>
     public static class OzMechV2EyesCheck
     {
-        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_2_20261022/v2_units/mech/proof"));
+        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_2_20261022/v2_units/mech/proof"));
 
         static float R4(float x) => Mathf.Round(x * 10000f) / 10000f;
 

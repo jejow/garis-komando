@@ -32,12 +32,12 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV147", change = "The mech has 5 % less health (it carries a second weapon, the hand gun of DV146): 6418 HP instead of 6756",
-                zod = $"the base medium tank (GarisKomando's mech, type {ZMechHp.Type}) has health 0.675676 = 6756 HP (default_settings.txt, kept as Zod's)",
+                zod = $"the base medium tank (GarisKomando's mech, type {ZMechHp.Type}) has health 0.675676 = 6756 HP (default_settings.txt, kept as Classic's)",
                 gariskomando = $"every parse of the game's settings gives the mech health x {ZMechHp.Factor:0.##} rounded to six places (0.641892 = 6418 HP): every mech made, built, captured or repaired, " +
                         "the player's and the computer's, the Unit editor's GarisKomando set (its default stats; a Custom value reset to GarisKomando's), a Custom level's rows; a Custom value of the player's stays his. " +
-                        $"Only the mech: the APC and the missile launcher keep Zod's 6756 HP, the medium tank its own {s.Unit(ZMTank.Type)?.MaxHealth} HP. Deterministic: a fixed factor",
+                        $"Only the mech: the APC and the missile launcher keep Classic's 6756 HP, the medium tank its own {s.Unit(ZMTank.Type)?.MaxHealth} HP. Deterministic: a fixed factor",
                 measured = m1 + " (the whole report: menu GarisKomando/V1.2/Mech HP + CPU mix: counted rules check)",
-                toggle = "ZWorld.MechHpDeviation (code switch; ZGame: on, off in 'Classic mode'; headless default off: Zod's mech)",
+                toggle = "ZWorld.MechHpDeviation (code switch; ZGame: on, off in 'Classic mode'; headless default off: Classic's mech)",
                 status = error == null && p1 ? DevActive : DevCheck,
             });
             list.Add(new Deviation

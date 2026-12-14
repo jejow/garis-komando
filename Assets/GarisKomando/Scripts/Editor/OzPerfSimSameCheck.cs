@@ -17,8 +17,8 @@ namespace GarisKomando.EditorTools
     /// <item>S1 whole computer matches on L02, L16 and L17 (the switches of a game in Play): the world's fingerprint after EVERY tick
     /// (OzV11StrikeCount.Fold plus the tick's events, hold / target / destroyed of every object, the flags and the computer players'
     /// counters) must be identical from the first tick to the last, and the match must end the same.</item>
-    /// <item>S2 the path work counters (Zod A* runs and work units, the DV44 budget's input) and the approach walk counters are the same.</item>
-    /// <item>S3 Zod's A* alone: random searches on every map (robot / vehicle, with / without explosives, the search forced): the same points
+    /// <item>S2 the path work counters (baseline A* runs and work units, the DV44 budget's input) and the approach walk counters are the same.</item>
+    /// <item>S3 baseline A* alone: random searches on every map (robot / vehicle, with / without explosives, the search forced): the same points
     /// and the same work units for every search; the time of both shown.</item>
     /// <item>S4 the DV28 approach walk alone: at 2, 5 and 8 minutes of a match, every unit against up to 12 enemies: the same answer, spot
     /// and path; the time of both shown.</item>
@@ -215,7 +215,7 @@ namespace GarisKomando.EditorTools
             V.Add(OzV11Kit.Verdict(pairs > 0 && countersSame == pairs, $"S2 the same path work (the DV44 budget's input) and the same approach walks: {countersSame} of {pairs} matches"));
             int aSame = 0, aTotal = 0; double aSlow = 0, aFast = 0; string aDiff = null;
             foreach (var lv in levels) { var r = AStarDirect(settings, map(lv), lv, astarQueries); aSame += r.same; aTotal += r.total; aSlow += r.slowMs; aFast += r.fastMs; aDiff ??= r.firstDiff; }
-            V.Add(OzV11Kit.Verdict(aTotal > 0 && aSame == aTotal, $"S3 Zod's A* alone: {aSame} of {aTotal} forced searches gave the same points and the same work units; time {F(aSlow)} ms (1.2) / {F(aFast)} ms (fast), {F(aSlow / Math.Max(1e-6, aFast), "0.0")}x{(aDiff != null ? "; first difference: " + aDiff : "")}"));
+            V.Add(OzV11Kit.Verdict(aTotal > 0 && aSame == aTotal, $"S3 Classic's A* alone: {aSame} of {aTotal} forced searches gave the same points and the same work units; time {F(aSlow)} ms (1.2) / {F(aFast)} ms (fast), {F(aSlow / Math.Max(1e-6, aFast), "0.0")}x{(aDiff != null ? "; first difference: " + aDiff : "")}"));
             int wSame = 0, wTotal = 0; double wSlow = 0, wFast = 0; string wDiff = null;
             foreach (var lv in levels) { var r = ApproachDirect(settings, map(lv), lv, 1); wSame += r.same; wTotal += r.total; wSlow += r.slowMs; wFast += r.fastMs; wDiff ??= r.firstDiff; }
             V.Add(OzV11Kit.Verdict(wTotal > 0 && wSame == wTotal, $"S4 the DV28 approach walk alone: {wSame} of {wTotal} walks gave the same answer, spot and path; time {F(wSlow)} ms (1.2) / {F(wFast)} ms (fast), {F(wSlow / Math.Max(1e-6, wFast), "0.0")}x{(wDiff != null ? "; first difference: " + wDiff : "")}"));
@@ -228,7 +228,7 @@ namespace GarisKomando.EditorTools
 #if UNITY_EDITOR
         static string OutDir()
         {
-            string d = System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../..", "work", "staging", "v1_3", "item25_out"));
+            string d = System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "..", "Captures", "Review", "v1_3", "item25_out"));
             System.IO.Directory.CreateDirectory(d);
             return d;
         }

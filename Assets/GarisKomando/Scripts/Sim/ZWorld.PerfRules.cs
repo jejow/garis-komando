@@ -12,8 +12,8 @@ namespace GarisKomando.Sim
     /// reached, every parked unit "are you in my way here?" (ParkedAt). Now the parked units stamp the tiles where that answer is yes into a
     /// tile map once per walk (StampParked, ParkedAt's own test per tile), and the walk reads one cell. Each unit's spacing radius is read
     /// once per walk instead of once per tile.</item>
-    /// <item><b>Zod's A* open list</b> (ZPathFinder.cs): the pop scanned the whole open list for the first lowest f. A heap of list places
-    /// keyed by (f, place) returns that same entry; Zod's swap-remove, the closed-list quirk and the work counter of the DV44 budget stay
+    /// <item><b>the baseline's A* open list</b> (ZPathFinder.cs): the pop scanned the whole open list for the first lowest f. A heap of list places
+    /// keyed by (f, place) returns that same entry; the baseline's swap-remove, the closed-list quirk and the work counter of the DV44 budget stay
     /// as they were.</item>
     /// <item><b>Loops over every unit</b> (CheckAttackTo, SwitchToExposed, the DV28 parked list, the DV65 run-over pass): they walked
     /// World.Objects (every rock, tree, prop and building as well) and skipped what is not a unit. UnitObjects is the units of Objects in

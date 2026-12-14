@@ -23,7 +23,7 @@ namespace GarisKomando
     /// SniperCadence), then a sharp crack: a big muzzle blast with a muzzle-brake side flash (dust kicked up when kneeling / prone),
     /// echo tail.</item>
     /// <item>
-    /// + a smoke cone, dust where the jet hits the ground, ground light, back-blast whoosh), the smoking tube during Zod's aim hold,
+    /// + a smoke cone, dust where the jet hits the ground, ground light, back-blast whoosh), the smoking tube during baseline aim hold,
     /// the first rocket held until the bazooka is raised and settled (RobotWeaponPose).</item>
     /// </list>
     /// </summary>
@@ -38,8 +38,8 @@ namespace GarisKomando
         /// <summary>1.4 laser_beam_speed: the width (m) of the laser bolt's soft green sleeve (wv2_laser_glow, 4.2 x as long as wide): 0.5 before,
         /// 0.42 = a crisper, less flame-like beam. The white-cored bolt itself (0.13 m wide, 1.7 m long) is as before.</summary>
         public const float LaserSleeveWidth = 0.42f;
-        public static float SniperTracerMps = CombatView.ZodBulletMps;
-        public static float MgTracerMul = 1f;            // x Zod's 37.5 m/s
+        public static float SniperTracerMps = CombatView.BaseBulletMps;
+        public static float MgTracerMul = 1f;            // x baseline 37.5 m/s
         public static readonly Color LaserCore = new Color(0.62f, 1f, 0.55f), LaserGlow = new Color(0.16f, 1f, 0.22f), LaserLight = new Color(0.35f, 1f, 0.4f);
         public static readonly Color MgTracer = new Color(1f, 0.86f, 0.42f), MgSleeve = new Color(1f, 0.55f, 0.18f);
         public static readonly Color SightRed = new Color(1f, 0.12f, 0.08f), GlintWhite = new Color(0.85f, 0.95f, 1f), SniperTrail = new Color(1f, 0.96f, 0.86f);
@@ -55,7 +55,7 @@ namespace GarisKomando
         // ------------------------------------------------------------------------------------------ round flight (H0 round 3, GP3)
         /// <summary>The hitscan types whose rounds this runner draws (WeaponsV2.Shot).</summary>
         public static bool Draws(string type) => type == "grunt" || type == "psycho" || type == "laser" || type == "sniper";
-        /// <summary>The speed (m/s) this runner draws a type's round at (Zod's 37.5 m/s x game speed x the per-weapon multiplier).</summary>
+        /// <summary>The speed (m/s) this runner draws a type's round at (baseline 37.5 m/s x game speed x the per-weapon multiplier).</summary>
         public static float RoundSpeed(string type, float gameSpeed)
         {
             float gs = Mathf.Max(0.25f, gameSpeed), s = LegacyMatch.ShotSpeed(gs);
@@ -612,7 +612,7 @@ namespace GarisKomando
         // ---- 1.4 laser_beam_speed: the charge before the release
         /// <summary>
         /// fire_*_n01.png: a green ball on the gun) for the 0.05-0.08 s step just before the fire frame, drawn as a small green glow with a white
-        /// core on the drawn muzzle for that step. CombatView.StepFireClocks calls it when a laser robot's ZodClientFire clock enters the step.
+        /// core on the drawn muzzle for that step. CombatView.StepFireClocks calls it when a laser robot's ShotAnimationClock clock enters the step.
         /// View only: the clock, the shots, the sounds and the sim are as before. A laser robot on foot, alive and not knocked down only.</summary>
         public int LaserCharges;
         public const float LaserChargeSize = 0.45f, LaserChargeCore = 0.16f;

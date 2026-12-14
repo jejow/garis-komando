@@ -168,8 +168,8 @@ namespace GarisKomando
     /// </summary>
     public class MlrsV2Proof : MonoBehaviour
     {
-        static readonly string Root = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../.."));
-        static readonly string Dir = Path.Combine(Root, "work/staging/v1_2_20261022/v2_units/mlrs/proof");
+        static readonly string Root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+        static readonly string Dir = Path.Combine(Root, "Captures/Review/v1_2_20261022/v2_units/mlrs/proof");
         public const string AutoPref = "oz_ml2proof_auto";
         static OzUnitModels M => OzMlrs.Models;
         string job; float lastMark; bool done; int errors; float hot = -1f, lastSample = -1f; int peak = -1;

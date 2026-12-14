@@ -16,7 +16,7 @@ namespace GarisKomando.Sim
 
         // ---- production
         public int Level;                                    // blevel 0..5
-        /// <summary>The level the build list is read at: blevel + the owner's difficulty bonus (ZWorld.TechBonus, 0 = Zod).</summary>
+        /// <summary>The level the build list is read at: blevel + the owner's difficulty bonus (ZWorld.TechBonus, 0 = the baseline).</summary>
         public int BuildLevel => System.Math.Min(5, Level + (World != null && (int)Owner >= 0 && (int)Owner < 3 ? World.TechBonus[(int)Owner] : 0));
         public bool Building;                                // BUILDING_BUILDING (else BUILDING_SELECT)
         public string CurUnit;                               // (bot, boid); null = none
@@ -48,7 +48,7 @@ namespace GarisKomando.Sim
         public bool IsProducer => Kind == ZKind.Building && ZBuildLists.IsProducer(Type);
 
         // ------------------------------------------------------------------ anchors (research 1.3, px relative to the top-left)
-        /// <summary>The robot factory exit line (px from its left edge). Zod: 43, which is 11 px to the right of the middle of the door the
+        /// <summary>The robot factory exit line (px from its left edge). the baseline: 43, which is 11 px to the right of the middle of the door the
         /// model has, so every squad walked out through the right door post. DV66: the middle of the door (the same tile column).</summary>
         static int RobotDoorX => ZWorld.ExitLanesDeviation ? 32 : 43;
         /// <summary>GetBuildingCreationPoint: where a new unit is created (centre).</summary>
@@ -113,7 +113,7 @@ namespace GarisKomando.Sim
         public bool CanEnterFort(Team team) => IsFort && team != Owner && !Destroyed;                     // simulation
         public bool CanBeRepairedByCrane(Team team) =>                                                     // simulation
             Kind == ZKind.Building && !IsFort &&
-            (Destroyed ? ZWorld.CraneAnyRuinDeviation || Owner == Team.Neutral || team == Owner            // DV74: a destroyed building / bridge in any zone (Zod: own or neutral)
+            (Destroyed ? ZWorld.CraneAnyRuinDeviation || Owner == Team.Neutral || team == Owner            // DV74: a destroyed building / bridge in any zone (the baseline: own or neutral)
                        : (Owner == Team.Neutral || team == Owner) && ZWorld.CraneFixDeviation && Health < MaxHealth && GetCraneCenter(out _, out _));   // DV61: a damaged standing one too (own or neutral)
         public bool CanBeRepaired() => Kind == ZKind.Vehicle && !Destroyed && Health < MaxHealth;        // simulation
         public bool CanRepairUnit(Team team) => Type == "repair" && Owner != Team.Neutral && team == Owner && !Destroyed;   // simulation
@@ -126,7 +126,7 @@ namespace GarisKomando.Sim
             double t = baseSeconds - baseSeconds * 0.5 * z;
             double hp = MaxHealth > 0 ? (double)Health / MaxHealth : 1;
             t += t * 1.25 * (1.0 - hp);
-            if (World != null && World.CpuBuildFaster(Owner)) t *= ZWorld.CpuBuildFasterScale;   // 1.4 DV175: on MAYHEM the computer's side builds in 90 % of the time (Sim/ZWorld.CpuBuild.cs); every other side: Zod's time, untouched
+            if (World != null && World.CpuBuildFaster(Owner)) t *= ZWorld.CpuBuildFasterScale;   // 1.4 DV175: on MAYHEM the computer's side builds in 90 % of the time (Sim/ZWorld.CpuBuild.cs); every other side: the baseline's time, untouched
             return t;
         }
         public void RecalcBuildTime()
@@ -142,7 +142,7 @@ namespace GarisKomando.Sim
             RecalcBuildTime();
         }
 
-        /// <summary>simulation SetBuildingProduction (no destroyed check in Zod; DV155: a destroyed building takes none).</summary>
+        /// <summary>simulation SetBuildingProduction (no destroyed check in the baseline; DV155: a destroyed building takes none).</summary>
         public bool SetBuildingProduction(string unit)
         {
             if (Owner == Team.Neutral || !IsProducer || unit == null) return false;
@@ -152,7 +152,7 @@ namespace GarisKomando.Sim
             if (!ZBuildLists.InList(Type, BuildLevel, unit)) return false;
             CurUnit = unit; Building = true; BInit = World.Time;
             RecalcBuildTime();
-            if (Queue.Count == 0 && !ZWorld.FifoQueueDeviation) Queue.Add(unit);                           // the repeat copy (Zod; DV21 repeats by flag)
+            if (Queue.Count == 0 && !ZWorld.FifoQueueDeviation) Queue.Add(unit);                           // the repeat copy (the baseline; DV21 repeats by flag)
             return true;
         }
         /// <summary>simulation: new entries go to the FRONT (built next, LIFO).</summary>
@@ -293,7 +293,7 @@ namespace GarisKomando.Sim
                 else
                 {
                     double d1 = Math.Sqrt(Math.Pow(LocX - ex, 2) + Math.Pow(LocY - ey, 2)), d2 = Math.Sqrt(Math.Pow(LocX - ex2, 2) + Math.Pow(LocY - ey2, 2));
-                    if (d1 < d2) SetTarget(ex, ey); else SetTarget(ex2, ey2);                               // Zod measures from loc (top-left)
+                    if (d1 < d2) SetTarget(ex, ey); else SetTarget(ex2, ey2);                               // the baseline measures from loc (top-left)
                 }
                 cur.exitX = cur.x; cur.exitY = cur.y;
                 StartPath();

@@ -137,7 +137,7 @@ namespace GarisKomando.EditorTools
             var probe = ZWorld.Create(OzV11Kit.SettingsText, NoUnits(OzV11Kit.MapText("L02")), 1);
             var f0 = probe.Objects.First(o => o.IsFort);
             Check(f0.MaxHealth == (int)(set.fort_building_health * ZConst.MAX_UNIT_HEALTH) && f0.MaxHealth == 416666,
-                  $"H1 a fort's hit points: {f0.MaxHealth} = building.fort.health {set.fort_building_health:0.000000} x {ZConst.MAX_UNIT_HEALTH} (base default 10000 / 240): not higher than Zod's");
+                  $"H1 a fort's hit points: {f0.MaxHealth} = building.fort.health {set.fort_building_health:0.000000} x {ZConst.MAX_UNIT_HEALTH} (base default 10000 / 240): not higher than Classic's");
             Check(f0.AttackedByExplosives && !f0.CanBeDestroyed, "H2 a fort takes explosives only; it is not removed at 0 HP, its team is eliminated (CheckDestroyedFort)");
             var results = new List<Result>();
             using (new Rules(true))
@@ -156,17 +156,17 @@ namespace GarisKomando.EditorTools
             foreach (var r in results) Info(r.Line());
             var p = results[0]; var pn = results[1]; var tg = results[2]; var lz = results[3]; var lg = results[4]; var lt = results[5];
             Check(p.accepted && p.first >= 0 && p.hp1 < p.hp0, $"B1 burning works: 4 pyros on a Ctrl order take the fort from {p.hp0} to {p.hp1} ({(p.fell >= 0 ? $"down in {p.fell:0} s" : $"{100.0 * (p.hp0 - p.hp1) / p.hp0:0} % in {MaxSeconds:0} s")})");
-            Check(!pn.accepted && pn.hp1 == pn.hp0, "B2 without Ctrl a pyro's attack order on the fort is refused (explosives only, Zod), the fort untouched");
+            Check(!pn.accepted && pn.hp1 == pn.hp0, "B2 without Ctrl a pyro's attack order on the fort is refused (explosives only, Classic), the fort untouched");
             Check(!lz.accepted && lz.hp1 == lz.hp0, "B3 lasers without grenades cannot attack a fort (Ctrl or not)");
             Check(lg.accepted && lg.hp1 < lg.hp0, $"B4 a laser squad with a grenade box damages it ({lg.hp0} -> {lg.hp1}: 20 grenades, then no explosives left)");
-            Check(results.All(r => r.rises == 0), "R1 nothing regenerates: the fort's health never rose in any case (no auto repair of a fort, no crane repair of a fort, Zod simulation)");
+            Check(results.All(r => r.rises == 0), "R1 nothing regenerates: the fort's health never rose in any case (no auto repair of a fort, no crane repair of a fort, Classic simulation)");
             Check(tg.accepted && tg.hp1 < tg.hp0 && lt.accepted && lt.hp1 < lt.hp0, "D1 every explosive attacker's shots take health off (toughs, tanks)");
             using (new Rules(false))
             {
                 var zl = Case("1 light tank, base rules (no DV26)", "light", 1, false, false, 16);
                 var zp = Case("4 pyros, Ctrl, base rules (no DV113)", "pyro", 1, true, false, 11);
                 Info(zl.Line()); Info(zp.Line());
-                Check(!zp.accepted && zp.hp1 == zp.hp0, "Z1 Zod: a pyro can never attack a fort");
+                Check(!zp.accepted && zp.hp1 == zp.hp0, "Z1 Classic: a pyro can never attack a fort");
                 if (zl.fell > 0 && lt.fell > 0) Info($"Z2 one light tank: {lt.fell:0} s with DV26 against {zl.fell:0} s by base rules (DV26 aims at the walls: more of each blast lands)");
             }
             sb.Insert(0, $"[Garis Komando V1.5 fort health] {(fail == 0 ? "PASS" : "FAIL")} {pass}/{pass + fail} (no rule changed; the expected numbers are in the fort_damage kit README, PART 1)\n");

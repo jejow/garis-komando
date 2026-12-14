@@ -6,7 +6,7 @@ namespace GarisKomando.EditorTools
     /// (check_&lt;date_time&gt;/wreck_rest_ground_report.md).</summary>
     public static class OzV15WreckGroundMenu
     {
-        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_5/kits/wreck_rest_ground_r6/proof"));
+        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_5/kits/wreck_rest_ground_r6/proof"));
 
         static void Go(string mode, string what)
         {

@@ -26,7 +26,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV138", change = "The computer flies its shuttles: it takes empty ones, flies a squad to a territory nobody defends, lands, lets it out to capture the flag, then waits at least two minutes",
-                zod = "no shuttle in Zod (DV118 is a GarisKomando unit); before: the computer never used one (its order rounds left every shuttle out, its orders to one were refused, only a human team's squad could board one)",
+                zod = "no shuttle in Classic (DV118 is a GarisKomando unit); before: the computer never used one (its order rounds left every shuttle out, its orders to one were refused, only a human team's squad could board one)",
                 gariskomando = $"each computer player runs one shuttle plan beside its order rounds, one step a second (Normal and Easy): an EMPTY ship nobody of the other side defends is taken by its nearest idle squad (the player's ENTER order; " +
                         $"the leader becomes the pilot); its crewed ship, at a home spot by its fort, takes an idle squad aboard; when the cooldown is over it flies to the flag of a NEUTRAL or ENEMY territory with NO DEFENCE (none of the other side's robots or vehicles " +
                         $"within {ZWorld.CpuShuttleSafeUnitPx} px, no manned gun or fort whose reach + 32 px gets there, at the flag and at the landing spot 3 to {ZWorld.CpuShuttleSpotMaxTiles} tiles from it, in its territory; never a fort's territory; the way kept " +

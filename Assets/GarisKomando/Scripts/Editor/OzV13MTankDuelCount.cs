@@ -142,7 +142,7 @@ namespace GarisKomando.EditorTools
                     sb.AppendLine(OzV11Kit.Verdict(Math.Abs(u.attack_speed - want) < 1e-9 && ZMTank.ReloadFactor >= 1.10 - 1e-9 && ZMTank.ReloadFactor <= 1.15 + 1e-9,
                         $"rules row: unit.mtank.attack_speed {N(u.attack_speed)} s = the light tank's {N(light.attack_speed)} s x {N(ZMTank.ReloadFactor)} (the owner's band 1.10 .. 1.15); {100.0 * (1 - light.attack_speed / u.attack_speed):0.0} % fewer shots a minute"));
                     sb.AppendLine(OzV11Kit.Verdict(Math.Abs(light.attack_speed - 1.128) < 1e-9 && Math.Abs(heavy.attack_speed - 4.088) < 1e-9 && Math.Abs(mech.attack_speed - 2.336) < 1e-9,
-                        $"the other tanks keep their reload: light {N(light.attack_speed)} s, heavy {N(heavy.attack_speed)} s, mech {N(mech.attack_speed)} s (Zod: 1.128 / 4.088 / 2.336)"));
+                        $"the other tanks keep their reload: light {N(light.attack_speed)} s, heavy {N(heavy.attack_speed)} s, mech {N(mech.attack_speed)} s (Classic: 1.128 / 4.088 / 2.336)"));
                     var w0 = OzV11Kit.World(Settings, Flat, 1);
                     var placed = OzV11Kit.Place(w0, ZMTank.Type, CX, CY, Team.Red);
                     var placedLight = OzV11Kit.Place(w0, ZMTank.Gun, CX + 200, CY, Team.Red);

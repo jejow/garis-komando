@@ -24,11 +24,11 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV211", change = "The MAMMOTH's and the BIZON's driver is up in the open hatch the whole time they fight (a target, the drive in to one, and 8 s after the last), so snipers can shoot him out much more often; the owner: \"to make them weaker ... their driver is almost always on top\"",
-                zod = "Zod opens a lid tank's hatch 4 times in 5 when the tank takes a new target that can snipe (never for a tank, a Tough, a gun or a building) and shuts it 0-1.4 s after the tank lets go of it (a close still pending at the next target is not called off); the driver can be sniped only while it is open. The big tanks are GarisKomando's (DV180 / DV181) and had the heavy tank's lid",
-                gariskomando = "Sim/ZObject.BigTankUp.cs, called in DriverFireStep right after DV87 part B: for an owned, crewed Mammoth or Bizon (a veteran crew too: the view shows him while held, View/BoardingView.cs ShowHatchDriver) the lid is open while it has a target or drives in to one on an attack / agro order inside its agro reach, and Zod's own close of the lid is set to 8 s after the last such tick (BigTankUpLingerSeconds); then it shuts as before. " +
-                        "Unchanged: how a driver who is up can be sniped (CanBeSniped as for an open lid, every roll, pool and floor, DV12's veteran factor), his own gun while up (DV87 part A; a veteran's stays silent), no driver up on a bridge or in a door lane (DV87 part B), Zod's lid roll, every other vehicle. No random draw of its own, sim time and sim state only",
+                zod = "Classic opens a lid tank's hatch 4 times in 5 when the tank takes a new target that can snipe (never for a tank, a Tough, a gun or a building) and shuts it 0-1.4 s after the tank lets go of it (a close still pending at the next target is not called off); the driver can be sniped only while it is open. The big tanks are GarisKomando's (DV180 / DV181) and had the heavy tank's lid",
+                gariskomando = "Sim/ZObject.BigTankUp.cs, called in DriverFireStep right after DV87 part B: for an owned, crewed Mammoth or Bizon (a veteran crew too: the view shows him while held, View/BoardingView.cs ShowHatchDriver) the lid is open while it has a target or drives in to one on an attack / agro order inside its agro reach, and Classic's own close of the lid is set to 8 s after the last such tick (BigTankUpLingerSeconds); then it shuts as before. " +
+                        "Unchanged: how a driver who is up can be sniped (CanBeSniped as for an open lid, every roll, pool and floor, DV12's veteran factor), his own gun while up (DV87 part A; a veteran's stays silent), no driver up on a bridge or in a door lane (DV87 part B), Classic's lid roll, every other vehicle. No random draw of its own, sim time and sim state only",
                 measured = measured,
-                toggle = "ZWorld.BigTankUpDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off; off in every counted check unless the check sets it)",
+                toggle = "ZWorld.BigTankUpDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Classic rows and probes hold it off; off in every counted check unless the check sets it)",
                 status = !pass ? DevCheck : DevActive,
             });
         }
@@ -57,7 +57,7 @@ namespace GarisKomando.EditorTools
 
     public static class OzV15BigTankUpMenu
     {
-        static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/kits/bizon_mammoth_driver_up_r7/proof/play"));
+        static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_5/kits/bizon_mammoth_driver_up_r7/proof/play"));
 
         [MenuItem("Garis Komando/Checks/V1.5/Big tanks: driver up while they fight (no Play)")]
         static void Count()

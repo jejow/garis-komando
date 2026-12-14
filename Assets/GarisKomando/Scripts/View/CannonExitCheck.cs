@@ -80,14 +80,14 @@ namespace GarisKomando
                 Kill(c); Kill(leader);
                 yield return new WaitForSeconds(0.5f);
             }
-            // a fort tower cannon must refuse (Zod: not ejectable)
+            // a fort tower cannon must refuse (baseline: not ejectable)
             var tower = W.Objects.FirstOrDefault(o => o.Kind == ZKind.Cannon && !o.Ejectable && !o.Destroyed && o.Owner == me);
             if (tower != null)
             {
                 ejectDone = false; ejectNow = tower;
                 while (!ejectDone) yield return null;
                 bool refused = !ejectResult && tower.Owner == me && tower.Drivers.Count > 0;
-                md.AppendLine().AppendLine($"Fort tower cannon {tower.Type} #{tower.Id}: eject {(refused ? "refused (PASS, Zod: not ejectable)" : "NOT refused (FAIL)")}");
+                md.AppendLine().AppendLine($"Fort tower cannon {tower.Type} #{tower.Id}: eject {(refused ? "refused (PASS, Classic: not ejectable)" : "NOT refused (FAIL)")}");
                 if (refused) pass++; else fail++;
             }
             else md.AppendLine().AppendLine("No player tower cannon on this level (L02 red fort has gun_49_72 only when red; L17 red fort_front: 4 howitzers).");

@@ -29,7 +29,7 @@ namespace GarisKomando.EditorTools
                         "round 6 (kit tower_reach_fair_r6): the tower gun's own range at a unit is measured by the SAME distance (from its drawn tower when that is nearer), so it answers every unit that hits it from inside its own reach, and a weapon with a shorter table range never outreaches it through DV204's body; " +
                         "the gun's spot, aim and damage unchanged (Sim/ZObject.TowerDrawnReach.cs)",
                 measured = measured,
-                toggle = "ZWorld.TowerDrawnReachDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off)",
+                toggle = "ZWorld.TowerDrawnReachDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Classic rows and probes hold it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

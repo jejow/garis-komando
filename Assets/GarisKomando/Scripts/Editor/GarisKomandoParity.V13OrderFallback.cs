@@ -19,7 +19,7 @@ namespace GarisKomando.EditorTools
                       "clears the unit's list and drops the ATTACK it cannot carry out: a robot without grenades at a building or a " +
                       "map object, a jeep at a rock, an APC or a crane at anything stops where it is",
                 gariskomando = "a human player's unit that can move gets a plain MOVE to the clicked point in that case (the click's attack-move flag, its own spot " +
-                        "round the point); units that can attack the object keep Zod's ATTACK; the CPU's orders, guns and every other order unchanged" +
+                        "round the point); units that can attack the object keep Classic's ATTACK; the CPU's orders, guns and every other order unchanged" +
                         (ZWorld.OrderMoveFallbackDeviation ? "" : " (switch off in this run)"),
                 measured = "counted headless (Editor/OzV13GroupOrderCount.cs, menu GarisKomando/V1.3/Count Group Orders Not Moving (item 29)): silent stand-stills " +
                            "1 s after 200 seeded group orders per level, before and after; report work/records/milestones/v1_3_20261030/item29_group_orders/counts.txt",

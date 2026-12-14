@@ -8,7 +8,7 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// left solid ground under every span. For each bridge the river band is measured from the Zod water tiles on both
+    /// left solid ground under every span. For each bridge the river band is measured from the baseline water tiles on both
     /// sides (same width as the river around it) and carved under the span: render terrain and collider (copied mesh
     /// assets, so a re-import can't undo it), smooth banks, and a water quad at the river's surface height.
     /// </summary>
@@ -33,7 +33,7 @@ namespace GarisKomando.EditorTools
                 if (a0 > a1) { log.Add($"{o.Type} ({tx0},{ty0}): no water beside it"); continue; }
                 // world rect (x right, z = -y): the whole bridge width across, the river band along
                 Rect r = vert ? Rect.MinMaxRect(tx0 * 2f, -(a1 + 1) * 2f, tx1 * 2f, -a0 * 2f) : Rect.MinMaxRect(a0 * 2f, -ty1 * 2f, (a1 + 1) * 2f, -ty0 * 2f);
-                // widen the band to the real 3D river beside the bridge (the level build made the water wider than Zod's
+                // widen the band to the real 3D river beside the bridge (the level build made the water wider than the baseline
                 var wv = WaterVerts(); var cxz = new Vector2((tx0 + tx1), -(ty0 + ty1));                       // centre in metres
                 float lo = float.MaxValue, hi = float.MinValue;
                 foreach (var q in wv)

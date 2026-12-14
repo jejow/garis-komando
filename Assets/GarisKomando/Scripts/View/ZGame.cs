@@ -111,7 +111,7 @@ namespace GarisKomando
             ZWorld.ExposedDriverDeviation = PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 0 && PlayerPrefs.GetInt("oz_exposed_drivers", 1) == 1;   // combat_nb_v1 DV27 exposed drivers, rear hits (NB11)
             ZWorld.ApproachDeviation = PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 0 && PlayerPrefs.GetInt("oz_attack_approach", 1) == 1;     // combat_nb_v1 DV28 attack approach (NB13)
             ZWorld.ArmourChipDeviation = PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 0 && PlayerPrefs.GetInt("oz_armour_chip", 0) == 1;       // combat_nb_v1 DV29 armour chip (NB5 proposal, default OFF)
-            ZWorld.BridgeHealthDeviation = PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 0;                                                     // 1.5 DV207 (kit bridge_health_r3): adjusted bridge durability (46546 hit points, Zod 83333); off in 'Classic mode' (Sim/ZWorld.BridgeHealth.cs)
+            ZWorld.BridgeHealthDeviation = PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 0;                                                     // 1.5 DV207 (kit bridge_health_r3): adjusted bridge durability (46546 hit points, baseline 83333); off in 'Classic mode' (Sim/ZWorld.BridgeHealth.cs)
             ZWorld.BridgeDeckAimDeviation = PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 0;                                                   // 1.5 DV210 (kit bridge_aim_further_r6): a shot at a bridge lands on its deck a few metres in, not at the entrance; off in 'Classic mode' (Sim/ZObject.BridgeDeckAim.cs)
             ZWorld.BigTankUpDeviation = PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 0;                                                       // 1.5 DV211 (kit bizon_mammoth_driver_up_r7): the Mammoth's and the Bizon's driver up in the hatch while they fight and for 8 s after; off in 'Classic mode' (Sim/ZObject.BigTankUp.cs)
             ZWorld.SmallArmsDeviation = PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 0; ZWorld.SmallArmsAlternateDeviation = false;   // 1.5 DV212 (kit small_arms_balance_r8): grunts, psychos, the jeep's gun and the gatling hit robots on foot harder (off in 'Classic mode'); part 2 (alternate rules: bullets barely scratch hulls) OFF until he says yes (Sim/ZObject.SmallArms.cs)
@@ -362,7 +362,7 @@ namespace GarisKomando
         public ZBotDifficulty BotDifficulty(Team t) => blueBot && redBot ? ZBotDifficulty.Normal : t != player ? difficulty : ZBotDifficulty.Normal;
 
         /// <summary>Difficulty unlocks (deviation, Hard = none): the human's factories and fort read their build list higher up.
-        /// Bots never get a bonus; bot vs bot runs Zod lists on both sides.</summary>
+        /// Bots never get a bonus; bot vs bot runs baseline lists on both sides.</summary>
         public void ApplyTechBonus()
         {
             if (World == null) return;
@@ -465,7 +465,7 @@ namespace GarisKomando
         public void RuinStatic(int id) { if (StaticViews.TryGetValue(id, out var g) && g) { var tp = g.GetComponent<TeamPaint>(); if (!tp) tp = g.AddComponent<TeamPaint>(); tp.Charred = 0.85f; } }
         public void ReviveStatic(int id) { if (StaticViews.TryGetValue(id, out var g) && g) { g.SetActive(true); var tp = g.GetComponent<TeamPaint>(); if (tp) tp.Charred = 0; } }
 
-        /// <summary>Game speed at scene start: the serialized value (1 = Zod), or the explicit opt-in pref `oz_demo_speed`
+        /// <summary>Game speed at scene start: the serialized value (1 = normal speed), or the explicit opt-in pref `oz_demo_speed`
         /// (default 1) when the bot demo is on. Never an implicit 2x/4x.</summary>
         public static float StartSpeed(float serialized, bool botDemo, float demoSpeed) => Mathf.Clamp(botDemo ? demoSpeed : serialized, 0.25f, 4f);
 
@@ -488,7 +488,7 @@ namespace GarisKomando
             var ruleLine = ZRuleProf.MinuteLine(World); if (ruleLine != null) Debug.Log(ruleLine);   // b109: rule tick timer per part, log only (Sim/ZRuleProf.cs)
         }
 
-        /// <summary>The only sim clock (Zod simulation: game time = real seconds x game_speed): fixed 10 ms ticks fed by the
+        /// <summary>The only sim clock (baseline simulation: game time = real seconds x game_speed): fixed 10 ms ticks fed by the
         /// real frame time x gameSpeed, at most 40 ticks a frame (a hitch only slows the game down). Static so the parity suite
         /// drives exactly this code on a synthetic real-time clock. Returns the ticks run.</summary>
         public static int Advance(ZWorld world, ref double acc, double realDt, double speed)

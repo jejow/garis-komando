@@ -130,7 +130,7 @@ namespace GarisKomando
             yield return new WaitForSeconds(1.0f);
             long ejectTick = W.TickIndex; float tEject = Time.unscaledTime; double simEject = W.Time;
             bool ej = W.Eject(Team.Red, gun);
-            Log($"B: player eject on gun {gun.Id}: {ej}, lock until tick {gun.NoAutoEnterUntilTick} (now {ejectTick}), owner {gun.Owner}; idle squad {s9.Id} sees the gun {s9.CanSee(gun)} (a sight blocker in between = no auto-grab, Zod-GarisKomando rule)");
+            Log($"B: player eject on gun {gun.Id}: {ej}, lock until tick {gun.NoAutoEnterUntilTick} (now {ejectTick}), owner {gun.Owner}; idle squad {s9.Id} sees the gun {s9.CanSee(gun)} (a sight blocker in between = no auto-grab, Classic-GarisKomando rule)");
             double simIn = -1; int enteredBy = -1; bool apcBoard = false;
             while (W.Time - simEject < 30.0)
             {

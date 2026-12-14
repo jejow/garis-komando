@@ -10,7 +10,7 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// Z parity suite (plan/04 section 5b), movement part: runs the baseline simulation headless on the real maps and measures
+    /// Movement checks run the baseline simulation headlessly on the game maps.
     /// </summary>
     public static partial class GarisKomandoParity
     {
@@ -25,93 +25,93 @@ namespace GarisKomando.EditorTools
         {
             var rows = new List<Row>();
             bool snipeDeviation = ZWorld.SnipeDeviation; ZWorld.SnipeDeviation = false;   // DC2: the parity report measures Classic mode
-            bool fortGun = ZWorld.FortGunDeviation; ZWorld.FortGunDeviation = false;     // DV7: forts have no weapon in Zod
-            bool duelDev = ZWorld.DuelDeviation; ZWorld.DuelDeviation = false;           // DV9: Zod's attacker stops to fire
-            bool vetDev = ZWorld.VeteranDeviation; ZWorld.VeteranDeviation = false;       // veterancy_v1 DV12: Zod has no ranks
-            bool grabDev = ZWorld.GrabPolicyDeviation; ZWorld.GrabPolicyDeviation = false; // DV38: Zod's idle auto-grab
-            bool nadeDev = ZWorld.GrenadeRuleDeviation; ZWorld.GrenadeRuleDeviation = false; // DV40: Zod throws grenades at anything
-            bool toughPrep = ZWorld.ToughPrepareDeviation; ZWorld.ToughPrepareDeviation = false;   // weapons_v2 DV11: Zod fires on the engage tick
+            bool fortGun = ZWorld.FortGunDeviation; ZWorld.FortGunDeviation = false;     // DV7: forts have no weapon in the baseline
+            bool duelDev = ZWorld.DuelDeviation; ZWorld.DuelDeviation = false;           // DV9: the baseline's attacker stops to fire
+            bool vetDev = ZWorld.VeteranDeviation; ZWorld.VeteranDeviation = false;       // veterancy_v1 DV12: the baseline has no ranks
+            bool grabDev = ZWorld.GrabPolicyDeviation; ZWorld.GrabPolicyDeviation = false; // DV38: the baseline's idle auto-grab
+            bool nadeDev = ZWorld.GrenadeRuleDeviation; ZWorld.GrenadeRuleDeviation = false; // DV40: the baseline throws grenades at anything
+            bool toughPrep = ZWorld.ToughPrepareDeviation; ZWorld.ToughPrepareDeviation = false;   // weapons_v2 DV11: the baseline fires on the engage tick
             bool nbMortar = ZWorld.FortMortarDeviation, nbReach = ZWorld.BuildingReachDeviation, nbExposed = ZWorld.ExposedDriverDeviation,
-                 nbApproach = ZWorld.ApproachDeviation, nbChip = ZWorld.ArmourChipDeviation;   // combat_nb_v1 DV25-DV29: the Zod rows measure Zod
+                 nbApproach = ZWorld.ApproachDeviation, nbChip = ZWorld.ArmourChipDeviation;   // combat_nb_v1 DV25-DV29: the baseline rows measure the baseline
             ZWorld.FortMortarDeviation = ZWorld.BuildingReachDeviation = ZWorld.ExposedDriverDeviation = ZWorld.ApproachDeviation = ZWorld.ArmourChipDeviation = false;
             bool heavyPair = ZWorld.HeavyPairDeviation, craneGun = ZWorld.CraneGunDeviation; ZWorld.HeavyPairDeviation = false; ZWorld.CraneGunDeviation = false;   // vehicles_nb_v1 DV30 / DV31: Classic mode
             bool bnRush = ZWorld.FortRushDeviation, bnBoard = ZWorld.BoardNearestDeviation, bnParked = ZWorld.ParkedPathDeviation, bnCarPark = ZWorld.CarParkBotDeviation;   // boarding_nb_v1 DV34-DV37: Classic mode
             ZWorld.FortRushDeviation = ZWorld.BoardNearestDeviation = ZWorld.ParkedPathDeviation = ZWorld.CarParkBotDeviation = false;
-            bool fdDefender = ZWorld.FortDefenderDeviation; ZWorld.FortDefenderDeviation = false;   // fort_defender_v1 DV41: forts have no crew in Zod
-            bool pcCommit = ZWorld.PathV3Deviation; ZWorld.PathV3Deviation = false;       // pathing_v3 DV44 + DV47: the Zod rows measure Zod movement
+            bool fdDefender = ZWorld.FortDefenderDeviation; ZWorld.FortDefenderDeviation = false;   // fort_defender_v1 DV41: forts have no crew in the baseline
+            bool pcCommit = ZWorld.PathV3Deviation; ZWorld.PathV3Deviation = false;       // pathing_v3 DV44 + DV47: the baseline rows measure the baseline movement
             bool cfKnock = ZWorld.KnockHoldDeviation, cfRocket = ZWorld.RocketSpeedDeviation; ZWorld.KnockHoldDeviation = ZWorld.RocketSpeedDeviation = false;
             bool acHelp = ZWorld.HelpDeviation, acRun = ZWorld.CaptureRunDeviation, acGrab = ZWorld.CloseGrabDeviation, acBot = ZWorld.BotCommitDeviation;
             ZWorld.HelpDeviation = ZWorld.CaptureRunDeviation = ZWorld.CloseGrabDeviation = ZWorld.BotCommitDeviation = false;
             bool fomDev = ZWorld.FireOnMoveDeviation; ZWorld.FireOnMoveDeviation = false;
             bool brLock = ZWorld.EjectLockDeviation, brFall = ZWorld.EnterFallbackDeviation; ZWorld.EjectLockDeviation = ZWorld.EnterFallbackDeviation = false;
-            bool caeQueue = ZWorld.CtrlAttackEmptyDeviation; ZWorld.CtrlAttackEmptyDeviation = false;   // DV81: the Zod rows keep Zod's clean-up after a shot-out crew (the first waypoint only)
-            bool emptiedDrop = ZWorld.EmptiedTargetsDeviation; ZWorld.EmptiedTargetsDeviation = false;   // 1.4 DV176: the Zod rows keep Zod's clean-up of an emptied vehicle's attackers
-            bool driverThrown = ZWorld.DriverThrownDeviation; ZWorld.DriverThrownDeviation = false;   // 1.5 DV179: the Zod rows have no thrown driver (EXIT DRIVER is GarisKomando's)
-            bool mammothRam = ZWorld.MammothRamDeviation; ZWorld.MammothRamDeviation = false;   // 1.5 DV182: the Zod rows have no ram (the Mammoth is GarisKomando's)
-            bool bizonCrush = ZWorld.BizonCrushDeviation; ZWorld.BizonCrushDeviation = false;   // 1.5 DV183 (kit bizon_crush): the Zod rows have no crush (the Bizon is GarisKomando's)
-            bool ramDuel = ZWorld.RamDuelDeviation; ZWorld.RamDuelDeviation = false;     // 1.5 DV185 (kit big_tanks_fx): the Zod rows have no ram duel (the big tanks are GarisKomando's)
-            bool crushRollOff = ZWorld.CrushRollOffDeviation; ZWorld.CrushRollOffDeviation = false;   // 1.5 DV187 (kit bizon_crush_climb): the Zod rows have no crush
-            bool ramDebris = ZWorld.RamDebrisDeviation; ZWorld.RamDebrisDeviation = false;   // 1.5 DV186 (kit ram_throw_fix): the Zod rows throw turrets as Zod
+            bool caeQueue = ZWorld.CtrlAttackEmptyDeviation; ZWorld.CtrlAttackEmptyDeviation = false;   // DV81: the baseline rows keep the baseline's clean-up after a shot-out crew (the first waypoint only)
+            bool emptiedDrop = ZWorld.EmptiedTargetsDeviation; ZWorld.EmptiedTargetsDeviation = false;   // 1.4 DV176: the baseline rows keep the baseline's clean-up of an emptied vehicle's attackers
+            bool driverThrown = ZWorld.DriverThrownDeviation; ZWorld.DriverThrownDeviation = false;   // 1.5 DV179: the baseline rows have no thrown driver (EXIT DRIVER is GarisKomando's)
+            bool mammothRam = ZWorld.MammothRamDeviation; ZWorld.MammothRamDeviation = false;   // 1.5 DV182: the baseline rows have no ram (the Mammoth is GarisKomando's)
+            bool bizonCrush = ZWorld.BizonCrushDeviation; ZWorld.BizonCrushDeviation = false;   // 1.5 DV183 (kit bizon_crush): the baseline rows have no crush (the Bizon is GarisKomando's)
+            bool ramDuel = ZWorld.RamDuelDeviation; ZWorld.RamDuelDeviation = false;     // 1.5 DV185 (kit big_tanks_fx): the baseline rows have no ram duel (the big tanks are GarisKomando's)
+            bool crushRollOff = ZWorld.CrushRollOffDeviation; ZWorld.CrushRollOffDeviation = false;   // 1.5 DV187 (kit bizon_crush_climb): the baseline rows have no crush
+            bool ramDebris = ZWorld.RamDebrisDeviation; ZWorld.RamDebrisDeviation = false;   // 1.5 DV186 (kit ram_throw_fix): the baseline rows throw turrets as the baseline
             bool ramPolish = ZWorld.RamPolishDeviation; ZWorld.RamPolishDeviation = false;   // 1.5 DV188 (kit ram_polish)
             bool ramFirst = ZWorld.BigTankRamFirstDeviation; ZWorld.BigTankRamFirstDeviation = false;   // 1.5 DV189 (kit ram_first)
             bool shuttleNearest = ZWorld.ShuttleNearestLandingDeviation; ZWorld.ShuttleNearestLandingDeviation = false;   // 1.5 DV190 (kit shuttle_nearest_landing)
-            using var missileBuildTimeHold = ZWorld.MissileTurretBuildTimeOff();                     // 1.5 DV191 (kit missile_build_time): Zod's 182 s missile cannon in the Zod rows and the probes (a Play session leaves the switch on)
-            using var ramChainHold = ZWorld.RamChainOff();   // 1.5 DV195 (kit ram_chain_n24_n25): base rules in the Zod rows and the probes
-            using var ramFightHold = ZWorld.RamFightOff();   // 1.5 DV196 (kit mammoth_ram_fight_n26c): base rules in the Zod rows and the probes
-            using var l18RulesHold = ZWorld.L18RulesOff(); using var botBigHold = ZWorld.BotBigTanksOff();   // 1.5 DV197-DV200 (kit level18_rules): base rules in the Zod rows and the probes
-            using var marchGrabHold = ZWorld.MarchGrabOff();   // 1.5 DV203 (kit march_grab_r3): base rules in the Zod rows and the probes
-            using var craneLandEndHold = ZWorld.CraneLandEndOff();   // 1.5 DV206 (kit crane_deck_sound_r3): base rules (the drive to the bridge's centre) in the Zod rows and the probes
-            using var fortGunAnswerHold = ZWorld.FortGunAnswerOff();   // 1.5 DV204 (kit fort_gun_target_r3): base rules in the Zod rows and the probes
-            using var towerDrawnReachHold = ZWorld.TowerDrawnReachOff();   // 1.5 DV208 (kit tower_reach_dv208): base rules in the Zod rows and the probes
-            using var bridgeHealthHold = ZWorld.BridgeHealthOff();   // 1.5 DV207 (kit bridge_health_r3): Zod's 83333 bridge hit points in the Zod rows and the probes
-            using var bridgeDeckAimHold = ZWorld.BridgeDeckAimOff();   // 1.5 DV210 (kit bridge_aim_further_r6): DV26's aim at a bridge (its nearest point) in the Zod rows and the probes
-            using var bigTankUpHold = ZWorld.BigTankUpOff();   // 1.5 DV211 (kit bizon_mammoth_driver_up_r7): Zod's lid for the Mammoth and the Bizon in the Zod rows and the probes
-            using var smallArmsHold = ZWorld.SmallArmsOff();   // 1.5 DV212 (kit small_arms_balance_r8): Zod's bullet damage in the Zod rows and the probes
-            using var l18ContainersHold = ZWorld.L18ContainersOff();   // 1.5 DV201 (kit level18_containers): base rules in the Zod rows and the probes
-            using var lowPitsHold = ZWorld.LowPitsOff();   // 1.5 DV205 (kit pits_no_block_r3): base rules (every impassable tile but lava a sight wall, as DV23 had it) in the Zod rows and the probes
-            using var bigTankGroundHold = ZWorld.BigTankGroundOff();   // 1.5 DV192 / DV193 (kit sim_notes11): Zod's ground for every tank in the Zod rows and the probes
+            using var missileBuildTimeHold = ZWorld.MissileTurretBuildTimeOff();                     // 1.5 DV191 (kit missile_build_time): the baseline's 182 s missile cannon in the baseline rows and the probes (a Play session leaves the switch on)
+            using var ramChainHold = ZWorld.RamChainOff();   // 1.5 DV195 (kit ram_chain_n24_n25): base rules in the baseline rows and the probes
+            using var ramFightHold = ZWorld.RamFightOff();   // 1.5 DV196 (kit mammoth_ram_fight_n26c): base rules in the baseline rows and the probes
+            using var l18RulesHold = ZWorld.L18RulesOff(); using var botBigHold = ZWorld.BotBigTanksOff();   // 1.5 DV197-DV200 (kit level18_rules): base rules in the baseline rows and the probes
+            using var marchGrabHold = ZWorld.MarchGrabOff();   // 1.5 DV203 (kit march_grab_r3): base rules in the baseline rows and the probes
+            using var craneLandEndHold = ZWorld.CraneLandEndOff();   // 1.5 DV206 (kit crane_deck_sound_r3): base rules (the drive to the bridge's centre) in the baseline rows and the probes
+            using var fortGunAnswerHold = ZWorld.FortGunAnswerOff();   // 1.5 DV204 (kit fort_gun_target_r3): base rules in the baseline rows and the probes
+            using var towerDrawnReachHold = ZWorld.TowerDrawnReachOff();   // 1.5 DV208 (kit tower_reach_dv208): base rules in the baseline rows and the probes
+            using var bridgeHealthHold = ZWorld.BridgeHealthOff();   // 1.5 DV207 (kit bridge_health_r3): the baseline's 83333 bridge hit points in the baseline rows and the probes
+            using var bridgeDeckAimHold = ZWorld.BridgeDeckAimOff();   // 1.5 DV210 (kit bridge_aim_further_r6): DV26's aim at a bridge (its nearest point) in the baseline rows and the probes
+            using var bigTankUpHold = ZWorld.BigTankUpOff();   // 1.5 DV211 (kit bizon_mammoth_driver_up_r7): the baseline's lid for the Mammoth and the Bizon in the baseline rows and the probes
+            using var smallArmsHold = ZWorld.SmallArmsOff();   // 1.5 DV212 (kit small_arms_balance_r8): the baseline's bullet damage in the baseline rows and the probes
+            using var l18ContainersHold = ZWorld.L18ContainersOff();   // 1.5 DV201 (kit level18_containers): base rules in the baseline rows and the probes
+            using var lowPitsHold = ZWorld.LowPitsOff();   // 1.5 DV205 (kit pits_no_block_r3): base rules (every impassable tile but lava a sight wall, as DV23 had it) in the baseline rows and the probes
+            using var bigTankGroundHold = ZWorld.BigTankGroundOff();   // 1.5 DV192 / DV193 (kit sim_notes11): the baseline's ground for every tank in the baseline rows and the probes
             bool rpPad = ZWorld.RepairInPlaceDeviation; ZWorld.RepairInPlaceDeviation = false;
-            bool flagStepOff = ZWorld.FlagStepOffDeviation; ZWorld.FlagStepOffDeviation = false;   // 1.5 DV184: the Zod rows park a vehicle on the flag it took
+            bool flagStepOff = ZWorld.FlagStepOffDeviation; ZWorld.FlagStepOffDeviation = false;   // 1.5 DV184: the baseline rows park a vehicle on the flag it took
             bool runOver = ZWorld.RunOverDeviation; ZWorld.RunOverDeviation = false;
-            bool unmannedStop = ZWorld.UnmannedStopDeviation; ZWorld.UnmannedStopDeviation = false;   // DV79: the Zod rows measure base server-level stop alone (a Play session leaves the switch on)
-            bool driverFire = ZWorld.DriverFireDeviation; ZWorld.DriverFireDeviation = false;         // DV87: no hatch driver fires in the Zod rows (a Play session leaves the switch on); put back after the Deviations block
-            using var strikeGroupsHold = ZWorld.StrikeGroupsOff();                                    // DV107: no strike groups in the Zod rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
-            using var cpuShuttleHold = ZWorld.CpuShuttleOff();                                        // DV138: the computer flies no shuttle in the Zod rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
-            using var cpuRepairHold = ZWorld.CpuRepairOff();                                          // DV137: no repair trips of the computer in the Zod rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
-            using var cpuGunManHold = ZWorld.CpuGunManOff();                                         // DV157: the computer mans no gun by the new rule in the Zod rows and in every other row's probe (a Play session leaves the switch on)
-            using var cpuDefendHold = ZWorld.CpuDefendOff();                                          // DV136: no defend orders of the computer in the Zod rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
-            using var sideShuttlesHold = ZWorld.SideShuttlesOff();                                    // DV144: no start ship for a blue player, no second car-park ship in the Zod rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
-            using var bigCrashHold = ZWorld.ShuttleBigCrashOff();                                     // 1.3 item 7 DV154: the 1.2 rough landing (no big crash, no hit points lost) in the Zod rows and the probes (a Play session leaves the switch on)
-            using var mtankAimHold = ZWorld.MTankAimOff();                                            // DV151: Zod's scatter for the medium tank (a Play session leaves the switch on)
+            bool unmannedStop = ZWorld.UnmannedStopDeviation; ZWorld.UnmannedStopDeviation = false;   // DV79: the baseline rows measure base server-level stop alone (a Play session leaves the switch on)
+            bool driverFire = ZWorld.DriverFireDeviation; ZWorld.DriverFireDeviation = false;         // DV87: no hatch driver fires in the baseline rows (a Play session leaves the switch on); put back after the Deviations block
+            using var strikeGroupsHold = ZWorld.StrikeGroupsOff();                                    // DV107: no strike groups in the baseline rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
+            using var cpuShuttleHold = ZWorld.CpuShuttleOff();                                        // DV138: the computer flies no shuttle in the baseline rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
+            using var cpuRepairHold = ZWorld.CpuRepairOff();                                          // DV137: no repair trips of the computer in the baseline rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
+            using var cpuGunManHold = ZWorld.CpuGunManOff();                                         // DV157: the computer mans no gun by the new rule in the baseline rows and in every other row's probe (a Play session leaves the switch on)
+            using var cpuDefendHold = ZWorld.CpuDefendOff();                                          // DV136: no defend orders of the computer in the baseline rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
+            using var sideShuttlesHold = ZWorld.SideShuttlesOff();                                    // DV144: no start ship for a blue player, no second car-park ship in the baseline rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
+            using var bigCrashHold = ZWorld.ShuttleBigCrashOff();                                     // 1.3 item 7 DV154: the 1.2 rough landing (no big crash, no hit points lost) in the baseline rows and the probes (a Play session leaves the switch on)
+            using var mtankAimHold = ZWorld.MTankAimOff();                                            // DV151: the baseline's scatter for the medium tank (a Play session leaves the switch on)
             using var mtankHurryHold = ZWorld.MTankHurryOff();                                        // DV150: no medium tank hurry (a Play session leaves the switch on)
             using var mtankHold = ZWorld.MTankOff();                                                  // DV145: base build lists, no medium tank (a Play session leaves the switch on)
-            using var handGunHold = ZWorld.HandGunOff();                                              // DV146: no mech hand gun in the Zod rows (a Play session leaves the switch on)
-            using var mechHpHold = ZWorld.MechHpOff(); using var mechMixHold = ZWorld.MechMixOff();   // DV147 / DV148: Zod's mech (6756 HP) and DV145's own computer rule in the Zod rows (a Play session leaves the switches on)
-            using var gatlingBuffHold = ZWorld.GatlingBuffOff();                                     // DV170: Zod's gatling (120 px, 39 HP a hit) in the Zod rows and the probes (a Play session leaves the switch on)
-            using var sprintOrderHold = ZWorld.SprintOrderOff();                                     // DV178: no sprint order in the Zod rows and the probes (a Play session leaves the switch on)
-            using var fortTurretRofHold = ZWorld.FortTurretRofOff();                                 // DV177: Zod's reload for a missile cannon on a fort's tower in the Zod rows and the probes (a Play session leaves the switch on)
-            using var gunLossHold = ZWorld.GunLossOff();                                              // DV149: no lost hand gun in the Zod rows (a Play session leaves the switch on)
-            using var highGroundHold = ZWorld.HighGroundOff();                                        // DV162: Zod's flat range in the Zod rows (a Play session leaves the switch on)
-            using var heavyRockHold = ZWorld.HeavyRockOff();                                          // DV164: no rock cleared by an idle heavy tank in the Zod rows (a Play session leaves the switch on)
-            using var towerAnswerHold = ZWorld.TowerAnswerOff();                                      // DV153: Zod's auto-target rules for fort tower guns in the Zod rows (a Play session leaves the switch on)
-            using var toughSteadyHold = ZWorld.ToughSteadyOff();                                      // DV123: Toughs as Zod has them in the Zod rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
-            using var noAutoFlagHold = ZWorld.NoAutoFlagOff();                                        // DV130: Zod's flag runs in the Zod rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
-            using var heavyFallHold = ZWorld.HeavyFallOff();                                          // DV124: no tree felled by a big faller in the Zod rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
-            using var grenadeBoostHold = ZWorld.GrenadeBoostOff();                                    // DV104: Zod's grenade in the Zod rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
-            bool riflePair = ZWorld.RiflePairDeviation; ZWorld.RiflePairDeviation = false;       // DV78: Zod's rifle damage in the Zod rows
-            using var sniperBalHold = ZWorld.SniperBalanceOff();                                   // 1.2: Zod's sniper (0.80 hit, 0.40 s) in the Zod rows and the probes (a Play session leaves the switch on)
+            using var handGunHold = ZWorld.HandGunOff();                                              // DV146: no mech hand gun in the baseline rows (a Play session leaves the switch on)
+            using var mechHpHold = ZWorld.MechHpOff(); using var mechMixHold = ZWorld.MechMixOff();   // DV147 / DV148: the baseline's mech (6756 HP) and DV145's own computer rule in the baseline rows (a Play session leaves the switches on)
+            using var gatlingBuffHold = ZWorld.GatlingBuffOff();                                     // DV170: the baseline's gatling (120 px, 39 HP a hit) in the baseline rows and the probes (a Play session leaves the switch on)
+            using var sprintOrderHold = ZWorld.SprintOrderOff();                                     // DV178: no sprint order in the baseline rows and the probes (a Play session leaves the switch on)
+            using var fortTurretRofHold = ZWorld.FortTurretRofOff();                                 // DV177: the baseline's reload for a missile cannon on a fort's tower in the baseline rows and the probes (a Play session leaves the switch on)
+            using var gunLossHold = ZWorld.GunLossOff();                                              // DV149: no lost hand gun in the baseline rows (a Play session leaves the switch on)
+            using var highGroundHold = ZWorld.HighGroundOff();                                        // DV162: the baseline's flat range in the baseline rows (a Play session leaves the switch on)
+            using var heavyRockHold = ZWorld.HeavyRockOff();                                          // DV164: no rock cleared by an idle heavy tank in the baseline rows (a Play session leaves the switch on)
+            using var towerAnswerHold = ZWorld.TowerAnswerOff();                                      // DV153: the baseline's auto-target rules for fort tower guns in the baseline rows (a Play session leaves the switch on)
+            using var toughSteadyHold = ZWorld.ToughSteadyOff();                                      // DV123: Toughs as the baseline has them in the baseline rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
+            using var noAutoFlagHold = ZWorld.NoAutoFlagOff();                                        // DV130: the baseline's flag runs in the baseline rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
+            using var heavyFallHold = ZWorld.HeavyFallOff();                                          // DV124: no tree felled by a big faller in the baseline rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
+            using var grenadeBoostHold = ZWorld.GrenadeBoostOff();                                    // DV104: the baseline's grenade in the baseline rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
+            bool riflePair = ZWorld.RiflePairDeviation; ZWorld.RiflePairDeviation = false;       // DV78: the baseline's rifle damage in the baseline rows
+            using var sniperBalHold = ZWorld.SniperBalanceOff();                                   // 1.2: the baseline's sniper (0.80 hit, 0.40 s) in the baseline rows and the probes (a Play session leaves the switch on)
             bool overtake = ZWorld.OvertakeDeviation; ZWorld.OvertakeDeviation = false;         // DV105: the rows measure without faster units passing (a Play session may leave the switch on)
             bool calmMove = ZWorld.CalmMoveDeviation; ZWorld.CalmMoveDeviation = false;         // b49: the rows measure without calm movement (a Play session leaves the switch on)
-            using var heroSquadHold = ZWorld.HeroSquadsOff();                                         // DV108: the maps as Zod has them, no extra hero squads (a Play session leaves the switch on); put back when this method ends
-            using var proneTargetHold = ZWorld.ProneTargetOff();                                      // DV122: no sniper cover in the Zod rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
-            using var groundFireHold = ZWorld.GroundFireOff();                                        // DV117: no burning ground bites in the Zod rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
-            using var jeepChargeHold = ZWorld.JeepChargeOff();                                        // DV121: no jeep charges in the Zod rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
+            using var heroSquadHold = ZWorld.HeroSquadsOff();                                         // DV108: the maps as the baseline has them, no extra hero squads (a Play session leaves the switch on); put back when this method ends
+            using var proneTargetHold = ZWorld.ProneTargetOff();                                      // DV122: no sniper cover in the baseline rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
+            using var groundFireHold = ZWorld.GroundFireOff();                                        // DV117: no burning ground bites in the baseline rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
+            using var jeepChargeHold = ZWorld.JeepChargeOff();                                        // DV121: no jeep charges in the baseline rows and in every other row's probe (a Play session leaves the switch on); put back when this method ends
             bool kc1Fort = ZWorld.FortRunDeviation, kc1Rock = ZWorld.RockRoundDeviation, kc1Overlap = ZWorld.FriendsOverlap;   // KC1: nor with DV102, DV103 or the overlap option
             ZWorld.FortRunDeviation = ZWorld.RockRoundDeviation = ZWorld.FriendsOverlap = false;
             bool calmFollow = ZWorld.CalmFollowDeviation; ZWorld.CalmFollowDeviation = false;   // DV109: the rows measure without calm follow (a Play session leaves the switch on)
-            // so Zod's end check (at most one team with units) ends them on the first tick and DV10 then halted every mover: the movement,
+            // so the baseline's end check (at most one team with units) ends them on the first tick and DV10 then halted every mover: the movement,
             // grenade and REAL-clock rows measured 0.000. DV10 is measured on its own in the Deviations block (DevEndFreeze).
-            bool elbDev = ZWorld.ElectrobotDeviation, elbBot = ZWorld.ElectrobotBotDeviation; ZWorld.ElectrobotDeviation = ZWorld.ElectrobotBotDeviation = false;   // electrobot_v1 DV45 / DV46: Zod's six robots
+            bool elbDev = ZWorld.ElectrobotDeviation, elbBot = ZWorld.ElectrobotBotDeviation; ZWorld.ElectrobotDeviation = ZWorld.ElectrobotBotDeviation = false;   // electrobot_v1 DV45 / DV46: the baseline's six robots
             bool endFreeze = ZWorld.EndFreezeDeviation; ZWorld.EndFreezeDeviation = false;
             try
             {
@@ -126,7 +126,7 @@ namespace GarisKomando.EditorTools
                 RunTest(rows);
                 CombatTests(rows);
                 RulesTests(rows);
-                ZodReferenceTests(rows);                                            // parity P8: Zod-source constants + real-clock measurements (GarisKomandoParity.Zod.cs)
+                ClassicReferenceTests(rows);                                            // Classic constants and real-time measurements
             }
             catch (Exception ex) { rows.Add(new Row { test = "parity suite ran to the end", expected = "no exception", measured = ex.GetType().Name + ": " + ex.Message, pass = false }); }
             finally { ZWorld.EndFreezeDeviation = endFreeze; }
@@ -169,12 +169,12 @@ namespace GarisKomando.EditorTools
             sb.AppendLine("# GarisKomando Z-parity report");
             sb.AppendLine();
             sb.AppendLine($"Generated {DateTime.Now:yyyy-MM-dd HH:mm} by `GarisKomando/Run Parity Report` (headless base sim, 100 Hz ticks). " +
-                          $"**{pass}/{rows.Count} PASS, {fail} FAIL**. Speeds in Zod px/s (16 px = 1 tile = 2 m); tolerance 2 %.");
+                          $"**{pass}/{rows.Count} PASS, {fail} FAIL**. Speeds in map pixels per second (16 px = 1 tile = 2 m); tolerance 2 %.");
             sb.AppendLine();
             // "| FAIL |" while the cells said **FAIL**), and the failing rows listed up front so nobody has to count them.
             sb.AppendLine(fail == 0 ? "Failing rows: none." : $"Failing rows ({fail}): " + string.Join("; ", rows.Where(r => !r.pass).Select(r => r.test)) + ".");
             sb.AppendLine();
-            sb.AppendLine("| Test | Expected (Zod) | Measured (GarisKomando) | Result | Note |");
+            sb.AppendLine("| Test | Expected (Classic) | Measured (GarisKomando) | Result | Note |");
             sb.AppendLine("|---|---|---|---|---|");
             foreach (var r in rows) sb.AppendLine($"| {r.test} | {r.expected} | {r.measured} | {(r.pass ? "PASS" : "FAIL")} | {r.note} |");
             var devs = CollectDeviations(PlayerPrefs.GetInt);                        // deliberate GarisKomando changes, read + measured live (GarisKomandoParity.Deviations.cs)
@@ -312,11 +312,11 @@ namespace GarisKomando.EditorTools
             // the squad walks single file (DV24 keep-clear), so the spread is (members - 1) x the squad gap; the old 32 px was written for the
             int squadGap = (int)Math.Round(ZPathing.SquadSpacing * ZFormation.BodyScale(lead.Type)), spreadMax = (squad.Count - 1) * squadGap + 8;
             rows.Add(new Row { test = "squad: order cloned to minions, orders to a minion rejected", expected = "cloned, rejected", measured = $"{(cloned ? "cloned" : "NOT cloned")}, {(rejected ? "rejected" : "accepted")}", pass = cloned && rejected });
-            rows.Add(new Row { test = spaced ? "squad: minions walk behind the leader and stop with it (GarisKomando pathing spacing replaces Zod's stacking)" : "squad: minions stop when the leader finishes (no formation offsets)",
+            rows.Add(new Row { test = spaced ? "squad: minions walk behind the leader and stop with it (GarisKomando pathing spacing replaces Classic's stacking)" : "squad: minions stop when the leader finishes (no formation offsets)",
                                expected = spaced ? $"stopped, spread <= {spreadMax} px ({squad.Count - 1} x {squadGap} px squad gap + 8), members >= 11 px apart" : "stopped, spread < 1 tile",
                                measured = $"{(stopped ? "stopped" : "still moving")}, max spread {maxSpread} px{(spaced ? $", closest members {minGap:F1} px" : "")}",
                                pass = stopped && (spaced ? maxSpread <= spreadMax && minGap >= 11 : maxSpread < 16),
-                               note = spaced ? "research 6.3: Zod stacks a squad on one pixel; GarisKomando keeps them apart (Sim/ZSeparation.cs, ZPathing.SquadSpacing); single file over the (51,58) bridge" : null });
+                               note = spaced ? "research 6.3: Classic stacks a squad on one pixel; GarisKomando keeps them apart (Sim/ZSeparation.cs, ZPathing.SquadSpacing); single file over the (51,58) bridge" : null });
         }
 
         static void VehicleWaterTest(List<Row> rows)
@@ -384,7 +384,7 @@ namespace GarisKomando.EditorTools
                 double rate = (double)hits / shots, cd = (lastShot - firstShot) / (shots - 1);
                 rows.Add(new Row { test = $"{type}: hit rate over {shots} shots", expected = $"{a.DamageChance:P0}", measured = $"{rate:P1}", pass = Math.Abs(rate - a.DamageChance) <= 0.02 });
                 rows.Add(new Row { test = $"{type}: damage per hit / cooldown", expected = $"{a.Damage} HP / {a.AttackSpeed:F3} s", measured = $"{(badDmg == 0 ? a.Damage.ToString() : badDmg + " wrong")} HP / {cd:F3} s",
-                                   pass = badDmg == 0 && Math.Abs(cd - a.AttackSpeed) <= 0.011, note = "cooldown rounds up to the next 10 ms tick like Zod" });
+                                   pass = badDmg == 0 && Math.Abs(cd - a.AttackSpeed) <= 0.011, note = "cooldown rounds up to the next 10 ms tick like Classic" });
             }
             // sniping share: sniper vs a crewed blue jeep, driver refilled after each driver hit
             {
@@ -419,8 +419,8 @@ namespace GarisKomando.EditorTools
                 rows.Add(new Row { test = "splash: 1666 HP r40 at centre / at R/2 / own team / neutral debris 40 HP", expected = "1666 / 833 / 0 / 40",
                                    measured = $"{full} / {half} / {own} / {debris}", pass = full == 1666 && half == 833 && own == 0 && debris == 40 });
             }
-            // H0 round 2: splash rounding at awkward distances = Zod's float maths (float mag, float / int ratio,
-            // then double). Fixed literals from IEEE single precision (x86-64 Zod); a double-precision ratio gives 400 / 679 / 99 / 800 / 400.
+            // H0 round 2: splash rounding at awkward distances = the baseline's float maths (float mag, float / int ratio,
+            // then double). Fixed literals from IEEE single precision (x86-64 the baseline); a double-precision ratio gives 400 / 679 / 99 / 800 / 400.
             {
                 var w = Legacy(9);
                 var blue = Dummy(w, "robot", "grunt", 64, 14, Team.Blue);
@@ -433,9 +433,9 @@ namespace GarisKomando.EditorTools
                     got.Add(h0 - blue.Health);
                 }
                 var zod = new[] { 399, 680, 100, 799, 399 };
-                rows.Add(new Row { test = "splash rounding like Zod's float maths: 1000 HP r50 at 30 / 16 / 45 / 10 px / (18,24)", expected = string.Join(" / ", zod),
+                rows.Add(new Row { test = "splash rounding like Classic's float maths: 1000 HP r50 at 30 / 16 / 45 / 10 px / (18,24)", expected = string.Join(" / ", zod),
                                    measured = string.Join(" / ", got), pass = got.SequenceEqual(zod),
-                                   note = "Zod: float mag / int radius = float, then 1.0 - ratio in double; 18 of 50 distances differ by 1 HP if the ratio stays double" });
+                                   note = "Classic: float mag / int radius = float, then 1.0 - ratio in double; 18 of 50 distances differ by 1 HP if the ratio stays double" });
             }
             // tank lid opens ~80 % of engagements against snipe-capable units
             {

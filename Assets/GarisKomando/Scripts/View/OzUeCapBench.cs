@@ -78,7 +78,7 @@ namespace GarisKomando
         {
             try
             {
-                string staging = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging"));
+                string staging = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review"));
                 if (v13)
                 {
                     string d13 = Path.Combine(staging, "v1_3", "solutions", "item08_ue_unit_cap");

@@ -150,7 +150,7 @@ namespace GarisKomando.EditorTools
         }
 
         /// <summary>The waiting order. A red sniper squad gets the same attack order twice (the right-click on a manned blue jeep,
-        /// given again with Shift) and shoots the jeep's driver out through the game's own rules. Zod drops the first waypoint of
+        /// given again with Shift) and shoots the jeep's driver out through the game's own rules. The baseline drops the first waypoint of
         /// every attacker only: the second one, given while the jeep was manned, would go on as an attack on
         /// a jeep that is now empty. The jeep never shoots, never dies and is kept empty afterwards (the DV58 lock).
         /// Returns: 1 = the driver was shot out while the second order was still waiting; attack orders on the jeep left in the red
@@ -242,7 +242,7 @@ namespace GarisKomando.EditorTools
                 }
                 var crew = CaeOwnCrewStops();
                 var stale = CaeStaleOrder(true);
-                var staleOff = CaeStaleOrder(false);                                                  // the same case as Zod has it: shows what the rule removes
+                var staleOff = CaeStaleOrder(false);                                                  // the same case as the baseline has it: shows what the rule removes
                 var table = CaeCursorTable();
                 // a selection that cannot attack (a crane): Ctrl builds the attack order, the rules refuse it (the cursor says so: nono)
                 var wc = CaeWorld(882, "crane", "gun", out var crane, out var cg);
@@ -250,7 +250,7 @@ namespace GarisKomando.EditorTools
                 bool craneBuilt = ZWorld.EmptyClickWaypoint(crane, cg, true, ref cw) && cw.mode == WpMode.Attack;
                 wc.SendWaypoints(Team.Red, crane, new[] { cw });
                 bool craneOk = craneBuilt && (crane.CanAttack() ? crane.Waypoints.Count == 1 : crane.Waypoints.Count == 0);
-                // the switch off: the rule steps aside for every unit and for the cursor (Zod's table applies)
+                // the switch off: the rule steps aside for every unit and for the cursor (the baseline's table applies)
                 ZWorld.CtrlAttackEmptyDeviation = false;
                 var t1 = CaeClick(cg); var t2 = CaeClick(cg);
                 bool off = !ZWorld.EmptyClickWaypoint(crane, cg, false, ref t1) && !ZWorld.EmptyClickWaypoint(crane, cg, true, ref t2)
@@ -261,7 +261,7 @@ namespace GarisKomando.EditorTools
                       $"{n} units left alone for 60 s in range, no enemy on the map: {shots} shots at the empty target, {aimed} ticks aimed at it, {hurt} targets hurt. " +
                       $"The same {n} units ordered with Ctrl: {built} attack orders, {accepted} accepted by the rules, {damaged} targets damaged within 30 s. " +
                       $"A light tank ordered with Ctrl onto an empty heavy tank, then a grunt of its team is sent in: {(crew[0] == 1 ? "hit, then entered" : "NOT hit and entered")}; afterwards {crew[1]} shots at it, {crew[2]} health lost, order or target kept: {(crew[3] == 0 ? "no" : "YES")}. " +
-                      $"A sniper squad whose attack order on a manned jeep is queued twice shoots its driver out: {(stale[0] == 1 ? "shot out while the second order waited" : "NOT reached, the second order was not waiting")}; attack orders on the empty jeep left in the lists: {stale[1]}; in the next 30 s {stale[2]} shots at it, {stale[3]} ticks aimed at it, {stale[4]} health lost (the same case with the rule off, as in Zod: {(staleOff[0] == 1 ? "shot out" : "NOT reached")}, {staleOff[1]} orders left, {staleOff[2]} shots at the empty jeep). " +
+                      $"A sniper squad whose attack order on a manned jeep is queued twice shoots its driver out: {(stale[0] == 1 ? "shot out while the second order waited" : "NOT reached, the second order was not waiting")}; attack orders on the empty jeep left in the lists: {stale[1]}; in the next 30 s {stale[2]} shots at it, {stale[3]} ticks aimed at it, {stale[4]} health lost (the same case with the rule off, under Classic rules: {(staleOff[0] == 1 ? "shot out" : "NOT reached")}, {staleOff[1]} orders left, {staleOff[2]} shots at the empty jeep). " +
                       $"Cursor: {table[0]} kinds of selection, the attack cursor without Ctrl {table[1]} times, {table[2]} answers off the table. " +
                       $"A crane ordered with Ctrl: {(craneOk ? (crane.CanAttack() ? "attacks" : "refused, it has no weapon") : "CHECK")}. Switch off: {(off ? "the rule steps aside" : "CHECK")}";
                 ok = plainAttack == 0 && entered == robots && moved == vehicles && refused == guns && harmed == 0
@@ -275,7 +275,7 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV81", change = "Ctrl to attack an empty vehicle or gun: a plain right-click on one is never an attack order",
                 zod = "the order table gives every selected vehicle and gun an ATTACK order on anything that is not of its team, the null team included ('they attack everything'); robots get ENTER on an empty vehicle or gun  and cannot be told to attack one; the cursor shows ENTER as soon as one robot is selected, also when the vehicles of the same selection will attack. Nothing fires on the null team by itself; when a driver is shot out every unit attacking it lets go, but only the FIRST waypoint of each is dropped: an attack order on it that waits further back in a list stays and is carried out on the empty vehicle later ",
-                gariskomando = "the player's input, and one rule for human teams; the CPU's orders are untouched. A right-click on an empty vehicle or gun without Ctrl: robots get the ENTER order as before, vehicles a plain move to the clicked point (they stop next to it), guns no order (refused, with the refused sound); the cursor is ENTER with a robot in the selection, else MOVE, guns only the gun cursor, never ATTACK. With Ctrl held, the key that attacks a neutral building: the ATTACK order for every selected unit, robots included, with the ATTACK cursor, mark and sounds (a selection with no weapon: the no-go cursor, refused). As in Zod nothing fires on an empty vehicle or gun by itself, an attack ends when a robot of the attacker's team gets in (CanAttackObject), and units attacking a vehicle whose driver is shot out let go of it: finishing it off takes Ctrl. New in the rules, human teams only: when a crew is shot out, an attack order on that vehicle or gun that still waits in a unit's list (a Shift queue, or an order pushed back by a step aside, a back-off or a rock in the way) is dropped as well, so it is never carried out on the empty vehicle; CPU teams keep base rule (Sim/ZWorld.EmptyTargets.cs; Sim/ZWorld.cs UpdateObjectDriverHealth; View/PlayerInput.cs BuildWaypoint; UI/GarisKomandoCursors.cs Decide)",
+                gariskomando = "the player's input, and one rule for human teams; the CPU's orders are untouched. A right-click on an empty vehicle or gun without Ctrl: robots get the ENTER order as before, vehicles a plain move to the clicked point (they stop next to it), guns no order (refused, with the refused sound); the cursor is ENTER with a robot in the selection, else MOVE, guns only the gun cursor, never ATTACK. With Ctrl held, the key that attacks a neutral building: the ATTACK order for every selected unit, robots included, with the ATTACK cursor, mark and sounds (a selection with no weapon: the no-go cursor, refused). Under Classic rules, nothing fires on an empty vehicle or gun by itself, an attack ends when a robot of the attacker's team gets in (CanAttackObject), and units attacking a vehicle whose driver is shot out let go of it: finishing it off takes Ctrl. New in the rules, human teams only: when a crew is shot out, an attack order on that vehicle or gun that still waits in a unit's list (a Shift queue, or an order pushed back by a step aside, a back-off or a rock in the way) is dropped as well, so it is never carried out on the empty vehicle; CPU teams keep base rule (Sim/ZWorld.EmptyTargets.cs; Sim/ZWorld.cs UpdateObjectDriverHealth; View/PlayerInput.cs BuildWaypoint; UI/GarisKomandoCursors.cs Decide)",
                 measured = got,
                 toggle = "ZWorld.CtrlAttackEmptyDeviation (code switch, on by default in the game and headless; off in every baseline row of the parity report. One rule of the simulation reads it: the dropped waiting orders, human teams only)",
                 status = ok ? DevActive : DevCheck,

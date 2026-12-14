@@ -85,7 +85,7 @@ namespace GarisKomando
     /// model's own door (2-10 cm proud, no co-planar faces) that slides apart (robot factory, fort) or rolls up (vehicle
     /// factory) over a dark opening; team-coloured beacons that blink while the Sim produces, glowing windows, a progress
     /// strip on the lintel driven by ZObject.ProductionProgress, vent smoke, a warm light while the door is open, and the
-    /// exit staging: a new unit starts inside the opening and walks / rolls out along its Zod force-move path.
+    /// exit staging: a new unit starts inside the opening and walks / rolls out along its baseline force-move path.
     /// Timing is taken from the Sim only: the door opens doorLead sim-seconds before BFinal (never for cannons or at the
     /// unit cap), stays open until the new squad / vehicle is out, then closes. View only: nothing here changes the Sim.
     /// </summary>
@@ -148,7 +148,7 @@ namespace GarisKomando
             splitX = Mathf.Clamp(P(spec.split, 0, 0).x + spec.doorNudge.x, doorMin.x + 0.05f, doorMax.x - 0.05f);
             panelZ = doorMin.z + PanelGap;
             edgeZ = spec.floor != null && spec.floor.Length > 0 ? P(0, 0, spec.floor[spec.floor.Length - 1].x).z : doorMin.z + 1f;
-            // exit direction from the Zod anchors (creation point -> force-move exit), rig-local
+            // exit direction from the baseline anchors (creation point -> force-move exit), rig-local
             if (b.GetCreationPoint(out int cx, out int cy) && b.GetCreationMovePoint(out int ex, out int ey))
             {
                 var a = transform.InverseTransformPoint(ZGame.PxToWorld(cx, cy)); var e = transform.InverseTransformPoint(ZGame.PxToWorld(ex, ey));
@@ -357,7 +357,7 @@ namespace GarisKomando
 
         Vector3 DoorWorld() => transform.TransformPoint((doorMin + doorMax) * 0.5f);
 
-        /// <summary>GW1 (DoorWear): the drawn door opening on the ground (world, y = 0), its outward direction (Zod's creation point ->
+        /// <summary>GW1 (DoorWear): the drawn door opening on the ground (world, y = 0), its outward direction (baseline creation point ->
         /// exit) and its width in metres. False before the rig is built or when the model has no door.</summary>
         public bool DoorOnGround(out Vector3 centre, out Vector3 outward, out float width)
         {

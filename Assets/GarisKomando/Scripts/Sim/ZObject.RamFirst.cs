@@ -21,7 +21,7 @@ namespace GarisKomando.Sim
     /// or agro range with a known way), the NEAREST of them comes first (squared centre distance, whole numbers; ties by object order). The
     /// attack-move pick draws its random number as before (the draw sequence is unchanged) and then takes the nearest RAM-FIRST one, if any.
     /// Jeep, light tank, robots, buildings: unchanged (it picks and shoots as before).</para>
-    /// <para>FALLBACK: a target it cannot reach falls back to the old behaviour (stand and fire, Zod's / DV9's) for <see cref="RamFirstCoolTicks"/>
+    /// <para>FALLBACK: a target it cannot reach falls back to the old behaviour (stand and fire, baseline / DV9's) for <see cref="RamFirstCoolTicks"/>
     /// ticks: its step blocked by a wall / water / rock, standing still for <see cref="RamFirstHeldTicks"/> ticks while it should drive (held by
     /// other units, the ram never starting), the chase longer than <see cref="RamFirstMaxTicks"/> ticks, or the pathing marks the target unreachable.
     /// HOLD POSITION: no chase (unchanged). A plain MOVE order is obeyed (no detour: only ATTACK / AGRO waypoints and the idle pick chase).</para>
@@ -62,8 +62,8 @@ namespace GarisKomando.Sim
 
         long RamFirstD2(ZObject t) { long dx = t.CenterX - CenterX, dy = t.CenterY - CenterY; return dx * dx + dy * dy; }
 
-        /// <summary>CheckPassiveEngage, before Zod's pick (every 0.5 s): an idle big tank with RAM-FIRST targets in range takes the nearest one
-        /// (engaged at once, an AGRO waypoint on it: ProcessAgroWP drives in). True = picked (Zod's pick does not run this time).</summary>
+        /// <summary>CheckPassiveEngage, before the baseline's pick (every 0.5 s): an idle big tank with RAM-FIRST targets in range takes the nearest one
+        /// (engaged at once, an AGRO waypoint on it: ProcessAgroWP drives in). True = picked (the baseline's pick does not run this time).</summary>
         bool RamFirstPassive(bool engageOnly)
         {
             if (!ZWorld.BigTankRamFirstDeviation) return false;

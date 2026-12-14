@@ -15,7 +15,7 @@ namespace GarisKomando.EditorTools
     ///     last or later: its normal rate), never at the rammed heavy (0 shots, 0 ticks with the heavy as its target), and it is on a target every
     ///     tick from the first look on (0 ticks without one while an enemy stands in range).
     ///  B. The target it fights during the ram is destroyed: it is on the other one within <see cref="ZObject.RamLookTicks"/> ticks (DV196 off:
-    ///     Zod's 0.5 s passive look: up to 50 ticks without a target, measured).
+    ///     baseline 0.5 s passive look: up to 50 ticks without a target, measured).
     ///  C. No other enemy in range: during the ram 0 shots, 0 ticks with the rammed heavy as its target (its fire held).
     ///  D. A column of three enemy medium tanks (DV195's chain) with an enemy heavy beside in range: all three rammed, 0 shots and 0 target ticks at
     ///     any rammed one, shots at the heavy.
@@ -62,7 +62,7 @@ namespace GarisKomando.EditorTools
                 var on = Scene(settings, 120, 2, true, 40);
                 Set("RamFightDeviation", false); var off = Scene(settings, 120, 2, true, 40); Set("RamFightDeviation", true);
                 sb.AppendLine(OzV11Kit.Verdict(on.killDone && on.switchTicks >= 0 && on.switchTicks <= ZObject.RamLookTicks && on.atRam == 0 && on.tgtRam == 0,
-                    $"B its target destroyed during the ram: on the other one {on.switchTicks} ticks later (want <= {ZObject.RamLookTicks}); DV196 off: {off.switchTicks} ticks (Zod's 0.5 s passive look, up to 50); shots at a rammed one {on.atRam}, a rammed one its target {on.tgtRam} ticks"));
+                    $"B its target destroyed during the ram: on the other one {on.switchTicks} ticks later (want <= {ZObject.RamLookTicks}); DV196 off: {off.switchTicks} ticks (Classic's 0.5 s passive look, up to 50); shots at a rammed one {on.atRam}, a rammed one its target {on.tgtRam} ticks"));
                 // C
                 var c = Scene(settings, 120, 0, true, -1);
                 sb.AppendLine(OzV11Kit.Verdict(c.rammed && c.shots == 0 && c.tgtRam == 0 && c.withTarget == 0,

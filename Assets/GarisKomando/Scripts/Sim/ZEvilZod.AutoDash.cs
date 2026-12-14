@@ -7,7 +7,7 @@ namespace GarisKomando.Sim
     /// <list type="bullet">
     /// <item>the dash is ready (its cooldown over) and the gun is ready by the end of the windup (EvilDashAllowed, as for an ordered dash);</item>
     /// <item>he is under attack: an enemy's hit on him (ZObject.LastEnemyHit, enemy teams only) at most <see cref="ZEvilAutoDash.UnderFireSec"/> s ago;</item>
-    /// <item>no enemy unit he can attack stands in his shot range (WithinAttackRadius: his range, Zod's barriers, DV23's line): with one in range he stands and fires;</item>
+    /// <item>no enemy unit he can attack stands in his shot range (WithinAttackRadius: his range, the baseline's barriers, DV23's line): with one in range he stands and fires;</item>
     /// <item>the nearest enemy unit he can attack (CanAttackObject; on the ground; a clear line and no barrier, the dash's own sight rule) is inside the dash range
     /// (<see cref="ZEvilZod.DashRangePx"/>), and the ordered dash's plan finds its landing spot (EvilDashPlan: no cliff, no lava, no deep water, no hull on the line,
     /// the stop at most <see cref="ZEvilZod.DashMaxLandPx"/> from that enemy);</item>

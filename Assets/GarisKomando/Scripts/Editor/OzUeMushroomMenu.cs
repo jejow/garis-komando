@@ -13,7 +13,7 @@ namespace GarisKomando
         {
             if (!Application.isPlaying) { Debug.LogWarning("[Garis Komando NukeMushroom] enter Play and open the unit editor first"); return; }
             if (string.IsNullOrEmpty(OzUeMushroomCheck.Folder))
-                OzUeMushroomCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_4/kits/ue_nuke_mushroom/proof_play"));
+                OzUeMushroomCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_4/kits/ue_nuke_mushroom/proof_play"));
             OzUeMushroomCheck.Begin();
         }
 

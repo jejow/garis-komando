@@ -31,7 +31,7 @@ namespace GarisKomando.EditorTools
         static string outSub = "candidates"; static bool gentle;
         static Pose[] Active => gentle ? Gentle : Poses;
         static string Pre => gentle ? "v" : "";
-        public static string OutDir => Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/kits/l17_card_variants_r7/proof/" + outSub)).Replace('\\', '/');
+        public static string OutDir => Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_5/kits/l17_card_variants_r7/proof/" + outSub)).Replace('\\', '/');
 
         struct Pose { public int n; public string name; public Vector3 p, l; public float fov, tod; public bool storm; }
         static Pose V(int n, string name, float px, float py, float pz, float lx, float ly, float lz, float fov, float tod, bool storm) =>

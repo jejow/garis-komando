@@ -59,7 +59,7 @@ namespace GarisKomando
             var d = new DirectoryInfo(Application.dataPath);
             for (int i = 0; i < 8 && d != null; i++, d = d.Parent)
             {
-                var staging = Path.Combine(d.FullName, "work", "staging");
+                var staging = Path.Combine(d.FullName, "Captures", "Review");
                 if (!Directory.Exists(staging)) continue;
                 foreach (var stage in Directory.GetDirectories(staging))
                 {
@@ -273,7 +273,7 @@ namespace GarisKomando
             yield return BackAndBlue();
             yield return BlueLevel();
             yield return BackToMain(memBefore);
-            yield return ZodExact();
+            yield return ClassicExact();
             yield return Small();
             Finish();
         }
@@ -497,7 +497,7 @@ namespace GarisKomando
                   m.ProofView == "Main" && OzFactionPosters.Unloaded > unl && n == 0 && memAfter < memOn);
         }
 
-        IEnumerator ZodExact()
+        IEnumerator ClassicExact()
         {
             PlayerPrefs.SetInt(ZConst.ClassicRulesKey, 1);
             yield return OpenByPlay("P12");
@@ -506,7 +506,7 @@ namespace GarisKomando
             m.ProofFactionClick(OzFaction.Blue); yield return Real(0.6f);
             Check($"P12 'Classic mode': the EvilZod poster locked (shade {(lockRt && lockRt.gameObject.activeInHierarchy)}), a click answers ui_disabled ({Sounds(l0, "ui_disabled")} x), the screen stays ({m.ProofView}), the side unchanged",
                   lockRt && lockRt.gameObject.activeInHierarchy && GarisKomandoMainMenu.FactionLocked == locked + 1 && Sounds(l0, "ui_disabled") >= 1 && m.ProofView == "Faction" && OzPlayBlue.Box == box);
-            yield return Shot("zod_exact_locked");
+            yield return Shot("classic_rules_locked");
             if (hadExact) PlayerPrefs.SetInt(ZConst.ClassicRulesKey, exactWas); else PlayerPrefs.DeleteKey(ZConst.ClassicRulesKey);
             m.ProofFactionBack(); yield return Real(1.5f);
         }

@@ -4,17 +4,17 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// GarisKomando deviation DV103 (version 1.1, walking round rocks). Zod plans the path of a unit that carries explosives (a Tough, a
+    /// GarisKomando deviation DV103 (version 1.1, walking round rocks). The baseline plans the path of a unit that carries explosives (a Tough, a
     /// robot with grenades, a vehicle with a missile gun) on the grid on which destroyable rocks are open ground
     /// (the "no rocks" grids), and the unit blasts every rock that stands on that line or path when it
     /// bumps into it, even when the rock only clips a corner and the way round is hardly longer.
     /// With DV103, when such a unit's path or straight line runs through a destroyable rock, its way round on the normal grid is
     /// measured too; when the way round exists and is at most RockRatio times as long AND at most RockExtra px longer, the unit
-    /// walks or drives round (it plans on the normal grid); otherwise (no way round, or clearly longer) it blasts as in Zod.
+    /// walks or drives round (it plans on the normal grid); otherwise (no way round, or clearly longer) it blasts under Classic rules.
     /// The choice is kept for the same goal for RockKeep s (no change of mind while it walks). Lengths are geometric (tile steps,
-    /// 16 px a side, 22.6 px a diagonal, each step weighted by its ground as Zod's search weighs it: a road shorter, water longer),
-    /// measured by the rule's own small search; Zod's own search is not touched.
-    /// Every team alike. Off (Classic mode, the parity rows): Zod's choice exactly.
+    /// 16 px a side, 22.6 px a diagonal, each step weighted by its ground as the baseline's search weighs it: a road shorter, water longer),
+    /// measured by the rule's own small search; the baseline's own search is not touched.
+    /// Every team alike. Off (Classic mode, the parity rows): the baseline's choice exactly.
     /// </summary>
     public sealed partial class ZPathing
     {
@@ -29,7 +29,7 @@ namespace GarisKomando.Sim
 
         readonly Dictionary<int, (int gx, int gy, bool round, double until)> rockChoice = new Dictionary<int, (int, int, bool, double)>();
 
-        /// <summary>DV103: the "has explosives" argument of the unit's path search (Zod: HasExplosives()). False = plan on the normal grid
+        /// <summary>DV103: the "has explosives" argument of the unit's path search (the baseline: HasExplosives()). False = plan on the normal grid
         /// (rocks are walls): the way round.</summary>
         public bool PlansThroughRocks(ZObject o, int sx, int sy, int ex, int ey)
         {
@@ -58,7 +58,7 @@ namespace GarisKomando.Sim
             through = round = -1;
             var pf = W.Path;
             if (pf.DirectPathPossible(sx, sy, ex, ey, robot, false)) return false;          // a clear line without the rocks: nothing to choose
-            bool direct = pf.DirectPathPossible(sx, sy, ex, ey, robot, true);            // Zod's straight line through the rocks
+            bool direct = pf.DirectPathPossible(sx, sy, ex, ey, robot, true);            // the baseline's straight line through the rocks
             through = RockLen(sx, sy, ex, ey, robot, true, out bool crosses);
             if (direct) crosses = LineCrossesRock(sx, sy, ex, ey, robot);
             if (through < 0 || !crosses) return false;                                     // no way at all, or its way does not touch a rock
@@ -66,7 +66,7 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        /// <summary>The straight line (Zod's DirectPathPossible on the rock grid) runs over a destroyable rock tile.</summary>
+        /// <summary>The straight line (the baseline's DirectPathPossible on the rock grid) runs over a destroyable rock tile.</summary>
         bool LineCrossesRock(int sx, int sy, int ex, int ey, bool robot)
         {
             double dx = ex - sx, dy = ey - sy, len = Math.Sqrt(dx * dx + dy * dy);
@@ -105,7 +105,7 @@ namespace GarisKomando.Sim
         }
         const int RockMaxExpansions = 30000;
 
-        /// <summary>The travel weight of a tile against open ground, as Zod's search weighs it (a road 1 / 1.689, water
+        /// <summary>The travel weight of a tile against open ground, as the baseline's search weighs it (a road 1 / 1.689, water
         /// 1 / 0.7, and on a level whose swamp weighs double for robots, twice that for a robot).</summary>
         double StepWeight(int tx, int ty, bool robot)
         {
@@ -116,7 +116,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>Length (px of open ground: each tile step weighted as above) of the shortest 8-direction tile path from (sx, sy) to (ex, ey) on the grid with (rocks open) or
-        /// without the rocks, by the same step rule as Zod's search (ZPathFinder.StepOk); -1 = none. crosses = the path runs over a rock.</summary>
+        /// without the rocks, by the same step rule as the baseline's search (ZPathFinder.StepOk); -1 = none. crosses = the path runs over a rock.</summary>
         double RockLen(int sx, int sy, int ex, int ey, bool robot, bool rocksOpen, out bool crosses)
         {
             crosses = false;
@@ -163,7 +163,7 @@ namespace GarisKomando.Sim
 
     public partial class ZObject
     {
-        /// <summary>DV103 hook of the path searches (ZObject.StartPath, ZPathV3's own start): Zod's HasExplosives() unless the way round a
+        /// <summary>DV103 hook of the path searches (ZObject.StartPath, ZPathV3's own start): the baseline's HasExplosives() unless the way round a
         /// rock is taken (ZPathing.RockRound.cs).</summary>
         bool RockPath() => World.Pathing != null ? World.Pathing.PlansThroughRocks(this, LocX + 8, LocY + 8, cur.x, cur.y) : HasExplosives();
     }

@@ -208,7 +208,7 @@ namespace GarisKomando
         bool lightLoading;
         float pausedAt = -10f;                                                                            // item 23: a just-paused player may still show (a card's live picture fades out)
 
-        // ---- 1.3 item 31 (GitHub issue 2, Linux): a failed flyby is never prepared again, says so in one clear line, and is counted
+        // ---- 1.3 item 31 (Linux): a failed flyby is never prepared again, says so in one clear line, and is counted
         /// <summary>Prepare() calls of every menu flyby player since the start (the [Garis Komando MenuPerf] line, the checks).</summary>
         public static int PrepareCalls { get; private set; }
         /// <summary>VideoPlayer error events of every menu flyby player since the start (counted even after the first, which alone is logged).</summary>
@@ -561,7 +561,7 @@ namespace GarisKomando
         }
 #if UNITY_STANDALONE_OSX && !UNITY_EDITOR
 
-        // ---- 1.5 kit mac_perf_1_5b (GitHub issue 4; Mac player only, called by View/OzMacPerf.cs): a flyby that plays without one decoded
+        // ---- 1.5 kit mac_perf_1_5b (Mac player only, called by View/OzMacPerf.cs): a flyby that plays without one decoded
         // picture (the reporter's iMac: "playing but no frame decoded 3.6 s after Play") gives up for this run: its level shows its still as
         // after a VideoPlayer error (the menu moves on by the still's timer) and its decoder stops. Windows, Linux, editor: not built.
         /// <summary>Seconds this flyby has played without a decoded picture (View/OzMacPerf.cs counts them, each menu frame capped).</summary>

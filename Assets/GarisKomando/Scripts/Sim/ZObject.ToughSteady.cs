@@ -3,12 +3,12 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// GarisKomando deviation DV123 "the Tough stands and fires" (Zod has no such rule; it is DV120's steady rule, Sim/ZObject.SniperSteady.cs,
+    /// GarisKomando deviation DV123 "the Tough stands and fires" (the baseline has no such rule; it is DV120's steady rule, Sim/ZObject.SniperSteady.cs,
     /// given to the Tough on foot). Toughs already never step aside from a shell or a grenade (b49, ZObject.Calm.cs CalmStandsFirm).
     /// <para>What still made them walk about in a fight with nothing to dodge: a Tough fires rockets and the grunts it fires at step
-    /// aside from rockets (Zod's DodgeMissile); the chased grunt left the agro leash and Zod's agro walk turned the Tough back to where
+    /// aside from rockets (the baseline's DodgeMissile); the chased grunt left the agro leash and the baseline's agro walk turned the Tough back to where
     /// the chase began, then forward again; after each kill the next enemy just outside the range started a
-    /// small step (Zod's agro: range + 40 px), and every step stopped at the very edge of the range, where the next dodge started the
+    /// small step (the baseline's agro: range + 40 px), and every step stopped at the very edge of the range, where the next dodge started the
     /// next one; a walking robot never fires. Each walk let the drawn brace go and brace again.</para>
     /// <para>DV123, for a Tough on foot: (1)-(4) of DV120 (ZObject.SniperSteady.cs), with two differences: it stops for ANY enemy unit
     /// it can hit (it is the anti-vehicle robot), one tile (ZWorld.SniperStandBand) inside its range; its squad "fires" while one of

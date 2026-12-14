@@ -5,18 +5,18 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// destroyed bridge, it drove to the bridge's middle over the water; it only needs to come to the side, close enough, and repair).
-    /// <para>Zod (ProcessCraneRepairWP): the crane paths to the NEAREST crane entrance by straight distance (a bridge
+    /// <para>the baseline (ProcessCraneRepairWP): the crane paths to the NEAREST crane entrance by straight distance (a bridge
     /// has two, 2 tiles past each end on its axis), drives from there straight to the bridge's centre (over the river
     /// when the deck is down), straight back out to the entrance, and the bridge is repaired on the next tick.</para>
     /// <para>DV206, bridges only (other buildings unchanged): (1) the stop is the nearest REACHABLE land end: of the two entrances (and,
     /// when one is blocked, up to 2 more tiles out along the axis) the crane takes the one it can drive to whose 2 x 2 box lies on dry ground
-    /// (no water tile, off the bridge's own box), the nearer by Zod's own measure; (2) at that stop it never drives onto the span: it stays,
-    /// does its work for as long as Zod's drive in and out would have taken (the same straight line, the same tile speeds, 4 s at least,
-    /// 40 s at most), and the bridge is repaired at the same moment of the job as in Zod (the next tick after the job's end). The damaged
+    /// (no water tile, off the bridge's own box), the nearer by the baseline's own measure; (2) at that stop it never drives onto the span: it stays,
+    /// does its work for as long as the baseline's drive in and out would have taken (the same straight line, the same tile speeds, 4 s at least,
+    /// 40 s at most), and the bridge is repaired at the same moment of the job under Classic rules (the next tick after the job's end). The damaged
     /// bridge that still stands is mended from the same stop (DV61's 4 s, unchanged). A crane order to a bridge with no reachable dry stop
-    /// is Zod's (the nearest entrance; the pathing layer gives such an order up as before).</para>
+    /// is the baseline's (the nearest entrance; the pathing layer gives such an order up as before).</para>
     /// <para>Switch <see cref="ZWorld.CraneLandEndDeviation"/>: View/ZGame.cs turns it on at every level start, off in 'Classic mode'; static
-    /// default off (headless worlds, the parity report's Zod rows and probes, every older counted check). Positions and times are ints and
+    /// default off (headless worlds, the parity report's the baseline rows and probes, every older counted check). Positions and times are ints and
     /// doubles from the map and the crane's own speed: no float, no random draw, no frame time. Parity row: Editor/GarisKomandoParity.V15CraneLandEnd.cs,
     /// counted check Editor/OzV15CraneLandEndCount.cs (menu GarisKomando/Checks/V1.5/Crane repairs a bridge from its land end (no Play)).</para>
     /// </summary>
@@ -32,8 +32,8 @@ namespace GarisKomando.Sim
         public double CraneWorkFrom => craneFixUntil >= 0 ? craneWorkFrom : -1;
         public double CraneWorkUntil => craneFixUntil;
 
-        /// <summary>DV206: the crane's stop for a repair of bridge t: the nearest reachable dry spot at either end (Zod's entrance, else up to
-        /// 2 tiles further out along the axis). False: none (Zod's pick then).</summary>
+        /// <summary>DV206: the crane's stop for a repair of bridge t: the nearest reachable dry spot at either end (the baseline's entrance, else up to
+        /// 2 tiles further out along the axis). False: none (the baseline's pick then).</summary>
         internal bool CraneLandEndPick(ZObject t, out int x, out int y)
         {
             x = y = 0;
@@ -51,7 +51,7 @@ namespace GarisKomando.Sim
                 {
                     int px = bx + ox * k, py = by + oy * k;
                     if (!reach.PointOk(px, py, false, false, c) || !CraneLandEndDry(t, px, py)) continue;
-                    double d = Math.Sqrt(Math.Pow(LocX - px, 2) + Math.Pow(LocY - py, 2));           // Zod measures from loc (top-left)
+                    double d = Math.Sqrt(Math.Pow(LocX - px, 2) + Math.Pow(LocY - py, 2));           // the baseline measures from loc (top-left)
                     if (d < best) { best = d; x = px; y = py; found = true; }
                     break;                                                                           // the first dry spot of this end
                 }
@@ -75,7 +75,7 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        /// <summary>DV206: how long the crane works at its stop: Zod's drive from here straight to the bridge's centre and back out (the
+        /// <summary>DV206: how long the crane works at its stop: the baseline's drive from here straight to the bridge's centre and back out (the
         /// same tile speeds as ProcessMove: road 1.689, water 0.7, ground 1, never 0), at least ZWorld.CraneFixSeconds, at most
         /// ZWorld.CraneLandEndMaxSeconds.</summary>
         internal double CraneLandEndHold(ZObject t)
@@ -117,13 +117,13 @@ namespace GarisKomando.Sim
     {
         /// <summary>DV206 on: a crane repairs a bridge from its nearest reachable dry land end and never drives onto the span.</summary>
         public static bool CraneLandEndDeviation = false;
-        /// <summary>DV206: px searched past Zod's entrance along the bridge's axis when the entrance itself is not dry or not reachable.</summary>
+        /// <summary>DV206: px searched past the baseline's entrance along the bridge's axis when the entrance itself is not dry or not reachable.</summary>
         public const int CraneLandEndSearch = 32;
         /// <summary>DV206: the longest work at a bridge's land end (s).</summary>
         public const double CraneLandEndMaxSeconds = 40.0;
         /// <summary>DV206 statistics (counted checks, all worlds): repairs started at a land end.</summary>
         public static int CraneLandEndJobs;
-        /// <summary>Holds DV206 off (the parity report's Zod rows and probes), puts the value back on Dispose.</summary>
+        /// <summary>Holds DV206 off (the parity report's the baseline rows and probes), puts the value back on Dispose.</summary>
         public static IDisposable CraneLandEndOff() => new CraneLandEndHoldScope(false);
         /// <summary>Holds DV206 on (its counted check), puts the value back on Dispose.</summary>
         public static IDisposable CraneLandEndOnScope() => new CraneLandEndHoldScope(true);

@@ -18,7 +18,7 @@ namespace GarisKomando.EditorTools
     /// WATER_Upper / WATER_Lower strips (renderers off, kept); a foam ring (WATER_Stream_Ring_D01, clipped to the water) lies
     /// on the lake at the plunge; FX_Foam / FX_Spray / FX_Mist / LIGHT_ / SND_ move to the plunge, FX_Spray_Top to the lip;
     /// the top pool (it floated ~0.6 m over its hollow) sits 8 cm over the hollow floor. Idempotent; also re-run by
-    /// Details v2/Build and Place. View only: no sim change, no Zod tile touched. The lake itself is NOT carved (the water
+    /// Details v2/Build and Place. View only: no sim change, no baseline tile touched. The lake itself is NOT carved (the water
     /// v4 bed map would have to be re-baked): the fall is routed into the pond instead.
     /// </summary>
     public static class GarisKomandoWaterfallV2

@@ -26,7 +26,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV126", change = "The shuttle destroyed while a squad walks in or out: the robots drawn outside, on the ramp or in the doorway survive as normal units behind the wreck; only those fully inside are lost",
-                zod = "no shuttle in Zod (DV118 is a GarisKomando unit); DV118 alone boarded the squad in one tick (a kill in the next seconds took the whole squad, some still drawn walking to the ramp) and let it out in one tick (a kill left every robot alive, some still drawn on their seats)",
+                zod = "no shuttle in Classic (DV118 is a GarisKomando unit); DV118 alone boarded the squad in one tick (a kill in the next seconds took the whole squad, some still drawn walking to the ramp) and let it out in one tick (a kill left every robot alive, some still drawn on their seats)",
                 gariskomando = $"walking in: member k reaches the ramp foot at the rules' moment and passes the doorway {ZWorld.ShuttleBoardDoorSec:0.0} s later; destroyed before that, it is made again as a normal robot (its type, hit points, a hero as himself) " +
                         "on the back axis behind the wreck (slots 1, 2 ..), no order, one squad of the saved (the squad's pool and a pilot-to-be's rank go with them when the leader is saved); " +
                         $"walking out: member k leaves its seat {ZWorld.ShuttleRampOutSec:0.0} s before it steps off the foot and reaches the doorway {ZWorld.ShuttleExitDoorSec:0.0} s after; destroyed before that it is lost with the ship (taken off the map, listed for the view's body), after it it lives; " +

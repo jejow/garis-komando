@@ -27,7 +27,7 @@ namespace GarisKomando.EditorTools
                 gariskomando = $"on the player's plain move a robot squad looks every half second: a flag that is not its team's within {220} px of any member, or an empty gun within {ZWorld.MarchGrabGunPx} px; the ONE member nearest it leaves the squad (DV98's split), runs (DV54) and takes the flag, then walks the squad's remaining order to the same place, or mans the gun; the others walk on. " +
                         "One robot per target and order; DV84's one-vehicle-per-order mark unchanged; DV130 under fire; not on a bridge approach or a retreat; the computer unchanged (Sim/ZObject.MarchGrab.cs)",
                 measured = measured,
-                toggle = "ZWorld.MarchGrabDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off)",
+                toggle = "ZWorld.MarchGrabDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Classic rows and probes hold it off)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

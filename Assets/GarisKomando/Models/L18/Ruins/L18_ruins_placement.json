@@ -1,10 +1,10 @@
 {
- "what": "Level 18 ruins: footprints and suggested positions for the map builder. Written by tools/plan_placement.py; edit the lists there and run it again.",
+ "what": "Level 18 ruins: footprints and suggested positions for the map builder.",
  "coordinates": {
   "tiles": "tile (tx, ty), ty grows south; 2 m a tile",
   "unity": "x = tx*2+1, z = -(ty*2+1), y up; play area x 0..256, z 0..-240",
   "heading_deg": "direction of the model's +X axis, counter-clockwise from east (+x) towards north (+z)",
-  "unity_yaw_deg": "the same as a Unity Y rotation on a parent object (= -heading): at heading 0 the model's +X is world +x and its +Y (Blender) is world +z, as in L17_environment.fbx",
+  "unity_yaw_deg": "the same as a Unity Y rotation on a parent object (= -heading): at heading 0 the model's +X is world +x and its +Y (model space) is world +z, as in L17_environment.fbx",
   "tilt": "lean of tilt_deg towards tilt_heading_deg (same angle convention), applied on the parent before the yaw; the 1.5 m skirt under the line covers the lifted side up to about 12 degrees",
   "base": "water: pivot y = the level's water level; ground: pivot y = the local ground height; sink_extra_m lowers the piece further (on dry ground it hides the green tide band of the water pieces)"
  },
@@ -32,7 +32,7 @@
     "models/L18R_StumpA_LOD2_BaseColor.png"
    ],
    "stands_in": "water or shore",
-   "pivot": "footprint centre on the water line (z = 0 in Blender, y = 0 in Unity)",
+   "pivot": "footprint centre on the water line (z = 0 in model space, y = 0 in Unity)",
    "plus_x_is": "the collapsed corner (the side with the hanging slab); the two bent steel beams stand near the top centre",
    "size_m": [
     8.25,
@@ -124,7 +124,7 @@
      5,
      3
     ],
-    "note": "dx grows east (+X), dy grows north (+Y in Blender = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
+    "note": "dx grows east (+X), dy grows north (+Y in model space = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
    },
    "footprint_0p5m": {
     "cell": 0.5,
@@ -172,7 +172,7 @@
     "models/L18R_StumpB_LOD2_BaseColor.png"
    ],
    "stands_in": "water or shore",
-   "pivot": "footprint centre on the water line (z = 0 in Blender, y = 0 in Unity)",
+   "pivot": "footprint centre on the water line (z = 0 in model space, y = 0 in Unity)",
    "plus_x_is": "the right end of the long side; the tall stair core stands a little to +X of the centre, the sheared front with the leaning slab faces -Y (south at heading 0)",
    "size_m": [
     9.17,
@@ -264,7 +264,7 @@
      5,
      3
     ],
-    "note": "dx grows east (+X), dy grows north (+Y in Blender = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
+    "note": "dx grows east (+X), dy grows north (+Y in model space = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
    },
    "footprint_0p5m": {
     "cell": 0.5,
@@ -312,7 +312,7 @@
     "models/L18R_SlabTower_LOD2_BaseColor.png"
    ],
    "stands_in": "water or shore",
-   "pivot": "footprint centre on the water line (z = 0 in Blender, y = 0 in Unity)",
+   "pivot": "footprint centre on the water line (z = 0 in model space, y = 0 in Unity)",
    "plus_x_is": "the LOW end (it sinks away); the high end with the roof box is at -X",
    "size_m": [
     19.98,
@@ -560,7 +560,7 @@
      11,
      6
     ],
-    "note": "dx grows east (+X), dy grows north (+Y in Blender = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
+    "note": "dx grows east (+X), dy grows north (+Y in model space = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
    },
    "footprint_0p5m": {
     "cell": 0.5,
@@ -617,7 +617,7 @@
     "models/L18R_FactoryHall_LOD2_BaseColor.png"
    ],
    "stands_in": "dry ground (quay, yard)",
-   "pivot": "footprint centre on the ground line (z = 0 in Blender, y = 0 in Unity)",
+   "pivot": "footprint centre on the ground line (z = 0 in model space, y = 0 in Unity)",
    "plus_x_is": "the end with the standing saw-teeth and the storage tank (the tank is on the -Y long side); chimney and collapsed roof are at -X (chimney at the -X +Y corner); the door is in the -Y long side",
    "size_m": [
     30.0,
@@ -1169,7 +1169,7 @@
      15,
      11
     ],
-    "note": "dx grows east (+X), dy grows north (+Y in Blender = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
+    "note": "dx grows east (+X), dy grows north (+Y in model space = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
    },
    "footprint_0p5m": {
     "cell": 0.5,
@@ -1245,7 +1245,7 @@
     "models/L18R_PipeRun_LOD2_BaseColor.png"
    ],
    "stands_in": "water or shore",
-   "pivot": "footprint centre on the water line (z = 0 in Blender, y = 0 in Unity)",
+   "pivot": "footprint centre on the water line (z = 0 in model space, y = 0 in Unity)",
    "plus_x_is": "the broken OUTFALL end (open mouth, snapped pipe, valve); the plain pipe ends are at -X; the catwalk runs along the +Y side",
    "size_m": [
     27.98,
@@ -1341,7 +1341,7 @@
      12,
      2
     ],
-    "note": "dx grows east (+X), dy grows north (+Y in Blender = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
+    "note": "dx grows east (+X), dy grows north (+Y in model space = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
    },
    "footprint_0p5m": {
     "cell": 0.5,
@@ -1385,7 +1385,7 @@
     "models/L18R_CraneStanding_LOD2_BaseColor.png"
    ],
    "stands_in": "dry ground (quay, yard)",
-   "pivot": "footprint centre on the ground line (z = 0 in Blender, y = 0 in Unity)",
+   "pivot": "footprint centre on the ground line (z = 0 in model space, y = 0 in Unity)",
    "plus_x_is": "the counterweight; the jib points to -X (it reaches 16 m out from the pivot); the two rail beams run along X",
    "size_m": [
     23.85,
@@ -1529,7 +1529,7 @@
      8,
      6
     ],
-    "note": "dx grows east (+X), dy grows north (+Y in Blender = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
+    "note": "dx grows east (+X), dy grows north (+Y in model space = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
    },
    "footprint_0p5m": {
     "cell": 0.5,
@@ -1583,7 +1583,7 @@
     "models/L18R_CraneToppled_LOD2_BaseColor.png"
    ],
    "stands_in": "water or shore",
-   "pivot": "footprint centre on the water line (z = 0 in Blender, y = 0 in Unity)",
+   "pivot": "footprint centre on the water line (z = 0 in model space, y = 0 in Unity)",
    "plus_x_is": "the portal legs; the broken jib lies out to -X",
    "size_m": [
     25.98,
@@ -1755,7 +1755,7 @@
      14,
      5
     ],
-    "note": "dx grows east (+X), dy grows north (+Y in Blender = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
+    "note": "dx grows east (+X), dy grows north (+Y in model space = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
    },
    "footprint_0p5m": {
     "cell": 0.5,
@@ -1809,7 +1809,7 @@
     "models/L18R_ShipWreck_LOD2_BaseColor.png"
    ],
    "stands_in": "water or shore",
-   "pivot": "footprint centre on the water line (z = 0 in Blender, y = 0 in Unity)",
+   "pivot": "footprint centre on the water line (z = 0 in model space, y = 0 in Unity)",
    "plus_x_is": "the STERN with the bridge superstructure; the raised bow is at -X",
    "size_m": [
     41.99,
@@ -2353,7 +2353,7 @@
      20,
      7
     ],
-    "note": "dx grows east (+X), dy grows north (+Y in Blender = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
+    "note": "dx grows east (+X), dy grows north (+Y in model space = +Z in Unity = towards smaller tile y); tile_centre: tile (0,0) is centred on the pivot; tile_corner: the pivot is the south-west corner of tile (0,0)"
    },
    "footprint_0p5m": {
     "cell": 0.5,

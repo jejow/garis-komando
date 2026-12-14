@@ -12,10 +12,10 @@ namespace GarisKomando.EditorTools
     /// rebuilt. Counted headless (ZWorld.Create + Tick, no scene, nothing saved) on levels 2, 16 and 17 with the game's rules: blue = the
     /// computer, red = the strike check's stand-in player (OzV11StrikeCount.StandIn, so the match runs on). One blue factory (one the
     /// computer owns at the start, else the one of the flag nearest the blue fort, given to blue) is destroyed while it builds (at least
-    /// 40 % of its unit done), then the match runs past its rebuild (Zod: 600-660 s) and one whole build time after it. Each run is
-    /// played with the rule on and off (off = Zod: the bug):
+    /// 40 % of its unit done), then the match runs past its rebuild (baseline: 600-660 s) and one whole build time after it. Each run is
+    /// played with the rule on and off (off = baseline: the bug):
     ///  R1 while it is a ruin: units out of it 0, ticks it showed a unit in production 0 (off: the computer restarts it within seconds);
-    ///  R2 the rebuild comes at Zod's time: 600-660 s after the blast;
+    ///  R2 the rebuild comes at the baseline time: 600-660 s after the blast;
     ///  R3 the first 2 s after the rebuild: units out of it 0 (off: its last unit comes out at once in most runs);
     ///  R4 its first unit after the rebuild takes the full build time from the moment it was started (within one tick);
     ///  R5 owner switch FactoryAutoRebuild = false (level 2): no rebuild within 700 s, no unit out of it, a crane order still rebuilds it;
@@ -178,11 +178,11 @@ namespace GarisKomando.EditorTools
             var good = on.Where(r => r.error == null).ToList();
             v.Add(OzV11Kit.Verdict(on.Concat(off).All(r => r.error == null) && noRebuild.error == null, $"no error in {on.Count + off.Count + 2} matches"));
             v.Add(OzV11Kit.Verdict(good.Count > 0 && good.All(r => r.outWhileRuin == 0 && r.ruinTicksBuilding == 0),
-                $"R1 rule on, while a ruin: units out {good.Sum(r => r.outWhileRuin)}, ticks in production {good.Sum(r => r.ruinTicksBuilding)} (want 0 / 0); Zod: ticks in production {off.Sum(r => r.ruinTicksBuilding)} in {off.Count(r => r.ruinTicksBuilding > 0)}/{off.Count} runs"));
+                $"R1 rule on, while a ruin: units out {good.Sum(r => r.outWhileRuin)}, ticks in production {good.Sum(r => r.ruinTicksBuilding)} (want 0 / 0); Classic: ticks in production {off.Sum(r => r.ruinTicksBuilding)} in {off.Count(r => r.ruinTicksBuilding > 0)}/{off.Count} runs"));
             v.Add(OzV11Kit.Verdict(good.All(r => r.revivedAt >= 0 && r.revivedAt - r.killAt >= 600 - 1e-6 && r.revivedAt - r.killAt <= 660 + 0.05),
-                $"R2 rebuilt at Zod's time: {string.Join(", ", good.Select(r => r.revivedAt < 0 ? "never" : F(r.revivedAt - r.killAt, "0.0")))} s (600-660)"));
+                $"R2 rebuilt at Classic's time: {string.Join(", ", good.Select(r => r.revivedAt < 0 ? "never" : F(r.revivedAt - r.killAt, "0.0")))} s (600-660)"));
             v.Add(OzV11Kit.Verdict(good.All(r => r.outFirst2s == 0),
-                $"R3 the first 2 s after the rebuild: units out {good.Sum(r => r.outFirst2s)} (want 0); Zod: {off.Sum(r => r.outFirst2s)} units in {off.Count(r => r.outFirst2s > 0)}/{off.Count} runs (the bug)"));
+                $"R3 the first 2 s after the rebuild: units out {good.Sum(r => r.outFirst2s)} (want 0); Classic: {off.Sum(r => r.outFirst2s)} units in {off.Count(r => r.outFirst2s > 0)}/{off.Count} runs (the bug)"));
             v.Add(OzV11Kit.Verdict(good.Count > 0 && good.All(r => r.firstOutAfter >= 0 && r.startAfter >= 0 && r.firstOutAfter - r.startAfter >= r.spanAfter - ZConst.TICK - 1e-6),
                 $"R4 the first unit after the rebuild takes its whole build time: {string.Join(", ", good.Select(r => r.firstOutAfter < 0 ? "none yet" : F(r.firstOutAfter - r.startAfter, "0.0") + "/" + F(r.spanAfter, "0.0") + " s"))}"));
             v.Add(OzV11Kit.Verdict(noRebuild.error == null && noRebuild.outWhileRuin == 0 && noRebuild.craneRebuilt,

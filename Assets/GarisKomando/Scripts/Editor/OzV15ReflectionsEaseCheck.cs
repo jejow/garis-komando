@@ -47,7 +47,7 @@ namespace GarisKomando.EditorTools
         static void Begin()
         {
             if (!Application.isPlaying) { Debug.LogWarning(Tag + " enter Play first (the MainMenu scene, or level 18 playing)"); return; }
-            dir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/kits/reflections_ease_r7/proof/check_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"))).Replace('\\', '/');
+            dir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_5/kits/reflections_ease_r7/proof/check_" + DateTime.Now.ToString("yyyyMMdd_HHmmss"))).Replace('\\', '/');
             Directory.CreateDirectory(dir);
             log = new StringBuilder();
             csv = new StringBuilder("mode,sweep,dir,step,height_m,focus_x,focus_z,cam_y,plane_y,share,live,pictures,water_share,R,R_cover\n");

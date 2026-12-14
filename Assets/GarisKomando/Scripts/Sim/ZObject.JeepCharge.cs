@@ -19,14 +19,14 @@ namespace GarisKomando.Sim
     /// <see cref="ZWorld.ChargeCloseKeepPx"/>). A Pyro is weak although its flame wins the duel: it reaches exactly as far as the jeep's gun
     /// and burns 700 HP a second, so a drive at it from afar only takes the jeep into the flame sooner (counted: lost either way).</para>
     /// <para>WHEN: (a) the jeep has no order and fights the robot from where it stands (its own target, CheckPassiveEngage): an AGRO
-    /// waypoint on him is put in front, as Zod's own chase does; while it shoots a robot it does not run over (a weak one farther off),
+    /// waypoint on him is put in front, as the baseline's own chase does; while it shoots a robot it does not run over (a weak one farther off),
     /// the closest one in range it does run over (a strong one, or a weak one that has come close) goes first; (b) its own chase or a
     /// squad's call for help (an AGRO waypoint; a call for help reaches as far as the chase it gave); (c) an ATTACK order on that robot
     /// (the player's named target, or the computer's); (d) an attack on the way of the computer's order. NOT on the way of the PLAYER's
     /// own move or order (his order first, as the calm rules have it: it fires from its way as before), except with Ctrl held
     /// (ZWaypoint.fightOnWay: the attack-move as it always was); not on HOLD POSITION, not in the calm start of a human team (DV69), not
     /// while a crocodile makes it wary, not after the game is over.</para>
-    /// <para>HOW: inside the waypoint, where Zod stops dead and fires (ZObject.Duel.cs DuelStep), the jeep drives straight at the robot
+    /// <para>HOW: inside the waypoint, where the baseline stops dead and fires (ZObject.Duel.cs DuelStep), the jeep drives straight at the robot
     /// and on past him (<see cref="ZWorld.ChargeOverPx"/> beyond his centre, re-aimed every tick, so it follows a robot that steps aside;
     /// over him it keeps its heading, so the hull passes over him) at <see cref="ZWorld.ChargeSpeedMul"/> x its speed (RunSpeed, on top
     /// of the ground's speed and its damage slow-down), and keeps firing its gun all the way (a vehicle fires while it moves). It does
@@ -54,14 +54,14 @@ namespace GarisKomando.Sim
     /// stands his ground against a jeep driving at him (<see cref="ChargeToughWait"/>): he aims at it and lets it come to a distance drawn
     /// when it begins (about 2 to 3 tiles of open ground; on a road, where it drives 1.689 x as fast, farther out: <see cref="ChargeToughFar"/>),
     /// then fires at once, his rocket aimed from where the jeep will be when it bursts with
-    /// <see cref="ZWorld.ChargeRocketScatter"/> of Zod's scatter (ZObject.cs ProcessAttackDamage, after Zod's lead and scatter: the same
+    /// <see cref="ZWorld.ChargeRocketScatter"/> of the baseline scatter (ZObject.cs ProcessAttackDamage, after baseline lead and scatter: the same
     /// draws), and his next rocket follows <see cref="ZWorld.ChargeToughReload"/> s later: fired early enough, the second rocket destroys
     /// the jeep; let it come too close, the hull knocks him over first (about half and half from any distance). Only while that jeep
     /// drives at that robot (<see cref="ChargingAt"/>); every other shot, rocket, robot and vehicle as before. The light tank does not charge
     /// (<see cref="ZWorld.ChargeLightTank"/> off: standing it already wins against every lone strong robot, counted in the check's part I).</para>
-    /// <para>Deterministic: sim positions, sim time, object order, Zod's rand() stream; one draw of its own: how close a Tough lets a jeep
+    /// <para>Deterministic: sim positions, sim time, object order, the baseline's rand() stream; one draw of its own: how close a Tough lets a jeep
     /// that drives at him come (World.Rng, once when it begins to drive at him; nowhere else). The step aside it does not take draws none;
-    /// the driver shot uses the roll the game draws for every such hit anyway, the rocket the scatter Zod draws anyway. Switch
+    /// the driver shot uses the roll the game draws for every such hit anyway, the rocket the scatter the baseline draws anyway. Switch
     /// <see cref="ZWorld.JeepChargeDeviation"/>: off by default headless (parity rows, counted checks); View/ZGame.cs sets it with the
     /// run-over rule (off in 'Classic mode' and with the run-over option off). Off: not a field of any unit changes, every match is the
     /// game as it was, unit for unit.</para>
@@ -97,7 +97,7 @@ namespace GarisKomando.Sim
         /// <summary>DV121: the robots a jeep drives at wherever it fights them: the tough ones (see the class notes).</summary>
         public static bool ChargeStrong(ZObject t) => t != null && t.Kind == ZKind.Robot && (t.IsHero || t.Type == "tough" || t.Type == "laser" || t.Type == ZElectro.Type || t.Type == "sniper");
 
-        /// <summary>DV121: never farther than this from the spot where the charge began (px): its range + Zod's agro distance.</summary>
+        /// <summary>DV121: never farther than this from the spot where the charge began (px): its range + the baseline's agro distance.</summary>
         int ChargeLeash => AttackRadius + World.S.agro_distance;
 
         bool ChargeUnit() => ZWorld.RunOverDeviation && ChargeType && Owner != Team.Neutral && Drivers.Count > 0 && !Destroyed && KillAt < 0 && MoveSpeed > 0;
@@ -212,8 +212,8 @@ namespace GarisKomando.Sim
             return false;
         }
 
-        /// <summary>ZObject.Duel.cs DuelStep, first: an ATTACK / AGRO waypoint whose target is in range (where Zod stops and fires). True =
-        /// the charge drove this tick (result ZDuel.Manoeuvre); false = no charge now, Zod's (or the duel's) own step goes on.</summary>
+        /// <summary>ZObject.Duel.cs DuelStep, first: an ATTACK / AGRO waypoint whose target is in range (where the baseline stops and fires). True =
+        /// the charge drove this tick (result ZDuel.Manoeuvre); false = no charge now, the baseline's (or the duel's) own step goes on.</summary>
         internal bool ChargeStep(ZObject t, double dt, bool agro, out int result)
         {
             result = ZDuel.Stand;
@@ -262,7 +262,7 @@ namespace GarisKomando.Sim
                 }
                 if (stop != null) { ChargeStop(c, now, stop); return false; }
             }
-            Engage(t);                                                                       // it keeps firing (Zod's ProcessAttackDamage, its own cooldown)
+            Engage(t);                                                                       // it keeps firing (the baseline's ProcessAttackDamage, its own cooldown)
             double cx = PosX + (WidthPix >> 1), cy = PosY + (HeightPix >> 1), dx = t.CenterX - cx, dy = t.CenterY - cy, d = Math.Sqrt(dx * dx + dy * dy);
             int ax, ay;
             if (d > ZWorld.ChargeOverPx)
@@ -326,7 +326,7 @@ namespace GarisKomando.Sim
             return best;
         }
 
-        /// <summary>The first n waypoints are its own steps aside from shells (Zod's DodgeMissile), nothing else (n = 0: true).</summary>
+        /// <summary>The first n waypoints are its own steps aside from shells (the baseline's DodgeMissile), nothing else (n = 0: true).</summary>
         bool ChargeOnlyDodges(int n)
         {
             for (int i = 0; i < n && i < Waypoints.Count; i++) if (Waypoints[i].mode != WpMode.Dodge) return false;
@@ -405,7 +405,7 @@ namespace GarisKomando.Sim
                 World.JeepChargeReturns++;
                 return;
             }
-            if (!ChargeOnlyDodges(Waypoints.Count) || HoldPosition || CrocWary || World.CalmStart(Owner)) return;   // its own fight only (an idle jeep, or one only stepping aside, as Zod's own chase)
+            if (!ChargeOnlyDodges(Waypoints.Count) || HoldPosition || CrocWary || World.CalmStart(Owner)) return;   // its own fight only (an idle jeep, or one only stepping aside, as the baseline's own chase)
             var fought = AttackObject;
             if (fought == null || World.Time < chargeLook) return;
             bool wants = ChargeWants(fought, CenterX, CenterY, false);
@@ -457,14 +457,14 @@ namespace GarisKomando.Sim
             return Math.Max(d, pool);
         }
 
-        /// <summary>ZObject.cs ProcessAttackDamage, a rocket right after Zod's lead and scatter: a Tough on foot whose target drives at
+        /// <summary>ZObject.cs ProcessAttackDamage, a rocket right after the baseline's lead and scatter: a Tough on foot whose target drives at
         /// him in a charge aims true. The lead is worked out from where the vehicle will be when the rocket bursts (it drives straight at
-        /// him at its speed now), and only <see cref="ZWorld.ChargeRocketScatter"/> of the scatter Zod drew is kept (the same draws as
+        /// him at its speed now), and only <see cref="ZWorld.ChargeRocketScatter"/> of the scatter baseline drew is kept (the same draws as
         /// before, nothing more drawn). Every other rocket: untouched.</summary>
         internal void ChargeRocketAim(ZObject t, ref int tx, ref int ty)
         {
             if (!ZWorld.JeepChargeDeviation || Kind != ZKind.Robot || Type != "tough" || t == null || t.Kind != ZKind.Vehicle || !t.ChargingAt(this)) return;
-            if (!EstimateMissileTarget(t, MissileSpeed, out int ex, out int ey)) { ex = t.CenterX; ey = t.CenterY; }   // Zod's point before the scatter (the same numbers again, no draw)
+            if (!EstimateMissileTarget(t, MissileSpeed, out int ex, out int ey)) { ex = t.CenterX; ey = t.CenterY; }   // the baseline's point before the scatter (the same numbers again, no draw)
             int ox = tx - ex, oy = ty - ey;                                                                          // the scatter it drew
             double px = t.CenterX, py = t.CenterY;
             if (ZWorld.ChargeRocketLead && MissileSpeed > 0)
@@ -494,7 +494,7 @@ namespace GarisKomando.Sim
         /// <summary>ZObject.cs ProcessAttackDamage, right before DV11's prepare (ZObject.ToughPrepare.cs): a Tough on foot whose target
         /// drives at him in a charge (a jeep: the owner's case; the light tank never charges in the game) stands his ground. He aims at it and lets it come: his rocket waits until the jeep is within a
         /// distance drawn once when it begins to drive at him (<see cref="ZWorld.ChargeToughHoldPx"/> + 0..<see cref="ZWorld.ChargeToughHoldSpreadPx"/>,
-        /// one World.Rng draw, Zod's rand(); counted as open ground along its way, <see cref="ChargeToughFar"/>), then it leaves at once
+        /// one World.Rng draw, baseline rand(); counted as open ground along its way, <see cref="ChargeToughFar"/>), then it leaves at once
         /// (no DV11 aim-up: he has been aiming at it all along), aimed true
         /// (<see cref="ChargeRocketAim"/>), and his next one follows <see cref="ZWorld.ChargeToughReload"/> s later. True = he holds his rocket
         /// this tick (no missile, no cooldown used). Every other target, every other robot, a grenade throw: as before.</summary>
@@ -577,13 +577,13 @@ namespace GarisKomando.Sim
         public static int ChargeSnipePx = 80;
         public static double ChargeSnipeLaser = 0.13, ChargeSnipeHero = 0.22;
         /// <summary>DV121 (fair chances): a Tough's rocket at a vehicle that drives at him: the lead worked out from where it will be
-        /// when the rocket bursts (true = on), and this share of Zod's scatter kept (0.5: the average miss 15 px -> 6 px).</summary>
+        /// when the rocket bursts (true = on), and this share of the baseline's scatter kept (0.5: the average miss 15 px -> 6 px).</summary>
         public static bool ChargeRocketLead = true;
         public static double ChargeRocketScatter = 0.5;
         /// <summary>DV121 (fair chances, the Tough a jeep drives at stands his ground): his first rocket at it waits until it is within
         /// ChargeToughHoldPx + a drawn 0..ChargeToughHoldSpreadPx px (centre to centre; 30-50 px = about 2 to 3 tiles: one draw when it
         /// begins to drive at him), with no DV11 aim-up (ChargeToughNoAimUp: he has been aiming at it); his next rocket at it
-        /// ChargeToughReload s after one (1.0 = Zod's longest aim hold, instead of the 1.442 s cycle). From 2.5 tiles a
+        /// ChargeToughReload s after one (1.0 = the baseline's longest aim hold, instead of the 1.442 s cycle). From 2.5 tiles a
         /// jeep reaches him in about 1.0 s after his rocket: fired farther out, his second rocket destroys it; let closer, the jeep's hull
         /// knocks him over first. Counted (SPEC section 10b): the jeep wins 97 of 200 fights (48.5 %) at every start distance from 40 to
         /// 100 px. ChargeToughReloadSpread: the decision sweep's other lever (a drawn reload), 0 in the game (no draw).</summary>
@@ -634,7 +634,7 @@ namespace GarisKomando.Sim
         public int JeepChargeDriverHits { get; internal set; }
         public int JeepChargeAimedRockets { get; internal set; }
 
-        /// <summary>DV121: holds the rule off (the Zod rows and every other row's probe in the parity report), puts it back on Dispose.</summary>
+        /// <summary>DV121: holds the rule off (the baseline rows and every other row's probe in the parity report), puts it back on Dispose.</summary>
         public sealed class JeepChargeHold : IDisposable
         {
             readonly bool was;

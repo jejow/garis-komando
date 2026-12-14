@@ -14,7 +14,7 @@ namespace GarisKomando
     /// <list type="number">
     /// <item>The normal RTS camera (height <see cref="CamHeight"/> m, the level's pitch and turn) over the enemy fort's gate; one of the player's robots selected.</item>
     /// <item>A grid of screen points round the door's picture (<see cref="Half"/> px each way, every <see cref="Step"/> px, x the UI scale): for each, the
-    /// right-click before this change (HoverAt + Zod's door rectangle) and now (gate zone, body, shooting parts), and with Ctrl.</item>
+    /// right-click before this change (HoverAt + baseline door rectangle) and now (gate zone, body, shooting parts), and with Ctrl.</item>
     /// <item>A test enemy grunt (the fort's team, cannot move or fire) dropped on the gate point: the click on its body attacks it.</item>
     /// <item>One picture with the points drawn (green: enter before and now; cyan: enter now only; red: a shooting part, still the attack; yellow: a unit,
     /// its own order; grey: neither) and the report: Folder/fort_gate_&lt;level&gt;.png and fort_gate_report.txt.</item>

@@ -64,7 +64,7 @@ namespace GarisKomando
             var d = new DirectoryInfo(Application.dataPath);
             for (int i = 0; i < 8 && d != null; i++, d = d.Parent)
             {
-                var k = Path.Combine(d.FullName, "work", "staging", "v1_4", "kits", "fps_view_sky");   // fps_view_sky: this kit's proof/play (was fps_view_fix's)
+                var k = Path.Combine(d.FullName, "Captures", "Review", "v1_4", "kits", "fps_view_sky");   // fps_view_sky: this kit's proof/play (was fps_view_fix's)
                 if (Directory.Exists(k)) return Path.Combine(k, "proof", "play");
             }
             return Path.Combine(Application.persistentDataPath, "fps_view_play_check");
@@ -117,7 +117,7 @@ namespace GarisKomando
         /// a vehicle's or a gun's test (vehicle true) gets VEHICLE ground only: a 32 px box free on the vehicle grid at every sample point of the
         /// disc, never the robot ground alone. E2a's spot tested robot ground only, and L17's streets and car park are mostly ground a robot
         /// walks and a vehicle does not (pavements, verges): a tank made there stood across the edge of it, and every move order into the closed
-        /// side ended at once with Zod's own terrain block (ZObject.ProcessMoveOrKillWP: "blocked by terrain ... again: Zod KillWP", the same for
+        /// side ended at once with baseline own terrain block (ZObject.ProcessMoveOrKillWP: "blocked by terrain ... again: baseline KillWP", the same for
         /// a right-click; measured on P's own Sim, kits/fps_view_fix/tools/harness sweep and probe, proof/proof_measure.txt): 0.13 m in 3 s,
         /// waypoints 0, for EVERY vehicle type on about half of E2a's places and directions. The neutral-free pass stays a preference; L17 has no
         /// place 340 px from every neutral vehicle and gun, so there it always falls back.</summary>
@@ -665,7 +665,7 @@ namespace GarisKomando
         /// <summary>Fix round 3, fps_view_fix (d): drive / walk while firing. A new own unit (a grunt squad; every vehicle type: light, medium tank,
         /// heavy, mech, jeep, APC) in the view, an enemy dummy (one robot, never fires: test only) 4 m ahead of it and 7 m to the side of the line it
         /// will drive. Its own shots are counted standing still for FireSeconds s (from its first shot), then while W is held straight past the dummy
-        /// for FireSeconds s (or until it drove 160 px): the DRAWN unit and its sim point drive at its normal speed (Zod's move_speed), no ATTACK or
+        /// for FireSeconds s (or until it drove 160 px): the DRAWN unit and its sim point drive at its normal speed (baseline move_speed), no ATTACK or
         /// AGRO waypoint ever stands in front of the walk (the attack order that stopped it, fps_view_fix d), it keeps shooting (at least 60 % of the
         /// standing rate where it fired 4 or more times standing; the jeep's own rate falls on the move in the rules: 35 of 54 on the plain sim),
         /// about one move order per 2 tiles (each one drops its target, DV16).</summary>
@@ -685,7 +685,7 @@ namespace GarisKomando
             ZObject e = null;
             foreach (float sd in new[] { 56f, -56f })
             {
-                int ex = u.CenterX + Mathf.RoundToInt(look.x * 32f + right.x * sd), ey = u.CenterY - Mathf.RoundToInt(look.z * 32f + right.z * sd);   // Zod px: y runs south (world -z)
+                int ex = u.CenterX + Mathf.RoundToInt(look.x * 32f + right.x * sd), ey = u.CenterY - Mathf.RoundToInt(look.z * 32f + right.z * sd);   // Baseline px: y runs south (world -z)
                 if (Walkable(ex, ey)) { e = Make("robot", "grunt", ex, ey, foe, 1); break; }
             }
             if (e == null) { Check(tag + ": an enemy dummy beside the walk line", false); yield return Tap(Key.Escape); yield return Frames(3); yield break; }
@@ -711,7 +711,7 @@ namespace GarisKomando
             Keys(); yield return Frames(3);
             var moved = v.transform.position - p0; moved.y = 0f; int most = 1 + Mathf.FloorToInt(moved.magnitude * 8f / 24f);
             float drawn = Vector3.Dot(moved, look), sim = ((u.CenterX - sx0) * look.x - (u.CenterY - sy0) * look.z) / 8f;
-            float nominal = u.MoveSpeed / 8f * Mathf.Max(0.25f, g.gameSpeed) * walkT;                       // Zod's move_speed (px/s), 8 px a metre
+            float nominal = u.MoveSpeed / 8f * Mathf.Max(0.25f, g.gameSpeed) * walkT;                       // baseline move_speed (px/s), 8 px a metre
             float standRate = stand / FireSeconds, walkRate = walk / walkT, share = standRate > 0f ? walkRate / standRate : 0f, outShare = frames > 0 ? (float)outFrames / frames : 1f;
             bool rateOk = stand >= 4 ? share >= 0.6f : walk >= 1;
             Check($"{type}: drive / walk while firing: W held {walkT:0.0} s past the enemy: the DRAWN unit {drawn:0.00} m and its sim point {sim:0.00} m the way it looks, its normal speed {nominal:0.00} m (drawn at least 60 %, sim at least 80 %); an ATTACK / AGRO waypoint in front on {attackFrames} of {frames} frames ({attackSeen}; none wanted); {orders} move order(s) (1 .. {most})",

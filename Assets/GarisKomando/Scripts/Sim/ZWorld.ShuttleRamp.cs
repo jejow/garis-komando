@@ -126,7 +126,7 @@ namespace GarisKomando.Sim
             return (sx, sy);
         }
 
-        /// <summary>The ZObject.ProcessEnterWP step when the target is the shuttle (instead of Zod's "under the box" boarding): the walk
+        /// <summary>The ZObject.ProcessEnterWP step when the target is the shuttle (instead of the baseline's "under the box" boarding): the walk
         /// to the back slot, the wait at the foot, the boarding there. Always handles the step (true).</summary>
         internal bool ShuttleEnterStep(ZObject t, double dt)
         {

@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// GarisKomando deviation DV108 "hero squads": a custom squad kind that a level's data can place (Zod has none). The first kind is
+    /// GarisKomando deviation DV108 "hero squads": a custom squad kind that a level's data can place (the baseline has none). The first kind is
     /// ALAN &amp; BRAD: exactly two robots of the grunt type, the bigger one (Brad) the squad leader, so he walks in front and the
     /// smaller one (Alan) in the V slot behind him (DV24 gives the only minion of a two-robot squad the slot one row behind).
     /// Every rule of a normal grunt squad holds for them (they ARE grunts: every "grunt" rule of the code applies), except:
@@ -18,7 +18,7 @@ namespace GarisKomando.Sim
     /// Vehicles, guns and troop carriers: they board exactly as grunts do (by order and by themselves, the same rules, the same crew
     /// lists: inside they ARE a grunt crew, the vehicle fires as with grunts aboard). Who of the squad sits in which place of a crew list
     /// (Drivers, Passengers, a repair station's stored crew) is carried beside the list (<see cref="ZHeroSeat"/>), so whoever gets out
-    /// (EXIT of a troop carrier or a gun, a sniped troop carrier's passengers, Zod's whole-crew EXIT) comes out as Alan or Brad again,
+    /// (EXIT of a troop carrier or a gun, a sniped troop carrier's passengers, the baseline's whole-crew EXIT) comes out as Alan or Brad again,
     /// with the hit points the list kept, 3 x a grunt's maximum, the strong shot and the slower trigger; when both get out together
     /// Brad leads. A vehicle destroyed or a driver sniped with them inside: they are lost, as grunts are.
     /// Losing them is a normal loss of a squad: no rule of the match looks at them (no defeat, no event of its own).
@@ -162,7 +162,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>RobotEnterObject hook (after the robots got in): the seats beside the lists, in the lists' own order.
-        /// passengers = DV15's boarding of an own troop carrier (Passengers = the robot + its live minions, ZApcCrew.cs); else Zod's
+        /// passengers = DV15's boarding of an own troop carrier (Passengers = the robot + its live minions, ZApcCrew.cs); else the baseline's
         /// path: the robot (+ every minion for a troop carrier) was added to Drivers after the d0 robots already in (a neutral vehicle:
         /// none), and DV15's split then moved Drivers[1..] to Passengers.</summary>
         internal void HeroSeatsIn(ZObject v, HeroBoard b, bool passengers)
@@ -244,7 +244,7 @@ namespace GarisKomando.Sim
     {
         /// <summary>DV108: the hero seats beside Drivers / Passengers (null = every place plain; plain crews never allocate them).</summary>
         internal List<ZHeroSeat> HeroDriverSeats, HeroPassengerSeats;
-        /// <summary>DV108: the same for the crew a repair station holds while it swaps a vehicle (Zod's 5 s swap).</summary>
+        /// <summary>DV108: the same for the crew a repair station holds while it swaps a vehicle (the baseline's 5 s swap).</summary>
         internal List<ZHeroSeat> HeroRepairDriverSeats, HeroRepairPassengerSeats;
 
         /// <summary>DV108: the hero kind of the drivers (false) or the passengers (true) aboard now, null = plain robots. View: the

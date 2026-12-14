@@ -108,7 +108,7 @@ namespace GarisKomando.Sim
             EvilDoorAxis(fort, out double ux, out double uy, out _);
             var u = CreateRobotGroup(ZEvilZod.Type, cx, cy, fort.Owner, 1);
             u.SetCords(cx - (u.WidthPix >> 1), cy - (u.HeightPix >> 1));
-            AddExitWaypoints(fort, u, cx, cy, ex, ey);                                               // Zod's exit move; DV66: a taken exit -> the nearest free exit cell (ZWorld.ExitLanes.cs)
+            AddExitWaypoints(fort, u, cx, cy, ex, ey);                                               // the baseline's exit move; DV66: a taken exit -> the nearest free exit cell (ZWorld.ExitLanes.cs)
             u.EvilGuardBegin(gx, gy, (int)Math.Round(gx - ux * ZEvilAppear.ApproachPx), (int)Math.Round(gy - uy * ZEvilAppear.ApproachPx));
             EvilGuardUsed = true; EvilGuardOutTick = TickIndex; EvilGuardId = u.Id;
             Emit(ZEventType.Created, u, fort);
@@ -331,7 +331,7 @@ namespace GarisKomando.Sim
         /// fires; when nothing is left in range he walks to his spot as before. Integer px, object order, no random draw.</summary>
         bool EvilGuardFightOnTheWay()
         {
-            foreach (var w in Waypoints) if (w.refId != ZEvilAppear.RefGuard) return false;       // still on Zod's exit move out of the door (or a traffic step aside)
+            foreach (var w in Waypoints) if (w.refId != ZEvilAppear.RefGuard) return false;       // still on the baseline's exit move out of the door (or a traffic step aside)
             if (World.InExitLane(CenterX, CenterY, ZEvilZod.BodyRadius)) return false;            // never stops in a door's lane
             foreach (var o in World.UnitObjects)
             {

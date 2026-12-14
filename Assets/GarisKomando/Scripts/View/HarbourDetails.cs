@@ -8,7 +8,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// View-side decor on L17 (no collider): the
-    /// fixtures and the two channel wrecks have no Zod object; the three harbour wrecks are drawn for their sim objects
+    /// fixtures and the two channel wrecks have no baseline object; the three harbour wrecks are drawn for their sim objects
     ///   * Sewage outfalls set into the sloped concrete quay embankments: dirty water runs out of a rusty pipe mouth, down the
     ///     slope and into the harbour / canal: a flowing ribbon, a splash, a foam ring, a boiling foam patch and a little mist,
     ///     a wet stain on the concrete and a pouring loop. The rim stands <= 6 cm proud (units walk down that slope into the water).

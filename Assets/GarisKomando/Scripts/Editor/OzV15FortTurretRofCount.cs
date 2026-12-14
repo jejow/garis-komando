@@ -16,7 +16,7 @@ namespace GarisKomando.EditorTools
     /// roof crew (DV41) and DV73 off so only the cannon under test fires; the level part sets DV73 itself.
     ///  S  the rows: the settings parse is the same off and on (the rule changes no row: the Unit editor and the build card read the row);
     ///  F  fort vs ground: a red missile cannon on a fort's tower spot and one on the ground, each with a still, harmless heavy tank 96 px north,
-    ///     60 s, both teams (the cannon red, then blue): off = both fire every G ticks (Zod's 1.124 s = 113 ticks); on = the tower one every F
+    ///     60 s, both teams (the cannon red, then blue): off = both fire every G ticks (baseline 1.124 s = 113 ticks); on = the tower one every F
     ///     ticks (2 x 1.124 s = 225 ticks), F / G about 2, about half the shots; the first shot at the same tick off and on; the cannon's damage,
     ///     range, row reload and rocket speed the same; ReloadSeconds 2.248 on the tower, 1.124 on the ground;
     ///  G  ground identical: the ground scene off and on gives the same shot ticks, every event and the random stream byte for byte; the same for
@@ -38,7 +38,7 @@ namespace GarisKomando.EditorTools
         static string F(double v, string f = "0.000") => v.ToString(f, CultureInfo.InvariantCulture);
 
         public const string Type = ZObject.FortTurretRofType;
-        public const double ZodReload = 1.124;
+        public const double BaselineReload = 1.124;
         const int Big = 1000000000;
         const int FortTx = 20, FortTy = 20;                             // the fort_front's top-left tile on the plain map
         const int TowerTx = FortTx + 7, TowerTy = FortTy + 0;           // its tower spot (7,0) (fort-local px 112, 0)
@@ -146,15 +146,15 @@ namespace GarisKomando.EditorTools
                 foreach (var f in UnitFields) { fields++; if (!Same(f.GetValue(a), f.GetValue(b))) diff.Add(name + "." + f.Name); }
             }
             var mc = on.Unit(Type);
-            Check(diff.Count == 0 && mc != null && Same(mc.attack_speed, ZodReload),
-                $"every unit row the same off and on ({off.Units.Count} types, {fields} fields): the rule changes no row; the missile cannon's attack_speed {F(mc?.attack_speed ?? -1)} s (Zod's 1.124){(diff.Count > 0 ? "; differ: " + string.Join(" ", diff.Take(12)) : "")}");
+            Check(diff.Count == 0 && mc != null && Same(mc.attack_speed, BaselineReload),
+                $"every unit row the same off and on ({off.Units.Count} types, {fields} fields): the rule changes no row; the missile cannon's attack_speed {F(mc?.attack_speed ?? -1)} s (Classic's 1.124){(diff.Count > 0 ? "; differ: " + string.Join(" ", diff.Take(12)) : "")}");
         }
 
         // ------------------------------------------------------------------------------------------------ F
         static void Fv(string settings)
         {
-            int g = TicksOf(ZodReload), f = TicksOf(ZodReload * ZObject.FortTurretReloadFactor);
-            Info($"the sim's clock: a pause of {F(ZodReload)} s = {g} ticks ({F(g * ZConst.TICK, "0.00")} s), {F(ZodReload * ZObject.FortTurretReloadFactor)} s = {f} ticks ({F(f * ZConst.TICK, "0.00")} s); ratio {F(f / (double)g)}");
+            int g = TicksOf(BaselineReload), f = TicksOf(BaselineReload * ZObject.FortTurretReloadFactor);
+            Info($"the sim's clock: a pause of {F(BaselineReload)} s = {g} ticks ({F(g * ZConst.TICK, "0.00")} s), {F(BaselineReload * ZObject.FortTurretReloadFactor)} s = {f} ticks ({F(f * ZConst.TICK, "0.00")} s); ratio {F(f / (double)g)}");
             foreach (var team in new[] { Team.Red, Team.Blue })
             {
                 var t0 = Fight(settings, Type, true, team, false); var t1 = Fight(settings, Type, true, team, true);
@@ -162,9 +162,9 @@ namespace GarisKomando.EditorTools
                 Check(t0.gun.IsTowerGun && !t0.gun.Ejectable && !g0.gun.IsTowerGun && g0.gun.Ejectable,
                     $"{team}: the cannon on the tower spot ({TowerTx},{TowerTy}) is a tower gun (not ejectable, as ZWorld.MarkFortTurretCannons makes it); the one on ({GroundTx},{GroundTy}) is a ground gun");
                 Check(Steady(t0, g) && Steady(g0, g) && Steady(g1, g),
-                    $"{team}, 60 s at a still heavy tank 96 px away: off, the tower cannon {Gaps(t0)}; the ground cannon off {Gaps(g0)}, on {Gaps(g1)}: every {g} ticks (Zod's {F(ZodReload)} s)");
+                    $"{team}, 60 s at a still heavy tank 96 px away: off, the tower cannon {Gaps(t0)}; the ground cannon off {Gaps(g0)}, on {Gaps(g1)}: every {g} ticks (Classic's {F(BaselineReload)} s)");
                 Check(Steady(t1, f),
-                    $"{team}: on, the tower cannon {Gaps(t1)}: every {f} ticks ({F(ZodReload * ZObject.FortTurretReloadFactor)} s)");
+                    $"{team}: on, the tower cannon {Gaps(t1)}: every {f} ticks ({F(BaselineReload * ZObject.FortTurretReloadFactor)} s)");
                 double r = t1.Gaps().Count > 0 && t0.Gaps().Count > 0 ? t1.Gaps().Average() / t0.Gaps().Average() : 0;
                 double k = t1.shotTicks.Count / (double)Math.Max(1, t0.shotTicks.Count);
                 Check(r > 1.97 && r < 2.03 && k > 0.45 && k < 0.56,
@@ -177,7 +177,7 @@ namespace GarisKomando.EditorTools
                 double rs1, rs0, rg1;
                 using (Rule(true)) { rs1 = t1.gun.ReloadSeconds; rg1 = g1.gun.ReloadSeconds; }
                 using (Rule(false)) rs0 = t1.gun.ReloadSeconds;
-                Check(Same(rs1, ZodReload * 2) && Same(rg1, ZodReload) && Same(rs0, ZodReload),
+                Check(Same(rs1, BaselineReload * 2) && Same(rg1, BaselineReload) && Same(rs0, BaselineReload),
                     $"{team}: ReloadSeconds: on the tower {F(rs1)} s with the switch on, {F(rs0)} s off; on the ground {F(rg1)} s");
             }
         }
@@ -258,7 +258,7 @@ namespace GarisKomando.EditorTools
                 }
                 bool tSlow, gSlow; double tRs, gRs;
                 using (Rule(true)) { tSlow = onTower != null && onTower.FortTurretRofSlow; gSlow = onGround != null && onGround.FortTurretRofSlow; tRs = onTower?.ReloadSeconds ?? -1; gRs = onGround?.ReloadSeconds ?? -1; }
-                Check(onTower != null && onTower.IsTowerGun && tSlow && Same(tRs, ZodReload * 2) && onGround != null && !onGround.IsTowerGun && !gSlow && Same(gRs, ZodReload),
+                Check(onTower != null && onTower.IsTowerGun && tSlow && Same(tRs, BaselineReload * 2) && onGround != null && !onGround.IsTowerGun && !gSlow && Same(gRs, BaselineReload),
                     $"L02, blue's fort store: a missile cannon placed on the free tower spot ({(fort != null ? fort.LocX / 16 + 7 : -1)},{(fort != null ? fort.LocY / 16 + 3 : -1)}) is a tower gun, {F(tRs)} s; "
                     + $"one placed on the ground ({gx},{gy}) is not, {F(gRs)} s");
                 Info("MAYHEM is HARD for every rule (View/ZGame.cs: gameDifficulty stays Hard, the fog of war is view only), so its fort-mounted missile cannons are HARD's above; the switch line does not read the difficulty");
@@ -280,7 +280,7 @@ namespace GarisKomando.EditorTools
                     var w = ZWorld.Create(settings, mapJson, seed);
                     w.Bots.Add(new ZBot(w, Team.Red, seed)); w.Bots.Add(new ZBot(w, Team.Blue, seed + 101));
                     w.Events.Clear();
-                    var m = new Match(); var last = new Dictionary<int, int>(); int fTicks = TicksOf(ZodReload * ZObject.FortTurretReloadFactor);
+                    var m = new Match(); var last = new Dictionary<int, int>(); int fTicks = TicksOf(BaselineReload * ZObject.FortTurretReloadFactor);
                     for (int i = 1; i <= ticks; i++)
                     {
                         w.Tick(ZConst.TICK);
@@ -320,7 +320,7 @@ namespace GarisKomando.EditorTools
                     $"{lv}{(door ? " with DV73 (HARD's door-tower missile cannons, both forts)" : "")}, computer against computer, {ticks * ZConst.TICK:0} s: on twice identical ({on1.hash:X16}), off twice identical ({off1.hash:X16}); "
                     + $"on and off {(on1.hash == off1.hash ? "the same (no fort-mounted missile cannon fired twice)" : "differ (expected once a tower missile cannon reloads)")}");
                 Check(on1.towerTooSoon == 0,
-                    $"{lv}: in the ON match the fort-mounted missile cannons fired {on1.towerShots} rockets and none again sooner than {TicksOf(ZodReload * 2) - 1} ticks (shortest gap {(on1.minGap == int.MaxValue ? "-" : on1.minGap + " ticks")}); OFF match: {off1.towerShots} rockets, shortest gap {(off1.minGap == int.MaxValue ? "-" : off1.minGap + " ticks")}");
+                    $"{lv}: in the ON match the fort-mounted missile cannons fired {on1.towerShots} rockets and none again sooner than {TicksOf(BaselineReload * 2) - 1} ticks (shortest gap {(on1.minGap == int.MaxValue ? "-" : on1.minGap + " ticks")}); OFF match: {off1.towerShots} rockets, shortest gap {(off1.minGap == int.MaxValue ? "-" : off1.minGap + " ticks")}");
             }
         }
 
@@ -332,7 +332,7 @@ namespace GarisKomando.EditorTools
             double r1, r0;
             using (Rule(true)) r1 = OzUeLiveStats.Table(ZSettings.Parse(settings), rules)[Type][(int)UeStat.Reload].value;
             using (Rule(false)) r0 = OzUeLiveStats.Table(ZSettings.Parse(settings), rules)[Type][(int)UeStat.Reload].value;
-            Check(Same(r1, ZodReload) && Same(r0, ZodReload),
+            Check(Same(r1, BaselineReload) && Same(r0, BaselineReload),
                 $"the Unit editor's missile cannon card: reload {F(r1)} s on, {F(r0)} s off: the row (the ground value); its playground has no fort, so every missile cannon there is a ground one and the card is right there. "
                 + "The fort value (2.248 s) is not on any card: README, 'Unit editor and cards'");
         }
@@ -362,7 +362,7 @@ namespace GarisKomando.EditorTools
             pass = fail = 0; sb = new StringBuilder();
             try
             {
-                int g = TicksOf(ZodReload), f = TicksOf(ZodReload * ZObject.FortTurretReloadFactor);
+                int g = TicksOf(BaselineReload), f = TicksOf(BaselineReload * ZObject.FortTurretReloadFactor);
                 var t0 = Fight(settings, Type, true, Team.Red, false, 30); var t1 = Fight(settings, Type, true, Team.Red, true, 30);
                 var g0 = Fight(settings, Type, false, Team.Red, false, 30); var g1 = Fight(settings, Type, false, Team.Red, true, 30);
                 Check(Steady(t0, g) && Steady(t1, f), $"the tower missile cannon: off {Gaps(t0)}, on {Gaps(t1)} (every {g}, then {f} ticks)");

@@ -7,7 +7,7 @@ namespace GarisKomando
 {
     /// <summary>
     ///
-    /// Cause: the fort only explodes on its sim Death event. Zod destroys a team's forts when its LAST unit is destroyed
+    /// Cause: the fort only explodes on its sim Death event. baseline destroys a team's forts when its LAST unit is destroyed
     /// (CheckNoUnitsDestroyFort, called from UpdateObjectHealth), but the game also ends when the last unit is
     /// lost without dying: its driver sniped (the vehicle turns neutral), a crew ejected, a vehicle entering the repair station.
     /// EndGameRequirementsMet  then sees one team left and ends the game with the loser's fort still standing

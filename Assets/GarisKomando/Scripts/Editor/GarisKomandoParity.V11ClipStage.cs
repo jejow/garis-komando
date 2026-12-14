@@ -41,7 +41,7 @@ namespace GarisKomando.EditorTools
 
         /// <summary>A unit the clean never takes away: the forts' guns (their tower guns, manned or not, and the door tower guns), the
         /// forts' roof defenders, the hero squads, the shuttle. Taken away: every robot and vehicle of a side, every empty vehicle and every
-        /// gun that stands on its own on the map, empty or taken by a side (a robot near an empty one walks to it by itself, Zod's auto-grab;
+        /// gun that stands on its own on the map, empty or taken by a side (a robot near an empty one walks to it by itself, the baseline's auto-grab;
         /// a manned one fires at the stage). Flags and grenade crates stay (the place tests keep the stage away from them).</summary>
         public static bool AlwaysKept(ZWorld w, ZObject o) => !o.IsUnit || o.IsFortDefender || o.IsHero || o.IsShuttle || (o.Kind == ZKind.Cannon && FortGun(w, o));
 
@@ -344,7 +344,7 @@ namespace GarisKomando.EditorTools
             return Fits(tx, ty);
         }
 
-        /// <summary>Lines of fire: a clear sight line (DV23, while that rule is on) and no rock, tree, hut or prop between (Zod's barrier test).</summary>
+        /// <summary>Lines of fire: a clear sight line (DV23, while that rule is on) and no rock, tree, hut or prop between (the baseline's barrier test).</summary>
         static OzSniperStagePlace.Verdict FireLines(ZWorld w, int tx, int ty, IEnumerable<(int x, int y)> from, IEnumerable<(int x, int y)> to)
         {
             var tl = new List<(int, int)>(to);

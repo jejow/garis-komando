@@ -7,7 +7,7 @@ using UnityEngine.Rendering;
 namespace GarisKomando
 {
     /// <summary>
-    /// View side only: a detail has no Zod object, the sim never sees it.
+    /// View side only: a detail has no baseline object, the sim never sees it.
     /// It takes damage from the same two view paths the other destructible decor uses:
     ///   * shots: the sim's Hitscan segments in World.Events (DetailKit.ShotSegment, as DesertCritters reads them) passing
     ///     within hitRadius of the prop's axis (1 point each; blastOnly props ignore them);

@@ -9,7 +9,7 @@ namespace GarisKomando.EditorTools
     /// Pictures, rows and the report go to the kit's proof/play/check_&lt;date_time&gt;.</summary>
     public static class OzV15LoadingBarMenu
     {
-        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/kits/loading_bar_real_r8/proof/play"));
+        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_5/kits/loading_bar_real_r8/proof/play"));
 
         static void Go(string[] entries)
         {

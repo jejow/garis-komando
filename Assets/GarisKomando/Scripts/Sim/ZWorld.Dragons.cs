@@ -77,14 +77,14 @@ namespace GarisKomando.Sim
     /// DV163, version 1.3, level 7 "Pyro Technics": a dragon that happens to fly close to a robot may try to burn it, and robots shoot back.
     ///   order      the view flies the dragons and knows the camera, so it picks the moment (View/AmbientLife.DragonAttack.cs: from plain soaring, a robot or a flying
     ///              shuttle already on the dragon's straight line, on screen) and may only ask, once, between two ticks, with plain data: DragonOrder. The camera is an
-    ///              input like the mouse; nothing in the rules reads it. The rules check everything again, roll the chance (a hash, no draw from Zod's rand) and own the
+    ///              input like the mouse; nothing in the rules reads it. The rules check everything again, roll the chance (a hash, no draw from the baseline's rand) and own the
     ///              pass from then on: where the dragon is, each bite, each shot, its life. The same orders at the same ticks give the same world, tick for tick.
     ///   fire       DragonFlameSeconds of flame, DragonBites bites. A bite lands only inside a cone of DragonConeDeg from straight down (top to bottom), at DragonBiteChance,
     ///              as a share of MaxHealth: DragonBitePerMille on a robot (a healthy robot never dies of one pass, a hurt one can, a fire death with no killer), DragonShipPerMille
     ///   ground     every bite off a ship lights DV117's burning ground where the flame ends, hit or miss, as a Pyro's shot does: same patch, same bite a second, but it burns robots of both teams and never a vehicle, no kill credit.
     ///   back       once every DragonScanSeconds the 8 nearest robots in reach, on a second gun channel like the hatch driver's: only with no target of their own (AttackObject
     ///              null), a walking one only if it fires on the move, after DragonReactSeconds, at most DragonElevDeg up. It writes no waypoint, no target, no gun clock of the robot.
-    ///              Life counts gun-seconds: a hit takes off the cycle of the gun that fired, at most DragonHitMax, so every robot type does about the same: 1 robot never kills it, 3 grunts about one pass in two, 6 nearly always (the count, line I, set the 3.5). No Zod draw either.
+    ///              Life counts gun-seconds: a hit takes off the cycle of the gun that fired, at most DragonHitMax, so every robot type does about the same: 1 robot never kills it, 3 grunts about one pass in two, 6 nearly always (the count, line I, set the 3.5). No the baseline draw either.
     ///              The Electrobot's lightning never misses and needs his 0.35 s windup, on his 4 s cycle; only while his real gun is charged, and it stays charged: a real enemy gets his bolt as if no dragon were there.
     ///              DragonShipChancePerMille and after its own shorter map gap, DragonShipCoolMap from the last pass of any kind (robots keep DragonCoolMap from it too). A dragon never takes
     ///              a shuttle under DragonShipFloorPerMille of its MaxHealth, so no dragon ever destroys one, on camera or off (the rules do not see the camera); at that floor it is no target.

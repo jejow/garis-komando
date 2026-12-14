@@ -177,7 +177,7 @@ namespace GarisKomando.EditorTools
                     sums[(type, on)] = s;
                     sb.AppendLine($"{Name(type)} | {(on ? "on" : "off")} | {s.runs.Count} | {F1(s.Fight)} | {F1(s.UpF)} | {P0(s.Share)} | {P0(s.Min)}..{P0(s.Max)} | {F1(60 * s.Share)} | {F1(s.runs.Sum(x => x.downNoTarget))} s | {F1(s.runs.Sum(x => x.downTarget))} s | {s.runs.Sum(x => x.gunShots)} | {s.runs.Sum(x => x.driverShots)} | {s.runs.Sum(x => x.killed)} of {s.runs.Sum(x => x.squads * 3)}");
                     if (!on) { opens0 = ZWorld.BigTankUpOpens; downs0 = ZWorld.BigTankUpDowns; }
-                    if (!on) sb.AppendLine(OzV11Kit.Verdict(s.runs.All(x => !x.heldEver) && ZWorld.BigTankUpOpens == opens0, $"{Name(type)}, DV211 off: the rule never held a lid (Zod's lid alone)"));
+                    if (!on) sb.AppendLine(OzV11Kit.Verdict(s.runs.All(x => !x.heldEver) && ZWorld.BigTankUpOpens == opens0, $"{Name(type)}, DV211 off: the rule never held a lid (Classic's lid alone)"));
                 }
             foreach (var type in Tanks)
             {
@@ -289,7 +289,7 @@ namespace GarisKomando.EditorTools
                 var off = Fight(settings, 5, type, false, false, null, vet);
                 var on = Fight(settings, 5, type, true, false, null, (w, t, o) => { vet(w, t, o); if (!t.VeteranActive) vetAll = false; });
                 sb.AppendLine(OzV11Kit.Verdict(vetAll && on.heldEver && on.fightSec > 5 && on.Share >= MinShare && on.driverShots == 0,
-                    $"E {Name(type)}, a veteran crew (DV12): with DV211 up {F1(on.upFightSec)} of {F1(on.fightSec)} s fighting ({P0(on.Share)}; today Zod's lid: {F1(off.upFightSec)} of {F1(off.fightSec)} s), " +
+                    $"E {Name(type)}, a veteran crew (DV12): with DV211 up {F1(on.upFightSec)} of {F1(on.fightSec)} s fighting ({P0(on.Share)}; today Classic's lid: {F1(off.upFightSec)} of {F1(off.fightSec)} s), " +
                     $"his hatch gun silent as for every veteran (DV87: {on.driverShots} driver shots), DV12's snipe factor on him untouched (driver hits {on.driverHits} of {on.sniperShotsUp} sniper shots while up)"));
             }
         }

@@ -9,7 +9,7 @@ namespace GarisKomando
     /// veterancy_v1, deviation DV12 "veteran crews" (Sim/ZVeterancy.cs): everything the player sees and hears of it. The view
     /// only READS the sim (ZObject.Veteran / Kills / PromotedAt and the Promoted event); nothing here writes sim state, uses sim
     /// random numbers or changes sim timing, so a lockstep peer's sim is unaffected by what its screen shows.
-    ///  * a golden star right next to Zod's small health bar (selected / hovered / damaged units: GarisKomandoUnitOverlay.Draw calls
+    ///  * a golden star right next to baseline small health bar (selected / hovered / damaged units: GarisKomandoUnitOverlay.Draw calls
     ///    <see cref="BarStar"/>), popping in with a bounce for 1.2 s after the promotion;
     ///  * a golden star in the top-right corner of the unit panel's portrait (GarisKomandoHud.RefreshUnitPanel calls <see cref="PortraitStar"/>);
     ///  * on promotion: a golden star + "VETERAN" chip rises over the unit for 2.6 s (any team, on screen), Alan's promotion line
@@ -38,7 +38,7 @@ namespace GarisKomando
 
         // ------------------------------------------------------------------ static hooks (one line each in the patched files)
         /// <summary>BoardingView guard: a veteran crew stays inside, the hatch commander never pops out (the lid itself still
-        /// follows Zod's rolls in the sim; the veteran perk is the reduced snipe chance, ZObject.SnipeChanceAgainst).</summary>
+        /// follows baseline rolls in the sim; the veteran perk is the reduced snipe chance, ZObject.SnipeChanceAgainst).</summary>
         public static bool ButtonedUp(ZObject o) => o != null && o.VeteranActive;
 
         /// <summary>UnitAim.LateUpdate: swap the unit's slew for a faster one while its crew is veteran (and back if the crew

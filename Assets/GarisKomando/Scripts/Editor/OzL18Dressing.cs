@@ -4,7 +4,7 @@
 //     DetailPropHub leaves them unbound, as the details were before DV67);
 //   * the unique pieces: the level's own ruin models (Models/L18/Ruins/L18R_*.fbx, the surroundings' LOD groups and materials) and the
 //     kit's harbour pieces (L18D_*.fbx, the outer world's materials); static, no collider, no map or rule change;
-//   * sign swaps: of each close pair of Zod stop signs on one road, one shows the crate model (its scene object keeps the name the view
+//   * sign swaps: of each close pair of stop signs on one road, one shows the crate model (its scene object keeps the name the view
 //     binds to the base map object, which stays: view only).
 // Menus: GarisKomando/L18 Bridge Game/20 Dressing (open scene) places everything under Environment/L18_Dressing (its old copy is replaced) and
 // saves nothing by itself (save the scene); 21 checks the open scene against the file (counts, no collider, sign swaps), no write.
@@ -285,7 +285,7 @@ namespace GarisKomando.EditorTools
                 if (go && go.transform.Find("L18_SignSwap")) sw++;
                 if (FindByName(scene, s.keep)) signsLeft++;
             }
-            Row(sw == (doc.sign_swaps?.Length ?? 0), $"sign swaps done {sw} of {doc.sign_swaps?.Length ?? 0} (crate model under the Zod object's name)");
+            Row(sw == (doc.sign_swaps?.Length ?? 0), $"sign swaps done {sw} of {doc.sign_swaps?.Length ?? 0} (crate model under the simulation object's name)");
             Row(signsLeft == (doc.sign_swaps?.Length ?? 0), $"the kept sign of each pair still there: {signsLeft}");
             int missingMesh = 0;
             if (root) foreach (var mf in root.GetComponentsInChildren<MeshFilter>(true)) if (!mf.sharedMesh) missingMesh++;

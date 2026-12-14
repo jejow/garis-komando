@@ -9,11 +9,11 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// Cause: Zod's idle
+    /// Cause: the baseline's idle
     /// auto-grab (auto_grab_flag_distance 220 px) sends the crewed start vehicles to the neutral flags by the fort at
     /// 0 s; the west red flag (72,41) stands against a rock wall, the converging vehicles get blocked and blast the rocks
     /// (DoAttackImpassableAtCoords). With DV32 the L17 map's start vehicles of both sides begin parked, empty and neutral.
-    /// Measured headless on L17, no bots, no orders, once on and once Zod: owned vehicles at 0 s, vehicles that moved and rocks
+    /// Measured headless on L17, no bots, no orders, once on and once the baseline: owned vehicles at 0 s, vehicles that moved and rocks
     /// destroyed in the first 20 s, and vehicles crewed by robots' own idle auto-grab by 120 s.
     /// </summary>
     public static partial class GarisKomandoParity
@@ -49,9 +49,9 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV32", change = "L17 start vehicles begin parked and empty (both sides); robots collect them",
                 zod = "an owned map vehicle starts with one grunt driver; idle, it auto-grabs flags within 220 px, so at 0 s the red vehicles race to the two fort flags and blast the rock wall by the west one",
-                gariskomando = "on L17 every map-placed vehicle starts neutral with no driver where the map parks it (cannons keep their crews); the L17 Easy extras (MLRS, heavy) are parked empty too; any robot boards them (Zod's Enter rule, idle auto-grab 220 px, the CPU's own vehicle targets)",
+                gariskomando = "on L17 every map-placed vehicle starts neutral with no driver where the map parks it (cannons keep their crews); the L17 Easy extras (MLRS, heavy) are parked empty too; any robot boards them (Classic's Enter rule, idle auto-grab 220 px, the CPU's own vehicle targets)",
                 measured = $"L17 headless, no bots, no orders: DV32 {on.owned} owned / {on.neutral} empty vehicles at 0 s, {on.moved} empty one(s) moved (drift) and {on.rocks} rock(s) destroyed by 20 s, {on.crewedLater} boarded by idle robots by 120 s; " +
-                           $"Zod {off.owned} owned at 0 s, {off.moved} moved and {off.rocks} rock(s) destroyed by 20 s",
+                           $"Classic {off.owned} owned at 0 s, {off.moved} moved and {off.rocks} rock(s) destroyed by 20 s",
                 toggle = $"PlayerPrefs oz_l17_parked = {(getInt("oz_l17_parked", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/L17 Start Vehicles Parked Empty; off in 'Classic mode'; bot matches follow the same switch",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
@@ -61,7 +61,7 @@ namespace GarisKomando.EditorTools
         static Deviation DevRadarDots(Func<string, int, int> getInt) => new Deviation
         {
             id = "DV33", change = "Minimap shows enemy units only while the player owns a radar (view only)",
-            zod = "the radar has no gameplay effect in Zod (only plays its sound); the minimap shows every unit",
+            zod = "the radar has no gameplay effect in Classic (only plays its sound); the minimap shows every unit",
             gariskomando = "GarisKomandoMinimap: enemy robots / vehicles / cannons are drawn only while an intact radar of the player's stands; own and neutral units, buildings, flags and zones always; the sim and the CPU are unchanged",
             measured = "view rule (no sim state); Play proof in MASTER_TODO NB41",
             toggle = $"PlayerPrefs oz_radar_dots = {(getInt("oz_radar_dots", 1) == 1 ? "1 (on, default)" : "0 (off: every unit shown)")}; the same switch turns DV172 off (enemy health bars without a radar)",
@@ -73,8 +73,8 @@ namespace GarisKomando.EditorTools
         {
             id = "DV38", change = "Auto-capture: one unit per flag / vehicle / crate; units the player ordered hold (human teams)",
             zod = "every idle leader auto-grabs the nearest flag / vehicle / crate within 220 px, several units may run for the same one, and a unit that finished a player move grabs too",
-            gariskomando = "on a human team a target another leader already walks to is skipped, and a unit whose last order came from the player never auto-grabs (it still engages enemies); new units from factories auto-grab as in Zod; every team only auto-grabs a flag / vehicle / cannon / crate it can see; the CPU's own orders are unchanged" +
-                    $" (with DV84 on: a held unit takes an empty vehicle or gun within Zod's own 220 px, a try that fails or stalls is given up for {ZWorld.GrabFailMemory:0} s so that the next closest unit goes, and a unit on a plain move takes a flag or an empty vehicle within {ZWorld.CloseGrabPx} px of its way; GarisKomandoParity.V11GrabCertain.cs)",
+            gariskomando = "on a human team a target another leader already walks to is skipped, and a unit whose last order came from the player never auto-grabs (it still engages enemies); new units from factories auto-grab under Classic rules; every team only auto-grabs a flag / vehicle / cannon / crate it can see; the CPU's own orders are unchanged" +
+                    $" (with DV84 on: a held unit takes an empty vehicle or gun within Classic's own 220 px, a try that fails or stalls is given up for {ZWorld.GrabFailMemory:0} s so that the next closest unit goes, and a unit on a plain move takes a flag or an empty vehicle within {ZWorld.CloseGrabPx} px of its way; GarisKomandoParity.V11GrabCertain.cs)",
             measured = "Play proof in MASTER_TODO (auto-grab row); the rules rows run with it off",
             toggle = $"PlayerPrefs oz_grab_policy = {(getInt("oz_grab_policy", 1) == 1 ? "1 (on, default)" : "0 (off)")}; off in 'Classic mode'",
             status = getInt("oz_grab_policy", 1) == 1 ? DevActive : DevActive + " (off by pref)",
@@ -88,7 +88,7 @@ namespace GarisKomando.EditorTools
         {
             bool on = PlayerPrefs.GetInt("oz_l17_parked", 1) != 1;
             PlayerPrefs.SetInt("oz_l17_parked", on ? 1 : 0); PlayerPrefs.Save();
-            Debug.Log($"GarisKomando L17 parked start vehicles (deviation DV32) from the next Play: {(on ? "ON: empty and neutral, robots collect them" : "OFF: Zod's crewed start vehicles")}");
+            Debug.Log($"GarisKomando L17 parked start vehicles (deviation DV32) from the next Play: {(on ? "ON: empty and neutral, robots collect them" : "OFF: Classic's crewed start vehicles")}");
         }
         [MenuItem(ParkedMenu, true)]
         static bool ToggleParkedCheck() { Menu.SetChecked(ParkedMenu, PlayerPrefs.GetInt("oz_l17_parked", 1) == 1); return true; }

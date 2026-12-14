@@ -111,7 +111,7 @@ namespace GarisKomando
             Vector3 lo = new Vector3(float.MaxValue, float.MaxValue, float.MaxValue), hi = -lo;
             for (int i = 0; i < Count; i++)
             {
-                float a = age[i] + dt * (splash[i] < 0f ? splashAgeRate : 1f);      // a splashed sprite burns out fast (Zod's EPyroFire: .24-.36 s)
+                float a = age[i] + dt * (splash[i] < 0f ? splashAgeRate : 1f);      // a splashed sprite burns out fast (baseline EPyroFire: .24-.36 s)
                 var an = anchor[i];
                 if (a >= life[i] || (!ReferenceEquals(an, null) && !AnchorVisible(an))) continue;
                 Vector3 d = Vector3.zero;

@@ -20,7 +20,7 @@ namespace GarisKomando
     /// bld_repair_weld (RulesView's own weld event); all through CombatAudio / AudioDirector, so OzSoundLog lists them.</para>
     /// <para>While the arm owns a job, RulesView no longer draws its random building-side weld sparks (<see cref="Covers"/>): the
     /// weld is at the tool tip only. No kit on the crane (ApcCraneKit off / parts missing) = the old RulesView sparks (fallback).
-    /// View only: the sim's repair timing (DV61 4 s at the entrance, Zod's drive-in) is untouched.</para>
+    /// View only: the sim's repair timing (DV61 4 s at the entrance, baseline drive-in) is untouched.</para>
     /// </summary>
     public static class CraneArm
     {
@@ -262,7 +262,7 @@ namespace GarisKomando
                 case St.Lower:
                 {
                     Solve(target, out float sT, out float lT, out float dT);
-                    if (moving) dT = Mathf.Min(dT, 0.5f);                                            // driving (Zod drive-in): hook held short
+                    if (moving) dT = Mathf.Min(dT, 0.5f);                                            // driving (baseline drive-in): hook held short
                     slew = sT; luff = lT; drop = Mathf.Lerp(0f, dT, S(stT / LowerTime));
                     if (stT >= LowerTime) { if (reachable && !moving) Sound("crane_clank", Tip(), 0.32f, 1.3f, "sd_tank_breech_clank_a", "sd_tank_breech_clank_b"); Go(St.Work); }   // crane_front_reach
                     break;
@@ -293,7 +293,7 @@ namespace GarisKomando
                     nudgeT += dt; float kn = S(nudgeT / NudgeTime);
                     float os = Mathf.Lerp(pSlew, nSlew, kn), ol = Mathf.Lerp(pLuff, nLuff, kn), od = Mathf.Lerp(pDrop, nDrop, kn), olat = Mathf.Lerp(pLat, nLat, kn);
                     Solve(wallSpot ? target + Vector3.Cross(Vector3.up, surfN) * olat : target, out float sT, out float lT, out float dT);
-                    if (moving) dT = Mathf.Min(dT, 0.5f);                                            // driving (Zod drive-in): hook held short
+                    if (moving) dT = Mathf.Min(dT, 0.5f);                                            // driving (baseline drive-in): hook held short
                     float follow = 1f - Mathf.Exp(-6f * dt);
                     slew += Mathf.DeltaAngle(slew, sT + os) * follow; luff = Mathf.Lerp(luff, Mathf.Clamp(lT + ol, LuffFloor(slew), LuffMax), follow);
                     drop = Mathf.Lerp(drop, Mathf.Clamp(dT + od, 0f, MaxDrop), follow);
@@ -586,7 +586,7 @@ namespace GarisKomando
             return false;
         }
 
-        /// <summary>crane_front_reach: a driving crane (Zod drive-in) tracks its spot on the real surface twice a second (the nearest
+        /// <summary>crane_front_reach: a driving crane (baseline drive-in) tracks its spot on the real surface twice a second (the nearest
         /// candidate that still fits, so the boom does not jump; the hook is held short while it drives); out of reach it keeps
         /// pointing at the building and the Work branch's retry re-picks (Raise > Swing > Lower, each move with its sound). A parked
         /// crane keeps its spot.</summary>

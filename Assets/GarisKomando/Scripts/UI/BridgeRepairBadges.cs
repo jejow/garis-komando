@@ -41,7 +41,7 @@ namespace GarisKomando
             var W = g.World;
             foreach (var o in W.Objects)
             {
-                // ZF23: the repair station's countdown (Zod's flat 5 s, ZObject.RepairTime) uses the same badge while it repairs
+                // ZF23: the repair station's countdown (baseline flat 5 s, ZObject.RepairTime) uses the same badge while it repairs
                 bool station = o.Type == "repair" && o.Kind == ZKind.Building;
                 if (!o.IsBridge && !station) continue;
                 bool down = station ? o.RepairingUnit && !o.Destroyed : o.Destroyed && o.DoAutoRepair;

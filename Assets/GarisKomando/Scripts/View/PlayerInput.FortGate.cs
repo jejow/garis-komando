@@ -6,18 +6,18 @@ using UnityEngine.InputSystem;
 namespace GarisKomando
 {
     /// <summary>
-    /// only, no rule changes: the ENTER_FORT order itself is Zod's (PlayerInput.BuildWaypoint).
+    /// only, no rule changes: the ENTER_FORT order itself is baseline (PlayerInput.BuildWaypoint).
     /// <para>Before: a right-click gave ENTER_FORT only when the pointer was over the fort's picture AND the ground point under it lay on
-    /// Zod's small door rectangle (<see cref="OnFortDoor"/>: 2 x 6 tiles of the gate tunnel). At the RTS camera
+    /// baseline small door rectangle (<see cref="OnFortDoor"/>: 2 x 6 tiles of the gate tunnel). At the RTS camera
     /// that ground point lies behind the walls for most of the door's picture, so most clicks on the door were attacks on the fort,
     /// and the ground in front of the gate was a plain move.</para>
     /// <para>Now, with a robot or a vehicle of the player selected (who may enter: the same units as before), a plain right-click
     /// gives ENTER_FORT on:</para>
     /// <list type="bullet">
-    /// <item><b>the gate</b> (<see cref="FortPart.Gate"/>): Zod's door rectangle as before; the door's own picture (a box round the door
+    /// <item><b>the gate</b> (<see cref="FortPart.Gate"/>): baseline door rectangle as before; the door's own picture (a box round the door
     /// opening of the fort's door rig, FactoryView.DoorMin / DoorMax: <see cref="GateSideM"/> to each side, <see cref="GateTopM"/> over
     /// it, <see cref="GateInM"/> into the tunnel, <see cref="GateOutM"/> out); and the ground within DV168's reach of the gate's exit
-    /// point (ZWorld.FortAutoRushPx, 4 tiles) or in the gate mouth between the exit point and the door. With Ctrl too (as Zod's door).</item>
+    /// point (ZWorld.FortAutoRushPx, 4 tiles) or in the gate mouth between the exit point and the door. With Ctrl too (as baseline door).</item>
     /// <item><b>the fort's body</b> (<see cref="FortPart.Body"/>): anywhere else on the fort's own picture (its walls, roof, centre,
     /// ramp). With Ctrl held it stays the attack on the fort it was.</item>
     /// </list>
@@ -27,12 +27,12 @@ namespace GarisKomando
     /// roof, which is part of the fort) stays the attack on the fort. A flag, a grenade crate, an own APC or another building in the
     /// zone keep their own order. Only a click on bare ground or scenery (a rock, a prop, a tree, a wreck, rubble) in the gate zone is
     /// turned into the fort's gate. Guns alone selected: as before.</para>
-    /// <para>The cursor (UI/GarisKomandoCursors.cs) shows ENTER wherever the order is ENTER_FORT (Zod's door showed the move star). Switch
+    /// <para>The cursor (UI/GarisKomandoCursors.cs) shows ENTER wherever the order is ENTER_FORT (baseline door showed the move star). Switch
     /// <see cref="FortGateOn"/> (on): off = the door rectangle alone, as before. The Play check: View/OzFortGateCheck.cs.</para>
     /// </summary>
     public partial class PlayerInput
     {
-        /// <summary>1.4: the bigger enter-the-fort click (on); off = Zod's door rectangle only.</summary>
+        /// <summary>1.4: the bigger enter-the-fort click (on); off = baseline door rectangle only.</summary>
         public static bool FortGateOn = true;
         /// <summary>The door picture's box in the door rig's metres: to each side of the opening, over its top, into the tunnel, out of it.</summary>
         public const float GateSideM = 1.5f, GateTopM = 1.5f, GateInM = 3f, GateOutM = 2f;
@@ -46,7 +46,7 @@ namespace GarisKomando
         public enum FortPart { None = 0, Gate = 1, Body = 2, Shoot = 3 }
 
         /// <summary>Play counters: frames the pointer's bare ground / scenery was turned into an enemy fort's gate; right-clicks that gave
-        /// ENTER_FORT through the new zone or the body (not Zod's door rectangle).</summary>
+        /// ENTER_FORT through the new zone or the body (not baseline door rectangle).</summary>
         public static int GateHoverFrames, GateClicks;
 
         int fortPartFrame = -1; ZObject fortPartOf; FortPart fortPart;
@@ -86,7 +86,7 @@ namespace GarisKomando
         /// <summary>BuildWaypoint: a right-click on the enemy fort h at ground point (x, y) is an ENTER_FORT (h may be entered by the unit).</summary>
         bool FortEnterClick(ZObject h, int x, int y, bool ctrl)
         {
-            if (OnFortDoor(h, x, y)) return true;                                                     // Zod's door rectangle, as before (Ctrl too)
+            if (OnFortDoor(h, x, y)) return true;                                                     // baseline door rectangle, as before (Ctrl too)
             if (!FortGateOn) return false;
             var part = fortPartFrame == Time.frameCount && fortPartOf == h ? fortPart : GroundGate(h, x, y) ? FortPart.Gate : FortPart.Body;   // no pointer this frame (a check's OrderFor): by the ground point
             bool enter = part == FortPart.Gate || (part == FortPart.Body && !ctrl);
@@ -102,7 +102,7 @@ namespace GarisKomando
             return fortPart == FortPart.Gate || (fortPart == FortPart.Body && !ctrl);
         }
 
-        /// <summary>The part of enemy fort f under the pointer: Zod's door, a shooting part, the gate zone, else its body.</summary>
+        /// <summary>The part of enemy fort f under the pointer: baseline door, a shooting part, the gate zone, else its body.</summary>
         FortPart PartOf(ZObject f, Ray ray, Vector2Int px, bool ground)
         {
             if (ground && OnFortDoor(f, px.x, px.y)) return FortPart.Gate;
@@ -190,7 +190,7 @@ namespace GarisKomando
             public bool oldEnter, newEnter, newEnterCtrl; public FortPart part; public WpMode newMode; public int newRef;
         }
 
-        /// <summary>What a plain right-click at screen point mp gives unit u (selected), before this change (HoverAt + Zod's door rectangle)
+        /// <summary>What a plain right-click at screen point mp gives unit u (selected), before this change (HoverAt + baseline door rectangle)
         /// and now (the gate zone, the body, the shooting parts); and the same with Ctrl. Nothing is sent.</summary>
         public FortGateProbeResult FortGateProbe(Vector2 mp, ZObject u)
         {

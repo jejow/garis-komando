@@ -12,7 +12,7 @@ namespace GarisKomando.EditorTools
     /// nothing saved. The caller sets the game's switches (harness: game_switches.txt, as View/ZGame.cs at a level start) and puts them back.
     /// Every fight is one world per seed on open plain ground; side A = red (the player's), side B = blue (a computer team that gives no
     /// orders of its own). Modes:
-    ///  stand:D  both sides frozen in place D px apart (centre to centre), no orders: they fire by themselves (Zod's passive engage);
+    ///  stand:D  both sides frozen in place D px apart (centre to centre), no orders: they fire by themselves (baseline passive engage);
     ///           squads stand in a line across the line of fire, 16 px apart
     ///  order    both sides start 260 px apart and get an attack-move order through the other's start (a gun stands, it cannot move)
     ///  one-sided (flag) only side A fires (side B: damage 0): the owner's research trials were "no return fire"

@@ -6,7 +6,7 @@ namespace GarisKomando.Sim
     /// <summary>
     /// Stuck guard of the pathing layer. A unit with a movement order is stuck when its path stops getting shorter
     /// (ProgressEps = 2 px) for StuckWindow = 0.8 s while it is not waiting in an orderly way (fighting, repair queue,
-    /// lane, queue behind a unit that moves or waits in order, Zod's scripted building moves). Each stuck step escalates
+    /// lane, queue behind a unit that moves or waits in order, the baseline's scripted building moves). Each stuck step escalates
     /// once per waypoint and never goes back without real progress, so nothing oscillates:
     ///   1. re-path from here exactly like a new waypoint (SetTarget + Find_Path);
     ///   2. a MOVE resolves its goal to the nearest point reachable from where the unit stands (ZReach); other orders skip 2;
@@ -16,7 +16,7 @@ namespace GarisKomando.Sim
     /// A FORCE_MOVE (units leaving their factory) is never cancelled: it passes through the units in
     /// its way for 1 s instead. Head-on deadlocks (a cycle of units each held by the next) back off the lowest-priority unit
     /// (lane travellers, then FORCE_MOVE, then vehicles, then leaders, then lower id keep going). Idle minions left more than
-    /// 3 tiles from their idle leader walk back to it (Zod stops minions wherever they are when the leader finishes).
+    /// 3 tiles from their idle leader walk back to it (the baseline stops minions wherever they are when the leader finishes).
     /// </summary>
     public sealed partial class ZPathing
     {
@@ -128,7 +128,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>Hard safety net under all the rules above: a unit with an order that has not moved 2 px for WatchdogTime (not
-        /// fighting, not at the repair station, not in Zod's scripted building moves, not waiting in an orderly queue or lane)
+        /// fighting, not at the repair station, not in the baseline's scripted building moves, not waiting in an orderly queue or lane)
         /// drops the layer's own helper moves and its current order. Nothing stays frozen with an order.</summary>
         bool Watchdog(ZObject o)
         {
@@ -210,7 +210,7 @@ namespace GarisKomando.Sim
                 Log(o, $"DV66: wedged against parked {s.heldBy.Type}#{s.heldBy.Id}: steps out to the free cell ({wfx},{wfy})"); return;
             }
             if (wp.mode == WpMode.ForceMove) { s.ghostUntil = now + 1.0; Log(o, "stuck on FORCE_MOVE: pass through units 1 s"); return; }   // leaving a building: never cancelled
-            bool straight = wp.mode == WpMode.Agro || wp.mode == WpMode.Dodge;                 // Zod moves these in a straight line
+            bool straight = wp.mode == WpMode.Agro || wp.mode == WpMode.Dodge;                 // the baseline moves these in a straight line
             bool helper = wp.refId == RefStepAside || wp.refId == RefBackOff || wp.refId == RefRegroup;
             if (s.laneWaitSince >= 0 && now - s.laneWaitSince < LaneWaitMax && !helper) return;   // lane turn still coming
             if (wp.mode == WpMode.Move && !helper && ArrivedByStall(o))
@@ -355,7 +355,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>Zod clears a squad's orders the moment its leader finishes a MOVE, so minions queued behind (at a bridge, in a
+        /// <summary>the baseline clears a squad's orders the moment its leader finishes a MOVE, so minions queued behind (at a bridge, in a
         /// crowd) stop wherever they are, far from their leader (research 6.3). When the leader's MOVE
         /// ended near its goal (not a Stop order), a minion more than 2 tiles away walks on to its leader and stops next to it.</summary>
         void FollowThrough(ZObject m)

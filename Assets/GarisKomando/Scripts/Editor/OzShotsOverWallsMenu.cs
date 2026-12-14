@@ -27,7 +27,7 @@ namespace GarisKomando
         static void SetFolder()
         {
             if (string.IsNullOrEmpty(ShotsOverWallsCheck.Folder))
-                ShotsOverWallsCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_3/open_fixes_31oct/shots_over_walls/proof"));
+                ShotsOverWallsCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_3/open_fixes_31oct/shots_over_walls/proof"));
         }
 
         [MenuItem("Garis Komando/V1.3/Shots Over Walls: Check (Play, the unit editor open)")]

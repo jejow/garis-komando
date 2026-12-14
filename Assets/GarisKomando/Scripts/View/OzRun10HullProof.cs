@@ -19,8 +19,8 @@ namespace GarisKomando
 {
     public class OzRun10HullProof : MonoBehaviour
     {
-        static readonly string Root = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../.."));
-        public static string Dir = Path.Combine(Root, "work/staging/v1_2_20261022/k85e_mlrs_v2_v1_retextured/proof/run10");
+        static readonly string Root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+        public static string Dir = Path.Combine(Root, "Captures/Review/v1_2_20261022/k85e_mlrs_v2_v1_retextured/proof/run10");
         public static string Report = "not run";
         public static bool Running;
         readonly StringBuilder log = new StringBuilder(), counts = new StringBuilder();

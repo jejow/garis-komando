@@ -13,8 +13,8 @@ namespace GarisKomando.EditorTools
     /// GarisKomando/V1.4/Gatling Buff: Count (headless, DV170), and off-project on the editor's Mono (the kit's tools/harness). One line per fact,
     /// [Garis Komando V1.4 gatling buff] PASS n/n. The check sets the rule's switch itself (on as View/ZGame.cs does at a level start, off as
     /// in 'Classic mode') on top of the counted checks' usual game switches, and puts it back.
-    ///  S  the settings: off = Zod's gatling (120 px, 0.003976, 39 HP a hit); on = 132 px (16.5 m) and 0.003976 x 1.15 = 0.0045724 (45 HP a
-    ///     hit); every other field of the gatling unchanged; the Zod hold and the Classic parse read Zod's gatling with the switch on;
+    ///  S  the settings: off = baseline gatling (120 px, 0.003976, 39 HP a hit); on = 132 px (16.5 m) and 0.003976 x 1.15 = 0.0045724 (45 HP a
+    ///     hit); every other field of the gatling unchanged; the baseline hold and the Classic parse read baseline gatling with the switch on;
     ///  O  every other unit type: every settings field, and the weapon of a unit made from it, the same off and on (the jeep's gun and the
     ///     Electrobot's tesla gatling included); a gatling made in a world: 120 / 39 off, 132 / 45 on;
     ///  R  the reach: a crewed gatling and one still enemy grunt at 100 to 140 px on flat ground: engaged up to 120 px off, up to 132 px on;
@@ -24,7 +24,7 @@ namespace GarisKomando.EditorTools
     ///     1 / 1.15 of them; shots and seconds shrink alike; with the target's driver snipable as in the game (the jeep, the light tank) the
     ///     snipe part keeps its own DC2 numbers and is shown only;
     ///  D  the same scripted fight twice: the same ticks, hits and events;
-    ///  U  the Unit editor's stats code: its GarisKomando set shows 16.5 m / 45 with the switch on, 15 m / 39 off; its Classic set Zod's gatling with
+    ///  U  the Unit editor's stats code: its GarisKomando set shows 16.5 m / 45 with the switch on, 15 m / 39 off; its Classic set baseline gatling with
     ///     the switch on; its notes for the gatling's damage and range (unit_stat_sets.json, the tooltip's 'GarisKomando in play' and 'Difference')
     ///     say what GarisKomando plays, as DV147's mech note does;
     ///  L  the battlefield screen's check of the saved Custom profile (View/OzLevelStats.cs RulesAsLevelStart, as UI/GarisKomandoMainMenu.UnitStats.cs
@@ -41,8 +41,8 @@ namespace GarisKomando.EditorTools
         static string F(double v, string f = "0.0") => v.ToString(f, CultureInfo.InvariantCulture);
         static string M(int px) => (px / 8.0).ToString("0.###", CultureInfo.InvariantCulture) + " m";
 
-        public const int ZodRadius = 120, NewRadius = 132, ZodHit = 39, NewHit = 45;
-        public const double ZodDamage = 0.003976;
+        public const int BaseRangePixels = 120, NewRadius = 132, BaseHitValue = 39, NewHit = 45;
+        public const double BaseDamageValue = 0.003976;
         const int Big = 1000000000;
         const int GX = 400, GY = 640;                                   // the gatling's centre on the plain map (px)
 
@@ -68,9 +68,9 @@ namespace GarisKomando.EditorTools
             var off = Parse(settings, false); int a1 = ZGatlingBuff.Applied;
             var on = Parse(settings, true); int a2 = ZGatlingBuff.Applied;
             var g0 = off.Unit(ZGatlingBuff.Type); var g1 = on.Unit(ZGatlingBuff.Type);
-            Check(g0 != null && g0.attack_radius == ZodRadius && Same(g0.attack_damage, ZodDamage) && g0.Damage == ZodHit && a1 == a0,
-                $"switch off ('Classic mode', headless): the gatling's range {g0?.attack_radius} px ({M(g0?.attack_radius ?? 0)}), damage {N(g0?.attack_damage ?? 0)} = {g0?.Damage} HP a hit (Zod: 120 px, 0.003976, 39); not applied");
-            double want = ZodDamage * ZGatlingBuff.DamageFactor;
+            Check(g0 != null && g0.attack_radius == BaseRangePixels && Same(g0.attack_damage, BaseDamageValue) && g0.Damage == BaseHitValue && a1 == a0,
+                $"switch off ('Classic mode', headless): the gatling's range {g0?.attack_radius} px ({M(g0?.attack_radius ?? 0)}), damage {N(g0?.attack_damage ?? 0)} = {g0?.Damage} HP a hit (Classic: 120 px, 0.003976, 39); not applied");
+            double want = BaseDamageValue * ZGatlingBuff.DamageFactor;
             Check(g1 != null && g1.attack_radius == NewRadius && Same(g1.attack_damage, want) && g1.attack_damage.ToString("R", CultureInfo.InvariantCulture) == "0.0045724" && g1.Damage == NewHit && a2 == a1 + 1,
                 $"switch on (the game): the gatling's range {g1?.attack_radius} px ({M(g1?.attack_radius ?? 0)}), damage {N(g1?.attack_damage ?? 0)} (bits {BitConverter.DoubleToInt64Bits(g1?.attack_damage ?? 0):X16} = 0.003976 x 1.15) = {g1?.Damage} HP a hit; applied once a parse");
             Check(g1 != null && Math.Abs(g1.attack_radius / (double)g0.attack_radius - 1.10) < 1e-12 && Math.Abs(g1.attack_damage / g0.attack_damage - 1.15) < 1e-12,
@@ -84,11 +84,11 @@ namespace GarisKomando.EditorTools
             {
                 using (ZWorld.GatlingBuffOff()) { var z = ZSettings.Parse(settings).Unit(ZGatlingBuff.Type); r1 = z.attack_radius; d1 = z.attack_damage; }
                 bool mid = ZWorld.GatlingBuffDeviation;
-                var zz = ZGatlingBuff.ParseZod(settings).Unit(ZGatlingBuff.Type); r2 = zz.attack_radius; d2 = zz.attack_damage;
+                var zz = ZGatlingBuff.ParseClassic(settings).Unit(ZGatlingBuff.Type); r2 = zz.attack_radius; d2 = zz.attack_damage;
                 back = mid && ZWorld.GatlingBuffDeviation;
             }
-            Check(r1 == ZodRadius && r2 == ZodRadius && Same(d1, ZodDamage) && Same(d2, ZodDamage) && back,
-                $"with the switch on, the Zod hold (ZWorld.GatlingBuffOff, the parity's Zod rows) and the Classic parse (ZGatlingBuff.ParseZod, the Unit editor's Classic set) read Zod's gatling: {r1} / {r2} px; the switch is on again after each");
+            Check(r1 == BaseRangePixels && r2 == BaseRangePixels && Same(d1, BaseDamageValue) && Same(d2, BaseDamageValue) && back,
+                $"with the switch on, the Classic hold (ZWorld.GatlingBuffOff, the parity's Classic rows) and the Classic parse (ZGatlingBuff.ParseClassic, the Unit editor's Classic set) read Classic's gatling: {r1} / {r2} px; the switch is on again after each");
         }
 
         // ------------------------------------------------------------------------------------------------ O
@@ -127,11 +127,11 @@ namespace GarisKomando.EditorTools
                 $"every other unit type's row the same off and on: {types} types ({string.Join(" ", off.Units.Keys.Where(k => k != ZGatlingBuff.Type).OrderBy(k => k, StringComparer.Ordinal))}), {fields} fields{(diff.Count > 0 ? "; differ: " + string.Join(" ", diff.Take(12)) : "")}");
             var gd = GlobalFields.Where(f => !Same(f.GetValue(off), f.GetValue(on))).Select(f => f.Name).ToList();
             var rd = off.Raw.Keys.Union(on.Raw.Keys).Where(k => !(off.Raw.TryGetValue(k, out var x) && on.Raw.TryGetValue(k, out var y) && Same(x, y))).ToList();
-            Check(gd.Count == 0 && rd.Count == 0, $"the global settings ({GlobalFields.Length} fields) and every raw key of the text ({off.Raw.Count}, the gatling's two raw keys too: the text stays Zod's) the same off and on{(gd.Count + rd.Count > 0 ? "; differ: " + string.Join(" ", gd.Concat(rd)) : "")}");
+            Check(gd.Count == 0 && rd.Count == 0, $"the global settings ({GlobalFields.Length} fields) and every raw key of the text ({off.Raw.Count}, the gatling's two raw keys too: the text stays Classic's) the same off and on{(gd.Count + rd.Count > 0 ? "; differ: " + string.Join(" ", gd.Concat(rd)) : "")}");
             var m0 = Made(settings, false, out var x0); var m1 = Made(settings, true, out var x1);
             var md = m0.Keys.Where(k => k != ZGatlingBuff.Type && m0[k] != m1[k]).ToList();
             Check(md.Count == 0 && m0.Count >= 19, $"a unit made from each row ({m0.Count} types, {string.Join(" ", Weapon)}): every type but the gatling the same off and on (jeep {m1["jeep"]}; electrobot {m1["electrobot"]}){(md.Count > 0 ? "; differ: " + string.Join(" ", md) : "")}");
-            Check(x0.AttackRadius == ZodRadius && x0.Damage == ZodHit && x1.AttackRadius == NewRadius && x1.Damage == NewHit && x0.DamageChance == x1.DamageChance && x0.AttackSpeed == x1.AttackSpeed && x0.SnipeChance == x1.SnipeChance && x0.MaxHealth == x1.MaxHealth,
+            Check(x0.AttackRadius == BaseRangePixels && x0.Damage == BaseHitValue && x1.AttackRadius == NewRadius && x1.Damage == NewHit && x0.DamageChance == x1.DamageChance && x0.AttackSpeed == x1.AttackSpeed && x0.SnipeChance == x1.SnipeChance && x0.MaxHealth == x1.MaxHealth,
                 $"a gatling made in a world: off {x0.AttackRadius} px / {x0.Damage} HP a hit, on {x1.AttackRadius} px / {x1.Damage} HP a hit; reload, hit chance, snipe chance and health the same ({N(x1.AttackSpeed)} s, {N(x1.DamageChance)}, {N(x1.SnipeChance)}, {x1.MaxHealth} HP); its object's AttackRadius is what the range rings and the computer's gun circles (ZBot.CpuShuttle) read");
         }
 
@@ -204,7 +204,7 @@ namespace GarisKomando.EditorTools
                         Run(f, 3.0);
                         eng[k] = f.engaged; shots[k] = f.shots;
                     }
-                bool want0 = d <= ZodRadius, want1 = d <= NewRadius;
+                bool want0 = d <= BaseRangePixels, want1 = d <= NewRadius;
                 okAll &= eng[0] == want0 && eng[1] == want1 && (shots[0] > 0) == want0 && (shots[1] > 0) == want1;
                 if (d >= 124 && d <= 131) band &= !eng[0] && eng[1];
                 rows.Add($"{d} px ({M(d)}): off {(eng[0] ? "fires" : "-")} {shots[0]}, on {(eng[1] ? "fires" : "-")} {shots[1]}");
@@ -290,16 +290,16 @@ namespace GarisKomando.EditorTools
             double r1, d1, r0, d0;
             using (Rule(true)) { var oz = OzUeLiveStats.Table(ZSettings.Parse(settings), rules); r1 = oz[ZGatlingBuff.Type][(int)UeStat.Range].value; d1 = oz[ZGatlingBuff.Type][(int)UeStat.Damage].value; }
             using (Rule(false)) { var oz = OzUeLiveStats.Table(ZSettings.Parse(settings), rules); r0 = oz[ZGatlingBuff.Type][(int)UeStat.Range].value; d0 = oz[ZGatlingBuff.Type][(int)UeStat.Damage].value; }
-            Check(r1 == NewRadius / 8.0 && d1 == NewHit && r0 == ZodRadius / 8.0 && d0 == ZodHit,
+            Check(r1 == NewRadius / 8.0 && d1 == NewHit && r0 == BaseRangePixels / 8.0 && d0 == BaseHitValue,
                 $"the Unit editor's GarisKomando set (its default stats, the gatling's card): on {F(r1, "0.0")} m / {d1} HP a hit, off ('Classic mode') {F(r0, "0.0")} m / {d0}");
             if (statSets == null) { Info("the stats sets file (unit_stat_sets.json) was not given: its Classic set not checked"); return; }
             using (Rule(true))
             {
                 var sets = OzUeSetData.Parse(statSets);
-                bool has = sets.zod.TryGetValue(ZGatlingBuff.Type, out var z) && z[(int)UeStat.Range].HasNumber;
+                bool has = sets.classic.TryGetValue(ZGatlingBuff.Type, out var z) && z[(int)UeStat.Range].HasNumber;
                 double zr = has ? z[(int)UeStat.Range].value : -1, zd = has ? z[(int)UeStat.Damage].value : -1;
-                Check(sets.error == null && zr == ZodRadius / 8.0 && zd == ZodHit && ZWorld.GatlingBuffDeviation,
-                    $"its Classic set with the switch on: the gatling {F(zr, "0.0")} m / {zd} HP a hit (Zod's){(sets.error != null ? "; " + sets.error : "")}");
+                Check(sets.error == null && zr == BaseRangePixels / 8.0 && zd == BaseHitValue && ZWorld.GatlingBuffDeviation,
+                    $"its Classic set with the switch on: the gatling {F(zr, "0.0")} m / {zd} HP a hit (Classic's){(sets.error != null ? "; " + sets.error : "")}");
                 UeNote nd = null, nr = null;
                 if (sets.notes.TryGetValue(ZGatlingBuff.Type, out var gn)) { gn.TryGetValue(UeStat.Damage, out nd); gn.TryGetValue(UeStat.Range, out nr); }
                 const string OnPurpose = "GarisKomando changed it on purpose";
@@ -317,24 +317,24 @@ namespace GarisKomando.EditorTools
             bool mh = ZWorld.MechHpDeviation, gb = ZWorld.GatlingBuffDeviation;
             try
             {
-                bool zodExact = UnityEngine.PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) != 0;                  // read only
+                bool classicExact = UnityEngine.PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) != 0;                  // read only
                 ZWorld.MechHpDeviation = false; ZWorld.GatlingBuffDeviation = false;                       // a fresh session: no level has set the switches yet
                 var r = OzLevelStats.RulesAsLevelStart();
                 bool on = ZWorld.GatlingBuffDeviation;
-                Check(on == !zodExact && on == ZWorld.MechHpDeviation,
-                    $"the battlefield screen's rules (OzLevelStats.RulesAsLevelStart) in a fresh session: the gatling's switch {(on ? "on" : "off")} as the level start sets it ('Classic mode' {(zodExact ? "on" : "off")}), as DV147's mech switch");
-                if (zodExact) { Info("'Classic mode' is on: the profile part of L is not run (CUSTOM is not offered in 'Classic mode')"); return; }
+                Check(on == !classicExact && on == ZWorld.MechHpDeviation,
+                    $"the battlefield screen's rules (OzLevelStats.RulesAsLevelStart) in a fresh session: the gatling's switch {(on ? "on" : "off")} as the level start sets it ('Classic mode' {(classicExact ? "on" : "off")}), as DV147's mech switch");
+                if (classicExact) { Info("'Classic mode' is on: the profile part of L is not run (CUSTOM is not offered in 'Classic mode')"); return; }
                 var table = OzLevelStatsPlan.GarisKomandoTable(settings, r);
                 var g = table[ZGatlingBuff.Type];
                 string saved = OzLevelStatsPlan.TextOf(table, r, null);                                      // an untouched profile as the 1.4 Unit editor's SAVE writes it
                 var p = OzLevelStatsPlan.Read(saved, "check", 0, table, r);
                 Dictionary<string, UeCell[]> zodTable;
                 using (Rule(false)) zodTable = OzLevelStatsPlan.GarisKomandoTable(settings, r);
-                var q = OzLevelStatsPlan.Read(saved, "check", 0, zodTable, r);                               // the same profile checked against Zod's gatling: the screen without the kit's line
+                var q = OzLevelStatsPlan.Read(saved, "check", 0, zodTable, r);                               // the same profile checked against the baseline gatling: the screen without the kit's line
                 Check(p.Error == null && p.Changed == 0 && !p.Exists && q.Error == null && q.Changed == 2,
                     $"an untouched profile saved in 1.4 (the gatling {F(g[(int)UeStat.Range].value)} m / {g[(int)UeStat.Damage].value}): {p.Changed} change(s), no selector, as before the kit; "
-                    + $"checked against Zod's gatling (the screen without the kit's line) it would count {q.Changed}: {string.Join(", ", q.ChangedNotes)}");
-                string old = OzLevelStatsPlan.TextOf(table, r, new Dictionary<string, double> { [ZGatlingBuff.Type + ".range"] = ZodRadius / 8.0, [ZGatlingBuff.Type + ".dmg"] = ZodHit });
+                    + $"checked against the baseline gatling (the screen without the kit's line) it would count {q.Changed}: {string.Join(", ", q.ChangedNotes)}");
+                string old = OzLevelStatsPlan.TextOf(table, r, new Dictionary<string, double> { [ZGatlingBuff.Type + ".range"] = BaseRangePixels / 8.0, [ZGatlingBuff.Type + ".dmg"] = BaseHitValue });
                 var o = OzLevelStatsPlan.Read(old, "check", 0, table, r);
                 Check(o.Error == null && o.Changed == 2 && o.Exists && o.ChangedNotes.All(n => n.StartsWith(ZGatlingBuff.Type + " ")),
                     $"a profile saved before 1.4 (every value GarisKomando's of its day, the gatling 15 m / 39): {o.Changed} change(s) ({string.Join(", ", o.ChangedNotes)}): "
@@ -383,8 +383,8 @@ namespace GarisKomando.EditorTools
             try
             {
                 var g0 = Parse(settings, false).Unit(ZGatlingBuff.Type); var g1 = Parse(settings, true).Unit(ZGatlingBuff.Type);
-                Check(g0.attack_radius == ZodRadius && g0.Damage == ZodHit && g1.attack_radius == NewRadius && g1.Damage == NewHit,
-                    $"off {g0.attack_radius} px / {g0.Damage} HP a hit (Zod), on {g1.attack_radius} px / {g1.Damage} HP a hit");
+                Check(g0.attack_radius == BaseRangePixels && g0.Damage == BaseHitValue && g1.attack_radius == NewRadius && g1.Damage == NewHit,
+                    $"off {g0.attack_radius} px / {g0.Damage} HP a hit (Classic), on {g1.attack_radius} px / {g1.Damage} HP a hit");
                 bool e0, e1;
                 using (Rule(false)) { var f = New(settings, "grunt", 128, 7, false, 1); Run(f, 3.0); e0 = f.engaged; }
                 using (Rule(true)) { var f = New(settings, "grunt", 128, 7, false, 1); Run(f, 3.0); e1 = f.engaged; }

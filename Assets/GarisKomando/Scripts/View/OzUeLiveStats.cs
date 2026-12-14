@@ -17,7 +17,7 @@ namespace GarisKomando
     /// <summary>The 14 stats, display order (build time first, owner 6e).</summary>
     public enum UeStat { Build = 0, Squad = 1, Health = 2, Damage = 3, VsGrunt = 4, Reload = 5, Hit = 6, Range = 7, Blast = 8, Shell = 9, Snipe = 10, Speed = 11, Run = 12, Dps = 13 }
 
-    /// <summary>What a cell holds: a number, "n/a" (does not apply), "no roll" (shells and rockets), "--" (the source does not list it),
+    /// <summary>What a cell holds: a number, "n/a" (does not apply), "no roll" (shells and rockets), "--" (the preset has no value),
     /// "--" (the unit is not in that set).</summary>
     public enum UeCellKind { Number = 0, NotApplicable = 1, NoRoll = 2, NotListed = 3, NotInSet = 4 }
 
@@ -67,8 +67,8 @@ namespace GarisKomando
         }
 
         /// <summary>The base simulation's own rules: every GarisKomando rule of the stats off (no sniper balance, no rifle pairs, no crane gun, the APC's
-        /// lone driver x1, no slower rockets), the bolt cycle as the game has it (the Electrobot is not in Zod).</summary>
-        public static UeRules ZodRules() => new UeRules { sniperHit = 0, sniperReload = 0, electroCycle = ZElectro.CycleTicks };
+        /// lone driver x1, no slower rockets), the bolt cycle as the game has it (the Electrobot is not in the baseline).</summary>
+        public static UeRules ClassicRules() => new UeRules { sniperHit = 0, sniperReload = 0, electroCycle = ZElectro.CycleTicks };
 
         public UeRules Clone()
         {

@@ -135,7 +135,7 @@ namespace GarisKomando.Sim
             foreach (var n in new[] { "grunt", "psycho", "sniper", "pyro", "laser", "jeep", "gatling", "electrobot" }) Units[n].CensorNonMissileUnit();   // electrobot_v1: a direct hit
             foreach (var n in new[] { "tough", "light", "medium", ZMTank.Type, "heavy", "missile_launcher", "gun", "howitzer", "missile_cannon" }) Units[n].CensorMissileUnit();   // DV145 the medium tank (Sim/ZMTank.cs)
             foreach (var n in ZBigTanks.Types) if (Units.TryGetValue(n, out var bigRow)) bigRow.CensorMissileUnit();   // 1.5 DV180 / DV181: shell tanks (Sim/ZBigTanks.cs)
-            Units["apc"].CensorMissileUnit(); Units["crane"].CensorMissileUnit();          // "non weapon" block calls CensorMissileUnit in Zod
+            Units["apc"].CensorMissileUnit(); Units["crane"].CensorMissileUnit();          // "non weapon" block calls CensorMissileUnit in the baseline
             foreach (var n in Cannons) Units[n].move_speed = 0;
             foreach (var u in Units.Values) u.CensorNegatives();
             if (agro_distance < 0) agro_distance = 0; if (auto_grab_vehicle_distance < 0) auto_grab_vehicle_distance = 0;

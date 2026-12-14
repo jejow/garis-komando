@@ -9,7 +9,7 @@ namespace GarisKomando.EditorTools
     /// Sim/ZWorld.GrenadeBoost.cs). Written from the live constants and the settings, and measured by the kit's own counted check
     /// (OzV11GrenadeCount, the menu GarisKomando/V1.1/Count Grenades (b31)) with RowRuns fights per row, run with the game's switches
     /// when the block is written; the check turns the rule on and off itself and puts the switches back. Every other row runs
-    /// with Zod's grenade, also after a Play session left the switch on: GarisKomandoParity.Run and CollectDeviations hold it off
+    /// with the baseline's grenade, also after a Play session left the switch on: GarisKomandoParity.Run and CollectDeviations hold it off
     /// (ZWorld.GrenadeBoostOff) and put it back.</summary>
     public static partial class GarisKomandoParity
     {
@@ -36,8 +36,8 @@ namespace GarisKomando.EditorTools
                 id = "DV104", change = "A thrown grenade is judged by where it lands: blast radius x 1.2; a direct hit x 1.15, an area hit x 0.9",
                 zod = $"a thrown grenade takes grenade_damage x MAX_UNIT_HEALTH = {zd} HP at the centre of its blast, falling in a straight line to nothing at grenade_damage_radius = {zr} px " +
                       "",
-                gariskomando = $"a grenade thrown by a robot of a squad or by a fort's roof defender reaches {nr} px ({ZWorld.GrenadeBoostRadiusPct} %); a target it lands ON (the blast point inside the target's own box) takes {nd} HP at the centre ({ZWorld.GrenadeBoostDamagePct} % of Zod's, rounded), " +
-                        $"a target only caught in the blast takes {na} HP at the centre ({ZWorld.GrenadeAreaDamagePct} %), both with Zod's straight-line fall-off to {nr} px " +
+                gariskomando = $"a grenade thrown by a robot of a squad or by a fort's roof defender reaches {nr} px ({ZWorld.GrenadeBoostRadiusPct} %); a target it lands ON (the blast point inside the target's own box) takes {nd} HP at the centre ({ZWorld.GrenadeBoostDamagePct} % of Classic's, rounded), " +
+                        $"a target only caught in the blast takes {na} HP at the centre ({ZWorld.GrenadeAreaDamagePct} %), both with Classic's straight-line fall-off to {nr} px " +
                         $"(since 1.3 DV160 takes both x {ZWorld.GrenadeStrongerPct} %: {sd} and {sa} HP): " +
                         "ZWorld.ThrownGrenadeDamage, ThrownGrenadeAreaDamage, ThrownGrenadeRadius, read where the grenade leaves the hand (Sim/ZObject.cs ProcessAttackDamage, Sim/ZObject.FortDefender.cs FdLob), and ZWorld.BlastHit in ProcessMissileDamage (Sim/ZWorld.GrenadeBoost.cs). " +
                         "Unchanged: the throw range, the +-24 px scatter, the 40 px/s flight, the time between throws, 20 a box, the straight-line fall-off, never the thrower's own side, and the step aside of the unit that is thrown at " +
@@ -45,7 +45,7 @@ namespace GarisKomando.EditorTools
                         "View, with the rule on and off: the blast of a thrown grenade is drawn by its real radius (View/OzGrenadeBlast.cs)",
                 measured = $"Garis Komando/V1.1/Count Grenades (b31), {GrenadeBoostRowRuns} fights per row: " + measured,
                 toggle = $"PlayerPrefs oz_grenade_boost = {(pref ? "1 (on, default)" : "0 (off)")}; off in 'Classic mode' (ClassicRulesKey = {(exact ? "1" : "0")}). ZWorld.GrenadeBoostDeviation: the game sets it at every start, headless default off; " +
-                         "this report holds it off for the Zod rows and for every other row's probe and puts it back (ZWorld.GrenadeBoostOff in GarisKomandoParity.Run and CollectDeviations)",
+                         "this report holds it off for the Classic rows and for every other row's probe and puts it back (ZWorld.GrenadeBoostOff in GarisKomandoParity.Run and CollectDeviations)",
                 status = !pass ? DevCheck : on ? DevActive : DevActive + " (off by pref)",
             });
         }

@@ -21,8 +21,8 @@ namespace GarisKomando
     /// </summary>
     public partial class HeavyV2Proof : MonoBehaviour                                                 // k81c: + View/HeavyV2Proof.EmptyLook.cs (item 136)
     {
-        static readonly string Root = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../.."));
-        static readonly string Dir = Path.Combine(Root, "work/staging/v1_2_20261022/heavy_v2/proof");
+        static readonly string Root = Path.GetFullPath(Path.Combine(Application.dataPath, ".."));
+        static readonly string Dir = Path.Combine(Root, "Captures/Review/v1_2_20261022/heavy_v2/proof");
         public const string AutoPref = "oz_hv2proof_auto";
         string job; float lastMark; bool done; int errors; float hot = -1f, lastSample = -1f; int peak = -1;
         readonly StringBuilder log = new StringBuilder();

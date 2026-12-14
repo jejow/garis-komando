@@ -100,7 +100,7 @@ namespace GarisKomando.EditorTools
             int menuRed = 0;
             foreach (var n in names) if (ReferenceEquals(OzKit.CursorArt(n), n)) menuRed++;
             Check($"C5.1 edit mode (PLAY AS BLUE active: {OzPlayBlue.Active}): every state reads the red file: {menuRed} of {names.Length}", !OzPlayBlue.Active && menuRed == names.Length);
-            string list = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_3/solutions/item34_blue_cursor/check/red_md5.txt"));
+            string list = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_3/solutions/item34_blue_cursor/check/red_md5.txt"));
             if (File.Exists(list))
             {
                 int same = 0, all = 0;

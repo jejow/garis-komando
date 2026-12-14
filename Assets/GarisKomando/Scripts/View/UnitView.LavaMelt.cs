@@ -3,7 +3,7 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// DV152, level 7 "Pyro Technics": a robot killed by lava (ZObject.LavaKilled) melts into it. Built on Zod's own melt (UnitView Death.Melt:
+    /// DV152, level 7 "Pyro Technics": a robot killed by lava (ZObject.LavaKilled) melts into it. Built on the baseline own melt (UnitView Death.Melt:
     /// the body flattens over the 17 frames x 0.16 s of simulation), with what lava adds: the knees give (the death_side clip, slowed),
     /// dies to a dark crust as the lava closes over it. Little fire puffs and one light at the start, a last puff when it is gone.
     /// Kid-friendly: glow, sag and sinking only; no parts, no gore. Its sounds: the fire death cry (AudioDirector, the Death event's fire
@@ -11,7 +11,7 @@ namespace GarisKomando
     /// </summary>
     public partial class UnitView
     {
-        /// <summary>Seconds of the melt (Zod's melt is 2.7 s; the sink needs a little longer), how deep it sinks (m), how far it spreads.</summary>
+        /// <summary>Seconds of the melt (baseline melt is 2.7 s; the sink needs a little longer), how deep it sinks (m), how far it spreads.</summary>
         public const float LavaMeltSeconds = 3.2f, LavaMeltSink = 0.9f, LavaMeltSpread = 1.35f;
         float lavaMeltPuffT, lavaMeltPopT, lavaMeltH, lavaMeltTop0; int lavaMeltPuffs, lavaMeltPops; uint lavaMeltRng;
         /// <summary>Heat at the start, the lava's height, the height share the body flattens to, how far it then goes down; it is under at UnderK.</summary>

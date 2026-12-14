@@ -260,7 +260,7 @@ namespace GarisKomando
         }
 
         // ------------------------------------------------------------------ burst
-        /// <summary>CombatView Death of a grenade crate: 0 = not this view (old path), 1 = collected (Zod deletes a picked-up box the same
+        /// <summary>CombatView Death of a grenade crate: 0 = not this view (old path), 1 = collected (baseline deletes a picked-up box the same
         /// tick: the pop-out owns it, no blast, no pieces), 2 = destroyed: pieces, one flying grenade per sim debris missile, the break
         /// sound (the caller adds LegacyMatch.CrateDeath's small blast).</summary>
         public static int OnDeath(ZGame game, ZObject o, CombatAudio au)

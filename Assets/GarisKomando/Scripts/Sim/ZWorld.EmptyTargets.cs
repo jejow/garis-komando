@@ -1,7 +1,7 @@
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// DV81 "Ctrl to attack an empty vehicle or gun". A vehicle or gun with nobody inside belongs to the null team. Zod's order
+    /// DV81 "Ctrl to attack an empty vehicle or gun". A vehicle or gun with nobody inside belongs to the null team. the baseline's order
     /// table  gives every selected vehicle and gun an ATTACK order on anything that is not of its team, the
     /// null team included, while robots get ENTER; the cursor shows ENTER as
     /// soon as one robot is selected, also when the vehicles of the same selection will attack. So one right-click on an
@@ -13,15 +13,15 @@ namespace GarisKomando.Sim
     /// UI/GarisKomandoCursors.cs Decide) and of the DV81 probe (Editor/GarisKomandoParity.CtrlAttackEmpty.cs); the simulation's tick never calls
     /// them. What units choose by themselves is unchanged (nothing picks the null team: ZObject.CheckPassiveEngage, CheckAttackTo),
     /// and so are the CPU's orders (ZBot.Command: ENTER on an empty vehicle or gun, never ATTACK).</para>
-    /// <para>One rule of the simulation belongs to DV81: DropQueuedAttacksOnEmptied. When a crew is shot out, Zod drops only the
+    /// <para>One rule of the simulation belongs to DV81: DropQueuedAttacksOnEmptied. When a crew is shot out, the baseline drops only the
     /// FIRST waypoint of every attacker; an attack order that waits further back in a unit's list would
-    /// later shell the empty vehicle without Ctrl. For human teams those waiting orders are dropped as well; CPU teams keep Zod's
+    /// later shell the empty vehicle without Ctrl. For human teams those waiting orders are dropped as well; CPU teams keep the baseline's
     /// rule, so the CPU's game is the same.</para>
     /// </summary>
     public sealed partial class ZWorld
     {
-        /// <summary>DV81 switch (code; on by default). Off = Zod's order table, cursor and waypoint clean-up. The parity report
-        /// switches it off for its Zod rows (Editor/GarisKomandoParity.cs), like every other rule of the simulation that differs from Zod.</summary>
+        /// <summary>DV81 switch (code; on by default). Off = the baseline's order table, cursor and waypoint clean-up. The parity report
+        /// switches it off for its the baseline rows (Editor/GarisKomandoParity.cs), like every other rule of the simulation that differs from the baseline.</summary>
         public static bool CtrlAttackEmptyDeviation = true;
 
         /// <summary>Checks: waiting attack orders DropQueuedAttacksOnEmptied has dropped since the program started (all worlds).
@@ -29,10 +29,10 @@ namespace GarisKomando.Sim
         public static int StaleEmptyOrdersDropped;
 
         /// <summary>DV81 in the rules: <paramref name="v"/> has just lost its crew (called by ZWorld.UpdateObjectDriverHealth, in
-        /// front of Zod's own loop). Zod's loop drops the attack on v only when it is a unit's FIRST waypoint. An ATTACK or AGRO
+        /// front of the baseline's own loop). the baseline's loop drops the attack on v only when it is a unit's FIRST waypoint. An ATTACK or AGRO
         /// waypoint on v that waits further back (a Shift queue, or an order pushed back by an inserted step aside, back-off, dodge
         /// or rock blast) stayed in the list, and the unit attacked the empty vehicle or gun later, without Ctrl. For the units of
-        /// a human team every such waiting waypoint is dropped here; the first waypoint is left to Zod's loop, which runs next.
+        /// a human team every such waiting waypoint is dropped here; the first waypoint is left to the baseline's loop, which runs next.
         /// CPU teams are not touched.</summary>
         void DropQueuedAttacksOnEmptied(ZObject v)
         {

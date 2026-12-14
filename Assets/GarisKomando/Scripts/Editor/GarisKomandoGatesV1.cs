@@ -21,7 +21,7 @@ namespace GarisKomando.EditorTools
     public static class GarisKomandoGatesV1
     {
         const string Dst = "Assets/GarisKomando/Models/Gates", MatDir = "Assets/GarisKomando/Materials/Gates";
-        static string Src => Path.Combine(GarisKomandoPaths.RepoRoot, "work", "staging", "gates_v1_resume", "exports");
+        static string Src => Path.Combine(GarisKomandoPaths.ReviewRoot, "gates_v1_resume", "exports");
         static readonly (string prefab, string glb, string body, string kit, Vector3 pivotL)[] Sets =
         {
             ("Assets/GarisKomando/Prefabs/Z_fort.prefab", "Fort_Gate.glb", "FortBase", "Fort", new Vector3(-0.802f, 2.9065f, 6.353f)),

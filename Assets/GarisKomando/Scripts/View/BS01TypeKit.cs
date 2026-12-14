@@ -49,7 +49,7 @@ namespace GarisKomando
         /// <summary>Unity-axes scale on the prefab's Model node, times its base (height-matching) scale.</summary>
         public static Vector3 TypeScale(BS01Type t, bool uniformSniper) => t switch
         {
-            BS01Type.Tough => Vector3.one * 1.08f,                                  // heaviest robot in Zod (3378 HP): looks it
+            BS01Type.Tough => Vector3.one * 1.08f,                                  // heaviest robot in the baseline (3378 HP): looks it
             BS01Type.Sniper => uniformSniper ? Vector3.one * 0.98f : new Vector3(0.95f, 1.03f, 0.95f),   // leaner and taller
             _ => Vector3.one,
         };

@@ -276,7 +276,7 @@ namespace GarisKomando.EditorTools
             int maxHp = g.MaxHealth * k.HealthMul; double pause = g.attack_speed * k.CycleMul;
             bool Itself(ZObject o, string member, int hp) => o != null && o.IsHero && o.Hero == k && o.HeroMemberName == member && o.MaxHealth == maxHp && o.Health == hp
                                                              && Math.Abs(o.AttackSpeed - pause) < 1e-9 && o.Type == k.BaseType;
-            // 1 a jeep by order: Brad (the leader) drives as a grunt leader would; a jeep has no EXIT (Zod: only a troop carrier and a gun
+            // 1 a jeep by order: Brad (the leader) drives as a grunt leader would; a jeep has no EXIT (Classic rules: only a troop carrier and a gun
             //   let their crew out), for a grunt squad the same
             {
                 var (w, lead, v) = Board(settings, true, "jeep", Team.Neutral, true, 21);

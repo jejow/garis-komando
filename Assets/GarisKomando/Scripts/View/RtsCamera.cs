@@ -119,7 +119,7 @@ namespace GarisKomando
         /// Linear, no acceleration: the drag stays smooth and predictable.</summary>
         [Tooltip("Middle-button drag speed (x the 1:1 ground grab)")] [Range(1f, 2f)] public float middleDragFactor = 1.3f;
 
-        /// <summary>Zod fly-to: each 100 Hz frame the view moves 10 % of the remaining distance;
+        /// <summary>Baseline fly-to: each 100 Hz frame the view moves 10 % of the remaining distance;
         /// scrolling is disabled while flying. Time-based here: t = 1 - 0.9^(dt*100).</summary>
         public void FlyTo(Vector3 worldPoint)
         {
@@ -176,7 +176,7 @@ namespace GarisKomando
             if (flying && Time.unscaledTime - flyStart > FlyTimeout) flying = false;
             if (flying) FlyStep(Time.unscaledDeltaTime);                                                 // v1.3 item 35: the same lines, in FlyStep (the frame-rate check drives them)
             FollowStep();
-            bool modifier = kb != null && (kb.ctrlKey.isPressed || kb.altKey.isPressed);   // Ctrl+A etc. are Zod orders, not pans
+            bool modifier = kb != null && (kb.ctrlKey.isPressed || kb.altKey.isPressed);   // Ctrl+A etc. are baseline orders, not pans
             if (kb != null && !flying && !OzUeHooks.Typing)                                       // 1.2 item 6 (View/OzUnitEditor.cs): not while a number box of the unit editor has the keyboard
             {
                 if (kb.leftArrowKey.isPressed || (!modifier && OzBindings.Held(OzAction.ScrollLeft))) dir.x -= 1;       // menu_exe_v1: bound keys, arrows fixed
@@ -189,7 +189,7 @@ namespace GarisKomando
                 Vector2 p = mouse.position.ReadValue();
                 if (mouse.middleButton.isPressed && MiddleTurns(kb) && FreeTurn(mouse.delta.ReadValue())) { }   // free look (testing mode): the middle button turns and tilts the view instead of scrolling; 1.4 MIDDLE MOUSE: with DRAG MAP, ALT TURNS VIEW only while Alt is held (View/RtsCamera.CamControls.cs)
                 else if (mouse.middleButton.isPressed)
-                {   // Zod middle-button "fly": the view follows the mouse delta
+                {   // Baseline middle-button "fly": the view follows the mouse delta
                     MiddleDrag(mouse.delta.ReadValue());                                                     // v1.3 item 35: the same lines, in MiddleDrag
                 }
                 bool rightScroll = OzRightDrag.Scrolling(mouse);                                                 // 1.4 RIGHT-DRAG SCROLL: a right press dragged past a few pixels moves the map as the middle drag does (View/OzRightDrag.cs); off (default): never
@@ -218,7 +218,7 @@ namespace GarisKomando
         /// <summary>The height the eased zoom is heading for.</summary>
         public float TargetHeight => targetHeight < 0f ? height : targetHeight;
 
-        /// <summary>Zod fly-to, one frame: 10 % of the way per 100 Hz frame, t = 1 - 0.9^(dt*100) (exact at any frame rate).</summary>
+        /// <summary>Baseline fly-to, one frame: 10 % of the way per 100 Hz frame, t = 1 - 0.9^(dt*100) (exact at any frame rate).</summary>
         public void FlyStep(float dt)
         {
             if (!flying) return;

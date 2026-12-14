@@ -12,7 +12,7 @@ namespace GarisKomando
         {
             if (!Application.isPlaying) { Debug.LogWarning("[Garis Komando FlagDeckCheck] enter Play and open the unit editor first"); return; }
             if (string.IsNullOrEmpty(OzUeFlagDeckCheck.Folder))
-                OzUeFlagDeckCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/kits/ue_flag_anywhere/proof/play"));
+                OzUeFlagDeckCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_5/kits/ue_flag_anywhere/proof/play"));
             OzUeFlagDeckCheck.Begin();
         }
 

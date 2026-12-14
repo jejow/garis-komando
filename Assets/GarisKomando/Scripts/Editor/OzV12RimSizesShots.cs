@@ -45,7 +45,7 @@ namespace GarisKomando.EditorTools
                 if (ownerPicture != null) return ownerPicture;
                 var near = Path.Combine(Out, "owner_refs", OwnerPictureName);
                 if (File.Exists(near)) return ownerPicture = near;
-                var staging = Path.Combine(GarisKomandoPaths.RepoRoot, "work", "staging");
+                var staging = Path.Combine(GarisKomandoPaths.ReviewRoot);
                 try { var f = Directory.Exists(staging) ? Directory.GetFiles(staging, OwnerPictureName, SearchOption.AllDirectories) : new string[0]; ownerPicture = f.Length > 0 ? f[0] : ""; }
                 catch (System.Exception) { ownerPicture = ""; }
                 return ownerPicture;

@@ -26,7 +26,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV129", change = "The shuttle's kickflip is a real manoeuvre: a dash forward through the roll, a harder target while it rolls, and the ship flips by itself to dodge fire on a long flight",
-                zod = "no shuttle in Zod (DV118 is a GarisKomando unit); before DV129 the flip was a picture only (the rules never knew it) and the ship flipped by itself on 5 % of far orders",
+                zod = "no shuttle in Classic (DV118 is a GarisKomando unit); before DV129 the flip was a picture only (the rules never knew it) and the ship flipped by itself on 5 % of far orders",
                 gariskomando = $"the flip's window ({ZWorld.ShuttleKickSec:0.0} s) opens with the player's double click (the view asks the rules on the frame it pops) or by the ship itself; never two at once. " +
                         $"The dash: extra speed (x{ZWorld.ShuttleKickPeak:0.0} at its peak, 64 u^3 (1 - u)^3 over the window: smooth at both ends), about 1.6 s of cruise of extra way, the start test keeps the whole flip and the planned stop before the goal or a route's next point; " +
                         $"a new order eases the extra speed out over {ZWorld.ShuttleKickEaseSec:0.0} s (in the pop it also closes the window; a near point ahead: the planned stop takes that way out, {ZWorld.ShuttleKickTieMinSec:0.00} .. {ZWorld.ShuttleKickTieMaxSec:0.0} s, the stop planned that much shorter). A harder target while the window is open: a gun's hit chance x{ZWorld.ShuttleKickHitMul:0.00} (the same roll of the world's generator), " +

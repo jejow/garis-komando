@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 
 namespace GarisKomando
 {
-    /// <summary>How a robot's death is drawn (deaths_mech_v1). The sim already sends Zod's two death flags (ZWorld.RelayObjectDeath =
+    /// <summary>How a robot's death is drawn (deaths_mech_v1). The sim already sends baseline two death flags (ZWorld.RelayObjectDeath =
     /// simulation: fire = a pyro flame hit in the last 1.5 s, missile = any splash hit in the last 1.5 s).</summary>
     public enum RobotDeathKind { Ragdoll, Melt, Pop }
 
@@ -17,14 +17,14 @@ namespace GarisKomando
     /// die1-4: a star flash with bits flying, a flash with green sparks and bits, a ring flash scattering dark bits, a flash with an
     /// expanding ring). So in the base game: splash kills (grenade, rocket, tank / cannon / howitzer shell, MLRS, debris) throw the body,
     /// flame kills melt, and EVERY other kill (grunt / psycho / sniper bullets, lasers, jeep / gatling / APC guns) pops.
-    /// <see cref="Mix"/> = Zod (default) mirrors that exactly: missile -> ragdoll, fire -> melt, otherwise pop (variant = hash % 4,
+    /// <see cref="Mix"/> = baseline (default) mirrors that exactly: missile -> ragdoll, fire -> melt, otherwise pop (variant = hash % 4,
     /// deterministic from the dead robot's and the killer's ids, never Random in the sim). <see cref="DeathMix.Shares"/> is an
     /// option (listed as DV20 when on): a share of each weapon class pops, the rest ragdolls / melts.
     /// </summary>
     public static class RobotDeathRule
     {
-        public enum DeathMix { Zod, Shares }
-        public static DeathMix Mix = DeathMix.Zod;
+        public enum DeathMix { Classic, Shares }
+        public static DeathMix Mix = DeathMix.Classic;
         /// <summary>DeathMix.Shares only: pop share per killing hit (the rest keeps ragdoll, or melt for flames).</summary>
         public static float ShareBullet = 0.5f, ShareLaser = 0.8f, ShareSplash = 0.35f, ShareFlame = 0.4f;
 
@@ -36,12 +36,12 @@ namespace GarisKomando
         static uint Mix32(uint x) { x ^= x >> 16; x *= 0x7feb352du; x ^= x >> 15; x *= 0x846ca68bu; x ^= x >> 16; return x; }
         public static float Unit(int a, int b, uint salt) => (Hash(a, b, salt) & 0xFFFFFF) / 16777216f;
 
-        /// <summary>The death drawn for this kill. variant 0..3 = Zod's die1..die4 (uniform, like rand() % 4).</summary>
+        /// <summary>The death drawn for this kill. variant 0..3 = baseline die1..die4 (uniform, like rand() % 4).</summary>
         public static RobotDeathKind Pick(int objId, int killerId, string killerType, bool fire, bool missile, out int variant)
         {
             variant = (int)(Hash(objId, killerId, 1u) & 3u);
             if (killerType == "electrobot" && !fire && !missile) return RobotDeathKind.Ragdoll;   // electrobot_v1: electrocuted, thrown (arcs ride the ragdoll)
-            if (Mix == DeathMix.Zod) return missile ? RobotDeathKind.Ragdoll : fire ? RobotDeathKind.Melt : RobotDeathKind.Pop;
+            if (Mix == DeathMix.Classic) return missile ? RobotDeathKind.Ragdoll : fire ? RobotDeathKind.Melt : RobotDeathKind.Pop;
             float u = Unit(objId, killerId, 2u);
             if (missile) return u < ShareSplash ? RobotDeathKind.Pop : RobotDeathKind.Ragdoll;
             if (fire) return u < ShareFlame ? RobotDeathKind.Pop : RobotDeathKind.Melt;
@@ -55,7 +55,7 @@ namespace GarisKomando
     /// (hitsparks_v1 streaks, gravity + bounce), glowing sparks, small metal chips (M12 rubble), a smoke puff, a scorch decal (a splash
     /// in water) and a crunchy pop (rp_pop_a-f, CombatAudio "robot_pop": Destruction bus, 3D, 3 voices). Robot bits fly with a cheap
     /// (BS-01 kit: helmet, pack, hips plate, and the gun) plus chunky low-poly pieces in its colours (team shoulder domes, gunmetal
-    /// plates and boots, a brass gauge wheel, hex bolts, a leg rod). Zod's four variants set the mix: 0 star (warm, many sparks),
+    /// plates and boots, a brass gauge wheel, hex bolts, a leg rod). baseline four variants set the mix: 0 star (warm, many sparks),
     /// 1 electric (blue-white crackle, fizz), 2 scatter (many dark bits, darker smoke), 3 ring (big fireball + dust ring). Every
     /// count, direction, spin, size and the sound take come from a per-death seed, so no two pops look alike.
     /// Pooled: one manager, &lt;= <see cref="MaxPieces"/> piece objects reused (the oldest resting one is recycled), procedural meshes and

@@ -7,7 +7,7 @@ namespace GarisKomando.Sim
     /// 11 Nov 2026). The base game has neither; every number is GarisKomando's.
     /// <para>DV192 (N12): the BIZON is the only tank that drives through WATER (the L02 river, the L16 swamp, the L17 harbour: every tile of class
     /// Water) and LAVA (the L07 lava tiles, class Impassable with lava data) as passable ground. On such a tile it drives at
-    /// <see cref="ZWorld.BizonWadePace"/> of its pace (Zod's robots wade at 0.7); it keeps firing as on land; it never starts a ram / crush while
+    /// <see cref="ZWorld.BizonWadePace"/> of its pace (baseline robots wade at 0.7); it keeps firing as on land; it never starts a ram / crush while
     /// it or its target stands in water or lava (ZObject.RamTargetOk + RamWet).</para>
     /// <para>
     /// LAVA BURNS THE BIZON SLOWLY. Each tick its centre is on a lava tile it loses heat damage, its own kind (o.DamageHealth only:
@@ -34,9 +34,9 @@ namespace GarisKomando.Sim
     /// </summary>
     public sealed partial class ZPathFinder
     {
-        /// <summary>The grid kinds: Zod's vehicle grid, the heavy tanks' (wrecks open), the Bizon's (water, lava and wrecks open).</summary>
-        public const int GridZod = 0, GridHeavy = 1, GridAmphib = 2;
-        /// <summary>A water tile's weight in the Bizon's grid (one tile, before the 2x2 sum): 100 / 0.6 like Zod's 100 / 0.7 for water.</summary>
+        /// <summary>The grid kinds: the baseline's vehicle grid, the heavy tanks' (wrecks open), the Bizon's (water, lava and wrecks open).</summary>
+        public const int GridStandard = 0, GridHeavy = 1, GridAmphib = 2;
+        /// <summary>A water tile's weight in the Bizon's grid (one tile, before the 2x2 sum): 100 / 0.6 like the baseline's 100 / 0.7 for water.</summary>
         public const int AmphibSide = 166, AmphibDiag = 235;
         /// <summary>DV192 amended (N12b): a LAVA tile's weight in the Bizon's grid (one tile, before the 2x2 sum): 8 x a dry tile's 100, so lava
         /// costs the path as it costs HP: a crossing of n lava tiles is taken only where the way round is more than about 7 n tiles longer.</summary>
@@ -48,9 +48,9 @@ namespace GarisKomando.Sim
         int gridKind, landWreckTiles;
         bool anyLava;
 
-        /// <summary>The grid kind the vehicle reads go to now (GridZod outside every scope).</summary>
+        /// <summary>The grid kind the vehicle reads go to now (GridStandard outside every scope).</summary>
         public int GridKind => gridKind;
-        /// <summary>A crushable wreck stands on land (the heavy tanks' grid differs from Zod's only then).</summary>
+        /// <summary>A crushable wreck stands on land (the heavy tanks' grid differs from the baseline's only then).</summary>
         public bool HeavyGridDiffers => landWreckTiles > 0;
 
         Info[,] VG => gridKind == GridAmphib ? amphG : gridKind == GridHeavy ? heavyG : vehicle;
@@ -61,7 +61,7 @@ namespace GarisKomando.Sim
         public KindScope Kind(int kind)
         {
             var s = new KindScope(this, gridKind);
-            gridKind = heavyG == null || kind < GridZod || kind > GridAmphib ? GridZod : kind;
+            gridKind = heavyG == null || kind < GridStandard || kind > GridAmphib ? GridStandard : kind;
             return s;
         }
 
@@ -74,12 +74,12 @@ namespace GarisKomando.Sim
 
         bool AmphT(int x, int y) => waterT[x, y] || lavaT[x, y];
         /// <summary>DirectPathPossible hook (N12b): in the Bizon's grid a lava tile near the line makes it no straight line, so the A* weighs the lava
-        /// (a lava tile is <see cref="AmphibLavaSide"/>); every other grid kind: false (Zod's test as it was).</summary>
+        /// (a lava tile is <see cref="AmphibLavaSide"/>); every other grid kind: false (baseline test as it was).</summary>
         bool LavaLine(int tx, int ty) => gridKind == GridAmphib && lavaT != null && lavaT[tx, ty];
 
         /// <summary>A* hook (N12b): in the Bizon's grid on a map with lava, a start / end tile whose 2 x 2 footprint is not open moves to the nearest
-        /// open one (rings 1 and 2, a fixed order), so the search runs and weighs the lava; Zod's answer there (no search, the straight line) would
-        /// drive the Bizon straight through it. The path still ends at the order's own point. Every other grid kind and map: Zod's as it was.</summary>
+        /// open one (rings 1 and 2, a fixed order), so the search runs and weighs the lava; the baseline's answer there (no search, the straight line) would
+        /// drive the Bizon straight through it. The path still ends at the order's own point. Every other grid kind and map: the baseline's as it was.</summary>
         void AmphEnds(ref int sx, ref int sy, ref int ex, ref int ey, bool isRobot, Info[,] t)
         {
             if (isRobot || gridKind != GridAmphib || !anyLava) return;
@@ -108,10 +108,10 @@ namespace GarisKomando.Sim
             heavyG = new Info[w, h]; heavyNR = new Info[w, h]; amphG = new Info[w, h]; amphNR = new Info[w, h];
             heavyRegion = new int[w, h]; amphRegion = new int[w, h]; baseSide = new int[w, h]; baseDiag = new int[w, h];
             waterT = new bool[w, h]; lavaT = new bool[w, h]; basePass = new bool[w, h]; objBlocked = new bool[w, h]; objDestroyable = new bool[w, h]; wreckOpen = new bool[w, h];
-            gridKind = GridZod; landWreckTiles = 0; anyLava = false;
+            gridKind = GridStandard; landWreckTiles = 0; anyLava = false;
         }
 
-        /// <summary>SetTileInfo hook: the tile's terrain again (no object, no open wreck), the kinds' copies from Zod's tile.</summary>
+        /// <summary>SetTileInfo hook: the tile's terrain again (no object, no open wreck), the kinds' copies from the baseline's tile.</summary>
         void KindTileInfo(int x, int y, PfTile t)
         {
             if (heavyG == null) return;
@@ -159,7 +159,7 @@ namespace GarisKomando.Sim
             KindPass(x, y);
         }
 
-        /// <summary>The world's map-load hook, after Zod's SetTileWideWeights: the heavy grid takes Zod's 2x2 sums, the Bizon's grid sums its own
+        /// <summary>The world's map-load hook, after the baseline's SetTileWideWeights: the heavy grid takes the baseline's 2x2 sums, the Bizon's grid sums its own
         /// tile weights over the same 2x2.</summary>
         public void KindWide()
         {
@@ -214,9 +214,9 @@ namespace GarisKomando.Sim
         public static bool BizonAmphibDeviation = false;
         /// <summary>DV193 the heavy tank, the Bizon and the Mammoth crush vehicle wrecks (ZGame: on at every start, off in 'Classic mode'; headless default off).</summary>
         public static bool BigTankWreckDeviation = false;
-        /// <summary>DV192: the Bizon's pace on a water or lava tile (x its move speed; Zod's robots wade at 0.7).</summary>
+        /// <summary>DV192: the Bizon's pace on a water or lava tile (x its move speed; the baseline's robots wade at 0.7).</summary>
         public const double BizonWadePace = 0.6;
-        /// <summary>DV192 amended (N12b): ticks in lava that burn a full-health Bizon to nothing: 2700 = 27.00 s at Zod's 100 Hz (MaxHealth / 2700 HP a
+        /// <summary>DV192 amended (N12b): ticks in lava that burn a full-health Bizon to nothing: 2700 = 27.00 s at the baseline's 100 Hz (MaxHealth / 2700 HP a
         /// tick, a fixed-point remainder). Chosen from L07 (README, the kit's measure of all 119 straight L07 lava runs): at its lava pace a tile takes
         /// its centre ~3.8 s; with lava weighing x 8 on its path the widest crossing it still takes is a 2 tile neck crossed on a slant (9.2 s: 34 %
         /// of its health), a straight 2 tile one 7.6 s (28 %), one tile 3.8 s (14 %); held in it: dead in 27 s.</summary>
@@ -285,13 +285,13 @@ namespace GarisKomando.Sim
         public IReadOnlyList<ZObject> CrushableWrecks => crushWrecks;
 
         /// <summary>The grid kind the rules read for unit o: GridAmphib for a Bizon (DV192 + DV181), GridHeavy for a heavy tank / Mammoth / Bizon
-        /// while a crushable wreck stands on land (DV193), else Zod's.</summary>
+        /// while a crushable wreck stands on land (DV193), else the baseline's.</summary>
         public int GridKindOf(ZObject o)
         {
-            if (o == null || o.Kind != ZKind.Vehicle) return ZPathFinder.GridZod;
+            if (o == null || o.Kind != ZKind.Vehicle) return ZPathFinder.GridStandard;
             if (BizonAmphibDeviation && o.Type == ZBigTanks.Bizon && BizonDeviation) return ZPathFinder.GridAmphib;
             if (BigTankWreckDeviation && Path.HeavyGridDiffers && WreckCrusherType(o.Type)) return ZPathFinder.GridHeavy;
-            return ZPathFinder.GridZod;
+            return ZPathFinder.GridStandard;
         }
 
         /// <summary>DV193: the heavy tank (v1 / v2) and the two big tanks with their own switch on.</summary>
@@ -301,12 +301,12 @@ namespace GarisKomando.Sim
         void ProcessServerKind(ZObject o)
         {
             int k = GridKindOf(o);
-            if (k == ZPathFinder.GridZod) { o.ProcessServer(Time); return; }
+            if (k == ZPathFinder.GridStandard) { o.ProcessServer(Time); return; }
             using (Path.Kind(k)) o.ProcessServer(Time);
             if (BigTankWreckDeviation && crushWrecks.Count > 0 && WreckCrusherType(o.Type)) BigTankWreckContact(o);
         }
 
-        /// <summary>InitPathfinding hook, after Zod's wide weights: the lava tiles open in the Bizon's grid, its 2x2 weights.</summary>
+        /// <summary>InitPathfinding hook, after the baseline's wide weights: the lava tiles open in the Bizon's grid, its 2x2 weights.</summary>
         void BigTankGridsInit()
         {
             if (Map.HasLava)

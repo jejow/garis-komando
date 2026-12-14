@@ -7,7 +7,7 @@ namespace GarisKomando.EditorTools
     /// and the Play check (View/OzBigTanksFxPlayCheck.cs, the Unit editor in Play). Reports go to the kit's proof folder.</summary>
     public static class OzV15BigTanksFxMenu
     {
-        static string Proof(string f) => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_5/kits/big_tanks_fx/proof/" + f));
+        static string Proof(string f) => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_5/kits/big_tanks_fx/proof/" + f));
 
         [UnityEditor.MenuItem("Garis Komando/V1.5/Big Tanks FX: Ram Duel Count (headless, DV185)")]
         static void Count()

@@ -15,8 +15,8 @@ namespace GarisKomando.Sim
     /// 1.4 s. The other 7 waited in traffic or let the leader pass close by (named reasons now, ZObject.OrderWatch.cs).</para>
     /// <para>The rule. Such a member farther than AheadReach px from its leader, or beside his line with a wall or rock right in front of it
     /// (the follow's walk on beside him cannot start, StepBlocked), leaves the follow for its own path to the order's goal, the
-    /// path every minion walks in Zod (CloneMinionWayPoints gives each minion the leader's waypoint, each path-finds to it). It is the
-    /// follow's existing exit (FollowStep: own Zod path through the DV44 path budget, ZFormation.ReenterDelay before it may re-join), so it
+    /// path every minion walks in the baseline (CloneMinionWayPoints gives each minion the leader's waypoint, each path-finds to it). It is the
+    /// follow's existing exit (FollowStep: own the baseline path through the DV44 path budget, ZFormation.ReenterDelay before it may re-join), so it
     /// walks at its own base speed and turns like any robot on its path. It re-joins the follow by the usual rules once it is within
     /// AheadReach - AheadHysteresis px of its leader or behind him. Within AheadReach and with a free step nothing changes: the follow's
     /// side-step out of the leader's line, the walk on beside it and the short wait while he passes stay as they are.</para>

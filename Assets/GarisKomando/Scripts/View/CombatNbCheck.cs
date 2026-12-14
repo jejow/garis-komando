@@ -12,7 +12,7 @@ namespace GarisKomando
     ///  NB3 blast wave (MLRS into 3 blue squads: BlastWave counters), NB12 (a heavy on a jeep stands and fires, a jeep on a jeep manoeuvres),
     ///  NB11 (rear hits on a jeep counted), NB27 (fort mortar: one lob every 30 s, landings, shakes, the gun shot off by tanks), NB14
     ///  (tanks attacking the blue fort fire from their range to the WALL), NB31 (no fort alert for a parked enemy, alert within ~4 s of a
-    ///  real hit), NB28 (the pointer over each red tower pad picks that pad's Zod spot; a gatling placed on it), NB30 + NB29 (red loses
+    ///  real hit), NB28 (the pointer over each red tower pad picks that pad's baseline spot; a gatling placed on it), NB30 + NB29 (red loses
     ///  its last unit without a death: the fort is made to fall, the nuke bursts on the roof; frames around the impact).
     /// </summary>
     [DefaultExecutionOrder(40)]
@@ -138,7 +138,7 @@ namespace GarisKomando
             Shot("NB12_jeep_vs_jeep");
             int rjSeq = rj.DuelSeq - rjSeq0;
             float bjMoved = Mathf.Sqrt((bj.CenterX - bjx) * (bj.CenterX - bjx) + (bj.CenterY - bjy) * (bj.CenterY - bjy));
-            Row("NB12 heavy tank vs a jeep: no duel manoeuvre (Zod stand and fire); jeep vs jeep still manoeuvres", shots12 > 0 && hvDuel == 0 && hvSeq == 0 && shotsJ > 0 && (jDuel > 0 || rjSeq > 0),
+            Row("NB12 heavy tank vs a jeep: no duel manoeuvre (Classic stand and fire); jeep vs jeep still manoeuvres", shots12 > 0 && hvDuel == 0 && hvSeq == 0 && shotsJ > 0 && (jDuel > 0 || rjSeq > 0),
                 $"heavy: {shots12} shots, duel-manoeuvre frames {hvDuel}, manoeuvres started {hvSeq}, moved {hvPath:F0} px after its first shot (the target jeep moved {bjMoved:F0} px: dodges); red jeep: {shotsJ} shots, duel-manoeuvre frames {jDuel}, manoeuvres started {rjSeq}, moved {jPath:F0} px");
             Kill(rj); Kill(bj);
             yield return new WaitForSeconds(1f);
@@ -244,7 +244,7 @@ namespace GarisKomando
                 }
             yield return new WaitForSeconds(1.5f);
             Shot("NB28_tower_pads");
-            Row("NB28 pointer over each tower pad picks its Zod turret spot; free spots take a gatling", pads == 4 && picked == 4 && placedN >= 1, string.Join("; ", padLog));
+            Row("NB28 pointer over each tower pad picks its Classic turret spot; free spots take a gatling", pads == 4 && picked == 4 && placedN >= 1, string.Join("; ", padLog));
             }
 
             // ---- NB30 + NB29: red loses its last unit without a death -> the fort falls, the nuke bursts on the roof

@@ -123,7 +123,7 @@ namespace GarisKomando
         // ONE "dog tag" per producing fort / factory, badge-local u,
         // origin = the medallion centre (= the building's screen anchor), y down. The medallion's rim IS the progress ring and the unit's
         // own card art fills it; the fused plate carries two rows: the time in a recessed glass well, and under it the building's level
-        // as "TECH [n]" (the production window's word, Zod's level numeral in a socket). A cue flag on the plate's top edge says PAUSED /
+        // as "TECH [n]" (the production window's word, the level numeral in a socket). A cue flag on the plate's top edge says PAUSED /
         public const float TagR = 27, TagChO = 25.5f, TagChI = 21.5f, TagFillO = 25, TagFillI = 22, TagFaceR = 20.5f;
         public const float TagPlateW = 90, TagPlateH = 36, TagPlateCut = 6, TagCol0 = 31, TagColPad = 7, TagWellY = -14.5f, TagWellH = 18, TagWellCut = 2.5f, TagWellPad = 4;
         public const float TagDigits = 17, TagWord = 12, TagTechY = 10.5f, TagTechSize = 11, TagLvlSize = 12;

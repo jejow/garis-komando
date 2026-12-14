@@ -12,7 +12,7 @@ namespace GarisKomando
         {
             if (!Application.isPlaying) { Debug.LogWarning("[Garis Komando NukeStemGone] enter Play and open the unit editor first"); return; }
             OzUeStemGoneCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath,
-                "../../../../work/staging/v1_4/kits/ue_nuke_stem_gone/proof/play_" + System.DateTime.Now.ToString("yyyyMMdd_HHmm")));
+                "../Captures/Review/v1_4/kits/ue_nuke_stem_gone/proof/play_" + System.DateTime.Now.ToString("yyyyMMdd_HHmm")));
             OzUeStemGoneCheck.Begin();
         }
 

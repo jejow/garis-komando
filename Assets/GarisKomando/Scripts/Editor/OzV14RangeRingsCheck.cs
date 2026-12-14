@@ -26,7 +26,7 @@ namespace GarisKomando.EditorTools
     public static class OzV14RangeRingsCheck
     {
         const string Tag = "[Garis Komando V1.4 range rings]";
-        static readonly string Dir = Path.Combine(GarisKomandoPaths.RepoRoot, "work", "staging", "v1_4", "kits", "range_rings_option", "proof", "play");   // repo-relative (public source: no machine paths)
+        static readonly string Dir = Path.Combine(GarisKomandoPaths.ReviewRoot, "v1_4", "kits", "range_rings_option", "proof", "play");   // repo-relative (public source: no machine paths)
         public static string Report = "not run";
 
         static int ok, bad; static readonly StringBuilder notes = new StringBuilder();

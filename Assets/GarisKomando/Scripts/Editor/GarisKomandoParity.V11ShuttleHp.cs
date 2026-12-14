@@ -29,7 +29,7 @@ namespace GarisKomando.EditorTools
             list.Add(new Deviation
             {
                 id = "DV131", change = "Every shuttle starts with 20 % more hit points: the light tank's x 1.2",
-                zod = "no shuttle in Zod (DV118 is a GarisKomando unit); DV118 gave it the light tank's hit points (3378)",
+                zod = "no shuttle in Classic (DV118 is a GarisKomando unit); DV118 gave it the light tank's hit points (3378)",
                 gariskomando = $"every shuttle the rules make starts with the light tank's hit points x {ZWorld.ShuttleHpFactor:0.0#}, " +
                         $"rounded to the nearest point: {hp} (was 3378), the same for every team; everything that reads its health reads a share of the maximum and scales with it (the damage smoke and fire 50 / 25 / 40 %, the damaged look 40 / 70 %, " +
                         "the health bars and the panel's percent, the repair station's full repair in its 5 s pad); a crash landing or break-up only at 0, as before; weapons, the light tank and every other unit unchanged. Deterministic",

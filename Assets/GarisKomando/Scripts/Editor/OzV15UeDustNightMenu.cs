@@ -4,7 +4,7 @@ namespace GarisKomando.EditorTools
     /// </summary>
     public static class OzV15UeDustNightMenu
     {
-        static string Proof(string f) => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_5/kits/ue_dust_night/proof/" + f));
+        static string Proof(string f) => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_5/kits/ue_dust_night/proof/" + f));
 
         [UnityEditor.MenuItem("Garis Komando/V1.5/Unit Editor: Dust + Night Check (Play, the unit editor open)")]
         static void Play()

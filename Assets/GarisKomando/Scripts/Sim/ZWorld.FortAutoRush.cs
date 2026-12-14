@@ -4,15 +4,15 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// game by walking into the enemy fort). In Zod a fort falls only to an ENTER_FORT order: a robot left
+    /// game by walking into the enemy fort). In the baseline a fort falls only to an ENTER_FORT order: a robot left
     /// standing right in front of the enemy gate stands there for ever. With DV168 a HUMAN player's robot that stands near an enemy
     /// fort's gate without an order of the player gets the very order the player's right-click on the gate gives (ENTER_FORT,
     /// through ZWorld.SendWaypoints like the player's input) and runs in: DV34 / DV102 do the run, the fort falls as with any
     /// ordered entry.
     /// <list type="bullet">
-    /// <item><b>Who</b>: a squad leader (its squad follows, Zod's squad copy) of a team with no CPU (ZWorld.IsHumanTeam) that can move,
+    /// <item><b>Who</b>: a squad leader (its squad follows, the baseline's squad copy) of a team with no CPU (ZWorld.IsHumanTeam) that can move,
     /// is not stunned, is not a fort's roof defender, not EvilZod on guard, not walking out of a carrier, not on a patrol or on HOLD
-    /// POSITION. Robots only: vehicles keep Zod's orders. The computer's own fort storm (DV60, ZBot.FinishGame.cs) is untouched: a CPU
+    /// POSITION. Robots only: vehicles keep the baseline's orders. The computer's own fort storm (DV60, ZBot.FinishGame.cs) is untouched: a CPU
     /// team's robot is never sent by this rule, and a bot against bot match has no human team, so the rule returns at once.</item>
     /// <item><b>When</b>: idle, or its last order just ended: no waypoint in its list was given by the player (an order of the player always
     /// wins, it is never replaced), and none is an ENTER_FORT already. Its own automatic steps (a chase of a target near it, a
@@ -20,7 +20,7 @@ namespace GarisKomando.Sim
     /// <item><b>Where</b>: its centre within <see cref="FortAutoRushPx"/> px (4 tiles) of the gate's exit point (GetBuildingCreationMovePoint,
     /// the point every ENTER_FORT walks to first: 4 tiles in front of a front fort's gate mouth, 1 tile in front of a back fort's), of a
     /// living fort it may enter (ZObject.CanEnterFort); the nearest such fort when two are close.</item>
-    /// <item><b>The way in is free</b>: Zod's own straight walk test for a robot (ZPathFinder.DirectPathPossible, rocks closed) from its
+    /// <item><b>The way in is free</b>: the baseline's own straight walk test for a robot (ZPathFinder.DirectPathPossible, rocks closed) from its
     /// centre to the exit point and from the exit point through the gate to the creation point inside. A wall, a cliff, water or a
     /// closed gate tile in between: no order (counted as blocked).</item>
     /// <item><b>The gate is clear</b> (the rule never sends robots to their death): no living enemy robot, vehicle or ground gun within
@@ -35,7 +35,7 @@ namespace GarisKomando.Sim
     /// </list>
     /// Deterministic: sim ticks, integer px, object order, no random draw, no float. Called at the start of every tick (ZWorld.Tick),
     /// where a player's order from the input lands too. Switch <see cref="FortAutoRushDeviation"/>: off in the rule file (headless
-    /// worlds, the parity's Zod rows and every older counted check keep the rules as they were); View/ZGame.cs turns it on at every
+    /// worlds, the parity's the baseline rows and every older counted check keep the rules as they were); View/ZGame.cs turns it on at every
     /// start unless 'Classic mode'.
     /// </summary>
     public sealed partial class ZWorld
@@ -127,7 +127,7 @@ namespace GarisKomando.Sim
             return best;
         }
 
-        /// <summary>DV168: Zod's straight robot walk (rocks closed) is free from u's centre to the gate's exit point and from there through the
+        /// <summary>DV168: the baseline's straight robot walk (rocks closed) is free from u's centre to the gate's exit point and from there through the
         /// gate to the creation point inside.</summary>
         bool FortAutoRushWayIn(ZObject u, ZObject f)
         {

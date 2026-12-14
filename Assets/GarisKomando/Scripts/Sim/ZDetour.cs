@@ -4,11 +4,11 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Detours around standing units. Zod's A* only knows terrain, so a unit whose way is blocked by units that do not move
+    /// Detours around standing units. the baseline's A* only knows terrain, so a unit whose way is blocked by units that do not move
     /// (a parked crowd that cannot step aside, a cannon, an empty vehicle) re-plans the same path forever. When the stuck
     /// guard sees a unit held behind such a dead end, it runs one local search on the same A* graph (footprint tiles, the
-    /// 8 moves with Zod's corner rules, ZPathFinder.StepOk), with the tiles under standing units closed, and hands the unit
-    /// the result as its path (tile centres, vehicles on 2x2 corners, like Zod's own points). Deterministic (binary heap
+    /// 8 moves with the baseline's corner rules, ZPathFinder.StepOk), with the tiles under standing units closed, and hands the unit
+    /// the result as its path (tile centres, vehicles on 2x2 corners, like the baseline's own points). Deterministic (binary heap
     /// with id tie-break), bounded (8000 expansions), at most once per waypoint and stuck step. If the goal itself is walled
     /// in by units, the path ends at the reachable tile nearest to it.
     /// </summary>
@@ -33,8 +33,8 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        /// <summary>ZObject.StartPath hook: Zod's A* result is kept unless one of its legs (from where the unit really stands,
-        /// then point to point) would clip a blocked tile with the unit's own box. Zod's search re-parents closed entry #1 to
+        /// <summary>ZObject.StartPath hook: the baseline's A* result is kept unless one of its legs (from where the unit really stands,
+        /// then point to point) would clip a blocked tile with the unit's own box. the baseline's search re-parents closed entry #1 to
         /// a node that is not its neighbour (the `if(int i = ... != -1)` bug) and starts vehicles from
         /// loc + 8; such a leg makes the unit stop at the wall and drop the order. Then a clean search on the same graph
         /// (same TileOk moves, same grid) supplies the points.</summary>
@@ -54,7 +54,7 @@ namespace GarisKomando.Sim
             var better = Search(o, gx, gy, false, out bool found);
             if (better == null || !found) return pts;
             CleanPaths++;
-            Log(o, $"Zod path clips a wall: clean search, {better.Count} points");
+            Log(o, $"Baseline path clips a wall: clean search, {better.Count} points");
             return better;
         }
         public int CleanPaths { get; internal set; }
@@ -62,7 +62,7 @@ namespace GarisKomando.Sim
         bool LegClear(int x0, int y0, int x1, int y1, bool robot, bool nr, ZObject o, bool first)
         {
             int half = robot ? 8 : 16; double dx = x1 - x0, dy = y1 - y0, len = Math.Sqrt(dx * dx + dy * dy);
-            if (first && !Reach.BoxFree(x0 - half, y0 - half, half * 2, half * 2, robot, nr)) return true;   // already embedded: Zod's escape
+            if (first && !Reach.BoxFree(x0 - half, y0 - half, half * 2, half * 2, robot, nr)) return true;   // already embedded: the baseline's escape
             int steps = (int)(len / 4) + 1;
             for (int i = 1; i <= steps; i++)
             {
@@ -73,8 +73,8 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        /// <summary>A* on the Zod graph (footprint tiles, TileOk moves) from the unit to (gxp, gyp); with avoidUnits the tiles
-        /// under standing units are closed. Returns Zod-style points (tile centres / 2x2 corners, straight runs merged, the
+        /// <summary>A* on the baseline graph (footprint tiles, TileOk moves) from the unit to (gxp, gyp); with avoidUnits the tiles
+        /// under standing units are closed. Returns the baseline-style points (tile centres / 2x2 corners, straight runs merged, the
         /// exact goal last when reached), or null.</summary>
         List<(int x, int y)> Search(ZObject o, int gxp, int gyp, bool avoidUnits, out bool found)
         {

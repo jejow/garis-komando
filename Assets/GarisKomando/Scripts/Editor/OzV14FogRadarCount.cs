@@ -246,7 +246,7 @@ namespace GarisKomando
             }
 
             /// <param name="maskW">The reveal map's cells (m) across</param><param name="maskH">and down</param>
-            /// <param name="cx">The radar's centre, Zod px</param><param name="cy"></param>
+            /// <param name="cx">The radar's centre, baseline px</param><param name="cy"></param>
             /// <param name="e">The cloud's edge of the style on screen (<see cref="Edge"/>)</param>
             public FieldMeter(int maskW, int maskH, int cx, int cy, Edge e)
             {
@@ -407,16 +407,16 @@ namespace GarisKomando
                 Edge = new EdgeMeter(M, cx, cy, 52 * 8);
                 if (field) { Field = new FieldMeter(M.W, M.H, cx, cy, edge); Field.Sample(M.Shown); }
             }
-            /// <summary>One frame: the circle's radius now (Zod px, as OzFogOfWar.RadarRadiusPx; nothing stamped when under 0), the reveal step.</summary>
+            /// <summary>One frame: the circle's radius now (baseline px, as OzFogOfWar.RadarRadiusPx; nothing stamped when under 0), the reveal step.</summary>
             public void Step(float radiusPx, int revealStep) { if (radiusPx > 0f) M.StampFractional(cx, cy, radiusPx); M.Ease(revealStep); Field?.Sample(M.Shown); }
             public double EdgeM => Edge.RadiusM(M.Target);
         }
 
-        /// <summary>A sight the zone's capture gives the player together with its radar (the flag, a linked building): its centre (Zod px) and
-        /// its sight (Zod px, OzFogOfWar.SightPx).</summary>
+        /// <summary>A sight the zone's capture gives the player together with its radar (the flag, a linked building): its centre (baseline px) and
+        /// its sight (baseline px, OzFogOfWar.SightPx).</summary>
         public struct Sight { public string Name; public int X, Y, Px; public Sight(string n, int x, int y, int px) { Name = n; X = x; Y = y; Px = px; } }
 
-        /// <summary>A radar zone: the map (Zod px), the radar's centre and building sight, the zone's flag and linked buildings.</summary>
+        /// <summary>A radar zone: the map (baseline px), the radar's centre and building sight, the zone's flag and linked buildings.</summary>
         public sealed class Zone { public string Name; public int MapW, MapH, Cx, Cy, SightPx = RadarSightPx; public Sight[] With; }
 
         /// <summary>L02's two radar zones (Resources/GarisKomando/Maps/L02_grid.json, 72 x 90 tiles): centres as ZObject.SetCords (the top-left tile

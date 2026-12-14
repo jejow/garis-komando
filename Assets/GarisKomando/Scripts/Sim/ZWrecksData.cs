@@ -1,6 +1,6 @@
 namespace GarisKomando.Sim
 {
-    /// <summary>DV39 harbour wrecks (ZWorld.Wrecks.cs): Zod tile footprints in the open L17 harbour water, checked on the live grid
+    /// <summary>DV39 harbour wrecks (ZWorld.Wrecks.cs): the baseline tile footprints in the open L17 harbour water, checked on the live grid
     /// by tools/plan_wrecks.py (2 open water tiles all round, 5 tiles from bridges / flags / buildings / vehicles, robot regions
     /// unchanged, paths between 92 key points +1 tile at most).</summary>
     public static class ZWrecksData

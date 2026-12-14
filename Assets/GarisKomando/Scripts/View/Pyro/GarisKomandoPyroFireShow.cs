@@ -8,7 +8,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// pyro_fire_v2 staged show (Play mode, menu GarisKomando/FX/Pyro Fire v2/Stage Fire Show): near the camera focus a red Pyro squad
-    /// burns, for real through the sim (Zod damage, rolls, hit chance): a blue grunt squad (they melt), a blue light tank, then a
+    /// burns, for real through the sim (baseline damage, rolls, hit chance): a blue grunt squad (they melt), a blue light tank, then a
     /// and in the sim, ZObject.CanAttackObject: a Pyro never flames one, the step showed nothing). The targets do not shoot back.
     /// critic round 2: then a blue squad next to the nearest thing that can burn (decor prop / hut / crate / enemy building within
     /// 30 m): the drawn stream passes through it, so it must catch (visual) sticky fire (GarisKomandoPyroFire.TouchAlong).
@@ -116,7 +116,7 @@ namespace GarisKomando
             if (W.Get(tank.Id) != null) Order(pyros, tank);
             yield return Watch(5f); Shot("b_tank_day");
             yield return Watch(4f);
-            // a blue gun: sticky fire on a rigid hull that is not a vehicle (buildings cannot be flamed in Zod: explosive-only)
+            // a blue gun: sticky fire on a rigid hull that is not a vehicle (buildings cannot be flamed in the baseline: explosive-only)
             if (W.Get(gat.Id) != null) { Order(pyros, gat); yield return Watch(7f); Shot("b2_cannon_day"); yield return Watch(2f); }
             else log.AppendLine("- the gatling was gone before its turn: cannon case skipped");
             var pf = GarisKomandoPyroFire.I;
@@ -151,7 +151,7 @@ namespace GarisKomando
             int pass = 0, fail = 0;
             void Check(string name, bool ok, string detail) { rep.AppendLine($"- {(ok ? "PASS" : "FAIL")} {name}: {detail}"); if (ok) pass++; else fail++; }
             Check("system live", p && p.Status == "ok", p ? p.Status : "GarisKomandoPyroFire missing (no pyro shot reached it)");
-            Check("jets drawn", maxJets >= 1 && p && p.Shots > 0, $"max {maxJets} jets at once, {(p ? p.Shots : 0)} drawn Zod shots");
+            Check("jets drawn", maxJets >= 1 && p && p.Shots > 0, $"max {maxJets} jets at once, {(p ? p.Shots : 0)} visible shots");
             Check("flame sprites", maxSprites >= 40, $"peak {maxSprites} (pool {(p ? p.maxSprites : 0)}, dropped {(p ? p.SpritesDropped : 0)})");
             Check("sticky fire on targets", maxBurning >= 1, $"max {maxBurning} burning things at once");
             Check("burning ground", maxPatches >= 1, $"max {maxPatches} ground patches at once");

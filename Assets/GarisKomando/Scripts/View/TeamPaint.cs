@@ -9,7 +9,7 @@ namespace GarisKomando
     {
         // with highlights ~99,115,251): a deep warm brick red and a deep royal blue, lit naturally by TeamLit, and a slightly
         // warm grey for neutral. The same values everywhere: units, buildings, flags, zone markers and the UI.
-        // (Zod's raw sprite keys 223,0,0 / 19,55,251 / 115,115,115 read neon on lit 3D models.)
+        // (baseline raw sprite keys 223,0,0 / 19,55,251 / 115,115,115 read neon on lit 3D models.)
         public static readonly Color Red = new Color32(176, 40, 30, 255);
         public static readonly Color Blue = new Color32(47, 79, 168, 255);
         public static readonly Color Neutral = new Color32(122, 116, 106, 255);

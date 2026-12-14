@@ -152,7 +152,7 @@ namespace GarisKomando.EditorTools
                 ZWorld.RiflePairDeviation = gariskomando;
                 var gw = NewWorld(1); var g = gw.CreateObject("robot", "grunt", CX, CY, Team.Red);
                 sb.AppendLine("[Garis Komando] grunt mirror fights, " + (gariskomando ? "GarisKomando rules (RiflePairDeviation on)" : "Classic mode (RiflePairDeviation off)"));
-                sb.AppendLine("grunt: " + g.MaxHealth + " HP, rifle " + g.Damage + " HP per hit (Zod), hit chance " + g.DamageChance.ToString("0.00", CultureInfo.InvariantCulture) + ", one shot every " + g.AttackSpeed.ToString("0.00", CultureInfo.InvariantCulture)
+                sb.AppendLine("grunt: " + g.MaxHealth + " HP, rifle " + g.Damage + " HP per hit (Classic), hit chance " + g.DamageChance.ToString("0.00", CultureInfo.InvariantCulture) + ", one shot every " + g.AttackSpeed.ToString("0.00", CultureInfo.InvariantCulture)
                               + " s, range " + g.AttackRadius + " px, squad of " + gw.S.Unit("grunt").group_amount + "; pair table: grunt on grunt " + ZWorld.RiflePair[("grunt", "grunt")] + " HP");
                 sb.AppendLine();
                 sb.AppendLine("PER HIT (" + HitSeconds.ToString("0") + " s, the target cannot die and does not shoot; hull / body hits only)");

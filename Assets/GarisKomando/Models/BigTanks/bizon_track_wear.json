@@ -1,7 +1,7 @@
 {
  "format": "GarisKomando big-tank track wear v1",
  "tank": "bizon",
- "note": "The track atlas is 2 tiles wide: left = the old atlas (every old UV reads it through the material tiling 0.5 x 1), right = 4 subtle wear variants of the link. The prefab bake (Editor/OzBigTanksSetup.cs, menu GarisKomando/1.5/Big Tanks/1) gives each link one variant (fixed per-link hash): a copy of the link mesh whose UV island k is moved by shift[variant] (Unity uv, before the tiling; a vertex belongs to the island whose rect holds its uv). Made by work/staging/v1_5/kits/track_dirt_variation/tools/paint_wear.py.",
+ "note": "The track atlas is 2 tiles wide: left = the old atlas (every old UV reads it through the material tiling 0.5 x 1), right = 4 subtle wear variants of the link. The prefab bake (Editor/OzBigTanksSetup.cs, menu GarisKomando/1.5/Big Tanks/1) gives each link one variant (fixed per-link hash): a copy of the link mesh whose UV island k is moved by shift[variant] (Unity uv, before the tiling; a vertex belongs to the island whose rect holds its uv).",
  "tiling": [
   0.5,
   1.0

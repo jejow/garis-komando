@@ -18,7 +18,7 @@ namespace GarisKomando
     /// <item>F10 HUD toggle (GarisKomandoHud), F11 pause the bots only, `+` / `-` game speed 1x / 2x / 4x, N a full day/night
     /// cycle in 60 s (again: back to the normal clock).</item>
     /// <item>`-level L02|L17` (build) loads that level from the menu; `-maptop` renders an orthographic top-down image of
-    /// the level at midday, HUD hidden, pixel-aligned to the Zod 16 px grid (16 px = 2 m, 4096 px wide), into
+    /// the level at midday, HUD hidden, pixel-aligned to the baseline 16 px grid (16 px = 2 m, 4096 px wide), into
     /// builds/captures/&lt;level&gt;_maptop.png, then quits (build) or logs (editor).</item>
     /// </list>
     /// </summary>

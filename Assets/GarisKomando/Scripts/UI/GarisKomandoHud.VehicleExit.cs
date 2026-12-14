@@ -16,7 +16,7 @@ namespace GarisKomando
     /// one that may (PlayerInput.EjectUnit, the gun's own order path). With a gun and a tank selected together EXIT CREW shows and the key
     /// exits the gun only. <see cref="KeyExitsDrivers"/> off: the key and the touch key are the gun's only (the tab still works, its tooltip
     /// then names no key).</item>
-    /// <item>No accident from a click on the tank: the right-click on the hull and the EXIT cursor stay Zod's (only what ZObject.CanEjectCrew
+    /// <item>No accident from a click on the tank: the right-click on the hull and the EXIT cursor stay baseline (only what ZObject.CanEjectCrew
     /// offers: APCs, guns, a landed shuttle), so ordering a tank to move or fight cannot let its driver out. And the tab appears only
     /// <see cref="DriverTabShowAfterSec"/> after the click that selected the tank (longer than the 0.35 s double-click window of
     /// PlayerInput.CollectClick): a double-click, or a quick second click, on a tank that stands where the tab appears lands on the tank,

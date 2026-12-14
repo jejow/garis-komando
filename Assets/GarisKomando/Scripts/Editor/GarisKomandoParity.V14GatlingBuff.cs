@@ -7,7 +7,7 @@ namespace GarisKomando.EditorTools
 {
     /// <summary>
     /// the rule: Sim/ZGatlingBuff.cs). Measured headless (Editor/OzV14GatlingBuffCount.cs Quick); the whole check: menu GarisKomando/V1.4/Gatling
-    /// Buff: Count (headless, DV170). The parity's Zod rows and the block's other probes run with the switch held off (ZWorld.GatlingBuffOff).</summary>
+    /// Buff: Count (headless, DV170). The parity's the baseline rows and the block's other probes run with the switch held off (ZWorld.GatlingBuffOff).</summary>
     public static partial class GarisKomandoParity
     {
         static void AddGatlingBuffDeviation(List<Deviation> list)
@@ -19,13 +19,13 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV170", change = "The GATLING reaches 10 % farther (16.5 m instead of 15 m) and each of its shots hits 15 % harder",
                 zod = "unit.gatling.attack_radius=120 (15 m), attack_damage=0.003976 = 39 HP a hit (default_settings.txt); reload 0.1 s, hit 0.65, snipe 0.4",
-                gariskomando = $"every parse of the game's settings gives the gatling range x 1.10 in whole px ({OzV14GatlingBuffCount.ZodRadius} -> {ZGatlingBuff.Radius(OzV14GatlingBuffCount.ZodRadius)} px) and damage per shot "
-                        + $"x {ZGatlingBuff.DamageFactor:0.00} (0.003976 -> {ZGatlingBuff.DamagePerShot(OzV14GatlingBuffCount.ZodDamage).ToString("R", System.Globalization.CultureInfo.InvariantCulture)} = 45 HP a hit): every gatling built, placed, "
+                gariskomando = $"every parse of the game's settings gives the gatling range x 1.10 in whole px ({OzV14GatlingBuffCount.BaseRangePixels} -> {ZGatlingBuff.Radius(OzV14GatlingBuffCount.BaseRangePixels)} px) and damage per shot "
+                        + $"x {ZGatlingBuff.DamageFactor:0.00} (0.003976 -> {ZGatlingBuff.DamagePerShot(OzV14GatlingBuffCount.BaseDamageValue).ToString("R", System.Globalization.CultureInfo.InvariantCulture)} = 45 HP a hit): every gatling built, placed, "
                         + "found empty on a map and crewed, the player's and the computer's (its reach checks read the gun's own range), the Unit editor's GarisKomando set and its playground. "
-                        + "Only the gatling: fire rate, hit and snipe chance, health and build time stay Zod's; the jeep, the Electrobot's tesla gatling and every other unit keep their rows. "
+                        + "Only the gatling: fire rate, hit and snipe chance, health and build time stay Classic's; the jeep, the Electrobot's tesla gatling and every other unit keep their rows. "
                         + "Deterministic: an integer range and one fixed factor at parse time",
                 measured = measured,
-                toggle = "ZWorld.GatlingBuffDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off: Zod's gatling)",
+                toggle = "ZWorld.GatlingBuffDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off: Classic's gatling)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

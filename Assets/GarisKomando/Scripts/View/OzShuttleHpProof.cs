@@ -18,7 +18,7 @@ namespace GarisKomando
     /// <item>P3 the damage smoke and fire (K393, View/FxV3/GarisKomandoDamageStates) read a share of the NEW maximum: 2100 HP no smoke (52 %),
     /// 1800 HP smoke (44 %; on the old 3378 ship it would have been none), 1000 HP fire (25 %; old: smoke), 1700 HP the fire out, smoke
     /// (42 %, past 40 %), full health clean.</item>
-    /// <item>P4 the hover bar over the ship is as long as before (Zod's length for its maximum is under the shortest bar: both 26 u).</item>
+    /// <item>P4 the hover bar over the ship is as long as before (baseline length for its maximum is under the shortest bar: both 26 u).</item>
     /// </list>
     /// Pictures K443_smoke_1800hp_70m (selected: the unit panel reads 45 %) and K443_fire_1000hp_70m (25 %). Output: <see cref="Folder"/>
     /// </summary>
@@ -109,12 +109,12 @@ namespace GarisKomando
             Log("P3 stages:" + row);
             Check($"P3 the smoke and fire read a share of the new maximum (smoke at {GarisKomandoDamageStates.SmokeAt * 100f:0} % = {Mathf.FloorToInt(s.MaxHealth * GarisKomandoDamageStates.SmokeAt)} HP, fire at {GarisKomandoDamageStates.BurnAt * 100f:0} % = {Mathf.FloorToInt(s.MaxHealth * GarisKomandoDamageStates.BurnAt)} HP, out past {GarisKomandoDamageStates.OutAt * 100f:0} % = {Mathf.FloorToInt(s.MaxHealth * GarisKomandoDamageStates.OutAt)} HP): every step as wanted", asWanted);
 
-            // P4 the hover bar's length (UI/GarisKomandoUnitOverlay.cs: Zod's 64 u per 10000 HP, between its shortest and longest)
+            // P4 the hover bar's length (UI/GarisKomandoUnitOverlay.cs: baseline 64 u per 10000 HP, between its shortest and longest)
             var ov = FindFirstObjectByType<GarisKomandoUnitOverlay>();
             if (ov)
             {
                 float was = Mathf.Clamp(ov.barPer10k * light / (float)ZConst.MAX_UNIT_HEALTH, ov.minBar, ov.maxBar), now = Mathf.Clamp(ov.barPer10k * s.MaxHealth / (float)ZConst.MAX_UNIT_HEALTH, ov.minBar, ov.maxBar);
-                Check($"P4 the hover bar over the ship: {now:0.0} u long ({light} HP: {was:0.0} u; Zod's {ov.barPer10k:0} u per 10000 HP, shortest {ov.minBar:0} u)", Mathf.Abs(now - was) < 0.01f);
+                Check($"P4 the hover bar over the ship: {now:0.0} u long ({light} HP: {was:0.0} u; Classic's {ov.barPer10k:0} u per 10000 HP, shortest {ov.minBar:0} u)", Mathf.Abs(now - was) < 0.01f);
             }
             else Check("P4 the hover bar: no unit overlay found", false);
             Finish();

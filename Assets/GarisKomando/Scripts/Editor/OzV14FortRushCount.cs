@@ -111,7 +111,7 @@ namespace GarisKomando.EditorTools
             var front = w.Objects.First(o => o.Type == "fort_front"); var back = w.Objects.First(o => o.Type == "fort_back");
             front.GetCreationMovePoint(out int fx, out int fy); back.GetCreationMovePoint(out int bx, out int by);
             bool ok = ZWorld.FortAutoRushPx == 64 && fx == front.LocX + 80 && fy == front.LocY + 208 && bx == back.LocX + 80 && by == back.LocY - 16;
-            Check(ok, $"G1 the reach is 4 tiles ({ZWorld.FortAutoRushPx} px) round Zod's gate point: a front fort's 13 tiles below its top-left ({fx - front.LocX}, {fy - front.LocY}) px, 4 tiles out of its gate mouth; a back fort's 1 tile above ({bx - back.LocX}, {by - back.LocY}) px");
+            Check(ok, $"G1 the reach is 4 tiles ({ZWorld.FortAutoRushPx} px) round Classic's gate point: a front fort's 13 tiles below its top-left ({fx - front.LocX}, {fy - front.LocY}) px, 4 tiles out of its gate mouth; a back fort's 1 tile above ({bx - back.LocX}, {by - back.LocY}) px");
             bool edges = true;
             foreach (var (f, x, y, o) in new[] { (front, fx, fy, 1), (back, bx, by, -1) })
                 edges &= ZWorld.FortAutoRushInReach(f, x, y + o * 64) && !ZWorld.FortAutoRushInReach(f, x, y + o * 65) && ZWorld.FortAutoRushInReach(f, x + 64, y) && !ZWorld.FortAutoRushInReach(f, x - 65, y)
@@ -382,7 +382,7 @@ namespace GarisKomando.EditorTools
         static void GateMenu()
         {
             if (!UnityEngine.Application.isPlaying) { UnityEngine.Debug.LogWarning("[Garis Komando V1.4 fort gate] start a level in Play first (the RTS camera, the enemy fort standing)"); return; }
-            OzFortGateCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_4/kits/fort_finish/proof"));
+            OzFortGateCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_4/kits/fort_finish/proof"));
             OzFortGateCheck.Begin();
         }
 

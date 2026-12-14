@@ -6,8 +6,8 @@
 // (GarisKomandoFxPlayer.Splash) + chunks of the bridge kit thrown with real physics (as RulesView.BridgeChunks) + a light; the camera kick
 // of a bridge death on the first one; then the game's ruin fire on the broken ends (OzRuinFires.Bridge) and the span's smoke pillar.
 // THE TANKS ON A DECK: each is thrown by the charge nearest to it: up and to one side of its deck (alternating), always into the
-// river's middle band (never onto a bank), tumbling; its turret comes off on the launch and flies higher, spinning (the classic Z
-// death); hull and turret hit the water (splash, steam, sizzle). The river is shallow (robots wade it): a hull does not sink out of
+// river's middle band (never onto a bank), tumbling; its turret comes off on the launch and flies higher, spinning (the standard
+// death animation); hull and turret hit the water (splash, steam, sizzle). The river is shallow (robots wade it): a hull does not sink out of
 // sight in it, so SinkBlastAfter seconds after it meets the water its ammunition goes: a blast at the surface, a water column, scrap,
 // and the hull is gone in it. All of it is a formula of the clock: the same picture for a held frame. (The tanks BEHIND a deck are
 // never thrown: OzL18BriefingStage.Convoy.cs.)

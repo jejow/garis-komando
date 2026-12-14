@@ -16,7 +16,7 @@ namespace GarisKomando.EditorTools
                 zod = "SetBuildingProduction has no destroyed check  and the computer re-sends its pick to every building of its team, " +
                       "so a destroyed factory's build clock ran on and its unit came out the moment it was rebuilt 600-660 s later ",
                 gariskomando = "a destroyed building takes no production or queue entry; the computer sends it no orders (its pick is still made: same draws); a rebuilt factory starts " +
-                        $"with nothing in progress and an empty queue. Zod's rebuild time is kept{(ZWorld.FactoryAutoRebuild ? "" : " (switched off here: only a crane rebuilds a factory)")}",
+                        $"with nothing in progress and an empty queue. Classic's rebuild time is kept{(ZWorld.FactoryAutoRebuild ? "" : " (switched off here: only a crane rebuilds a factory)")}",
                 measured = "counted headless (Editor/OzRuinBuildCount.cs): rule on 0 units out of a ruin and 0 in the 2 s after its rebuild; rule off reproduces the instant unit",
                 toggle = $"ZWorld.RuinNoBuildDeviation = {(ZWorld.RuinNoBuildDeviation ? "true (default)" : "false")}, ZWorld.FactoryAutoRebuild = {ZWorld.FactoryAutoRebuild}, ZWorld.RuinReviveDefault = {ZWorld.RuinReviveDefault} (code switches)",
                 status = DevActive,

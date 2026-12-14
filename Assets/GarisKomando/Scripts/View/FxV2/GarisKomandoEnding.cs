@@ -7,7 +7,7 @@ using UnityEngine.SceneManagement;
 namespace GarisKomando
 {
     /// <summary>
-    /// sim eliminates a team (its fort died) to the end screen. The sim stays 1:1 (Zod kills the whole team in the fort's tick);
+    /// sim eliminates a team (its fort died) to the end screen. The sim stays 1:1 (the simulation eliminates the team in the fort's tick);
     /// only what is SHOWN is staged.
     /// <list type="number">
     /// <item><b>Camera</b>: glides (eased, GlideSeconds) to the LOSING fort and frames it at FortZoom while the bomber comes in;

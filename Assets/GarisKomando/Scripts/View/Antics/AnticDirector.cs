@@ -431,7 +431,7 @@ namespace GarisKomando
             $"water {(openBeyond ? ">" : "")}{castWidth:F1} m wide on the cast line, bobber {castOut:F1} m out from the edge, {(openBeyond ? ">" : "")}{farClear:F1} m clear to the far bank, open water {ringClear:F1} m all round";
 
         /// <summary>Open water at q = the water surface the player sees: under a drawn water surface (the level's WAT_* meshes) and the
-        /// walkable surface there (river bed, bank, quay or a bridge deck) at least FishDepthM under it. Measured on L02: the Zod water
+        /// walkable surface there (river bed, bank, quay or a bridge deck) at least FishDepthM under it. Measured on L02: the baseline water
         /// tiles are not the drawn river (a one-tile stream is drawn about 5.5 m wide, drawn water lies up to 14 m from the nearest
         /// water tile, some tiles carry dry bank) and the terrain also dips under the water level in dry pits the water mesh does not
         /// cover (153 of 1811 sample points), so neither the tiles nor the terrain height alone is the surface.</summary>
@@ -444,7 +444,7 @@ namespace GarisKomando
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
         static void ResetCoverage() { cov = null; covY = null; covKey = 0; covMesh = false; }
 
-        /// <summary>q lies under a drawn water surface (falls back to the Zod water tile when the level has no readable WAT_ mesh).</summary>
+        /// <summary>q lies under a drawn water surface (falls back to the baseline water tile when the level has no readable WAT_ mesh).</summary>
         public static bool WaterMeshAt(GarisKomandoFxPlayer fxp, Vector3 q)
         {
             if (covKey != fxp.GetInstanceID()) BuildCoverage(fxp);

@@ -42,7 +42,7 @@ namespace GarisKomando
     {
         Missile,        // sim MissileExploded: s = radius / 4
         Grenade,        // LEG GRENADE hot colour #ffd45a
-        Debris,         // Zod turret-debris missile landing (flag2)
+        Debris,         // Baseline turret-debris missile landing (flag2)
         Rocket,         // local rocket landing s 1.2
         Shell,          // local shell s .85
         HeavyShell,     // local tank shell s 1.65
@@ -250,7 +250,7 @@ namespace GarisKomando
             FireV2Mid = new Color(3.0f, 0.40f, 0f), FireV2Rim = new Color(1.6f, 0.14f, 0f), FireV2Soot = new Color(0.12f, 0.05f, 0.03f);
         public const float FireOpacityRim = 0.92f, FireOpacityCore = 0.10f, CoreOpacityRim = 0.35f, CoreOpacityCore = 0f;
 
-        /// <summary>Every pooled ParticleSystem. Capacities: M12 pools scaled for Zod's 10 shots/s guns and
+        /// <summary>Every pooled ParticleSystem. Capacities: M12 pools scaled for baseline 10 shots/s guns and
         /// </summary>
         public static readonly FxChannelDef[] Channels =
         {
@@ -524,7 +524,7 @@ namespace GarisKomando
         /// <summary>
         /// large = TNT || VEHICLE || radius >= 3.8, hero = TNT || VEHICLE || (large && !catapult && id % 4 == 0).</summary>
         public const float LegLargeRadius = 3.8f, LegVehicleMul = 1.15f, LegLargeMul = 1.08f, LegHeroMul = 1.24f;
-        /// <summary>LEG radius for blasts that have no Zod radius (vehicle / building / rock deaths, legacy callers): 4 s, capped at
+        /// <summary>LEG radius for blasts that have no baseline radius (vehicle / building / rock deaths, legacy callers): 4 s, capped at
         /// </summary>
         public const float LegFixedKindMaxRadius = 5f;
         static readonly Color LegHotGrenade = Hex("#ffd45a"), LegHotVehicle = Hex("#ff5a32"), LegHotTnt = Hex("#ff4226"), LegHotDefault = Hex("#ff8a37");
@@ -665,7 +665,7 @@ namespace GarisKomando
         public static readonly Color ShellTracerLinear = new Color(5f, 0.95f, 0.12f);
         public const float ShellTracerFrom = 0.05f, ShellTracerTo = 0.22f;             // fraction of the length from the rear
 
-        // Specs are built once (Hex parses a string: never per shot at Zod's 10 shots/s).
+        // Specs are built once (Hex parses a string: never per shot at the baseline 10 shots/s).
         static FxProjectileSpec[] projectileSpecs; static FxMuzzleSpec[] muzzleSpecs; static FxImpactSpec[] impactSpecs;
         static T[] BuildTable<T>(int n, System.Func<int, T> make) { var a = new T[n]; for (int i = 0; i < n; i++) a[i] = make(i); return a; }
         public static FxProjectileSpec ProjectileOf(FxWeapon w) =>
@@ -749,7 +749,7 @@ namespace GarisKomando
 
         // ---------------------------------------------------------------------------------------------- impact sounds
         /// <summary>
-        /// (CombatView already plays it for snipes). Throttled globally: Zod guns fire up to 10 shots/s.</summary>
+        /// (CombatView already plays it for snipes). Throttled globally: baseline guns fire up to 10 shots/s.</summary>
         public static readonly string[] RicochetClips = { "v3-armor-ricochet-a" };
         public const float RicochetVolume = 0.3f, RicochetThrottle = 0.2f;
 

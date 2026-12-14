@@ -4,9 +4,9 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// GarisKomando deviation DV82 "no driver sniping on a bridge or in a door".
-    /// <para>Zod: a hit of a sniping weapon on a vehicle whose driver can be hit  is a driver hit when one
+    /// <para>the baseline: a hit of a sniping weapon on a vehicle whose driver can be hit  is a driver hit when one
     /// roll passes attack_snipe_chance, wherever the vehicle stands; the driver's death leaves the vehicle
-    /// empty on the spot. Zod has no unit collision, so an empty hull was never in anybody's way.</para>
+    /// empty on the spot. The baseline has no unit collision, so an empty hull was never in anybody's way.</para>
     /// <para>GarisKomando keeps units apart, and an empty hull is an obstacle nothing pushes (ZPathing.Static). A bridge deck is two
     /// tiles wide between its rails, exactly one vehicle: a hull emptied on it closes the bridge for every
     /// vehicle until a robot gets into it. A hull emptied in a fort gate or a factory door stands where the next new unit comes

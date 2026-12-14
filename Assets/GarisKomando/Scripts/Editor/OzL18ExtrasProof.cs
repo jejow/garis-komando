@@ -19,7 +19,7 @@ namespace GarisKomando.EditorTools
 {
     public static class OzL18ExtrasProof
     {
-        static string Out => Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/unity_pass_20261113_C")).Replace('\\', '/');
+        static string Out => Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_5/unity_pass_20261113_C")).Replace('\\', '/');
         static int T(int px) => px >> 4;
         static string Tile(ZObject o) => $"({T(o.CenterX)},{T(o.CenterY)})";
         static IEnumerator<double> run; static double waitUntil; static StringBuilder log; static readonly List<string> msgs = new List<string>();

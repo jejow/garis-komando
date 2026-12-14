@@ -7,7 +7,7 @@ namespace GarisKomando.EditorTools
 {
     /// <summary>The Deviations row DV149 "the mech loses its hand gun" (1.2 owner item 189; the rule: Sim/ZObject.MechGunLoss.cs). Measured
     /// headless: the counted check of Editor/OzMechGunLossCount.cs (blast by blast: heavy hits under 20 % only, the 50 % chance, small arms
-    /// never; the gate; repair on the pad and Zod's swap; capture; the switches, the rand() stream, determinism; its balance table is in the
+    /// never; the gate; repair on the pad and the baseline's swap; capture; the switches, the rand() stream, determinism; its balance table is in the
     /// menu's report).</summary>
     public static partial class GarisKomandoParity
     {
@@ -30,8 +30,8 @@ namespace GarisKomando.EditorTools
                 id = "DV149", change = "A badly damaged mech can lose its hand gun to a heavy hit, for good",
                 zod = "the base medium tank (GarisKomando's mech) has one weapon and never loses it; GarisKomando's DV146 gave it the hand gun",
                 gariskomando = $"a blast (any shell, rocket, missile, mortar round or grenade) that takes at least {heavy} HP off the mech ({ZWorld.GunLossHeavyShare:0.##} of the {ZWorld.GunLossHeavyRef} tank's shell) " +
-                        $"and leaves it alive under {ZWorld.GunLossHpShare * 100:0} % of its health: one draw on Zod's rand() stream, {ZWorld.GunLossChance * 100:0} % to lose the gun (small arms, flames, the laser, zaps never). " +
-                        "Without it the mech never fires the hand gun again (the computer's too); repair (the pad, Zod's swap), capture and new crews do not give it back; the rockets fire as before. " +
+                        $"and leaves it alive under {ZWorld.GunLossHpShare * 100:0} % of its health: one draw on Classic's rand() stream, {ZWorld.GunLossChance * 100:0} % to lose the gun (small arms, flames, the laser, zaps never). " +
+                        "Without it the mech never fires the hand gun again (the computer's too); repair (the pad, Classic's swap), capture and new crews do not give it back; the rockets fire as before. " +
                         "Player's and computer's mechs alike. Deterministic: one draw per such hit, none otherwise. View: the gun's forearm falls off as a wreck piece",
                 measured = measured,
                 toggle = "ZWorld.MechGunLossDeviation (code switch; ZGame: with DV146, off in 'Classic mode'; headless default off)",

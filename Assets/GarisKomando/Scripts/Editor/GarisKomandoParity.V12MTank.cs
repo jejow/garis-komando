@@ -7,7 +7,7 @@ namespace GarisKomando.EditorTools
 {
     /// <summary>The Deviations row DV145 "the MEDIUM TANK" (1.2 owner item 139; the rule: Sim/ZMTank.cs). Measured headless: the counted check of
     /// Editor/OzV12MTankCount.cs (the rules row, a placed one against the mech and the light tank, the build lists, production, speed, the CPU
-    /// on level 17 with two 15-minute matches; the switch off = Zod's lists).</summary>
+    /// on level 17 with two 15-minute matches; the switch off = the baseline's lists).</summary>
     public static partial class GarisKomandoParity
     {
         static void AddMTankDeviation(List<Deviation> list)
@@ -30,7 +30,7 @@ namespace GarisKomando.EditorTools
                 gariskomando = $"unit.{ZMTank.Type} in default_settings.txt: build {u?.build_time} s (the mech's {m?.build_time} s), {u?.MaxHealth} HP (the mech's {m?.MaxHealth} x 1.10), speed {u?.move_speed} (the mech's {m?.move_speed} x 0.85 to the whole number), " +
                         $"the light tank's gun (range {u?.attack_radius} px, {u?.Damage} damage, blast {u?.attack_damage_radius} px, shell {u?.attack_missile_speed} px/s, reload {u?.attack_speed:0.###} s); a lid tank like the light tank " +
                         "(hatch, its driver snipable as the light tank's, explosives, turret debris); listed right after the mech in every fort and vehicle factory list that has the mech (levels 2-5), never in robot factories; " +
-                        "the CPU builds it where Zod's pick is the mech, whichever of the two its team has fewer of (about one each; a build under way is finished first). Deterministic: no random draw",
+                        "the CPU builds it where Classic's pick is the mech, whichever of the two its team has fewer of (about one each; a build under way is finished first). Deterministic: no random draw",
                 measured = measured,
                 toggle = "ZWorld.MTankDeviation (code switch; ZGame: on, off in 'Classic mode'; headless default off: base build lists)",
                 status = pass ? DevActive : DevCheck,

@@ -13,7 +13,7 @@ namespace GarisKomando
         {
             if (!Application.isPlaying) { Debug.LogWarning("[Garis Komando PlatformCheck] enter Play and open the unit editor first"); return; }
             if (string.IsNullOrEmpty(OzUePlatformCheck.Folder))
-                OzUePlatformCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_3/open_fixes_31oct/ue_platforms/proof"));
+                OzUePlatformCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_3/open_fixes_31oct/ue_platforms/proof"));
             OzUePlatformCheck.Begin();
         }
 

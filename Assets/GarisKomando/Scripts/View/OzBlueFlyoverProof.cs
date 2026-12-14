@@ -72,7 +72,7 @@ namespace GarisKomando
             var d = new DirectoryInfo(Application.dataPath);
             for (int i = 0; i < 8 && d != null; i++, d = d.Parent)
             {
-                string st = Path.Combine(d.FullName, "work", "staging");
+                string st = Path.Combine(d.FullName, "Captures", "Review");
                 if (!Directory.Exists(st)) continue;
                 foreach (var v in Directory.GetDirectories(st, "v1_2_*"))
                     if (File.Exists(Path.Combine(v, "blue_team", "voice_final", "scene_briefing.wav"))) return v.Replace('\\', '/');

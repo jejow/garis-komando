@@ -8,10 +8,10 @@ namespace GarisKomando.Sim
     /// <summary>
     /// Port of simulation + simulation four tile grids (robot / vehicle, with and without destroyable
     /// barriers), integer side/diagonal weights (road 1/(1.689+0.5), water 1/0.7, vehicles summed over their 2x2),
-    /// 4-connected regions, the straight-line "direct path" test and the 8-direction A* with Zod's quirks (Manhattan
+    /// 4-connected regions, the straight-line "direct path" test and the 8-direction A* with the baseline's quirks (Manhattan
     /// heuristic in tiles against weights of ~100, first-lowest open-list scan with swap-remove, the closed-list update
     /// bug, collinear-point removal, tile-centre output + the exact end point). Runs synchronously; the world delivers the
-    /// result one tick later like Zod's path thread.
+    /// result one tick later like the baseline's path thread.
     /// </summary>
     public sealed partial class ZPathFinder
     {
@@ -26,10 +26,10 @@ namespace GarisKomando.Sim
         /// <summary>GarisKomando pathing layer: the next FindPath skips the straight-line shortcut and runs the A* (set when the unit's
         /// real box would clip a wall on that line: the test below starts at loc + 8, a vehicle's centre is loc + 16).</summary>
         public bool ForceSearch;
-        /// <summary>DV44 (ZCommit.cs): Zod A* searches run so far, and their work (open-list scans + closed-list walks; the path budget
-        /// counts work per tick). Counters only: the search itself is Zod's.</summary>
+        /// <summary>DV44 (ZCommit.cs): the baseline A* searches run so far, and their work (open-list scans + closed-list walks; the path budget
+        /// counts work per tick). Counters only: the search itself is the baseline's.</summary>
         public int AStarRuns; public long Work;
-        /// <summary>Level 16 (ZWorld.Crocodiles.cs): the factor on a water tile's weight in the ROBOT grids (1 = Zod; vehicles never enter water).</summary>
+        /// <summary>Level 16 (ZWorld.Crocodiles.cs): the factor on a water tile's weight in the ROBOT grids (1 = the baseline; vehicles never enter water).</summary>
         public float WaterCost = 1f;
 
         public void Reset(int w, int h)
@@ -203,7 +203,7 @@ namespace GarisKomando.Sim
 
         // ------------------------------------------------------------------ Find_Path
         /// <summary>Returns 0 when no search is needed (direct line possible, or start/end in different regions: the unit
-        /// then heads straight for the target like Zod). Otherwise a non-zero id and the path in <paramref name="points"/>.</summary>
+        /// then heads straight for the target like the baseline). Otherwise a non-zero id and the path in <paramref name="points"/>.</summary>
         public int FindPath(int sx, int sy, int ex, int ey, bool isRobot, bool hasExplosives, out List<(int x, int y)> points) { int rp = ZRuleProf.Enter(ZRuleProf.Path); int r = FindPathCore(sx, sy, ex, ey, isRobot, hasExplosives, out points); ZRuleProf.Exit(rp); return r; }   // b109: rule tick timer per part, log only (Sim/ZRuleProf.cs)
         int FindPathCore(int sx, int sy, int ex, int ey, bool isRobot, bool hasExplosives, out List<(int x, int y)> points)
         {
@@ -257,7 +257,7 @@ namespace GarisKomando.Sim
         {
             public P[] list = new P[1000]; public int size; public readonly int[,] index;
             /// <summary>1.3 item 25 (the open list only, ZWorld.PerfFastRules): a binary min-heap of list places keyed by (f, place), so the
-            /// pop takes in O(log n) the very entry Zod's scan takes (the lowest f; among equal f the first in list order). Add and Zod's
+            /// pop takes in O(log n) the very entry the baseline's scan takes (the lowest f; among equal f the first in list order). Add and the baseline's
             /// swap-remove keep it in step; the list, its order and the index (its stale entries included) are exactly as before.</summary>
             public bool Heaped;
             int[] heap = new int[1000], hpos = new int[1000]; int hsize;
@@ -270,7 +270,7 @@ namespace GarisKomando.Sim
                 index[x, y] = -1; size--; list[i] = list[size]; index[list[i].x, list[i].y] = i;
                 if (Heaped && i != size) HeapInsert(i);                                         // the last entry, now at place i
             }
-            /// <summary>The place of the entry Zod's lowest_f_cost scan returns (Heaped only, size > 0).</summary>
+            /// <summary>The place of the entry the baseline's lowest_f_cost scan returns (Heaped only, size > 0).</summary>
             public int MinPos => heap[0];
             bool Less(int a, int b) => list[a].f < list[b].f || (list[a].f == list[b].f && a < b);
             void HeapInsert(int pos)
@@ -307,7 +307,7 @@ namespace GarisKomando.Sim
             }
             /// <summary>Back to an empty list with every index at -1, for the next search. An entry that left the open list is on the
             /// closed list (`moved`), so the two lists name every tile whose index was ever set (Remove leaves the index of the last
-            /// entry it takes off set: Zod's swap-remove writes it back).</summary>
+            /// entry it takes off set: the baseline's swap-remove writes it back).</summary>
             public void Clear(PArray moved)
             {
                 for (int i = 0; i < size; i++) index[list[i].x, list[i].y] = -1;
@@ -350,7 +350,7 @@ namespace GarisKomando.Sim
                 while (true)
                 {
                     if (open.Heaped) path.Add(cp); else path.Insert(0, cp);       // 1.3 item 25: Add, then one Reverse below (the same list)
-                    int i = closed.index[cp.px, cp.py];                            // (a tile is on the closed list once: its index is where Zod's walk of the list finds it)
+                    int i = closed.index[cp.px, cp.py];                            // (a tile is on the closed list once: its index is where the baseline's walk of the list finds it)
                     if (i < 0) i = closed.size; else cp = closed.list[i];
                     Work += i + 1;                                                 // DV44 path budget (ZCommit.cs): counter only (what that walk cost)
                     if (i >= closed.size) { path.Clear(); break; }
@@ -377,7 +377,7 @@ namespace GarisKomando.Sim
             if (open.index[nx, ny] != -1) return;
             if (closed.index[nx, ny] != -1)
             {
-                // Zod: `if(int i = point_index[..] != -1)` assigns the comparison (1), so it re-parents closed entry #1
+                // the baseline: `if(int i = point_index[..] != -1)` assigns the comparison (1), so it re-parents closed entry #1
                 if (closed.size > 1)
                 {
                     ref P ip = ref closed.list[1];

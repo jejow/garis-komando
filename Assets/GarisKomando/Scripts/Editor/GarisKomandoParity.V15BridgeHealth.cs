@@ -22,12 +22,12 @@ namespace GarisKomando.EditorTools
             catch (Exception ex) { measured = "the probe threw " + ex.GetType().Name + ": " + ex.Message; pass = false; }
             list.Add(new Deviation
             {
-                id = "DV207", change = "Bridge durability: every bridge (short or long, every level) has 46546 hit points instead of Zod's 83333, so the Mobile Missile launcher brings one down with the base 6 missiles (Zod: 10-11) and every other weapon in the same share fewer shots (counted: Tough squad 54 -> 32 rockets, light tank 43-44 -> 25-26 shells, heavy tank 36 -> 20 shots, howitzer 22-23 -> 13 shells)",
+                id = "DV207", change = "Bridge durability: every bridge (short or long, every level) has 46546 hit points instead of Classic's 83333, so the Mobile Missile launcher brings one down with the base 6 missiles (Classic: 10-11) and every other weapon in the same share fewer shots (counted: Tough squad 54 -> 32 rockets, light tank 43-44 -> 25-26 shells, heavy tank 36 -> 20 shots, howitzer 22-23 -> 13 shells)",
                 zod = "Base bridges have 83333 HP and withstand about ten missiles.",
                 gariskomando = "Sim/ZWorld.BridgeHealth.cs: BridgeHitPoints = 83333 x (62 / 74) / (360 / 240) = 46546 (adjusted damage fraction); ZWorld.CreateObject gives it to every bridge_vert / bridge_horz as its maximum. " +
                         "Damage, blasts, the damaged look below half, the start-destroyed bridges (L17, L18), the death blasts, the auto repair time and the crane's repair unchanged; a returned bridge comes back at its full (new) health",
                 measured = measured,
-                toggle = "ZWorld.BridgeHealthDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off; off in every counted check unless the check sets it)",
+                toggle = "ZWorld.BridgeHealthDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Classic rows and probes hold it off; off in every counted check unless the check sets it)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

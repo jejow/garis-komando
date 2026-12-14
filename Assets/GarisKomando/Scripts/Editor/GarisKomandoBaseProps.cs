@@ -9,9 +9,9 @@ using UnityEngine;
 namespace GarisKomando.EditorTools
 {
     /// <summary>
-    /// Every Zod hut becomes a small, readable military
+    /// Every baseline hut becomes a small, readable military
     /// installation: solar farm / fuel dump / generator post / comms post / supply compound, per level (L02 sandbags, earth
-    /// berm, timber kerb; L17 concrete blocks, bund, concrete kerb). Tile, blocking and hut health stay Zod's.
+    /// berm, timber kerb; L17 concrete blocks, bund, concrete kerb). Tile, blocking and hut health stay baseline.
     /// Steps: 1 import settings + materials + set prefabs (Resources/GarisKomando/BaseProps2) + layout + Z_hut default model,
     /// </summary>
     public static class GarisKomandoBaseProps
@@ -207,7 +207,7 @@ namespace GarisKomando.EditorTools
                 var outer = PrefabUtility.GetOutermostPrefabInstanceRoot(hut.gameObject);
                 if (outer == hut.gameObject) PrefabUtility.UnpackPrefabInstance(outer, PrefabUnpackMode.OutermostRoot, InteractionMode.AutomatedAction);
                 for (int i = hut.childCount - 1; i >= 0; i--) Object.DestroyImmediate(hut.GetChild(i).gameObject);
-                // tile centre (the blocked Zod tile); the pad seat: its 4.5 cm top never lower than the highest ground under the
+                // tile centre (the blocked baseline tile); the pad seat: its 4.5 cm top never lower than the highest ground under the
                 // 2.8 x 2.4 m pad (no terrain poking through), its 25 cm skirt always reaching the lowest (never floating)
                 var c = new Vector3(x * 2 + 1, 0f, -(y * 2 + 1));
                 var nudge = GarisKomando.BasePropHuts.NudgeFor(lv, x, y);          // REVIEW: installation off the tile centre where level geometry cuts the frame
@@ -289,7 +289,7 @@ namespace GarisKomando.EditorTools
             foreach (var f in new[] { "Assets/GarisKomando/Resources/GarisKomando/BaseProps", "Assets/GarisKomando/Models/BaseProps", "Assets/GarisKomando/Materials/BaseProps" })
                 if (AssetDatabase.IsValidFolder(f) && AssetDatabase.DeleteAsset(f)) n++;
             AssetDatabase.SaveAssets();
-            return $"v1 kit removed ({n} folders); the v1 backup is in work/staging/base_props_v1/backup";
+            return $"Removed {n} folders from the previous kit.";
         }
 
         [MenuItem("Garis Komando/Base Props/Report")]

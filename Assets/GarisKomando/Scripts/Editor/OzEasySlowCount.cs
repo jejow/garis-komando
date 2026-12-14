@@ -43,8 +43,8 @@ namespace GarisKomando.EditorTools
         static string F(double v, string f = "0.0") => v.ToString(f, CultureInfo.InvariantCulture);
         static string Clock(double s) => s < 0 ? "-" : $"{(int)(s / 60)}:{(int)(s % 60):00}";
 
-        /// <summary>One match. kind: easy (blue Easy, red's tech +5, L17 start crews), medium (blue Zod computer, red's tech +2), hard (blue Zod
-        /// computer, the forts' door missile cannons), cpu (computer vs computer, both Zod). on = ZWorld.EasyCpuSlowerOn.</summary>
+        /// <summary>One match. kind: easy (blue Easy, red's tech +5, L17 start crews), medium (blue baseline computer, red's tech +2), hard (blue baseline
+        /// computer, the forts' door missile cannons), cpu (computer vs computer, both the baseline). on = ZWorld.EasyCpuSlowerOn.</summary>
         public static Run Match(string settings, string map, string level, int seed, string kind, bool on, double seconds)
         {
             var R = new Run { level = level, seed = seed, kind = kind, on = on };

@@ -15,9 +15,9 @@ namespace GarisKomando
     /// the open level it reports the offset from the intended socket, sinking / floating against the surface under it (ray
     /// (edit mode: the scene as built) or socket_audit_&lt;level&gt;_play.md (Play: the live views, after UnitView / TowerMounts).
     ///   fort tower pads   4 per fort (Z_fort pad data in TowerMounts): measured pad top + flatness, occupant
-    ///   tower cannons     cannons on Zod's fort turret spots: pad centre + mount height, exact (5 cm),
+    ///   tower cannons     cannons on the baseline fort turret spots: pad centre + mount height, exact (5 cm),
     ///                     rest heading = the tower's outward diagonal (1 deg) (howitzer_towers_v1)
-    ///   ground cannons    Zod tile centre (2x2 tiles), base on the lowest ground under the footprint
+    ///   ground cannons    baseline tile centre (2x2 tiles), base on the lowest ground under the footprint
     ///   flags             map flags on their tile centre; fort flags (Play: OZ_Flags/FortFlag_*) on the fort roof
     ///   lamps             Environment DEC_*lamp* props (+ the NightLights posts in Play): pole base on the ground
     ///   sandbags          Environment/Sandbags walls: base on the ground, no overlap with gameplay objects
@@ -163,7 +163,7 @@ namespace GarisKomando
                             if (hi - lo > 0.08f || miss > 0) Flag(row, "WARN", "pad not flat within 0.8 x its radius");
                         }
                         else Flag(row, "FAIL", "no fort mesh under the pad centre");
-                        var occ = cannons.FirstOrDefault(c => c.x >= 0 && TowerMounts.IsTurretTile(Tile(f).x, Tile(f).y, c.x, c.y) && TowerMounts.PadForSpot(f.t, (c.x - Tile(f).x) * 16, (c.y - Tile(f).y) * 16) == i);   // crews_v2: the Zod spot decides (as TowerMounts.Resolve)
+                        var occ = cannons.FirstOrDefault(c => c.x >= 0 && TowerMounts.IsTurretTile(Tile(f).x, Tile(f).y, c.x, c.y) && TowerMounts.PadForSpot(f.t, (c.x - Tile(f).x) * 16, (c.y - Tile(f).y) * 16) == i);   // crews_v2: the baseline spot decides (as TowerMounts.Resolve)
                         row.note = (occ != null ? "occupied by " + occ.name : "free") + (row.note.Length > 0 ? "; " + row.note : "");
                         rows.Add(row);
                         if (occ == null) continue;
@@ -218,7 +218,7 @@ namespace GarisKomando
                     var p = fl.t.position; float g = Ground(p.x, p.z); float dxz = new Vector2(p.x - want.x, p.z - want.z).magnitude;
                     float baseY = fl.hasB ? fl.b.min.y : p.y;
                     r.dxz = F(dxz); r.dy = F(baseY - g); r.surf = $"ground {g:F2}, pole base {baseY:F2}";
-                    if (dxz > 1.0f) Flag(r, "WARN", "outside its Zod tile");
+                    if (dxz > 1.0f) Flag(r, "WARN", "outside its assigned map tile");
                     if (baseY - g > 0.05f) Flag(r, "FAIL", "pole floating");
                     if (baseY - g < -0.4f) Flag(r, "WARN", "pole sunk > 0.4 m");
                     rows.Add(r);

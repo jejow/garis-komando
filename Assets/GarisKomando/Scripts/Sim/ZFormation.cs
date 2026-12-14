@@ -4,8 +4,8 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     ///
-    /// Zod has no follow offsets: CloneMinionWayPoints  hands every minion the leader's identical waypoints, each
-    /// minion path-finds to the same point and the squad walks one behind the other (stacked in Zod, single file with the
+    /// the baseline has no follow offsets: CloneMinionWayPoints  hands every minion the leader's identical waypoints, each
+    /// minion path-finds to the same point and the squad walks one behind the other (stacked in the baseline, single file with the
     /// GarisKomando spacing); only ScuffleUnits spreads it when idle. So the V is a GarisKomando change, done in the sim, deterministically:
     ///  - while the squad leader walks a MOVE (player, bot, attack-move or rally order; the minion holds the same cloned
     ///    waypoint), each minion steers straight at its slot behind the leader instead of walking its own copy of the path:
@@ -18,14 +18,14 @@ namespace GarisKomando.Sim
     ///    box swept along it, ZReach), outside bridge / lane keep-clear areas and clear of units outside the squad (the V never
     ///    steps into a vehicle's or another squad's way): else the V squeezes (half width, then single
     ///    file straight behind the leader), and where even that fails (a bridge deck and its approach, a 1-tile gap, a wall
-    ///    between) the minion walks its own Zod path again (single file over the bridge) and re-opens the V after it;
+    ///    between) the minion walks its own the baseline path again (single file over the bridge) and re-opens the V after it;
     ///  - a minion in the V walks at its leader's pace (a leader on a road, a minion on the verge beside it) and, behind its slot,
-    ///    hurries at up to CatchUp (1.5, below Zod's running 1.8) x that pace until it is back in the V (a turn, the V re-forming
+    ///    hurries at up to CatchUp (1.5, below the baseline's running 1.8) x that pace until it is back in the V (a turn, the V re-forming
     ///    after a bridge); the leader's speed is never changed;
     ///    the movement gate, pushes and spacing of the pathing layer apply unchanged; the stuck guard, crowd arrival and the
     ///    watchdog see the order's own goal as the rest of the minion's path (progress = the squad advancing), and a minion
     ///    more than MaxLag px behind its slot leaves the formation and walks its own path.
-    /// The leader is never touched: its path, speed and arrival are Zod's; the minions stop with it (Zod clears their orders
+    /// The leader is never touched: its path, speed and arrival are the baseline's; the minions stop with it (the baseline clears their orders
     /// when the leader's MOVE ends) and stand in the V. Toggle ZWorld.FormationDeviation (static; PlayerPrefs oz_vformation_sim,
     /// off in 'Classic mode').
     /// </summary>
@@ -42,7 +42,7 @@ namespace GarisKomando.Sim
         public const int MaxLag = 48;
         /// <summary>A minion in the V walks at its leader's pace (the leader may be on a road while the minion walks the verge beside
         /// it); more than CatchUpFrom px behind its slot it hurries at up to CatchUp x that pace (1 + (lag - 4) / CatchUpRamp, capped;
-        /// Zod's own running is 1.8x, run_unit_speed).</summary>
+        /// the baseline's own running is 1.8x, run_unit_speed).</summary>
         public const double CatchUp = 1.5, CatchUpFrom = 4, CatchUpRamp = 32;
         /// <summary>After leaving the formation a minion walks its own path for at least this long (s): no on / off flicker.</summary>
         public const double ReenterDelay = 1.0;
@@ -75,7 +75,7 @@ namespace GarisKomando.Sim
             if (World.Pathing != null && World.Pathing.CommitOn && World.Pathing.CommitFollow)
             {                                                                                // pathing v3 DV44: V / single file on the leader's trail (ZCommit.Follow.cs)
                 if (World.Pathing.FollowOn(this)) return FollowStep(dt);                     // (outside the bridge / bottleneck zones, ZPathV3.cs)
-                if (FollowHandover()) return true;                                           // in a zone: its own Zod path, then the live DV24 step below
+                if (FollowHandover()) return true;                                           // in a zone: its own the baseline path, then the live DV24 step below
                 if (PC.softPass) { formOn = false; return false; }                           // DV47: on its way over soft debris: its own (soft) path, not the V slot
             }
             if (!IsMinion) return false;
@@ -90,7 +90,7 @@ namespace GarisKomando.Sim
             {
                 if (!formOn) return false;
                 formOn = false; FormExits++; formRetry = World.Time + ZFormation.ReenterDelay;
-                StopMove(); PathReissue();                                                   // its own Zod path from here, next tick
+                StopMove(); PathReissue();                                                   // its own the baseline path from here, next tick
                 return true;
             }
             formOn = true; FormTicks++;
@@ -144,7 +144,7 @@ namespace GarisKomando.Sim
             sx = sy = 0; squeeze = 1;
             var l = m.Leader;
             if (!l.FormationHeading(out double hx, out double hy)) return false;
-            if (KeepClearAt(m.CenterX, m.CenterY) != null || KeepClearAt(l.CenterX, l.CenterY) != null) return false;   // bridge / lane areas: single file on Zod's path
+            if (KeepClearAt(m.CenterX, m.CenterY) != null || KeepClearAt(l.CenterX, l.CenterY) != null) return false;   // bridge / lane areas: single file on the baseline's path
             int idx = l.Minions.IndexOf(m) + 1;
             if (idx <= 0) return false;
             bool nr = NoRocks(m); int c = Reach.UnitComp(m, nr);
@@ -194,7 +194,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>GarisKomando deviation DV24 (squad V formation, ZFormation). OFF = Zod (minions walk the leader's path, single file).
+        /// <summary>GarisKomando deviation DV24 (squad V formation, ZFormation). OFF = the baseline (minions walk the leader's path, single file).
         /// Static like DuelDeviation; ZGame sets it at every start (PlayerPrefs oz_vformation_sim, off in 'Classic mode').</summary>
         public static bool FormationDeviation = true;
     }

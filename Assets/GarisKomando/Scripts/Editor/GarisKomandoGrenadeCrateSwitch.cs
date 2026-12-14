@@ -23,7 +23,7 @@ namespace GarisKomando.EditorTools
             Prefab = "Assets/GarisKomando/Prefabs/Z_grenades.prefab";
         static readonly string[] Fbx = { "GrenadeCrate.fbx", "GrenadeCrate_Pieces.fbx", "GrenadeCrate_Stack.fbx" };
         static readonly string[] SupplyFiles = { "BP2_L02_Supply.fbx", "BP2_L17_Supply.fbx", "base_props_v2_manifest.json", "base_props_v2_sets.json" };
-        static string Staging(string v) => Path.Combine(GarisKomandoPaths.RepoRoot, "work", "staging", "grenade_crate_" + v);
+        static string Staging(string v) => Path.Combine(GarisKomandoPaths.ReviewRoot, "grenade_crate_" + v);
         static string BpLive => Path.Combine(GarisKomandoPaths.RepoRoot, "projects", "blender", "export", "base_props_v2");
         static string BpKeep(string v) => Path.Combine(BpLive, "crate_" + v);
 

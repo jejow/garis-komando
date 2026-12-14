@@ -5,7 +5,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     ///  - Group spots (ZSlots) are spaced by each unit's real size: a vehicle's chassis radius (DV6 ChassisRadii, 16-22 px) + 2, a lone
-    ///    robot 8, a squad its whole V (the last row's offset + a robot) - Zod's 17 px for every vehicle put a heavy tank's spot
+    ///    robot 8, a squad its whole V (the last row's offset + a robot) - the baseline's 17 px for every vehicle put a heavy tank's spot
     ///    inside a medium's spacing, so the second one could never reach it and inched / side-stepped round it.
     ///  - Arrival tolerance: on the last leg of a MOVE within ArriveTol px (robots 24, vehicles 32) of its spot, a unit blocked by a
     ///    team-mate that stands arrives there (the order ends); blocked by one still walking in, it waits for it - it never pushes,
@@ -25,9 +25,9 @@ namespace GarisKomando.Sim
         public const double GroupArriveMax = 64, RegroupArriveTol = 32;
         internal static double GroupArriveTol(ZObject o) => Math.Min(GroupArriveMax, (o.IsRobot ? ArriveTolRobot : ArriveTolVehicle) + CommitSlotRadius(o));
         internal bool SettleOn => CommitOn && CommitSettle;
-        /// <summary>ZObject.ProcessServer (DV44): a new waypoint keeps the unit's sub-pixel carry. Zod clears it (clear_and_kill), which moves
+        /// <summary>ZObject.ProcessServer (DV44): a new waypoint keeps the unit's sub-pixel carry. The baseline clears it (clear_and_kill), which moves
         /// a unit up to 1 px (0.12 m) back or sideways the moment it gets a new order, an attack on a rock or a helper move - a visible snap.
-        /// Positions stay within 1 px of Zod's; speeds, paths and ranges are unchanged.</summary>
+        /// Positions stay within 1 px of the baseline's; speeds, paths and ranges are unchanged.</summary>
 
         /// <summary>EndTick: the pairs pushed this tick keep their push going next tick (hysteresis per PAIR: a unit pushed clear of one
         /// neighbour does not start pushing every other neighbour it is near - no chain of pushes through a packed group).</summary>
@@ -36,7 +36,7 @@ namespace GarisKomando.Sim
             foreach (var o in units) { o.PC.pushPartner = SettleOn && o.PS.lastPushed >= W.Time - 1e-9 ? o.PC.pushNext : -1; o.PC.pushNext = -1; }   // (only a push that really moved it goes on)
         }
 
-        /// <summary>PushApart: a pair closer than this is pushed (Zod layer: min - 0.25).</summary>
+        /// <summary>PushApart: a pair closer than this is pushed (the baseline layer: min - 0.25).</summary>
         double PushStart(ZObject a, ZObject b, double min)
         {
             if (!SettleFor(a, b)) return min - 0.25;
@@ -44,7 +44,7 @@ namespace GarisKomando.Sim
             return Walking(a) || Walking(b) ? min - WalkDeadBand : min - DeadBand;
         }
 
-        /// <summary>PushApart: the distance a push corrects to (Zod layer: the spacing itself); the pair is remembered for the hysteresis.</summary>
+        /// <summary>PushApart: the distance a push corrects to (the baseline layer: the spacing itself); the pair is remembered for the hysteresis.</summary>
         double PushTarget(ZObject a, ZObject b, double min)
         {
             if (!SettleFor(a, b)) return min;
@@ -71,7 +71,7 @@ namespace GarisKomando.Sim
         bool NoCarry(ZObject c) => SettleFor(c) && c.Waypoints.Count == 0;
 
         /// <summary>WayBlocked (helper moves): the spacing a planned way keeps to standing units - the gate's own (MinSpacing + 1, the
-        /// squad spacing between mates), so a unit is never sent where the gate then holds it (Zod layer: MinSpacing).</summary>
+        /// squad spacing between mates), so a unit is never sent where the gate then holds it (the baseline layer: MinSpacing).</summary>
         int WaySpacing(ZObject u, ZObject o) => SettleFor(u, o) ? GateSpacing(u, o) : MinSpacing(u, o);
 
         /// <summary>DV22 idle ease: start only this deep into the margin, then run until out.</summary>
@@ -95,14 +95,14 @@ namespace GarisKomando.Sim
             if (GroupSettled(root, b) && !InLaneZone(b) && !(SameSquad(root, b) && root.Waypoints.Count > 0 && root.Waypoints[0].refId == RefRegroup))
                 return double.MaxValue;                                                     // an arrived unit of the walker's own group order: gone round, never nudged (its own squad's regroup may)
             double cap = Math.Max(b.RealMoveSpeed, 1e-6) * lastDt * (SlowGround(b) ? 1.0 : ZFormation.CatchUp);
-            return m > cap ? double.MaxValue : m;                                           // it steps aside at its own Zod pace at most (water: never faster), else the walker waits / goes round
+            return m > cap ? double.MaxValue : m;                                           // it steps aside at its own the baseline pace at most (water: never faster), else the walker waits / goes round
         }
 
         /// <summary>Gate side-step hysteresis: once a unit side-stepped to one side it does not side-step to the other for SideCommit s
-        /// (Zod layer: the side is only preferred for 1 s, the other side is still tried and units weave left-right).</summary>
+        /// (the baseline layer: the side is only preferred for 1 s, the other side is still tried and units weave left-right).</summary>
         internal bool SideCommitted(ZObject a, ZPathState s, double deg) => (SettleFor(a) || ZoneVehicleCommit(a)) && W.Time < s.sideUntil && Math.Sign(deg) != s.sideSign;
 
-        /// <summary>Version 1.1 fix (no rule of the base game: Zod has no unit spacing). The live rules (zones: river banks,
+        /// <summary>Version 1.1 fix (no rule of the base game: the baseline has no unit spacing). The live rules (zones: river banks,
         /// bridges, bottlenecks, and every group order that ends at one) only PREFER the last side for 1 s and still try the other
         /// one. A vehicle held between another unit's spacing and a shore (water is a wall for vehicles: the box test refuses the
         /// step) then took a sideways step to the right, the next tick one to the left, and so on: it shook in place, up to 100
@@ -164,7 +164,7 @@ namespace GarisKomando.Sim
         /// <summary>Within the squad's regroup reach of its leader.</summary>
         /// <summary>Review round 3 (island E->W: a minion on its own path stopped in the group's footprint 12 tiles short of its leader, who
         /// walked on; its regroups then failed against the standing group): a minion whose leader still walks his MOVE does not stop with
-        /// the group - it stops with its squad (Zod: minions stop when their leader stops).</summary>
+        /// the group - it stops with its squad (the baseline: minions stop when their leader stops).</summary>
         /// <summary>A minion on its way back to its leader (a regroup, or its own path while he walks on) that an arrived unit of the group has
         /// held for FootprintHoldTicks may nudge it like any unit (the live rules): the arrived-group protection must not wall a squad member
         /// off from its squad (it gave up there and its regroups were dropped for ever).</summary>
@@ -204,7 +204,7 @@ namespace GarisKomando.Sim
 
         /// <summary>Review round 3 (the DV22 fort walk, the stress rows): the live layer resolves an unreachable goal whose nearest reachable
         /// point lies in a lane / gap / bridge area to a point outside it (up to 3 tiles farther) so that a unit never PARKS there. A waypoint
-        /// that is not the order's last one is only passed through: it resolves to the plain nearest reachable point (Zod's own end of the
+        /// that is not the order's last one is only passed through: it resolves to the plain nearest reachable point (the baseline's own end of the
         /// path), else a chain of waypoints along a lane (a perimeter walk, a queued route) sends the unit out of the lane and back for every
         /// one of them. The last waypoint (where the unit parks) keeps the live rule.</summary>
         internal bool NearestReachableFor(ZObject o, int x, int y, bool robot, bool nr, int c, out int rx, out int ry)
@@ -366,7 +366,7 @@ namespace GarisKomando.Sim
             GroupFootprint(group, px, py);
         }
         /// <summary>A spot in a building's door: closer than DoorClear px to the way a new unit leaves it (its creation point -> the
-        /// exit point it force-moves to, Zod's GetBuildingCreationPoint / GetBuildingCreationMovePoint). A group parked there blocked
+        /// exit point it force-moves to, the baseline's GetBuildingCreationPoint / GetBuildingCreationMovePoint). A group parked there blocked
         /// the building's output (the new unit pressed into it every second); its spots go elsewhere, the door only as a last resort.</summary>
         bool InBuildingDoor(int x, int y) { DoorWays(); return InDoorWay(x, y); }
         /// <summary>The door way (creation point, exit point) of every standing building that has one, in object order: read once for
@@ -469,7 +469,7 @@ namespace GarisKomando.Sim
             var wp = a.Waypoints[0];
             bool regroup = wp.refId == RefRegroup && SameSquad(a, b);                      // a minion walking to its V slot next to its mates
             if (!regroup && (wp.refId == RefStepAside || wp.refId == RefBackOff || wp.refId == RefBay || wp.refId == RefRegroup)) return false;
-            if (wp.refId >= 0) return false;                                            // onto a flag / object: must really get there (Zod touch)
+            if (wp.refId >= 0) return false;                                            // onto a flag / object: must really get there (the baseline touch)
             if (a.InFormation) return false;                                            // walking with its squad: its goal is the leader's
             double rem = a.PathRemaining(), tol = a.IsRobot ? ArriveTolRobot : ArriveTolVehicle;
             if (!regroup && wp.refId == -1 && GroupMateStands(a, b) && InGroupFootprint(a) && !InNarrowArea(a) && !LeaderWalksOn(a)

@@ -23,8 +23,7 @@ namespace GarisKomando
             get
             {
                 string p = Application.dataPath.Replace('\\', '/');
-                int i = p.IndexOf("/projects/", StringComparison.Ordinal);
-                return (i > 0 ? p.Substring(0, i) : p) + "/work/staging/v1_2_20261022/k75b_blue_cutscenes/proof/redo";
+                return System.IO.Path.GetFullPath(System.IO.Path.Combine(p, "../Captures/Review/v1_2_20261022/k75b_blue_cutscenes/proof/redo"));
             }
         }
         static OzBlueLab Ensure()

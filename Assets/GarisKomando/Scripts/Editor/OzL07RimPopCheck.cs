@@ -31,7 +31,7 @@ namespace GarisKomando.EditorTools
         const float Inset = 0.25f;                                              // m a piece must reach into the picture before it counts: the edge of the view is the engine's to decide
         const int ShotSamples = 31, SettleFrames = 30, MeasureFrames = 120, Samples = 4, SumDiff = 70;
         public static string Report = "not run";
-        static string Dir => Path.Combine(GarisKomandoPaths.RepoRoot, "work", "staging", "v1_3", "open_fixes_31oct", "l07_volcano_pop", "proof");
+        static string Dir => Path.Combine(GarisKomandoPaths.ReviewRoot, "v1_3", "open_fixes_31oct", "l07_volcano_pop", "proof");
         static readonly string[] Presets = { "HIGH", "MEDIUM", "LOW" }, Border = { "north", "south", "east", "west" };
         static readonly float[] Coarse = { 35f, 50f, 70f, 90f, 110f, 130f, 150f, 170f, 185f, 200f };
         static readonly Vector3[] Timed = { new Vector3(35f, 10.5f, -10f), new Vector3(70f, 21f, -28.6f), new Vector3(200f, 78f, -88f) };   // height, focus x, focus z: the view with the most rim triangles at that zoom

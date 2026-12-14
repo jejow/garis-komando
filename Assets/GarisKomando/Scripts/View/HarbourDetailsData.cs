@@ -67,7 +67,7 @@ namespace GarisKomando
         public static readonly Vector3[] WreckAngles = { new Vector3(280f, -6f, 11f), new Vector3(96f, 12f, 6f), new Vector3(94f, 8f, -6f), new Vector3(182f, -7f, 5f), new Vector3(268f, 9f, 7f) };
         public static readonly string[] WreckModels = { "B", "C", "A", "C", "B" };
         public static readonly string[] WreckIds = { "W2", "W3", "HW1", "HW2", "HW3" };
-        /// <summary>Top-left Zod tile of the sim wreck (ZWrecksData.Tiles; its LocX / LocY = tile x 16), (-1, -1) = view only.</summary>
+        /// <summary>Top-left baseline tile of the sim wreck (ZWrecksData.Tiles; its LocX / LocY = tile x 16), (-1, -1) = view only.</summary>
         public static readonly Vector2Int[] WreckSimTile = { new Vector2Int(-1, -1), new Vector2Int(-1, -1), new Vector2Int(14, 93), new Vector2Int(93, 90), new Vector2Int(12, 116) };
     }
 }

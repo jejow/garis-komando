@@ -5,10 +5,10 @@ namespace GarisKomando.Sim
     /// The Sim does not know the difficulty. View/ZGame.cs (ApplyTechBonus: at the level start and on a live change of the difficulty) names
     /// the side that builds faster through <see cref="SetCpuBuildFaster(bool, Team, bool, bool)"/>: on MAYHEM, in a match of a human against
     /// the computer, the computer's side (blue, or red when the human plays blue); never the human's side, never in a computer-only match.
-    /// EASY, MEDIUM, HARD, the headless checks, the parity report and the gate battles name no side: every build time is Zod's, bit for bit.
-    /// The rule: ZObject.BuildTimeModified (Zod's T = base x (1 - 0.5 z) x (1 + 1.25 (1 - hp/max))) x
+    /// EASY, MEDIUM, HARD, the headless checks, the parity report and the gate battles name no side: every build time is the baseline's, bit for bit.
+    /// The rule: ZObject.BuildTimeModified (the baseline's T = base x (1 - 0.5 z) x (1 + 1.25 (1 - hp/max))) x
     /// <see cref="CpuBuildFasterScale"/> for a building of that side, so every recalculation (a hit, a flag change) keeps it and it always
-    /// counts from the item's ORIGINAL start time, as Zod's. The item is done on the first 100 Hz tick at or after BInit + that time
+    /// counts from the item's ORIGINAL start time, as the baseline's. The item is done on the first 100 Hz tick at or after BInit + that time
     /// (ProcessBuilding's own compare, the same for both sides: the game's rounding of a build time to ticks). Turning a side on or off
     /// recalculates the items its buildings are building at once; a building that changes hands between a faster and a plain side takes
     /// its new owner's time for its running item at once (ZWorld.Rules.cs SetOwnerZod). Deterministic: double maths, no random draw.
@@ -18,7 +18,7 @@ namespace GarisKomando.Sim
     {
         /// <summary>DV175: the factor on the build time of every item of the faster side (90 % of the player's time for the same item).</summary>
         public const double CpuBuildFasterScale = 0.9;
-        readonly bool[] cpuBuildFaster = new bool[3];                                         // Neutral, Red, Blue; all false = Zod
+        readonly bool[] cpuBuildFaster = new bool[3];                                         // Neutral, Red, Blue; all false = the baseline
         /// <summary>DV175: buildings recalculated because the faster side changed (SetCpuBuildFaster, a building changing hands). Checks.</summary>
         public int CpuBuildFasterRecalcs { get; private set; }
 

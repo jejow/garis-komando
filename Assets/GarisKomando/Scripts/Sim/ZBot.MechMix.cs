@@ -5,7 +5,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// GarisKomando deviation DV148 "the computer builds mechs AND medium tanks" (1.2 owner item 180). DV145 (Sim/ZMTank.cs, ZBot.MTankPick) let
-    /// the computer build the medium tank where Zod's pick is the mech, choosing whichever of the two its team had FEWER of on the field,
+    /// the computer build the medium tank where the baseline's pick is the mech, choosing whichever of the two its team had FEWER of on the field,
     /// the mech when even. That rule gave long runs of one type: every producer decided from the same snapshot (none counted the builds
     /// already under way), the start and captured mechs counted, and losses reset it, so a computer whose vehicles die soon after they come
     /// out (against a player) is at "even" (0 / 0) at nearly every decision and builds the mech each time; headless matches showed runs of
@@ -79,7 +79,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV148 the computer's mech / medium tank mix (Sim/ZBot.MechMix.cs). View/ZGame.cs sets it at every start (off in 'Zod
+        /// <summary>DV148 the computer's mech / medium tank mix (Sim/ZBot.MechMix.cs). View/ZGame.cs sets it at every start (off in 'the baseline
         /// exact'); headless default off (DV145's own rule).</summary>
         public static bool MechMixDeviation = false;
 
@@ -90,7 +90,7 @@ namespace GarisKomando.Sim
             foreach (var bot in Bots) if (bot.Team == b.Owner) bot.NoteMechTierBuilt(type);
         }
 
-        /// <summary>The parity's Zod rows and the counted checks: DV145's own rule while this lives (a Play session leaves the switch on).</summary>
+        /// <summary>The parity's the baseline rows and the counted checks: DV145's own rule while this lives (a Play session leaves the switch on).</summary>
         public static IDisposable MechMixOff() => new MechMixHold();
         sealed class MechMixHold : IDisposable
         {

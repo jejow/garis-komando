@@ -9,7 +9,7 @@ namespace GarisKomando.EditorTools
     /// the UI SCALE steps) and its last report. The report and the frames go to kit ue_exit_placement's proof/play folder.</summary>
     public static class OzV15UeDriverTabMenu
     {
-        static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/kits/ue_exit_placement/proof/play"));
+        static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_5/kits/ue_exit_placement/proof/play"));
 
         [MenuItem("Garis Komando/V1.5/UE Exit Driver Tab: Play Check (the Unit editor open)")]
         static void Run()

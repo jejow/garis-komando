@@ -1,5 +1,5 @@
 {
- "what": "end-title lights = Unity directional lights (URP). Blender sun strength S (W/m2) lights a white Lambert surface to S/pi; URP lights it to intensity x NdotL, so Unity intensity = S / pi (calibrated in tools\\light_check.py). transform.rotation = Quaternion.LookRotation(forward, Vector3.up). Colours are linear RGB = Unity Color (sRGB hex given too). Values are for the Standard / Tonemapping None look of the previews; see README for Neutral.",
+ "what": "end-title lights = Unity directional lights (URP). Sun strength S (W/m2) lights a white Lambert surface to S/pi; URP lights it to intensity x NdotL, so Unity intensity = S / pi. transform.rotation = Quaternion.LookRotation(forward, Vector3.up). Colours are linear RGB = Unity Color (sRGB hex given too). Values are for the Standard / Tonemapping None look of the previews; see README for Neutral.",
  "lights": {
   "key": {
    "blender_sun_strength": 2.85,

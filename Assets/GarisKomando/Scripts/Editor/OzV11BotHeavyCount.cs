@@ -9,8 +9,8 @@ namespace GarisKomando.EditorTools
     /// <summary>
     /// DV115 the CPU builds a mix of units (Sim/ZBot.HeavyMix.cs), counted headless (ZWorld.Create + Tick, no scene, nothing saved):
     ///  * Check: the picks of single producers of the level 17 map (their build level set for the check) unit after unit, written out
-    ///    here on their own (not by the rule's code): switch off = Zod's picks and the Lasers of DV71; vehicles before 8:00 = Zod's pick;
-    ///    from 8:00 the first of every 3 vehicles a heavy tank or a missile launcher in turn (only the one it can make; neither = Zod's
+    ///    here on their own (not by the rule's code): switch off = baseline picks and the Lasers of DV71; vehicles before 8:00 = baseline pick;
+    ///    from 8:00 the first of every 3 vehicles a heavy tank or a missile launcher in turn (only the one it can make; neither = baseline
     ///    pick), a vehicle in the making at 8:00 finished first; the fort's Lasers keep their places; robots: every 2nd squad Tough,
     ///    Psycho, Sniper in turn, the Lasers keep their places; and one
     ///    whole computer match on level 16 with the switch on: the buildings' two counters equal the units they turned out, and no heavy
@@ -25,8 +25,8 @@ namespace GarisKomando.EditorTools
         static readonly string[] VehicleOrder = { "jeep", "light", "medium", "heavy", "missile_launcher", "apc", "crane" };
         static readonly string[] RobotOrder = { "grunt", "psycho", "sniper", "tough", "pyro", "laser", ZElectro.Type };
 
-        /// <summary>Zod's own pick, written out here.</summary>
-        static string Zod(ZObject b)
+        /// <summary>baseline own pick, written out here.</summary>
+        static string BaseRobotPick(ZObject b)
         {
             foreach (var p in new[] { "medium", "light", "jeep", "pyro", "tough", "sniper", "tough", "psycho" })
                 if (ZBuildLists.InList(b.Type, b.BuildLevel, p)) return p;
@@ -34,7 +34,7 @@ namespace GarisKomando.EditorTools
         }
 
         /// <summary>The production round's chain of picks (ZBot.ChooseBuildOrders without the Electrobot claim).</summary>
-        static string Pick(ZBot bot, ZObject b) => bot.RobotMixPick(b, bot.HeavyPick(b, bot.LaserPick(b, Zod(b))));
+        static string Pick(ZBot bot, ZObject b) => bot.RobotMixPick(b, bot.HeavyPick(b, bot.LaserPick(b, BaseRobotPick(b))));
 
         /// <summary>A producer turns out <paramref name="n"/> units at game time <paramref name="time"/>: the pick of each; after each
         /// one its counters move as a built unit moves them (written out here: every unit but the Electrobot for DV71, robot squads
@@ -71,13 +71,13 @@ namespace GarisKomando.EditorTools
                 var vf = w.Objects.First(o => o.Type == "vehicle_factory");
                 var fort = w.Objects.First(o => o.IsFort && o.Owner == Team.Blue);
                 const string M = "medium", H = "heavy", L = "missile_launcher";
-                // 1 switch off: Zod's picks and DV71's Lasers
+                // 1 switch off: baseline picks and DV71's Lasers
                 ZWorld.BotHeavyDeviation = false;
                 {
                     string r = Turn(w, bot, rf, 4, 600, 6), v = Turn(w, bot, vf, 5, 600, 9);
                     bool ok = r == "pyro laser pyro pyro laser pyro" && v == Rep(M, 9);
                     sb.AppendLine($"  switch off, from 8:00: level 5 robot factory {r}; level 6 vehicle factory {v}");
-                    sb.AppendLine(OzV11Kit.Verdict(ok, "switch off: Zod's picks and the Lasers of DV71, nothing else"));
+                    sb.AppendLine(OzV11Kit.Verdict(ok, "switch off: Classic's picks and the Lasers of DV71, nothing else"));
                 }
                 ZWorld.BotHeavyDeviation = true;
                 // 2 vehicles
@@ -85,9 +85,9 @@ namespace GarisKomando.EditorTools
                     string early = Turn(w, bot, vf, 5, 479, 9), six = Turn(w, bot, vf, 5, 480, 9), five = Turn(w, bot, vf, 4, 600, 9), two = Turn(w, bot, vf, 1, 600, 6);
                     sb.AppendLine($"  vehicle factory before 8:00 (level 6): {early}");
                     sb.AppendLine($"  vehicle factory from 8:00: level 6 {six}; level 5 {five}; level 2 {two}");
-                    sb.AppendLine(OzV11Kit.Verdict(early == Rep(M, 9), "vehicles before 8:00: Zod's pick only"));
+                    sb.AppendLine(OzV11Kit.Verdict(early == Rep(M, 9), "vehicles before 8:00: Classic's pick only"));
                     bool ok = six == $"{H} {M} {M} {L} {M} {M} {H} {M} {M}" && five == $"{H} {M} {M} {H} {M} {M} {H} {M} {M}" && two == Rep("light", 6);
-                    sb.AppendLine(OzV11Kit.Verdict(ok, "vehicles from 8:00: the first of every 3 a heavy tank or a missile launcher in turn, heavy first; only heavy tanks where it cannot make the launcher; Zod's pick where it can make neither"));
+                    sb.AppendLine(OzV11Kit.Verdict(ok, "vehicles from 8:00: the first of every 3 a heavy tank or a missile launcher in turn, heavy first; only heavy tanks where it cannot make the launcher; Classic's pick where it can make neither"));
                     // a Medium tank in the making at 8:00 is finished first (never thrown away), the next one started is the heavy tank
                     vf.Level = 5; vf.BotLateVehicles = 0; w.Time = 480.5;
                     vf.Building = true; vf.CurUnit = M; vf.BInit = 470; string keep = Pick(bot, vf);
@@ -232,7 +232,7 @@ namespace GarisKomando.EditorTools
                               $"robot types seen with the switch on: {string.Join(", ", RobotOrder.Where(seenOn.Contains))}");
             }
             sb.AppendLine(OzV11Kit.Verdict(early, "no heavy tank or missile launcher before 8:00 in any match"));
-            sb.AppendLine(OzV11Kit.Verdict(offClean, "switch off: no heavy tank or missile launcher at all (Zod's picks)"));
+            sb.AppendLine(OzV11Kit.Verdict(offClean, "switch off: no heavy tank or missile launcher at all (Classic's picks)"));
             sb.AppendLine(OzV11Kit.Verdict(counters, "the buildings' counters equal the units they turned out, every match"));
             sb.AppendLine(OzV11Kit.Verdict(pyroHalf, "switch on: no producer made more than half of its robot squads (Lasers aside, one squad of room) as Pyros"));
             return sb.ToString();

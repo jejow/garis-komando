@@ -18,8 +18,8 @@ namespace GarisKomando.EditorTools
         const string Prefab = "Assets/GarisKomando/Prefabs/Z_grenades.prefab", ModelDir = "Assets/GarisKomando/Models/Props/GrenadeCrate",
             TexPath = "Assets/GarisKomando/Textures/Props/crate_atlas.png", MatPath = "Assets/GarisKomando/Materials/Props/M_GrenadeCrate.mat",
             SfxDir = "Assets/GarisKomando/Resources/GarisKomando/Audio/Sfx";
-        static string Staging => Path.Combine(GarisKomandoPaths.RepoRoot, "work", "staging", "grenade_crate_v1");
-        static string ClipsStaging => Path.Combine(GarisKomandoPaths.RepoRoot, "work", "staging", "robot_clips_v1", "export");
+        static string Staging => Path.Combine(GarisKomandoPaths.ReviewRoot, "grenade_crate_v1");
+        static string ClipsStaging => Path.Combine(GarisKomandoPaths.ReviewRoot, "robot_clips_v1", "export");
 
         static bool CopyIfChanged(string src, string dst)
         {

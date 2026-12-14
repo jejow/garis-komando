@@ -37,7 +37,7 @@ namespace GarisKomando.EditorTools
             ("Pyro squad (4), Ctrl", "pyro", -1, true, false),
             ("Light tank", "light", 1, false, false),
             ("Medium tank", ZMTank.Type, 1, false, false),
-            ("Mech (Zod 'medium')", "medium", 1, false, false),
+            ("Mech (Classic 'medium')", "medium", 1, false, false),
             ("Heavy tank", "heavy", 1, false, false),
             ("MLRS (Mobile Missile)", "missile_launcher", 1, false, false),
             ("Gun", "gun", 1, false, false),
@@ -200,8 +200,8 @@ namespace GarisKomando.EditorTools
                 foreach (var lv in quick ? new[] { "L02" } : new[] { "L02", "L16", "L17", "L18" })
                 {
                     var off = MapBridges(settings, map(lv), false); var on = MapBridges(settings, map(lv), true);
-                    Line(sb, ref fails, off.n > 0 && off.hps == ZWorld.ZodBridgeHitPoints.ToString() && on.n == off.n && on.hps == ZWorld.BridgeHitPoints.ToString() && on.down == off.down,
-                        $"{lv}: {off.n} bridges; hit points off {off.hps} (Zod's), on {on.hps}; destroyed at the start off {off.down}, on {on.down} (unchanged)");
+                    Line(sb, ref fails, off.n > 0 && off.hps == ZWorld.BaseBridgeHitPoints.ToString() && on.n == off.n && on.hps == ZWorld.BridgeHitPoints.ToString() && on.down == off.down,
+                        $"{lv}: {off.n} bridges; hit points off {off.hps} (Classic's), on {on.hps}; destroyed at the start off {off.down}, on {on.down} (unchanged)");
                 }
                 var picks = quick ? new[] { Bridges[0] } : new[] { Bridges[0], Bridges[4], Bridges[5] };
                 foreach (var br in picks)
@@ -223,7 +223,7 @@ namespace GarisKomando.EditorTools
                 {
                     var mj = Prepared(map("L02"));
                     var p0 = Repair(settings, mj, 26, 44, false); var p1 = Repair(settings, mj, 26, 44, true);
-                    Line(sb, ref fails, p0.back > 0 && Math.Abs(p0.back - p1.back) < 1e-6 && p1.hp == p1.max && p1.max == ZWorld.BridgeHitPoints && p0.hp == ZWorld.ZodBridgeHitPoints,
+                    Line(sb, ref fails, p0.back > 0 && Math.Abs(p0.back - p1.back) < 1e-6 && p1.hp == p1.max && p1.max == ZWorld.BridgeHitPoints && p0.hp == ZWorld.BaseBridgeHitPoints,
                         $"repair rule unchanged: a bridge destroyed in play comes back by itself after {Sec(p0.back)} s off / {Sec(p1.back)} s on, at full health ({p0.hp} / {p1.hp} of {p1.max})");
                 }
             }

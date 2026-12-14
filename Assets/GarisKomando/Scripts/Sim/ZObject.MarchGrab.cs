@@ -6,7 +6,7 @@ namespace GarisKomando.Sim
     /// <summary>
     /// GarisKomando deviation DV203 "march grabs" (1.5, kit march_grab_r3; human teams, like DV84). While a robot squad walks the player's plain
     /// move (the attack-move, not a retreat), its leader looks every half second (DV84's beat, ZObject.GrabCertain.cs GrabOnTheWay):
-    /// <para>(1) a flag that is not its team's within Zod's own auto_grab_flag_distance (220 px) of ANY member of the squad, or (2) an EMPTY gun
+    /// <para>(1) a flag that is not its team's within the baseline's own auto_grab_flag_distance (220 px) of ANY member of the squad, or (2) an EMPTY gun
     /// within <see cref="ZWorld.MarchGrabGunPx"/> px of any member. The ONE member nearest such a target (squared whole-pixel distance; ties:
     /// the lower target id, then the lower robot id) that can go (moves, not stunned or holding, sees it, can reach it, nobody closer and idle
     /// takes it, not on a bridge or its approach; a gun: not on a bridge approach, may auto-enter) leaves the squad with DV98's own split
@@ -56,7 +56,7 @@ namespace GarisKomando.Sim
             return Map != null && tx >= 0 && ty >= 0 && tx < Map.width && ty < Map.height && Map.classes[ty * Map.width + tx] == (int)ZClass.Road;
         }
 
-        /// <summary>Turns DV203 off until disposed, then puts back what was there (the parity report's Zod rows and probes).</summary>
+        /// <summary>Turns DV203 off until disposed, then puts back what was there (the parity report's the baseline rows and probes).</summary>
         public sealed class MarchGrabHold : IDisposable
         {
             readonly bool was;

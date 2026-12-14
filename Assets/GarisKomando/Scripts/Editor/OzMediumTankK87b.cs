@@ -27,7 +27,7 @@ namespace GarisKomando.EditorTools
     public static class OzMediumTankK87b
     {
         const string M = "Garis Komando/Medium Tank/";
-        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_2_20261022/v2_units/medium/proof"));
+        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_2_20261022/v2_units/medium/proof"));
         const string LightV2Path = "Assets/GarisKomando/Resources/GarisKomando/LightV2/Z_light_v2.prefab", LightV1Path = "Assets/GarisKomando/Prefabs/Z_light.prefab",
                      HeavyV2Path = "Assets/GarisKomando/Resources/GarisKomando/HeavyV2/Z_heavy_v2.prefab";
         /// <summary>The largest distance of the medium's silhouette from the middle of the light and heavy tanks' (a share of the middle).</summary>

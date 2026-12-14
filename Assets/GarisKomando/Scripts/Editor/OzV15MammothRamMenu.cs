@@ -4,8 +4,8 @@ namespace GarisKomando.EditorTools
     /// the ram drawn in a running level, sounds and frames) and its last report; the report and pictures go to the kit's proof/play.</summary>
     public static class OzV15MammothRamMenu
     {
-        public static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_5/kits/mammoth_ram/proof/play"));
-        public static string CountFile => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_5/kits/mammoth_ram/proof/count_unity.txt"));
+        public static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_5/kits/mammoth_ram/proof/play"));
+        public static string CountFile => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_5/kits/mammoth_ram/proof/count_unity.txt"));
 
         [UnityEditor.MenuItem("Garis Komando/V1.5/Mammoth Ram: Count (headless, DV182)")]
         static void Count()

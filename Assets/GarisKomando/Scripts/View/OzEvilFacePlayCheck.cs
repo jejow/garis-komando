@@ -48,7 +48,7 @@ namespace GarisKomando
             var d = new DirectoryInfo(Application.dataPath);
             for (int i = 0; i < 8 && d != null; i++, d = d.Parent)
             {
-                var k = Path.Combine(d.FullName, "work", "staging", "v1_4", "kits", "evilzod_face_before_fire");
+                var k = Path.Combine(d.FullName, "Captures", "Review", "v1_4", "kits", "evilzod_face_before_fire");
                 if (Directory.Exists(k)) return Path.Combine(k, "proof", "play");
             }
             return Path.Combine(Application.persistentDataPath, "evilzod_face_play_check");

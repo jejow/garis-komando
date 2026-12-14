@@ -44,7 +44,7 @@ namespace GarisKomando
     ///    counted as a turret 0.3-0.7 m in the ground. Now the turret is read as it is drawn (the vertices its triangles use, as OzHeavyLanding
     ///    fits it; its renderers under the thrown turret, shown and active), 0.4 s and 1.2 s after its DRAWN landing (OzHeavyLanding put on it),
     ///    with the rules' blast time, the ground, terrain, crater dent and water there, and the old reading, printed beside;
-    ///  * C: a team whose only units are its tower guns loses its fort the moment the last one dies (ZWorld.CheckNoUnitsDestroyFort, Zod), so
+    ///  * C: a team whose only units are its tower guns loses its fort the moment the last one dies (ZWorld.CheckNoUnitsDestroyFort, the baseline), so
     ///    a cleared level ran one round a fort. Now such a team gets one held grunt (a keeper) first, and the line says why a fort's rounds ended;
     ///  * W4: a piece in water (the water landing rule lets it go under) or melting in lava is counted as such, not as fallen through;
     ///  * W5: the turret clang is played only on screen (UnitView.TossLanded): asked only when a turret landed on screen;
@@ -57,7 +57,7 @@ namespace GarisKomando
         public static string Folder => Path.Combine(OzRelease.Milestones("v13_item16_tower_gun_wrecks"), SceneManager.GetActiveScene().name);
         public static void Run() { Report = "running"; new GameObject("OzTowerWreckCheck").AddComponent<OzTowerWreckCheck>(); }
         public static readonly string[] Types = { "howitzer", "gun", "gatling", "missile_cannon" };
-        static readonly (int lx, int ly)[] Corners = { (16, 0), (112, 0), (16, 48), (112, 48) };   // Zod's fort turret spots (Sim/ZWorld.Rules.cs CannonNotPlacable)
+        static readonly (int lx, int ly)[] Corners = { (16, 0), (112, 0), (16, 48), (112, 48) };   // baseline fort turret spots (Sim/ZWorld.Rules.cs CannonNotPlacable)
         public static float WhiteLumShare = 0.6f, WhiteSatMax = 0.35f, WhiteShareMax = 0.02f;
         /// <summary>A wreck with fewer pixels than this in its alive render is too small on screen to count white pixels on.</summary>
         public static int MinPixels = 400;

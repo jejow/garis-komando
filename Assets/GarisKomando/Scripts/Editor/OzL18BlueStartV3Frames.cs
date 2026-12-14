@@ -36,7 +36,7 @@ namespace GarisKomando.EditorTools
         static void Begin()
         {
             if (!Application.isPlaying) { Debug.LogWarning("[OzL18BlueStartV3Frames] enter Play on the MainMenu scene first"); return; }
-            outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/owner_frames/level18/_start_set_v3_png")).Replace('\\', '/');
+            outDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_5/owner_frames/level18/_start_set_v3_png")).Replace('\\', '/');
             Directory.CreateDirectory(outDir); log = new StringBuilder();
             run = Run(); waitUntil = 0; EditorApplication.update -= Tick; EditorApplication.update += Tick;
         }

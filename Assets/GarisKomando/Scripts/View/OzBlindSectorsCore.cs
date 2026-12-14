@@ -9,12 +9,12 @@ namespace GarisKomando
     /// ground with the gun's range ring; the counted checks run it beside the rules.
     ///
     /// The rules (read here, never changed): a gun fires at a unit when the unit's centre lies within its range of the gun's centre
-    /// (Zod points_within_distance), no destroyable barrier (rock, tree, hut, map object, harbour wreck) lies on the tile line
+    /// (baseline points_within_distance), no destroyable barrier (rock, tree, hut, map object, harbour wreck) lies on the tile line
     /// between them (ZWorld.EngageBarrierBetween: every gun, the howitzer too; both directions, the end tiles included) and, for
     /// direct fire (every gun but the howitzer, with the line-of-sight rule on), no sight blocker (ZSight: cliffs, buildings,
     /// rocks, huts, tall props; a tower gun's own fort exempt) lies on that line (both directions, the end tiles excluded).
     ///
-    /// Zod's tile line (ZPathFinder.Bresenham) from the gun's centre tile over n columns (x-major: |dx| >= |dy|, slope s =
+    /// baseline tile line (ZPathFinder.Bresenham) from the gun's centre tile over n columns (x-major: |dx| >= |dy|, slope s =
     /// |dy| / |dx| &lt; 1) puts column k at row floor(s (k + 1)) going out and at row ceil(s (k - 1)) coming back; the exact
     /// diagonal is the diagonal. So a blocker k columns and m rows from the gun's tile stops every line that runs further than k
     /// columns with a slope in [m / (k + 1), (m + 1) / (k + 1)) (out) or in ((m - 1) / (k - 1), m / (k - 1)] (back; k = 1:

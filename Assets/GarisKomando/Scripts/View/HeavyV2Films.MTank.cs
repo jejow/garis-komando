@@ -21,7 +21,7 @@ namespace GarisKomando
     {
         static readonly FilmSubject MTankSubject = new FilmSubject
         {
-            Type = OzMediumTank.Type, Label = "medium tank", Prefix = "mt2", ProofDir = "work/staging/v1_2_20261022/v2_units/medium/proof", BuildMenu = "menu GarisKomando/Medium Tank/1",
+            Type = OzMediumTank.Type, Label = "medium tank", Prefix = "mt2", ProofDir = "Captures/Review/v1_2_20261022/v2_units/medium/proof", BuildMenu = "menu GarisKomando/Medium Tank/1",
             Yaw = "TankTurretYaw", Approach = "tank_Board_Approach", ShotKey = "tankshot", Tracks = new[] { "Tank_track_left", "Tank_track_right" },
             PrefabV2 = () => OzMediumTank.Models.PrefabV2, Version = () => 2, Pin = (o, v) => { },
         };

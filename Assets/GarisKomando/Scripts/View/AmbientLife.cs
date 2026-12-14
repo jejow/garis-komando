@@ -10,7 +10,7 @@ using UnityEngine.SceneManagement;
 namespace GarisKomando
 {
     /// <summary>
-    /// Pure view-side decor: no Zod object, no sim change, units never target them.
+    /// Pure view-side decor: no baseline object, no sim change, units never target them.
     ///   L02 desert: three eagles soar in slow thermal circles high over the cliffs and the open desert (glide, a few flaps now
     ///   and then, bank into the turn, a bird-shaped soft shadow on the ground) and now and then swoop down over the sand
     ///   (after a worm that is out, which dives in time); five sandworm holes on the base streaked dune tiles / open sand: a rumble
@@ -60,7 +60,7 @@ namespace GarisKomando
         [Tooltip("same behaviour every run")] public int seed = 1996;
 
         // ------------------------------------------------------------------ sound event ids (README_IMPORT.md)
-        /// <summary>Distant eagle cry. Zod plays CROW_SND for its desert birds, so the bible's crow event is used.</summary>
+        /// <summary>Distant eagle cry. baseline plays CROW_SND for its desert birds, so the bible's crow event is used.</summary>
         public const string SndEagleCry = "amb_l02_crow";
         public const string SndGullCall = "amb_l17_gulls";                    // bible event (existing)
         public const string SndWormRumble = "amb_l02_worm_rumble";            // NEW: low rumble + trickle before the worm bursts out
@@ -78,7 +78,7 @@ namespace GarisKomando
 
         // GarisKomando frame: tile (tx, ty) centre = (tx*2+1, -(ty*2+1)); y from ZGame.GroundY at run time.
         /// <summary>L02 worm holes: the base streaked dune tiles (tileset 0-4, 20-24, 40-44) and open sand, >= 6 m from roads,
-        /// water, cliffs and every Zod object, >= 6 m from the level dressing; W1 sits on the quiet east sand below the rock
+        /// water, cliffs and every baseline object, >= 6 m from the level dressing; W1 sits on the quiet east sand below the rock
         /// walls (>= 40 m from any building, 21 m from a flag), not next to the NE robot factory.</summary>
         static readonly Vector2[] L02WormSpots = { new Vector2(95f, -63f), new Vector2(115f, -103f), new Vector2(99f, -35f), new Vector2(49f, -73f), new Vector2(81f, -113f) };
         /// <summary>L02 eagle routes: thermal circles (x, z, radius) over the cliff masses and the open desert, visited in turn.</summary>
@@ -91,7 +91,7 @@ namespace GarisKomando
         static readonly float[] L02EagleAlt = { 27f, 24f, 29f };
         /// <summary>L17 quay-edge perches: (x, z, facing x, facing z) facing the water; straight quay edges with open water
         /// in front (the 9 m landing approach point over water or flat quay, never over the south bluffs), >= 2 tiles from
-        /// every Zod object, >= 1.6 m from the marina moorings.</summary>
+        /// every baseline object, >= 1.6 m from the marina moorings.</summary>
         static readonly Vector4[] L17Perches =
         {
             new Vector4(11f, -161.55f, 0f, -1f), new Vector4(41f, -161.55f, 0f, -1f), new Vector4(143f, -161.55f, 0f, -1f), new Vector4(159f, -161.55f, 0f, -1f),
@@ -495,7 +495,7 @@ namespace GarisKomando
                 float a = R(b.rng, 0f, Mathf.PI * 2f);
                 b.pos = new Vector3(b.centre.x + Mathf.Cos(a) * b.radius, b.alt, b.centre.y + Mathf.Sin(a) * b.radius);
                 b.yaw = Mathf.Atan2(-Mathf.Sin(a) * b.dir, Mathf.Cos(a) * b.dir) * Mathf.Rad2Deg;
-                b.st = BS.Soar; b.burstT = R(b.rng, 2f, 9f); b.callT = 3f + R(b.rng, 0f, 5f);    // Zod: first call 3-8 s after the reset
+                b.st = BS.Soar; b.burstT = R(b.rng, 2f, 9f); b.callT = 3f + R(b.rng, 0f, 5f);    // Baseline: first call 3-8 s after the reset
                 b.swoopT = R(b.rng, swoopEvery.x, swoopEvery.y) * 0.6f + i * 9f;
                 birds.Add(b);
             }
@@ -684,7 +684,7 @@ namespace GarisKomando
                     break;
                 case BS.Gone: b.respawn -= dt; if (b.respawn <= 0f) Respawn(b); break;
             }
-            // Zod simulation a call every 15 + rand(0-5) s, 1 in 3 of them heard; birds keep quiet at night
+            // Baseline simulation a call every 15 + rand(0-5) s, 1 in 3 of them heard; birds keep quiet at night
             if (b.Alive)
             {
                 b.callT -= dt;
@@ -772,7 +772,7 @@ namespace GarisKomando
             }
             float floor = b.groundY + b.clear;
             if (b.dragon) floor = DragonFloor(floor, b.pos);                                         // DV163: over the hull of a flying shuttle
-            float want = Mathf.Max(alt + 1.4f * Mathf.Sin(clock * 0.11f + b.id), floor);             // Zod: slow height changes
+            float want = Mathf.Max(alt + 1.4f * Mathf.Sin(clock * 0.11f + b.id), floor);             // Baseline: slow height changes
             if (b.dragon) want = DragonCeiling(want, b.pos);                                         // DV163: nor up through the hull from under it
             float climbMax = b.pos.y < floor - 1f ? 4.5f : 2.2f;                                     // below the safe height: climb hard
             float vyWant = Mathf.Clamp((want - b.pos.y) * 0.45f, -1.3f, climbMax);

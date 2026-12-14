@@ -46,7 +46,7 @@ namespace GarisKomando
         public const float FadeInSeconds = OzFowGate.FadeInSeconds, FadeOutSeconds = OzFowGate.FadeSeconds;   // 1.4 fog_gameplay_only: smootherstep in real time (View/OzFowGate.cs; 0 at once on a hard cut); fog_fade_in_ease: in 1.6 s, out 0.4 s
         /// <summary>From this strength units in covered ground are hidden, the hover and the bars skip them.</summary>
         public const float HideAt = 0.5f;
-        /// <summary>Sight: a unit's attack radius + Zod's agro distance + this pad, at least <see cref="UnitSightMinPx"/> (a grunt 184 px = 23 m);
+        /// <summary>Sight: a unit's attack radius + baseline agro distance + this pad, at least <see cref="UnitSightMinPx"/> (a grunt 184 px = 23 m);
         /// a building half its longest side + <see cref="BuildingSightPadPx"/>; a flag of ours <see cref="FlagSightPx"/>.</summary>
         public const int UnitSightPadPx = 24, UnitSightMinPx = 184, BuildingSightPadPx = 128, FlagSightPx = 128;
 
@@ -221,7 +221,7 @@ namespace GarisKomando
         }
 
         // ---------------------------------------------------------------- sight
-        /// <summary>The sight radius (Zod px) of an object of the player's side, 0 = it opens nothing.</summary>
+        /// <summary>The sight radius (baseline px) of an object of the player's side, 0 = it opens nothing.</summary>
         public static int SightPx(ZObject o, int agro)
         {
             if (o.IsUnit) return Mathf.Max(UnitSightMinPx, (o.U != null ? o.U.attack_radius : 0) + agro + UnitSightPadPx);

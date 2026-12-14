@@ -81,7 +81,7 @@ namespace GarisKomando
                 if (u.HasExplosives()) explosives = true;
             }
             Vector2 mp = m.position.ReadValue();
-            // Zod: EXIT on the single selected ejectable unit itself
+            // Baseline: EXIT on the single selected ejectable unit itself
             if (sel.Count == 1 && OzShuttleAirOffers.Exit(sel[0]) && input.ScreenRect(sel[0]).Contains(mp)) return "exit";   // apc_v1 DV15: APC = passengers aboard; K430b: never on a shuttle up in the air (UI/OzShuttleAirOffers.cs)
             var h = input.Hover;
             if (h != null)
@@ -101,7 +101,7 @@ namespace GarisKomando
                         if (h.Type == "grenades" && pickup) return GrenadeCursor;                       // 1.2 item 17: hand cursor-grab cursor to pick up grenades (was the flag-capture cursor)
                         if (h.Type == "flag") return "grab";
                         if (h.Owner == Team.Neutral && (h.Kind == ZKind.Vehicle || h.Kind == ZKind.Cannon) && takers) return "enter";
-                        if (door) return "enter";                                                       // 1.4: the order there is ENTER_FORT (Zod's door showed the move star)
+                        if (door) return "enter";                                                       // 1.4: the order there is ENTER_FORT (baseline door showed the move star)
                         if (!canAttack || (!explosives && h.AttackedByExplosives)) return "nono";
                         return "attack";
                     }

@@ -22,7 +22,7 @@ namespace GarisKomando
         /// <summary>Set false (e.g. in ZGame.Awake) to add FactoryViews / RallyPoints by hand instead of the auto boot.</summary>
         public static bool AutoBoot = true;
         /// <summary>Audio hook for the audio manager / manifest: (event key, building, position). Keys: factory_door_open,
-        /// factory_door_close, factory_unit_out, factory_hum_on / factory_hum_off (Zod's single shared factory loop), rally_set.
+        /// factory_door_close, factory_unit_out, factory_hum_on / factory_hum_off (baseline single shared factory loop), rally_set.
         /// While anything is subscribed, FactoryViews plays none of its default sounds.</summary>
         public static event System.Action<string, ZObject, Vector3> AudioEvent;
 
@@ -126,7 +126,7 @@ namespace GarisKomando
         }
 
         // ------------------------------------------------------------------ factory hum
-        // Zod plays ONE ROBOT_FACTORY_SND loop while any robot or vehicle factory in view is alive, owned and not idle
+        // Baseline plays ONE ROBOT_FACTORY_SND loop while any robot or vehicle factory in view is alive, owned and not idle
         // (BUILDING or PAUSED at the unit cap); forts never hum. The loop sits at the nearest such factory.
         AudioSource humSrc; bool humState, humTried; ZObject humAt;
         [Tooltip("audio_v2: the permanent fallback hum when no AudioDirector listens (T19 'fan spam'); off, the director spins the fan up on production start")]

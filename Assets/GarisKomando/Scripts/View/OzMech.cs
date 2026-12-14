@@ -1,7 +1,7 @@
 namespace GarisKomando
 {
     /// <summary>
-    /// The mech's two models (1.2 v2 units). The unit stays type "medium" in the rules (Zod's medium tank, drawn and played as the walking
+    /// The mech's two models (1.2 v2 units). The unit stays type "medium" in the rules (baseline medium tank, drawn and played as the walking
     /// MECH: stats, the two pod rockets per shot, sounds, voices, the computer's play, the minimap): only the drawn model and its pictures
     /// change.
     ///   v1 = the original model: Prefabs/Z_medium, its materials and pictures, untouched.

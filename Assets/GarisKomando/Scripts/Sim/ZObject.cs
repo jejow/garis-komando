@@ -34,7 +34,7 @@ namespace GarisKomando.Sim
         public double DamageChance, SnipeChance, AttackSpeed;
         public bool CanSnipe, CanBeSnipedFlag, HasLid, DamageIsMissile, HasExplosivesFlag;
         public bool AttackedByExplosives, IsDestroyableImpass, CanBeDestroyed = true;
-        /// <summary>DV67 detail props: the tiles (x, y pairs) this map item blocks (ZWorld.DetailProps.cs); null for every Zod object.</summary>
+        /// <summary>DV67 detail props: the tiles (x, y pairs) this map item blocks (ZWorld.DetailProps.cs); null for every the baseline object.</summary>
         public int[] BlockTiles;
         public ZObject AttackObject;
         double nextDamageTime, nextPassiveCheck;
@@ -130,9 +130,9 @@ namespace GarisKomando.Sim
         public bool CanBeSniped()
         {
             if (Kind == ZKind.Cannon) return CanBeSnipedFlag && Drivers.Count > 0 && Ejectable;           // simulation
-            if (CraneDriverExposed) return true;                                                           // DV141: the crane's driver up in the cab hatch (DV31) can be sniped, never while the crane works (Sim/ZObject.CraneSnipe.cs; Zod: never)
-            if (ApcDriverExposed) return true;                                                             // DV143: the APC's lone driver up in the roof hatch (DV87 part C) can be sniped (Sim/ZObject.ApcSnipe.cs; Zod: never)
-            if (Kind == ZKind.Vehicle) return HasLid ? CanBeSnipedFlag && (LidOpen || Resting) && Drivers.Count > 0 : CanBeSnipedFlag && Drivers.Count > 0;   // DV75 idle rest (DC2): + the crew resting in the open hatch (Zod: the lid only)
+            if (CraneDriverExposed) return true;                                                           // DV141: the crane's driver up in the cab hatch (DV31) can be sniped, never while the crane works (Sim/ZObject.CraneSnipe.cs; the baseline: never)
+            if (ApcDriverExposed) return true;                                                             // DV143: the APC's lone driver up in the roof hatch (DV87 part C) can be sniped (Sim/ZObject.ApcSnipe.cs; the baseline: never)
+            if (Kind == ZKind.Vehicle) return HasLid ? CanBeSnipedFlag && (LidOpen || Resting) && Drivers.Count > 0 : CanBeSnipedFlag && Drivers.Count > 0;   // DV75 idle rest (DC2): + the crew resting in the open hatch (the baseline: the lid only)
             return false;                                                                                  // robots never
         }
         public bool CausesImpassAtCoord(int x, int y)
@@ -156,7 +156,7 @@ namespace GarisKomando.Sim
             AttackRadius = u.attack_radius; Damage = u.Damage; DamageChance = ZWorld.HitChanceOf(crew, u); AttackSpeed = ZWorld.ReloadOf(crew, u);   // 1.2: a sniper crew gets the sniper balance (Sim/ZWorld.SniperBalance.cs)
             DamageRadius = u.attack_damage_radius; MissileSpeed = ZWorld.RocketSpeed(crew, u.attack_missile_speed);   // DV52: a Tough crew's rockets like the Tough's
             if (crew == "tough") { HasExplosivesFlag = true; DamageIsMissile = true; }
-            Damage *= CrewFirepower;                                                       // Zod: x driver_info.size() ; DV15: x robots aboard with that weapon
+            Damage *= CrewFirepower;                                                       // the baseline: x driver_info.size() ; DV15: x robots aboard with that weapon
         }
 
         // ------------------------------------------------------------------ server tick
@@ -240,7 +240,7 @@ namespace GarisKomando.Sim
                 SetTarget(wtx, wty);
                 if (stoppable) StartPath(); else SetVelocity();
                 foreach (var f in World.Flags)                                             // run for flags
-                    if (Dist(f.LocX, f.LocY, wp.x, wp.y) <= 32) { CaptureRun(wp.x, wp.y); break; }   // DV54: a capture runs (ZObject.AiCombat.cs)   // parity P9: Zod DistanceFromCoords measures from the flag's loc (top-left), simulation
+                    if (Dist(f.LocX, f.LocY, wp.x, wp.y) <= 32) { CaptureRun(wp.x, wp.y); break; }   // DV54: a capture runs (ZObject.AiCombat.cs)   // parity P9: the baseline DistanceFromCoords measures from the flag's loc (top-left), simulation
             }
             if (CheckAttackTo(wp)) return;
             if (stoppable && GrabOnTheWay(wp)) return;                                  // DV84: a flag / an empty vehicle right beside the way of a plain move (ZObject.GrabCertain.cs)
@@ -448,7 +448,7 @@ namespace GarisKomando.Sim
             {
                 if (!CanSee(t)) { KillWP(); return; }
                 if (RamFirstStep(t, dt, false)) return;   // 1.5 DV189 (kit ram_first): Sim/ZObject.RamFirst.cs: a RAM-FIRST target in gun range: drive in, the gun on it
-                int dm = WithinAttackRadius(t) && !ElectroCloseIn(t) && !SniperCloseIn(t) ? DuelStep(t, dt, true) : -1;   // DV9 (ZObject.Duel.cs): manoeuvre / approach engaged / Zod; DV83: the Electrobot closes in on a target that moves away first; DV120: a sniper closes in 16 px inside its range
+                int dm = WithinAttackRadius(t) && !ElectroCloseIn(t) && !SniperCloseIn(t) ? DuelStep(t, dt, true) : -1;   // DV9 (ZObject.Duel.cs): manoeuvre / approach engaged / the baseline; DV83: the Electrobot closes in on a target that moves away first; DV120: a sniper closes in 16 px inside its range
                 if (dm == ZDuel.Stand) { StopMove(); Engage(t); }
                 else if (dm != ZDuel.Manoeuvre) { if (dm < 0) DuelLeftRange(false); SetTarget(t.CenterX, t.CenterY); SetVelocity(); if (!ProcessMoveOrKillWP(dt)) return; }
             }
@@ -472,7 +472,7 @@ namespace GarisKomando.Sim
             {                                                                           // DV9 (ZObject.Duel.cs): a vehicle duel manoeuvres and fires; at the
                 int dm = DuelStep(t, dt, false);                                        // very edge of range it keeps driving its approach, engaged
                 if (dm == ZDuel.Manoeuvre) return;
-                if (dm == ZDuel.Stand) { StopMove(); Engage(t); return; }               // Zod
+                if (dm == ZDuel.Stand) { StopMove(); Engage(t); return; }               // the baseline
             }
             else DuelLeftRange(true);                                                   // DV9: a manoeuvre that lost range re-plans the chase from here
             if (cur.pathFindingId != 0) return;
@@ -542,7 +542,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>DV16: a human's direct enter / pickup order whose path ended next to the target (a squad mate or a parked unit
-        /// in the last tile) walks on to the object's centre instead of silently ending (Zod needs the unit's centre inside the box).</summary>
+        /// in the last tile) walks on to the object's centre instead of silently ending (the baseline needs the unit's centre inside the box).</summary>
         int directRetries;
         bool RetryDirect(ZObject t)
         {
@@ -639,8 +639,8 @@ namespace GarisKomando.Sim
             if (mDist <= 0) mDist = 1;
             int moveDist = fDist + World.Rng.Next(mDist);
             int k = World.Rng.Next(1000); if (k == 0) k = 1000;                          // quirk 11.3 kept, minus the divide by zero
-            double theta = (2 * 3.14159) * (1000.0 / k);                                // Zod's PI is 3.14159; vehicle_combat_v1 parity
-            int nx = (int)(CenterX + (moveDist * Math.Cos(theta))), ny = (int)(CenterY + (moveDist * Math.Sin(theta)));   // int nx = center_x + (move_dist * cos(theta)): Zod truncates the SUM
+            double theta = (2 * 3.14159) * (1000.0 / k);                                // the baseline's PI is 3.14159; vehicle_combat_v1 parity
+            int nx = (int)(CenterX + (moveDist * Math.Cos(theta))), ny = (int)(CenterY + (moveDist * Math.Sin(theta)));   // int nx = center_x + (move_dist * cos(theta)): the baseline truncates the SUM
             if (Waypoints.Count > 0 && Waypoints[0].mode == WpMode.Dodge) { var w = Waypoints[0]; w.x = nx; w.y = ny; Waypoints[0] = w; }
             else Waypoints.Insert(0, new ZWaypoint { mode = WpMode.Dodge, refId = -1, x = nx, y = ny });
             return true;
@@ -648,7 +648,7 @@ namespace GarisKomando.Sim
 
         // ------------------------------------------------------------------ engagement
         public bool WithinAttackRadius(ZObject o) =>
-            o != null && InReach(o, CenterX, CenterY, RangeTo(o)) &&                // combat_nb_v1 DV26: a building's walls (else Zod's centre)
+            o != null && InReach(o, CenterX, CenterY, RangeTo(o)) &&                // combat_nb_v1 DV26: a building's walls (else the baseline's centre)
             (o.IsDestroyableImpass || o.ShuttleAirborne || !World.EngageBarrierBetween(CenterX, CenterY, o.CenterX, o.CenterY)) && HasLineOfSight(o);   // DV23: direct fire needs a line; DV118: no ground tile stops a shot at the flying shuttle
         public bool WithinAgroRadius(ZObject o) =>
             o != null && Within(CenterX, CenterY, o.CenterX, o.CenterY, AgroReachTo(o)) &&
@@ -710,7 +710,7 @@ namespace GarisKomando.Sim
                     && !(grabOne && CloserGrabber(o, true)))                                   // DV55: held units take VERY close vehicles; the closest unit goes
                     (enter ??= new List<ZObject>()).Add(o);
             }
-            if (inRange != null) { Engage(inRange); return; }                          // combat_nb_v1 DV27: no exposed driver in range: Zod's first pick
+            if (inRange != null) { Engage(inRange); return; }                          // combat_nb_v1 DV27: no exposed driver in range: the baseline's first pick
             if (agro != null && SniperInPosition(time)) return;                       // DV120: a sniper squad that just fired keeps its position: no creep after each kill (ZObject.SniperSteady.cs)
             if (engageOnly) return;                                                    // electrobot_v1 DV45: stunned: engage only
             if (!IsMinion && agro == null && Waypoints.Count == 0 && !HoldPosition && !CrocWary)       // DV68: a unit holding position takes no flag / crate by itself
@@ -724,7 +724,7 @@ namespace GarisKomando.Sim
             if (agro != null)
             {
                 var c = Closest(agro);
-                Waypoints.Add(new ZWaypoint { mode = ChaseMode(c), refId = c.Id, x = c.CenterX, y = c.CenterY });   // DV153: a fort tower gun out of reach: an ATTACK to a spot with a clear shot (Sim/ZObject.TowerAnswer.cs); else Zod's AGRO
+                Waypoints.Add(new ZWaypoint { mode = ChaseMode(c), refId = c.Id, x = c.CenterX, y = c.CenterY });   // DV153: a fort tower gun out of reach: an ATTACK to a spot with a clear shot (Sim/ZObject.TowerAnswer.cs); else the baseline's AGRO
                 return;
             }
             if (flags != null && AutoFlagHeld()) flags = null;                                 // DV130: a player's robot under fire takes no flag by itself (Sim/ZObject.NoAutoFlag.cs)
@@ -744,7 +744,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>
-        /// Zod only picks a crate up in PICKUP_GRENADES_WP (ordered or idle auto-grab);
+        /// the baseline only picks a crate up in PICKUP_GRENADES_WP (ordered or idle auto-grab);
         /// here a moving squad leader without grenades also takes a crate it walks across. Same pickup as the waypoint.</summary>
         void CheckWalkOverCrate()
         {
@@ -798,7 +798,7 @@ namespace GarisKomando.Sim
                 if (nades)
                 {
                     tx += World.Rng.Next(48) - 24; ty += World.Rng.Next(48) - 24;
-                    m.damage = World.ThrownGrenadeDamage; m.radius = World.ThrownGrenadeRadius;   // DV104: Zod's grenade_damage x MAX_UNIT_HEALTH and grenade_damage_radius; with the rule on radius x 1.2, a direct hit x 1.15 (ZWorld.GrenadeBoost.cs)
+                    m.damage = World.ThrownGrenadeDamage; m.radius = World.ThrownGrenadeRadius;   // DV104: the baseline's grenade_damage x MAX_UNIT_HEALTH and grenade_damage_radius; with the rule on radius x 1.2, a direct hit x 1.15 (ZWorld.GrenadeBoost.cs)
                     HeroGrenade(m);                                                             // DV112 (item 257): a hero's thrown grenade x 1.20, direct and area hit (Sim/ZHeroSquad.Kh4.cs)
                     m.x = tx; m.y = ty; m.CalcExplodeTime(CenterX, CenterY, World.S.grenade_missile_speed, time);
                     if (Grenades > 0) Grenades--; else Leader.Grenades--;
@@ -807,11 +807,11 @@ namespace GarisKomando.Sim
                 }
                 else
                 {
-                    tx += AimScatter(World.Rng.Next(32) - 16); ty += AimScatter(World.Rng.Next(32) - 16);   // veterancy_v1 DV12: veterans 3/4 of Zod's scatter; DV151: a medium tank that is not a veteran wider (Sim/ZObject.MTankAim.cs)
+                    tx += AimScatter(World.Rng.Next(32) - 16); ty += AimScatter(World.Rng.Next(32) - 16);   // veterancy_v1 DV12: veterans 3/4 of the baseline's scatter; DV151: a medium tank that is not a veteran wider (Sim/ZObject.MTankAim.cs)
                     ChargeRocketAim(t, ref tx, ref ty);                                                  // DV121: a Tough's rocket at a vehicle that drives at him aims true (Sim/ZObject.JeepCharge.cs)
                     HeavyRockAim(t, ref tx, ref ty);                                                     // DV164: at the rock's drawn foot (Sim/ZObject.HeavyRock.cs)
                     ShellOverCover(t, ref tx, ref ty); ShuttleKickAimPast(t, m, ref tx, ref ty);   // DV129: at a flipping shuttle some are aimed past its hull (Sim/ZWorld.ShuttleKick.cs)                                  // DV122: a flat shell at a kneeling / lying sniper may skim over him (Sim/ZObject.ProneTarget.cs)
-                    m.damage = HeavyPairFirst(time, t, playerGiven, tx, ty); m.radius = DamageRadius;   // vehicles_nb_v1 DV30: Zod = Damage; the heavy's first barrel = half
+                    m.damage = HeavyPairFirst(time, t, playerGiven, tx, ty); m.radius = DamageRadius;   // vehicles_nb_v1 DV30: the baseline = Damage; the heavy's first barrel = half
                     m.x = tx; m.y = ty; m.CalcExplodeTime(CenterX, CenterY, MissileSpeed, time);
                 }
                 World.AddMissile(m);
@@ -824,10 +824,10 @@ namespace GarisKomando.Sim
                 bool miss = CoverMiss(t, World.Rng.Roll(), HitChance() * (walking ? ZWorld.WalkHitFactor : 1.0));   // DV57: x0.6 while walking; DV122: a kneeling / lying sniper is a smaller target (Sim/ZObject.ProneTarget.cs)
                 if (IsRobot && Type == "pyro") GroundFireShot(t);                          // DV117: the shot lights the ground at its target, hit or miss (Sim/ZWorld.GroundFire.cs)
                 if (walking) NoteWalkShot(!miss);
-                if (miss) { World.Emit(ZEventType.Hitscan, this, t, t.CenterX, t.CenterY, 0, 0, false); return; }   // miss (veterancy_v1 DV12: HitChance = Zod's damage_chance, veterans x1.10)
-                bool snipe = CanSnipe && t.CanBeSniped() && World.Rng.Roll() <= SnipeChanceAt(t) && !World.SnipeHeld(t);   // combat_nb_v1 DV27: x2 from behind (Zod: SnipeChance); DV82: never on a bridge or in a door lane (the roll is drawn all the same, the hit goes to the hull; ZWorld.SnipeSafe.cs)
-                if (snipe) { t.DamageDriverHealth(World.DriverHitDamage(this, t)); UpdatedAttackObjectDriverHealth = true; }   // DC2: Zod = Damage
-                else { t.DamageHealth(HeadshotHit(t, DirectHitDamage(t))); t.LastEnemyHit = time; UpdatedAttackObjectHealth = true; }   // DV78 rifle pair (ZObject.RiflePair.cs), else combat_nb_v1: DV29 chip (off: Zod's Damage), NB31; DV116: a sniper's headshot on a robot (ZObject.Headshot.cs)
+                if (miss) { World.Emit(ZEventType.Hitscan, this, t, t.CenterX, t.CenterY, 0, 0, false); return; }   // miss (veterancy_v1 DV12: HitChance = the baseline's damage_chance, veterans x1.10)
+                bool snipe = CanSnipe && t.CanBeSniped() && World.Rng.Roll() <= SnipeChanceAt(t) && !World.SnipeHeld(t);   // combat_nb_v1 DV27: x2 from behind (the baseline: SnipeChance); DV82: never on a bridge or in a door lane (the roll is drawn all the same, the hit goes to the hull; ZWorld.SnipeSafe.cs)
+                if (snipe) { t.DamageDriverHealth(World.DriverHitDamage(this, t)); UpdatedAttackObjectDriverHealth = true; }   // DC2: the baseline = Damage
+                else { t.DamageHealth(HeadshotHit(t, DirectHitDamage(t))); t.LastEnemyHit = time; UpdatedAttackObjectHealth = true; }   // DV78 rifle pair (ZObject.RiflePair.cs), else combat_nb_v1: DV29 chip (off: the baseline's Damage), NB31; DV116: a sniper's headshot on a robot (ZObject.Headshot.cs)
                 if (IsRobot && Type == "pyro") t.LastFireHit = time;
                 World.Emit(ZEventType.Hitscan, this, t, t.CenterX, t.CenterY, 0, 0, true, snipe);
             }
@@ -881,7 +881,7 @@ namespace GarisKomando.Sim
         {
             if (Drivers.Count == 0 || Drivers[0] <= 0) return 0;
             Drivers[0] -= amount;
-            if (Drivers[0] <= 0) { SnipedFrom = Owner; Drivers.Clear(); ResetDamageInfo(); Owner = Team.Neutral; UnmannedStop(false, true); }   // DV79 unmanned stop: it stops in this very step; its target stays for this tick's server pass, which books what it hit itself and then drops it (ZObject.Unmanned.cs; Zod: at the server level)
+            if (Drivers[0] <= 0) { SnipedFrom = Owner; Drivers.Clear(); ResetDamageInfo(); Owner = Team.Neutral; UnmannedStop(false, true); }   // DV79 unmanned stop: it stops in this very step; its target stays for this tick's server pass, which books what it hit itself and then drops it (ZObject.Unmanned.cs; the baseline: at the server level)
             return 1;
         }
 
@@ -894,11 +894,11 @@ namespace GarisKomando.Sim
         {
             if (IsEvilZod) return ZEvilZod.WalkFactor;                                                 // DV161: he never runs, door, step aside and crocodile included: his walk is his walk (Sim/ZEvilZod.cs)
             if (fortRush) return World.S.run_unit_speed;                              // boarding_nb_v1 DV34: running speed through the fort door
-            if (ZPathing.Yielding(this)) return World.S.run_unit_speed;               // vehicles first: stepping aside for a vehicle of its team at Zod's running speed, stamina untouched (ZYield.cs)
+            if (ZPathing.Yielding(this)) return World.S.run_unit_speed;               // vehicles first: stepping aside for a vehicle of its team at the baseline's running speed, stamina untouched (ZYield.cs)
             if (CrocHurry(out double crocSpeed)) return crocSpeed;                    // level 16: wading near a hunting crocodile, 1.3 times as fast, stamina untouched (ZWorld.Crocodiles.cs)
             if (RamHurry(out double ramSpeed)) return ramSpeed;                       // 1.5 DV182: a Mammoth ramming an enemy vehicle, x1.35 (Sim/ZObject.MammothRam.cs)
             if (ChargeHurry(out double chargeSpeed)) return chargeSpeed;              // DV121: a jeep driving at a robot to run him over, x1.15 (Sim/ZObject.JeepCharge.cs)
-            if (MTankHurry(out double mh)) return Math.Max(mh, IsRunning && !ShowDamaged ? World.S.run_unit_speed : 1.0);   // DV150: a medium tank fighting under fire x1.10, x1.15 against a longer range (Sim/ZObject.MTankHurry.cs); Zod's run still wins
+            if (MTankHurry(out double mh)) return Math.Max(mh, IsRunning && !ShowDamaged ? World.S.run_unit_speed : 1.0);   // DV150: a medium tank fighting under fire x1.10, x1.15 against a longer range (Sim/ZObject.MTankHurry.cs); the baseline's run still wins
             if (Leader != null) return Leader.IsRunning && !ShowDamaged ? World.S.run_unit_speed : 1.0;
             return IsRunning && !ShowDamaged ? World.S.run_unit_speed : 1.0;
         }

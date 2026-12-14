@@ -22,7 +22,7 @@ namespace GarisKomando.EditorTools
     ///      (ramp, then ShuttleHeroesOut: everyone out, the ship neutral): right after the ship's emptying tick nobody of any team has it as
     ///      target or an attack / agro waypoint on it; the jeep's shots started at it in the next 10 s = 0.
     ///  S1z the same with DV176 off: the jeep keeps it (a target or an attack order left, or shots at it).
-    ///  J1  EJECT: a red gatling gun (crewed) shot by a blue jeep and grunt squad; EJECT (Zod's generic EJECT_VEHICLE, ZWorld.Eject): right
+    ///  J1  EJECT: a red gatling gun (crewed) shot by a blue jeep and grunt squad; EJECT (baseline generic EJECT_VEHICLE, ZWorld.Eject): right
     ///      after it nobody has it as target or an attack on it; their shots started at it in 10 s = 0.
     ///  J1z the same with DV176 off: the shots go on.
     ///  D1  F1 and H1 twice on the same seed: the same events bit for bit (deterministic).

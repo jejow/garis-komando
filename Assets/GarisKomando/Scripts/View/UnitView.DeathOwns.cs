@@ -17,7 +17,7 @@ namespace GarisKomando
     /// sim position used, no new push) with its clips (ReactAnim), then lies still. Die then runs at the rocket's moment, exactly as for a robot
     /// that was already lying: the rag doll starts from the ground with only the death's own push.</item>
     /// <item>Die called EndReaction after it had switched the gun grip off (hold.Suspended = true); for a knockdown EndReaction switched it ON
-    /// again, so WeaponHold (order 80, LateUpdate) posed the gun and the left arm's IK on every dying body whose Animator stays on (Zod's
+    /// again, so WeaponHold (order 80, LateUpdate) posed the gun and the left arm's IK on every dying body whose Animator stays on (baseline
     /// flight when the rag doll cap is full, the death clip, the melt): the arms pulled to the rifle while the death clip / flight played.
     /// Now Die switches the grip off again right after EndReaction (<see cref="DeathWinsGripOff"/>).</item>
     /// </list>
@@ -52,7 +52,7 @@ namespace GarisKomando
         }
 
         /// <summary>Proof: in a knockdown's blast arc now (in the air); the arc's time left (s, 0 when not in it); the gun grip on (WeaponHold
-        /// would pose the arms this frame); the Animator on (a dying body it still poses: the death clip, the melt, Zod's flight).</summary>
+        /// would pose the arms this frame); the Animator on (a dying body it still poses: the death clip, the melt, the baseline flight).</summary>
         public bool InKnockdownArc => reactKind == 3 && reactT >= 0f && reactT < flyEnd;
         public float KnockArcLeft => InKnockdownArc ? flyEnd - reactT : 0f;
         public bool GripPosing => hold && hold.enabled && !hold.Suspended && (!anim || anim.enabled);

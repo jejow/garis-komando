@@ -14,7 +14,7 @@ namespace GarisKomando.EditorTools
     /// The scene ("one shell"): a plain 64 x 40-tile map; red (no CPU) has one vehicle in the open, blue (a CPU that gives no orders of its own)
     /// a howitzer `range` px east of it, ordered to fire at it; the scene runs until that first shell has gone off (+ 0.2 s). Every tick the
     /// vehicle's position, sub-pixel carry, velocity, speed and health are folded into a trace; at the end the world's rules fingerprint and
-    /// the next random number. The same seed gives the same shell and the same direction of Zod's step aside, so a grunt and a premium driver
+    /// the next random number. The same seed gives the same shell and the same direction of the baseline step aside, so a grunt and a premium driver
     /// are compared shot for shot.
     ///  T  the four types (light, medium, heavy tank, mech) with each robot type as the driver (grunt, psycho, sniper, tough, pyro, laser; and
     ///     a hero squad's Brad, a grunt): rule ON against rule OFF: a grunt (and Brad): the trace byte-identical, no premium tick; every other

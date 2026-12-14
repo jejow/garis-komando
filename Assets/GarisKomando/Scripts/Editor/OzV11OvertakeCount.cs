@@ -45,7 +45,7 @@ namespace GarisKomando.EditorTools
         /// <summary>A unit that never comes counts this many s in a sum.</summary>
         public const double NeverS = 400;
         /// <summary>A 0.25 s window counts as faster than the unit's own speed when its way is more than this many px over what the
-        /// speed allows (Zod sets a unit onto its path point when it reaches it: up to a pixel and a half with the switch on or off).</summary>
+        /// speed allows (baseline sets a unit onto its path point when it reaches it: up to a pixel and a half with the switch on or off).</summary>
         public const double PaceSlackPx = 2;
 
         public sealed class Result
@@ -59,7 +59,7 @@ namespace GarisKomando.EditorTools
 
         static string F(double v, string f = "0.0") => double.IsInfinity(v) ? "never" : v.ToString(f, CultureInfo.InvariantCulture);
 
-        /// <summary>One column, one order. layer false = pure Zod movement (the free reference). enemy: a gun of the other team is put
+        /// <summary>One column, one order. layer false = pure baseline movement (the free reference). enemy: a gun of the other team is put
         /// 6 tiles beyond the clicked point (the order then goes into contact). together: every unit is marked KeepTogether.
         /// again / until: the same order is sent again every `again` s until `until` s after the first.</summary>
         public static Result Convoy(string settings, string map, string level, int fx, int fy, int sx, int sy, int tx, int ty, int rTiles, string types, bool layer, bool feature, bool enemy = false, bool together = false, double maxS = 400, double again = 0, double until = 0)

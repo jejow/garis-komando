@@ -10,7 +10,7 @@ namespace GarisKomando
     /// <item>The size comes from the Options row ROBOT SIZE (UI/OzRobotSizeOption.cs, saved, default 100 %), 100 to 60 % in fives
     /// (<see cref="Steps"/>, the vehicle size row's steps). Live: the row's click changes every robot on the next frame.</item>
     /// <item>What is drawn smaller: every robot view of both teams (grunt, psycho, tough, sniper, pyro, laser, the heroes, the fort defenders,
-    /// Evil Zod) about its root, which is its feet on the ground, so it stays on the ground. Everything under the root follows by itself
+    /// Evil the baseline) about its root, which is its feet on the ground, so it stays on the ground. Everything under the root follows by itself
     /// (body, gun, muzzle, ragdoll bones, the shadow it casts, a headshot's pieces, a squashed robot's remains). The figures BoardingView
     /// makes for a robot (walking to a vehicle and in, out again, the crew in a seat or hatch) are made at the same size: a clone of the
     /// robot's view is that size already, a new figure is scaled at its birth (BoardingView.SpawnFigure), an exit figure takes the size its

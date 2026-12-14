@@ -9,7 +9,7 @@ namespace GarisKomando
     /// <summary>
     /// <c></c>
     /// transmission-camera frames of the red-button insert (bronze segmented prop arm, tighter / lower framing, his body not drawn)
-    /// plus one frame after the cut back (his body drawn again); logs the prop state and the Zod sounds (whoosh, clunk).
+    /// plus one frame after the cut back (his body drawn again); logs the prop state and the baseline sounds (whoosh, clunk).
     /// </summary>
     public sealed class FistInsertProof : MonoBehaviour
     {

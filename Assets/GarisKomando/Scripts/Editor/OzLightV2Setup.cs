@@ -34,7 +34,7 @@ namespace GarisKomando.EditorTools
         public const float LadderOut = 0.25f;
         const string M = "Garis Komando/Light Tank v2/";
         const string L02 = "Assets/GarisKomando/Scenes/L02_Desert.unity", L17 = "Assets/GarisKomando/Scenes/L17_CarPark.unity";
-        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_2_20261022/v2_units/light/proof"));
+        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_2_20261022/v2_units/light/proof"));
         static OzUnitModels U => OzLightTank.Models;
 
         static Transform Deep(Transform t, string name)

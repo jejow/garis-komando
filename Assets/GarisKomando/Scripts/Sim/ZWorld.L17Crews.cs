@@ -3,7 +3,7 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Zod starts every owned map vehicle with ONE grunt driver inside (SetInitialDrivers); DV32 parks L17's start
+    /// the baseline starts every owned map vehicle with ONE grunt driver inside (SetInitialDrivers); DV32 parks L17's start
     /// vehicles empty and neutral, which removes those drivers. With DV63 the player's fort sends out one grunt per parked start vehicle (still empty)
     /// of its side, one every <see cref="ZL17Balance.CrewGapSeconds"/> s through its own door, as if it had just built it (Created +
     /// UnitBuilt like BuildingCreateUnit, so the view opens and closes the door, plays the roll-out sound, Rachel's "Robot manufactured"
@@ -15,16 +15,16 @@ namespace GarisKomando.Sim
     /// </summary>
     public static class ZL17Balance
     {
-        /// <summary>Robot type of the start crew (Zod's start driver type).</summary>
+        /// <summary>Robot type of the start crew (the baseline's start driver type).</summary>
         public static string CrewType = "grunt";
         /// <summary>0 = <see cref="CrewSquads"/> full squads; 1 = one crew per parked start vehicle of the side (the drivers DV32
-        /// removed), each <see cref="CrewSquadSize"/> robots (0 = the type's Zod group size).</summary>
+        /// removed), each <see cref="CrewSquadSize"/> robots (0 = the type's baseline group size).</summary>
         public static int CrewMode = 1;
         /// <summary>Mode 0: full squads of <see cref="CrewType"/>.</summary>
         public static int CrewSquads = 1;
-        /// <summary>Mode 1: robots per crew (1 = a lone driver per vehicle, as Zod's start drivers).</summary>
+        /// <summary>Mode 1: robots per crew (1 = a lone driver per vehicle, as the baseline's start drivers).</summary>
         public static int CrewSquadSize = 1;
-        /// <summary>Mode 2: the fort tops its robots up to this many, in squads of the type's Zod group size.</summary>
+        /// <summary>Mode 2: the fort tops its robots up to this many, in squads of the type's the baseline group size.</summary>
         public static int CrewTopUp = 9;
         /// <summary>Game time of the first crew out of the door (s), and the gap between two crews (s).</summary>
         public static double CrewFirstSeconds = 0.5, CrewGapSeconds = 2.5;

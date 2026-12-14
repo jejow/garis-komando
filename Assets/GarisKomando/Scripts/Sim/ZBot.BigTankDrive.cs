@@ -8,11 +8,11 @@ namespace GarisKomando.Sim
     /// it takes the empty Mammoth late, then barely fights with it"). Level 18 has an empty MAMMOTH and an empty BIZON in its start set (DV198);
     /// The base game has no big tank.
     /// <para>MEASURED before (kit proof/bots_before_P.txt, P's code, computer against computer, 300 s): the computer's robots take the far Mammoth at
-    /// 88 s, then Zod's planner (ZBot.MatchTargets_3 / GiveOutOrders_3) gives it one or two orders in 212 s: each round orders a random 15 to 35 %
+    /// 88 s, then the baseline's planner (ZBot.MatchTargets_3 / GiveOutOrders_3) gives it one or two orders in 212 s: each round orders a random 15 to 35 %
     /// (+1) of the idle units and a unit only gets the target it is the NEAREST unit of; a slow tank standing far top-left is nobody's nearest, so
     /// it stood 100 to 190 s with no order, and an ENTER FORT order (which never fires on the way) drove it into the enemy's guns with 0 shots.</para>
     /// <para>DV202: the computer's own Mammoth / Bizon (DV199's <see cref="BotBigTank"/>, the bot not standing in for a human player) is driven by
-    /// this round instead of Zod's planner (<see cref="BigTankDriveHeld"/> takes it out of CollectOurUnits_3, so Zod's rounds, DV56's idle waves
+    /// this round instead of the baseline planner (<see cref="BigTankDriveHeld"/> takes it out of CollectOurUnits_3, so baseline rounds, DV56's idle waves
     /// and DV72 never see it). Every <see cref="BigTankDriveEverySec"/> s, for each such tank in object order:</para>
     /// <list type="bullet">
     /// <item>LEFT ALONE while its repair trip runs (DV137 / DV199: only when damaged, as before), while it is stunned, a strike group's or a
@@ -39,7 +39,7 @@ namespace GarisKomando.Sim
     /// (ZWorld.SendWaypoints, attack-to, player-given), as every order of the computer. EASY: the same round from the Easy computer's start delay on
     /// (its tank is no attack wave of its cap: one tank).</para>
     /// <para>Switch <see cref="ZWorld.BigTankDriveDeviation"/>: View/ZGame.cs on at every start (off in 'Classic mode'); headless default off; the parity
-    /// report and the counted checks hold it off (with DV199, <see cref="ZWorld.BotBigTanksOff"/>). Off: not one line runs, Zod's planner orders
+    /// report and the counted checks hold it off (with DV199, <see cref="ZWorld.BotBigTanksOff"/>). Off: not one line runs, baseline planner orders
     /// the big tanks as before. Only a computer's big tank is touched, so a level without one (levels 2, 7, 16, 17) plays tick for tick as before.
     /// Deterministic: whole numbers in every choice (squared or tile distances, ties by object order), the game clock, no random draw.</para>
     /// </summary>
@@ -64,7 +64,7 @@ namespace GarisKomando.Sim
         readonly Dictionary<long, double> btSkip = new Dictionary<long, double>();
         double btNext;
 
-        /// <summary>DV202: the computer's own big tank, driven by <see cref="BigTankDriveTick"/> (Zod's planner leaves it out).</summary>
+        /// <summary>DV202: the computer's own big tank, driven by <see cref="BigTankDriveTick"/> (baseline planner leaves it out).</summary>
         public bool BigTankDriveHeld(ZObject u) => ZWorld.BigTankDriveDeviation && !Ignored && BotBigTank(u) && u.Owner == Team && !u.IsShuttle;
 
         /// <summary>DV202: the round, every server tick from ZBot.Tick (it runs once a second).</summary>
@@ -276,7 +276,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV202 switch (off = Zod's planner orders a computer's big tank like any vehicle).</summary>
+        /// <summary>DV202 switch (off = the baseline's planner orders a computer's big tank like any vehicle).</summary>
         public static bool BigTankDriveDeviation = false;
     }
 }

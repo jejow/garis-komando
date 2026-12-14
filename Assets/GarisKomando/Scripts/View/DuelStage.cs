@@ -6,8 +6,8 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// Every order goes through the normal command layer (ZWorld.SendWaypoints); the rest is the sim: Zod's firing,
-    /// Zod's DodgeMissile, the DV9 duel manoeuvres (ZObject.Duel.cs). Call from an editor script while playing:
+    /// Every order goes through the normal command layer (ZWorld.SendWaypoints); the rest is the sim: baseline firing,
+    /// baseline DodgeMissile, the DV9 duel manoeuvres (ZObject.Duel.cs). Call from an editor script while playing:
     ///   GarisKomando.DuelStage.Duel("heavy", "heavy");  GarisKomando.DuelStage.Duel("jeep", "light");
     ///   GarisKomando.DuelStage.RocketAt("heavy");       GarisKomando.DuelStage.RocketAt("squad");
     ///   GarisKomando.DuelStage.Report();                 (manoeuvre / dodge state of the staged units, also logged)
@@ -77,7 +77,7 @@ namespace GarisKomando
         }
 
         /// <summary>A red `redType` and a blue `blueType` vehicle 14 tiles apart on open ground, attack orders both ways (DV9:
-        /// they manoeuvre and fire; Zod: they dodge each other's shells).</summary>
+        /// they manoeuvre and fire; baseline: they dodge each other's shells).</summary>
         public static string Duel(string redType, string blueType, int tileX = -1, int tileY = -1, float cameraHeight = 45f)
         {
             if (W == null) return "not playing";
@@ -92,7 +92,7 @@ namespace GarisKomando
 
         /// <summary>Slow-rocket dodge demo: a blue Mobile Missile (shell 70 px/s, ~2 s of flight at 150 px) fires at a red heavy
         /// ("heavy") or at a red grunt squad ("squad") that is driving / walking across its front on a plain MOVE order: the
-        /// target sidesteps every shell (Zod DodgeMissile: a straight run of 1.0-1.5 x flight time x its speed, x1.8 while it
+        /// target sidesteps every shell (baseline DodgeMissile: a straight run of 1.0-1.5 x flight time x its speed, x1.8 while it
         /// has stamina) and then carries on with its order. Robots only dodge while they are not shooting (base rule).</summary>
         public static string RocketAt(string what = "heavy", int tileX = -1, int tileY = -1, float cameraHeight = 50f)
         {
@@ -114,11 +114,11 @@ namespace GarisKomando
             W.SendWaypoints(Team.Red, target, new[] { ZWaypoint.Move(Mathf.RoundToInt(goal.x), Mathf.RoundToInt(goal.y), false) });
             Attack(mlrs, target);
             Look((a + b) * 0.5f, cameraHeight);
-            string msg = $"DuelStage: {mlrs} fires at {target} crossing its front (Zod dodge demo)";
+            string msg = $"DuelStage: {mlrs} fires at {target} crossing its front (Classic dodge demo)";
             Debug.Log(msg); return msg;
         }
 
-        /// <summary>State of the staged units: order, manoeuvre (DV9), dodging right now (Zod), health.</summary>
+        /// <summary>State of the staged units: order, manoeuvre (DV9), dodging right now (the baseline), health.</summary>
         public static string Report()
         {
             if (W == null) return "not playing";

@@ -8,7 +8,7 @@ namespace GarisKomando
     /// rockets / shells / grenades flying over the missile delay, explosions scaled by the splash radius), sounds, deaths,
     /// captures (owner colour), ejected crews (spawned views), crates and rocks disappearing.
     /// combatview: a shot whose gun is not on target yet is held by UnitAim and comes back through Replay once the muzzle
-    /// is aligned (Zod snaps turrets client-side; the sim never waits); grenades fly as real grenades (GrenadeFx).
+    /// is aligned (baseline snaps turrets client-side; the sim never waits); grenades fly as real grenades (GrenadeFx).
     /// </summary>
     [DefaultExecutionOrder(50)]
     public class CombatView : MonoBehaviour
@@ -17,11 +17,11 @@ namespace GarisKomando
         public int Handled { get; private set; }
 
         /// <summary>base client bullet, flame and laser effects travel 300 px/s = 37.5 m/s.</summary>
-        public const float ZodBulletMps = 300f / 8f;
-        // parity P5: Z draws and plays a hitscan shot on the client's own fire-animation clock (ZodClientFire), not on every server
+        public const float BaseBulletMps = 300f / 8f;
+        // parity P5: render and play each hitscan shot on the client's own fire-animation clock (ShotAnimationClock), not on every server
         // damage roll: about half as many shots as rolls (grunt 1/s for 2 rolls/s). Damage stays on the sim. `last` = the latest
         // roll (hit / miss / driver hit), redrawn when the clock falls due.
-        sealed class FireClock { public ZodClientFire clock; public double armedUntil = -1; public ZEvent last; public bool killDrawn; public bool charged; }   // charged: 1.4 laser_beam_speed, this charge step's glow is out
+        sealed class FireClock { public ShotAnimationClock clock; public double armedUntil = -1; public ZEvent last; public bool killDrawn; public bool charged; }   // charged: 1.4 laser_beam_speed, this charge step's glow is out
         readonly Dictionary<int, FireClock> clocks = new Dictionary<int, FireClock>();
         readonly List<int> expired = new List<int>();
         readonly List<ZEvent> due = new List<ZEvent>();
@@ -58,7 +58,7 @@ namespace GarisKomando
 
         Vector3 PxGround(int x, int y) { var p = ZGame.PxToWorld(x, y); p.y = game.GroundY(p.x, p.z); return p; }
 
-        //      from the shooter first meets the target's body, not at its centre. The body is the sim footprint (Zod's hit box)
+        //      from the shooter first meets the target's body, not at its centre. The body is the sim footprint (baseline hit box)
         //      inset 12 %, as tall as the model class; robots keep their aim point.
         static float BodyHeight(ZObject t) => t.IsShuttle ? 5.1f : t.Kind == ZKind.Building ? (t.IsFort ? 7.5f : t.IsBridge ? 1.2f : 5f) : t.Kind == ZKind.Cannon ? 1.6f : OzBigTanks.Is(t.Type) ? OzBigTanks.BodyHeight(t.Type) /* 1.5 DV180 / DV181 */ : t.Type == "heavy" || t.Type == "medium" || t.Type == ZMTank.Type ? 2.6f : 2.1f;   // DV145 the medium tank (Sim/ZMTank.cs)
 
@@ -193,14 +193,14 @@ namespace GarisKomando
         }
 
         /// <summary>parity P5: records a damage roll on the attacker's base client fire clock. False = draw this roll now (APC crew:
-        /// one bullet per roll; types without a Zod fire sprite clock).</summary>
+        /// one bullet per roll; types without a baseline fire sprite clock).</summary>
         bool ArmFireClock(ZEvent e, ZObject a, ZObject t, FxManager fx, CombatAudio au)
         {
             if (a.Kind == ZKind.Vehicle && a.Type == "apc") return false;
-            var kind = ZodClientFire.KindOf(a.Type);
-            if (kind == ZodClientFire.Kind.PerRoll) return false;
+            var kind = ShotAnimationClock.KindOf(a.Type);
+            if (kind == ShotAnimationClock.Kind.PerRoll) return false;
             double now = game.World.Time;
-            if (!clocks.TryGetValue(a.Id, out var c)) clocks[a.Id] = c = new FireClock { clock = new ZodClientFire(kind, a.Id * 7919 + 17) };
+            if (!clocks.TryGetValue(a.Id, out var c)) clocks[a.Id] = c = new FireClock { clock = new ShotAnimationClock(kind, a.Id * 7919 + 17) };
             if (now > c.armedUntil || c.last.otherId != t.Id) { c.clock.Reset(now); c.killDrawn = false; c.charged = false; }   // a new attack: the fire sprite starts over
             c.armedUntil = now + a.AttackSpeed + 0.15; c.last = e;
             if (WeaponsV2.KillRoll(e, t) && !c.killDrawn) { c.killDrawn = true; DrawShot(e, a, t, fx, au); }   // the killing roll always shows (its death plays this frame); weapons_v2 review: so does the driver snipe (the sim disengages every attacker that tick)
@@ -220,7 +220,7 @@ namespace GarisKomando
                 if (now > c.armedUntil) { expired.Add(kv.Key); continue; }                             // stopped attacking
                 if (OzVehicleQuiet.DropClock(game.World.Get(kv.Key))) { expired.Add(kv.Key); continue; }   // vehicle_exit_jump part B: an empty vehicle's fire clock draws nothing more (View/OzVehicleQuiet.cs)
                 int fell = c.clock.Advance(now);
-                if (c.clock.Charging != c.charged) { c.charged = c.clock.Charging; if (c.charged) WeaponsV2Runner.LaserCharge(game, kv.Key, c.clock.NextStep - now); }   // 1.4 laser_beam_speed: Zod's charge sprite before the release (View only)
+                if (c.clock.Charging != c.charged) { c.charged = c.clock.Charging; if (c.charged) WeaponsV2Runner.LaserCharge(game, kv.Key, c.clock.NextStep - now); }   // 1.4 laser_beam_speed: baseline charge sprite before the release (View only)
                 if (fell == 0) continue;
                 var a = game.World.Get(kv.Key); var t = game.World.Get(c.last.otherId);
                 if (a == null || t == null || t.Destroyed) { expired.Add(kv.Key); continue; }
@@ -240,7 +240,7 @@ namespace GarisKomando
             var av = ViewOf(e.objId);
             if (av && av.HoldShotWhileDown(e, t)) return; if (BoardingView.HoldShotWhileExiting(e, a, t)) return;   /* K441: still walking out of a carrier: drawn when its walk is over (View/BoardingView.ExitWalk.cs) */                                             // deaths_mech_v1: knocked down: drawn when it is up
             if (UnitAim.HoldShot(av, e, t)) return;                                                   // combatview: turn onto the target first
-            if (WeaponsV2.SkipShot(e, a, t, av)) return;                                               // weapons_v2: the sniper aims (visible shots only; Zod's rolls go on)
+            if (WeaponsV2.SkipShot(e, a, t, av)) return;                                               // weapons_v2: the sniper aims (visible shots only; baseline rolls go on)
             DrawnShots++; OzVehicleQuiet.Drawn(a);                                                    // vehicle_exit_jump part B: counted per vehicle (View/OzVehicleQuiet.cs)
             if (av && !WeaponsV2.OwnsRecoil(a)) av.OnFire();                                           // weapons_v2: the runner kicks when the round really leaves
             Vector3 from = av ? av.MuzzlePos() : PosOf(a), to = PosOf(t);
@@ -280,7 +280,7 @@ namespace GarisKomando
             if (au) au.PlayPitched("metal_ping", at, 0.32f, 0.7f, target, Random.Range(0.92f, 1.12f), "v3-armor-ricochet-a", "impact-1", "impact-2");
         }
 
-        // ------------------------------------------------------------------ drivers (Zod: simulation)
+        // ------------------------------------------------------------------ drivers (baseline: simulation)
         /// <summary>Where the driver sits: tanks expose the commander in the turret hatch while the lid is open, jeeps and
         /// cannons seat him behind the gun.</summary>
         Vector3 SeatPos(ZObject v)
@@ -299,7 +299,7 @@ namespace GarisKomando
             return p - from;
         }
 
-        /// <summary>Non-lethal driver hit (Zod flashes the driver sprite white): a spark and a ping at
+        /// <summary>Non-lethal driver hit (baseline flashes the driver sprite white): a spark and a ping at
         /// the seat so the ~20-40 driver hits of a match read, the player's own driver grunts (Alan, throttled).</summary>
         void DriverHit(ZEvent e, ZObject v, ZObject by, FxManager fx, CombatAudio au)
         {
@@ -333,7 +333,7 @@ namespace GarisKomando
             PlacementPop.Sniped(game, v, p);
         }
 
-        /// <summary>The dead driver thrown out of the hatch/seat: a real ragdoll (capped), else Zod's flip arc; pops out after 12 s.</summary>
+        /// <summary>The dead driver thrown out of the hatch/seat: a real ragdoll (capped), else baseline flip arc; pops out after 12 s.</summary>
         System.Collections.IEnumerator DriverBody(ZObject v, Team lost, ZObject by, Vector3 p)
         {
             var prefab = game.Prefab(v.DriverType == "laser" && !game.Prefab("Z_bs01_laser") ? "Z_robot" : "Z_bs01_" + v.DriverType);   // robots_v3: the v3 laser when present

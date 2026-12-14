@@ -5,21 +5,21 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     ///
-    /// Zod blocks a building's own tile pattern (ZWorld.SetMapImpassables: simulation etc.). The 3D models do not match
-    /// it everywhere: the imported fort is 20.0 x 19.8 m (10 x 9.9 tiles) centred in Zod's 10 x 12 (fort_front) / 10 x 11
-    /// (fort_back) rect, so it covers rows 9-10 of the rect that Zod leaves walkable (the front wall and gatehouse of the red
-    /// fort, the back wall of the blue one), plus tower corners Zod keeps open ((0,1) (0,2) (0,7) (0,8) (1,8) and mirrored);
-    /// the radar dish base covers Zod's open corner (3,2). The factories and the repair station fit inside Zod's blocked rect.
-    /// higher than 0.35 m, 0.125 m raster, prefab fit scale + level yaw), one entry per tile of the Zod rect below.
+    /// the baseline blocks a building's own tile pattern (ZWorld.SetMapImpassables: simulation etc.). The 3D models do not match
+    /// it everywhere: the imported fort is 20.0 x 19.8 m (10 x 9.9 tiles) centred in the baseline's 10 x 12 (fort_front) / 10 x 11
+    /// (fort_back) rect, so it covers rows 9-10 of the rect that the baseline leaves walkable (the front wall and gatehouse of the red
+    /// fort, the back wall of the blue one), plus tower corners the baseline keeps open ((0,1) (0,2) (0,7) (0,8) (1,8) and mirrored);
+    /// the radar dish base covers the baseline's open corner (3,2). The factories and the repair station fit inside the baseline's blocked rect.
+    /// higher than 0.35 m, 0.125 m raster, prefab fit scale + level yaw), one entry per tile of the baseline rect below.
     ///
     /// What DV22 does (sim, tile grid, deterministic; no Unity, no floats from frame time):
-    ///  - pathing: every Zod-walkable tile the mesh covers becomes impassable at map load, except Zod's gate route
+    ///  - pathing: every the baseline-walkable tile the mesh covers becomes impassable at map load, except the baseline's gate route
     ///    through the fort (creation point -> exit, ENTER_FORT; 'o' below), which stays open (listed in the parity report);
     ///  - separation / idle: a unit's box grown by a margin (robots 2 px = 0.25 m, vehicles 4 px = 0.5 m) should not overlap a
     ///    mesh-covered tile: idle units are eased out of it (ZPathing.KeepOffBuildings) and a unit left standing inside a
     ///    building (a repair / factory exit cut short) walks out. Separation pushes, sidesteps and group spots already respect
     ///    the blocked tiles (ZPathing.BoxAllowed, ZReach); the optional MarginPushes / SlotPreference rules are off (see there).
-    ///    Zod's own movement step is never changed by the margin.
+    ///    the baseline's own movement step is never changed by the margin.
     ///  - view: UnitView pushes a drawn unit out of the mesh-covered tiles and live prop tiles (rocks, huts, map objects;
     ///    PushOut) so view-side spacing never slides a model into a wall or a rock (view only, never writes the sim).
     /// The coverage table is also the building part of the line-of-sight grid (DV23, ZSight): coverage >= 40 % blocks sight.
@@ -27,8 +27,8 @@ namespace GarisKomando.Sim
     /// </summary>
     public sealed class ZClearance
     {
-        /// <summary>Mesh coverage per tile of the Zod rect, row = y from the building's top-left tile: '.' no mesh, '0'..'9' =
-        /// floor(10 x coverage), '#' >= 95 %, 'o' = Zod route through the building kept open (fort gate corridor).</summary>
+        /// <summary>Mesh coverage per tile of the baseline rect, row = y from the building's top-left tile: '.' no mesh, '0'..'9' =
+        /// floor(10 x coverage), '#' >= 95 %, 'o' = the baseline route through the building kept open (fort gate corridor).</summary>
         public static readonly Dictionary<string, string[]> Mesh = new Dictionary<string, string[]>
         {
             ["fort_front"] = new[] { "..........", "5845665485", "##########", "7########7", "09######90", ".9######9.", "0###oo###0", "3###oo###3", "9###oo###9", "8#78oo87#8", "0206oo6020", ".........." },
@@ -58,7 +58,7 @@ namespace GarisKomando.Sim
         readonly byte[] cover;           // coverage digit 0..10 (10 = '#'), Keep, None
         /// <summary>DV22 active for this world (ZWorld.ClearanceDeviation when the world was created).</summary>
         public readonly bool Enabled;
-        /// <summary>Tiles DV22 made impassable (x, y, building type) and mesh-covered Zod route tiles it kept open.</summary>
+        /// <summary>Tiles DV22 made impassable (x, y, building type) and mesh-covered the baseline route tiles it kept open.</summary>
         public readonly List<(int x, int y, string type)> Added = new List<(int, int, string)>(), KeptOpen = new List<(int, int, string)>();
 
         public ZClearance(ZWorld world)
@@ -69,7 +69,7 @@ namespace GarisKomando.Sim
             Enabled = ZWorld.ClearanceDeviation;
         }
 
-        /// <summary>ZWorld.CreateObject, after Zod's SetMapImpassables: record the mesh tiles, block the walkable ones (DV22).</summary>
+        /// <summary>ZWorld.CreateObject, after the baseline's SetMapImpassables: record the mesh tiles, block the walkable ones (DV22).</summary>
         internal void OnCreated(ZObject o)
         {
             if (o.Kind != ZKind.Building || !Mesh.TryGetValue(o.Type, out var rows)) return;
@@ -97,13 +97,13 @@ namespace GarisKomando.Sim
         public int MeshOwner(int tx, int ty) => OnMap(tx, ty) && cover[ty * w + tx] <= 10 ? bld[ty * w + tx] : 0;
         /// <summary>Mesh coverage of the tile in tenths (10 = full), -1 = none / kept open.</summary>
         public int Cover(int tx, int ty) => OnMap(tx, ty) && cover[ty * w + tx] <= 10 ? cover[ty * w + tx] : -1;
-        /// <summary>Tile on Zod's gate route through a fort that DV22 keeps open although the mesh covers it.</summary>
+        /// <summary>Tile on the baseline's gate route through a fort that DV22 keeps open although the mesh covers it.</summary>
         public bool KeptOpenTile(int tx, int ty) => OnMap(tx, ty) && cover[ty * w + tx] == Keep;
 
         /// <summary>A tile the sim's clearance margin keeps unit boxes away from: covered by a building mesh.</summary>
         public bool MarginTile(int tx, int ty) => MeshOwner(tx, ty) != 0;
         /// <summary>A tile the view keeps drawn units off: mesh-covered, or a live prop barrier (rock, hut, map object: its model
-        /// fills its tile). Props are view-only here: in the sim Zod's own tile blocking already keeps boxes off them.</summary>
+        /// fills its tile). Props are view-only here: in the sim the baseline's own tile blocking already keeps boxes off them.</summary>
         public bool ViewTile(int tx, int ty) => MeshOwner(tx, ty) != 0 || W.Path.HasDestroyableBarrier(tx, ty);
 
         public static int Margin(ZObject o) => o.IsRobot ? RobotMargin : VehicleMargin;
@@ -208,7 +208,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>GarisKomando deviation DV22 (building clearance, ZClearance). Read when a world is created. OFF = Zod's own building
+        /// <summary>GarisKomando deviation DV22 (building clearance, ZClearance). Read when a world is created. OFF = the baseline's own building
         /// tiles only. ZGame sets it at every start (PlayerPrefs oz_clearance_sim, off in 'Classic mode').</summary>
         public static bool ClearanceDeviation = true;
         /// <summary>The building mesh table of this world (always present; its pathing part only when DV22 was on at creation).</summary>
@@ -219,7 +219,7 @@ namespace GarisKomando.Sim
     public sealed partial class ZPathing
     {
         /// <summary>DV22: a push / sidestep may not bring the unit's box deeper into the clearance margin of a building
-        /// (Zod's own movement never goes through here).</summary>
+        /// (the baseline's own movement never goes through here).</summary>
         internal bool MarginOk(ZObject o, int oldLocX, int oldLocY, int newLocX, int newLocY)
         {
             var cl = W.Clearance;
@@ -260,7 +260,7 @@ namespace GarisKomando.Sim
         static readonly (double c, double s)[] EaseTurns =
             { (1, 0), (0.8191520442889918, 0.573576436351046), (0.8191520442889918, -0.573576436351046), (0.3420201433256687, 0.9396926207859083), (0.3420201433256687, -0.9396926207859083) };
 
-        /// <summary>The straight line from the unit to (x, y) is one Zod's movement takes from inside a building: the blocked tiles
+        /// <summary>The straight line from the unit to (x, y) is one the baseline's movement takes from inside a building: the blocked tiles
         /// under the box never increase on the way (ZPathing.EmbeddedEscape) and, once clear, stay clear.</summary>
         bool EscapeLineOk(ZObject o, int x, int y)
         {
@@ -279,8 +279,8 @@ namespace GarisKomando.Sim
         /// <summary>Units DV22 walked out of a building they were left standing in (checks).</summary>
         public int ClearanceWalkOuts { get; private set; }
 
-        /// <summary>An idle unit standing inside a building's blocked tiles (Zod creates repaired / built units inside and drives them
-        /// out with a FORCE_MOVE; if that move was cut short the unit would stand in the model for ever): a Zod-scuffle-style MOVE
+        /// <summary>An idle unit standing inside a building's blocked tiles (the baseline creates repaired / built units inside and drives them
+        /// out with a FORCE_MOVE; if that move was cut short the unit would stand in the model for ever): a baseline-scuffle-style MOVE
         /// to the nearest free spot within 5 tiles it can reach, at most every ShoveInterval.</summary>
         void WalkOutOfBuilding(ZObject b)
         {

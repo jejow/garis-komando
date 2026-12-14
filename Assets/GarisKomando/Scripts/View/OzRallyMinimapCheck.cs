@@ -120,7 +120,7 @@ namespace GarisKomando
             var C = Clamp(fx + (fx < wpx / 2 ? 220 : -220), fy + (fy < hpx / 2 ? 260 : -260));
             var F = Clamp(fx < wpx / 2 ? wpx - 64 : 64, fy < hpx / 2 ? hpx - 64 : 64);           // far from the fort: the fly is plain to see
             float tol = TolPx();
-            lines.Add($"-- {at}: points A {A}, B {B}, C {C}, far {F} (Zod px), minimap {MiniRect()} (screen px), tolerance {tol:0.#} Zod px (one screen pixel of the picture + 2)");
+            lines.Add($"-- {at}: points A {A}, B {B}, C {C}, far {F} (Classic px), minimap {MiniRect()} (screen px), tolerance {tol:0.#} Classic px (one screen pixel of the picture + 2)");
 
             // 1. the tool not armed: 1.4 as it was
             var cam0 = CamPos(); float t0 = Time.unscaledTime;

@@ -5,11 +5,11 @@ namespace GarisKomando
 {
     /// <summary>
     /// The fog's reveal map (<see cref="OzFowMask"/>) is explore-once; this
-    /// map is what the player's side sees NOW, on the same grid (a byte a metre, <see cref="OzFowMask.CellPx"/> Zod px a cell).
+    /// map is what the player's side sees NOW, on the same grid (a byte a metre, <see cref="OzFowMask.CellPx"/> baseline px a cell).
     /// <list type="bullet">
     /// <item>A round (View/OzFogOfWar.Los.cs: about 20 a second, its stamps spread over the frames of the round): <see cref="Begin"/>, every sight
     /// circle of the player's side (its units, buildings and flags with the reveal's SightPx, and each standing radar's 48 m circle at its radius now)
-    /// with <see cref="Stamp"/> into a buffer of its own (from the exact Zod px centre with a float radius: no whole-cell steps when a unit moves;
+    /// with <see cref="Stamp"/> into a buffer of its own (from the exact baseline px centre with a float radius: no whole-cell steps when a unit moves;
     /// 255 inside, down to 0 over a soft edge of <see cref="RampCells"/> cells whose half way point lies where the reveal's does, the sight radius
     /// - 1.5 m), then <see cref="End"/>: that buffer becomes <see cref="Target"/>.</item>
     /// <item><see cref="Held"/>: the target with a short hold: a cell goes up with it at once, and goes down only after it has stayed lower for
@@ -57,25 +57,25 @@ namespace GarisKomando
             for (int y = 0; y < H; y++) { lo[y] = int.MaxValue; hi[y] = -1; }
         }
 
-        /// <summary>The cell of a Zod px coordinate, clamped into the map.</summary>
+        /// <summary>The cell of a baseline px coordinate, clamped into the map.</summary>
         public int CellX(int px) => px <= 0 ? 0 : Math.Min(W - 1, px / OzFowMask.CellPx);
         public int CellY(int py) => py <= 0 ? 0 : Math.Min(H - 1, py / OzFowMask.CellPx);
-        /// <summary>The shown value at a Zod px point (0 not seen .. 255 seen).</summary>
+        /// <summary>The shown value at a baseline px point (0 not seen .. 255 seen).</summary>
         public byte ShownAtPx(int px, int py) => Shown[CellY(py) * W + CellX(px)];
-        /// <summary>The target value at a Zod px point (the last complete round).</summary>
+        /// <summary>The target value at a baseline px point (the last complete round).</summary>
         public byte TargetAtPx(int px, int py) => Target[CellY(py) * W + CellX(px)];
 
         /// <summary>Starts a round (its stamps go into a buffer of their own until <see cref="End"/>).</summary>
         public void Begin() { bAny = false; }
 
-        /// <summary>Stamps a sight circle of a whole radius of <paramref name="radiusPx"/> Zod px round the Zod px point (cx, cy) into the round (a
+        /// <summary>Stamps a sight circle of a whole radius of <paramref name="radiusPx"/> baseline px round the baseline px point (cx, cy) into the round (a
         /// max-blit): the centre taken to the nearest quarter metre, the circle from a cached kernel of that radius and quarter (per row: its span,
         /// the inner run filled at once, the soft edge's bytes; made once, on first use). The units, buildings, flags and full radar circles.</summary>
         public void Stamp(int cx, int cy, int radiusPx)
         {
             if (cx < 0 || cy < 0) { Stamp(cx, cy, (float)radiusPx); return; }
             Stamps++;
-            int qx = (cx + 1) & ~1, qy = (cy + 1) & ~1;                                   // to 2 Zod px (a quarter metre)
+            int qx = (cx + 1) & ~1, qy = (cy + 1) & ~1;                                   // to 2 baseline px (a quarter metre)
             int bxc = qx >> 3, byc = qy >> 3;
             var k = KernelOf(radiusPx, (qx & 7) >> 1, (qy & 7) >> 1);
             int sx0 = int.MaxValue, sx1 = -1, sy0 = int.MaxValue, sy1 = -1;
@@ -156,7 +156,7 @@ namespace GarisKomando
             return v >= 255f ? (byte)255 : v <= 0f ? (byte)0 : (byte)(int)(v + 0.5f);
         }
 
-        /// <summary>Stamps a sight circle of a FRACTIONAL radius of <paramref name="radiusPx"/> Zod px round the Zod px point (cx, cy) into the
+        /// <summary>Stamps a sight circle of a FRACTIONAL radius of <paramref name="radiusPx"/> baseline px round the baseline px point (cx, cy) into the
         /// round (a max-blit), worked out per cell from the exact centre: a radar circle while it grows (its edge moves smoothly, never in steps).</summary>
         public void Stamp(int cx, int cy, float radiusPx)
         {

@@ -13,8 +13,8 @@ namespace GarisKomando.Sim
     /// their tiles (<see cref="L18StumpTiles"/>: stump A 5 x 3 tiles, stump B 3 x 5, the footprints of kit level18_assets' PLACEMENT.json
     /// river_ruins R1 / R2). Every tile is shallow water; each becomes a HARD impassable (ZPathFinder.SetImpassable(x, y, true, false)): robots
     /// path round it, the amphibious Bizon too, vehicles never entered water anyway; it is not a target, not destroyable, no object (no id is
-    /// taken, so every object keeps its id), it does not block a line of fire (Zod's impassable tiles never do; only rocks, huts and wrecks
-    /// do, ZWorld.EngageBarrierBetween). The regions were made at map load before (Zod: never rebuilt); the stumps stand inside the pools with 2
+    /// taken, so every object keeps its id), it does not block a line of fire (the baseline's impassable tiles never do; only rocks, huts and wrecks
+    /// do, ZWorld.EngageBarrierBetween). The regions were made at map load before (the baseline: never rebuilt); the stumps stand inside the pools with 2
     /// open water tiles all round, so no region is split (the counted check proves the robots' wade from fort to fort stays the same length).
     /// A footprint is made only when every tile is shallow water and passable and no object stands on it (<see cref="L18StumpSpotFree"/>);
     /// else it is left out (counted in <see cref="L18StumpsRefused"/>).</item>
@@ -22,7 +22,7 @@ namespace GarisKomando.Sim
     /// to the top-left by blue_start_v3) is made as a MAMMOTH, the map's RIGHT bottom neutral CRANE (83, 110) as a BIZON (bizon_far_r3, the
     /// owner's picture of 13 Nov: that crane is gone, red keeps its own crewed medium) (<see cref="L18BigTankSpots"/>), through the same
     /// creation path (ZWorld.CreateFromMap: the map entry's place, the same id, every later object's id unchanged). <see cref="L18BigTanksEmpty"/>
-    /// may take them (DV180 / DV181: a psycho takes the seat when a robot boards), and the replaced tank's own driver (Zod makes an owned start
+    /// may take them (DV180 / DV181: a psycho takes the seat when a robot boards), and the replaced tank's own driver (the baseline makes an owned start
     /// vehicle crewed by a grunt) stands beside it as one robot of his side (<see cref="L18BigTankDrivers"/>, made after
     /// every other start object). False = the one-constant variant: each is its side's own crewed start tank (a psycho driver), no robot beside
     /// it. Only while the big tank's own switch (ZWorld.MammothDeviation / BizonDeviation) is on as well; else the map's own tank.</item>
@@ -48,11 +48,11 @@ namespace GarisKomando.Sim
         public bool L18Map => Map != null && string.Equals(Map.file, L18MapFile, StringComparison.OrdinalIgnoreCase);
 
         // ------------------------------------------------------------------ DV197 the two river stumps
-        /// <summary>DV197 switch (off = Zod: the pools are open water everywhere).</summary>
+        /// <summary>DV197 switch (off = the baseline: the pools are open water everywhere).</summary>
         public static bool L18StumpsDeviation = false;
         /// <summary>
         /// stand at the EDGE of the map as view-only scenery (View/OzL18Rules.cs, menu GarisKomando/L18 Bridge Game/10): they close no tile, the pools
-        /// are open water as in Zod (round 4 had stump A 5 x 3 at (50, 58) and stump B 3 x 5 at (72, 57) here). The switch and the row stay.</summary>
+        /// are open water under Classic rules (round 4 had stump A 5 x 3 at (50, 58) and stump B 3 x 5 at (72, 57) here). The switch and the row stay.</summary>
         public static readonly int[] L18StumpTiles = { };
         public static readonly string[] L18StumpIds = { "R1", "R2" };
         /// <summary>The footprints made at map load (tile x, y, w, h; read only for the view and the checks).</summary>
@@ -94,10 +94,10 @@ namespace GarisKomando.Sim
         }
 
         // ------------------------------------------------------------------ DV198 the big tanks in the start set
-        /// <summary>DV198 switch (off = Zod: the map's heavy and medium tank).</summary>
+        /// <summary>DV198 switch (off = the baseline: the map's heavy and medium tank).</summary>
         public static bool L18BigTanksDeviation = false;
         /// <summary>
-        /// makes both big tanks start EMPTY and neutral (grey), to be taken like any empty vehicle, and the replaced start tank's own driver (Zod's
+        /// makes both big tanks start EMPTY and neutral (grey), to be taken like any empty vehicle, and the replaced start tank's own driver (the baseline's
         /// grunt of that side) stands beside it as a normal robot of his side (<see cref="L18BigTankDrivers"/>); false = the one-constant variant:
         /// each is its side's own crewed start tank (a psycho driver, DV180 / DV181), no robot beside it. Read at map load.</summary>
         public static bool L18BigTanksEmpty = true;
@@ -119,7 +119,7 @@ namespace GarisKomando.Sim
         };
         /// <summary>
         /// kits/level18/owner_notes/owner_20261113_bizon_red_box_and_road_gaps_yellow.webp): a big tank made from map entry (tx, ty) is placed on
-        /// tile (mtx, mty) instead, facing (fx, fy) (Zod px; the scene's model is turned the same way by menu GarisKomando/L18 Bridge Game/31). The map
+        /// tile (mtx, mty) instead, facing (fx, fy) (the baseline px; the scene's model is turned the same way by menu GarisKomando/L18 Bridge Game/31). The map
         /// entry, its id and base file stay; DV198 off ('Classic mode'): nothing moves. Done in <see cref="AddL18BigTankDrivers"/>, AFTER DV66's
         /// exit-lane parking: the owner's spot is ON the bottom road in front of the robot factory (77, 103), and he wants it exactly there.</summary>
         public static readonly (int tx, int ty, int mtx, int mty, float fx, float fy)[] L18BigTankMoves =
@@ -173,7 +173,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>ZWorld.Create hook, right after DV200's ship (every start vehicle and the ship stand where they start): EMPTY start only, the
-        /// replaced tank's driver (one robot of the map entry's side, the driver type Zod gives the map's tank: the grunt) on the spot's driver tile
+        /// replaced tank's driver (one robot of the map entry's side, the driver type the baseline gives the map's tank: the grunt) on the spot's driver tile
         /// beside the tank, else on the nearest free tile round it (<see cref="L18DriverTileFree"/>; fixed order: ring, row, column). Made after
         /// every other start object, so every older object keeps its id.</summary>
         void AddL18BigTankDrivers()

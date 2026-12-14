@@ -6,7 +6,7 @@ namespace GarisKomando
     /// VIEW ONLY: the sim position is never written.
     /// <para>Cause: the drawn vehicle sat exactly on its sim point (+ view spacing) while its hull followed HullSteer's smoothed,
     /// committed path heading (dead zone 9 deg, 0.35 s hold, 1.4 s commit, short moves clamped to 35 deg, standing = hull still).
-    /// Every sim move that is not along that heading was drawn as a sideways glide: Zod's 8-direction staircase legs, duel
+    /// Every sim move that is not along that heading was drawn as a sideways glide: baseline 8-direction staircase legs, duel
     /// manoeuvres (DV9 flank / arc / reverse) during the hull's turn, missile dodges and pathing step-asides beyond the 35 deg clamp,
     /// sim spacing pushes and the view spacing (sepOffset, up to 2 m/s) while standing, and the jeep's view weave (+-0.22 m
     /// sideways, never steered). motion_v1's probe measured the hull 7.9-16 deg off the travel direction on average.</para>
@@ -182,7 +182,7 @@ namespace GarisKomando
                 float grow = Clamp((MathF.Abs(b) - 0.5f * C.lmax) / (0.5f * C.lmax), 0f, 1f);
                 float mh = reversing ? Wrap(intentYaw + 180f) : intentYaw;                          // the direction the vehicle drives
                 // real motion (APC 82 vs 88.5 deg for seconds), so the drawn vehicle crabbed at SlipMax the whole leg. A small offset
-                // (< SmallFollow) now follows the sim's own motion; big ones (Zod's 45 deg staircase legs) keep HullSteer's smoothing.
+                // (< SmallFollow) now follows the sim's own motion; big ones (baseline 45 deg staircase legs) keep HullSteer's smoothing.
                 float small = float.IsNaN(simYaw) ? 0f : Clamp((SmallFollow + 4f - MathF.Abs(Delta(mh, simYaw))) / 4f, 0f, 1f);
                 if (!float.IsNaN(simYaw)) mh = Wrap(mh + Delta(mh, simYaw) * MathF.Max(grow, small));
                 float cx = dx + MathF.Sin(Rad(mh)) * C.look, cz = dz + MathF.Cos(Rad(mh)) * C.look;     // pure pursuit: a carrot Look m ahead of P

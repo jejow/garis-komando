@@ -6,7 +6,7 @@
   "cliff_strata_city.png",
   "lake_ripple_normal.png"
  ],
- "mapping": "Blender x = tx*2+1, y = -(ty*2+1), z up; Unity x = tx*2+1, z = -(ty*2+1), y up (verify with MRK_tile_* empties)",
+ "mapping": "Model x = tx*2+1, y = -(ty*2+1), z up; Unity x = tx*2+1, z = -(ty*2+1), y up (verify with MRK_tile_* empties)",
  "tiles": [
   128,
   120

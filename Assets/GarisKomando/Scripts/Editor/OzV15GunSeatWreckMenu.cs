@@ -6,7 +6,7 @@ namespace GarisKomando.EditorTools
     /// go to the kit's proof folder (check_&lt;date_time&gt;_&lt;where&gt;/).</summary>
     public static class OzV15GunSeatWreckMenu
     {
-        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_5/kits/gun_seat_wreck_r8/proof"));
+        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_5/kits/gun_seat_wreck_r8/proof"));
 
         [UnityEditor.MenuItem("Garis Komando/1.5/Checks/Gun Seat Wreck/Every gun killed, every wreck part on its support (Unit editor or a level, night)")]
         static void Go()

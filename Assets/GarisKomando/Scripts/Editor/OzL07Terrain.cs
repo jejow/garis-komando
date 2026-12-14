@@ -17,7 +17,7 @@ namespace GarisKomando.EditorTools
         const string ModelDir = "Assets/GarisKomando/Models/L07", Tex = "Assets/GarisKomando/Textures", MatEnv = "Assets/GarisKomando/Materials/Env", PrefabDir = "Assets/GarisKomando/Prefabs/L07";
         const string Paint = Tex + "/L07_ground_paint.png", Sdf = Tex + "/Ground/L07_ground_sdf.png", Rock = Tex + "/L07_cliff_rock.png", DetailT = Tex + "/Detail/T_L07_Detail.png", DetailN = Tex + "/Detail/T_L07_Detail_n.png";
         const string Dress = ModelDir + "/L07_lava_dress.fbx", Place = ModelDir + "/L07_place.json", RimRoot = "L07_Rim";
-        static string Export => Path.Combine(GarisKomandoPaths.RepoRoot, "work", "staging", "v1_3", "lava_biome_L07", "blender_pass", "export", "L07");
+        static string Export => Path.Combine(GarisKomandoPaths.ReviewRoot, "v1_3", "lava_biome_L07", "blender_pass", "export", "L07");
 
         [Serializable] class Row { public string model, row, id; public float x, y, z, yaw, scale; public bool erupt; }
         [Serializable] class PlaceFile { public Row[] place; }

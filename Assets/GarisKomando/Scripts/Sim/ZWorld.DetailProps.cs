@@ -10,19 +10,19 @@ namespace GarisKomando.Sim
     ///  * a neutral map item of type <see cref="DetailPropType"/> with base map-object hit points (map_item.map_item.health x
     ///    MAX_UNIT_HEALTH), attacked by explosives only (AttackedByExplosives from SetClassFlags: Toughs, tanks, cannons, the MLRS,
     ///    grenades; rifles cannot hurt it, exactly like a cactus or a rock) and hurt by missile splash;
-    ///  * footprint = the prop's Zod tiles from the placement (ZDetailPropsData, generated from placement_L0x.json, the file the
+    ///  * footprint = the prop's the baseline tiles from the placement (ZDetailPropsData, generated from placement_L0x.json, the file the
     ///    drawn props are placed from, so sim and view cannot drift). Only tiles that were PASSABLE when the map loaded become
     ///    destroyable impassables (today only the wind-pump's tile (38, 56)); a prop on a cliff /
     ///    object tile changes no path (its tile was never walkable). Destroyed: those tiles get back their map class (the ruins
     ///    are flat, below 0.3 m);
-    ///  * no sight block, no death debris missile (Zod throws one for map_object types only), never a bot or auto target (ZBot
+    ///  * no sight block, no death debris missile (the baseline throws one for map_object types only), never a bot or auto target (ZBot
     ///    lists only flags / crates / buildings / units; auto-targeting skips neutrals).
-    /// Created in ZWorld.Create right after the harbour wrecks, so every Zod object keeps its id. Static switch like the other
+    /// Created in ZWorld.Create right after the harbour wrecks, so every the baseline object keeps its id. Static switch like the other
     /// deviations: ZGame sets it at every start (off in 'Classic mode'); headless matches and the parity suite use the default (on).
     /// </summary>
     public sealed partial class ZWorld
     {
-        /// <summary>DV67 switch (off = Zod: the details are decor only, nothing to target, the yellow-circle tile stays open).</summary>
+        /// <summary>DV67 switch (off = the baseline: the details are decor only, nothing to target, the yellow-circle tile stays open).</summary>
         public static bool DetailPropsDeviation = true;
         public const string DetailPropType = "detail_prop";
         /// <summary>The detail props created at map load (read only for the view: DetailPropHub binds the drawn props to them).</summary>

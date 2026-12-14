@@ -54,7 +54,7 @@ namespace GarisKomando
             set { PlayerPrefs.SetInt(Pref, value ? 1 : 0); PlayerPrefs.Save(); }
         }
         /// <summary>The box is offered (not in 'Classic mode': there the human is red, under base rules).</summary>
-        public static bool Offered(bool zodExact) => !zodExact;
+        public static bool Offered(bool classicExact) => !classicExact;
         public static bool Offered() => Offered(PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 1);
         /// <summary>The box is on and offered: what the battlefield screen shows and what DEPLOY arms.</summary>
         public static bool BoxOn => Box && Offered();

@@ -26,7 +26,7 @@ namespace GarisKomando.EditorTools
                 gariskomando = $"a {ZWorld.BoxTiles} x {ZWorld.BoxTiles} tile box on the obstacle's rule (neutral, {ZWorld.PlaygroundBoxHp} HP, explosives only, its tiles closed); dropped on boxes it goes on top "
                         + $"(level = the highest box under it + 1, at most {ZWorld.BoxLevels}); a blast hurts the boxes of the aimed box's level only (floor level when aimed at nothing; the NUKE all); "
                         + "a box gone: the boxes above settle the same tick, whole levels, lowest first (the view draws the fall with gravity); integers only, no random draw; "
-                        + "N29: a box is attacked from the attacker's weapon range measured to its near face, also when it stands in a unit's way (Zod blasts what is in the way at the contact), "
+                        + "N29: a box is attacked from the attacker's weapon range measured to its near face, also when it stands in a unit's way (Classic blasts what is in the way at the contact), "
                         + "never a ram / crush / shove / chain target; the holo obstacle as before; "
                         + "N29b: of a group ordered onto a box every unit takes its own firing place inside its own range and fires from there until no box stands on the place "
                         + "(a unit that cannot blast a box waits off it)",

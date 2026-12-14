@@ -152,7 +152,7 @@ namespace GarisKomando.EditorTools
             Line(game.unitPrefabs != null && LongBridge.All(k => game.unitPrefabs.Any(g => g && g.name == k)), "ZGame holds the long family's four prefabs (break, chunks, repair)");
             Line(env.transform.Cast<Transform>().Any(t => t.name.StartsWith("WAT_")) && env.transform.Find("COL_Terrain"), "water sheet and walk collider");
             int lamps = env.GetComponentsInChildren<Transform>(true).Count(t => t.name.StartsWith("DEC_round13_warm_street_lamp") && t.parent == env.transform);
-            Line(lamps == 44, $"street lamps on Zod's lamp tiles {lamps} (44)");
+            Line(lamps == 44, $"street lamps on designated lamp tiles {lamps} (44)");
             var skirt = GameObject.Find("SKIRT");
             Line(skirt && Mathf.Abs(skirt.transform.position.y + 1.7f) < 0.01f, "sea skirt at -1.7 m with the harbour water");
             Line(EditorBuildSettings.scenes.Any(s => s.path == ScenePath && s.enabled), "the scene is in the build settings");

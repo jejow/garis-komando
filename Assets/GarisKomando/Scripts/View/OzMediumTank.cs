@@ -3,7 +3,7 @@ using GarisKomando.Sim;
 namespace GarisKomando
 {
     /// <summary>
-    /// The MEDIUM TANK (1.2 owner item 139, the rules: Sim/ZMTank.cs, DV145): a new vehicle type "mtank" (the mech keeps Zod's "medium"),
+    /// The MEDIUM TANK (1.2 owner item 139, the rules: Sim/ZMTank.cs, DV145): a new vehicle type "mtank" (the mech keeps baseline "medium"),
     /// built on the light tank v2: the same node names (TankSuspension, TankTurretYaw, TankBarrelPitch, TankRecoil, TankMuzzle, TankWheel_N,
     /// Track_Left / Track_Right with their belts, tank_HatchHinge with the modelled hatch tank_v2_HatchFrame, tank_Board_*, TankDriverSeat,
     /// TankGunnerSeat, the exits), so turret easing, barrel slide, head kick and hull rock (HeavyRecoil), the planted running gear and the

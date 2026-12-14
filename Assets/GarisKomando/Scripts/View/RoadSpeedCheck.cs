@@ -10,7 +10,7 @@ using UnityEngine;
 namespace GarisKomando
 {
     /// <summary>
-    /// the deck of the (51,58) bridge (Zod: the deck tiles are road palette tiles, walk speed 1.689). Per zone it sums the sim
+    /// the deck of the (51,58) bridge (baseline: the deck tiles are road palette tiles, walk speed 1.689). Per zone it sums the sim
     /// distance over sim time (px/s) and over real time (m/s), the drawn body's distance over real time (m/s), and what drives the look:
     /// the robot's walk clip rate (Animator.speed, UnitView.strideSpeed) or the vehicle's wheel / track travel rate (VehicleMotion.travel).
     /// Red test units (unkillable, unarmed, the CPU bots cleared as FortDefenderShow does), each on an empty stretch, one after the other; the
@@ -55,7 +55,7 @@ namespace GarisKomando
             return c == ZClass.Road ? "road" : c == ZClass.Ground ? "sand" : c.ToString().ToLower();
         }
 
-        /// <summary>H0 round 3 (reviewer: the road rows read 0.2-0.3 % under Zod, cause not traced): every zone stretch along the straight
+        /// <summary>H0 round 3 (reviewer: the road rows read 0.2-0.3 % under the baseline, cause not traced): every zone stretch along the straight
         /// route (px from the start centre); frames 2 tiles or more inside both ends of their stretch are the "core" of the zone.</summary>
         List<(string z, float a, float b)> Stretches(int sx, int sy, int ex, int ey)
         {
@@ -115,9 +115,9 @@ namespace GarisKomando
             bridge = W.Objects.FirstOrDefault(o => o.Type == "bridge_vert" && o.LocX == 51 * 16 && o.LocY == 58 * 16);
             sb.AppendLine($"# GP53 road and bridge speeds in Play ({System.DateTime.Now:yyyy-MM-dd HH:mm}, L02, full look)\n");
             sb.AppendLine($"Game speed {g.gameSpeed}, Application.targetFrameRate {Application.targetFrameRate}, vSync {QualitySettings.vSyncCount}, screen {Screen.width}x{Screen.height}, GPU {SystemInfo.graphicsDeviceName}. " +
-                          $"Bridge {(bridge == null ? "NOT FOUND" : $"#{bridge.Id} {bridge.Type} tiles ({bridge.LocX >> 4},{bridge.LocY >> 4}) {bridge.WidthPix >> 4}x{bridge.HeightPix >> 4}, deck tiles = class Road (Zod tileinfo is_road, 0 mismatches over both maps)")}. " +
-                          "Zod: speed = move_speed x GetTileWalkSpeed (road 1.689 speed offset). Sums over frames whose start and end tile are in the zone while the unit moves.\n");
-            sb.AppendLine("| unit | zone | frames | sim px/s | Zod px/s | sim / Zod | real-clock m/s | drawn m/s | look driver | look / drawn |");
+                          $"Bridge {(bridge == null ? "NOT FOUND" : $"#{bridge.Id} {bridge.Type} tiles ({bridge.LocX >> 4},{bridge.LocY >> 4}) {bridge.WidthPix >> 4}x{bridge.HeightPix >> 4}, deck tiles = class Road (Classic tileinfo is_road, 0 mismatches over both maps)")}. " +
+                          "Classic: speed = move_speed x GetTileWalkSpeed (road 1.689 speed offset). Sums over frames whose start and end tile are in the zone while the unit moves.\n");
+            sb.AppendLine("| unit | zone | frames | sim px/s | Classic px/s | sim / Classic | real-clock m/s | drawn m/s | look driver | look / drawn |");
             sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|");
             // routes (tiles): road + deck = the N-S road over the (51,58) bridge, cols 52-53, rows 47 -> 64; sand = rows 55-57, x 40 -> 50: open
             // sand with sand on every side (round 1 ran the grunt on row 53, right beside the water branch on row 52, and it read as wading)
@@ -137,8 +137,8 @@ namespace GarisKomando
             if (cam) cam.follow = follow0;
             sb.AppendLine($"\nframes saved: {frames} in milestones/H0-parity/ (gp53_<unit>_<zone>.png, {Screen.width}x{Screen.height}, RTS camera at 70 m following the unit, day; each taken as the selected unit passes the middle of its zone)");
             if (shotLog.Length > 0) sb.AppendLine(shotLog.ToString());
-            sb.AppendLine($"\n## Core of each zone (H0 round 3): frames 2 tiles or more inside both ends of their stretch\n\nTest mode {GameBoot.TestMode}, targetFrameRate {Application.targetFrameRate}. The whole zone vs its core; a core at 1.000 x Zod puts the whole-zone shortfall on the start / stop / zone-change frames.\n");
-            sb.AppendLine("| unit | zone | frames | sim px/s | sim / Zod | core frames | core sim px/s | Zod px/s | core / Zod | core real-clock m/s |");
+            sb.AppendLine($"\n## Core of each zone (H0 round 3): frames 2 tiles or more inside both ends of their stretch\n\nTest mode {GameBoot.TestMode}, targetFrameRate {Application.targetFrameRate}. The whole zone vs its core; a core at 1.000 x Classic puts the whole-zone shortfall on the start / stop / zone-change frames.\n");
+            sb.AppendLine("| unit | zone | frames | sim px/s | sim / Classic | core frames | core sim px/s | Classic px/s | core / Classic | core real-clock m/s |");
             sb.AppendLine("|---|---|---|---|---|---|---|---|---|---|");
             foreach (var r in coreRows) sb.AppendLine(r);
             sb.AppendLine("\nStart and stop frames per run (px moved / sim s in that frame):\n");

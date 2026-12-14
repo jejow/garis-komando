@@ -1,4 +1,4 @@
-// 1.5 kits mac_perf_1_5 and mac_perf_1_5b (GitHub issue 4: the Mac build ran at about 4 frames a second on a 5K iMac
+// 1.5 kits mac_perf_1_5 and mac_perf_1_5b (the Mac build ran at about 4 frames a second on a 5K iMac
 // and at most 8 on an Apple-chip MacBook Pro in 1.3; the reporter's 1.4 Player.log of 16 Nov 2026, an Intel iMac 2020 with an AMD Radeon
 // Pro 5300 (4 GB) at 5120x2880: the menu at 36-42 fps, level 2 at about one frame a second, its first drawn frame 27.6 s). Mac player only:
 // in the Windows and Linux players and in the editor this whole file is left out by the compiler (the #if below), nothing of it is built there.

@@ -23,7 +23,7 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV174", change = "EvilZod turns onto his target before he fires (his shot waits for his turn)",
                 zod = "no unit's shot reads a direction: the server fires on its cooldown  and the client snaps the robot's sprite to the target "
-                      + "; EvilZod is GarisKomando's own hero (DV161), so Zod has no row for him",
+                      + "; EvilZod is GarisKomando's own hero (DV161), so the Classic preset has no row for him",
                 gariskomando = $"the rules keep EvilZod's heading (whole hundredths of a degree) and turn it {ZEvilFace.TurnCentiPerTick / 100.0:0.0} deg a tick = "
                         + $"{ZEvilFace.TurnCentiPerTick} deg/s toward his dash line, his attack target, else the way he walks (the robots' body turn of the view, View/UnitAim.cs); "
                         + $"his shot, ready and in range, waits until that heading is within {ZEvilFace.TolCenti / 100} deg of the target (the robots' aim tolerance of the view), "

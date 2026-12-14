@@ -3,7 +3,7 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// GarisKomando deviation DV116 "sniper headshot" (Zod has none: a sniper's bullet that hits a robot removes the sniper's normal damage,
+    /// GarisKomando deviation DV116 "sniper headshot" (the baseline has none: a sniper's bullet that hits a robot removes the sniper's normal damage,
     /// simulation). A sniper's bullet that hits a robot on foot (every robot type, the hero squads too; never a vehicle, a gun, a
     /// building or a map item) is a headshot with <see cref="ZWorld.HeadshotPct"/> % chance: that hit destroys the robot (its health
     /// to 0), whatever health it had. Only hits roll (a miss is a miss), a driver snipe is not a robot hit.

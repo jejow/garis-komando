@@ -10,9 +10,9 @@ namespace GarisKomando.EditorTools
     /// Counted check of DV147 (the mech's health x 0.95, Sim/ZMechHp.cs) and DV148 (the computer's mech / medium tank mix,
     /// Sim/ZBot.MechMix.cs), 1.2 owner items 179 / 180. Headless: the simulation and the Unit editor's pure stats code only (no scene, no
     /// Play mode, nothing saved; public members only, so the off-engine harness compiles it as it is). Every line is a counted PASS / FAIL:
-    ///  1 the rules: with DV147 off the mech is Zod's 6756 HP; on, every parse of the game's settings gives it 6418 HP (6756 x 0.95); the
+    ///  1 the rules: with DV147 off the mech is baseline 6756 HP; on, every parse of the game's settings gives it 6418 HP (6756 x 0.95); the
     ///    medium tank keeps 7432 HP both ways (its own number, also when a text has no medium tank row); every other row unchanged (the APC
-    ///    and the missile launcher share Zod's 0.675676); the Zod hold and the Classic parse read Zod's mech while the switch is on;
+    ///    and the missile launcher share baseline 0.675676); the baseline hold and the Classic parse read baseline mech while the switch is on;
     ///  2 units: placed and built (level 2's producer) mechs carry 6418 HP with the switch on, 6756 off; the medium tank 7432;
     ///  3 the Unit editor: its GarisKomando set's mech card 6418 HP (default stats), the Classic set 6756, a Custom plan with no value of its
     ///    own (a value reset to default) 6418 in its rows, a Custom value of the player's (7000) stays 7000;
@@ -57,7 +57,7 @@ namespace GarisKomando.EditorTools
             ZWorld.SetCrocodileRules(true, true, true, true, true);
         }
 
-        const int ZodMechHp = 6756, MechHp = 6418, MTankHp = 7432;
+        const int BaseMechHealth = 6756, MechHp = 6418, MTankHp = 7432;
         /// <summary>DV148's longest run of one type in a team's build order: at most 6 (24 seeds per level off-engine gave at most 5 with DV148,
         /// DV145's old rule up to 11; builds lost when a factory falls make the built order uneven, so 4 was too tight for other seeds).</summary>
         const int MaxRun = 6;
@@ -93,11 +93,11 @@ namespace GarisKomando.EditorTools
             int applied0 = ZMechHp.Applied;
             var on = ZSettings.Parse(settings);
             var m0 = off.Unit(ZMechHp.Type); var m1 = on.Unit(ZMechHp.Type);
-            sb.AppendLine(OzV11Kit.Verdict(m0 != null && m0.MaxHealth == ZodMechHp && Math.Abs(m0.health - 0.675676) < 1e-9,
-                $"DV147 off ('Classic mode', the parity's Zod rows): the mech {m0?.MaxHealth} HP (health {N(m0?.health ?? 0)}) = Zod's {ZodMechHp}"));
+            sb.AppendLine(OzV11Kit.Verdict(m0 != null && m0.MaxHealth == BaseMechHealth && Math.Abs(m0.health - 0.675676) < 1e-9,
+                $"DV147 off ('Classic mode', the parity's Classic rows): the mech {m0?.MaxHealth} HP (health {N(m0?.health ?? 0)}) = Classic's {BaseMechHealth}"));
             sb.AppendLine(OzV11Kit.Verdict(m1 != null && m1.MaxHealth == MechHp && Math.Abs(m1.health - ZMechHp.Health(m0.health)) < 1e-12 && ZMechHp.Applied == applied0 + 1,
-                $"DV147 on (the game): the mech {m1?.MaxHealth} HP (health {N(m1?.health ?? 0)} = {N(m0?.health ?? 0)} x {N(ZMechHp.Factor)} rounded to six places; {ZodMechHp} x 0.95 = {ZodMechHp * 0.95:0.0}), " +
-                $"{100.0 * (1 - (double)(m1?.MaxHealth ?? 0) / ZodMechHp):0.00} % less"));
+                $"DV147 on (the game): the mech {m1?.MaxHealth} HP (health {N(m1?.health ?? 0)} = {N(m0?.health ?? 0)} x {N(ZMechHp.Factor)} rounded to six places; {BaseMechHealth} x 0.95 = {BaseMechHealth * 0.95:0.0}), " +
+                $"{100.0 * (1 - (double)(m1?.MaxHealth ?? 0) / BaseMechHealth):0.00} % less"));
             var t0 = off.Unit(ZMTank.Type); var t1 = on.Unit(ZMTank.Type);
             sb.AppendLine(OzV11Kit.Verdict(t0 != null && t1 != null && t0.MaxHealth == MTankHp && t1.MaxHealth == MTankHp && t0.health == t1.health,
                 $"the medium tank unchanged: {t0?.MaxHealth} HP off / {t1?.MaxHealth} HP on (its own row, {N(t1?.health ?? 0)}); now {100.0 * ((double)(t1?.MaxHealth ?? 0) / Math.Max(1, m1?.MaxHealth ?? 1) - 1):0.0} % more than the mech"));
@@ -114,7 +114,7 @@ namespace GarisKomando.EditorTools
                     if (!Equals(f.GetValue(a), f.GetValue(b))) bad.Add(kv.Key + "." + f.Name);
                 }
             }
-            sb.AppendLine(OzV11Kit.Verdict(bad.Count == 0 && fields > 100, $"every other value of every row is the same on and off ({fields} values; the APC {on.Unit("apc")?.MaxHealth} HP and the missile launcher {on.Unit("missile_launcher")?.MaxHealth} HP keep Zod's 0.675676)" +
+            sb.AppendLine(OzV11Kit.Verdict(bad.Count == 0 && fields > 100, $"every other value of every row is the same on and off ({fields} values; the APC {on.Unit("apc")?.MaxHealth} HP and the missile launcher {on.Unit("missile_launcher")?.MaxHealth} HP keep Classic's 0.675676)" +
                 (bad.Count > 0 ? ": differs " + string.Join(", ", bad.Take(8)) : "")));
             var bare = string.Join("\n", settings.Replace("\r\n", "\n").Split('\n').Where(l => !l.StartsWith("unit." + ZMTank.Type + ".")));
             ZWorld.MechHpDeviation = false; var b0 = ZSettings.Parse(bare).Unit(ZMTank.Type);
@@ -122,9 +122,9 @@ namespace GarisKomando.EditorTools
             sb.AppendLine(OzV11Kit.Verdict(b0?.MaxHealth == MTankHp && b1?.MaxHealth == MTankHp, $"a settings text without the medium tank's row: its derived row {b0?.MaxHealth} HP off / {b1?.MaxHealth} HP on (an absolute number, not the mech's x 1.10)"));
             int z1; using (ZWorld.MechHpOff()) z1 = ZSettings.Parse(settings).Unit(ZMechHp.Type).MaxHealth;
             bool back = ZWorld.MechHpDeviation;
-            int z2 = ZMechHp.ParseZod(settings).Unit(ZMechHp.Type).MaxHealth;
-            sb.AppendLine(OzV11Kit.Verdict(z1 == ZodMechHp && z2 == ZodMechHp && back && ZWorld.MechHpDeviation,
-                $"with the switch on, the Zod hold (ZWorld.MechHpOff) and the Classic parse (ZMechHp.ParseZod) read Zod's mech: {z1} / {z2} HP; the switch is back on after each"));
+            int z2 = ZMechHp.ParseClassic(settings).Unit(ZMechHp.Type).MaxHealth;
+            sb.AppendLine(OzV11Kit.Verdict(z1 == BaseMechHealth && z2 == BaseMechHealth && back && ZWorld.MechHpDeviation,
+                $"with the switch on, the Classic hold (ZWorld.MechHpOff) and the Classic parse (ZMechHp.ParseClassic) read Classic's mech: {z1} / {z2} HP; the switch is back on after each"));
         }
 
         // ------------------------------------------------------------------ 2. units
@@ -162,12 +162,12 @@ namespace GarisKomando.EditorTools
         {
             var on = Placed(settings, ZMechHp.Type, true); var off = Placed(settings, ZMechHp.Type, false);
             var tOn = Placed(settings, ZMTank.Type, true); var aOn = Placed(settings, "apc", true); var lOn = Placed(settings, "missile_launcher", true);
-            sb.AppendLine(OzV11Kit.Verdict(on.max == MechHp && on.now == MechHp && off.max == ZodMechHp && off.now == ZodMechHp,
+            sb.AppendLine(OzV11Kit.Verdict(on.max == MechHp && on.now == MechHp && off.max == BaseMechHealth && off.now == BaseMechHealth,
                 $"a placed mech: {on.now} / {on.max} HP with DV147, {off.now} / {off.max} HP without"));
-            sb.AppendLine(OzV11Kit.Verdict(tOn.max == MTankHp && aOn.max == ZodMechHp && lOn.max == ZodMechHp,
+            sb.AppendLine(OzV11Kit.Verdict(tOn.max == MTankHp && aOn.max == BaseMechHealth && lOn.max == BaseMechHealth,
                 $"with DV147 on: a placed medium tank {tOn.max} HP, APC {aOn.max} HP, missile launcher {lOn.max} HP (unchanged)"));
             int b1 = BuildOne(settings, map("L02"), true, out string at), b0 = BuildOne(settings, map("L02"), false, out _);
-            sb.AppendLine(OzV11Kit.Verdict(b1 == MechHp * 100000 + MechHp && b0 == ZodMechHp * 100000 + ZodMechHp,
+            sb.AppendLine(OzV11Kit.Verdict(b1 == MechHp * 100000 + MechHp && b0 == BaseMechHealth * 100000 + BaseMechHealth,
                 $"level 2, {at}: a mech built with DV147 comes out with {b1 % 100000} / {b1 / 100000} HP, without {b0 % 100000} / {b0 / 100000} HP"));
         }
 
@@ -183,8 +183,8 @@ namespace GarisKomando.EditorTools
             else
             {
                 var sets = OzUeSetData.Parse(statSets);
-                double zod = sets.zod.TryGetValue(ZMechHp.Type, out var z) && z[(int)UeStat.Health].HasNumber ? z[(int)UeStat.Health].value : -1;
-                sb.AppendLine(OzV11Kit.Verdict(sets.error == null && zod == ZodMechHp && ZWorld.MechHpDeviation, $"its Classic set: mech {zod} HP (Zod's, with the switch on){(sets.error != null ? "; " + sets.error : "")}"));
+                double zod = sets.classic.TryGetValue(ZMechHp.Type, out var z) && z[(int)UeStat.Health].HasNumber ? z[(int)UeStat.Health].value : -1;
+                sb.AppendLine(OzV11Kit.Verdict(sets.error == null && zod == BaseMechHealth && ZWorld.MechHpDeviation, $"its Classic set: mech {zod} HP (Classic's, with the switch on){(sets.error != null ? "; " + sets.error : "")}"));
             }
             var reset = OzUeStatsApply.Make(settings, rules, oz, (id, st) => double.NaN);
             int rr = reset.rows.Unit(ZMechHp.Type).MaxHealth; double rc = reset.table[ZMechHp.Type][(int)UeStat.Health].value;
@@ -198,7 +198,7 @@ namespace GarisKomando.EditorTools
             sb.AppendLine(OzV11Kit.Verdict(or == 7000 && m.MaxHealth == 7000, $"a Custom mech value of the player's (7000 HP) stays his: row {or} HP, a mech made from it {m.MaxHealth} HP (not x 0.95 again)"));
             ZWorld.MechHpDeviation = false;
             var ozOff = OzUeLiveStats.Table(ZSettings.Parse(settings), UeRules.FromGame());
-            sb.AppendLine(OzV11Kit.Verdict(ozOff[ZMechHp.Type][(int)UeStat.Health].value == ZodMechHp, $"with DV147 off ('Classic mode') its GarisKomando set shows the mech at {ozOff[ZMechHp.Type][(int)UeStat.Health].value} HP"));
+            sb.AppendLine(OzV11Kit.Verdict(ozOff[ZMechHp.Type][(int)UeStat.Health].value == BaseMechHealth, $"with DV147 off ('Classic mode') its GarisKomando set shows the mech at {ozOff[ZMechHp.Type][(int)UeStat.Health].value} HP"));
         }
 
         // ------------------------------------------------------------------ 4. the computer
@@ -285,7 +285,7 @@ namespace GarisKomando.EditorTools
 
 #if UNITY_EDITOR
         static string StatSetsText { get { var ta = UnityEngine.Resources.Load<UnityEngine.TextAsset>(OzUeSetData.ResourcePath); return ta ? ta.text : null; } }
-        static readonly string ProofDir = System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_2_20261022/k107_mech_hp_cpu_mix/proof"));
+        static readonly string ProofDir = System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_2_20261022/k107_mech_hp_cpu_mix/proof"));
 
         [UnityEditor.MenuItem("Garis Komando/V1.2/Mech HP + CPU mix: counted rules check (headless, DV147 + DV148)")]
         static void Menu()

@@ -1,7 +1,7 @@
 {
  "format": "GarisKomando big-tank track loop v1",
  "tank": "bizon",
- "note": "Closed centre line (pitch line) of each side's link loop in the MODEL frame (TankRoot space, metres). Points every ~2 cm, ordered in the direction the belt moves when the tank drives FORWARD (top run toward the front). Link i rests at arc length s_i = i * pitch; while driving, link i sits at (s_i + d_side) mod L where d_side = belt travel of that side (forward driving = positive). A link node: position = point(s), rotation = local +Y (Blender) along the tangent, local +Z (Blender) = outward of the loop. Sprocket / idler / guide wheels turn by d_side / pitch_radius about their axle (x), road wheels (TankWheel_N) by d_side / wheel_radius.",
+ "note": "Closed centre line (pitch line) of each side's link loop in the MODEL frame (TankRoot space, metres). Points every ~2 cm, ordered in the direction the belt moves when the tank drives FORWARD (top run toward the front). Link i rests at arc length s_i = i * pitch; while driving, link i sits at (s_i + d_side) mod L where d_side = belt travel of that side (forward driving = positive). A link node: position = point(s), rotation = local +Y (model space) along the tangent, local +Z (model space) = outward of the loop. Sprocket / idler / guide wheels turn by d_side / pitch_radius about their axle (x), road wheels (TankWheel_N) by d_side / wheel_radius.",
  "pitch": 0.47108287396034976,
  "links_per_side": 33,
  "loop_length": 15.545734840691543,

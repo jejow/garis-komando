@@ -32,7 +32,7 @@ namespace GarisKomando.Sim
     }
 
     /// <summary>
-    /// Bridge and chokepoint queueing (the pathing layer's lanes). Zod lets units drive through each other, so a column meeting
+    /// Bridge and chokepoint queueing (the pathing layer's lanes). The baseline lets units drive through each other, so a column meeting
     /// another column on a 2-tile bridge deck just overlaps. With spacing in the sim, two vehicles cannot pass on a deck 32 px
     /// wide (rails impassable, deck 2 tiles) or in any corridor under 4 tiles, and two robots cannot pass
     /// in a 1-tile gap (two files of robots meeting on a deck jam it too). A lane admits traffic in one direction at a time: a
@@ -101,7 +101,7 @@ namespace GarisKomando.Sim
         public void EnsureLanes()
         {
             var pf = W.Path;
-            using var gridKindHold = pf.Kind(ZPathFinder.GridZod);   // 1.5 DV192 / DV193 (kit sim_notes11): the lanes are shared: base grids
+            using var gridKindHold = pf.Kind(ZPathFinder.GridStandard);   // 1.5 DV192 / DV193 (kit sim_notes11): the lanes are shared: base grids
             if (lanesVersion == pf.Version && lanesShort == ShortLanes) return;            // DV44: short chokepoints are lanes too (ZCommit.Lanes.cs)
             lanesShort = ShortLanes; squadRes.Clear(); lanesBuilds++; lanesStamp++;
             lanesVersion = pf.Version;
@@ -315,7 +315,7 @@ namespace GarisKomando.Sim
             return false;
         }
 
-        /// <summary>Path length looked ahead from inside a lane zone (Zod's A* points near a corridor are one tile apart, so the
+        /// <summary>Path length looked ahead from inside a lane zone (the baseline's A* points near a corridor are one tile apart, so the
         /// current leg alone often ends just short of it).</summary>
         const double NearLook = 96;
 

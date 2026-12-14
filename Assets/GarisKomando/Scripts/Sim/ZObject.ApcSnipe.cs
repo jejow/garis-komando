@@ -6,15 +6,15 @@ namespace GarisKomando.Sim
     /// GarisKomando deviation DV143 "the APC's lone driver can be shot out while he is up in the roof hatch" (version 1.2, item 69; part of
     /// the driver-sniping deviation DC2, the same rule as the crane's driver, DV141). An APC with its driver and nobody else aboard
     /// brought him up through the roof hatch to fire, and no sniper, jeep or squad could ever hit him.
-    /// <para>Zod: the APC fires its crew's weapon from inside, never shows anybody and can never be sniped (sets no
+    /// <para>the baseline: the APC fires its crew's weapon from inside, never shows anybody and can never be sniped (sets no
     /// can_be_sniped leaves it false; CanBeSniped simulation). GarisKomando DV87 part C
     /// (ZObject.DriverFire.cs) brings the lone driver up to fire (ApcDriverUp: from the moment the APC has a target until
     /// ZWorld.CraneGunLinger after it last had one), but left him out of the sniping rule: every shot at him went to the hull.</para>
     /// <para>DV143, with ZWorld.ApcSnipeDeviation and DC2 (ZWorld.SnipeDeviation) on:</para>
     /// <list type="bullet">
     /// <item>While the lone driver is up (ApcDriverUp, at most CraneGunLinger after the APC last had a target) the APC is a vehicle
-    /// whose driver can be hit (ZObject.CanBeSniped), like a tank with its lid open and the crane's driver: Zod's list of who can
-    /// snipe (grunt, psycho, sniper, pyro, laser, jeep, gatling), Zod's hit roll and snipe roll with each attacker's own chance
+    /// whose driver can be hit (ZObject.CanBeSniped), like a tank with its lid open and the crane's driver: the baseline's list of who can
+    /// snipe (grunt, psycho, sniper, pyro, laser, jeep, gatling), the baseline's hit roll and snipe roll with each attacker's own chance
     ///  and every GarisKomando factor on that roll (DV27 from behind, DV121), the driver's own health as the pool
     /// (1081 HP for a grunt).</item>
     /// <item>One driver hit on the APC removes at least <see cref="ZWorld.ApcDriverHitFloor"/> HP (the crane driver's floor of
@@ -26,7 +26,7 @@ namespace GarisKomando.Sim
     /// (DV87 part C) and the APC cannot be sniped; when he comes up, whom the APC fires at and its weapon; the hull; every other
     /// vehicle.</item>
     /// </list>
-    /// Deterministic: sim state and sim time only, no draw of its own (Zod's snipe roll is drawn for a hit on the APC while he is up,
+    /// Deterministic: sim state and sim time only, no draw of its own (the baseline's snipe roll is drawn for a hit on the APC while he is up,
     /// as for any vehicle whose driver can be hit), no frame time, no view state. Switch: ZWorld.ApcSnipeDeviation (the game turns it
     /// on at every start, off in 'Classic mode'; headless default off; held off in the parity report's Deviations block and in every
     /// counted check unless the check sets it itself).

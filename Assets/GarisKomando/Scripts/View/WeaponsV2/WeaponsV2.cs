@@ -20,7 +20,7 @@ namespace GarisKomando
     /// bound for grunt / psycho / sniper / tough / pyro).</item>
     /// </list>
     /// The sim is untouched except the listed deviation DV11 (Tough prepare time, parity report Deviations block, toggle oz_tough_prepare):
-    /// damage, range, hit chance, cooldowns are Zod's; everything else here only changes what is drawn and heard.
+    /// damage, range, hit chance, cooldowns are baseline; everything else here only changes what is drawn and heard.
     /// </summary>
     public static class WeaponsV2
     {
@@ -146,7 +146,7 @@ namespace GarisKomando
             t != null && (t.Destroyed || (Enabled && e.flag && e.flag2 && t.Kind != ZKind.Robot && t.Drivers.Count == 0));
 
         /// <summary>CombatView.DrawShot, before a visible hitscan shot is counted: true = the sniper is still aiming, draw nothing
-        /// (no tracer, no sound, no recoil). Zod's damage rolls go on every 0.4 s in the sim; the killing roll always shows.</summary>
+        /// (no tracer, no sound, no recoil). baseline damage rolls go on every 0.4 s in the sim; the killing roll always shows.</summary>
         public static bool SkipShot(ZEvent e, ZObject a, ZObject t, UnitView av)
         {
             if (!Enabled || !Robot(a) || a.Type != "sniper" || !av) return false;

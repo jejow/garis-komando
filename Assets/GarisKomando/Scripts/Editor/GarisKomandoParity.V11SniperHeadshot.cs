@@ -60,7 +60,7 @@ namespace GarisKomando.EditorTools
                 var w = ZWorld.Create(SettingsText, SnhNoUnits(MapText("L02")), seed);
                 w.Bots.Clear();
                 foreach (var (tm, x) in new[] { (Team.Red, 16), (Team.Blue, (w.Map.width - 2) * 16) })
-                {   // keep-alive grunts in far corners that cannot die and do no harm (Zod's no-units rule would end the match)
+                {   // keep-alive grunts in far corners that cannot die and do no harm (the baseline's no-units rule would end the match)
                     var d = w.CreateObject("robot", "grunt", x, 16, tm);
                     d.MaxHealth = d.Health = 1000000000; d.Damage = 0;
                 }

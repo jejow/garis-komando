@@ -5,7 +5,7 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// Cause: the L17 map parks the red medium tank (85,34) with its
-    /// centre exactly on the red fort's exit point (Zod GetBuildingCreationMovePoint, fort_back LocY - 16); Zod has no unit collision, so
+    /// centre exactly on the red fort's exit point (the baseline GetBuildingCreationMovePoint, fort_back LocY - 16); the baseline has no unit collision, so
     /// there it never mattered, but with the GarisKomando spacing (ZPathing) the new robots force-move into a parked vehicle they may not touch
     /// (pass-through 1 s, pushed back out, 20+ s). The L02 head start parked its mech 1 tile from the red gate, and four L17 car-park
     /// vehicles stand straight in front of their factory doors. Three parts, all deterministic (object order, no random draw):
@@ -18,7 +18,7 @@ namespace GarisKomando.Sim
     ///     line, just outside the building) and walks (path finding) to the nearest free exit cell instead; a unit already outside that is
     ///     stuck on its exit move against such a blocker is sent to the nearest free cell (ZStuckGuard) instead of passing through it.
     ///  3. empty vehicles stay hard obstacles of the pathing layer (ZPathing.Static: gate spacing, detours, DV36) and every side of a
-    ///     parked vehicle is reachable (part 1), so a robot ordered to board walks to the side it comes from and gets in (Zod's Enter).
+    ///     parked vehicle is reachable (part 1), so a robot ordered to board walks to the side it comes from and gets in (the baseline's Enter).
     /// Switch: <see cref="ExitLanesDeviation"/> (ZGame: PlayerPrefs oz_exit_lanes, default on, off in 'Classic mode'); static default off, so
     /// the parity rows and headless tools keep base map positions unless they opt in.
     /// </summary>
@@ -38,7 +38,7 @@ namespace GarisKomando.Sim
         public const int ShoreRing = 1;
 
         /// <summary>DV66: decor the sim does not know (street lamps, signs, hydrants, bins: the view's Environment/DEC_* props), as discs
-        /// (x, y, r) in Zod px, set by ZGame before ZWorld.Create for the map file <see cref="ParkingKeepOutMap"/>: a vehicle is never
+        /// (x, y, r) in the baseline px, set by ZGame before ZWorld.Create for the map file <see cref="ParkingKeepOutMap"/>: a vehicle is never
         /// parked on one (a lamp post through a tank). Empty = none (headless tests unless they load a list).</summary>
         public static List<(int x, int y, int r)> ParkingKeepOut = new List<(int, int, int)>();
         public static string ParkingKeepOutMap;
@@ -58,7 +58,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>A fort's gate face (px, half-open): the fort's full front width, <see cref="GateFaceDepth"/> tiles deep on the side its
-        /// exit point lies (Zod GetBuildingCreationMovePoint).</summary>
+        /// exit point lies (the baseline GetBuildingCreationMovePoint).</summary>
         public static bool GateFace(ZObject b, out int x0, out int y0, out int x1, out int y1)
         {
             x0 = y0 = x1 = y1 = 0;
@@ -319,7 +319,7 @@ namespace GarisKomando.Sim
             return best < double.MaxValue;
         }
 
-        /// <summary>DV66: a new vehicle's exit move ends with its whole box this far (px) clear of the building's box. Zod: the vehicle
+        /// <summary>DV66: a new vehicle's exit move ends with its whole box this far (px) clear of the building's box. the baseline: the vehicle
         /// factory is 4 x 5 tiles  and its exit point lies 96 px down, 16 px below the box, so a 32 px vehicle ends
         /// the FORCE_MOVE  with its tail flush in the door and turns there.</summary>
         public const int VehicleExitClearPx = 12;
@@ -344,7 +344,7 @@ namespace GarisKomando.Sim
 
         /// <summary>Moves a new vehicle's exit point (ex, ey) out along the exit line until its box clears b's box by
         /// <see cref="VehicleExitClearPx"/> (at most 3 tiles): only onto tiles a vehicle may stand on, clear of other buildings and of
-        /// units that do not make way; otherwise Zod's point stays.</summary>
+        /// units that do not make way; otherwise the baseline's point stays.</summary>
         void VehicleExitPoint(ZObject b, ZObject u, int cx, int cy, ref int ex, ref int ey)
         {
             double dx = ex - cx, dy = ey - cy, l = Math.Sqrt(dx * dx + dy * dy); if (l < 1e-6) return;
@@ -354,7 +354,7 @@ namespace GarisKomando.Sim
             {
                 int px = (int)Math.Round(ex + ux * s), py = (int)Math.Round(ey + uy * s);
                 if (px - hw < b.LocX + b.WidthPix && b.LocX < px + hw && py - hh < b.LocY + b.HeightPix && b.LocY < py + hh) continue;   // not clear yet
-                if (s == 0) return;                                                           // Zod's point is clear already
+                if (s == 0) return;                                                           // the baseline's point is clear already
                 int bw = (u.WidthPix >> 1) - 1, bh = (u.HeightPix >> 1) - 1;
                 for (int j = -1; j <= 1; j += 2)
                     for (int i = -1; i <= 1; i += 2)
@@ -368,7 +368,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>BuildingCreateUnit hook: the new robot squad's exit. Zod: one FORCE_MOVE (a straight line) to the exit point. DV66:
+        /// <summary>BuildingCreateUnit hook: the new robot squad's exit. the baseline: one FORCE_MOVE (a straight line) to the exit point. DV66:
         /// when a parked vehicle / cannon / idle vehicle takes the exit point, the squad steps out of the door (on the exit line, just
         /// outside the building) and walks to the nearest free exit cell.</summary>
         void AddExitWaypoints(ZObject b, ZObject u, int cx, int cy, int ex, int ey)
@@ -386,11 +386,11 @@ namespace GarisKomando.Sim
                 if (!inside) { thx = (int)Math.Round(px + ux * 6); thy = (int)Math.Round(py + uy * 6); break; }
             }
             if (!FreeExitCell(u, cx, cy, ex, ey, out int fx, out int fy))
-            { u.Waypoints.Add(new ZWaypoint { mode = WpMode.ForceMove, refId = -1, x = ex, y = ey }); return; }   // no free cell at all: Zod's exit (the guard's fallback)
+            { u.Waypoints.Add(new ZWaypoint { mode = WpMode.ForceMove, refId = -1, x = ex, y = ey }); return; }   // no free cell at all: the baseline's exit (the guard's fallback)
             if (DoorTaken(u, thx, thy))
             {   // review round 1: the door point itself is taken (a hull left on the gate, flush with the wall): the next free spot across
                 // the door's width (a fort gate is ~3 tiles wide, a hull 2), on the free cell's side first; the squad walks out there in
-                // a straight line through the opening (Zod's FORCE_MOVE), then to the free exit cell (path finding)
+                // a straight line through the opening (the baseline's FORCE_MOVE), then to the free exit cell (path finding)
                 double nxv = -uy, nyv = ux; int sgn = (fx - thx) * nxv + (fy - thy) * nyv >= 0 ? 1 : -1;
                 int half = b.IsFort ? FortDoorHalf : FactoryDoorHalf; bool ok = false; int dxo = thx, dyo = thy;
                 for (int k = 4; k <= half && !ok; k += 2)
@@ -399,7 +399,7 @@ namespace GarisKomando.Sim
                         dxo = (int)Math.Round(thx + nxv * sd * k); dyo = (int)Math.Round(thy + nyv * sd * k);
                         if (Path.TilePassable(dxo >> 4, dyo >> 4, true) && !DoorTaken(u, dxo, dyo) && !LineTaken(u, cx, cy, dxo, dyo)) { ok = true; break; }
                     }
-                if (!ok) { u.Waypoints.Add(new ZWaypoint { mode = WpMode.ForceMove, refId = -1, x = ex, y = ey }); return; }   // the whole door is taken: Zod's exit (the guard's fallback)
+                if (!ok) { u.Waypoints.Add(new ZWaypoint { mode = WpMode.ForceMove, refId = -1, x = ex, y = ey }); return; }   // the whole door is taken: the baseline's exit (the guard's fallback)
                 FreeExitCell(u, cx + (dxo - thx), cy + (dyo - thy), ex + (dxo - thx), ey + (dyo - thy), out fx, out fy);   // the free cell on that side
                 u.Waypoints.Add(new ZWaypoint { mode = WpMode.ForceMove, refId = -1, x = dxo, y = dyo });
                 u.Waypoints.Add(ZWaypoint.Move(fx, fy));

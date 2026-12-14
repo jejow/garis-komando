@@ -10,14 +10,14 @@ namespace GarisKomando
     /// T = flight time (seeded per robot), apex H = rise x 1.7 m x (robot height / 3.5 m), landing distance D up to
     /// <see cref="MaxLandM"/> AWAY from the blast centre, tumbling about one to two turns; gravity is reduced for the flight
     /// (g' = 8 H / T^2 applied as an upward counter-acceleration on every bone) so the body lands at T, then real physics settles it.
-    /// (a knob). View only: the sim deleted the robot on the death tick like Zod.
+    /// (a knob). View only: the sim deleted the robot on the death tick like the baseline.
     /// </summary>
     public class RagdollFlight : MonoBehaviour
     {
         /// <summary>
         /// Off: the blast throws the ragdoll with full
-        /// gravity (RobotRagdoll.Launch + RagdollFlail); Zod's 3.5-4.4 s sprite flight stays available as a switch.</summary>
-        public static bool ZodFlight = false;
+        /// gravity (RobotRagdoll.Launch + RagdollFlail); baseline 3.5-4.4 s sprite flight stays available as a switch.</summary>
+        public static bool ClassicFlight = false;
         public static float MaxLandM = 6f, ApexPerRise = 1.7f;
         public static int Flights { get; private set; }
 
@@ -25,10 +25,10 @@ namespace GarisKomando
 
         public float Duration => T;
 
-        /// <summary>Starts the flight on a ragdoll RobotRagdoll.Launch just built. seed: per robot (Zod rand()).</summary>
+        /// <summary>Starts the flight on a ragdoll RobotRagdoll.Launch just built. seed: per robot (baseline rand()).</summary>
         public static RagdollFlight Begin(GameObject robot, Vector3 blast, uint seed, float robotHeight)
         {
-            if (!ZodFlight || !robot) return null;
+            if (!ClassicFlight || !robot) return null;
             var f = robot.AddComponent<RagdollFlight>();
             f.Init(blast, seed, robotHeight);
             Flights++;
@@ -57,7 +57,7 @@ namespace GarisKomando
                 if (!hips) hips = rb;                                                              // RobotRagdoll adds the hips first
             }
             if (hips)
-            {   // Zod die5: the body flips over in the air (33 frames over the flight): one to two slow turns about the side axis
+            {   // Baseline die5: the body flips over in the air (33 frames over the flight): one to two slow turns about the side axis
                 float turns = 1f + ((seed >> 8) & 255u) / 255f;
                 hips.angularVelocity = Vector3.Cross(Vector3.up, away) * (turns * 2f * Mathf.PI / T) + Vector3.up * (((seed >> 20) & 1u) == 0u ? 0.6f : -0.6f);
             }

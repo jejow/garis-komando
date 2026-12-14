@@ -20,7 +20,7 @@ namespace GarisKomando
     /// raised foot coming back down to the other foot's height, in the unit's own frame, so slopes, bobbing and body
     /// wobble cancel out; distance cadence while the animator is culled off screen).
     ///
-    /// Surfaces (TrackSurface): Zod tile classes (roads, water, rock; bilinear so edges fade over a tile) + the level's own
+    /// Surfaces (TrackSurface): baseline tile classes (roads, water, rock; bilinear so edges fade over a tile) + the level's own
     /// ground paint read back once from the GPU at 0.5 m (saturated = sand / dirt / flower fields = soft; grey = concrete,
     /// asphalt = hard), so the L17 concrete plates stay clean while its rust-brown dirt patches take prints. Full prints
     /// on sand / dirt, faint (0.2) on roads and concrete, none on water (the fx wading ripples own that), none on bridge
@@ -726,7 +726,7 @@ namespace GarisKomando
 
     /// <summary>
     /// What the ground under a point is, for prints and dust. Built once per level (TrackMarks.Start):
-    /// - Zod tile classes (ZMapData.ClassAt), bilinear between tile centres so a print fades over ~1 tile at a road edge;
+    /// - baseline tile classes (ZMapData.ClassAt), bilinear between tile centres so a print fades over ~1 tile at a road edge;
     /// - the level's ground paint (TER_Ground's _BaseMap, planar over the terrain extent x -apron..W*2+apron, z apron..-(H*2+apron),
     ///   level_terrain_data.py / paint_l0x_ground.py) blitted once to a 0.5 m grid and read back: saturation = soft ground
     ///   (sand, dirt, flower fields), grey = hard (L17 concrete plates, asphalt); the orientation (u / v flips) is checked
@@ -1040,7 +1040,7 @@ namespace GarisKomando
             }
         }
 
-        /// <summary>Summed colour variance inside each Zod tile class, sampling every tile centre.</summary>
+        /// <summary>Summed colour variance inside each baseline tile class, sampling every tile centre.</summary>
         double Spread(Color32[] px, bool flipU, bool flipV)
         {
             var sum = new double[5, 3]; var sq = new double[5, 3]; var n = new int[5];

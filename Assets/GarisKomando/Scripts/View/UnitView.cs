@@ -10,7 +10,7 @@ namespace GarisKomando
     /// turret / cannon aim at the attack target, and base client deaths: blown through the air after a
     /// missile hit, melted after a flame hit, else a death animation; vehicles and cannons leave a burnt wreck that sinks.
     /// slew to their target, jeeps lean into turns, weave and bounce, moving vehicles kick up dust. A tank's turret flies
-    /// off on death and lands exactly where Zod's turret debris missile explodes. Units keep a little space: a view-side
+    /// off on death and lands exactly where baseline turret debris missile explodes. Units keep a little space: a view-side
     /// separation pushes overlapping units apart (base sim lets them overlap; the sim positions stay untouched).
     /// </summary>
     [DefaultExecutionOrder(60)]   // after CombatView, so a death seen this frame animates instead of vanishing
@@ -26,11 +26,11 @@ namespace GarisKomando
         SkinnedMeshRenderer skin; MaterialPropertyBlock bandBlock; WeaponHold hold;
         static readonly int AccentLoId = Shader.PropertyToID("_AccentLo"), AccentHiId = Shader.PropertyToID("_AccentHi");
         Vector3 disp, dispVel; bool dispInit;                                                   // smoothed robot display position
-        // minimum dwell, not every flicker of the sim's IsMoving (Zod's 1 s ScuffleUnits nudges, squad stops, spacing pushes)
+        // minimum dwell, not every flicker of the sim's IsMoving (baseline 1 s ScuffleUnits nudges, squad stops, spacing pushes)
         bool walkShown, sepTouch; float gaitT = 10f;                                          // sepTouch: within the spacing + 0.12 m of a unit
         const float WalkOn = 0.3f, WalkOff = 0.15f, MinStand = 0.25f, MinWalk = 0.45f;          // drawn root speed (m/s); dwell (s)
         // (Sim/ZSeparation.cs Gate: queue / hold / sidestep, PushApart, Unstack, regroup) a walking robot's drawn body often
-        // creeps or stops while Zod's Dx/Dy stays set, and the legs read that sim velocity: full strides on a creeping body,
+        // creeps or stops while baseline Dx/Dy stays set, and the legs read that sim velocity: full strides on a creeping body,
         // walk <-> run flicker, a body turning to one-tick sidestep headings. The legs now read the DRAWN body only: stride = its
         // real step speed (slew-limited), gait = its speed with hysteresis, facing = its low-passed direction; a standing robot
         // ignores sim jostle below StandHold (m). Vehicles: HullSteer (path-following hull, dead zone, hold, commit).
@@ -57,7 +57,7 @@ namespace GarisKomando
         Vector3 basePos, sepOffset, sepCorr; float radius, weight, maxSep; float bandH = -1f;
         static readonly List<UnitView> Live = new List<UnitView>(); static int lastSolve = -1;
         static bool[] sepOn = new bool[256];
-        /// <summary>Static view obstacles (x, z, radius; radius 0 = gone): L17 lamp posts stand on walkable Zod tiles, so robots
+        /// <summary>Static view obstacles (x, z, radius; radius 0 = gone): L17 lamp posts stand on walkable baseline tiles, so robots
         /// </summary>
         public static readonly List<Vector3> Obstacles = new List<Vector3>();
         Transform tossed; Vector3 tossFrom, tossTo, tossAxis; float tossT, tossDur = -1, tossSpin, tossApex; bool tossLanded;
@@ -69,7 +69,7 @@ namespace GarisKomando
         BS01Stance stance;                                                                        // robot_models_v2: sniper kneel / prone, tough prepare / aim / fire, psycho burst shake
         /// <summary>robot_models_v2: UnitAim holds a rocket while the Tough's tough_prepare still lowers the tube onto the target.</summary>
         public bool StanceHoldsFire => (stance && stance.HoldsFire) || ToughAimEase.HoldsFire(this);   // K324: also while a Tough's drawn tube still turns onto its aim (View/ToughAimEase.cs)
-        // crews_v1: a cannon on one of Zod's 4 fort turret spots  is drawn exactly on its tower pad, on the ring
+        // crews_v1: a cannon on one of the baseline 4 fort turret spots  is drawn exactly on its tower pad, on the ring
         // mount (TowerMounts), never on the terrain under its sim centre (that was 3.7 m off the pad and inside the fort)
         int towerState, towerPad = -1, towerTries; Transform towerFort; Vector3 towerAxis;
         /// <summary>crews_v1: this cannon stands on a fort tower pad (BoardingView, SelectionOverlay, CombatView read it).</summary>
@@ -244,7 +244,7 @@ namespace GarisKomando
         // ------------------------------------------------------------------ death
         public void Die(bool fire, bool missile, Vector3 blast) => Die(fire, missile, blast, -1, 1f);
 
-        /// <summary>deaths_mech_v1: killerId seeds the pop variant (Zod rand() % 4) and the Shares mix; proximity = how close to the
+        /// <summary>deaths_mech_v1: killerId seeds the pop variant (baseline rand() % 4) and the Shares mix; proximity = how close to the
         /// blast centre (CombatView.BlastNear, 1 .. 1.6).</summary>
         public void Die(bool fire, bool missile, Vector3 blast, int killerId, float proximity = 1f)
         {
@@ -262,7 +262,7 @@ namespace GarisKomando
             if (Obj.Kind == ZKind.Robot)
             {
                 // deaths_mech_v1: base client rule: a splash hit in the last 1.5 s -> the body flies (ragdoll +
-                // Zod's 3.5-4.4 s flight, RagdollFlight), a flame -> melt, every other kill -> one of four pop deaths (RobotPopDeath);
+                // baseline 3.5-4.4 s flight, RagdollFlight), a flame -> melt, every other kill -> one of four pop deaths (RobotPopDeath);
                 // picked deterministically from the robot and killer ids (RobotDeathRule), on the blast / kill frame
                 var killer = killerId >= 0 ? game.World.GetAny(killerId) : null;
                 var kind = RobotDeathRule.Pick(Obj.Id, killerId, killer != null ? killer.Type : null, fire, missile, out int variant);
@@ -278,7 +278,7 @@ namespace GarisKomando
                     Popped = true; OzDeathTrace.Mode(this, "pop " + variant);
                     Hide(); return;                                                                     // the model is gone at once
                 }
-                if (kind != RobotDeathKind.Melt && RobotRagdoll.CanStart() && (ragdoll = RobotRagdoll.Launch(gameObject, transform.position - blast, missile && RagdollFlight.ZodFlight ? 0.02f : RagdollStrength(missile, proximity),
+                if (kind != RobotDeathKind.Melt && RobotRagdoll.CanStart() && (ragdoll = RobotRagdoll.Launch(gameObject, transform.position - blast, missile && RagdollFlight.ClassicFlight ? 0.02f : RagdollStrength(missile, proximity),
                         missile ? Mathf.Clamp(proximity * 0.85f, 0.25f, 1.3f) : 1f, RobotDeathRule.Hash(Obj.Id, killerId, 9u))))
                 {
                     death = Death.Ragdoll;
@@ -289,7 +289,7 @@ namespace GarisKomando
                 else if (missile)
                 {
                     death = Death.Airborne;
-                    if (RagdollFlight.ZodFlight) { airT = 3.5f + 0.1f * (fh % 10u); airH = (1.3f + 0.01f * ((fh >> 4) % 200u)) * RagdollFlight.ApexPerRise * RobotHeight() / 3.5f; }   // Zod ERobotTurrent
+                    if (RagdollFlight.ClassicFlight) { airT = 3.5f + 0.1f * (fh % 10u); airH = (1.3f + 0.01f * ((fh >> 4) % 200u)) * RagdollFlight.ApexPerRise * RobotHeight() / 3.5f; }   // Baseline ERobotTurrent
                     else { airT = 1.0f + 0.04f * (fh % 10u); airH = 1.6f + 0.1f * ((fh >> 4) % 10u); }
                     var away = transform.position - blast; away.y = 0; if (away.sqrMagnitude < 0.01f) away = Random.insideUnitSphere; away.y = 0;
                     deathTo = transform.position + away.normalized * RagdollFlight.MaxLandM * (0.35f + 0.65f * ((fh >> 16) & 1023u) / 1023f);
@@ -302,7 +302,7 @@ namespace GarisKomando
                 }
                 else if (fire) { death = Death.Melt; if (anim) { anim.speed = 0.7f; anim.CrossFadeInFixedTime("death_side", 0.1f); } }
                 else { death = Death.Anim; if (anim) { anim.speed = 1; anim.CrossFadeInFixedTime(Random.value < 0.5f ? "death_back" : "death_side", 0.1f); } }
-                OzDeathTrace.Mode(this, death == Death.Ragdoll && missile && RagdollFlight.ZodFlight ? "ragdoll + Zod flight" : death.ToString());
+                OzDeathTrace.Mode(this, death == Death.Ragdoll && missile && RagdollFlight.ClassicFlight ? "ragdoll + Classic flight" : death.ToString());
             }
             else
             {
@@ -311,7 +311,7 @@ namespace GarisKomando
             if (Obj.Kind == ZKind.Robot) Live.Remove(this);
         }
 
-        /// <summary>Classic Z: the turret is blown up into the air, spinning, and crashes down. It lands where and when the
+        /// <summary>Classic rules: the turret is blown up into the air, spinning, and crashes down. It lands where and when the
         /// sim's turret debris missile explodes (40 HP r40, 3-4 s later, random spot nearby).</summary>
         void TossTurret()
         {
@@ -391,7 +391,7 @@ namespace GarisKomando
             {
                 case Death.Airborne:
                 {
-                    float T = airT; float k = Mathf.Clamp01(deathT / T);                            // deaths_mech_v1: Zod's 3.5-4.4 s (was 1.3 s)
+                    float T = airT; float k = Mathf.Clamp01(deathT / T);                            // deaths_mech_v1: baseline 3.5-4.4 s (was 1.3 s)
                     var p = Vector3.Lerp(deathFrom, deathTo, k); p.y += Mathf.Sin(k * Mathf.PI) * airH;
                     transform.position = p;
                     if (k > 0.5f && LavaLanding(p)) break;                                  // 1.3 level 7: it came down in lava
@@ -477,12 +477,12 @@ namespace GarisKomando
             if (towerState == 0 && Obj.Kind == ZKind.Cannon) ResolveTower();                          // crews_v1
             SetOwner(CaptureHold.Shown(Obj));                                                          // boarding_nb_v1 NB17: grey until the robot sits inside
             var p = game.CenterWorldSmooth(Obj);                                                        // parity P4: base client SmoothMove, no tick judder
-            // GarisKomando pathing (Sim/ZPathing.cs): a unit held in a queue / at a lane keeps Zod's heading (Dx/Dy) but stands: no walk
+            // GarisKomando pathing (Sim/ZPathing.cs): a unit held in a queue / at a lane keeps baseline heading (Dx/Dy) but stands: no walk
             // cycle, dust, bounce or turning in place. With the layer on the squad keeps 14 px (1.75 m) in the sim: no view slots.
             bool moving = Obj.IsMoving && !Obj.PathHeld;
             if (OzCraneDeck.Hold(this, Obj, ref p)) moving = false;   // 1.5 kit factory_restore_crane_r3 R3.6: a crane repairing a destroyed bridge stands on its deck, at the broken edge (View/OzCraneDeck.cs)
             bool simSpacing = game.World.Pathing != null && game.World.Pathing.Enabled;
-            // view-only squad formation: in Zod every member walks the leader's exact path on top of the others (no
+            // view-only squad formation: in the baseline every member walks the leader's exact path on top of the others (no
             // formation offsets, spread only by ScuffleUnits when idle), so a moving squad would read as one robot.
             bool squadMoving = !simSpacing && Obj.IsMinion && Obj.IsMoving && Obj.Leader.IsMoving;
             formation = Mathf.MoveTowards(formation, squadMoving ? 1f : 0f, dt * 1.5f);
@@ -652,7 +652,7 @@ namespace GarisKomando
                 // motion_v1: run while the sim runs; a held / creeping moment keeps the last gait (no walk <-> run flicker)
                 if (Obj.IsMoving) runShown = (Obj.Leader ?? Obj).IsRunning || Obj.FortRushOn || Obj.YieldRunOn;                  // boarding_nb_v1 DV34: rushing a fort door
                 bool running = runShown;
-                // motion_v1: stride = the drawn body's real speed (= Zod's SpeedOffsetPercent while it keeps up with the sim: ground,
+                // motion_v1: stride = the drawn body's real speed (= baseline SpeedOffsetPercent while it keeps up with the sim: ground,
                 // road, running); the sim velocity stays set while the pathing layer queues / holds the unit, so it slid the feet
                 // speed (MoveSpeed / 8 = 1.75 m/s for a grunt), so a robot walking 2.6 m/s played the clip at 1.3x and every planted
                 // boot skated forward ~1.5 m/s: the clip rate now follows the drawn speed over the clip's own stride (x model scale)
@@ -663,7 +663,7 @@ namespace GarisKomando
                 wantUp = IsTough ? (Time.time < fireAnimUntil ? "up_bazooka_fire" : "up_bazooka_idle") : engaged ? "up_shooting" : "aim_hold";
             }
             else if (IsTough && Time.time < fireAnimUntil && state == "bazooka_fire") { }         // let bazooka_fire play out (take2 legs verify: only while the base layer plays it, never walking legs on a standing Tough)
-            else if (engaged) { SetState(IsTough ? "bazooka_idle" : "shooting", 0.12f); anim.speed = animMul * (IsTough ? 1f : ShootRate()); }   // parity P6: one loop per Zod fire cycle
+            else if (engaged) { SetState(IsTough ? "bazooka_idle" : "shooting", 0.12f); anim.speed = animMul * (IsTough ? 1f : ShootRate()); }   // parity P6: one loop per baseline fire cycle
             else { SetState(IsTough ? "bazooka_idle" : "idle", 0.2f); anim.speed = animMul; }
             // state, so the moment a robot stopped, the walk clip still fading out jumped from its 0.35x stride speed to the idle's 1x
             // and the fading legs snapped forward. Speed changes now ease at 4 / s (a 0.35 -> 1 change takes 0.16 s); throws keep 1x.
@@ -771,7 +771,7 @@ namespace GarisKomando
         }
 
         /// <summary>
-        /// most this x max(its own Zod move speed, its current sim speed incl. road / running) towards its sim position (squad slot
+        /// most this x max(its own baseline move speed, its current sim speed incl. road / running) towards its sim position (squad slot
         /// </summary>
         public static float ViewSpeedCap = 1f;
 
@@ -788,7 +788,7 @@ namespace GarisKomando
                 float len = 0.2f;
                 var rc = anim ? anim.runtimeAnimatorController : null;
                 if (rc) foreach (var c in rc.animationClips) if (c && c.name == "shooting") { len = c.length; break; }
-                shootRate = ZodClientFire.ShootClipRate(Obj.Type, len);
+                shootRate = ShotAnimationClock.ShootClipRate(Obj.Type, len);
             }
             return shootRate;
         }

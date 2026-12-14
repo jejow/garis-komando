@@ -4,11 +4,11 @@ namespace GarisKomando.Sim
 {
     /// <summary>
     /// "modern RTS orders" (The base game had none of these; Shift-queue, Ctrl+0-9, double-click and attack-move already exist):
-    ///  * PATROL: a looping attack-move between where the unit stood (A) and the clicked point (B). Each leg is Zod's own attack-move
+    ///  * PATROL: a looping attack-move between where the unit stood (A) and the clicked point (B). Each leg is the baseline's own attack-move
     ///    waypoint (MOVE with attackTo CheckAttackTo: an enemy in agro range gets an ATTACK waypoint in front, the
     ///    leg resumes after the fight); when a leg ends the next one is issued toward the other end, for ever, until any new order.
-    ///    Kept as a patrol record on the unit (not a new WpMode: WpMode mirrors simulation's modes and every Zod move path stays the same).
-    ///  * STOP: Zod's empty SEND_WAYPOINTS (the unit stops where it is; it still fights what comes into range).
+    ///    Kept as a patrol record on the unit (not a new WpMode: WpMode mirrors simulation's modes and every the baseline move path stays the same).
+    ///  * STOP: the baseline's empty SEND_WAYPOINTS (the unit stops where it is; it still fights what comes into range).
     ///  * HOLD POSITION: stop, and no automatic walking: passive engagement only fires at enemies already in range (no AGRO chase, no
     ///    auto-grab of flags / vehicles / crates, no squad help call), until any new order.
     /// Pure sim, deterministic (no random draw of its own, fixed object order; the leg is issued inside the unit's own tick), commands
@@ -46,7 +46,7 @@ namespace GarisKomando.Sim
 
     public sealed partial class ZWorld
     {
-        /// <summary>DV68 (CTL1): patrol / stop / hold-position orders. Off = refused (Zod has none).</summary>
+        /// <summary>DV68 (CTL1): patrol / stop / hold-position orders. Off = refused (the baseline has none).</summary>
         public static bool PatrolDeviation = true;
 
         /// <summary>PATROL from where the unit stands to (bx, by) and back, for ever (until any new order).</summary>
@@ -60,7 +60,7 @@ namespace GarisKomando.Sim
             return true;
         }
 
-        /// <summary>STOP: Zod's empty waypoint list.</summary>
+        /// <summary>STOP: the baseline's empty waypoint list.</summary>
         public bool SendStop(Team team, ZObject o) => SendWaypoints(team, o, new List<ZWaypoint>());
 
         /// <summary>HOLD POSITION: stop, then fire only at enemies in range (no chase, no auto-grab, no help call).</summary>

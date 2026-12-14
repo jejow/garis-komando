@@ -20,7 +20,7 @@ namespace GarisKomando.EditorTools
     /// Counted every game second for every unit of the computer:
     /// <para>1 the centre bridge's red end box (tiles x 54-72, y 61-76: the deck's last tiles, the bank, the road and the red fort's door at
     /// (63, 75)): every stay of 50 s or more, split into seconds standing WITH an order (stuck or queued) and standing with NO order (idle:
-    /// waiting for the computer's next order round, Zod's planner, Sim/ZBot.cs Stage1AI_3).</para>
+    /// waiting for the computer's next order round, baseline planner, Sim/ZBot.cs Stage1AI_3).</para>
     /// <para>2 every crossing of the centre river (from the last second on one bank to the first on the other, x 50-75): its time, over the
     /// deck or wading, and the seconds it stood still with an order on the way.</para>
     /// <para>3 the centre bridge's queue (Sim/ZBridges.cs): its longest wait and its give-ups.</para>

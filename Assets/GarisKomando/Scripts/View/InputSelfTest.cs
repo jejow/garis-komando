@@ -96,11 +96,11 @@ namespace GarisKomando
             float moved = (rc.transform.position - camBefore).magnitude;
             Check("1 again (double tap) centres the camera on the group", moved > 10f, $"camera moved {moved:F1} m");
             yield return new WaitForSeconds(0.5f);
-            // Ctrl+A: all own robots + vehicles (Zod)
+            // Ctrl+A: all own robots + vehicles (the baseline)
             yield return Keys(Key.LeftCtrl, Key.A);
             int expect = game.World.OwnedSelectable(game.player).Count(o => o.Kind == ZKind.Robot || o.Kind == ZKind.Vehicle);
             if (ShotPath != null) { ScreenCapture.CaptureScreenshot(ShotPath); yield return Frames(3); }
-            Check("Ctrl+A selects all robots and vehicles (Zod)", input.Selection.Count == expect && expect > 0, $"{input.Selection.Count}/{expect}");
+            Check("Ctrl+A selects all robots and vehicles (Classic)", input.Selection.Count == expect && expect > 0, $"{input.Selection.Count}/{expect}");
             // double-click: all units of that type on screen
             rc.FlyTo(game.CenterWorld(a)); yield return new WaitForSeconds(1.2f);
             yield return Click(EmptyGround());

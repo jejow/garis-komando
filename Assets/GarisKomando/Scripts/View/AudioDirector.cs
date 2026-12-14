@@ -702,7 +702,7 @@ namespace GarisKomando
             {
                 var vp = cam.WorldToViewportPoint(pos);
                 if (OzFpsView.Own(pos)) vp = new Vector3(0.5f, 0.5f, 1f);   // 1.4 fps_view: the viewed unit's own sound is in view (View/OzFpsView.cs); false while the view is off
-                bool inView = vp.z > 0 && vp.x > -0.35f && vp.x < 1.35f && vp.y > -0.35f && vp.y < 1.35f;       // Zod PlayWavRestricted, as CombatAudio
+                bool inView = vp.z > 0 && vp.x > -0.35f && vp.x < 1.35f && vp.y > -0.35f && vp.y < 1.35f;       // Playback margins match CombatAudio
                 if (!inView)
                 {
                     bool near = vp.z > 0 && vp.x > -1.5f && vp.x < 2.5f && vp.y > -1.5f && vp.y < 2.5f;
@@ -1361,7 +1361,7 @@ namespace GarisKomando
         /// <summary>The death tables are loaded: LegacyMatch.RobotDeath and CombatView.Sniped leave the robot death sound to the director
         /// </summary>
         public static bool DeathVoicesLive => I && I.Loaded && I.deathVoices && I.HasClips("death_robot") && I.HasClips("death_cry_bullet");
-        /// <summary>For a run-over / crush mechanic (Zod has none): mark the robot just before it dies and its death plays the crush pools.</summary>
+        /// <summary>For a run-over / crush mechanic: mark the robot just before it dies and its death plays the crush pools.</summary>
         public static void MarkCrushed(int robotId) { if (I) I.crushMarks[robotId] = Time.time; }
         /// <summary>
         /// has Rachel's "Driver sniped" or Alan's "Gotcha" in the same frame; a cry on top was three voices at once). False = not live
@@ -1384,7 +1384,7 @@ namespace GarisKomando
             return l;
         }
 
-        /// <summary>Death type from the sim: crush = a falling turret / wreck / rock chunk (Zod DeathDebris, lands 3-10 s after its owner
+        /// <summary>Death type from the sim: crush = a falling turret / wreck / rock chunk (falling debris, lands 3-10 s after its owner
         /// died) or MarkCrushed; fire = pyro fire in the last 1.5 s; laser = a laser's hitscan; blast = a missile / shell / grenade in the
         /// last 1.5 s; everything else a bullet.</summary>
         DeathVoices.Cause DeathCauseOf(ZEvent e, ZObject o, ZObject killer)
@@ -1744,7 +1744,7 @@ namespace GarisKomando
         /// <summary>Set true when the production window calls Announce itself (then ProductionChanged is ignored).</summary>
         public static bool manualProductionAnnounce;
 
-        // ---- game over (Zod end animations: sting -> Rachel +0.8 s -> one Alan face every 1.2 s, max 6)
+        // ---- game over (end animations: sting -> Rachel +0.8 s -> one Alan face every 1.2 s, max 6)
         bool gameOver;
         void OnGameOver(Team winner)
         {
@@ -2426,7 +2426,7 @@ namespace GarisKomando
         { { "grunt", "Grunts" }, { "psycho", "Psychos" }, { "sniper", "Snipers" }, { "tough", "Toughs" }, { "laser", "Lasers" }, { "pyro", "Pyros" } };
 
         void SelectionVoice()
-        {   // Zod ZObject::PlaySelectedAnim: HUD unit = random member; robots 50 % generic / 50 % '<Type>s ...', vehicles + cannons generic
+        {   // Selection animation: HUD unit = random member; robots 50 % generic / 50 % '<Type>s ...', vehicles + cannons generic
             if (input.Selection.Count == 0) return;
             var u = UvSelect();                                                   // unit_voices_v1: per-type lines + running gag (null = it spoke / spam stays silent)
             if (u == null) return;
@@ -2456,7 +2456,7 @@ namespace GarisKomando
             if (input.Selection.Count != 1) return false;
             var u = input.Selection[0];
             if (u.Waypoints.Count == 0 || !WillDie.TryGetValue(u.Type ?? "", out var loses)) return false;
-            var w = u.Waypoints[u.Waypoints.Count - 1];                                    // the order just sent (a single right-click = Zod's dev list [0])
+            var w = u.Waypoints[u.Waypoints.Count - 1];                                    // the order just sent (a single right-click = the first device in the list)
             if (w.mode != WpMode.Attack) return false;
             var v = W.Get(w.refId);
             return v != null && loses.Contains(v.Type ?? "");
@@ -2471,7 +2471,7 @@ namespace GarisKomando
         }
 
         // ============================================================================================================================
-        // Vehicles: engines are LegacyEngineAudio's; here the tank lids (Zod: open while engaging, lets the driver be sniped)
+        // Vehicles: engines are LegacyEngineAudio's; here the tank lids (open while engaging, lets the driver be sniped)
         // ============================================================================================================================
         readonly Dictionary<int, bool> lids = new Dictionary<int, bool>();
         /// <summary></summary>
@@ -2594,7 +2594,7 @@ namespace GarisKomando
                 if (all.Contains(x.Key))
                 {
                     if (!LoopActive(key)) { V3FireStart(x.Key, x.Value.p, x.Value.t); StartLoop(key, "dst_fire_loop", x.Value.p); }   // sound_v3: the flare-up
-                    if (wrecks.ContainsKey(x.Key)) { float age = now - x.Value.t; SetLoop(key, age < 7f ? 1f : Mathf.Lerp(1f, 0.35f, (age - 7f) / Mathf.Max(1f, wreckFire - 7f)), 1f); }   // Zod's 5-7 s burn, then the smoulder
+                    if (wrecks.ContainsKey(x.Key)) { float age = now - x.Value.t; SetLoop(key, age < 7f ? 1f : Mathf.Lerp(1f, 0.35f, (age - 7f) / Mathf.Max(1f, wreckFire - 7f)), 1f); }   // 5-7 s burn, then the smoulder
                 }
                 else StopLoop(key, 1.5f);
             }
@@ -2607,7 +2607,7 @@ namespace GarisKomando
             }
         }
 
-        // ---- Zod simulation: one shared factory loop while an owned producing factory / fort is on screen (FactoryViews'
+        // ---- Simulation: one shared factory loop while an owned producing factory / fort is on screen (FactoryViews'
         //      hum events take over while it runs); the radar loop + ping likewise
         float nextBld, nextPing;
         void UpdateBuildingLoops()
@@ -2859,7 +2859,7 @@ namespace GarisKomando
         // DC16: PlayerPrefs oz_music (MusicEnabled) switches all of it (and the Music-bus stings) off for the takes.
         // ============================================================================================================================
         enum Danger { Calm, Attacking, Fort }
-        /// <summary>lights_tail_v1 (FortAlarmBeacons): our fort is under attack right now (Zod danger level FORT, debounced like the
+        /// <summary>lights_tail_v1 (FortAlarmBeacons): our fort is under attack right now (danger level FORT, debounced like the
         /// music); false once the game is over (the danger freezes there), so the alarm beacons never stay on behind an end screen.</summary>
         public static bool FortDanger => I && !I.gameOver && I.danger == Danger.Fort;
         Danger danger = Danger.Calm, pending = Danger.Calm; float pendingSince, switchedAt = -100f, nextDanger; bool finalPush;
@@ -2903,7 +2903,7 @@ namespace GarisKomando
             to.src.volume = 0f;                                                                          // fades in from silence (as StartLoop): never a first frame at the source's old volume
             float len = d.loaded[idx].length;
             to.src.Play();
-            to.src.time = MusicEntry(d, idx, len, randomEntry, extraDb);   /* music_v2: resume / section cue */   // bar-aligned-ish entry (Zod jumps to a random entry)
+            to.src.time = MusicEntry(d, idx, len, randomEntry, extraDb);   /* music_v2: resume / section cue */   // bar-aligned-ish entry (start at a random entry)
             musicDef = d;
             Count(Plays, d.id); Played++;
         }

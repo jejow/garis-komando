@@ -11,7 +11,7 @@ namespace GarisKomando.EditorTools
     /// Pictures and reports: the kit's proof/play folder.</summary>
     public static class OzV15VehicleColourFillMenu
     {
-        static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_5/kits/vehicle_colour_fill/proof/play"));
+        static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_5/kits/vehicle_colour_fill/proof/play"));
 
         [MenuItem("Garis Komando/V1.5/Vehicle Colour Fill: Play Check (a level playing)")]
         static void Normal() => Run(0);

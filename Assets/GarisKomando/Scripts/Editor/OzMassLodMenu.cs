@@ -11,7 +11,7 @@ namespace GarisKomando
         {
             if (!Application.isPlaying) { Debug.LogWarning("[Garis Komando MassLodCheck] enter Play and open the unit editor first"); return; }
             if (string.IsNullOrEmpty(OzMassLodCheck.Folder))
-                OzMassLodCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../../../../work/staging/v1_3/solutions/ue_mass_battles/proof"));
+                OzMassLodCheck.Folder = System.IO.Path.GetFullPath(System.IO.Path.Combine(Application.dataPath, "../Captures/Review/v1_3/solutions/ue_mass_battles/proof"));
             OzMassLodCheck.Begin();
         }
 

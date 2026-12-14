@@ -10,7 +10,7 @@ namespace GarisKomando.EditorTools
     /// API (the kit's harness builds it too). Level 18, two computers, the big tanks' own rules on (DV180-DV183, DV189, DV192, DV198, DV199),
     /// <see cref="Seconds"/> s, the same seed with DV202 OFF and ON. For each side's big tank while a computer owns it: orders, shots, the longest
     /// stand with no order and no fight. PASS when: ON, every owned big tank gets DV202 orders, fires, and never stands idle longer than
-    /// <see cref="IdleLimitSec"/> s; OFF, DV202 gives no order (Zod's planner as before); and level 2 (no big tank) plays the same fingerprint
+    /// <see cref="IdleLimitSec"/> s; OFF, DV202 gives no order (baseline planner as before); and level 2 (no big tank) plays the same fingerprint
     /// with DV202 on and off.</summary>
     public static class OzV15BigTankDriveCount
     {
@@ -82,7 +82,7 @@ namespace GarisKomando.EditorTools
             {
                 var off = Match(settings, map, seed, false); sb.AppendLine("INFO  " + off.text);
                 var on = Match(settings, map, seed, true); sb.AppendLine("INFO  " + on.text);
-                Check(off.orders == 0, $"DV202 OFF: no order of the round ({off.orders}): Zod's planner orders the big tanks as before");
+                Check(off.orders == 0, $"DV202 OFF: no order of the round ({off.orders}): Classic's planner orders the big tanks as before");
                 var owned = on.tanks.Where(t => t.owned > 0).ToList();
                 Check(owned.Count > 0, $"DV202 ON: {owned.Count} big tank(s) driven by a computer in {Seconds:0} s");
                 Check(on.orders > 0, $"DV202 ON: {on.orders} orders of the round");

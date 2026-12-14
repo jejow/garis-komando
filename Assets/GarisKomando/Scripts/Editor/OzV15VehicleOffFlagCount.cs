@@ -24,7 +24,7 @@ namespace GarisKomando.EditorTools
     ///     it), a group move onto the flag, a new MOVE after the capture (follows it): no step-off in each;
     ///  F4 robots unchanged: a grunt squad captures the flag: no step-off; the same scene with DV184 on and off: the same fingerprint;
     ///  F5 CPU vehicles too: a blue light tank standing on the flag: captures it and rolls off;
-    ///  F6 DV184 off ('Classic mode'): the F1 drive ends parked on the flag (Zod) for 5 s;
+    ///  F6 DV184 off ('Classic mode'): the F1 drive ends parked on the flag (the baseline) for 5 s;
     ///  F7 determinism: the F1 light-tank scene twice: the same fingerprint and spot;
     ///  F8 the flag never blocks: a light tank and a grunt squad sent straight across the flag pass over it (their box on it) to their goal;
     ///     on every level map no flag is a destroyable obstacle or has blocking tiles, and the tile under each flag (counted) stays passable.

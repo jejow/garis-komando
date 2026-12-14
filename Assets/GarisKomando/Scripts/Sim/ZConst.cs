@@ -3,8 +3,7 @@ namespace GarisKomando.Sim
     /// <summary>Simulation constants. Distances in map pixels: 1 tile = 16 px = 2 m in GarisKomando.</summary>
     public static class ZConst
     {
-        // Keep the existing preference key so saved settings survive upgrades.
-        public const string ClassicRulesKey = "oz_zod_exact";
+        public const string ClassicRulesKey = "gk_classic_rules";
         public const int TILE = 16;                   // simulation (>>4)
         public const int MAX_UNIT_HEALTH = 10000;     // simulation
         public const double ROAD_SPEED = 1.689;       // simulation
@@ -19,7 +18,7 @@ namespace GarisKomando.Sim
 
     public enum ZKind { Robot, Vehicle, Cannon, Building, MapItem }
 
-    /// <summary>Waypoint modes, same order as simulation. None = Zod's cleared waypoint (mode -1).</summary>
+    /// <summary>Waypoint modes, same order as simulation. None = the baseline's cleared waypoint (mode -1).</summary>
     public enum WpMode { None = -1, Move = 0, Enter, Attack, ForceMove, CraneRepair, UnitRepair, Agro, EnterFort, Dodge, PickupGrenades }
 
     /// <summary>Waypoint record with its field-by-field equality.</summary>

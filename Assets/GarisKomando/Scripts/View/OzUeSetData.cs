@@ -35,7 +35,7 @@ namespace GarisKomando
     }
 
     /// <summary>One value's notes: the alternate values, how GarisKomando plays it, the kind of difference.</summary>
-    public sealed class UeNote { public string wiki, play, diff; }
+    public sealed class UeNote { public string retro, play, diff; }
 
     public static class OzUeSetData
     {
@@ -44,10 +44,10 @@ namespace GarisKomando
 
         public sealed class Sets
         {
-            public readonly Dictionary<string, UeCell[]> zod = new Dictionary<string, UeCell[]>(), wiki = new Dictionary<string, UeCell[]>();
+            public readonly Dictionary<string, UeCell[]> classic = new Dictionary<string, UeCell[]>(), retro = new Dictionary<string, UeCell[]>();
             public readonly Dictionary<string, Dictionary<UeStat, UeNote>> notes = new Dictionary<string, Dictionary<UeStat, UeNote>>();
             /// <summary>The base simulation's rows as a settings text (the checks compare them with the game's own rows).</summary>
-            public string zodSettings = "";
+            public string classicSettings = "";
             public string error;
             public int values;
         }
@@ -67,18 +67,18 @@ namespace GarisKomando
             }
             // ---- Classic: the rows as a settings text, parsed like the game's own (ZSettings.Parse: C atoi for the int fields, the censor)
             var sb = new StringBuilder(4096);
-            var inZod = new HashSet<string>();
+            var inClassic = new HashSet<string>();
             if (f != null)
                 foreach (var u in f.units)
                 {
                     if (u == null || u.classic_row == null || u.classic_row.Length == 0 || u.classic_row.Length != f.classic_fields.Length || !OzUeLiveStats.Known(u.id)) continue;
-                    inZod.Add(u.id);
+                    inClassic.Add(u.id);
                     for (int i = 0; i < f.classic_fields.Length; i++)
                         sb.Append("unit.").Append(u.id).Append('.').Append(f.classic_fields[i]).Append('=').Append(u.classic_row[i].ToString("R", CultureInfo.InvariantCulture)).Append('\n');
                 }
-            s.zodSettings = sb.ToString();
-            var zs = ZMissileBuildTime.ParseZod(s.zodSettings);                      // DV147 / DV170 / 1.5 DV191: Classic uses fixed build times for the mech, gatling and missile cannon.
-            var zr = UeRules.ZodRules();
+            s.classicSettings = sb.ToString();
+            var zs = ZMissileBuildTime.ParseClassic(s.classicSettings);                      // DV147 / DV170 / 1.5 DV191: Classic uses fixed build times for the mech, gatling and missile cannon.
+            var zr = UeRules.ClassicRules();
             // ---- Retro: value texts by the file's stat keys
             var keys = new UeStat[f != null ? f.stats.Length : 0];
             var known = new bool[keys.Length];
@@ -87,19 +87,19 @@ namespace GarisKomando
             {
                 UeSetUnit u = null;
                 if (f != null) foreach (var x in f.units) if (x != null && x.id == id) { u = x; break; }
-                if (inZod.Contains(id))
+                if (inClassic.Contains(id))
                 {
                     var c = OzUeLiveStats.Cells(zs, zr, id);
                     foreach (var x in c) if (x.HasNumber) s.values++;
-                    s.zod[id] = c;
+                    s.classic[id] = c;
                 }
-                else s.zod[id] = NotInSet();
-                s.wiki[id] = WikiCells(u != null ? u.retro : null, keys, known, s);
+                else s.classic[id] = NotInSet();
+                s.retro[id] = RetroCells(u != null ? u.retro : null, keys, known, s);
                 var n = new Dictionary<UeStat, UeNote>();
                 if (u != null && u.notes != null)
                     foreach (var x in u.notes)
                         if (x != null && OzUeLiveStats.TryKey(x.stat, out var st))
-                            n[st] = new UeNote { wiki = Empty(x.retro), play = Empty(x.play), diff = Empty(x.diff) };
+                            n[st] = new UeNote { retro = Empty(x.retro), play = Empty(x.play), diff = Empty(x.diff) };
                 s.notes[id] = n;
             }
             return s;
@@ -115,7 +115,7 @@ namespace GarisKomando
             return c;
         }
 
-        static UeCell[] WikiCells(string[] vals, UeStat[] keys, bool[] known, Sets s)
+        static UeCell[] RetroCells(string[] vals, UeStat[] keys, bool[] known, Sets s)
         {
             if (vals == null || vals.Length == 0) return NotInSet();
             var c = new UeCell[OzUeLiveStats.StatCount];

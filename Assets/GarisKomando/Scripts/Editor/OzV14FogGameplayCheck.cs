@@ -20,7 +20,7 @@ namespace GarisKomando
     /// <list type="bullet">
     /// <item>Gate Count (no Play): the gate's answer for every state found, the fade, whole scenes frame by frame on the live clock, the
     /// sources (the reader reads no gameplay state, the off path returns first, every output reads the gate), the scenes with no fog component.</item>
-    /// <item>Play Check (in Play on a level as a human; about 4-5 minutes; reloads the level twice; Zod's own idle barb is switched off for
+    /// <item>Play Check (in Play on a level as a human; about 4-5 minutes; reloads the level twice; baseline own idle barb is switched off for
     /// the run and put back): the fog switched on, then G2 gameplay, G3 the pause menu (the fog stays), G4 Commander Zod's idle barb (the
     /// switch OzFowGate.CornerWindowKeepsFog true: gameplay, the fog stays; false: the fog fades out and back) or, on a level played as blue
     /// (no Zod there), a blue scene's window over the match (OzBlueCameo.DebugNuke: the fade out, the fold, the fade back), G5 a mid-match
@@ -425,7 +425,7 @@ namespace GarisKomando
             string dir = Path.GetFullPath(Path.Combine(Application.dataPath, "..", FramesDir, run)); Directory.CreateDirectory(dir);
             Say($"  level {level} ({scene}), the player {g.player}; the owner's frames go to {dir}, the log to Logs/{log}; OzFowGate.CornerWindowKeepsFog {OzFowGate.CornerWindowKeepsFog} (constant {OzFowGate.CornerWindowKeepsFogDefault})");
             if (OzCheatSpawner.Visible) Say("  NOTE: the testing panel (Alt+P) is open: close it and run again, the owner's frames must show the game only");
-            PlayerPrefs.SetInt(ZodBriefing.PrefIdle, 0);                                 // Zod's own idle barb would come after 60 s without input in the middle of a row; G4 starts one itself
+            PlayerPrefs.SetInt(ZodBriefing.PrefIdle, 0);                                 // baseline own idle barb would come after 60 s without input in the middle of a row; G4 starts one itself
             Hook(true);
             try
             {
@@ -671,7 +671,7 @@ namespace GarisKomando
                 if (hadMay) PlayerPrefs.SetInt(GarisKomandoDifficulty.MayhemKey, mayWas); else PlayerPrefs.DeleteKey(GarisKomandoDifficulty.MayhemKey);
                 Say($"  1.4 MAYHEM: {GarisKomandoDifficulty.Key} put back ({(hadDiff ? diffWas.ToString() : "not set")}), {GarisKomandoDifficulty.MayhemKey} put back ({(hadMay ? mayWas.ToString() : "not set")}): the difficulty is {GarisKomandoDifficulty.Label(GarisKomandoDifficulty.Choice)} again");
                 if (hadIdle) PlayerPrefs.SetInt(ZodBriefing.PrefIdle, idleWas); else PlayerPrefs.DeleteKey(ZodBriefing.PrefIdle);
-                Say($"  OPTIONS FOG OF WAR put back ({(hadPref ? prefWas.ToString() : "not set")}), Zod's idle barb setting put back ({(hadIdle ? idleWas.ToString() : "not set")}); the camera put on the covered enemy {aims} times; frames for the owner ({shots.Count}, this run): {string.Join(", ", shots)} in {dir}");
+                Say($"  OPTIONS FOG OF WAR put back ({(hadPref ? prefWas.ToString() : "not set")}), Classic's idle barb setting put back ({(hadIdle ? idleWas.ToString() : "not set")}); the camera put on the covered enemy {aims} times; frames for the owner ({shots.Count}, this run): {string.Join(", ", shots)} in {dir}");
                 End(log);
             }
         }

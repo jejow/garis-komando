@@ -27,7 +27,7 @@ namespace GarisKomando.EditorTools
     /// Such a unit is "standing with a reason" in the SILENT column (the note is the reason), so the SILENT column alone cannot show
     /// cause A; the column "attack refused although it can move" does (empty vehicles and guns as targets left out: DV81's rows).
     /// Each level runs twice with the same seed: "after" = the game's switches with the item 29 fixes (DV158 on, the restart on, DV166 on);
-    /// "before" = both off (Zod's refusal, the old ClearPending). PASS = 0 silent selected units, 0 silent squad members and 0 refused
+    /// "before" = both off (baseline refusal, the old ClearPending). PASS = 0 silent selected units, 0 silent squad members and 0 refused
     /// attacks of units that can move in "after" on every level. The "before" rows are the measure of the bug.
     /// </summary>
     public static class OzV13GroupOrderCount
@@ -132,7 +132,7 @@ namespace GarisKomando.EditorTools
         /// <summary>The reason without its numbers and ids (the report's reason table).</summary>
         static string Kind(string why)
         {
-            if (why.StartsWith("order refused", StringComparison.Ordinal)) return why;                    // (Zod's refusals carry no ids: kept whole)
+            if (why.StartsWith("order refused", StringComparison.Ordinal)) return why;                    // (baseline refusals carry no ids: kept whole)
             int c = why.IndexOf(':'); string k = c > 0 ? why.Substring(0, c) : why;
             int p = k.IndexOf('('); if (p > 0) k = k.Substring(0, p).TrimEnd();
             int h = k.IndexOf('#'); if (h > 0) k = k.Substring(0, k.LastIndexOf(' ', h) > 0 ? k.LastIndexOf(' ', h) : h);

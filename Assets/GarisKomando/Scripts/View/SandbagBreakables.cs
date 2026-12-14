@@ -5,7 +5,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// VX64 / VX96 sandbag emplacements under Environment/Sandbags, one DEC_Sandbag_* object per wall segment. Decor only, never
-    /// on a walkable Zod tile, so the sim does not know them.
+    /// on a walkable baseline tile, so the sim does not know them.
     /// (inactive), each a LODGroup of the imported SB2_Seg_* meshes. The v1 generator (Intact + Rubble only) still works.
     ///   * blast (FxManager.Exploded, PropBreakables' reach 1.2 + 2.4 x strength): within the reach the wall breaks (Intact or
     ///     Damaged -> Rubble: slumped bags + spilled sand stay), between the reach and partialReach x the reach the top bags are
@@ -14,7 +14,7 @@ namespace GarisKomando
     ///     (once per blast) + dst_sandbag_pour (the sand trickle, once per blast; sfx_batch_v1).
     ///   * shots (GarisKomandoFxPlayer.ShotTraced: rifle / MG / sniper / bolt rounds as drawn): a round whose path enters a standing
     ///     wall thuds into it when the drawn round gets there: imp_bullet_sandbag (sfx_batch_v1; until it is applied, the table's
-    ///     imp_bullet_sand) + a small sand puff at the entry point. Shots never break a wall (Zod: sandbags are scenery).
+    ///     imp_bullet_sand) + a small sand puff at the entry point. Shots never break a wall (sandbags are scenery).
     ///   * thrown bags thud when they land (AudioImpactRelay, the same burlap thud; a plop in water);
     ///     thrown bags that come to rest on a non-walkable tile stay (the "loose bags" next to the broken wall); bags on a walkable
     ///     tile, on something that is not the ground, or past the cap pop out like the other debris, so robots never wade through them.

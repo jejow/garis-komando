@@ -30,7 +30,7 @@ namespace GarisKomando.EditorTools
                         $"(x {ZWorld.GrenadeStrongerPct} %, rounded half up; ZWorld.ThrownGrenadeDamage / ThrownGrenadeAreaDamage: a squad's grenade, the fort's roof defender's, and the heroes' x 1.20 / x 1.15 on top of it). " +
                         "Unchanged: the 36 px radius and its straight-line fall-off, the throw range, the +-24 px scatter, the 40 px/s flight, the 2.254 s between throws, 20 a box, " +
                         "who throws at what (DV40), the step aside of the unit thrown at, the size of the blast picture by this rule (View/OzGrenadeBlast.cs reads the radius only; the 1.3 look change of item 32 draws it x 1.30, OzGrenadeBlast.Bigger), a burst crate's blasts and every shell and rocket. " +
-                        "No landing point does less than Zod's grenade. Deterministic: whole numbers, no random draw",
+                        "No landing point does less than Classic's grenade. Deterministic: whole numbers, no random draw",
                 measured = "Garis Komando/V1.3/Grenades stronger, parts 1-2: " + measured + " (the fights: menu GarisKomando/V1.3/Grenades stronger: counted (headless, DV160))",
                 toggle = $"acts only while DV104 is on: PlayerPrefs oz_grenade_boost = {(boost ? "1 (on, default)" : "0 (off)")}, off in 'Classic mode' (ClassicRulesKey = {(exact ? "1" : "0")}); " +
                          $"the step is ZWorld.ShippedGrenadeStrongerPct = {ZWorld.ShippedGrenadeStrongerPct} (100 = the 1.2 grenade)",

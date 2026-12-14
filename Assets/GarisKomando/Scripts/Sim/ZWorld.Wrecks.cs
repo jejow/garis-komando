@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// The old car wrecks half sunk in the open L17 harbour water are sim objects. Zod has no such object (a
+    /// The old car wrecks half sunk in the open L17 harbour water are sim objects. The baseline has no such object (a
     /// destroyed vehicle leaves no sim remains; GarisKomando's burning hulls are view only), so each wreck uses base own rules for
     /// destroyable map barriers (rocks, huts, map objects: simulation):
     ///  * a neutral map item of type <see cref="WreckType"/> with base map-object hit points (map_item.map_item.health = 0.166667
@@ -15,7 +15,7 @@ namespace GarisKomando.Sim
     ///    no-rocks grid and blast it when they reach it (DoAttackImpassableAtCoords); it blocks
     ///    EngageBarrierBetween like a rock; the view keeps drawn units off it (ZClearance.ViewTile: HasDestroyableBarrier);
     ///  * destroyed: the Death event, KillAt, DeleteObject -> SetMapImpassables(o, false) opens every footprint tile again. No
-    ///    debris missile (Zod throws one for map_object types only; the view throws the panels).
+    ///    debris missile (the baseline throws one for map_object types only; the view throws the panels).
     /// Vehicles never enter water tiles, so only robots are affected. The spots (ZWrecksData, generated from
     /// tools/plan_wrecks.py) keep 2 open water tiles all round and 5 tiles from every bridge, flag, building, vehicle and cannon,
     /// never split a robot region and lengthen no path between flags, doors and 60 sample tiles by more than 1 tile.
@@ -25,13 +25,13 @@ namespace GarisKomando.Sim
     /// </summary>
     public sealed partial class ZWorld
     {
-        /// <summary>DV39 switch (off = Zod: no wreck objects, the harbour water is open everywhere).</summary>
+        /// <summary>DV39 switch (off = the baseline: no wreck objects, the harbour water is open everywhere).</summary>
         public static bool HarbourWrecksDeviation = true;
         public const string WreckType = "wreck";
         /// <summary>The harbour wrecks created at map load (read only for the view: HarbourDetails binds its models to them).</summary>
         public readonly List<ZObject> Wrecks = new List<ZObject>();
 
-        /// <summary>ZWorld.Create hook, right after the map objects (so every Zod object keeps its id; the wrecks come next).</summary>
+        /// <summary>ZWorld.Create hook, right after the map objects (so every the baseline object keeps its id; the wrecks come next).</summary>
         void AddHarbourWrecks()
         {
             if (!HarbourWrecksDeviation || Map == null || !string.Equals(Map.file, ZWrecksData.MapFile, StringComparison.OrdinalIgnoreCase)) return;
@@ -51,7 +51,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>SetMapImpassables for a wreck (case <see cref="WreckType"/>): every footprint tile, destroyable like a rock.
-        /// Cleared (the wreck destroyed), each tile gets back exactly its map class's path info (InitPathfinding): Zod's
+        /// Cleared (the wreck destroyed), each tile gets back exactly its map class's path info (InitPathfinding): the baseline's
         /// SetImpassable(false) would open the vehicle grids too, which is right for a rock on ground but would make a water tile
         /// driveable (vehicles never enter water).</summary>
         void WreckImpassables(ZObject o, bool set)

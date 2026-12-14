@@ -5,7 +5,7 @@ namespace GarisKomando.EditorTools
     /// GarisKomando/V1.5/Exit Leap Death: Count (headless, DV179) (Editor/OzV15ExitLeapDeathCount.cs).</summary>
     public static class OzV15ExitLeapDeathMenu
     {
-        public static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_5/kits/exit_leap_death/proof/play"));
+        public static string PlayFolder => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_5/kits/exit_leap_death/proof/play"));
 
         [UnityEditor.MenuItem("Garis Komando/V1.5/Exit Leap Death: Play Check (level 2 playing)")]
         static void Play()

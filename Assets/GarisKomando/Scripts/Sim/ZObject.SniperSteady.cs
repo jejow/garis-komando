@@ -3,13 +3,13 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// GarisKomando deviation DV120 "the sniper stands and fires" (Zod has no such rule; the model is DV83 for the Electrobot,
+    /// GarisKomando deviation DV120 "the sniper stands and fires" (the baseline has no such rule; the model is DV83 for the Electrobot,
     /// ZObject.ElectroSteady.cs). Snipers already never step aside from a shell or a grenade (b49, ZObject.Calm.cs CalmStandsFirm).
     /// <para>What still made them walk about in a fight without anything to dodge: (1) a walking robot never fires and never takes a
     /// new target (ZObject.cs CheckPassiveEngage; snipers are not FiresOnMove): on an agro walk, a help walk (DV53) or
     /// the approach of an attack towards ONE enemy it walked on past every other enemy already in its 144 px; (2) an agro walk turns
     /// back to where it began when its target leaves the leash: there and back; (3) every walk stopped at the
-    /// very edge of the range and every idle check (0.5 s) started a new one for an enemy just outside it (Zod's agro: range + 40 px),
+    /// very edge of the range and every idle check (0.5 s) started a new one for an enemy just outside it (the baseline's agro: range + 40 px),
     /// so the enemies' own small moves and each kill gave the next 3-20 px step: start, stop, start. Headshots (DV116) end fights about
     /// 1.7 times as fast, so these steps came 1.75 times as often, and the view turned each one into "get up, step, lie down"
     /// (View/BS01Stance.Steady.cs).</para>
@@ -19,7 +19,7 @@ namespace GarisKomando.Sim
     /// it stands (a robot, or a vehicle or gun whose crew it can snipe) stops it once that enemy is <see cref="ZWorld.SniperStandBand"/>
     /// px inside its range, at once when it comes nearer by itself or is the one it already shoots at (standing, any enemy in range
     /// keeps it there): an agro / help walk ends there and it engages; an attack waits while it fires and goes on afterwards (its own
-    /// target in range first, as Zod). Not an attack the player ordered himself: that one it does at once and until it is done (DV16:
+    /// target in range first, as the baseline). Not an attack the player ordered himself: that one it does at once and until it is done (DV16:
     /// the player's order wins over every automatic behaviour). On an agro walk under way it also closes in that far on its own target before it
     /// stands (never into water, not when that target comes nearer);
     /// (2) an agro walk never turns back: it stays where the chase ended;
@@ -59,7 +59,7 @@ namespace GarisKomando.Sim
             var own = World.Get(wp.refId);
             if (own == null || !CanAttackObject(own)) return false;                         // the waypoint ends itself
             bool ownIn = WithinAttackRadius(own);
-            if (ownIn && (!agro || !SniperCloseIn(own))) return false;                      // its own target in range: the waypoint stands and fires (Zod)
+            if (ownIn && (!agro || !SniperCloseIn(own))) return false;                      // its own target in range: the waypoint stands and fires (the baseline)
             var t = SniperStopTarget(own, IsMoving && !snStood);
             if (t == null)
             {
@@ -108,7 +108,7 @@ namespace GarisKomando.Sim
 
         /// <summary>DV120, ProcessAgroWP: on an agro walk under way its target came into range but is still in the outer
         /// <see cref="ZWorld.SniperStandBand"/> px of it: it walks on (closes in) instead of stopping at the very edge. Not when it stands
-        /// (a new agro or help walk on a target already in range: it fires from where it stands, Zod), not when the target comes nearer
+        /// (a new agro or help walk on a target already in range: it fires from where it stands, the baseline), not when the target comes nearer
         /// by itself, not into water.</summary>
         bool SniperCloseIn(ZObject t)
         {

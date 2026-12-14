@@ -18,7 +18,7 @@ namespace GarisKomando.EditorTools
     ///  3 the explosive weapons (light tank, heavy tank, gun, missile launcher, an enemy mech, a Tough squad) on a mech held at 15 %: draws;
     ///  4 the gate: a mech that lost its gun never fires it (ordered, and the computer's mech by itself), its rockets still fire; a mech
     ///    with its gun fires it in the same fight;
-    ///  5 repair on the station's pad (DV62): full health, the gun still lost, no shot after; Zod's repair swap (DV62 off): the fresh
+    ///  5 repair on the station's pad (DV62): full health, the gun still lost, no shot after; baseline repair swap (DV62 off): the fresh
     ///    vehicle has lost it too;
     ///  6 capture: the driver sniped, a red grunt takes the empty mech: still no gun;
     ///  7 the switch off (and DV146 off, 'Classic mode'): no draw; with no qualifying hit the world is the same with the rule on and off (no
@@ -313,10 +313,10 @@ namespace GarisKomando.EditorTools
                     bool ok = gone && sent && u != null && u.HandGunLost && !u.HasHandGun && (pad ? onPad && full && u.Health >= u.MaxHealth : u != m && u.HandGunLostAt == lostAt && u.Health >= u.MaxHealth);
                     int after = -1;
                     if (u != null && OzV11Kit.Alive(u)) { u.Waypoints.Clear(); after = GateFight(w, u, true).shots; }
-                    sb.AppendLine($"Part 5{(pad ? "a, the pad (DV62)" : "b, Zod's repair swap (DV62 off)")}: gun lost {gone} at {lostAt:0.00} s with {before * 100L / Math.Max(1, m.MaxHealth)} % health; sent {sent}; " +
+                    sb.AppendLine($"Part 5{(pad ? "a, the pad (DV62)" : "b, Classic's repair swap (DV62 off)")}: gun lost {gone} at {lostAt:0.00} s with {before * 100L / Math.Max(1, m.MaxHealth)} % health; sent {sent}; " +
                                   (pad ? $"on the pad {onPad}, full health {full} ({u?.Health * 100L / Math.Max(1, u?.MaxHealth ?? 1)} %)" : $"the fresh vehicle #{(fresh != null ? fresh.Id : -1)} (was #{m.Id}), its health {(fresh != null ? fresh.Health * 100L / Math.Max(1, fresh.MaxHealth) : 0)} %, lost at {(fresh != null ? fresh.HandGunLostAt : -1):0.00} s") +
                                   $"; gun lost after it {u?.HandGunLost}; hand-gun shots in a fight after it {after}");
-                    sb.AppendLine(OzV11Kit.Verdict(ok && after == 0, pad ? "repaired on the pad to full health, the gun stays lost, no shot after" : "Zod's repair swap: the fresh vehicle has lost the gun too, no shot after"));
+                    sb.AppendLine(OzV11Kit.Verdict(ok && after == 0, pad ? "repaired on the pad to full health, the gun stays lost, no shot after" : "Classic's repair swap: the fresh vehicle has lost the gun too, no shot after"));
                 }
                 ZWorld.RepairInPlaceDeviation = wasPad;
 

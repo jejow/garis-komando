@@ -90,14 +90,14 @@ namespace GarisKomando.Sim
         public bool Overtaking => World != null && PO.passId >= 0 && World.Time - PO.passNow < 0.25;
         /// <summary>Checks / the view: after a pass that failed the unit stands right now, until it can fall in behind the slow one.</summary>
         public bool FallingIn => World != null && PO.fallId >= 0 && PO.lineOn && World.Time < PO.fallUntil;
-        /// <summary>What Zod's ProcessMove makes of this unit's speed on a tile of the given walk speed.</summary>
+        /// <summary>What the baseline's ProcessMove makes of this unit's speed on a tile of the given walk speed.</summary>
         internal double SpeedOnTile(double tile) => MoveSpeed * tile * DamagedSpeed() * RunSpeed();
         /// <summary>The unit drops the point it is walking to and heads for the next point of its path (the point a way back onto its
         /// line was, when a new pass begins on that way).</summary>
         internal void PathSkipPoint() { if (cur.pfPoints != null && cur.pfPoints.Count > 0) NextPathPoint(); }
-        /// <summary>Heads exactly for the point it is walking to, from its whole pixel. Why: Zod's SetVelocity keeps a part of the old
+        /// <summary>Heads exactly for the point it is walking to, from its whole pixel. Why: the baseline's SetVelocity keeps a part of the old
         /// velocity that changes by less than 0.1 px/s, and SetTarget counts from whole pixels. After the many small turns of a
-        /// pass that leaves the unit up to a pixel or two off on a long flat leg, and Zod's arrival test (both axes done) then
+        /// pass that leaves the unit up to a pixel or two off on a long flat leg, and the baseline's arrival test (both axes done) then
         /// lets it run on past its point and sets it back onto it in one tick (counted: up to a tile). At most a pixel's part of
         /// its place is dropped; its speed is untouched.</summary>
         internal void PathAimExact()

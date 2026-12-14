@@ -10,7 +10,7 @@ namespace GarisKomando.EditorTools
     /// <summary>
     /// 1.2 items 62 and 63 menus (View/Voice/AudioDirector.NoWayLines.cs, AudioDirector.KillLines.cs, OzOrderKillRules.cs):
     /// - Check (edit mode or Play): the no-way pool, "Smokin'!" in the kill quips, "Boom!" in both cheer pools (every clip loads), the
-    ///   strength table's answers for the pairs that matter (as Zod's), the four events are not match-state lines (the Unit editor's
+    ///   strength table's answers for the pairs that matter (as baseline), the four events are not match-state lines (the Unit editor's
     /// </summary>
     public static class OzNoWayKillLinesMenu
     {
@@ -21,7 +21,7 @@ namespace GarisKomando.EditorTools
             return dir;
         }
 
-        // attacker, target, no-way expected (Zod's simulation a UCR_WILL_DIE row = no way)
+        // attacker, target, no-way expected (baseline simulation a UCR_WILL_DIE row = no way)
         static readonly (string a, string t, bool noWay)[] Pairs =
         {
             ("grunt", "heavy", true), ("grunt", "gun", true), ("grunt", "howitzer", true), ("grunt", "missile_cannon", true), ("grunt", "gatling", true),
@@ -60,7 +60,7 @@ namespace GarisKomando.EditorTools
             foreach (var p in Pairs)
             {
                 bool got = AudioDirector.NoWayPair(p.a, p.t);
-                Row(got == p.noWay, "a " + p.a + " sent alone to attack a " + p.t + ": " + (got ? "NO-WAY answer (it still goes)" : "normal answer") + (got == p.noWay ? "" : " (Zod: " + (p.noWay ? "no way" : "normal") + ")"));
+                Row(got == p.noWay, "a " + p.a + " sent alone to attack a " + p.t + ": " + (got ? "NO-WAY answer (it still goes)" : "normal answer") + (got == p.noWay ? "" : " (Classic: " + (p.noWay ? "no way" : "normal") + ")"));
             }
             foreach (var id in new[] { AudioDirector.NoWayEvent, AudioDirector.KillQuipEvent, "vo_boom", "vo_boom_brad" })
                 Row(!AudioDirector.MatchStateLines.Contains(id), id + " is not a match-state line: the Unit editor's playground plays it too");

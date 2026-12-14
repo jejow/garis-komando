@@ -7,7 +7,7 @@ namespace GarisKomando.EditorTools
 {
     /// <summary>
     /// Sim/ZObject.FlagStepOff.cs). Measured headless on a plain map (Editor/OzV15VehicleOffFlagCount.cs Quick); the whole check: menu
-    /// GarisKomando/V1.5/Vehicle Off Flag: Count (headless, DV184). The parity's Zod rows run with the switch held off (GarisKomandoParity.cs), the block's
+    /// GarisKomando/V1.5/Vehicle Off Flag: Count (headless, DV184). The parity's the baseline rows run with the switch held off (GarisKomandoParity.cs), the block's
     /// other probes under OzV11Kit.GameSwitches (off there too).</summary>
     public static partial class GarisKomandoParity
     {
@@ -32,7 +32,7 @@ namespace GarisKomando.EditorTools
                         + "attack or any non-move order, a move past the flag, patrol, hold, a group move, an explicit STOP where it stands) or any order follows it, or it waits more than "
                         + $"{ZObject.FlagOffWaitTicks / 100} s (a fight on the flag). The capture rule, zones and flags are unchanged; flags never block movement. Deterministic: integers and the object order",
                 measured = measured,
-                toggle = "ZWorld.FlagStepOffDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off: Zod parks on the flag)",
+                toggle = "ZWorld.FlagStepOffDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off: Classic parks on the flag)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

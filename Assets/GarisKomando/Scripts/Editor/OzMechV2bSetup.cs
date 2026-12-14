@@ -25,7 +25,7 @@ namespace GarisKomando.EditorTools
         public const string V1Toy = Mats + "mech_DV3_VehiclePBR_Masked_mech.mat", V2Toy = Mats + "mech_v2b_toy.mat";
         public const string V1Picture = "Assets/GarisKomando/Models/Legacy/Toy/mech_toy.png", V2Picture = "Assets/GarisKomando/Models/Legacy/Toy/mech_v2b_toy.png";
         const string M = "Garis Komando/Mech v2/";
-        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_2_20261022/v2_units/mech/proof"));
+        static readonly string ProofDir = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_2_20261022/v2_units/mech/proof"));
         static OzUnitModels U => OzMech.Models;
 
         static Transform Deep(Transform t, string name)

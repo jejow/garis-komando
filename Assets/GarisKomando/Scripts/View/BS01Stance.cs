@@ -11,7 +11,7 @@ namespace GarisKomando
     ///    picks the other one), aims, fires with a small kick (sniper_*_fire on every SHOWN shot), stays down a moment after the target
     ///    is gone, gets up (faster when it has to walk off). Never in water, never while throwing a grenade, never while dying.
     ///  * Tough: as soon as it stands still with an enemy in range (the UnitAim / weapons_v2 Predict rule) or engages, tough_prepare
-    ///    (0.83 s: step, brace, lean into the tube while the tube comes down from its 16 deg carry pitch = Zod's 0.7-1.0 s aim hold,
+    ///    (0.83 s: step, brace, lean into the tube while the tube comes down from its 16 deg carry pitch = baseline 0.7-1.0 s aim hold,
     ///    simulation; weapons_v2's DV11 fires the first rocket 0.8 s after the engage) then tough_aim; every rocket plays tough_fire
     ///    (the blast throws the upper body back, the tube climbs, the right foot steps back, recovers) and returns to the aim; 1.6 s after
     ///    the last target (the sim's DV11 carry window) the tube goes back to the carry (bazooka_idle = tough_carry via the override).

@@ -1,7 +1,7 @@
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// The option FRIENDLY UNITS OVERLAP (Options, GAME tab; saved as oz_overlap, default OFF = NO). Zod has no unit collision at all
+    /// The option FRIENDLY UNITS OVERLAP (Options, GAME tab; saved as oz_overlap, default OFF = NO). The baseline has no unit collision at all
     /// (research 7.4): its units walk and drive through each other. GarisKomando's spacing layer (this class) keeps units apart; with the
     /// option ON, two units of the SAME team of which at least one is moving take no account of each other: no spacing gate, no queue
     /// or wait behind a team-mate, no side-step round one, no push, no "make way" and no "vehicles first" step aside (ZYield.cs), so

@@ -13,13 +13,13 @@ namespace GarisKomando.Sim
     /// Rule (deterministic, sim-side, no random draw of its own, no frame time; the view only reads Veteran / Kills and the
     /// Promoted event, so a lockstep peer computes the same promotions from the same ticks):
     ///  * A kill = an enemy robot, vehicle or cannon (owned, not neutral) destroyed by a live, owned unit of the other team
-    ///    (the attacker id Zod already relays with every death: hitscan attacker, missile / grenade owner), or a vehicle /
+    ///    (the attacker id the baseline already relays with every death: hitscan attacker, missile / grenade owner), or a vehicle /
     ///    cannon driver sniped (the Sniped relay's sniper). Buildings, map items, debris missiles, bridge collapses, team
     ///    elimination and kills by a unit that is itself already dead or gone do not count.
     ///  * Credit goes to the CREW: a squad counts as one crew (the kill of any member is the squad's kill; every member carries
-    ///    the squad count, so a new leader inherits it when the old one dies or climbs into a vehicle, exactly like Zod passes
+    ///    the squad count, so a new leader inherits it when the old one dies or climbs into a vehicle, exactly like the baseline passes
     ///    the grenade pool on); a vehicle or cannon counts for the robots driving it. Why per squad: in
-    ///    Zod the squad is the unit (one selection, one order list cloned to the minions, one target), per-robot counters would
+    ///    the baseline the squad is the unit (one selection, one order list cloned to the minions, one target), per-robot counters would
     ///    split the same fights over 2-4 robots and almost never promote anyone, and the star would flicker per robot.
     /// <see cref="VeteranKills"/>
     ///  * The crew's veterancy travels with it: a robot entering a vehicle / cannon hands the squad's kills and rank to it
@@ -28,12 +28,12 @@ namespace GarisKomando.Sim
     ///    driver takes his rank to the grave (the empty vehicle is a fresh capture).
     ///  * Perks (veteran crews only, all small and deterministic):
     ///      - buttoned up: a vehicle / cannon with a veteran crew is sniped with <see cref="VeteranSnipeFactor"/> of the sniper's
-    ///        snipe chance (roll kept, same number of draws; the tank lid still opens and closes on Zod's
+    ///        snipe chance (roll kept, same number of draws; the tank lid still opens and closes on the baseline's
     ///        rolls, the view simply never shows a veteran commander in the hatch: BoardingView guard);
-    ///      - a little more accurate: Zod's hitscan hit roll ("rand()%10000/10000 > damage_chance" = miss)
+    ///      - a little more accurate: the baseline's hitscan hit roll ("rand()%10000/10000 > damage_chance" = miss)
     ///        uses damage_chance x <see cref="VeteranHitFactor"/> (capped at 1), and a missile's scatter (
-    ///        +-16 px) is 3/4 as wide (same draw, scaled); grenades keep Zod's throw scatter;
-    ///      - quicker aim: view only (UnitAim slews turrets / torsos faster for veterans; the sim has no aim time in Zod, and
+    ///        +-16 px) is 3/4 as wide (same draw, scaled); grenades keep the baseline's throw scatter;
+    ///      - quicker aim: view only (UnitAim slews turrets / torsos faster for veterans; the sim has no aim time in the baseline, and
     ///        the drawn shot is only held for the view, so sim timing never changes).
     /// </summary>
     public partial class ZObject
@@ -50,12 +50,12 @@ namespace GarisKomando.Sim
         /// <summary>The veteran perks apply (the rank is kept even while the deviation is off, it only stops mattering).</summary>
         public bool VeteranActive => Veteran && ZWorld.VeteranDeviation;
 
-        /// <summary>Zod's hit threshold (miss when the roll is above it); DV12 veterans x VeteranHitFactor, capped at 1.</summary>
+        /// <summary>the baseline's hit threshold (miss when the roll is above it); DV12 veterans x VeteranHitFactor, capped at 1.</summary>
         internal double HitChance() => VeteranActive ? Math.Min(1.0, DamageChance * ZWorld.VeteranHitFactor) : DamageChance;
         /// <summary>This attacker's snipe threshold against target: DC2 open seats (ZWorld.SnipeChanceOn), then DV12 veteran crews
         /// stay buttoned up (x VeteranSnipeFactor).</summary>
         internal double SnipeChanceAgainst(ZObject target) { double sc = ZWorld.SnipeChanceOn(this, target); return target != null && target.VeteranActive ? sc * ZWorld.VeteranSnipeFactor : sc; }
-        /// <summary>A missile's scatter offset (one Zod draw, rand()%32 - 16): DV12 veterans ScatterNum / ScatterDen of it.</summary>
+        /// <summary>A missile's scatter offset (one the baseline draw, rand()%32 - 16): DV12 veterans ScatterNum / ScatterDen of it.</summary>
         internal int Scatter(int offset) => VeteranActive ? offset * ZWorld.VeteranScatterNum / ZWorld.VeteranScatterDen : offset;
 
         internal struct Crew { public int kills; public bool veteran; public double at; }
@@ -78,7 +78,7 @@ namespace GarisKomando.Sim
         public const double VeteranSnipeFactor = 0.25;
         /// <summary>DV12 accuracy: hitscan damage_chance x1.10 (grunt 0.70 -> 0.77, sniper 0.80 -> 0.88), capped at 1.</summary>
         public const double VeteranHitFactor = 1.10;
-        /// <summary>DV12 accuracy: missile scatter 3/4 of Zod's +-16 px.</summary>
+        /// <summary>DV12 accuracy: missile scatter 3/4 of the baseline's +-16 px.</summary>
         public const int VeteranScatterNum = 3, VeteranScatterDen = 4;
 
         /// <summary>DV12 statistics for tools and the parity row (promotions per team: Neutral, Red, Blue).</summary>

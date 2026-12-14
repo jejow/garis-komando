@@ -6,7 +6,7 @@ namespace GarisKomando
 {
     /// <summary>
     /// k97b, owner item 176 (the gun falls apart at its death).
-    /// Before: a dead gun (v1 and v2) stood whole and burning for Zod's 2-4 s (ECannonDeath), then its whole turret was tossed. Zod's own
+    /// Before: a dead gun (v1 and v2) stood whole and burning for baseline 2-4 s (ECannonDeath), then its whole turret was tossed. baseline own
     /// picture of those seconds is not a whole gun: its "wasted" gun (assets/units/cannons/gun/wasted.png) is a shattered gun with its bits
     /// lying round it. Now, at the death itself (the frame of the death blast):
     ///  * the barrel (CannonBarrelRecoil with its muzzle), the mantlet collar (CannonBarrelPitch_Surface) and the turret's outer parts fly
@@ -18,7 +18,7 @@ namespace GarisKomando
     ///    forward (the barrel tumbling end over end), the top up and off; 4.4-8 m/s up and at least 2.8 m/s out, so no part falls back onto
     ///    the base; seeded per gun (never two guns alike); the parts of one gun do not knock each other at the start;
     ///  * the two heaviest parts burn a few seconds (as a break's heaviest pieces do); one whoosh and one metal snap at the break;
-    ///  * what stays on the base (v2: the back panel, the bottom and the neck ring; v1: the housing with its chair) is Zod's turret missile as
+    ///  * what stays on the base (v2: the back panel, the bottom and the neck ring; v1: the housing with its chair) is baseline turret missile as
     ///    before: 2-4 s later it is tossed to the rules' debris point and lands when and where the rules' debris blast is (its 40 HP blast and
     ///    the trees it fells, DV124); v1's chair breaks off then (GunChairDebris); the base falls apart one in two (DV18) or stays as the
     ///    burnt wreck.
@@ -33,7 +33,7 @@ namespace GarisKomando
     {
         /// <summary>The switch (false = as before: the whole gun stands burning until its turret is tossed).</summary>
         public static bool Enabled = true;
-        /// <summary>The original gun (v1) falls apart the same way (Zod's wasted gun is a broken gun); false = the gun v2 only.</summary>
+        /// <summary>The original gun (v1) falls apart the same way (baseline wasted gun is a broken gun); false = the gun v2 only.</summary>
         public static bool V1 = true;
 
         /// <summary>Proof counters: guns broken, parts thrown, turret splits made; the last break's cost (ms, without the split, which is
@@ -69,7 +69,7 @@ namespace GarisKomando
         static readonly MaterialPropertyBlock block = new MaterialPropertyBlock();
 
         /// <summary>UnitView.BeginWreck of a cannon (the death frame): breaks a gun's turret apart (`turret` = its CannonTurretYaw; what is
-        /// left of it stays the view's turret, tossed at Zod's time). Returns the parts thrown (0 = not a gun, switched off, nothing found).</summary>
+        /// left of it stays the view's turret, tossed at the baseline time). Returns the parts thrown (0 = not a gun, switched off, nothing found).</summary>
         public static int AtDeath(UnitView v, Transform turret, ZObject o)
         {
             if (!Enabled || WreckFx.Force == 2 || !v || !turret || !OzGun.Is(o)) return 0;              // (Force 2: the deaths test aid's plain wrecks)
@@ -109,7 +109,7 @@ namespace GarisKomando
                     CopyLook(mr, go.AddComponent<MeshRenderer>());
                     holders[k] = go.transform; parts.Add((go.transform, k));
                 }
-                mf.sharedMesh = split[Core];                                                                // the part that stays (tossed at Zod's time)
+                mf.sharedMesh = split[Core];                                                                // the part that stays (tossed at the baseline time)
                 var strips = new List<Transform>();
                 foreach (Transform c in turret) if (c.name.StartsWith("Cannon_owner_strip")) strips.Add(c);   // (listed first: moving a child while walking them skips the next)
                 foreach (var c in strips)

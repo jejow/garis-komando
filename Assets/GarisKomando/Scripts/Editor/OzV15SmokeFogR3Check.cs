@@ -17,7 +17,7 @@ namespace GarisKomando.EditorTools
     {
         const string Menu = "Garis Komando/V1.5/Smoke Fog R3/";
         const string Tag = "[SmokeFogR3]";
-        public const string Out = "../work/staging/v1_5/owner_frames/smoke_fog_r3/";
+        public const string Out = "Captures/Review/v1_5/owner_frames/smoke_fog_r3/";
         public static readonly string[] Diag = { "before", "after", "atmo_off", "horizon_off", "march_off", "urpfog_off", "before_noshape", "after_noshape" };
         public static string LastReport = "";
         /// <summary>The border the border frames look out over (N, E, S, W; W = toward level 18's evening sun).</summary>

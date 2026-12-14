@@ -28,7 +28,7 @@ namespace GarisKomando.EditorTools
                         "Sim/ZSight.cs leaves them out of the sight walls: direct fire, auto-targeting, agro, the attack planner's shot spots and the view's aim see across them. Level 16: its two gorges, the zone 9 ravine by the west gun, the north-east lake bed and the swamp holes (645 tiles); levels 2, 17, 18: only the bank faces under the bridges (open already, bridge rule); level 7: none (lava is DV152). " +
                         "Movement, paths and the computer's ways unchanged (the tiles stay Impassable); a rock, hut or building standing on one still blocks while it stands",
                 measured = measured,
-                toggle = "ZWorld.LowPitsDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Zod rows and probes hold it off; off in every counted check unless the check sets it)",
+                toggle = "ZWorld.LowPitsDeviation (code switch; View/ZGame.cs: on at every start, off in 'Classic mode'; headless default off; the parity report's Classic rows and probes hold it off; off in every counted check unless the check sets it)",
                 status = !pass ? DevCheck : DevActive,
             });
         }

@@ -75,14 +75,14 @@ namespace GarisKomando.EditorTools
         sealed class Cross { public int sx, sy, ex, ey, wet, mx, my; public string where; }
 
         /// <summary>A straight crossing on the map: along a row (or a column) dry tiles, 2-10 wet tiles (water, or lava), dry tiles; the start and
-        /// the end 3 tiles off the wet run, a 3 tile wide corridor open in the Bizon's grid, both ends open in Zod's vehicle grid.</summary>
+        /// the end 3 tiles off the wet run, a 3 tile wide corridor open in the Bizon's grid, both ends open in the baseline vehicle grid.</summary>
         static Cross Find(ZWorld w, bool lava)
         {
             var m = w.Map; var pf = w.Path;
             bool Wet(int x, int y) => x >= 0 && y >= 0 && x < m.width && y < m.height && (lava ? m.LavaAt(x, y) : m.ClassAt(x, y) == ZClass.Water);
             bool Dry(int x, int y) => x >= 0 && y >= 0 && x < m.width && y < m.height && !m.LavaAt(x, y) && (m.ClassAt(x, y) == ZClass.Ground || m.ClassAt(x, y) == ZClass.Road);
             bool AmphOk(int x, int y) => pf.TilePassableKind(x, y, ZPathFinder.GridAmphib);
-            bool ZodOk(int x, int y) => pf.TilePassableKind(x, y, ZPathFinder.GridZod);
+            bool PassesStandardGrid(int x, int y) => pf.TilePassableKind(x, y, ZPathFinder.GridStandard);
             Cross best = null; int bestScore = int.MaxValue;
             for (int pass = 0; pass < 2; pass++)
             {
@@ -98,8 +98,8 @@ namespace GarisKomando.EditorTools
                         bool ok = true;
                         for (int s = -1; s <= 1 && ok; s++)
                         {
-                            for (int u = b - 5; u < b; u++) { var q = T(u, s); if (!Dry(q.x, q.y) || !ZodOk(q.x, q.y)) { ok = false; break; } }
-                            for (int u = b + k; u < b + k + 5 && ok; u++) { var q = T(u, s); if (!Dry(q.x, q.y) || !ZodOk(q.x, q.y)) { ok = false; break; } }
+                            for (int u = b - 5; u < b; u++) { var q = T(u, s); if (!Dry(q.x, q.y) || !PassesStandardGrid(q.x, q.y)) { ok = false; break; } }
+                            for (int u = b + k; u < b + k + 5 && ok; u++) { var q = T(u, s); if (!Dry(q.x, q.y) || !PassesStandardGrid(q.x, q.y)) { ok = false; break; } }
                             for (int u = b - 5; u < b + k + 5 && ok; u++) { var q = T(u, s); if (!AmphOk(q.x, q.y)) { ok = false; break; } }
                         }
                         if (!ok) continue;
@@ -220,7 +220,7 @@ namespace GarisKomando.EditorTools
         static (int x, int y) ShoreOut(ZWorld w, int px, int py)
         {
             var m = w.Map; var pf = w.Path;
-            bool Open(int x, int y) => !m.LavaAt(x, y) && pf.TilePassableKind(x, y, ZPathFinder.GridZod);
+            bool Open(int x, int y) => !m.LavaAt(x, y) && pf.TilePassableKind(x, y, ZPathFinder.GridStandard);
             bool Dry(int x, int y) => x >= 0 && y >= 0 && x + 1 < m.width && y + 1 < m.height && Open(x, y) && Open(x + 1, y) && Open(x, y + 1) && Open(x + 1, y + 1);
             foreach (var (dx, dy) in new[] { (-1, 0), (1, 0), (0, -1), (0, 1) })
                 for (int k = 1; k <= 24; k++)

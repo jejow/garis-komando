@@ -10,9 +10,9 @@ namespace GarisKomando.EditorTools
     /// DV186's counted check (1.5, kit ram_throw_fix; Sim/ZWorld.RamDebris.cs). Headless: the simulation only (ZWorld.Create + Tick), no scene,
     /// nothing saved; the game's switches put back after. Every tank's gun is off (Damage 0). Every line a counted PASS / FAIL:
     ///  A. a Mammoth rams a heavy tank (5 seeds): the heavy's turret debris point lies 3-7 m from its centre, on the far side (along the ram),
-    ///     never back toward the Mammoth; DV186 OFF, the same seeds: Zod's own spread (up to 37 m), shown for contrast;
+    ///     never back toward the Mammoth; DV186 OFF, the same seeds: baseline own spread (up to 37 m), shown for contrast;
     ///  B. a Bizon crushes a heavy and a field gun: the debris point lies within 3.2 m of the victim's centre;
-    ///  C. a heavy tank killed by plain damage (no ram): its debris point is Zod's draw, the same with DV186 on and off;
+    ///  C. a heavy tank killed by plain damage (no ram): its debris point is baseline draw, the same with DV186 on and off;
     ///  D. the random numbers: after a ram's death the world's next random number is the same with DV186 on and off (nothing drawn more or less);
     ///  E. deterministic: case A twice, the same point.
     /// </summary>
@@ -80,9 +80,9 @@ namespace GarisKomando.EditorTools
                 double ox = off.x - off.cx, oy = off.y - off.cy; worstOff = Math.Max(worstOff, Math.Sqrt(ox * ox + oy * oy));
                 bool ok = on.died && on.dirX != 0 && M(d) >= 3.0 && M(d) <= 7.0 && along > 16;
                 sb.AppendLine(OzV11Kit.Verdict(ok, $"seed {300 + s}: a Mammoth rams a heavy: its turret debris {M(d):0.0} m from the hull's centre, {M(along):0.0} m along the ram (beyond it, away from the Mammoth); "
-                    + $"DV186 off the same seed: {M(Math.Sqrt(ox * ox + oy * oy)):0.0} m (Zod's spread)"));
+                    + $"DV186 off the same seed: {M(Math.Sqrt(ox * ox + oy * oy)):0.0} m (Classic's spread)"));
             }
-            sb.AppendLine($"#   DV186 off, the farthest of those Zod points: {M(worstOff):0.0} m");
+            sb.AppendLine($"#   DV186 off, the farthest of those Classic points: {M(worstOff):0.0} m");
         }
 
         static void Crushed(StringBuilder sb, string settings)

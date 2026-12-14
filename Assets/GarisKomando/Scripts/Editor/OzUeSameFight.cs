@@ -60,7 +60,7 @@ namespace GarisKomando.EditorTools
             Debug.Log(text);
             try
             {
-                string d = Path.GetFullPath(Path.Combine(Application.dataPath, "../../../../work/staging/v1_3/solutions/item08_ue_unit_cap/proof"));
+                string d = Path.GetFullPath(Path.Combine(Application.dataPath, "../Captures/Review/v1_3/solutions/item08_ue_unit_cap/proof"));
                 Directory.CreateDirectory(d);
                 File.WriteAllText(Path.Combine(d, "same_fight.txt"), text);
             }

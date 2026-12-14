@@ -576,7 +576,7 @@ namespace GarisKomando
             Check("cannon flow: factory accepts a cannon order", cannon != null);
             if (cannon == null) yield break;
             int zoneCannons = W.CannonsInZone(fac);
-            if (zoneCannons >= ZObject.MAX_STORED_CANNONS) Note($"zone already holds {zoneCannons} cannons: Zod discards a 5th ");
+            if (zoneCannons >= ZObject.MAX_STORED_CANNONS) Note($"zone already holds {zoneCannons} cannons: Classic mode discards a fifth ");
             fac.BFinal = W.Time + 5.0; fac.BInit = W.Time - 20.0;                        // staged: finish in 5 s
             var p = WPos(fac); Rts(p, 30f);
             float t = 0; while (t < 12f && Count(ZEventType.CannonStored) == 0) { t += Time.deltaTime; yield return null; }
@@ -830,12 +830,12 @@ namespace GarisKomando
         {
             ZObject br = null; float bdist = float.MaxValue;
             foreach (var o in W.Objects) if (o.IsBridge && !o.Destroyed) { float dd = (T(o) - home).sqrMagnitude; if (dd < bdist) { bdist = dd; br = o; } }   // an intact one: the 120 s rule
-            if (br == null) foreach (var o in W.Objects) if (o.IsBridge) { float dd = (T(o) - home).sqrMagnitude; if (dd < bdist) { bdist = dd; br = o; } }   // else a map-start broken one (Zod's 600-660 s)
+            if (br == null) foreach (var o in W.Objects) if (o.IsBridge) { float dd = (T(o) - home).sqrMagnitude; if (dd < bdist) { bdist = dd; br = o; } }   // else a map-start broken one (baseline 600-660 s)
             if (br == null) { Note("no bridge on this map"); yield break; }
             var p = WPos(br);
             Rts(p, 34f); yield return Settle(1.5f); yield return Shot(br.Destroyed ? "already_destroyed" : "intact");
             if (br.Destroyed)
-            {   // L17: both bridges start the level destroyed (Zod's 600-660 s crane design); rebuild one first (the crane's call),
+            {   // L17: both bridges start the level destroyed (baseline 600-660 s crane design); rebuild one first (the crane's call),
                 // so the 120 s GarisKomando rule for a bridge destroyed in play can be watched
                 W.AutoRepair(br); Note("map-start broken bridge rebuilt first (AutoRepair, as a crane would)");
                 yield return new WaitForSeconds(1.5f); yield return Shot("rebuilt_first");

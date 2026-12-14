@@ -4,7 +4,7 @@ using System.Collections.Generic;
 namespace GarisKomando.EditorTools
 {
     /// <summary>deaths_mech_v1: the Deviations rows of the death / destruction presentation. All of them are view only (the sim, its
-    /// damage, debris missiles and timings stay Zod's); they are listed because they draw something Zod does not.</summary>
+    /// damage, debris missiles and timings stay the baseline's); they are listed because they draw something the baseline does not.</summary>
     public static partial class GarisKomandoParity
     {
         static void AddDeathDeviations(List<Deviation> list)
@@ -22,7 +22,7 @@ namespace GarisKomando.EditorTools
             {
                 id = "DV18", change = "Vehicles and cannons break into physical parts (view only)",
                 zod = "wasted sprite + little fires / smoke 5-7 s then a spark fountain (vehicles); wasted gun 2-4 s then the turret flies (cannons); no parts",
-                gariskomando = "Zod's timings kept (burn 5-7 s + spark fountain, barrel off at 2-4 s, turret lands on the sim's debris point); on top, seeded: 1 in 3 vehicles explode into their parts at death, 1 in 3 cook off into parts when burnt out, 1 in 2 cannon bases fall apart when the barrel flies; the rest smoulder and sink away (no black clone, no pop)",
+                gariskomando = "Classic's timings kept (burn 5-7 s + spark fountain, barrel off at 2-4 s, turret lands on the sim's debris point); on top, seeded: 1 in 3 vehicles explode into their parts at death, 1 in 3 cook off into parts when burnt out, 1 in 2 cannon bases fall apart when the barrel flies; the rest smoulder and sink away (no black clone, no pop)",
                 measured = "Play: GarisKomando/Deaths/Test: kill vehicles + cannons; GarisKomando/Deaths/Test: blow up buildings (debris audit)",
                 toggle = $"WreckFx.BreakAtDeath = {WreckFx.BreakAtDeath}, CookOffs = {WreckFx.CookOffs}, CannonBreak = {WreckFx.CannonBreak}",
                 status = DevActive,
@@ -36,7 +36,7 @@ namespace GarisKomando.EditorTools
                 toggle = $"HitReactions.Enabled = {HitReactions.Enabled}, Shrapnel = {HitReactions.Shrapnel}",
                 status = HitReactions.Enabled ? DevActive : DevCheck,
             });
-            if (RobotDeathRule.Mix != RobotDeathRule.DeathMix.Zod)
+            if (RobotDeathRule.Mix != RobotDeathRule.DeathMix.Classic)
                 list.Add(new Deviation
                 {
                     id = "DV20", change = "Robot death mix",

@@ -10,7 +10,7 @@ namespace GarisKomando.EditorTools
     /// <summary>
     /// Counted check of the grenade rule of kit KC2 (rule DV104, the final form of b31: a thrown grenade's blast radius x 1.2;
     /// since 1.3 (item 32, DV160) DV104's direct and area hit are taken x ZWorld.GrenadeStrongerPct more: the 'rule on' rows want the live numbers;
-    /// a DIRECT hit (the grenade lands on the target's own body) takes Zod's damage x 1.15 with Zod's fall-off, an AREA hit Zod's
+    /// a DIRECT hit (the grenade lands on the target's own body) takes baseline damage x 1.15 with baseline fall-off, an AREA hit baseline
     /// damage less one tenth with the same fall-off; Sim/ZWorld.GrenadeBoost.cs). The blast rule below (Splash) is an independent
     /// copy of the rule, and every row checks that the health really lost is the rule's.
     /// Headless simulation on an empty plain map with the game's switches; every row is run with the rule off and on.
@@ -36,7 +36,7 @@ namespace GarisKomando.EditorTools
         static readonly CultureInfo Inv = CultureInfo.InvariantCulture;
 
         /// <summary>Whether the rule is on for the rows now running (Splash follows it), and an area hit's damage at the centre
-        /// (Zod's less one tenth), both set by Rule / Run.</summary>
+        /// (baseline less one tenth), both set by Rule / Run.</summary>
         static bool ruleOn; static int areaDamage = 1499;
         static bool Rule(bool on) { bool ok = OzV11Kit.TrySet(typeof(ZWorld), Switch, on); ruleOn = on && ok; return ok; }
 
@@ -70,9 +70,9 @@ namespace GarisKomando.EditorTools
             float mag = (float)Math.Sqrt((float)(dx * dx + dy * dy));
             if (mag >= radius) return 0;
             float ratio = (float)(mag / radius);
-            if (!ruleOn) return (int)(damage * (1.0 - ratio));                                  // Zod's line
+            if (!ruleOn) return (int)(damage * (1.0 - ratio));                                  // baseline line
             bool direct = bx >= o.LocX && by >= o.LocY && bx < o.LocX + o.WidthPix && by < o.LocY + o.HeightPix;   // the grenade lands on the target's own box
-            return (int)((direct ? damage : areaDamage) * (1.0 - ratio));                        // direct: the grenade's own damage; area: Zod's less one tenth
+            return (int)((direct ? damage : areaDamage) * (1.0 - ratio));                        // direct: the grenade's own damage; area: baseline less one tenth
         }
 
         /// <summary>Whether a blast point lies on a target's own box (a direct hit).</summary>
@@ -133,7 +133,7 @@ namespace GarisKomando.EditorTools
                             foreach (var m in squad) d += Splash((int)e.value, e.radius, e.x, e.y, m);
                             r.sum += d; if (d == 0) r.zero++; if (d > r.max) r.max = d;
                             bool dir = squad.Any(m => Direct(e.x, e.y, m)); if (dir) { r.direct++; r.directSum += d; } else r.areaSum += d;
-                            bool was = ruleOn; ruleOn = false; foreach (var m in squad) r.zodSum += Splash(zodDamageNow, zodRadiusNow, e.x, e.y, m); ruleOn = was;   // what Zod's grenade would have taken from the same blast point
+                            bool was = ruleOn; ruleOn = false; foreach (var m in squad) r.zodSum += Splash(zodDamageNow, zodRadiusNow, e.x, e.y, m); ruleOn = was;   // what the baseline grenade would have taken from the same blast point
                         }
                     }
                     w.Events.Clear();
@@ -518,7 +518,7 @@ namespace GarisKomando.EditorTools
             int seedsA = Math.Max(2, runs * 8 / 100), firsts = Math.Max(20, runs * 3);
             var modes = had ? new[] { false, true } : new[] { false };
             sb.AppendLine($"Thrown grenades, counted with the game's switches on an empty plain map; {runs} fights per row{(SeedSet != 0 ? ", set of worlds " + SeedSet : "")}. 16 px = 2 m.");
-            sb.AppendLine($"Zod's grenade (the settings): {zodDamage} HP at the centre, radius {zodRadius} px, linear fall-off. With the rule on: radius {wantRadius} px; a DIRECT hit (the grenade lands on the target's own box) {wantDamage} HP at the centre, an AREA hit {areaDamage} HP at the centre, both with the linear fall-off to {wantRadius} px.");
+            sb.AppendLine($"Classic's grenade (the settings): {zodDamage} HP at the centre, radius {zodRadius} px, linear fall-off. With the rule on: radius {wantRadius} px; a DIRECT hit (the grenade lands on the target's own box) {wantDamage} HP at the centre, an AREA hit {areaDamage} HP at the centre, both with the linear fall-off to {wantRadius} px.");
             if (!had) sb.AppendLine("The rule is not installed (ZWorld.GrenadeBoostDeviation not found): only the 'rule off' rows are run.");
             sb.AppendLine();
 
@@ -532,7 +532,7 @@ namespace GarisKomando.EditorTools
                 double n = Math.Max(1, s.grenades);
                 sb.AppendLine($"  {Tag(rule)}: {s.grenades} grenades, each {s.damage} HP / radius {s.radius} px{(s.oneKind ? "" : " (NOT ALL THE SAME)")}; on the tank {F(s.sum / n)} HP per grenade, did nothing {F(100.0 * s.zero / n)} %, best {s.max}; " +
                               $"flight {F(s.flight, "0.00")} s, {F(s.gap, "0.000")} s between throws; health really lost {s.healthLost}, by the blast rule {s.sum}: {(s.sameAsRule ? "same" : "DIFFERENT")}; " +
-                              $"direct hits {s.direct} ({F(100.0 * s.direct / n)} %), {F(s.directSum / (double)Math.Max(1, s.direct))} HP each; area hits {F(s.areaSum / (double)Math.Max(1, s.grenades - s.direct))} HP each; Zod's grenade on the same blast points {F(s.zodSum / n)} HP per grenade");
+                              $"direct hits {s.direct} ({F(100.0 * s.direct / n)} %), {F(s.directSum / (double)Math.Max(1, s.direct))} HP each; area hits {F(s.areaSum / (double)Math.Max(1, s.grenades - s.direct))} HP each; Classic's grenade on the same blast points {F(s.zodSum / n)} HP per grenade");
             }
             sb.AppendLine();
 
@@ -637,7 +637,7 @@ namespace GarisKomando.EditorTools
 
             // verdicts
             var off = still[false];
-            sb.AppendLine(OzV11Kit.Verdict(off.damage == zodDamage && off.radius == zodRadius && off.oneKind && off.sameAsRule, $"rule off: every thrown grenade is Zod's ({off.damage} HP, {off.radius} px; wanted {zodDamage}, {zodRadius})"));
+            sb.AppendLine(OzV11Kit.Verdict(off.damage == zodDamage && off.radius == zodRadius && off.oneKind && off.sameAsRule, $"rule off: every thrown grenade is Classic's ({off.damage} HP, {off.radius} px; wanted {zodDamage}, {zodRadius})"));
             sb.AppendLine(OzV11Kit.Verdict(own[false].ownLost == 0 && own[false].covered > 0, $"rule off: the thrower's own side lost {own[false].ownLost} HP under {own[false].covered} blasts that reached it"));
             if (had)
             {

@@ -6,7 +6,7 @@ using System.Collections.Generic;
 namespace GarisKomando
 {
     /// <summary>
-    /// Version 1.2 item 62: the pacing of the no-way answer. Zod: a unit sent alone to attack a unit it cannot beat answers with a
+    /// Version 1.2 item 62: the pacing of the no-way answer. A unit sent alone to attack a unit it cannot beat answers with a
     /// no-way line instead of its acknowledgement, and still goes (DevWayPointsNoWay PlayAcknowledgeAnim).
     /// Here: at most one no-way answer per <see cref="Gap"/> s (an order inside that gap gets its normal answer); the line is never the
     /// one said last while the pool has another; it never starts over another voice: it waits until the voices have been quiet for
@@ -27,7 +27,7 @@ namespace GarisKomando
         /// <summary>When the last no-way line started (the clock of the caller).</summary>
         public double Last => last;
 
-        /// <summary>An order Zod answers with a no-way line: true = this one may; false = the normal answer (inside the gap, or a line waits).</summary>
+        /// <summary>An order that triggers a refusal line: true = this one may; false = the normal answer (inside the gap, or a line waits).</summary>
         public bool Due(double now)
         {
             if (pending != null || now - last < Gap) { Cooling++; return false; }

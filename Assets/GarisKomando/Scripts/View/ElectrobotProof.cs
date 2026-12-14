@@ -373,7 +373,7 @@ namespace GarisKomando
             {
                 int want = ax - 3 + 2 * i;
                 units[i] = Squad(kinds[i], Team.Red, want, ay); foreach (var m in units[i].Minions) Remove(m); units[i].AttackRadius = 0; acc[i] = new Acc();
-                units[i].PlayerHold = true;   // run size1: idle leaders auto-grabbed a flag / crate (Zod idle grab) and walked off; hold = a player order (DV38)
+                units[i].PlayerHold = true;   // run size1: idle leaders auto-grabbed a flag / crate (baseline idle grab) and walked off; hold = a player order (DV38)
                 Mark($"row {kinds[i]} #{units[i].Id}: asked tile ({want},{ay}), got ({units[i].CenterX / 16},{units[i].CenterY / 16})");
             }
             bool inRow = true; for (int i = 0; i < kinds.Length; i++) inRow &= units[i].CenterY / 16 == ay && units[i].CenterX / 16 == ax - 3 + 2 * i;

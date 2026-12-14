@@ -6,13 +6,13 @@ namespace GarisKomando.Sim
     /// <summary>
     /// Circles on the pixel grid: robot radius 6 px (Tough 7), vehicle and cannon 16 px, so robots keep 12 px (1.5 m),
     /// robot-vehicle 22 px, vehicles 32 px (their 2x2 box) and squad members 14 px between centres.
-    ///  1. Gate (called from ZObject.ProcessMove with Zod's own step): a step that brings the unit closer than the spacing to
+    ///  1. Gate (called from ZObject.ProcessMove with the baseline's own step): a step that brings the unit closer than the spacing to
     ///     another unit is refused. Exception: a leader never waits for its own minions (they are pushed aside). Then, in
     ///     order: queue behind a unit going the same way (shortened step, no overtaking weave), crowd arrival (on the last leg
     ///     of a MOVE, touching a standing unit of its own team that is nearer the goal = arrived), ask an idle blocker to step
-    ///     aside (a Zod ScuffleUnits-style MOVE waypoint), sidestep 45 / 90 deg keep-right, shortened
-    ///     step, else hold. The step length never grows, so Zod's speeds stay exact.
-    ///  2. PushApart (end of tick): pairs still closer than the spacing (a squad created on one pixel, a spawn, Zod's snap to
+    ///     aside (a baseline ScuffleUnits-style MOVE waypoint), sidestep 45 / 90 deg keep-right, shortened
+    ///     step, else hold. The step length never grows, so the baseline's speeds stay exact.
+    ///  2. PushApart (end of tick): pairs still closer than the spacing (a squad created on one pixel, a spawn, the baseline's snap to
     ///     a waypoint) are pushed apart at up to 40 px/s: static units (cannons, empty vehicles) never move, a leader is never
     ///     pushed by its own minions, robots give way to vehicles, standing units to moving ones; a moving unit is never pushed
     ///     forward; pushes never enter blocked tiles (water for vehicles included).
@@ -22,12 +22,12 @@ namespace GarisKomando.Sim
         static readonly double[] SideAngles = { 45, 90, -45, -90 };                  // +: turn right (pixel y points down)
         static readonly double[] UnstackAngles = { 180, 150, -150, 120, -120, 90, -90, 0 };   // behind the heading first: the squad walks as a file
 
-        /// <summary>ProcessMove hook. (nx, ny) = Zod's next top-left (continuous); may be shortened / turned. False = hold.</summary>
+        /// <summary>ProcessMove hook. (nx, ny) = the baseline's next top-left (continuous); may be shortened / turned. False = hold.</summary>
         public bool Gate(ZObject a, ref double nx, ref double ny)
         {
             double sx0 = nx, sy0 = ny;
             try { return GateCore(a, ref nx, ref ny); }
-            catch (Exception e) { Fail(e); nx = sx0; ny = sy0; return true; }                  // Zod's own step
+            catch (Exception e) { Fail(e); nx = sx0; ny = sy0; return true; }                  // the baseline's own step
         }
 
         bool GateCore(ZObject a, ref double nx, ref double ny)
@@ -167,7 +167,7 @@ namespace GarisKomando.Sim
         // ------------------------------------------------------------------ walking units push standing team-mates aside
         readonly List<(ZObject u, double dx, double dy)> plan = new List<(ZObject, double, double)>();
 
-        /// <summary>A walking unit pushes a standing team-mate out of its way (idle, parked, or held in a jam: Zod's own
+        /// <summary>A walking unit pushes a standing team-mate out of its way (idle, parked, or held in a jam: the baseline's own
         /// ScuffleUnits nudges idle units too). b gives way sideways off a's line (else ahead of it) by
         /// exactly what a's step needs, never more than 3 px a tick; units in b's way give way in turn, three deep. Only a unit
         /// that outranks b pushes (idle units give way to anyone; else vehicle, leader, lower id; robots never push vehicles),
@@ -273,7 +273,7 @@ namespace GarisKomando.Sim
             return false;
         }
 
-        /// <summary>An idle unit in the way walks aside: a MOVE waypoint like Zod's ScuffleUnits (not player-given, the bot
+        /// <summary>An idle unit in the way walks aside: a MOVE waypoint like the baseline's ScuffleUnits (not player-given, the bot
         /// still sees the unit as idle). Candidates: its own side of our path, the other side, ahead-and-aside, ahead; out of a
         /// lane zone it walks to the lane end. Enemies that are fighting are not moved.</summary>
         void TryShove(ZObject a, ZObject b, double hx, double hy)
@@ -356,8 +356,8 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>A unit waiting for its turn at a lane stands in the way of traffic coming out of the lane: it steps aside
-        /// (a MOVE inserted in front of its order, like Zod's inserted DODGE) and comes back for its turn afterwards.</summary>
-        /// <summary>Deadlock loop: the loser steps aside for the unit it holds up (idle: Zod-scuffle MOVE; with an order: a
+        /// (a MOVE inserted in front of its order, like the baseline's inserted DODGE) and comes back for its turn afterwards.</summary>
+        /// <summary>Deadlock loop: the loser steps aside for the unit it holds up (idle: the baseline-scuffle MOVE; with an order: a
         /// MOVE in front of it, its order resumes afterwards).</summary>
         bool StepAsideFor(ZObject a, ZObject b)
         {
@@ -433,7 +433,7 @@ namespace GarisKomando.Sim
             return false;
         }
 
-        /// <summary>Units standing on one pixel (Zod creates a squad, a factory output or an ejected crew on the same
+        /// <summary>Units standing on one pixel (the baseline creates a squad, a factory output or an ejected crew on the same
         /// coordinates): every unit but the first moves at once to the nearest free spot around the stack
         /// (8 directions from its heading, spacing + 1 px, free of walls and units); the view eases robots there.</summary>
         void Unstack()
@@ -511,7 +511,7 @@ namespace GarisKomando.Sim
                 double fhx = 0, fhy = 0;                                                  // heading of a walking unit (0 = standing)
                 if (Walking(o))
                 {                                                                         // a walking unit is only ever pushed sideways: never faster
-                    double vl = Math.Sqrt((float)((float)(o.Dx * o.Dx) + (float)(o.Dy * o.Dy))), hx = o.Dx / vl, hy = o.Dy / vl, f = px * hx + py * hy;   // than Zod, never
+                    double vl = Math.Sqrt((float)((float)(o.Dx * o.Dx) + (float)(o.Dy * o.Dy))), hx = o.Dx / vl, hy = o.Dy / vl, f = px * hx + py * hy;   // than the baseline, never
                     double full = Math.Sqrt(px * px + py * py);                           // held back (no push-back livelock with the gate)
                     px -= f * hx; py -= f * hy;
                     double lat = Math.Sqrt(px * px + py * py);
@@ -532,7 +532,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>An idle unit that still overlaps another and cannot be pushed apart where it stands (a squad that left its
-        /// factory stacked into a crowd at the door) walks to the nearest free spot within 5 tiles (a Zod-scuffle MOVE).</summary>
+        /// factory stacked into a crowd at the door) walks to the nearest free spot within 5 tiles (a baseline-scuffle MOVE).</summary>
         void WalkOutOfOverlap(ZObject b)
         {
             bool deep = false;                                                             // a real overlap (not a push residue of a few tenths)
@@ -603,7 +603,7 @@ namespace GarisKomando.Sim
         }
 
         /// <summary>TryNudge that refuses any push with a forward part along the heading (hx, hy) of a walking unit ((0, 0) =
-        /// standing: any direction). A walking unit only ever takes Zod's own step forward.</summary>
+        /// standing: any direction). A walking unit only ever takes the baseline's own step forward.</summary>
         bool TryNudgeFwd(ZObject o, double dx, double dy, double hx, double hy) => dx * hx + dy * hy <= 1e-9 && TryNudge(o, dx, dy);
 
         /// <summary>How much of a pair's correction unit a takes against b (0 = never moves).</summary>

@@ -10,14 +10,14 @@ namespace GarisKomando.Sim
     /// it cannot hit the gun from where it is. Its order was an attack-move, but on the player's order the calm-move rule (b49,
     /// ZObject.CalmMayFight) lets a unit pick only an enemy it can hit from its way, so the gun, a short turn-in away, is never picked; the roof
     /// defender, whose rule spot is the fort's edge and so nearer, is (within 120 px) and gets the shells. On a plain move a unit never turns
-    /// off its way at all (Zod), and a unit that already fires at something keeps it while it stays in range (Zod's CheckPassiveEngage).</para>
+    /// off its way at all (the baseline), and a unit that already fires at something keeps it while it stays in range (the baseline's CheckPassiveEngage).</para>
     /// <para>The rule (every half second, on CheckPassiveEngage's beat): an enemy fort TOWER gun (<see cref="IsTowerGun"/>: missile cannon,
     /// howitzer, gun or gatling on one of a fort's four tower spots) that is shooting at this unit, or at a unit of its side while this unit
     /// stands in the gun's own reach, and that this unit can damage (CanAttackObject), comes first:</para>
     /// <list type="bullet">
     /// <item>a vehicle or robot that is idle, on a move order (plain or attack-move, the player's or the computer's, a flag run), on an automatic
     /// chase (AGRO) or on an attack it picked on the way (not a target the player or the computer named) gets an ATTACK waypoint on the gun in
-    /// front of that order (behind a sidestep in progress): Zod's attack planner with DV28 / DV23 takes it to the nearest spot in range with a
+    /// front of that order (behind a sidestep in progress): the baseline's attack planner with DV28 / DV23 takes it to the nearest spot in range with a
     /// clear shot, it fires until the gun is destroyed (the calm-move rule does not end this attack when the gun is out of range: that is the
     /// point), and then its order goes on where it was;</item>
     /// <item>a unit holding position, stunned, on a SPRINT order (the player chose to run) or on an order of its own kind (enter, repair, pick up,
@@ -26,8 +26,8 @@ namespace GarisKomando.Sim
     /// </list>
     /// <para>Not changed: ranges, damage, reloads, rolls, the guns' own choice, the fort's own gun and roof defender (not tower guns), ground guns,
     /// any other target. Both sides, every level. Deterministic: sim time, object order (nearest gun by whole-pixel squared distance, ties the lower
-    /// id), no random draw. Switch <see cref="ZWorld.FortGunAnswerDeviation"/>: View/ZGame.cs turns it on at every start, off in 'Classic mode' (Zod
-    /// has no such rule); static default off, so headless worlds, the parity's Zod rows and every older counted check keep the rules as they
+    /// id), no random draw. Switch <see cref="ZWorld.FortGunAnswerDeviation"/>: View/ZGame.cs turns it on at every start, off in 'Classic mode' (baseline
+    /// has no such rule); static default off, so headless worlds, the parity's the baseline rows and every older counted check keep the rules as they
     /// were.</para>
     /// </summary>
     public partial class ZObject
@@ -36,7 +36,7 @@ namespace GarisKomando.Sim
         /// A weapon's range at an enemy fort TOWER gun (<see cref="IsTowerGun"/>) is
         /// measured to the tower's body, a disc of <see cref="ZWorld.FortTowerBodyPx"/> round the gun's centre (the tower drum under the gun
         /// reaches 3 m = 24 px out to the fort's outer wall: TowerMounts.PadLocal +-6.99 / -6.56 m in a 20 x 19.8 m fort), not to the gun's
-        /// centre (Zod: points_within_distance centre to centre), as DV26 measures a building's range to its walls.
+        /// centre (the baseline: points_within_distance centre to centre), as DV26 measures a building's range to its walls.
         /// Added in <see cref="HighRange"/>, so every reader of a range at one target gets it the same: WithinAttackRadius (when it fires),
         /// ApproachPlan's "already in reach", the duel's bands, the sniper's and the Electrobot's steady rules, the CPU's "really fighting",
         /// the second weapons (the mech's hand gun, the hatch driver, the crane rifle). Every attacker: vehicles, robots, guns. Not changed:
@@ -79,10 +79,10 @@ namespace GarisKomando.Sim
 
         /// <summary>
         /// but an enemy fort tower gun's body is in its reach: it fires at that gun before any other target it picks itself (the roof defender,
-        /// units), no turn. Not over a target the player named, not by a walking robot that does not fire on the move (Zod). true = engaged.</summary>
+        /// units), no turn. Not over a target the player named, not by a walking robot that does not fire on the move (the baseline). true = engaged.</summary>
         bool FortGunInReachFirst()
         {
-            if (AttackObject != null && AttackObject.IsTowerGun && !AttackObject.Destroyed && WithinAttackRadius(AttackObject)) return false;   // already on one: Zod keeps it
+            if (AttackObject != null && AttackObject.IsTowerGun && !AttackObject.Destroyed && WithinAttackRadius(AttackObject)) return false;   // already on one: the baseline keeps it
             if (IsRobot && IsMoving && !FiresOnMove) return false;
             int k = 0; while (k < Waypoints.Count && Waypoints[k].mode == WpMode.Dodge) k++;
             if (k < Waypoints.Count && Waypoints[k].mode == WpMode.Attack && Waypoints[k].playerGiven) return false;   // a target the player named
@@ -114,7 +114,7 @@ namespace GarisKomando.Sim
             }
         }
 
-        /// <summary>DV204, CheckPassiveEngageCore on its half-second beat (before Zod's own pick): true = this beat is done (the unit answers a
+        /// <summary>DV204, CheckPassiveEngageCore on its half-second beat (before the baseline's own pick): true = this beat is done (the unit answers a
         /// fort tower gun).</summary>
         bool FortGunAnswer(bool engageOnly)
         {
@@ -122,7 +122,7 @@ namespace GarisKomando.Sim
             var g = FortGunOnUs();
             if (g == null) return FortGunInReachFirst();
             if (AttackObject != null && AttackObject.IsTowerGun && !WithinAttackRadius(AttackObject)) Disengage();   // a tower gun it no longer reaches
-            bool reach = WithinAttackRadius(g), fire = reach && !(IsRobot && IsMoving && !FiresOnMove);   // a walking robot does not fire (Zod)
+            bool reach = WithinAttackRadius(g), fire = reach && !(IsRobot && IsMoving && !FiresOnMove);   // a walking robot does not fire (the baseline)
             if (fire && AttackObject != g && !(AttackObject != null && AttackObject.IsTowerGun)) { Engage(g); ZWorld.FortGunEngages++; }   // before any other target
             int k = 0; while (k < Waypoints.Count && Waypoints[k].mode == WpMode.Dodge) k++;
             if (k < Waypoints.Count && Waypoints[k].mode == WpMode.Attack && World.Get(Waypoints[k].refId) is ZObject on && on.IsTowerGun && !on.Destroyed && on.KillAt < 0)

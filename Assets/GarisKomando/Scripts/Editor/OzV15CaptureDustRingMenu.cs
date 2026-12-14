@@ -6,7 +6,7 @@ namespace GarisKomando.EditorTools
     /// go to the kit's proof folder (check_&lt;date_time&gt;_case&lt;n&gt;/).</summary>
     public static class OzV15CaptureDustRingMenu
     {
-        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../../../../work/staging/v1_5/kits/capture_dust_ring_r11/proof"));
+        public static string ProofDir => System.IO.Path.GetFullPath(System.IO.Path.Combine(UnityEngine.Application.dataPath, "../Captures/Review/v1_5/kits/capture_dust_ring_r11/proof"));
         const string Root = "GarisKomando/1.5/Checks/Capture Dust Ring/";
 
         static void Go(OzCaptureDustRingCheck.Case c)

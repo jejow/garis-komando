@@ -11,7 +11,7 @@
 //      a unit that stays under the fire, or walks off after it was hit, without an answer fails
 //   D  placed 80 px out of its range, an attack-move to the fort's centre : once in range of a tower gun of that
 //      fort, fired within 2 s?
-//   E  (INFO) the same with a plain move (Zod's no-fight move): vehicles and the light robots (DV57) still fire on the way
+//   E  (INFO) the same with a plain move (baseline no-fight move): vehicles and the light robots (DV57) still fire on the way
 // "Within 2 s" counts the time the unit is in range and on its feet (no robot of the squad knocked down): a robot knocked down by a heavy blast
 // (DV51) may not fire until it is up, and a Tough then settles its tube again (DV11) before the rocket.
 // The rules of a normal game (View/ZGame.cs with the default options: high ground +10 % on, lava and the 1.3 rules on); DV69's calm start (the
@@ -98,7 +98,7 @@ namespace GarisKomando.EditorTools
         static int GunReach(ZObject gun) => ZWorld.HighGroundDeviation ? ZWorld.HighGroundRange(gun.AttackRadius) : gun.AttackRadius;
 
         /// <summary>A free spot for the shooter at `dist` px from the gun's centre, bearings from the fort's centre out through the gun, +-160 deg in
-        /// 20 deg steps; needLine = a clear line (DV23 tiles + Zod's barrier rule) from the spot to the gun.</summary>
+        /// 20 deg steps; needLine = a clear line (DV23 tiles + baseline barrier rule) from the spot to the gun.</summary>
         static bool Spot(ZWorld w, ZObject gun, ZObject fort, int dist, bool robot, bool needLine, out int px, out int py)
         {
             px = py = 0;

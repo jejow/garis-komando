@@ -3,14 +3,14 @@ using System;
 namespace GarisKomando.Sim
 {
     /// <summary>
-    /// Zod (/ 1496-1571): the vehicle drives to the station centre, is deleted, and 5 s later a
+    /// the baseline (/ 1496-1571): the vehicle drives to the station centre, is deleted, and 5 s later a
     /// fresh full-health copy is created there and force-moves out. With DV62 the same trip (entrance, wait while the bay is taken, drive in
     /// to the centre) ends ON the pad: the vehicle stays in the world (it can be shot and its passive engage still fires), the station heals
-    /// it in ticks of 0.25 s, from its health at arrival to full in Zod's 5 s (hits taken on the pad add time), then it drives back out to
+    /// it in ticks of 0.25 s, from its health at arrival to full in the baseline's 5 s (hits taken on the pad add time), then it drives back out to
     /// the entrance. A human player's order while it stands on the pad calls it off at once (it drives out first, then follows the order);
     /// after a full repair a human team's vehicle drives back to where it was when the repair trip began, unless more orders are queued.
-    /// The CPU's vehicles keep Zod's flow otherwise (its orders queue behind the repair, no automatic return). Deterministic: sim ticks
-    /// only, no RNG. OFF (PlayerPrefs oz_repair_pad 0 or 'Classic mode') = Zod's swap.
+    /// The CPU's vehicles keep the baseline's flow otherwise (its orders queue behind the repair, no automatic return). Deterministic: sim ticks
+    /// only, no RNG. OFF (PlayerPrefs oz_repair_pad 0 or 'Classic mode') = the baseline's swap.
     /// </summary>
     public partial class ZObject
     {
@@ -68,7 +68,7 @@ namespace GarisKomando.Sim
             repairReturn = ZWorld.RepairInPlaceDeviation && World != null && World.IsHumanTeam(Owner);
         }
 
-        /// <summary>The vehicle reached the centre (Zod's EnterBuilding end): accepted = it stays on the pad; else it backs out like Zod.</summary>
+        /// <summary>The vehicle reached the centre (the baseline's EnterBuilding end): accepted = it stays on the pad; else it backs out like the baseline.</summary>
         void RepairBayArrive(ZObject t)
         {
             int ex, ey;
@@ -114,7 +114,7 @@ namespace GarisKomando.Sim
 
         /// <summary>ZWorld.SendWaypoints, before the waypoints are replaced: a human player's order calls the vehicle off the pad (it
         /// drives out first: the kept UNIT_REPAIR waypoint, now leaving, then the new orders; no automatic return). The CPU's orders
-        /// queue behind the repair (Zod: the vehicle is gone while it is repaired).</summary>
+        /// queue behind the repair (the baseline: the vehicle is gone while it is repaired).</summary>
         internal void RepairBayOnOrder(bool human)
         {
             repairTripLive = false;                                                                      // 1.2 item 67: a new order: the next repair waypoint starts a new trip (ZObject.RepairSpot.cs)
@@ -153,7 +153,7 @@ namespace GarisKomando.Sim
             RepairTime = time + Math.Max(0, Math.Ceiling((u.MaxHealth - u.Health) / (double)step) * ZWorld.RepairPadTick);
             if (u.Health < u.MaxHealth) return;
             RepairingUnit = false; PadHealed++;
-            u.ResetDamageInfo();                                                                          // Zod's fresh copy: APC weapon from its crew
+            u.ResetDamageInfo();                                                                          // the baseline's fresh copy: APC weapon from its crew
             World.Emit(ZEventType.RepairOut, u, this);
         }
     }
@@ -161,9 +161,9 @@ namespace GarisKomando.Sim
     public sealed partial class ZWorld
     {
         /// <summary>
-        /// OFF = Zod's 5 s swap. PlayerPrefs oz_repair_pad, ClassicRulesKey.</summary>
+        /// OFF = the baseline's 5 s swap. PlayerPrefs oz_repair_pad, ClassicRulesKey.</summary>
         public static bool RepairInPlaceDeviation = true;
-        /// <summary>DV62: game seconds from the arrival health to full (Zod's flat repair time) and the heal tick.</summary>
+        /// <summary>DV62: game seconds from the arrival health to full (the baseline's flat repair time) and the heal tick.</summary>
         public const double RepairPadSeconds = 5.0, RepairPadTick = 0.25;
         /// <summary>DV77: a vehicle fires out of its repair bay on its whole way in and out, not only while it stands on the pad or
         /// drives off it: the sight line leaves the station's own walls out from the moment the vehicle drives in. The repair and its

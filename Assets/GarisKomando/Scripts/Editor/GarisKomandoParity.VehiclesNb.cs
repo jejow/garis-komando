@@ -15,10 +15,10 @@ namespace GarisKomando.EditorTools
     /// Measured headless in the same sim the parity rows use, once with the switch on and once Classic mode:
     ///  * DevHeavyPair: a heavy tank against an unkillable, harmless light tank 6 tiles away on the empty L02 test map for
     ///    HeavyCycles cycles: shells per cycle, the one-two gap, the damage each shell carries (MissileExploded.value) and their
-    ///    sum per cycle against Zod's Damage, the cycle length, and the hull damage the target really took per cycle.
+    ///    sum per cycle against the baseline Damage, the cycle length, and the hull damage the target really took per cycle.
     ///  * DevCraneGun: a crewed crane (huge hull) with a blue grunt 5 tiles away that attacks it, a second harmless blue grunt in
     ///    range that never attacks it: the crane's shots (only at its attacker), first shot after the attack started (pop-out),
-    ///    cycle, hit rate and damage per hit against Zod's grunt, and that it never got a waypoint (no agro, orders kept).
+    ///    cycle, hit rate and damage per hit against the baseline grunt, and that it never got a waypoint (no agro, orders kept).
     ///  * Menus GarisKomando/Deviations/Heavy Tank Twin Barrels (oz_heavy_pair) and Crane Driver Shoots Back (oz_crane_gun).
     /// Compiles in the headless parity harness too (GARISKOMANDO_HARNESS: no UnityEditor).
     /// </summary>
@@ -86,10 +86,10 @@ namespace GarisKomando.EditorTools
             string S(double s) => s < 0 ? "never" : s.ToString("0.000", CultureInfo.InvariantCulture) + " s";
             return new Deviation
             {
-                id = "DV30", change = "Heavy tank fires its two barrels one-two (half of Zod's damage each)",
+                id = "DV30", change = "Heavy tank fires its two barrels one-two (half of Classic's damage each)",
                 zod = $"one shell of Damage = {off.zodDamage} HP every attack_speed (heavy 4.088 s), splash 50 px, 135 px/s",
-                gariskomando = $"the cycle's shell carries floor(Damage / 2), a second shell with the rest leaves ZWorld.HeavyPairGap = {ZWorld.HeavyPairGap:0.00} s later with Zod's lead, scatter, speed and splash; the pair sums to Zod's Damage exactly; cycle, range and dodge unchanged",
-                measured = $"L02 test map, heavy vs a harmless light tank 6 tiles away, {on.cycles} cycles: DV30 {on.shells} shells, gap {S(on.gap)} (max {S(on.gapMax)}), shells carry {on.firstDmg} + {on.secondDmg} = {on.firstDmg + on.secondDmg} HP (pairs summing to Zod's {on.zodDamage}: {on.pairSumOk}/{on.cycles}), cycle {S(on.cycle)}, hull damage {on.hullPerCycle:0} HP per cycle; Classic mode {off.shells} shells, {off.firstDmg} HP each, cycle {S(off.cycle)}, hull damage {off.hullPerCycle:0} HP per cycle",
+                gariskomando = $"the cycle's shell carries floor(Damage / 2), a second shell with the rest leaves ZWorld.HeavyPairGap = {ZWorld.HeavyPairGap:0.00} s later with Classic's lead, scatter, speed and splash; the pair sums to Classic's Damage exactly; cycle, range and dodge unchanged",
+                measured = $"L02 test map, heavy vs a harmless light tank 6 tiles away, {on.cycles} cycles: DV30 {on.shells} shells, gap {S(on.gap)} (max {S(on.gapMax)}), shells carry {on.firstDmg} + {on.secondDmg} = {on.firstDmg + on.secondDmg} HP (pairs summing to Classic's {on.zodDamage}: {on.pairSumOk}/{on.cycles}), cycle {S(on.cycle)}, hull damage {on.hullPerCycle:0} HP per cycle; Classic mode {off.shells} shells, {off.firstDmg} HP each, cycle {S(off.cycle)}, hull damage {off.hullPerCycle:0} HP per cycle",
                 toggle = $"PlayerPrefs oz_heavy_pair = {(getInt("oz_heavy_pair", 1) == 1 ? "1 (on, default)" : "0 (off)")}; menu GarisKomando/Deviations/Heavy Tank Twin Barrels; off in 'Classic mode' and in the parity report's and the aim parity check's measurements",
                 status = !ok ? DevCheck : pref ? DevActive : DevActive + " (off by pref)",
             };
@@ -161,7 +161,7 @@ namespace GarisKomando.EditorTools
         {
             bool on = PlayerPrefs.GetInt("oz_heavy_pair", 1) != 1;
             PlayerPrefs.SetInt("oz_heavy_pair", on ? 1 : 0); PlayerPrefs.Save();
-            Debug.Log($"GarisKomando heavy tank twin barrels (deviation DV30) from the next Play: {(on ? "ON: left then right barrel, half of Zod's damage each" : "OFF: Zod's one shell of full damage")}" +
+            Debug.Log($"GarisKomando heavy tank twin barrels (deviation DV30) from the next Play: {(on ? "ON: left then right barrel, half of Classic's damage each" : "OFF: Classic's one shell of full damage")}" +
                       (PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 1 ? " (still off while 'Classic mode' is on)" : ""));
         }
         [MenuItem(HeavyPairMenu, true)]
@@ -172,7 +172,7 @@ namespace GarisKomando.EditorTools
         {
             bool on = PlayerPrefs.GetInt("oz_crane_gun", 1) != 1;
             PlayerPrefs.SetInt("oz_crane_gun", on ? 1 : 0); PlayerPrefs.Save();
-            Debug.Log($"GarisKomando crane driver shoots back (deviation DV31) from the next Play: {(on ? "ON" : "OFF: Zod's crane has no weapon")}" +
+            Debug.Log($"GarisKomando crane driver shoots back (deviation DV31) from the next Play: {(on ? "ON" : "OFF: Classic's crane has no weapon")}" +
                       (PlayerPrefs.GetInt(ZConst.ClassicRulesKey, 0) == 1 ? " (still off while 'Classic mode' is on)" : ""));
         }
         [MenuItem(CraneGunMenu, true)]

@@ -5,12 +5,12 @@ using UnityEngine.SceneManagement;
 namespace GarisKomando
 {
     /// <summary>
-    /// base_props_v2: which military installation stands on which Zod hut tile, its gate side and its ground decor
+    /// base_props_v2: which military installation stands on which baseline hut tile, its gate side and its ground decor
     /// and generators next to the forts / factories, fuel where vehicles park, comms relays on the edges, supply compounds on
     /// the approach roads; neighbours never share a set), plus a safety net: at scene load every ZodObjects/hut_x_y without its
     /// v2 installation gets it from Resources (e.g. a scene rebuilt by GarisKomando Setup after the bake), and the ground decor
     /// (BasePropDecor: jeep tracks / foot trails toward the nearest road or building, power cables) is built.
-    /// Only the view changes: tile, blocking and health stay Zod's hut (ZWorld.SetMapImpassables).
+    /// Only the view changes: tile, blocking and health stay baseline hut (ZWorld.SetMapImpassables).
     /// </summary>
     public static class BasePropHuts
     {

@@ -8,14 +8,14 @@ namespace GarisKomando
     ///
     /// Causes found: (1) the sim kills every robot of a splash in the tick of its MissileExploded and CombatView threw all of them
     /// on that one frame (the whole squad in sync); (2) an MLRS shot is drawn as an 8-rocket ripple (MlrsSalvo): rocket 1 is the
-    /// sim's and lands on the sim's blast, rockets 2-8 are cosmetic and land 0.15-1.05 s later spread over Zod's 10 m splash, so a
+    /// sim's and lands on the sim's blast, rockets 2-8 are cosmetic and land 0.15-1.05 s later spread over baseline 10 m splash, so a
     /// robot standing next to where a ripple rocket was about to land was already flying (it had died from rocket 1, metres away).
     ///
     /// Fix (view only; the sim, its damage and its death tick are untouched): a robot killed by a blast is thrown when the blast's
     /// shock front reaches it, distance / WaveSpeed after the impact (+ a per-robot 0-Jitter s from its id), from the blast point;
     /// for an MLRS shot the ripple rocket that lands nearest to the robot counts when it is nearer than rocket 1: the robot flies
     /// when THAT rocket lands (never before an impact next to it). Until then the robot view holds its pose (UnitView.HoldForDeath),
-    /// then UnitView.Die runs as before (ragdoll + Zod flight / pop / melt); its death cry waits with it (AudioDirector).
+    /// then UnitView.Die runs as before (ragdoll + baseline flight / pop / melt); its death cry waits with it (AudioDirector).
     /// The answer is cached per robot and frame, so AudioDirector (order 40) and CombatView (order 50) agree. Survivors' knock-downs
     /// (HitReactions) get the same distance delay.
     /// </summary>
@@ -95,7 +95,7 @@ namespace GarisKomando
             return delay;
         }
 
-        /// <summary>H0 round 2 (GP3): the sniper's crack now flies at Zod's 37.5 m/s like every drawn round (EBullet,
+        /// <summary>H0 round 2 (GP3): the sniper's crack now flies at the baseline 37.5 m/s like every drawn round (EBullet,
         /// simulation), so a killing round is in the air for up to ~0.5 s. The rule that robots fly on the impact frame,
         /// never before, then holds for rounds too: a robot killed this frame by a Hitscan hit of its killer is thrown when that round
         /// (drawn at once for a killing roll, WeaponsV2Runner / LegacyMatch.Shot / GarisKomandoPyroFire) reaches it, from the killer's side
