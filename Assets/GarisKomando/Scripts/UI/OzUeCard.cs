@@ -117,7 +117,7 @@ namespace GarisKomando
                     vals[s, i] = OzUeGfx.Text(right, "V" + s + "_" + i, "", 13, OzUi.Ink2, 0f, colX[i + 1] - 6f, y + RowH * 0.5f, OzH.R, colX[i + 1] - colX[i] - 8f);
                 int row = s;
                 var vz = OzUeGfx.Node(right, "ValueTip" + s, statW, y, tableW - statW, RowH);
-                OzUeSideTip.Add(vz, p => Col(p.x + statW), c => shownId == null ? null : OzUeSets.ValueTip(shownId, (UeStat)row, OzUeSets.All[c]), OzUeSideTip.Place.Below, Prio + 1);
+                OzUeSideTip.Add(vz, p => Col(p.x + statW), c => shownId == null ? null : OzUeSets.ValueTip(shownId, (UeStat)row, OzUeSets.All[c], shownTeam), OzUeSideTip.Place.Below, Prio + 1);
             }
             // ---- E166 foot
             foot = OzUeGfx.Node(card, "Foot", 0, h - FootH, w, FootH);
@@ -183,7 +183,7 @@ namespace GarisKomando
             name.At(14f, 118f + 10.6f, OzH.L, true, leftW - 28f - (oz ? 90f : 0f));
             chip.gameObject.SetActive(oz);
             if (oz) chip.TL(14f + Mathf.Min(nw, leftW - 118f) + 8f, 118f + 3f, chipText.WidthAt("GARIS KOMANDO ONLY") + 10f, 15f);
-            int squad = Mathf.RoundToInt((float)OzUeSets.InPlay(id, UeStat.Squad));
+            int squad = Mathf.RoundToInt((float)OzUeSets.InPlay(id, UeStat.Squad, team));
             string cls = OzUePlayground.ClassWord(id);
             bool many = (OzUeLiveStats.IsRobot(id) || id == OzUeLiveStats.Heroes) && squad > 1;
             meta.Set(cls + (many ? " of " + squad + ", stats per robot" : ""));
@@ -223,7 +223,7 @@ namespace GarisKomando
                 for (int i = 0; i < 4; i++)
                 {
                     var set = OzUeSets.All[i];
-                    var c = OzUeSets.Cell(shownId, st, set);
+                    var c = set == UeSet.Custom ? OzUeSets.TargetCell(shownId, st, shownTeam, null) : OzUeSets.Cell(shownId, st, set);
                     vals[s, i].Set(OzText.Tab(OzUeSets.Text(st, c)));
                     var col = OzUeStatsList.ValueColour(shownId, st, set, c, st == UeStat.Build);
                     vals[s, i].color = col;

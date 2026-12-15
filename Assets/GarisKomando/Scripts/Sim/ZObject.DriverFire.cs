@@ -71,10 +71,10 @@ namespace GarisKomando.Sim
         public int DriverGunDamage { get { var u = DriverGunRow; return u == null ? 0 : DriverGunType == "grunt" ? u.Damage * ZWorld.CrewRifleMul : u.Damage; } }
         /// <summary>DV87: seconds from one shot of the hatch driver to the next: his type's attack_speed (the Electrobot: his bolt
         /// to bolt cycle, ZElectro.CycleTicks).</summary>
-        public double DriverGunCycle { get { var u = DriverGunRow; return u == null ? 0 : DriverGunType == ZElectro.Type ? ZElectro.Seconds(ZElectro.CycleTicks) : ZWorld.ReloadOf(DriverGunType, u); } }   // 1.2 sniper balance
+        public double DriverGunCycle { get { var u = DriverGunRow; return u == null ? 0 : DriverGunType == ZElectro.Type ? ZElectro.Seconds(u.ScopedCycle ?? ZElectro.CycleTicks) : ZWorld.ReloadOf(DriverGunType, u); } }   // 1.2 sniper balance
         /// <summary>DV87: the hatch driver's range in px (his type's attack_radius, measured from the vehicle's centre).</summary>
         public int DriverGunRadius { get { var u = DriverGunRow; return u == null ? 0 : u.attack_radius; } }
-        ZUnitSettings DriverGunRow => World == null ? null : World.S.Unit(DriverGunType);
+        ZUnitSettings DriverGunRow => World == null ? null : World.UnitFor(DriverGunType, Owner);
 
         // ------------------------------------------------------------------ part B: no driver comes up on a bridge / in a door lane
         /// <summary>DV87 part B: this tank or APC stands on a spot where no driver comes up through a hatch: kit b1's own position

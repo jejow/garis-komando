@@ -61,24 +61,30 @@ namespace GarisKomando
                     int dot = part.IndexOf('.'), eq = part.IndexOf('=');
                     if (dot <= 0 || eq <= dot + 1) { Ignore(p, "\"" + Short(part) + "\" (not unit.value=number)"); continue; }
                     string id = part.Substring(0, dot), key = part.Substring(dot + 1, eq - dot - 1), num = part.Substring(eq + 1).Trim();
+                    string savedKey = id;
+                    id = OzUeStatsApply.TypeOf(savedKey);
                     if (!OzUeLiveStats.Known(id) || !gariskomando.TryGetValue(id, out var oz)) { Ignore(p, "\"" + Short(id) + "\" (no such unit)"); continue; }
                     if (!OzUeLiveStats.TryKey(key, out var st)) { Ignore(p, id + "." + Short(key) + " (no such value)"); continue; }
                     if (!OzUeLiveStats.Editable(OzUeLiveStats.Route(id, st, rules, out _)) || !oz[(int)st].HasNumber) { Ignore(p, id + "." + key + " (fixed by the game's rules)"); continue; }
                     if (!double.TryParse(num, NumberStyles.Float, Inv, out double v) || double.IsNaN(v) || double.IsInfinity(v)) { Ignore(p, id + "." + key + "=" + Short(num) + " (not a number)"); continue; }
                     double lim = OzUeLiveStats.Limit(id, st, v);
                     if (!lim.Equals(v)) { p.Clamped++; Note(p.ClampedNotes, id + "." + key + " " + v.ToString("R", Inv) + " -> " + lim.ToString("R", Inv)); }
-                    if (!p.Values.TryGetValue(id, out var a)) { a = new double[OzUeLiveStats.StatCount]; for (int i = 0; i < a.Length; i++) a[i] = double.NaN; p.Values[id] = a; }
+                    if (!p.Values.TryGetValue(savedKey, out var a)) { a = new double[OzUeLiveStats.StatCount]; for (int i = 0; i < a.Length; i++) a[i] = double.NaN; p.Values[savedKey] = a; }
                     a[(int)st] = lim;                                                                            // the last one wins (as the Unit editor reads it)
                     p.Read++;
                 }
-                foreach (var id in OzUeLiveStats.Units)
+                foreach (var key in OzUeStatsApply.Keys())
                 {
-                    if (!p.Values.TryGetValue(id, out var a) || !gariskomando.TryGetValue(id, out var oz)) continue;
+                    string id = OzUeStatsApply.TypeOf(key);
+                    if (!p.Values.TryGetValue(key, out var a) || !gariskomando.TryGetValue(id, out var oz)) continue;
                     for (int i = 0; i < (int)UeStat.Dps; i++)
                     {
-                        if (double.IsNaN(a[i]) || !oz[i].HasNumber || OzUeLiveStats.Same(a[i], oz[i].value)) continue;
+                        if (double.IsNaN(a[i]) || !oz[i].HasNumber) continue;
+                        double baseline = key == id ? double.NaN : p.Value(id, (UeStat)i);
+                        if (double.IsNaN(baseline)) baseline = oz[i].value;
+                        if (OzUeLiveStats.Same(a[i], baseline)) continue;
                         p.Changed++;
-                        Note(p.ChangedNotes, id + " " + OzUeLiveStats.Defs[i].key + " " + OzUeLiveStats.Format((UeStat)i, a[i]) + " (GarisKomando " + OzUeLiveStats.Format((UeStat)i, oz[i].value) + ")");
+                        Note(p.ChangedNotes, key + " " + OzUeLiveStats.Defs[i].key + " " + OzUeLiveStats.Format((UeStat)i, a[i]) + " (GarisKomando " + OzUeLiveStats.Format((UeStat)i, oz[i].value) + ")");
                     }
                 }
                 if (p.Read == 0) p.Error = "the saved Custom stats hold no value the game can use";
@@ -116,7 +122,8 @@ namespace GarisKomando
         /// <summary>The Unit editor's plan of this profile (OzUeStatsApply.Make with the profile's values; a value it does not give is
         /// GarisKomando's): the rows, the rule values and the shuttle's values the playground would use with it.</summary>
         public static OzUeStatsApply.Plan Plan(OzStatsProfile p, string settingsText, UeRules rules, Dictionary<string, UeCell[]> gariskomando) =>
-            OzUeStatsApply.Make(settingsText ?? "", rules, gariskomando, (id, st) => p != null ? p.Value(id, st) : double.NaN);
+            OzUeStatsApply.WithTeams(
+                OzUeStatsApply.Make(settingsText ?? "", rules, gariskomando, (id, st) => p != null ? p.Value(id, st) : double.NaN), p?.Values);
 
         /// <summary>The rows a level's world is built with: every row of the plan that differs from the game's own parse, and the shuttle's
         /// values (whole hit points, rule pixels per second, as the Unit editor sets them on a ship).</summary>
@@ -133,6 +140,8 @@ namespace GarisKomando
                 ZCustomStats.Copy(kv.Value, row);
                 c.Rows[kv.Key] = row;
             }
+            c.Teams = plan.teamRows;
+            c.HasShuttleSpeed = plan.shuttleSpeed >= 0;
             c.ShuttleHp = plan.shuttleHp > 0 ? (int)Math.Round(plan.shuttleHp, MidpointRounding.AwayFromZero) : 0;
             c.ShuttleSpeedPx = plan.shuttleSpeed > 0 ? OzUeStatsApply.ShuttleSpeedPx(plan.shuttleSpeed) : 0;
             return c;

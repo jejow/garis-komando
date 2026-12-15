@@ -88,7 +88,9 @@ namespace GarisKomando.Sim
             if (o.Owner != t && o.IsProducer) o.RepeatProduction = true;                        // DV21: a captured factory starts with REPEAT on
             if (o.Owner != t && o.IsProducer) o.RepeatQueue = false;                           // DV169: a captured factory starts with REPEAT QUEUE off (Sim/ZObject.RepeatQueue.cs)
             bool rescale = o.IsProducer && CpuBuildFaster(o.Owner) != CpuBuildFaster(t);         // 1.4 DV175: between a faster and a plain side (never when no side is faster)
-            o.Owner = t;
+            if (o.IsProducer && o.Owner != t && TeamStats != null && o.CurUnit != null)
+                rescale |= UnitFor(o.CurUnit, o.Owner)?.build_time != UnitFor(o.CurUnit, t)?.build_time;
+            ChangeStatsOwner(o, t);
             if (rescale && o.CurUnit != null) { o.RecalcBuildTime(); CpuBuildFasterRecalcs++; }   // 1.4 DV175: its running item takes the new owner's time at once, from its start (Sim/ZWorld.CpuBuild.cs)
             if (emit) Emit(ZEventType.OwnerChanged, o, null, 0, 0, (float)t);
         }

@@ -16,13 +16,13 @@ namespace GarisKomando.Sim
 
         static void SniperBalance(ZObject o)
         {
-            o.DamageChance = SniperHitChance; o.AttackSpeed = SniperReload;
+            o.DamageChance = HitChanceOf(o.Type, o.U); o.AttackSpeed = ReloadOf(o.Type, o.U);
         }
 
         /// <summary>The hit chance and the reload of a robot type's weapon wherever a row is read after creation (an APC's sniper
         /// crew, a tank's hatch driver, DV15 / DV87): the 1.2 numbers for a sniper while the switch is on, else the row's own.</summary>
-        public static double HitChanceOf(string type, ZUnitSettings u) => SniperBalanceDeviation && type == "sniper" ? SniperHitChance : u.attack_damage_chance;
-        public static double ReloadOf(string type, ZUnitSettings u) => SniperBalanceDeviation && type == "sniper" ? SniperReload : u.attack_speed;
+        public static double HitChanceOf(string type, ZUnitSettings u) => SniperBalanceDeviation && type == "sniper" && u?.ScopedSniper != true ? SniperHitChance : u.attack_damage_chance;
+        public static double ReloadOf(string type, ZUnitSettings u) => SniperBalanceDeviation && type == "sniper" && u?.ScopedSniper != true ? SniperReload : u.attack_speed;
 
         /// <summary>The baseline rows and the counted checks measure the baseline's sniper whatever the last Play session left (like ProneTargetOff).</summary>
         public static SniperBalanceHold SniperBalanceOff() => new SniperBalanceHold();

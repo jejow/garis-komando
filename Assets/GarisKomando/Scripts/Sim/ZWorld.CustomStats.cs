@@ -49,6 +49,7 @@ namespace GarisKomando.Sim
             if (c == null || S == null) return;
             c.CopyInto(S);
             CustomStatsInUse = c;
+            TeamStats = c.Teams;
             CustomStatsWorlds++;
         }
 
@@ -58,9 +59,75 @@ namespace GarisKomando.Sim
         {
             var c = CustomStatsInUse;
             if (c == null || s == null) return;
+            if (TeamStats != null && TeamStats.TryGetValue(s.Owner, out var scoped)) c = scoped;
             if (c.ShuttleHp > 0) s.MaxHealth = s.Health = c.ShuttleHp;
-            if (c.ShuttleSpeedPx > 0) { s.MoveSpeed = c.ShuttleSpeedPx; s.RealMoveSpeed = s.MoveSpeed; }
+            if (c.ShuttleSpeedPx > 0 || c.HasShuttleSpeed) { s.MoveSpeed = c.ShuttleSpeedPx; s.RealMoveSpeed = s.MoveSpeed; }
             CustomStatsShuttles++;
+        }
+
+        // The world owns its team rows. No per-team or per-object change writes the shared rules.
+        internal Dictionary<Team, ZCustomStats> TeamStats;
+        internal Func<ZObject, bool> ReapplyIndividual;
+
+        public ZUnitSettings UnitFor(string id, Team team)
+        {
+            if (id == null) return null;
+            if (TeamStats != null && TeamStats.TryGetValue(team, out var stats) && stats.Rows.TryGetValue(id, out var row))
+                return row;
+            return S.Unit(id);
+        }
+
+        internal void ChangeStatsOwner(ZObject o, Team team)
+        {
+            if (team == o.Owner) return;
+            o.Owner = team;
+            if (TeamStats == null || !o.IsUnit || o.Destroyed || o.KillAt >= 0) return;
+            if (ReapplyIndividual?.Invoke(o) == true) return;
+            // Shuttles have no settings row. The neutral entry holds the unscoped defaults.
+            if (!TeamStats.TryGetValue(team, out var stats)) TeamStats.TryGetValue(Team.Neutral, out stats);
+            var row = UnitFor(o.Type, team);
+            if (o.IsShuttle || !ReferenceEquals(row, o.U) || o.Type == "apc")
+                RefreshStats(o, row, stats?.ShuttleHp ?? 0, stats?.ShuttleSpeedPx ?? -1);
+        }
+
+        // One pass for a live edit, a preset switch or a capture. Preserve health and stamina fractions.
+        internal bool RefreshStats(ZObject o, ZUnitSettings u, int shuttleHp, int shuttleSpeed)
+        {
+            if (o == null || o.KillAt >= 0 || o.Destroyed) return false;
+            if (o.IsShuttle)
+            {
+                if (shuttleHp > 0) SetMax(o, shuttleHp);
+                if (shuttleSpeed >= 0) { o.MoveSpeed = shuttleSpeed; o.RealMoveSpeed = o.MoveSpeed; }
+                return true;
+            }
+            if (u == null || (o.Kind != ZKind.Robot && o.Kind != ZKind.Vehicle && o.Kind != ZKind.Cannon)) return false;
+            o.U = u;
+            var k = o.Hero;
+            SetMax(o, k != null ? ZHeroBoost.Health(u.MaxHealth * Math.Max(1, k.HealthMul), k) : u.MaxHealth);
+            double st = o.MaxStamina;
+            o.MaxStamina = u.max_run_time;
+            o.Stamina = st > 1e-9 ? Math.Min(o.MaxStamina, o.Stamina * o.MaxStamina / st) : o.MaxStamina;
+            o.MoveSpeed = u.move_speed;
+            if (Map != null) o.InitRealMoveSpeed(Map);
+            o.Damage = u.Damage; o.AttackRadius = u.attack_radius; o.DamageChance = HitChanceOf(o.Type, u);
+            o.DamageRadius = u.attack_damage_radius; o.MissileSpeed = ZWorld.RocketSpeed(o.Type, u.attack_missile_speed); o.AttackSpeed = ReloadOf(o.Type, u);
+            o.SnipeChance = u.attack_snipe_chance;
+            if (k != null)
+            {
+                o.AttackSpeed = u.attack_speed * Math.Max(0.1, k.CycleMul);
+                o.AttackRadius = ZHeroBoost.Range(ZHeroRange.Radius(u.attack_radius, k, o.HeroMember), k);
+            }
+            o.ResetDamageInfo();                                                                   // the APC: its crew's weapon (every other unit: nothing)
+            return true;
+        }
+
+        static void SetMax(ZObject o, int max)
+        {
+            int old = o.MaxHealth;
+            o.MaxHealth = max;
+            if (old > 0 && o.Health > 0 && old != max)
+                o.Health = Math.Max(1, Math.Min(max, (int)Math.Round((double)o.Health * max / old, MidpointRounding.AwayFromZero)));
+            else if (o.Health > max) o.Health = max;
         }
 
         /// <summary>The checks and the parity rows measure the game's own numbers whatever a Play session left: the switch off and no rows.</summary>
@@ -83,6 +150,8 @@ namespace GarisKomando.Sim
         public readonly Dictionary<string, ZUnitSettings> Rows = new Dictionary<string, ZUnitSettings>();
         /// <summary>The shuttle's hit points and flight speed (rule pixels per second); 0 = the shuttle rule's own.</summary>
         public int ShuttleHp, ShuttleSpeedPx;
+        internal Dictionary<Team, ZCustomStats> Teams;
+        internal bool HasShuttleSpeed; // distinguish an explicit stop from a legacy profile with no speed
 
         /// <summary>Every row into the world's own row of the same unit (the world keeps its own row objects: every unit's U stays valid).</summary>
         public void CopyInto(ZSettings s)
@@ -126,6 +195,9 @@ namespace GarisKomando.Sim
                   .Append(", speed ").Append(u.move_speed).Append(", run ").Append(R(u.max_run_time)).Append(", build ").Append(u.build_time).Append('\n');
             }
             sb.Append("shuttle: hp ").Append(ShuttleHp).Append(", speed ").Append(ShuttleSpeedPx).Append(" px/s");
+            if (Teams != null)
+                foreach (var team in new[] { Team.Red, Team.Blue })
+                    if (Teams.TryGetValue(team, out var scoped)) sb.Append('\n').Append(team).Append(' ').Append(scoped.Text());
             return sb.ToString();
         }
 

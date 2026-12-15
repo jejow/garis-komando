@@ -130,7 +130,7 @@ namespace GarisKomando
         readonly OzText[] setText = new OzText[4];
         readonly HudButton[] copyBtn = new HudButton[3];
         HudButton resetBtn;
-        OzText note; float noteH; string noteFor;                                                           // the line by the Custom column: whom a change reaches, when the levels use it (UI/OzUePlan.cs Note*)
+        OzText note; float noteH;                                                           // the line by the Custom column: whom a change reaches, when the levels use it (UI/OzUePlan.cs Note*)
         /// <summary>Checks: the lines the last note took and its words.</summary>
         internal static int NoteLines; internal static string LastNote;
         UeScroll rows;
@@ -148,6 +148,7 @@ namespace GarisKomando
             head.MakeExit(L, shell.Box, UeBoxShell.PFix);                                                  // 1.5 ue_exit_placement: EXIT DRIVER under REMOVE
             OzUeSideTip.Add(head.Pic, "Drag onto the field", OzUeSideTip.Place.Side, UeBoxShell.PFix, shell.Box);
             BuildWords();
+            BuildTargets();
             BuildGrid();
             BuildFoot();
             BuildNote();
@@ -244,7 +245,7 @@ namespace GarisKomando
             if (part == 4)
             {
                 if (g.st == UeStat.Dps) return "DPS is worked out from damage, reload and hit chance";
-                return OzUeSets.Editable(id, g.st) ? OzUeSets.InputTip(id, g.st) : OzUeSets.ValueTip(id, g.st, UeSet.Custom);
+                return TargetTip(g.st);
             }
             if (part == 5 && g.vs != null && g.vs.text.Length > 0)
             {
@@ -272,7 +273,7 @@ namespace GarisKomando
                 float bw = b.Label.WidthAt(OzUeSets.Name(s)) + 16f;
                 b.Rt.TL(x, by, bw, 28f);
                 b.OnClick = cl => CopyFrom(s);
-                OzUeSideTip.Add(b.Rt, "Custom = " + OzUeSets.Name(s) + " values for this unit", OzUeSideTip.Place.Side, UeBoxShell.PFix, shell.Box);
+                OzUeSideTip.Add(b.Rt, () => "Copy " + OzUeSets.Name(s) + " values to " + target.Label, OzUeSideTip.Place.Side, UeBoxShell.PFix, shell.Box);
                 copyBtn[i] = b;
                 x += bw + 3f;
             }
@@ -281,10 +282,12 @@ namespace GarisKomando
             resetBtn.Label.Set(rl);
             float rw = Mathf.Max(51.4f, resetBtn.Label.WidthAt(rl) + 16f);
             resetBtn.Rt.TL(L.w - 10f - rw, by, rw, 28f);
-            resetBtn.OnClick = cl => ResetUnit();
+            resetBtn.OnClick = cl => CopyFrom(OzUeSets.CustomBase, true);
             OzUeSideTip.Add(resetBtn.Rt, () =>
             {
                 if (id == null) return null;
+                if (target.Individual) return "Reset " + target.Label + " to inherited team stats";
+                if (target.scope != UeApplyTo.AllTeams) return "Reset this type on " + target.Label + " to All Teams";
                 int n = OzUeSets.ChangedCount(id);
                 var b = OzUeSets.CustomBase;
                 return "Reset this unit|Its Custom values back to " + OzUeSets.Name(b) + (b == UeSet.GarisKomando ? ", the game's own numbers" : ", the set the loaded file was based on")
@@ -299,33 +302,6 @@ namespace GarisKomando
             note = Hud.Label(root, "CustomNote", "", OzUePlan.NoteTextSize(L.compact), OzUi.Ink2, 0f, OzStyle.Plain).Body(10f, 0f, L.w - 20f);
             note.rectTransform.sizeDelta = new Vector2(L.w - 20f, noteH - OzUePlan.NotePadTop - OzUePlan.NotePadBottom + 2f);
             OzUeSideTip.Add(note.rectTransform, OzUePlan.ScopeTip, OzUeSideTip.Place.Side, UeBoxShell.PFix, shell.Box);
-        }
-
-        /// <summary>The line's words for the unit shown: the longest wording that fits two lines.</summary>
-        void SetNote()
-        {
-            string name = OzUePlayground.FullName(id);
-            if (name == noteFor) return;
-            noteFor = name;
-            string t = OzUePlan.NoteFor(name, L.w - 20f, L.compact, (s, size, k) => note.WidthAt(s), out int lines);
-            note.Set(t);
-            NoteLines = lines; LastNote = t;
-        }
-
-        void CopyFrom(UeSet s)
-        {
-            if (id == null) return;
-            OzUeNumberBox.Blur(false);
-            OzUeSets.CopyToCustom(id, s);
-            OzUeToast.Show(OzUeSets.UnitToast(id, "CUSTOM = " + OzUeSets.Name(s) + " VALUES"));               // every unit of the type, both teams (View/OzUeSets.Reset.cs)
-        }
-
-        void ResetUnit()
-        {
-            if (id == null) return;
-            OzUeNumberBox.Blur(false);
-            OzUeSets.ResetUnit(id);
-            OzUeToast.Show(OzUeSets.UnitToast(id, "CUSTOM BACK TO " + OzUeSets.Name(OzUeSets.CustomBase)));
         }
 
         void RemovePicked()
@@ -352,24 +328,33 @@ namespace GarisKomando
         {
             float bh = L.h - L.bodyTop - top;
             root.TL(0, top, L.w, bh);
+            float fixedH = BarH + L.gridHead + L.foot;
+            bool showHead = bh >= fixedH + L.head + L.gridRow;
+            bool showWords = bh >= fixedH + L.head + wordsH + noteH + L.gridRow * 3f;
+            bool showNote = bh >= fixedH + L.head + noteH + L.gridRow * 2f;
+            head.Rt.gameObject.SetActiveFast(showHead);
+            words.gameObject.SetActiveFast(showWords);
+            note.SetActive(showNote);
             words.TL(0, L.head, L.w, wordsH);
             wordsSwallow.Rt.TL(0, 0, L.w, wordsH);
             wordsLine.rectTransform.TL(0, wordsH - OzPx.Line(1f), L.w, OzPx.Line(1f));
-            float gy = L.head + wordsH;
+            float barY = (showHead ? L.head : 0f) + (showWords ? wordsH : 0f);
+            applyBar.TL(10f, barY, L.w - 20f, BarH);
+            float gy = barY + BarH, nh = showNote ? noteH : 0f;
             float full = 14 * L.gridRow + 2f;
-            float avail = Mathf.Max(L.gridRow * 3f, bh - gy - L.gridHead - L.foot - noteH);                 // the line by the Custom column takes its band over the foot
+            float avail = Mathf.Max(L.gridRow, bh - gy - L.gridHead - L.foot - nh);
             float vis = Mathf.Min(full, avail);
             grid.TL(0, gy, L.w, L.gridHead + vis);
             rows.Place(0, L.gridHead, L.w, vis);
             rows.SetContentHeight(full);
             note.rectTransform.anchoredPosition = new Vector2(10f, -(gy + L.gridHead + vis + OzUePlan.NotePadTop));
-            foot.TL(0, gy + L.gridHead + vis + noteH, L.w, L.foot);
+            foot.TL(0, gy + L.gridHead + vis + nh, L.w, L.foot);
         }
 
         public void Refresh(bool values, bool counts, bool art)
         {
             string now = OzUePick.InspectedId;
-            bool changedUnit = now != id;
+            bool changedUnit = now != id || boundRevision != OzUePick.StatsRevision;
             id = now;
             if (id == null) return;
             if (changedUnit)
@@ -377,9 +362,8 @@ namespace GarisKomando
                 OzUeNumberBox.Blur(true);
                 rows.Reset();
                 SetWords();
-                SetNote();
+                BindTargets();
                 Layout();
-                foreach (var g in gridRows) g.box.Bind(id, g.st);
             }
             OzUeArt.Apply(head.Art, id, PictureTeam);                                         // the picked unit's team can change with the same type
             if (counts || changedUnit || values)
@@ -411,6 +395,7 @@ namespace GarisKomando
 
         void RefreshGrid()
         {
+            SetNote();
             var use = OzUeSets.InUse;
             for (int i = 0; i < 4; i++)
             {
@@ -433,8 +418,8 @@ namespace GarisKomando
                 g.box.Refresh();
                 if (g.vs != null)
                 {
-                    var cu = OzUeSets.Cell(id, g.st, UeSet.Custom); var oz = OzUeSets.Cell(id, g.st, UeSet.GarisKomando);
-                    int p = cu.HasNumber && oz.HasNumber && !OzUeSets.SameShown(g.st, cu.value, oz.value) ? OzUeLiveStats.PctOf(cu.value, oz.value) : int.MinValue;
+                    var cu = target.Cell(id, g.st, out bool mixed); var oz = OzUeSets.Cell(id, g.st, UeSet.GarisKomando);
+                    int p = !mixed && cu.HasNumber && oz.HasNumber && !OzUeSets.SameShown(g.st, cu.value, oz.value) ? OzUeLiveStats.PctOf(cu.value, oz.value) : int.MinValue;
                     if (p == int.MinValue || p == 0) g.vs.Set("");
                     else
                     {
@@ -451,6 +436,7 @@ namespace GarisKomando
         {
             if (id == null) return;
             var k = OzUePick.Kind; var o = OzUePick.Inspected;
+            if (target.scope == UeApplyTo.ThisUnitOnly && target.Available) o = target.units[0];
             bool live = (k == UeInspect.Unit || k == UeInspect.EmptyHardware) && o != null;
             bool dead = live && (o.Destroyed || o.KillAt >= 0);
             bool remove = live && !dead;
@@ -471,6 +457,14 @@ namespace GarisKomando
 
         public void Tick()
         {
+            individuals.Tick(); teams.Tick();
+            if (id != null && (targets[2]?.side != OzUeKeys.ShownRed ||
+                (target.Individual && !target.Available && OzUeSets.LiveUnit(OzUePick.Inspected))))
+            {
+                OzUeNumberBox.Blur(false);
+                BindTargets();
+                RefreshGrid();
+            }
             rows.Tick(!OzUeNumberBox.AnyFocused || !OzUeGfx.Over(OzUeNumberBox.Focused.Rt));
             foreach (var g in gridRows) { g.rt.gameObject.SetActiveFast(rows.Shows(g.rt)); g.box.TickHover(); }
             if (id != null) UeBoxShell.PressPicture(head.PicHot, null, id, PictureTeam);

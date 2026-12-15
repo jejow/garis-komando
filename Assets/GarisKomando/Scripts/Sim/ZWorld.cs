@@ -118,7 +118,7 @@ namespace GarisKomando.Sim
         /// <summary>simulation: leader + (amount - 1) minions at exactly the same coordinates.</summary>
         public ZObject CreateRobotGroup(string type, int x, int y, Team owner, int amount = -1, int healthPercent = 100, ZMapData.Obj src = null)
         {
-            if (amount < 0) amount = S.Unit(type)?.group_amount ?? 1;
+            if (amount < 0) amount = UnitFor(type, owner)?.group_amount ?? 1;
             var leader = CreateObject("robot", type, x, y, owner, 0, healthPercent, src);
             for (int i = 1; i < amount; i++)
             {
@@ -199,7 +199,7 @@ namespace GarisKomando.Sim
             }
             if (o.Kind == ZKind.MapItem && type != "flag") o.Owner = Team.Neutral;           // items force NULL_TEAM
             o.WidthPix = w * 16; o.HeightPix = h * 16;
-            o.U = S.Unit(type);
+            o.U = UnitFor(type, o.Owner);
             if (o.U != null)
             {
                 o.MoveSpeed = o.U.move_speed;
@@ -222,7 +222,7 @@ namespace GarisKomando.Sim
             OnCreatedLosClearance(o);                                                // los_clearance_v1: DV22 mesh tiles, DV23 sight blockers
             // initial drivers: an owned vehicle/cannon carries one full-health grunt
             if ((o.Kind == ZKind.Vehicle || o.Kind == ZKind.Cannon) && owner != Team.Neutral)
-            { o.DriverType = ZBigTanks.FirstDriver(type); o.Drivers.Add(S.Unit(o.DriverType).MaxHealth); }   // 1.5 DV180 / DV181: a big tank starts with a psycho (Sim/ZBigTanks.cs); every other one the baseline's grunt
+            { o.DriverType = ZBigTanks.FirstDriver(type); o.Drivers.Add(UnitFor(o.DriverType, owner).MaxHealth); }   // 1.5 DV180 / DV181: a big tank starts with a psycho (Sim/ZBigTanks.cs); every other one the baseline's grunt
             o.ResetDamageInfo();
             if (type == "grenades") o.Grenades = S.grenades_per_box;
             // SetHealthPercent: a map object can start destroyed (L17 bridges) -> destroyed impassables + auto-repair timer
@@ -701,7 +701,7 @@ namespace GarisKomando.Sim
 
         void ResetObjectTeam(ZObject o, Team t)
         {
-            o.Owner = t;
+            ChangeStatsOwner(o, t);
             o.ClearStun(true);                                                      // electrobot_v1 DV45: sniped driver, eject, capture end a stun (StunEnd, early)
             Emit(ZEventType.OwnerChanged, o, null, 0, 0, (float)t);
         }

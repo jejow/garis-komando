@@ -11,7 +11,7 @@ using GarisKomando.Sim;
 
 namespace GarisKomando
 {
-    public static class OzUeStatsApply
+    public static partial class OzUeStatsApply
     {
         public sealed class Plan
         {
@@ -20,13 +20,18 @@ namespace GarisKomando
             public double shuttleHp, shuttleSpeed;      // set on every shuttle after it is made (HP, m/s)
             public Dictionary<string, UeCell[]> table;  // what the playground uses with this plan (InPlay)
             public int rowWrites, ruleWrites;
+            internal Dictionary<Team, Plan> teams;
+            internal Dictionary<Team, ZCustomStats> teamRows;
+            internal Plan For(Team team) => teams != null && teams.TryGetValue(team, out var p) ? p : this;
+            internal int Hp => (int)Math.Round(shuttleHp, MidpointRounding.AwayFromZero);
+            internal int SpeedPx => shuttleSpeed < 0 ? -1 : ShuttleSpeedPx(shuttleSpeed);
         }
 
         /// <summary>The plan of a set. value(id, stat) = the set's own value for an editable cell, NaN when it has none (then the GarisKomando
         /// value is used: values a set does not have fall back to GarisKomando).</summary>
         public static Plan Make(string settingsText, UeRules gameRules, Dictionary<string, UeCell[]> gariskomando, Func<string, UeStat, double> value)
         {
-            var p = new Plan { rows = ZSettings.Parse(settingsText), rules = gameRules.Clone() };
+            var p = new Plan { rows = ZSettings.Parse(settingsText), rules = gameRules.Clone(), shuttleSpeed = -1 };
             foreach (var id in OzUeLiveStats.Units)
             {
                 if (!gariskomando.TryGetValue(id, out var oz)) continue;
@@ -49,15 +54,20 @@ namespace GarisKomando
             if (gariskomando.TryGetValue(OzUeLiveStats.Shuttle, out var sh))
             {
                 if (p.shuttleHp <= 0 && sh[(int)UeStat.Health].HasNumber) p.shuttleHp = sh[(int)UeStat.Health].value;
-                if (p.shuttleSpeed <= 0 && sh[(int)UeStat.Speed].HasNumber) p.shuttleSpeed = sh[(int)UeStat.Speed].value;
+                if (p.shuttleSpeed < 0 && sh[(int)UeStat.Speed].HasNumber) p.shuttleSpeed = sh[(int)UeStat.Speed].value;
             }
+            FinishTable(p);
+            return p;
+        }
+
+        static void FinishTable(Plan p)
+        {
             p.table = OzUeLiveStats.Table(p.rows, p.rules);
             if (p.table.TryGetValue(OzUeLiveStats.Shuttle, out var c))
             {
                 c[(int)UeStat.Health] = UeCell.Num(Math.Round(p.shuttleHp, MidpointRounding.AwayFromZero));
                 c[(int)UeStat.Speed] = UeCell.Num(ShuttleSpeedPx(p.shuttleSpeed) * (double)ZConst.PX_TO_M);
             }
-            return p;
         }
 
         public static int ShuttleSpeedPx(double mps) => Math.Max(0, (int)Math.Round(mps / ZConst.PX_TO_M, MidpointRounding.AwayFromZero));
@@ -150,7 +160,7 @@ namespace GarisKomando
         }
 
         /// <summary>Applies a plan to a world: rows in place, rule values, every live unit. Returns the units changed.</summary>
-        public static int ApplyToWorld(ZWorld w, Plan p)
+        public static int ApplyToWorld(ZWorld w, Plan p, Func<ZObject, bool> individual = null)
         {
             if (w == null || w.S == null || p == null) return 0;
             SetRuleValues(p.rules);
@@ -159,8 +169,11 @@ namespace GarisKomando
                 var dst = w.S.Unit(kv.Key);
                 if (dst != null && !ReferenceEquals(dst, kv.Value)) CopyRow(kv.Value, dst);
             }
+            w.TeamStats = p.teamRows;
+            w.ReapplyIndividual = individual;
             int n = 0;
-            foreach (var o in w.Objects) if (Recopy(w, o, p)) n++;
+            foreach (var o in w.Objects)
+                if (individual?.Invoke(o) == true || Recopy(w, o, p)) n++;
             return n;
         }
 
@@ -169,43 +182,9 @@ namespace GarisKomando
         /// their fraction.</summary>
         public static bool Recopy(ZWorld w, ZObject o, Plan p)
         {
-            if (o == null || o.KillAt >= 0 || o.Destroyed) return false;
-            if (o.IsShuttle)
-            {
-                if (p.shuttleHp > 0) SetMax(o, (int)Math.Round(p.shuttleHp, MidpointRounding.AwayFromZero));
-                if (p.shuttleSpeed > 0) { o.MoveSpeed = ShuttleSpeedPx(p.shuttleSpeed); o.RealMoveSpeed = o.MoveSpeed; }
-                return true;
-            }
-            if (o.Kind != ZKind.Robot && o.Kind != ZKind.Vehicle && o.Kind != ZKind.Cannon) return false;
-            var u = o.U;
-            if (u == null) return false;
-            var k = o.Hero;
-            SetMax(o, k != null ? ZHeroBoost.Health(u.MaxHealth * Math.Max(1, k.HealthMul), k) : u.MaxHealth);
-            double st = o.MaxStamina;
-            o.MaxStamina = u.max_run_time;
-            o.Stamina = st > 1e-9 ? Math.Min(o.MaxStamina, o.Stamina * o.MaxStamina / st) : o.MaxStamina;
-            o.MoveSpeed = u.move_speed;
-            if (w.Map != null) o.InitRealMoveSpeed(w.Map);
-            o.Damage = u.Damage; o.AttackRadius = u.attack_radius; o.DamageChance = u.attack_damage_chance;
-            o.DamageRadius = u.attack_damage_radius; o.MissileSpeed = ZWorld.RocketSpeed(o.Type, u.attack_missile_speed); o.AttackSpeed = u.attack_speed;
-            o.SnipeChance = u.attack_snipe_chance;
-            if (ZWorld.SniperBalanceDeviation && o.Type == "sniper") { o.DamageChance = ZWorld.SniperHitChance; o.AttackSpeed = ZWorld.SniperReload; }
-            if (k != null)
-            {
-                o.AttackSpeed = u.attack_speed * Math.Max(0.1, k.CycleMul);
-                o.AttackRadius = ZHeroBoost.Range(ZHeroRange.Radius(u.attack_radius, k, o.HeroMember), k);
-            }
-            o.ResetDamageInfo();                                                                   // the APC: its crew's weapon (every other unit: nothing)
-            return true;
-        }
-
-        static void SetMax(ZObject o, int max)
-        {
-            int old = o.MaxHealth;
-            o.MaxHealth = max;
-            if (old > 0 && o.Health > 0 && old != max)
-                o.Health = Math.Max(1, Math.Min(max, (int)Math.Round((double)o.Health * max / old, MidpointRounding.AwayFromZero)));
-            else if (o.Health > max) o.Health = max;
+            if (w == null || o == null || p == null) return false;
+            var team = p.For(o.Owner);
+            return w.RefreshStats(o, w.UnitFor(o.Type, o.Owner), team.Hp, team.SpeedPx);
         }
     }
 }

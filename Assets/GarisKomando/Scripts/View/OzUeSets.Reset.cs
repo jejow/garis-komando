@@ -38,13 +38,13 @@ namespace GarisKomando
                         var o = d.gariskomando[id][i];
                         if (o.HasNumber && !OzUeLiveStats.Same(CustomValue(id, st), o.value)) n++;
                     }
-                return n;
+                return n + TeamDifference(null);
             }
         }
 
         /// <summary>RESET STATS would change something: another set is in use, a Custom value differs from GarisKomando's, the Custom values are
         /// based on another set (a loaded file), or a Custom profile is saved for the levels.</summary>
-        public static bool AnythingToReset => InUse != UeSet.GarisKomando || CustomBase != UeSet.GarisKomando || CustomDiffFromGarisKomando > 0 || OzUeProfile.Saved;
+        public static bool AnythingToReset => InUse != UeSet.GarisKomando || CustomBase != UeSet.GarisKomando || CustomDiffFromGarisKomando > 0 || D.individual.Count > 0 || OzUeProfile.Saved;
 
         /// <summary>RESET STATS: every editable Custom value = GarisKomando's own number (the game's default stats), based on GarisKomando, the default
         /// name; the field uses the GarisKomando set again (remembered); the saved Custom profile is removed (the levels play GarisKomando). Autosaved
@@ -52,7 +52,9 @@ namespace GarisKomando
         public static int ResetAll()
         {
             var d = D;
-            int n = CustomDiffFromGarisKomando;
+            int n = CustomDiffFromGarisKomando + FieldDifference(null);
+            RestoreTeamValues(null);
+            ClearFieldStats();
             foreach (var id in OzUeLiveStats.Units)
             {
                 var a = Slot(id);
@@ -78,6 +80,9 @@ namespace GarisKomando
         {
             var d = D;
             OzUeProfile.Write(CustomText(d), d.customName, d.customBase, CustomDiffFromGarisKomando);
+            d.savedField.Clear();
+            foreach (var kv in d.individual)
+                if (LiveUnit(kv.Key)) d.savedField[kv.Key] = (double[])kv.Value.Clone();
             ProfileSaves++;
         }
 
@@ -103,7 +108,7 @@ namespace GarisKomando
         {
             get
             {
-                if (!OzUeProfile.Saved) return CustomDiffFromGarisKomando;
+                if (!OzUeProfile.Saved) return CustomDiffFromGarisKomando + FieldDifference(D.savedField);
                 var saved = SavedValues(); int n = 0;
                 foreach (var id in OzUeLiveStats.Units)
                     for (int i = 0; i < (int)UeStat.Dps; i++)
@@ -113,7 +118,7 @@ namespace GarisKomando
                         double s = SavedValue(saved, id, st), v = CustomValue(id, st);
                         if (!double.IsNaN(s) && !OzUeLiveStats.Same(v, s)) n++;
                     }
-                return n;
+                return n + TeamDifference(saved) + FieldDifference(D.savedField);
             }
         }
 
@@ -126,6 +131,10 @@ namespace GarisKomando
             int n = UnsavedCount;
             bool saved = OzUeProfile.Saved;
             var values = saved ? SavedValues() : null;
+            RestoreTeamValues(values);
+            d.individual.Clear();
+            foreach (var kv in d.savedField)
+                if (LiveUnit(kv.Key)) d.individual[kv.Key] = (double[])kv.Value.Clone();
             foreach (var id in OzUeLiveStats.Units)
             {
                 var a = Slot(id);
@@ -177,8 +186,13 @@ namespace GarisKomando
         }
 
         /// <summary>The hover card's foot: "Custom stats: every LASER here runs them." (the set's words in its colour); cached.</summary>
-        public static string CardFoot(string id)
+        public static string CardFoot(string id, ZObject unit = null)
         {
+            if (unit != null && inUse == UeSet.Custom)
+            {
+                if (D.individual.TryGetValue(unit, out var a) && OzUeStatsApply.Any(a)) return "Custom stats for unit #" + unit.Id + ".";
+                if (D.customPlan.teams != null) return "Custom stats for " + OzUeUi.TeamWordSentence(unit.Owner) + " " + UnitName(id) + ".";
+            }
             int k = TagKey(id, out var run, out bool fb);
             string key = k + "|" + id;
             if (cardFeet.TryGetValue(key, out var s)) return s;

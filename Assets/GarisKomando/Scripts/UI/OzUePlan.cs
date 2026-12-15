@@ -261,7 +261,7 @@ namespace GarisKomando
         public static string ScopeLong(string set) => "In use here: " + set + ". Levels: GarisKomando, or Custom on the level screen.";
         public static string ScopeMedium(string set) => "Here: " + set + ". Levels: GarisKomando, or Custom on the level screen.";
         public static string ScopeShort(string set) => "Here: " + set + ". Levels: GarisKomando or Custom (level screen).";
-        public const string ScopeTip = "Which stats are used|Here: the set picked above, for every unit on the field, both teams. A Custom change is used at once (the field then runs Custom).|"
+        public const string ScopeTip = "Which stats are used|Apply To in the unit inspector sets who receives a Custom edit. Table and Balance edit All Teams. Individual changes are saved with the field.|"
                                        + "In the levels: GarisKomando, the game's own numbers, unless you pick Custom on the level screen; then the Custom stats you saved (SAVE).|"
                                        + "To reset: RESET STATS at the top (every unit), Reset unit in a unit's stats, or a right-click on one Custom value.";
         public const float ScopeSize = 12f, ScopeSizeCompact = 11f;

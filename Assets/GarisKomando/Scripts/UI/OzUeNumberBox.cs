@@ -24,11 +24,12 @@ namespace GarisKomando
         Image fill, glowT, glowB, glowL, glowR, caret, sel;
         Image[] edge;
         OzText label, plain;
-        bool editable, changed;
+        bool editable, changed, mixed;
+        UeStatTarget target = UeStatTarget.All;
         float w, h;
 
         static OzUeNumberBox focused;
-        static bool selectAll;
+        static bool selectAll, enteredValue;
         static readonly StringBuilder typed = new StringBuilder(16);
         static readonly List<char> pending = new List<char>(8);
         static string atFocus;
@@ -63,9 +64,11 @@ namespace GarisKomando
         }
 
         /// <summary>Shows this unit's and stat's Custom value (editable) or the plain value with its kind (n/a, fixed by a rule, DPS).</summary>
-        public void Bind(string id, UeStat st)
+        public void Bind(string id, UeStat st, UeStatTarget to = null)
         {
-            if (focused == this && (id != Id || st != Stat)) Blur(true);
+            to ??= UeStatTarget.All;
+            if (focused == this && (id != Id || st != Stat || target != to)) Blur(true);
+            target = to;
             Id = id; Stat = st;
             Refresh();
         }
@@ -73,20 +76,20 @@ namespace GarisKomando
         public void Refresh()
         {
             if (Id == null) return;
-            editable = OzUeSets.Editable(Id, Stat);
-            changed = editable && OzUeSets.IsChanged(Id, Stat);
-            var cell = OzUeSets.Cell(Id, Stat, UeSet.Custom);
+            editable = target.CanEdit(Id, Stat);
+            changed = editable && OzUeSets.TargetChanged(target, Id, Stat);
+            var cell = target.Cell(Id, Stat, out mixed);
             bool box = editable;
             Show(fill, box); foreach (var e in edge) Show(e, box);
             label.SetActive(box); plain.SetActive(!box);
             if (Hot.Interactable != editable) { Hot.Interactable = editable; Hot.Refresh(); }   // a value nothing can edit gives the game's disabled click
             if (box)
             {
-                if (focused != this) label.Set(OzText.Tab(OzUeSets.Text(Stat, cell)));
+                if (focused != this) label.Set(mixed ? "Mixed" : OzText.Tab(OzUeSets.Text(Stat, cell)));
             }
             else
             {
-                plain.Set(OzText.Tab(OzUeSets.Text(Stat, cell)));
+                plain.Set(mixed ? "Mixed" : OzText.Tab(OzUeSets.Text(Stat, cell)));
                 plain.color = cell.HasNumber ? (Color)OzUi.Ink2 : cell.kind == UeCellKind.NotListed || cell.kind == UeCellKind.NotInSet ? (Color)OzUi.Muted : (Color)OzUi.Dim;
             }
             Look();
@@ -119,26 +122,38 @@ namespace GarisKomando
         void OnClick()
         {
             if (!editable) return;
+            if (!Ready()) return;
             if (focused == this) { selectAll = false; return; }
             Focus(this);
         }
 
+        bool Ready()
+        {
+            if (!target.Available) return false;
+            if (target.scope == UeApplyTo.AllTeams || !OzUeSets.NeedsCustom) return true;
+            OzUeToast.Show("PICK CUSTOM ABOVE TO EDIT THESE STATS");
+            return false;
+        }
+
         void OnRight()
         {
-            if (!editable) return;
+            if (!editable || !Ready()) return;
             if (focused == this) Blur(false);
-            OzUeSets.ResetCustom(Id, Stat);
+            if (!OzUeSets.EditTarget(target, Id, Stat, 0, true)) return;
             Resets++;
-            OzUeToast.Show(OzUeSets.EditToast(Id, Stat, true)); OzSfx.Ui("ui_click");                         // every unit of the type, both teams (View/OzUeSets.Reset.cs)
+            OzUeToast.Show(target.Toast(Id, Stat, true)); OzSfx.Ui("ui_click");
         }
+
+        double Current => target.Cell(Id, Stat, out _).value;
 
         static void Focus(OzUeNumberBox b)
         {
             if (focused != null) Blur(true);
             focused = b;
-            typed.Clear(); typed.Append(OzUeLiveStats.Format(b.Stat, OzUeSets.CustomValue(b.Id, b.Stat)));
+            typed.Clear();
+            if (!b.mixed) typed.Append(OzUeLiveStats.Format(b.Stat, b.Current));
             atFocus = typed.ToString();
-            selectAll = true; pending.Clear();
+            selectAll = true; enteredValue = false; pending.Clear();
             var kb = Keyboard.current;
             if (kb != null && !hooked) { kb.onTextInput += OnChar; hooked = true; }
             OzUeHooks.SetTyping(TypingOwner, true);
@@ -166,7 +181,8 @@ namespace GarisKomando
         void Apply(string text, bool leaving)
         {
             string t = (text ?? "").Trim().Replace(',', '.');
-            if (t.Length == 0 || t == atFocus) return;
+            // Intentionally typing the current team/default value also clears narrower exceptions.
+            if (t.Length == 0 || (t == atFocus && !enteredValue)) return;
             if (!double.TryParse(t, NumberStyles.Float, CultureInfo.InvariantCulture, out double v) || double.IsNaN(v) || double.IsInfinity(v))
             {
                 Rejected++;
@@ -174,19 +190,23 @@ namespace GarisKomando
                 OzSfx.Ui("ui_error");
                 return;
             }
-            if (OzUeSets.SetCustom(Id, Stat, v)) { Applied++; OzSfx.Ui("ui_click"); OzUeToast.Show(OzUeSets.EditToast(Id, Stat, false)); }   // "EVERY JEEP, BOTH TEAMS: CUSTOM HEALTH 2000 HP"
+            if (OzUeSets.EditTarget(target, Id, Stat, v)) { Applied++; OzSfx.Ui("ui_click"); OzUeToast.Show(target.Toast(Id, Stat, false)); }
         }
 
         void Step(int dir, bool big)
         {
             double v;
             string t = typed.ToString().Trim().Replace(',', '.');
-            if (!double.TryParse(t, NumberStyles.Float, CultureInfo.InvariantCulture, out v)) v = OzUeSets.CustomValue(Id, Stat);
+            if (!double.TryParse(t, NumberStyles.Float, CultureInfo.InvariantCulture, out v))
+            {
+                if (mixed) { OzUeToast.Show("TYPE A VALUE FOR THE SELECTION"); return; }
+                v = Current;
+            }
             v = OzUeLiveStats.Clamp(Id, Stat, v + dir * OzUeLiveStats.StepOf(Stat, v, big));
-            if (OzUeSets.SetCustom(Id, Stat, v)) { Stepped++; OzSfx.Ui("ui_click"); OzUeToast.Show(OzUeSets.EditToast(Id, Stat, false)); }   // a wheel / arrow step: the same words, the newest value
-            typed.Clear(); typed.Append(OzUeLiveStats.Format(Stat, OzUeSets.CustomValue(Id, Stat)));
+            if (OzUeSets.EditTarget(target, Id, Stat, v)) { Stepped++; OzSfx.Ui("ui_click"); OzUeToast.Show(target.Toast(Id, Stat, false)); }   // a wheel / arrow step: the same words, the newest value
+            typed.Clear(); typed.Append(OzUeLiveStats.Format(Stat, Current));
             atFocus = typed.ToString();
-            selectAll = false;
+            selectAll = false; enteredValue = false;
             label.Set(OzText.Tab(typed.ToString()));
         }
 
@@ -216,6 +236,7 @@ namespace GarisKomando
             if (pending.Count > 0)
             {
                 if (selectAll) { typed.Clear(); selectAll = false; }
+                enteredValue = true;
                 foreach (var c in pending) if (typed.Length < 12) typed.Append(c);
                 pending.Clear();
             }

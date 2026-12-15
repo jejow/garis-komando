@@ -35,7 +35,7 @@ namespace GarisKomando
         public const string Label = "UNIT STATS", GarisKomandoWord = "GARIS KOMANDO", CustomWord = "CUSTOM";
         public const string TipTitle = "UNIT STATS · KEY ";
         /// <summary>The tooltip's first lines (the player's profile and the table line follow; UI/GarisKomandoMainMenu.UnitStats.cs).</summary>
-        public const string TipLead = "<color=" + CyanHex + ">CUSTOM</color> plays this level with the unit stats\nyou saved in the Unit editor, for both teams.\n<color=#F2B84B>GARISKOMANDO</color> is the game's own numbers.";
+        public const string TipLead = "<color=" + CyanHex + ">CUSTOM</color> plays this level with the unit stats\nyou saved for All Teams, Red Team or Blue Team.\n<color=#F2B84B>GARISKOMANDO</color> is the game's own numbers.";
         public const string TipTable = "Custom matches are not entered in the high scores.";
         /// <summary>The in-match tag and the mission banner's words.</summary>
         public const string Tag = "CUSTOM STATS";

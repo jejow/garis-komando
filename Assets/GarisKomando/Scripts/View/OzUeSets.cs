@@ -3,7 +3,6 @@
 // oz_ue_custom*), saved to a file by the editor's SAVE (OzUeFiles). The set in use drives the fight at once (OzUeStatsApply).
 using System;
 using System.Collections.Generic;
-using System.Globalization;
 using System.Text;
 using GarisKomando.Sim;
 using UnityEngine;
@@ -30,6 +29,9 @@ namespace GarisKomando
             public Dictionary<string, UeCell[]> gariskomando;                     // the GarisKomando set, live
             public OzUeSetData.Sets shipped;                               // Classic + Retro
             public readonly Dictionary<string, double[]> custom = new Dictionary<string, double[]>();
+            // Team keys share the profile format. Individual keys are live object references only.
+            public readonly Dictionary<ZObject, double[]> individual = new Dictionary<ZObject, double[]>();
+            public readonly Dictionary<ZObject, double[]> savedField = new Dictionary<ZObject, double[]>();
             public UeSet customBase = UeSet.GarisKomando;
             public string customName = DefaultName;
             public OzUeStatsApply.Plan customPlan, inUsePlan;
@@ -70,6 +72,7 @@ namespace GarisKomando
         {
             if (data != null) SaveCustomNow();
             Changed = null;
+            if (world != null) world.ReapplyIndividual = null;
             world = null;
             data = null;
             held = false;
@@ -148,11 +151,11 @@ namespace GarisKomando
         }
 
         /// <summary>The value the playground uses now (the set in use through the game's rules); NaN = no value.</summary>
-        public static double InPlay(string id, UeStat stat)
+        public static double InPlay(string id, UeStat stat, Team team = Team.Neutral)
         {
             var d = D;
             if (id == null || !OzUeLiveStats.Known(id)) return double.NaN;
-            var t = d.inUsePlan != null ? d.inUsePlan.table : d.gariskomando;
+            var t = d.inUsePlan != null ? d.inUsePlan.For(team).table : d.gariskomando;
             var c = t[id][(int)stat];
             return c.HasNumber ? c.value : double.NaN;
         }
@@ -207,7 +210,8 @@ namespace GarisKomando
                 var src = set == UeSet.Classic ? d.shipped.classic : d.shipped.retro;
                 value = (id, st) => src.TryGetValue(id, out var c) && c[(int)st].HasNumber ? c[(int)st].value : double.NaN;
             }
-            return OzUeStatsApply.Make(d.settingsText, d.rules, d.gariskomando, value);
+            var plan = OzUeStatsApply.Make(d.settingsText, d.rules, d.gariskomando, value);
+            return set == UeSet.Custom ? OzUeStatsApply.WithTeams(plan, d.custom) : plan;
         }
 
         static void ApplyInUse()
@@ -215,7 +219,7 @@ namespace GarisKomando
             var d = data;
             if (d == null || world == null || d.inUsePlan == null) return;
             HoldRuleValues();
-            int n = OzUeStatsApply.ApplyToWorld(world, d.inUsePlan);
+            int n = OzUeStatsApply.ApplyToWorld(world, d.inUsePlan, inUse == UeSet.Custom ? ApplyIndividual : null);
             Applies++; UnitsRecopied += n;
             Debug.Log(Log + "stats: the playground uses " + Name(inUse) + " (" + d.inUsePlan.rowWrites + " row values, " + d.inUsePlan.ruleWrites + " rule values, " + n + " units on the field)");
         }
@@ -281,6 +285,12 @@ namespace GarisKomando
                 if (id != null && u != id) continue;
                 for (int i = 0; i < (int)UeStat.Dps; i++) if (IsChanged(u, (UeStat)i)) n++;
             }
+            foreach (var side in OzUeStatsApply.Sides)
+                foreach (var type in OzUeLiveStats.Units)
+                    if ((id == null || type == id) && D.custom.TryGetValue(OzUeStatsApply.Key(side, type), out var row))
+                        n += Differences(row, null);
+            foreach (var kv in D.individual)
+                if (LiveUnit(kv.Key) && (id == null || OzUePlayground.IdOf(kv.Key) == id)) n += Differences(kv.Value, null);
             return n;
         }
 
@@ -288,6 +298,7 @@ namespace GarisKomando
         internal static bool SetCustom(string id, UeStat st, double v)
         {
             if (!Editable(id, st) || double.IsNaN(v) || double.IsInfinity(v)) return false;
+            ClearNarrower(id, st, Team.Neutral);
             Slot(id)[(int)st] = OzUeLiveStats.Clamp(id, st, v);
             CustomEdits++;
             CustomChanged();
@@ -297,6 +308,7 @@ namespace GarisKomando
         internal static void ResetCustom(string id, UeStat st)
         {
             if (!Editable(id, st)) return;
+            ClearNarrower(id, st, Team.Neutral);
             Slot(id)[(int)st] = BaseValue(id, st);
             CustomChanged(false);                                                                            // a value put back never switches the field's set (View/OzUeSets.Reset.cs)
         }
@@ -309,6 +321,7 @@ namespace GarisKomando
             {
                 var st = (UeStat)i;
                 if (!Editable(id, st)) continue;
+                ClearNarrower(id, st, Team.Neutral);
                 var c = Cell(id, st, from);
                 a[i] = c.HasNumber ? c.value : D.gariskomando[id][i].value;                            // a copy keeps the set's own value exactly
             }
@@ -356,38 +369,26 @@ namespace GarisKomando
                 d.custom[id] = a;
             }
             int n = 0;
-            foreach (var part in text.Split(';'))
+            foreach (var kv in OzUeProfile.Parse(text))
             {
-                int dot = part.IndexOf('.'), eq = part.IndexOf('=');
-                if (dot <= 0 || eq <= dot) continue;
-                string id = part.Substring(0, dot);
-                if (!d.custom.TryGetValue(id, out var a) || !OzUeLiveStats.TryKey(part.Substring(dot + 1, eq - dot - 1), out var st)) continue;
-                if (!OzUeLiveStats.Editable(OzUeLiveStats.Route(id, st, d.rules, out _))) continue;
-                if (!double.TryParse(part.Substring(eq + 1), NumberStyles.Float, CultureInfo.InvariantCulture, out double v) || double.IsNaN(v) || double.IsInfinity(v)) continue;
-                a[(int)st] = OzUeLiveStats.Limit(id, st, v); n++;
+                var id = OzUeStatsApply.TypeOf(kv.Key);
+                if (!d.custom.TryGetValue(kv.Key, out var a)) a = NewSlot();
+                for (int i = 0; i < (int)UeStat.Dps; i++)
+                {
+                    if (double.IsNaN(kv.Value[i]) || !OzUeLiveStats.Editable(OzUeLiveStats.Route(id, (UeStat)i, d.rules, out _))) continue;
+                    a[i] = kv.Value[i]; n++;
+                }
+                if (OzUeStatsApply.Any(a)) d.custom[kv.Key] = a;
             }
             if (n > 0) Debug.Log(Log + "Custom stats \"" + d.customName + "\": " + n + " values from the last session, base " + Name(d.customBase));
         }
 
-        static string CustomText(Data d)
-        {
-            var sb = new StringBuilder(4096);
-            foreach (var id in OzUeLiveStats.Units)
-            {
-                if (!d.custom.TryGetValue(id, out var a)) continue;
-                for (int i = 0; i < (int)UeStat.Dps; i++)
-                {
-                    if (double.IsNaN(a[i]) || !OzUeLiveStats.Editable(OzUeLiveStats.Route(id, (UeStat)i, d.rules, out _))) continue;
-                    if (sb.Length > 0) sb.Append(';');
-                    sb.Append(id).Append('.').Append(OzUeLiveStats.Defs[i].key).Append('=').Append(a[i].ToString("R", CultureInfo.InvariantCulture));
-                }
-            }
-            return sb.ToString();
-        }
+        static string CustomText(Data d) => OzUeProfile.Format(d.custom);
 
         /// <summary>OzUeStatsRoot.Update: the autosave, at most once a second after a change.</summary>
         internal static void TickSave()
         {
+            PruneFieldStats();
             if (saveDirty && Time.unscaledTime >= saveAt) SaveCustomNow();
         }
 
@@ -413,19 +414,21 @@ namespace GarisKomando
             var d = D;
             var changed = new List<object>();
             var units = new Dictionary<string, object>();
-            foreach (var id in OzUeLiveStats.Units)
+            foreach (var key in OzUeStatsApply.Keys())
             {
+                if (!d.custom.TryGetValue(key, out var row)) continue;
+                string id = OzUeStatsApply.TypeOf(key);
                 var vals = new Dictionary<string, object>();
                 for (int i = 0; i < (int)UeStat.Dps; i++)
                 {
                     var st = (UeStat)i;
                     if (!Editable(id, st)) continue;
-                    double v = CustomValue(id, st);
+                    double v = row[i];
                     if (double.IsNaN(v)) continue;
                     vals[OzUeLiveStats.Defs[i].key] = v;
-                    if (IsChanged(id, st)) changed.Add(id + "." + OzUeLiveStats.Defs[i].key);
+                    if (key != id || IsChanged(id, st)) changed.Add(key + "." + OzUeLiveStats.Defs[i].key);
                 }
-                if (vals.Count > 0) units[id] = vals;
+                if (vals.Count > 0) units[key] = vals;
             }
             var fields = new Dictionary<string, object>();
             for (int i = 0; i < (int)UeStat.Dps; i++) fields[OzUeLiveStats.Defs[i].key] = StatLong((UeStat)i);
@@ -448,19 +451,30 @@ namespace GarisKomando
             { message = "THIS FILE IS NOT A GARIS KOMANDO STATS FILE."; return false; }
             var d = D;
             int n = 0, m = 0;
+            var incoming = new Dictionary<string, double[]>();
             foreach (var kv in units)
             {
-                if (!OzUeLiveStats.Known(kv.Key) || !(kv.Value is Dictionary<string, object> vals)) continue;
-                bool any = false;
+                var id = OzUeStatsApply.TypeOf(kv.Key);
+                if (!OzUeLiveStats.Known(id) || !(kv.Value is Dictionary<string, object> vals)) continue;
+                var row = NewSlot();
                 foreach (var kv2 in vals)
                 {
-                    if (!OzUeLiveStats.TryKey(kv2.Key, out var st) || !Editable(kv.Key, st)) continue;
+                    if (!OzUeLiveStats.TryKey(kv2.Key, out var st) || !Editable(id, st)) continue;
                     double v = Number(kv2.Value);
                     if (double.IsNaN(v) || double.IsInfinity(v)) continue;
-                    Slot(kv.Key)[(int)st] = OzUeLiveStats.Limit(kv.Key, st, v);
-                    n++; any = true;
+                    row[(int)st] = OzUeLiveStats.Limit(id, st, v);
+                    n++;
                 }
-                if (any) m++;
+                if (OzUeStatsApply.Any(row)) { incoming[kv.Key] = row; m++; }
+            }
+            if (n == 0) { message = "NO VALID UNIT STATS FOUND."; return false; }
+            ClearFieldStats();
+            RestoreTeamValues(incoming);
+            foreach (var kv in incoming)
+            {
+                if (!OzUeLiveStats.Known(kv.Key)) continue;
+                var a = Slot(kv.Key);
+                for (int i = 0; i < a.Length; i++) if (!double.IsNaN(kv.Value[i])) a[i] = kv.Value[i];
             }
             if (o.TryGetValue("name", out var nm) && nm is string ns && ns.Trim().Length > 0) d.customName = ns.Trim().Length > 60 ? ns.Trim().Substring(0, 60) : ns.Trim();
             if (o.TryGetValue("based_on", out var bo) && bo is string bs)
@@ -489,10 +503,10 @@ namespace GarisKomando
 
         // ------------------------------------------------------------------ texts
         /// <summary>The tooltip of one value (DESIGN_SPEC 6.4): what it is, the set's value, the preset notes, the difference.</summary>
-        internal static string ValueTip(string id, UeStat st, UeSet set)
+        internal static string ValueTip(string id, UeStat st, UeSet set, Team team = Team.Neutral)
         {
             var def = OzUeLiveStats.Def(st);
-            var c = Cell(id, st, set);
+            var c = set == UeSet.Custom ? TargetCell(id, st, team, null) : Cell(id, st, set);
             var sb = new StringBuilder(256);
             sb.Append(UnitName(id)).Append(" - ").Append(def.longText).Append(" (").Append(def.unitLong).Append(')');
             if (st == UeStat.Dps)
@@ -516,9 +530,9 @@ namespace GarisKomando
                 if ((set == UeSet.GarisKomando || set == UeSet.Custom) && n.play != null) sb.Append("|GarisKomando in play: ").Append(n.play);
                 if (n.diff != null) sb.Append("|Difference: ").Append(n.diff);
             }
-            if (Differs(id, st, set))
+            var o = Cell(id, st, UeSet.GarisKomando);
+            if (set != UeSet.GarisKomando && c.HasNumber && o.HasNumber && !SameShown(st, c.value, o.value))
             {
-                var o = Cell(id, st, UeSet.GarisKomando);
                 int p = OzUeLiveStats.PctOf(c.value, o.value);
                 sb.Append("|GarisKomando: ").Append(Text(st, o));
                 if (p != int.MinValue) sb.Append(" (").Append(p > 0 ? "+" : "").Append(p).Append(" % vs GarisKomando)");

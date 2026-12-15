@@ -456,7 +456,7 @@ namespace GarisKomando
             title.Set(UnitInfo.Name(b.Type));
             hpText.Set(OzText.Tab($"HP {Mathf.CeilToInt(hp * 100)}%"));
             hpText.color = hp < 0.3f ? (Color)OzUi.AlertText : (Color)OzUi.Muted;
-            var us = shown != null ? W.S.Unit(shown) : null;
+            var us = shown != null ? W.UnitFor(shown, b.Owner) : null;
             curIcon.Set(shown, b.Owner);
             curName.Set(shown == null ? "" : UnitInfo.Name(shown));
             int group = us != null && ZBuildLists.IsRobot(shown) ? Mathf.Max(1, us.group_amount) : 1;
@@ -490,7 +490,7 @@ namespace GarisKomando
             // tiles: time for each unit from the Sim formula, current unit highlighted, queue counts
             foreach (var t in tiles)
             {
-                var s = W.S.Unit(t.unit);
+                var s = W.UnitFor(t.unit, b.Owner);
                 string tt = s != null ? UnitInfo.Mmss(b.BuildTimeModified(s.build_time)) : "";
                 t.time.Set(OzText.Tab(tt));
                 bool current = b.Building && b.CurUnit == t.unit;

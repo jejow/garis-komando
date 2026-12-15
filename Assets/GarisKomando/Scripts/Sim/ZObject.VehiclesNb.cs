@@ -83,7 +83,7 @@ namespace GarisKomando.Sim
 
         /// <summary>The driver's rifle (the baseline's grunt: 11 HP, 70 %, 0.5 s, 120 px). A crane is always driven by the robot that took it,
         /// but a cab hatch fits a rifle only, so every driver type shoots the grunt's rifle.</summary>
-        ZUnitSettings CraneRifle => World.S.Unit("grunt");
+        ZUnitSettings CraneRifle => World.UnitFor("grunt", Owner);
 
         /// <summary>End of ProcessServer, every tick (after the baseline's own attack code, which never fires for a crane).</summary>
         void CraneGunStep(double time)

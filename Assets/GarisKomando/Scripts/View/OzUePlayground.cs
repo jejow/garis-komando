@@ -140,12 +140,12 @@ namespace GarisKomando
             return "";
         }
         /// <summary>Robots per squad now in play: the playground world's own row (the set in use); the heroes 2; anything else 1.</summary>
-        public static int SquadSize(string id)
+        public static int SquadSize(string id, Team team = Team.Neutral)
         {
             var k = KindOf(id);
             if (k == UeKind.Hero) { var h = ZHeroSquads.Get(ZHeroSquads.AlanBrad); return h != null ? h.Members.Length : 2; }
             if (k != UeKind.Robot) return 1;
-            var u = W != null ? W.S.Unit(id) : null;
+            var u = W != null ? W.UnitFor(id, team) : null;
             return u != null ? Mathf.Max(1, u.group_amount) : 1;
         }
         /// <summary>The sim footprint side in metres: robot 2, vehicle / gun 4, shuttle 6, flag 2, obstacle 6.</summary>
@@ -591,6 +591,7 @@ namespace GarisKomando
         static int ClearQuiet(ZGame g, ZWorld w)
         {
             int n = 0;
+            OzUeSets.ClearFieldStats();
             ClearStep("units", () =>
             {
                 var list = new List<ZObject>(Placed());
@@ -835,8 +836,12 @@ namespace GarisKomando
                 if (IsObstacle(o)) { obst.Add(new Dictionary<string, object> { ["tx"] = (double)(o.LocX >> 4), ["ty"] = (double)(o.LocY >> 4), ["hp"] = (double)o.Health }); continue; }
                 var id = IdOf(o); if (id == null) continue;
                 var hp = new List<object> { R2(Frac(o)) };
-                foreach (var m in o.Minions) if (m != null && !m.Destroyed && m.KillAt < 0) hp.Add(R2(Frac(m)));
-                items.Add(new Dictionary<string, object> { ["id"] = id, ["team"] = TeamKey(o.Owner), ["x"] = R2(c.x), ["z"] = R2(c.z), ["hp"] = hp });
+                var stats = new List<object> { OzUeSets.FieldValues(o) };
+                foreach (var m in o.Minions)
+                    if (m != null && !m.Destroyed && m.KillAt < 0) { hp.Add(R2(Frac(m))); stats.Add(OzUeSets.FieldValues(m)); }
+                var item = new Dictionary<string, object> { ["id"] = id, ["team"] = TeamKey(o.Owner), ["x"] = R2(c.x), ["z"] = R2(c.z), ["hp"] = hp };
+                if (stats.Exists(v => v != null)) item["custom"] = stats;
+                items.Add(item);
             }
             var tree = new Dictionary<string, object> { ["items"] = items, ["flags"] = flags, ["obstacles"] = obst, ["crates"] = crates };
             if (plats.Count > 0) tree["platforms"] = plats;
@@ -912,7 +917,19 @@ namespace GarisKomando
                     int amount = KindOf(id) == UeKind.Robot && hp.Count > 0 ? Mathf.Clamp(hp.Count, 1, 8) : -1;
                     var r = DropCore(id, team, At(x, z), 1, false, amount);
                     if (!r.ok) { skipped++; continue; }
-                    foreach (var o in r.made) { SetHp(o, hp, 0); int k = 1; foreach (var m in o.Minions) SetHp(m, hp, k++); }
+                    d.TryGetValue("custom", out var overrides);
+                    var stats = overrides as List<object>;
+                    foreach (var o in r.made)
+                    {
+                        OzUeSets.LoadFieldValues(o, stats, 0);
+                        SetHp(o, hp, 0);
+                        int k = 1;
+                        foreach (var m in o.Minions)
+                        {
+                            OzUeSets.LoadFieldValues(m, stats, k);
+                            SetHp(m, hp, k++);
+                        }
+                    }
                     made += r.groups;
                 }
             MarkChanged();

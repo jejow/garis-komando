@@ -124,7 +124,7 @@ namespace GarisKomando
 
         string Tip(string id, int part)
         {
-            if (part >= 1 && part <= 5) return OzUeSets.ValueTip(id, Cols[part - 1], OzUeSets.InUse);
+            if (part >= 1 && part <= 5) return OzUeSets.ValueTip(id, Cols[part - 1], OzUeSets.InUse, UeBoxShell.DockTeam);
             return OzUeSets.UnitName(id) + "|Click: what it is and all its stats here|The i corner: its unit card";
         }
 
@@ -147,7 +147,9 @@ namespace GarisKomando
         {
             var set = OzUeSets.InUse;
             var team = UeBoxShell.DockTeam;
-            if (values) footText.Set("Click a unit for all its stats. " + OzUeSets.Name(set) + " values; a coloured value differs from Garis Komando.");
+            if (values || art) footText.Set(set == UeSet.Custom
+                ? "Custom / " + (team == Team.Neutral ? "All Teams" : OzUeUi.TeamWordSentence(team) + " Team") + ". Click a unit on the field to edit just that unit."
+                : "Click a unit for all its stats. " + OzUeSets.Name(set) + " values; a coloured value differs from Garis Komando.");
             foreach (var r in rows)
             {
                 if (art) OzUeArt.Apply(r.art, r.id, team);
@@ -162,12 +164,12 @@ namespace GarisKomando
                         r.count.At(Mathf.Min(nameX + 4f + nw + 5f, nameR - 14f), RowH * 0.5f, OzH.L, true, 30f);
                     }
                 }
-                if (values)
+                if (values || art)
                     for (int i = 0; i < 5; i++)
                     {
                         if (r.vals[i] == null) continue;
                         var st = Cols[i];
-                        var c = OzUeSets.Cell(r.id, st, set);
+                        var c = set == UeSet.Custom ? OzUeSets.TargetCell(r.id, st, team, null) : OzUeSets.Cell(r.id, st, set);
                         r.vals[i].Set(OzText.Tab(OzUeSets.Text(st, c)));
                         r.vals[i].color = ValueColour(r.id, st, set, c, i == 0);
                     }
@@ -179,7 +181,9 @@ namespace GarisKomando
         {
             if (c.kind == UeCellKind.NotApplicable || c.kind == UeCellKind.NoRoll) return OzUi.Dim;
             if (c.kind == UeCellKind.NotListed || c.kind == UeCellKind.NotInSet) return OzUi.Muted;
-            if (OzUeSets.Differs(id, st, set)) return OzUeSets.DiffColour(set);
+            var baseline = OzUeSets.Cell(id, st, UeSet.GarisKomando);
+            if (set != UeSet.GarisKomando && c.HasNumber && baseline.HasNumber && !OzUeSets.SameShown(st, c.value, baseline.value))
+                return OzUeSets.DiffColour(set);
             return lead ? (Color)OzUi.Ink : (Color)OzUi.Ink2;
         }
 

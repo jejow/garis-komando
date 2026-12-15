@@ -364,7 +364,7 @@ namespace GarisKomando.Sim
                 if (electro && o.ElPhase != ElectroPhase.Charged) continue;                                // his real gun is busy; that clock is only read
                 o.DragonAimUntil = Time + DragonAimHold;
                 if (Time + 1e-9 < o.dgSeenAt + DragonReactSeconds || Time + 1e-9 < o.dgNextShot) continue;
-                double cycle = electro ? ZElectro.Seconds(ZElectro.CycleTicks) : Math.Max(DragonMinCycle, o.AttackSpeed);
+                double cycle = electro ? ZElectro.Seconds(o.ElectroCycleTicks) : Math.Max(DragonMinCycle, o.AttackSpeed);
                 o.dgNextShot = Time + cycle;
                 bool rocket = o.DamageIsMissile;
                 double chance = rocket ? DragonRocketChance : o.HitChance();

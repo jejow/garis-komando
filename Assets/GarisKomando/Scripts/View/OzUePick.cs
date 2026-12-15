@@ -39,11 +39,36 @@ namespace GarisKomando
         }
         /// <summary>Any unit / flag / obstacle under the pointer (a squad member = its leader), null over a panel (set by OzUeField every frame).</summary>
         public static ZObject Hover { get; internal set; }
+        internal static ZObject HoverBody { get; set; }
         public static UeInspect Kind { get; private set; }
         public static ZObject Inspected { get; private set; }
         public static string InspectedId { get; private set; }
         public static Team InspectedTeam { get; private set; }
         public static event Action Changed;
+        internal static int StatsRevision { get; private set; }
+        internal static ZObject ClickedMember { get; private set; }
+
+        // PlayerInput selects a squad's leader. Stats may address the particular robot under the cursor.
+        internal static void FieldClick(ZObject body)
+        {
+            var picked = Picked;
+            if (picked.Count > 1 && Kind != UeInspect.Unit)
+            {
+                var first = picked[0];
+                if (Live(first, W)) Set(UeInspect.Unit, first, OzUePlayground.IdOf(first), first.Owner);
+            }
+            if (picked.Count == 1)
+            {
+                var o = picked[0];
+                if (o != null && Live(o, W))
+                {
+                    Set(UeInspect.Unit, o, OzUePlayground.IdOf(o), o.Owner);
+                    ClickedMember = body != null && body.Leader == o && Live(body, W) ? body : null;
+                }
+            }
+            StatsRevision++;
+            pending = true;
+        }
 
         /// <summary>A tile / row / table / card asks for a type's inspector (the field selection is kept).</summary>
         public static void InspectType(string id, Team team)
@@ -101,6 +126,7 @@ namespace GarisKomando
         internal static void Set(UeInspect k, ZObject o, string id, Team team)
         {
             if (Kind == k && Inspected == o && InspectedId == id && InspectedTeam == team) return;
+            StatsRevision++; ClickedMember = null;
             Kind = k; Inspected = o; InspectedId = id; InspectedTeam = team;
             pending = true;
             Debug.Log($"{OzUnitEditor.Tag} inspect {k}{(id != null ? " " + id : "")}{(o != null ? " #" + o.Id : "")}{(k == UeInspect.Type || k == UeInspect.Unit ? " (" + OzUeUi.TeamWord(team) + ")" : "")}");
@@ -123,6 +149,7 @@ namespace GarisKomando
                 ZObject added = null; int nAdded = 0;
                 foreach (var u in sel) if (!lastSel.Contains(u)) { added = u; nAdded++; }
                 lastSel.Clear(); lastSel.AddRange(sel);
+                StatsRevision++; ClickedMember = null;
                 pending = true;
                 if (sel.Count > 0)
                 {
@@ -165,7 +192,8 @@ namespace GarisKomando
 
         internal static void Reset()
         {
-            Changed = null; holders.Clear(); lastSel.Clear(); pending = false; Hover = null;
+            Changed = null; holders.Clear(); lastSel.Clear(); pending = false; Hover = HoverBody = null;
+            StatsRevision++; ClickedMember = null;
             Kind = UeInspect.None; Inspected = null; InspectedId = null; InspectedTeam = Team.Neutral;
         }
     }

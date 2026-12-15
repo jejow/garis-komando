@@ -33,7 +33,7 @@ namespace GarisKomando
         OzUnitEditor ed;
         bool heldByUs;
         Vector2 rightDownAt, leftDownAt; bool rightOnField, leftOnField, leftWasDown;
-        int leftReleaseFrame = -1; bool leftReleaseDrag; ZObject leftReleaseHover;
+        int leftReleaseFrame = -1; bool leftReleaseDrag; ZObject leftReleaseHover, hoverBody, leftReleaseBody;
 
         void Awake()
         {
@@ -73,10 +73,12 @@ namespace GarisKomando
             if (OzUePick.InputHeld) { input.enabled = false; heldByUs = true; }
             var m = Mouse.current; var kb = Keyboard.current; var hud = GarisKomandoHud.I;
             if (m == null) return;
-            if (OzFpsView.On) { OzUePick.Hover = null; leftOnField = rightOnField = false; ScanEvents(w); return; }   // 1.5 fps_in_ue: the view's clicks are its own (fire); the sim events still go to the toasts
+            if (OzFpsView.On) { OzUePick.Hover = OzUePick.HoverBody = null; leftOnField = rightOnField = false; ScanEvents(w); return; }   // 1.5 fps_in_ue: the view's clicks are its own (fire); the sim events still go to the toasts
             Vector2 mp = m.position.ReadValue();
             bool overUi = (hud && (hud.PointerOverUi || hud.Modal)) || OzUeHooks.AnyModal || mp.x < 0f || mp.y < 0f || mp.x > Screen.width || mp.y > Screen.height;
-            OzUePick.Hover = overUi ? null : HoverAt(input, w, mp);
+            hoverBody = null;
+            OzUePick.Hover = overUi ? null : HoverAt(input, w, mp, out hoverBody);
+            OzUePick.HoverBody = hoverBody;
             bool placing = OzUePick.InputHeld;
             ScanEvents(w);
 
@@ -86,7 +88,7 @@ namespace GarisKomando
             {
                 leftReleaseFrame = Time.frameCount;
                 leftReleaseDrag = (mp - leftDownAt).sqrMagnitude > PlayerInput.BoxSqr;
-                leftReleaseHover = OzUePick.Hover;
+                leftReleaseHover = OzUePick.Hover; leftReleaseBody = hoverBody;
             }
 
             // ---- right button: a click (no drag) picks with nothing picked; with units picked the game orders, the hints are ours
@@ -170,7 +172,7 @@ namespace GarisKomando
             var ed0 = OzUnitEditor.I; var input = ed0 ? ed0.Input : null; var w = ed0 ? ed0.World : null;
             if (!input || w == null) return null;
             bool was = HoverCull; HoverCull = cull;
-            try { return HoverAt(input, w, mp); } finally { HoverCull = was; }
+            try { return HoverAt(input, w, mp, out _); } finally { HoverCull = was; }
         }
 
         static bool FarFromPointer(Camera cam, ZGame g, ZObject o, Vector2 mp, float focal, float minPx)
@@ -186,9 +188,10 @@ namespace GarisKomando
         }
 
         /// <summary>The last unit (a member = its leader) under the pointer, else the last flag / obstacle (units beat items, as the game).</summary>
-        static ZObject HoverAt(PlayerInput input, ZWorld w, Vector2 mp)
+        static ZObject HoverAt(PlayerInput input, ZWorld w, Vector2 mp, out ZObject body)
         {
             using var mark = HoverMarker.Auto();
+            body = null;
             ZObject hu = null, h = null;
             var cam = input.cam ? input.cam.GetComponent<Camera>() : Camera.main;
             if (!cam) return null;
@@ -207,7 +210,8 @@ namespace GarisKomando
                     if (cull && FarFromPointer(cam, g, o, mp, focal, minPx)) { skipped++; continue; }                // 1.3 item 8: no pick box far from the pointer
                     asked++;
                     if (!input.ScreenRect(o).Contains(mp)) continue;
-                    var l = o.Leader;
+                    body = o;
+                var l = o.Leader;
                     hu = l != null && !l.Destroyed && l.KillAt < 0 && l.Owner == o.Owner ? l : o;
                 }
                 else if (OzUePlayground.IsFlag(o) || OzUePlayground.IsObstacle(o) || OzUePlayground.IsCrate(o))
@@ -298,6 +302,8 @@ namespace GarisKomando
             var m = Mouse.current;
             bool leftHeld = m != null && m.leftButton.isPressed && leftOnField;
             OzUePick.Reconcile(leftHeld);
+            if (OzUeHooks.RightPickFrame == Time.frameCount && input.Selection.Count == 1)
+                OzUePick.FieldClick(hoverBody);
             if (leftReleaseFrame == Time.frameCount)
             {
                 leftReleaseFrame = -1; leftOnField = false;
@@ -313,7 +319,9 @@ namespace GarisKomando
                     { OzUePick.InspectObject(h); ObjectClicks++; AudioDirector.UI(ObjectClickSound); }
                     else if (h == null && OzUePick.Kind != UeInspect.None) OzUePick.Set(UeInspect.None, null, null, Team.Neutral);   // a click on empty ground: back to the list
                 }
-                leftReleaseHover = null;
+                if (input.Selection.Count > 0 || OzUePick.Kind == UeInspect.EmptyHardware)
+                    OzUePick.FieldClick(leftReleaseDrag ? null : leftReleaseBody);
+                leftReleaseHover = leftReleaseBody = null;
             }
             else if (m != null && !m.leftButton.isPressed && leftWasDown) leftOnField = false;
             leftWasDown = m != null && m.leftButton.isPressed;

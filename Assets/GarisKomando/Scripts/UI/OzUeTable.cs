@@ -405,7 +405,7 @@ namespace GarisKomando
             sets.Paint((int)use, OzUeSets.Light(use), OzUeSets.Colour(use), OzUeGfx.DarkInk, i => OzUi.A(OzUeSets.Colour(OzUeSets.All[i]), 0.85f));
             deltas.Paint(deltaSet + 1, OzUi.AmberHi, OzUi.Amber, OzUeGfx.DarkInk, i => OzUi.Muted);
             int types = 0; foreach (var r in rows) if (OzUePlayground.OnField(r.id) > 0) types++;
-            headSub.Set(onlyField ? types + " types on the field" : "Stats: " + OzUeSets.Name(use));
+            headSub.Set(use == UeSet.Custom ? "Custom / All Teams" : onlyField ? types + " types on the field" : "Stats: " + OzUeSets.Name(use));
             bool inputs = use == UeSet.Custom;
             bool showDeltas = deltaSet >= 0 && (UeSet)deltaSet != use;
             var team = UeBoxShell.DockTeam;

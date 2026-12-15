@@ -61,7 +61,7 @@ namespace GarisKomando
                 int dot = part.IndexOf('.'), eq = part.IndexOf('=');
                 if (dot <= 0 || eq <= dot) continue;
                 string id = part.Substring(0, dot);
-                if (!OzUeLiveStats.Known(id) || !OzUeLiveStats.TryKey(part.Substring(dot + 1, eq - dot - 1), out var st)) continue;
+                if (!OzUeLiveStats.Known(OzUeStatsApply.TypeOf(id)) || !OzUeLiveStats.TryKey(part.Substring(dot + 1, eq - dot - 1), out var st)) continue;
                 if (!double.TryParse(part.Substring(eq + 1), NumberStyles.Float, CultureInfo.InvariantCulture, out double v) || double.IsNaN(v) || double.IsInfinity(v)) continue;
                 if (!d.TryGetValue(id, out var a))
                 {
@@ -69,7 +69,7 @@ namespace GarisKomando
                     for (int i = 0; i < a.Length; i++) a[i] = double.NaN;
                     d[id] = a;
                 }
-                a[(int)st] = OzUeLiveStats.Limit(id, st, v);
+                a[(int)st] = OzUeLiveStats.Limit(OzUeStatsApply.TypeOf(id), st, v);
             }
             return d;
         }
@@ -79,7 +79,7 @@ namespace GarisKomando
         {
             var sb = new StringBuilder(4096);
             if (values == null) return "";
-            foreach (var id in OzUeLiveStats.Units)
+            foreach (var id in OzUeStatsApply.Keys())
             {
                 if (!values.TryGetValue(id, out var a) || a == null) continue;
                 for (int i = 0; i < (int)UeStat.Dps && i < a.Length; i++)

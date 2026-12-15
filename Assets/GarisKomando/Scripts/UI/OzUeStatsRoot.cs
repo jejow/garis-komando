@@ -75,7 +75,7 @@ namespace GarisKomando
 
         void OnSpawned(ZObject o) { OzUeSets.OnSpawned(o); dirtyCounts = true; }
         void OnField() { dirtyCounts = true; }
-        void OnSets() { dirtyValues = true; }
+        void OnSets() { dirtyValues = true; nextRefresh = 0f; }
         void OnState() { dirtyView = true; }
         void OnControls() { dirtyArt = true; }
         void OnHidden(bool hidden) { dirtyView = true; }
@@ -83,6 +83,7 @@ namespace GarisKomando
 
         void OnPick()
         {
+            nextRefresh = 0f;
             // a type inspected from a dock tile / a row opens a hidden box (DESIGN_SPEC 5.3); a field pick on the Balance tab keeps the tab
             if (OzUePick.Kind == UeInspect.Type && !OzUeStats.BoxOpen) OzUeStats.SetBox(true);
             dirtyView = true;
@@ -396,7 +397,7 @@ namespace GarisKomando
             Inspector.Show(v == View.Inspector, top);
             Objects.Show(v == View.Objects, top);
             Balance.Show(v == View.Balance);
-            string key = v + "|" + OzUePick.Kind + "|" + OzUePick.InspectedId + "|" + top;
+            string key = v + "|" + OzUePick.Kind + "|" + OzUePick.InspectedId + "|" + top + "|" + OzUePick.StatsRevision;
             if (key != shownKey) { shownKey = key; Refresh(true, true, true); }
         }
 

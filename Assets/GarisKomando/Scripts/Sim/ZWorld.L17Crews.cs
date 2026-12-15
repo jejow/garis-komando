@@ -50,7 +50,7 @@ namespace GarisKomando.Sim
         void InitL17Crews()
         {
             l17Crews.Clear(); l17CrewNext = -1;
-            var u = S.Unit(ZL17Balance.CrewType);
+            var u = UnitFor(ZL17Balance.CrewType, L17CrewsTeam);
             if (!ParkedStart || !L17CrewsDeviation || u == null || L17CrewsTeam == Team.Neutral) return;
             int group = System.Math.Max(1, ZL17Balance.CrewMode == 1 && ZL17Balance.CrewSquadSize > 0 ? ZL17Balance.CrewSquadSize : u.group_amount);
             var team = L17CrewsTeam;

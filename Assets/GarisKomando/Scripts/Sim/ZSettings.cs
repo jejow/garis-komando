@@ -8,6 +8,9 @@ namespace GarisKomando.Sim
     public sealed class ZUnitSettings
     {
         public string name;
+        // Only cloned, scoped rows override the corresponding world-wide combat rules.
+        internal bool ScopedSniper;
+        internal int? ScopedGruntHit, ScopedCycle;
         public int group_amount, move_speed, attack_radius, attack_damage_radius, attack_missile_speed, build_time;
         public double attack_damage, attack_damage_chance, attack_speed, attack_snipe_chance, health, max_run_time;
 

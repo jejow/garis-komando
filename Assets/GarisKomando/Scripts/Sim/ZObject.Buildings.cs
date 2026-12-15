@@ -132,7 +132,7 @@ namespace GarisKomando.Sim
         public void RecalcBuildTime()
         {
             if (!IsProducer || CurUnit == null) return;
-            BFinal = BInit + BuildTimeModified(World.S.Unit(CurUnit)?.build_time ?? 0);
+            BFinal = BInit + BuildTimeModified(World.UnitFor(CurUnit, Owner)?.build_time ?? 0);
         }
         /// <summary>simulation: only when the fraction really changed.</summary>
         public void ResetBuildTime(double zoneOwnage)

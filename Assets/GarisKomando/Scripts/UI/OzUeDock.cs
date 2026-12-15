@@ -464,8 +464,8 @@ namespace GarisKomando
             foreach (var t in tiles)
             {
                 if (t.squad == null || !t.root.gameObject.activeInHierarchy) continue;
-                double v = OzUeSets.InPlay(t.id, UeStat.Squad);
-                int n = double.IsNaN(v) || v < 1 ? OzUePlayground.SquadSize(t.id) : (int)System.Math.Round(v);
+                double v = OzUeSets.InPlay(t.id, UeStat.Squad, t.team);
+                int n = double.IsNaN(v) || v < 1 ? OzUePlayground.SquadSize(t.id, t.team) : (int)System.Math.Round(v);
                 if (n == t.squadShown) continue;
                 t.squadShown = n;
                 t.squadText.Set(OzText.Tab(n.ToString()));

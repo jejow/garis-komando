@@ -649,7 +649,7 @@ namespace GarisKomando.Sim
             foreach (var b in feeders)
             {
                 if (b.CurUnit == null) continue;
-                var u = W.S.Unit(b.CurUnit); if (u == null) continue;
+                var u = W.UnitFor(b.CurUnit, b.Owner); if (u == null) continue;
                 c = Math.Max(c, b.BuildTimeModified(u.build_time));
             }
             return Math.Min(ZWorld.StrikeCycleLimitSec, c);

@@ -394,7 +394,7 @@ namespace GarisKomando.Sim
 
         int UnitSize(UnitType unit)
         {
-            var stats = world.S.Unit(unit.Key);
+            var stats = world.UnitFor(unit.Key, Enemy);
             return stats == null ? 0 : unit.Robot ? stats.group_amount : 1;
         }
 

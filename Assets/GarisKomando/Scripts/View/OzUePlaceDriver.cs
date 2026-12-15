@@ -304,7 +304,7 @@ namespace GarisKomando
             {
                 float r = OzUeMarks.SizeM(id) * 0.5f;
                 members.Clear();
-                int per = kind == UeKind.Robot || kind == UeKind.Hero ? Mathf.Max(1, OzUePlayground.SquadSize(id)) : 1;
+                int per = kind == UeKind.Robot || kind == UeKind.Hero ? Mathf.Max(1, OzUePlayground.SquadSize(id, team)) : 1;
                 foreach (var s in spots) Members(s, per, yaw, members);
                 float face = FaceYaw(team);
                 foreach (var s in members)
@@ -316,7 +316,7 @@ namespace GarisKomando
             float rangeM = 0f, blastM = 0f;
             if (!neutral && kind != UeKind.Flag && kind != UeKind.Obstacle)                                 // an empty vehicle or gun has nobody to fire: no range ring
             {
-                double rg = OzUeSets.InPlay(id, UeStat.Range), bl = OzUeSets.InPlay(id, UeStat.Blast);
+                double rg = OzUeSets.InPlay(id, UeStat.Range, team), bl = OzUeSets.InPlay(id, UeStat.Blast, team);
                 rangeM = double.IsNaN(rg) ? 0f : (float)rg; blastM = double.IsNaN(bl) ? 0f : (float)bl;
                 if (OzUePlatformViews.Count > 0) { var hg = ZGame.WorldToPx(centre); if (OzUnitEditor.I.Game.World.HighGroundAt(hg.x, hg.y)) rangeM *= ZWorld.HighGroundRangePct / 100f; }   // DV162: dropped on a deck it shoots farther (Sim/ZObject.HighGround.cs); nothing with no platform
             }
@@ -334,7 +334,7 @@ namespace GarisKomando
             else if (neutral) line = "EMPTY " + OzUePlayground.FullName(id) + (spots.Count > 1 ? "  x" + spots.Count : "");
             else
             {
-                int per = OzUePlayground.SquadSize(id);
+                int per = OzUePlayground.SquadSize(id, team);
                 line = OzUePlayground.FullName(id) + (spots.Count > 1 ? "  x" + spots.Count : "") + (per > 1 ? "  (" + spots.Count * per + " robots)" : "");
             }
             // the drop's words on dark plates, clear of every see-through model and its ring (all the squads of x3 / x5), of the

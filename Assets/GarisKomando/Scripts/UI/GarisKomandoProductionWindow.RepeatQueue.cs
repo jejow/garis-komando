@@ -253,7 +253,7 @@ namespace GarisKomando
             {
                 if (b.Building && b.CurUnit != null)
                 {
-                    var us = W.S.Unit(b.CurUnit);
+                    var us = W.UnitFor(b.CurUnit, b.Owner);
                     int group = us != null && ZBuildLists.IsRobot(b.CurUnit) ? Mathf.Max(1, us.group_amount) : 1;
                     curSub.Set(paused ? "PAUSED · UNIT LIMIT 70"
                                : (b.Queue.Count > 0 ? $"NEXT {UnitInfo.Name(b.Queue[0])} · {(b.Queue.Count > 1 ? $"+{b.Queue.Count - 1} · " : "")}QUEUE REPEATS" : $"{UnitInfo.Name(b.CurUnit)} REPEATS")

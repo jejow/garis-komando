@@ -200,7 +200,7 @@ namespace GarisKomando
             raw.color = team == Team.Neutral && !OzNeutralArt.Is(tex) ? new Color(0.62f, 0.62f, 0.62f, 1f) : Color.white;      // grey = empty; 1.2 item 167: a neutral picture of its own is drawn as it is
             if (!tex) Hud.Label(cell, "Code", UnitInfo.Code(type), 12, OzUi.Ink).At(8, 22);
             string label = OzHeavyTank.TileLabel(type) ?? OzV2Units.TileLabel(type) ?? (type == "electrobot" ? "ELECTRO" : UnitInfo.Short(type));   // fits the 60 px cell; 1.2 item 110: HEAVY v1 / HEAVY v2
-            if (team != Team.Neutral && ZBuildLists.IsRobot(type)) label += " ×" + (game.World.S.Unit(type)?.group_amount ?? 1);
+            if (team != Team.Neutral && ZBuildLists.IsRobot(type)) label += " ×" + (game.World.UnitFor(type, team)?.group_amount ?? 1);
             Hud.Label(cell, "Name", label, 9, OzUi.A(OzUi.Ink, 0.85f), 0.08f).At(1, Cell + 1);
             entries.Add(new Entry { rt = cell, type = type, team = team, tex = tex });
         }

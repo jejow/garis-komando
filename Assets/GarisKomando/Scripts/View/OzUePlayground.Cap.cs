@@ -30,11 +30,11 @@ namespace GarisKomando
 
         /// <summary>Units one group of this drop brings: a squad (amount members, else the squad size now), the heroes 2, a vehicle, gun or
         /// shuttle 1, a flag or an obstacle none.</summary>
-        public static int UnitsOfGroup(string id, int amount)
+        public static int UnitsOfGroup(string id, int amount, Team team = Team.Neutral)
         {
             switch (KindOf(id))
             {
-                case UeKind.Robot: return amount > 0 ? Mathf.Clamp(amount, 1, 8) : SquadSize(id);
+                case UeKind.Robot: return amount > 0 ? Mathf.Clamp(amount, 1, 8) : SquadSize(id, team);
                 case UeKind.Hero: return SquadSize(Heroes);
                 case UeKind.Vehicle: case UeKind.Gun: case UeKind.Shuttle: return 1;
             }
@@ -46,7 +46,7 @@ namespace GarisKomando
         {
             why = null;
             if (OzUeCap.Bypass) return true;
-            int u = UnitsOfGroup(id, amount);
+            int u = UnitsOfGroup(id, amount, team);
             if (u <= 0) return true;
             return OzUeCap.Room(AlwaysNeutral(id) ? Team.Neutral : team, u, true, out why);
         }
@@ -55,7 +55,7 @@ namespace GarisKomando
         static bool CapRoomNow(string id, Team team, out string why)
         {
             why = null;
-            int u = UnitsOfGroup(id, -1);
+            int u = UnitsOfGroup(id, -1, team);
             return u <= 0 || OzUeCap.Room(AlwaysNeutral(id) ? Team.Neutral : team, u, false, out why);
         }
 
@@ -141,7 +141,7 @@ namespace GarisKomando
             int max = OzUeCap.SampleFightsMax;
             if (fights.Count >= max) return RefuseSample(max + " SAMPLE FIGHTS ARE ON THE FIELD, THE MOST AT ONCE: CLEAR FIELD MAKES ROOM");
             int blueU = 0, redU = 0;
-            for (int i = 0; i < 6; i++) { blueU += UnitsOfGroup(OzUePlan.SampleBlue[i], -1); redU += UnitsOfGroup(OzUePlan.SampleRed[i], -1); }
+            for (int i = 0; i < 6; i++) { blueU += UnitsOfGroup(OzUePlan.SampleBlue[i], -1, Team.Blue); redU += UnitsOfGroup(OzUePlan.SampleRed[i], -1, Team.Red); }
             if (!OzUeCap.Room(Team.Blue, blueU, true, out string why) || !OzUeCap.Room(Team.Red, redU, true, out why) || !OzUeCap.Room(Team.Neutral, blueU + redU, true, out why))
                 return RefuseSample("SAMPLE FIGHT: " + why);
             // what stands on the field now

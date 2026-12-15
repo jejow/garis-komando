@@ -69,7 +69,7 @@ namespace GarisKomando
         {
             if (card == null) return;
             var hud = GarisKomandoHud.I;
-            ZObject o = OzUePick.Hover;
+            ZObject o = OzUePick.HoverBody ?? OzUePick.Hover;
             bool can = o != null && IsUnit(o) && !OzUePlace.Busy && !OzUeHooks.AnyModal && hud != null && !hud.PointerOverUi && !OzUnitEditor.PanelsHidden
                        && OzUeHoverCard.CoveredBy() == null;                                       // never behind an open card, sheet or dialog (UI/OzUeHoverCard.Cover.cs)
             if (!can) { if (card.gameObject.activeSelf) card.gameObject.SetActive(false); shown = null; over = null; return; }
@@ -97,13 +97,13 @@ namespace GarisKomando
             var set = OzUeSets.RunningFor(id, out _);                                                     // the set this unit runs: the one in use, GarisKomando for a unit that set does not list
             for (int i = 0; i < 5; i++)
             {
-                var c = OzUeSets.Cell(id, Cells[i], set);
+                var c = set == UeSet.Custom ? OzUeSets.TargetCell(id, Cells[i], team, o) : OzUeSets.Cell(id, Cells[i], set);
                 string t = OzUeSets.Text(Cells[i], c);
                 if (i == 0 && c.HasNumber) t += " " + OzUeGfx.Col("s", OzUi.Muted);
                 val[i].Set(OzText.Tab(t));
                 if (i > 0) val[i].color = c.HasNumber ? (Color)OzUi.Ink : c.kind == UeCellKind.NotApplicable || c.kind == UeCellKind.NoRoll ? (Color)OzUi.Dim : (Color)OzUi.Muted;
             }
-            foot.Set(OzUeSets.CardFoot(id) + " Click: stats, Delete: remove");                           // "Custom stats: every LASER here runs them." in the set's colour (View/OzUeSets.Reset.cs)
+            foot.Set(OzUeSets.CardFoot(id, o) + " Click: stats, Delete: remove");                           // "Custom stats: every LASER here runs them." in the set's colour (View/OzUeSets.Reset.cs)
             float nh = footY + Mathf.Max(16.2f, foot.preferredHeight) + Pad;
             if (Mathf.Abs(nh - h) > 0.5f) { h = nh; card.sizeDelta = new Vector2(W, h); }
         }

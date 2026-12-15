@@ -152,7 +152,7 @@ namespace GarisKomando.Sim
             HasExplosivesFlag = false;
             if (Drivers.Count == 0) return;
             string crew = CrewWeaponType;                                                  // apc_v1 DV15: the passengers' weapon when aboard (ZApcCrew.cs), else the driver's
-            var u = World.S.Unit(crew);
+            var u = World.UnitFor(crew, Owner);
             AttackRadius = u.attack_radius; Damage = u.Damage; DamageChance = ZWorld.HitChanceOf(crew, u); AttackSpeed = ZWorld.ReloadOf(crew, u);   // 1.2: a sniper crew gets the sniper balance (Sim/ZWorld.SniperBalance.cs)
             DamageRadius = u.attack_damage_radius; MissileSpeed = ZWorld.RocketSpeed(crew, u.attack_missile_speed);   // DV52: a Tough crew's rockets like the Tough's
             if (crew == "tough") { HasExplosivesFlag = true; DamageIsMissile = true; }
@@ -881,7 +881,7 @@ namespace GarisKomando.Sim
         {
             if (Drivers.Count == 0 || Drivers[0] <= 0) return 0;
             Drivers[0] -= amount;
-            if (Drivers[0] <= 0) { SnipedFrom = Owner; Drivers.Clear(); ResetDamageInfo(); Owner = Team.Neutral; UnmannedStop(false, true); }   // DV79 unmanned stop: it stops in this very step; its target stays for this tick's server pass, which books what it hit itself and then drops it (ZObject.Unmanned.cs; the baseline: at the server level)
+            if (Drivers[0] <= 0) { SnipedFrom = Owner; Drivers.Clear(); ResetDamageInfo(); World.ChangeStatsOwner(this, Team.Neutral); UnmannedStop(false, true); }   // DV79 unmanned stop: it stops in this very step; its target stays for this tick's server pass, which books what it hit itself and then drops it (ZObject.Unmanned.cs; the baseline: at the server level)
             return 1;
         }
 

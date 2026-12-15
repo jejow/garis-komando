@@ -220,7 +220,7 @@ namespace GarisKomando
             var def = OzUeLiveStats.Def(stat);
             var use = OzUeSets.InUse;
             selText.Set(def.full + " (" + def.unitLong + ")");
-            meaning.Set(OzUeGfx.Col(def.unitLong, OzUi.AmberHi) + "  " + def.meaning);
+            meaning.Set((OzUeSets.InUse == UeSet.Custom ? "All Teams  /  " : "") + OzUeGfx.Col(def.unitLong, OzUi.AmberHi) + "  " + def.meaning);
             sortText.Set(highFirst ? "High first" : "Game order");
             scaleText.Set(log ? "Log" : "Linear");
             OzUeGfx.SetDashWidth(sortLine, Mathf.Min(nameW, sortText.WidthAt(sortText.text)));

@@ -94,6 +94,22 @@ namespace GarisKomando
                 }
             Check(diff == 0, "with GarisKomando in use the playground uses exactly the GarisKomando column (" + diff + " cells differ)");
             // Classic's plan: every editable Classic number is what the playground then uses (the tough's slower-rocket rule inverted)
+            Check(UeStatTarget.DefaultFor(false, 1) == UeApplyTo.ThisUnitOnly
+                && UeStatTarget.DefaultFor(false, 2) == UeApplyTo.SelectedUnits
+                && UeStatTarget.DefaultFor(true, 1) == UeApplyTo.AllTeams, "Apply To defaults for a click, a group and a type");
+            var saved = OzLevelStatsPlan.Read("jeep.hp=2800;red:jeep.hp=4300;blue:jeep.hp=5100", "scopes", 0, oz, r);
+            var scoped = OzLevelStatsPlan.Plan(saved, OzUeSets.D.settingsText, r, oz);
+            var one = OzUeStatsApply.Individual(scoped.For(Team.Red), "jeep", OzUeProfile.Parse("jeep.hp=6700")["jeep"]);
+            Check(saved.Read == 3 && one.rows.Unit("jeep").MaxHealth == 6700
+                && scoped.For(Team.Red).rows.Unit("jeep").MaxHealth == 4300
+                && scoped.For(Team.Blue).rows.Unit("jeep").MaxHealth == 5100
+                && scoped.For(Team.Neutral).rows.Unit("jeep").MaxHealth == 2800,
+                "a personal row does not alter either team or the All Teams row");
+            var teamOnly = OzLevelStatsPlan.Read("red:jeep.hp=42000;blue:jeep.hp=NaN", "teams", 0, oz, r);
+            Check(teamOnly.Exists && teamOnly.Read == 1 && teamOnly.Ignored == 1
+                && !OzUeSets.IndividualStat(UeStat.Build) && !OzUeSets.IndividualStat(UeStat.Squad),
+                "team-only profiles, malformed values and production restrictions");
+
             var zplan = OzUeStatsApply.Make(OzUeSets.D.settingsText, r, oz, (id, st) => { var c = OzUeSets.Cell(id, st, UeSet.Classic); return c.HasNumber ? c.value : double.NaN; });
             int zd = 0, zn = 0;
             foreach (var id in OzUeLiveStats.Units)
@@ -194,8 +210,10 @@ namespace GarisKomando
             float min = Mathf.Min(L.words, 11f);
             Check(min >= OzText.MinSize - 0.01f, "no text under 11 u (smallest " + min + ")" + at);
             // compact rows: the inspector fits its box
-            float need = L.bodyTop + L.strip + L.head + 3 * L.wordsLine + L.wordsPad + L.gridHead + 14 * L.gridRow + 2f + L.foot;
-            Check(need <= L.h + 0.5f || L.compact, "the inspector fits the box at " + (L.compact ? "compact" : "normal") + " rows (" + need.ToString("0") + " of " + L.h.ToString("0") + " u)" + at);
+            float bar = OzUeInspector.TargetBarHeight(L.compact);
+            float need = L.bodyTop + L.strip + L.head + 3 * L.wordsLine + L.wordsPad + 3f + bar
+                + L.gridHead + 3 * L.gridRow + OzUePlan.NoteH(L.compact) + L.foot;
+            Check(need <= L.h + 0.5f, "the inspector fits Apply To and at least three visible scroll rows at " + (L.compact ? "compact" : "normal") + " rows (" + need.ToString("0") + " of " + L.h.ToString("0") + " u)" + at);
             // hover card cells
             float inner = OzUeHoverCard.W - 2 * OzUeHoverCard.Pad, k = (inner - 16f) / 228f;
             string[] caps = { "BUILD", "HP", "DMG", "RANGE", "DPS" }; float[] w = { 46f, 48f, 44f, 46f, 44f };

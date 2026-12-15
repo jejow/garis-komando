@@ -48,6 +48,9 @@ namespace GarisKomando.Sim
     public partial class ZObject
     {
         // ================================================================== DV45 tesla gatling (the robot, or an APC carrying one: D13)
+        internal int ElectroCycleTicks => U?.ScopedCycle ?? ZElectro.CycleTicks;
+        int ElectroRechargeTicks => Math.Max(0, ElectroCycleTicks - Math.Max(0, ZElectro.WindupTicks));
+
         ElectroPhase elPhase = ElectroPhase.Charged; long elRelease = -1, elReady = -1; int elTarget = -1;
         /// <summary>DV45 weapon phase (view: cells, barrels, gauge needle).</summary>
         public ElectroPhase ElPhase => elPhase;
@@ -76,7 +79,7 @@ namespace GarisKomando.Sim
             get
             {
                 if (elPhase != ElectroPhase.Recharging || World == null) return 1.0;
-                int rt = ZElectro.RechargeTicks; if (rt <= 0) return 1.0;
+                int rt = ElectroRechargeTicks; if (rt <= 0) return 1.0;
                 return Math.Max(0.0, Math.Min(1.0, 1.0 - (elReady - World.TickIndex) / (double)rt));
             }
         }
@@ -126,9 +129,9 @@ namespace GarisKomando.Sim
             UpdatedAttackObjectHealth = true;                                                 // the baseline's side-effect pass relays the death (ZWorld.Tick)
             bool killed = t.Destroyed, stunned = false;
             if (!killed && t.CanBeStunned()) stunned = t.ApplyStun(this);
-            elPhase = ElectroPhase.Recharging; elRelease = -1; elReady = World.TickIndex + ZElectro.RechargeTicks; elTarget = t.Id;
+            elPhase = ElectroPhase.Recharging; elRelease = -1; elReady = World.TickIndex + ElectroRechargeTicks; elTarget = t.Id;
             ElBolts++; World.ElectroBolts++; if (killed) World.ElectroKills++;
-            World.Emit(ZEventType.ElectroBolt, this, t, t.CenterX, t.CenterY, hp0 - t.Health, ZElectro.RechargeTicks, stunned, killed);
+            World.Emit(ZEventType.ElectroBolt, this, t, t.CenterX, t.CenterY, hp0 - t.Health, ElectroRechargeTicks, stunned, killed);
         }
 
         void Fizzle(ZObject t)

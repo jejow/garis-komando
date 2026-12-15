@@ -140,7 +140,7 @@ namespace GarisKomando
             UnitStatsToggles++;
             Sfx(custom ? "ui_toggle_on" : "ui_toggle_off");
             RefreshUnitStats();
-            Debug.Log($"[Garis Komando Menu] UNIT STATS: {(custom ? "CUSTOM (the Unit editor's Custom stats, both teams)" : "GARIS KOMANDO (the game's own numbers)")} ({OzLevelStats.Pref} {(custom ? 1 : 0)}, saved)");
+            Debug.Log($"[Garis Komando Menu] UNIT STATS: {(custom ? "CUSTOM (saved global and team stats)" : "GARIS KOMANDO (the game's own numbers)")} ({OzLevelStats.Pref} {(custom ? 1 : 0)}, saved)");
         }
 
         // ---------------------------------------------------------------- proof hooks (View/OzLevelStatsProof.cs, Play only)

@@ -19,9 +19,18 @@ namespace GarisKomando.Sim
         /// <summary>The hit of a robot of this type (before DV108's strong shot).</summary>
         int BaseHitDamage(ZObject t)
         {
-            if (ZWorld.RiflePairDeviation && IsRobot && t.IsRobot && !IsFortDefender && !t.IsFortDefender
-                && ZWorld.RiflePair.TryGetValue((Type, t.Type), out int pair) && pair > Damage) return SmallArmsHit(t, pair);   // 1.5 DV212 (kit small_arms_balance_r8): a small arm's hit on a robot on foot (Sim/ZObject.SmallArms.cs)
+            if (ZWorld.RiflePairDeviation && IsRobot && t.IsRobot && !IsFortDefender && !t.IsFortDefender)
+            {
+                int pair = PairHit(t.Type);
+                if (pair > Damage) return SmallArmsHit(t, pair);
+            }
             return SmallArmsHit(t, HullDamage(t));                                       // 1.5 DV212 (kit small_arms_balance_r8): a grunt / psycho / jeep gun / gatling hit on a robot on foot (Sim/ZObject.SmallArms.cs); part 2 (off): a hull
+        }
+
+        int PairHit(string target)
+        {
+            if (target == "grunt" && U?.ScopedGruntHit is int local) return local;
+            return ZWorld.RiflePair.TryGetValue((Type, target), out int pair) ? pair : 0;
         }
     }
 
